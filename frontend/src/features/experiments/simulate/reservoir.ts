@@ -129,7 +129,7 @@ function flowFor(headM: number, k: number, mw: number, up: boolean): number {
 const meanMw = (homes: number): number => (homes * HOUSEHOLD_KWH) / 8760 / 1000;
 
 /** The town's use at `hour` over its mean (assumed); it averages one over the day. */
-function useShare(hour: number): number {
+function shareUsed(hour: number): number {
   const slow = SLOW * Math.cos((2 * Math.PI * (hour - SLOW_H)) / 24);
   return 1 + slow + FAST * Math.cos((2 * Math.PI * (hour - FAST_H)) / 12);
 }
@@ -151,7 +151,7 @@ export function day(w: Works, endless = false): Day {
   const out: Day = { water: [water / 1e6], flow: [], used: [], made: [], missing: [], spilled: [] };
   for (let i = 0; i < STEPS; i++) {
     const hour = ((i + 0.5) * 24) / STEPS;
-    const used = mean * useShare(hour);
+    const used = mean * shareUsed(hour);
     const made = w.supply * mean * supplyShare(w.source, hour);
     const over = made - used;
     let [flow, missing, spilled] = [0, 0, 0];
