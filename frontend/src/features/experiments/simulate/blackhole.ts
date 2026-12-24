@@ -10,7 +10,7 @@
 
 export const GM_SUN = 1.3271244e20;
 export const LIGHT_M_S = 299_792_458.0;
-export const PARSEC_M = 3.0856775814913673e16;
+export const PARSEC_M = 3.085677581491367e16;
 export const MICROARCSEC = (180 * 3600 * 1e6) / Math.PI;
 export const CRITICAL = Math.sqrt(27) / 2;
 export const CIRCLE = 1.5;

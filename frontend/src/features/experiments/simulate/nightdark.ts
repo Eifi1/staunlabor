@@ -12,7 +12,7 @@ export const STARS: readonly Stars[] = ["mean", "near", "kelvin"];
 
 const SUN_M = 6.957e8;
 const AU_M = 1.495978707e11;
-const PARSEC_M = 3.0856775814913673e16;
+const PARSEC_M = 3.085677581491367e16;
 const LIGHT_YEAR_M = 9.4607304725808e15;
 const MEAN_PER_MPC3 = 2.97e8;
 const NEAR_PER_PC3 = 0.14;
