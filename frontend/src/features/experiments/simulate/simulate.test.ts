@@ -12938,8 +12938,10 @@ describe("the Game of Life's port (conway)", () => {
     expect(differences(c.shapes, shapes)).toEqual([]);
   });
 
-  it("starts, judges and runs every setup as the engine does, and shows the same figures", () => {
-    for (const k of c.setups) {
+  // A test for each setup: together they ran past the time limit on a busy machine.
+  it.each(c.setups.map((k, i) => [i, k.setup.pattern, k] as const))(
+    "starts, judges and runs setup %i (%s) as the engine does, and shows the same figures",
+    (_i, _pattern, k) => {
       const setup = k.setup as conway.Setup;
       const first = conway.start(setup);
       expect(line(first), setup.pattern).toBe(k.start);
@@ -12951,8 +12953,8 @@ describe("the Game of Life's port (conway)", () => {
       expect(line(run.cells)).toBe(k.last);
       const shown = k.figures.map((f) => figures(setup, f.generation));
       expect(differences(k.figures, shown), setup.pattern).toEqual([]);
-    }
-  });
+    },
+  );
 
   it("judges Gardner's rows as the engine does, and the verdicts that come and go", () => {
     for (const k of c.rows) {
