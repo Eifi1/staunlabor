@@ -1443,6 +1443,96 @@ were written from memory; the builders rewrite them after reading the sources.
   in groups of five. The black hole, the crater and the medical exhibits stay sober:
   a model's result is told as one, no advice.
 
+## The nineteenth series: the smallest topics once more (decided 2026-12-24)
+
+Marcel, 2026-12-24: "Im Anschluss nach der 18. noch eine 19. Serie nachschieben mit
+noch einmal 75 Exponaten", and later that day: "Alle Serien in den nächsten Pull
+request." No new topic: the seventy-five go where the fewest exhibits stand. The rows
+were written from memory; the builders rewrite them after reading the sources.
+
+| # | Exhibit (id) | At the exhibit | Checked against | Topic | Model at the museum |
+| --- | --- | --- | --- | --- | --- |
+| 281 | Why carrots are orange (dyecolour) | Make a chain of atoms longer, link by link, and the substance turns from clear to yellow to red. | Wikipedia 'Conjugated system', 'Particle in a box', 'Beta-Carotene', 'Cyanine' | chemistry, light, atoms | – |
+| 282 | Lemon on the apple (browning) | A cut apple goes brown in half an hour, and a few drops of lemon hold it off. | Wikipedia 'Food browning', 'Polyphenol oxidase', 'Ascorbic acid' | chemistry, life | – |
+| 283 | The white ring in the tube (whitering) | Two gases start from the two ends of a tube, and the ring where they meet does not lie in the middle. | Wikipedia 'Graham's law', 'Mass diffusivity', 'Ammonium chloride' | chemistry, heat, chance | – |
+| 284 | Red cabbage, blue cabbage (cabbage) | The same juice is red with vinegar, blue with soda and green with lye. | Wikipedia 'Anthocyanin', 'PH indicator', 'Red cabbage' | chemistry, light | – |
+| 285 | Power from hydrogen, without fire (fuelcell) | Hydrogen on one side, oxygen on the other, a skin between them: out come current and water. | Wikipedia 'Fuel cell', 'Proton-exchange membrane fuel cell', 'Hydrogen economy' | chemistry, electricity, technique | – |
+| 286 | Concrete does not dry (concrete) | Concrete hardens under water, and it warms itself while it does. | Wikipedia 'Concrete', 'Hydration of cement', 'Properties of concrete', 'Cement' | chemistry, heat, technique | – |
+| 287 | Flour that goes off (surface) | A sack of flour barely burns; the same flour as a cloud is gone in a flash. | Wikipedia 'Dust explosion', 'Surface-area-to-volume ratio', 'Steel wool' | chemistry, energy | – |
+| 288 | Caraway and mint, the same molecule (mirrormolecule) | Hold a molecule to the mirror: the one smells of caraway, its image of mint. | Wikipedia 'Chirality (chemistry)', 'Carvone', 'Enantiomer' | chemistry, life, geometry | – |
+| 289 | Near one face, far another (hybrid) | Step back and the picture turns into another one. | Wikipedia 'Hybrid image', 'Contrast (vision)', 'Spatial frequency' | perception, light | – |
+| 290 | The missing window (changeblind) | Two pictures take turns with a blink between, and one looks for half a minute for what is missing. | Wikipedia 'Change blindness', 'Visual short-term memory' | perception, information | – |
+| 291 | Two points, one touch (twopoint) | On the fingertip two millimetres are enough, on the back one needs four centimetres. | Wikipedia 'Two-point discrimination', 'Cortical homunculus', 'Tactile corpuscle' | perception, life | – |
+| 292 | Which line is longer? (misjudge) | Set the two lines equal by eye, then lay the ruler on. | Wikipedia 'Müller-Lyer illusion', 'Ponzo illusion', 'Ebbinghaus illusion' | perception, geometry | – |
+| 293 | You see sharply only a thumb's width (fovea) | Look at the cross and try to read the letter beside it: it has to be ever bigger. | Wikipedia 'Fovea centralis', 'Peripheral vision', 'Visual acuity', 'Crowding' | perception, information | – |
+| 294 | The beat in the head (tapping) | Tap on after the clicks have stopped, and you drift. | Wikipedia 'Sensorimotor synchronization', 'Time perception' | perception, sound | – |
+| 295 | Yellow without yellow (metamer) | The screen has no yellow lamp, and yet the lemon on it is yellow. | Wikipedia 'Metamerism (color)', 'CIE 1931 color space', 'Cone cell', 'Gamut' | perception, light, technique | – |
+| 296 | Why the day is not always as long (daylength) | In winter the winds blow harder, and the earth takes a thousandth of a second longer. | Wikipedia 'Day length fluctuations', 'Atmospheric angular momentum', 'Leap second' | angular_momentum, earth | – |
+| 297 | What is the little rotor for? (helicopter) | Stop the tail rotor and the cabin starts to turn the other way. | Wikipedia 'Tail rotor', 'Helicopter rotor', 'Coaxial rotors', 'Momentum theory' | angular_momentum, technique, flow | – |
+| 298 | Why a cloud becomes a disc (disc) | A cloud falls in from all sides, and what is left is a flat turning disc with planets. | Wikipedia 'Protoplanetary disk', 'Nebular hypothesis', 'Angular momentum' | angular_momentum, space | – |
+| 299 | Steer left to go right (countersteer) | To lean into a bend the rider first turns the bars the other way. | Wikipedia 'Countersteering', 'Bicycle and motorcycle dynamics' | angular_momentum, momentum, technique | – |
+| 300 | The ball that does not tumble (spiralpass) | Thrown with a spin the pointed ball keeps its nose ahead; without one it tumbles and falls short. | Wikipedia 'Forward pass', 'Rifling', 'Gyroscopic stability' | angular_momentum, flow, momentum | – |
+| 301 | The washing machine that walks (spindryer) | One wet towel on one side, and at 1400 turns the machine sets off across the room. | Wikipedia 'Washing machine', 'Rotating unbalance', 'Critical speed' | angular_momentum, technique | – |
+| 302 | The spinner in your hand (spinner) | It spins for two minutes; turn your hand over and it presses against you. | Wikipedia 'Fidget spinner', 'Rolling-element bearing', 'Moment of inertia' | angular_momentum, energy | – |
+| 303 | Seeing without light (electronmicroscope) | Light cannot show a virus; electrons can, because their waves are a hundred thousand times shorter. | Wikipedia 'Electron microscope', 'Diffraction-limited system', 'Matter wave' | atoms, light, technique | – |
+| 304 | Feeling out atoms (stm) | A needle glides over the metal without touching it, and its current draws every atom. | Wikipedia 'Scanning tunneling microscope', 'Quantum tunnelling' | atoms, technique, electricity | – |
+| 305 | One particle, two ways (twoways) | Block one of the two ways, and photons arrive where none ever came before. | Wikipedia 'Mach–Zehnder interferometer', 'Elitzur–Vaidman bomb tester' | atoms, light, information | – |
+| 306 | Cooling with light (lasercooling) | Laser light from all sides brakes atoms from aeroplane speed to a crawl. | Wikipedia 'Laser cooling', 'Doppler cooling', 'Optical molasses' | atoms, light, momentum | – |
+| 307 | Click, pause, click, click (geiger) | The clicks of a counter come in bunches, though nobody bunches them. | Wikipedia 'Geiger counter', 'Poisson point process', 'Dead time' | atoms, chance | – |
+| 308 | The particle that goes through the earth (neutrino) | Sixty thousand million go through your thumbnail every second, and a tank of fifty thousand tonnes catches a few a day. | Wikipedia 'Neutrino', 'Solar neutrino', 'Super-Kamiokande', 'Neutrino oscillation' | atoms, space, chance | – |
+| 309 | Light from a crystal (led) | Turn up the voltage: red starts first, blue last. | Wikipedia 'Light-emitting diode', 'Band gap', 'Planck constant' | atoms, electricity, light | – |
+| 310 | A coil that sings (loudspeaker) | A coil in a magnet pushes a cone, and the box behind it decides on the bass. | Wikipedia 'Loudspeaker', 'Thiele/Small parameters', 'Electrodynamic speaker driver' | electricity, sound, oscillation | – |
+| 311 | Why bulbs die when switched on (inrush) | In the first hundredth of a second a cold bulb takes ten times its current. | Wikipedia 'Incandescent light bulb', 'Inrush current', 'Tungsten' | electricity, heat, light | – |
+| 312 | The scale that weighs by current (straingauge) | Step on it and a wire gets a thousandth longer: that is enough to weigh you. | Wikipedia 'Strain gauge', 'Wheatstone bridge', 'Load cell' | electricity, technique, equilibrium | – |
+| 313 | The card without a battery (rfid) | The card has no battery, and yet it answers as soon as it comes near. | Wikipedia 'Radio-frequency identification', 'Near-field communication', 'Inductive coupling' | electricity, information, technique | – |
+| 314 | Lightning and the rod (lightningrod) | The leader comes down in steps of fifty metres and takes what lies within its reach. | Wikipedia 'Lightning rod', 'Rolling sphere method', 'Lightning', 'Step potential' | electricity, earth | – |
+| 315 | The train that floats on current (maglev) | From a certain speed on the magnets on the train lift it off a track of plain coils. | Wikipedia 'Electrodynamic suspension', 'Maglev', 'Halbach array', 'Inductrack' | electricity, momentum, technique | – |
+| 316 | The current that steps aside (hall) | Hold a magnet to a strip of metal and a voltage appears across it. | Wikipedia 'Hall effect', 'Drift velocity', 'Electron hole' | electricity, atoms, technique | – |
+| 317 | Pictures made of dust (copier) | Light wipes charge off a drum, and black dust stays where it was dark. | Wikipedia 'Xerography', 'Photoconductivity', 'Laser printing' | electricity, technique, chance | – |
+| 318 | The voice in helium (heliumvoice) | The vocal cords swing as before, only the room above them answers higher. | Wikipedia 'Helium', 'Formant', 'Speed of sound', 'Human voice' | sound, life | – |
+| 319 | Why the clarinet sounds so low (clarinet) | As long as a flute, and it plays almost an octave lower. | Wikipedia 'Clarinet', 'Acoustic resonance', 'Reed (mouthpiece)' | sound, oscillation | – |
+| 320 | The bow that sticks and slips (bowedstring) | Under the bow the string is not a curve but a corner that runs round. | Wikipedia 'Helmholtz motion', 'Bow (music)', 'Stick–slip phenomenon' | sound, oscillation | – |
+| 321 | The bell one hears wrong (churchbell) | The tone one would sing after the bell is not in it at all. | Wikipedia 'Strike tone', 'Bell', 'Missing fundamental' | sound, geometry | – |
+| 322 | Where noise comes round the corner (noisewall) | Behind the wall the hum of the lorries stays and the hiss of the tyres goes. | Wikipedia 'Noise barrier', 'Diffraction', 'Fresnel number' | sound, light, technique | – |
+| 323 | How much light does a leaf need? (leaf) | In the dark corner the plant lives on its savings; in full sun it cannot keep up. | Wikipedia 'Photosynthesis', 'Light curve', 'Compensation point' | life, light, chemistry | – |
+| 324 | Why mice always eat (shrew) | A shrew must eat its own weight every day, an elephant a hundredth. | Wikipedia 'Kleiber's law', 'Shrew', 'Torpor', 'Thermoneutral zone' | life, heat, energy | – |
+| 325 | The gecko on the pane (gecko) | Half a million hairs, each split a thousand times, and no glue. | Wikipedia 'Gecko feet', 'Van der Waals force', 'Synthetic setae' | life, atoms, equilibrium | – |
+| 326 | Why big islands have more kinds (islands) | Ten times the island, twice the kinds. | Wikipedia 'Insular biogeography', 'Species–area relationship' | life, chance, earth | – |
+| 327 | A thousand million keys in the blood (antibody) | The body builds the right antibody without ever having seen the germ. | Wikipedia 'V(D)J recombination', 'Clonal selection', 'Antibody' | life, chance, information | – |
+| 328 | A thousand fireflies, one flash (firefly) | Each flashes when it likes, moves a little when a neighbour flashes, and soon all flash as one. | Wikipedia 'Firefly', 'Pulse-coupled oscillators', 'Synchronization' | life, oscillation, light | – |
+| 329 | A thread that folds itself (folding) | Trying every fold would take longer than the world is old; the protein needs a thousandth of a second. | Wikipedia 'Levinthal's paradox', 'Hydrophobic-polar protein folding model', 'Protein folding' | life, chemistry, chance | – |
+| 330 | Drawing with circles (epicycles) | Enough circles riding on circles draw any line you like. | Wikipedia 'Discrete Fourier transform', 'Deferent and epicycle', 'Fourier series' | information, geometry, oscillation | – |
+| 331 | The code with a hole in it (qrcode) | Cover a third of the pattern, and the phone still reads it. | Wikipedia 'QR code', 'Reed–Solomon error correction' | information, geometry, technique | – |
+| 332 | The padlock anyone can close (padlock) | Everybody may know how to lock it; only one can open it. | Wikipedia 'RSA (cryptosystem)', 'Integer factorization', 'Modular exponentiation' | information | – |
+| 333 | Three counts, three winners (vote) | The same ballots, counted in three ways, give three winners. | Wikipedia 'Condorcet paradox', 'Borda count', 'Arrow's impossibility theorem' | information, chance | – |
+| 334 | How often must one listen? (sampling) | Take too few samples and a high whistle comes back as a low hum. | Wikipedia 'Nyquist–Shannon sampling theorem', 'Aliasing', 'Quantization (signal processing)' | information, sound | – |
+| 335 | Searching in root steps (grover) | Among a million boxes a quantum computer needs a thousand looks, not half a million. | Wikipedia 'Grover's algorithm', 'Qubit' | information, atoms | – |
+| 336 | Which machine pays more? (bandit) | Try too little and you miss the best; try too long and you waste your coins. | Wikipedia 'Multi-armed bandit', 'Thompson sampling' | information, chance | – |
+| 337 | The bay that swings with the tide (fundy) | In the Bay of Fundy the water rises sixteen metres, because the bay is just long enough. | Wikipedia 'Bay of Fundy', 'Seiche', 'Tidal resonance' | oscillation, earth, flow | – |
+| 338 | The house on cushions (baseisolation) | The ground jerks, and the house hardly notices. | Wikipedia 'Seismic base isolation', 'Response spectrum' | oscillation, technique, earth | – |
+| 339 | The indicator and the heart (ticking) | Fill slowly, tip suddenly, begin anew: so ticks an indicator, a geyser, a heart. | Wikipedia 'Relaxation oscillator', 'Van der Pol oscillator', 'Limit cycle' | oscillation, electricity, life | – |
+| 340 | Long waves come first (swell) | Of a far storm the long swell arrives days before the short. | Wikipedia 'Dispersion (water waves)', 'Swell (ocean)', 'Group velocity' | oscillation, flow | – |
+| 341 | Falling twice, braking twice (parachute) | After a quarter of a minute the jumper falls no faster; then the canopy opens. | Wikipedia 'Terminal velocity', 'Parachuting', 'Red Bull Stratos' | momentum, flow | – |
+| 342 | What does a jet push against? (jetengine) | The air goes out faster than it came in: that is all, and it is enough. | Wikipedia 'Jet engine', 'Propulsive efficiency', 'Turbofan', 'Bypass ratio' | momentum, technique, flow | – |
+| 343 | The egg in the sheet (eggcatch) | Against the wall it breaks, in the sheet it does not, at the same speed. | Wikipedia 'Impulse (physics)', 'Egg drop competition' | momentum, energy | – |
+| 344 | A nudge, years ahead (asteroid) | A probe the size of a fridge moved a rock of 160 metres, and its orbit became half an hour shorter. | Wikipedia 'Double Asteroid Redirection Test', 'Asteroid impact avoidance' | momentum, space | – |
+| 345 | Warm in the snow house (igloo) | Outside forty below, inside just above freezing, heated by two people and a lamp. | Wikipedia 'Igloo', 'Thermal insulation', 'Snow' | heat, technique, earth | – |
+| 346 | Why 35 degrees are not 35 degrees (wetbulb) | In dry heat sweat cools; in damp heat it only runs. | Wikipedia 'Wet-bulb temperature', 'Perspiration', 'Heat index' | heat, life | – |
+| 347 | The hob that stays cold (inductionhob) | The pan gets hot, the plate does not, and an aluminium pan does nothing at all. | Wikipedia 'Induction cooking', 'Skin effect', 'Eddy current' | heat, electricity, technique | – |
+| 348 | Faster than copper (heatpipe) | A sealed tube with a sip of water carries heat a hundred times better than a copper rod. | Wikipedia 'Heat pipe', 'Enthalpy of vaporization', 'Capillary action' | heat, flow, technique | – |
+| 349 | The tower the wind has drawn (towershape) | Turn the curve of the bending moment on its side and there stands the Eiffel Tower. | Wikipedia 'Eiffel Tower' | equilibrium, geometry, technique | – |
+| 350 | Chain line or parabola? (suspension) | A chain hangs in one curve; hang a road on it and it hangs in another. | Wikipedia 'Catenary', 'Suspension bridge', 'Golden Gate Bridge' | equilibrium, geometry | – |
+| 351 | Ten kilos in the hand, a hundred in the arm (forearm) | The biceps pulls four centimetres from the joint, the bag hangs thirty-five away. | Wikipedia 'Lever', 'Biceps', 'Biomechanics' | equilibrium, life | – |
+| 352 | The sun does not turn the same all over (sunspots) | The spots at its equator go round in 25 days, those further up need more. | Wikipedia 'Solar rotation', 'Sunspot', 'Solar cycle' | space, electricity, oscillation | – |
+| 353 | Why a river winds (meander) | Give the brook a small bend, and it makes a big one, until it cuts itself off. | Wikipedia 'Meander', 'Oxbow lake', 'Sinuosity' | earth, flow, geometry | – |
+| 354 | The well that flows by itself (wellwater) | Drill in the right spot and the water comes up without a pump; pump too hard and the neighbour's well runs dry. | Wikipedia 'Artesian well', 'Darcy's law', 'Cone of depression', 'Aquifer' | earth, flow, equilibrium | – |
+| 355 | A bar of chocolate lifts a car (foodenergy) | The energy in a bar would lift a small car two hundred metres. | Wikipedia 'Calorimeter', 'Food energy', 'Atwater system' | energy, life, heat | – |
+
+- **One start date,** `NINETEENTH_SERIES`, the deploy's day; provisional until then.
+- **As the eighteenth:** ten builders at most, the heavy tests last, independent readers
+  in groups of five. Exhibits about the body or about risk stay sober: a model's result
+  is told as one, no advice.
+
 ## Areas not yet touched, for the next series (noted 2026-12-21)
 
 Asked "Sind noch Themenbereiche gar nicht angetastet?", the thirteen topics
