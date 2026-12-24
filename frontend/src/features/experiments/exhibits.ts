@@ -453,7 +453,8 @@ export type Topic =
   | "information"
   | "chemistry"
   | "atoms"
-  | "technique";
+  | "technique"
+  | "space";
 
 /** The order the overview's chips stand in: the mechanics first, then the rest;
  *  chance, the Galton board's, before light and perception. "electricity" was
@@ -462,7 +463,8 @@ export type Topic =
  *  series (Marcel, 2026-12-21: "Lieber 8+6+6"; `docs/plan.md`, "Areas not
  *  yet touched"): last, as fields of their own beyond physics. Chemistry and
  *  atoms came with the sixteenth (Marcel, 2026-12-23: "Zwei neue Themen"),
- *  mechanisms and technique with the seventeenth, the same evening. */
+ *  mechanisms and technique with the seventeenth, the same evening, sky and
+ *  space with the eighteenth (Marcel, 2026-12-24: "Neues Thema wenn es sich lohnt"). */
 export const TOPICS: readonly Topic[] = [
   "momentum",
   "angular_momentum",
@@ -483,6 +485,7 @@ export const TOPICS: readonly Topic[] = [
   "chemistry",
   "atoms",
   "technique",
+  "space",
 ];
 
 /** The course's lessons an exhibit's computation stands on: the basics, the
@@ -647,6 +650,13 @@ export const SIXTEENTH_SERIES = "2026-12-23";
  * technique, the others go to the older topics. Provisional until they ship.
  */
 export const SEVENTEENTH_SERIES = "2026-12-23";
+
+/**
+ * The day the eighteenth series ships (`docs/plan.md`, "The eighteenth
+ * series"): fifty exhibits, twenty of them open the topic sky and space, the
+ * others go to the smaller of the older topics. Provisional until they ship.
+ */
+export const EIGHTEENTH_SERIES = "2027-01-04";
 
 export const EXHIBITS: readonly ExhibitEntry[] = [
   { exhibit: "chair", path: "/chair", topics: ["perception"], lessons: [], since: "2026-11-12" },
@@ -939,7 +949,7 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   {
     exhibit: "orbit",
     path: "/orbit",
-    topics: ["energy"],
+    topics: ["energy", "space"],
     lessons: ["second_order", "numerics"],
     since: FOURTH_SERIES,
   },
@@ -1016,7 +1026,7 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   },
   { exhibit: "pipes", path: "/pipes", topics: ["sound"], lessons: [], since: SIXTH_SERIES },
   { exhibit: "dance", path: "/dance", topics: ["electricity", "momentum"], lessons: [], since: SIXTH_SERIES },
-  { exhibit: "moon", path: "/moon", topics: ["energy"], lessons: [], since: SIXTH_SERIES },
+  { exhibit: "moon", path: "/moon", topics: ["energy", "space"], lessons: [], since: SIXTH_SERIES },
   { exhibit: "thermal", path: "/thermal", topics: ["heat", "light"], lessons: [], since: SIXTH_SERIES },
   // The seventh series: from SEVENTH_SERIES on.
   {
@@ -1426,9 +1436,9 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
     lessons: ["first_order", "numerics"],
     since: THIRTEENTH_SERIES,
   },
-  { exhibit: "tides", path: "/tides", topics: ["earth"], lessons: [], since: THIRTEENTH_SERIES },
-  { exhibit: "seasons", path: "/seasons", topics: ["earth"], lessons: [], since: THIRTEENTH_SERIES },
-  { exhibit: "phases", path: "/phases", topics: ["earth"], lessons: [], since: THIRTEENTH_SERIES },
+  { exhibit: "tides", path: "/tides", topics: ["earth", "space"], lessons: [], since: THIRTEENTH_SERIES },
+  { exhibit: "seasons", path: "/seasons", topics: ["earth", "space"], lessons: [], since: THIRTEENTH_SERIES },
+  { exhibit: "phases", path: "/phases", topics: ["earth", "space"], lessons: [], since: THIRTEENTH_SERIES },
   { exhibit: "quake", path: "/quake", topics: ["earth"], lessons: [], since: THIRTEENTH_SERIES },
   {
     exhibit: "mountain",
@@ -1457,8 +1467,8 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
     since: FOURTEENTH_SERIES,
   },
   { exhibit: "eye", path: "/eye", topics: ["life", "light"], lessons: [], since: FOURTEENTH_SERIES },
-  { exhibit: "eratosthenes", path: "/eratosthenes", topics: ["earth"], lessons: [], since: FOURTEENTH_SERIES },
-  { exhibit: "parallax", path: "/parallax", topics: ["earth"], lessons: [], since: FOURTEENTH_SERIES },
+  { exhibit: "eratosthenes", path: "/eratosthenes", topics: ["earth", "space"], lessons: [], since: FOURTEENTH_SERIES },
+  { exhibit: "parallax", path: "/parallax", topics: ["earth", "space"], lessons: [], since: FOURTEENTH_SERIES },
   {
     exhibit: "tsunami",
     path: "/tsunami",
@@ -1487,7 +1497,7 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
     lessons: ["first_order"],
     since: FOURTEENTH_SERIES,
   },
-  { exhibit: "transit", path: "/transit", topics: ["earth", "light"], lessons: [], since: FOURTEENTH_SERIES },
+  { exhibit: "transit", path: "/transit", topics: ["earth", "light", "space"], lessons: [], since: FOURTEENTH_SERIES },
   { exhibit: "keys", path: "/keys", topics: ["information"], lessons: [], since: FOURTEENTH_SERIES },
   {
     exhibit: "surfer",
@@ -1562,11 +1572,11 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   {
     exhibit: "retrograde",
     path: "/retrograde",
-    topics: ["earth", "geometry"],
+    topics: ["earth", "geometry", "space"],
     lessons: [],
     since: FIFTEENTH_SERIES,
   },
-  { exhibit: "hubble", path: "/hubble", topics: ["earth"], lessons: ["first_order"], since: FIFTEENTH_SERIES },
+  { exhibit: "hubble", path: "/hubble", topics: ["earth", "space"], lessons: ["first_order"], since: FIFTEENTH_SERIES },
   { exhibit: "primes", path: "/primes", topics: ["information"], lessons: [], since: FIFTEENTH_SERIES },
   {
     exhibit: "fourcolours",
@@ -1882,14 +1892,14 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   {
     exhibit: "staging",
     path: "/staging",
-    topics: ["momentum", "energy"],
+    topics: ["momentum", "energy", "space"],
     lessons: [],
     since: SEVENTEENTH_SERIES,
   },
   {
     exhibit: "slingshot",
     path: "/slingshot",
-    topics: ["momentum", "energy", "earth"],
+    topics: ["momentum", "energy", "earth", "space"],
     lessons: ["second_order"],
     since: SEVENTEENTH_SERIES,
   },
@@ -1911,7 +1921,7 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   {
     exhibit: "moonbrake",
     path: "/moonbrake",
-    topics: ["angular_momentum", "earth"],
+    topics: ["angular_momentum", "earth", "space"],
     lessons: ["first_order"],
     since: SEVENTEENTH_SERIES,
   },
@@ -2035,11 +2045,11 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   {
     exhibit: "eclipse",
     path: "/eclipse",
-    topics: ["earth", "geometry", "light"],
+    topics: ["earth", "geometry", "light", "space"],
     lessons: [],
     since: SEVENTEENTH_SERIES,
   },
-  { exhibit: "lensing", path: "/lensing", topics: ["earth", "light"], lessons: [], since: SEVENTEENTH_SERIES },
+  { exhibit: "lensing", path: "/lensing", topics: ["earth", "light", "space"], lessons: [], since: SEVENTEENTH_SERIES },
   {
     exhibit: "transistor",
     path: "/transistor",
@@ -2107,14 +2117,14 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   {
     exhibit: "areas",
     path: "/areas",
-    topics: ["angular_momentum", "earth"],
+    topics: ["angular_momentum", "earth", "space"],
     lessons: ["second_order"],
     since: SEVENTEENTH_SERIES,
   },
   {
     exhibit: "pulsar",
     path: "/pulsar",
-    topics: ["angular_momentum", "earth"],
+    topics: ["angular_momentum", "earth", "space"],
     lessons: [],
     since: SEVENTEENTH_SERIES,
   },
@@ -2135,7 +2145,7 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   {
     exhibit: "precession",
     path: "/precession",
-    topics: ["angular_momentum", "earth"],
+    topics: ["angular_momentum", "earth", "space"],
     lessons: [],
     since: SEVENTEENTH_SERIES,
   },
@@ -2149,7 +2159,7 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   {
     exhibit: "lightsail",
     path: "/lightsail",
-    topics: ["momentum", "light"],
+    topics: ["momentum", "light", "space"],
     lessons: ["numerics", "second_order"],
     since: SEVENTEENTH_SERIES,
   },
@@ -2205,21 +2215,21 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   {
     exhibit: "fusion",
     path: "/fusion",
-    topics: ["atoms", "earth", "energy"],
+    topics: ["atoms", "earth", "energy", "space"],
     lessons: [],
     since: SEVENTEENTH_SERIES,
   },
   {
     exhibit: "iceage",
     path: "/iceage",
-    topics: ["earth", "oscillation"],
+    topics: ["earth", "oscillation", "space"],
     lessons: [],
     since: SEVENTEENTH_SERIES,
   },
   {
     exhibit: "roche",
     path: "/roche",
-    topics: ["earth", "equilibrium"],
+    topics: ["earth", "equilibrium", "space"],
     lessons: [],
     since: SEVENTEENTH_SERIES,
   },
@@ -2285,12 +2295,13 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
   {
     exhibit: "telescope",
     path: "/telescope",
-    topics: ["light", "technique"],
+    topics: ["light", "technique", "space"],
     lessons: [],
     since: SEVENTEENTH_SERIES,
   },
   { exhibit: "regression", path: "/regression", topics: ["chance", "life"], lessons: [], since: SEVENTEENTH_SERIES },
   { exhibit: "mobius", path: "/mobius", topics: ["geometry"], lessons: [], since: SEVENTEENTH_SERIES },
+  // The eighteenth series: from EIGHTEENTH_SERIES on.
 ];
 
 export function exhibitEntry(exhibit: Exhibit): ExhibitEntry {

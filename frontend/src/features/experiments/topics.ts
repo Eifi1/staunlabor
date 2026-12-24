@@ -24,13 +24,14 @@ import {
   Earth,
   Eye,
   Leaf,
+  type LucideIcon,
+  Moon,
   Mountain,
   Rainbow,
   RotateCw,
   Scale,
   Shapes,
   Thermometer,
-  type LucideIcon,
   Volume2,
   Wind,
   Zap,
@@ -68,6 +69,7 @@ export const TOPIC_ENTRIES: Readonly<Record<Topic, TopicEntry>> = {
   chemistry: { icon: Beaker, picture: "chromatography", examples: ["chromatography", "voltaic", "candle"] },
   atoms: { icon: Atom, picture: "orbitals", examples: ["goldfoil", "electrons", "orbitals"] },
   technique: { icon: Cog, picture: "escapement", examples: ["escapement", "capstan", "ram"] },
+  space: { icon: Moon, picture: "orbit", examples: ["phases", "orbit", "slingshot"] },
 };
 
 /** The page of every exhibit, filtered by the topic (`exhibits-page.tsx`). */

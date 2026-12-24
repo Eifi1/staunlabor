@@ -1376,6 +1376,73 @@ frontend's tests and the browser in a phase of their own, one heavy run at a tim
 - **Reviewed by independent readers** in groups of five and corrected before the
   integration, as since the fifteenth.
 
+## The eighteenth series: sky and space, and the smaller topics (decided 2026-12-24)
+
+Marcel, 2026-12-24: "Wenn es beendet ist bevor ich mich wieder melde starte die
+nächsten 50 Exponate, gleichverteilt. Neues Thema wenn es sich lohnt, oder
+unterrepräsentierte auffüllen." The sky is worth a topic: 23 standing exhibits belong
+to it and stood under earth, energy or momentum. Twenty exhibits open it; thirty fill the
+smaller topics (atoms and chemistry had 30 each, sound 33, most others 34 to 38). The rows
+were written from memory; the builders rewrite them after reading the sources.
+
+| # | Exhibit (id) | At the exhibit | Checked against | Topic | Model at the museum |
+| --- | --- | --- | --- | --- | --- |
+| 231 | So close that light goes round (blackhole) | Aim a ray of light past a black hole: far out it bends, closer in it circles, closer still it never comes back. | Wikipedia 'Photon sphere', 'Schwarzschild geodesics', 'Black hole' | space, light | – |
+| 232 | A grain of sand that lights the sky (meteor) | A crumb of a gram comes in at 40 km/s and is gone in half a second, 90 km up. | Wikipedia 'Meteoroid', 'Atmospheric entry', 'Meteor' | space, heat, flow | – |
+| 233 | Big stars live short lives (starlife) | Ten times the sun's mass, and the star is burnt out in a few dozen million years. | Wikipedia 'Mass–luminosity relation', 'Hertzsprung–Russell diagram', 'Main sequence', 'Stellar evolution' | space, atoms, energy | – |
+| 234 | The star that trembles (wobble) | Nobody saw the planet: its star came and went by 56 metres a second, every four days. | Wikipedia 'Doppler spectroscopy', '51 Pegasi b' | space, light, momentum | – |
+| 235 | Five places to keep pace (lagrange) | At five places a probe goes round the sun in step with the earth; at two of them it stays by itself. | Wikipedia 'Lagrange point', 'Trojan (celestial body)', 'Circular restricted three-body problem' | space, equilibrium | – |
+| 236 | The bus to Mars runs every 26 months (mars) | Aim at Mars and you miss it: one has to aim at where it will be in 259 days. | Wikipedia 'Hohmann transfer orbit', 'Launch window', 'Synodic period' | space, energy | – |
+| 237 | The clock that runs slow in flight (muon) | Muons live two millionths of a second, far too short to reach the ground, and yet they do. | Wikipedia 'Time dilation', 'Experimental testing of time dilation', 'Muon' | space, atoms | – |
+| 238 | The stars that are too fast (darkmatter) | The outer stars of a galaxy should trail behind; they go as fast as the inner ones. | Wikipedia 'Galaxy rotation curve', 'Dark matter', 'NGC 3198' | space | – |
+| 239 | The star that tells how far it is (cepheid) | It swells and shrinks every few days, and the slower it does so, the brighter it really is. | Wikipedia 'Cepheid variable', 'Period-luminosity relation', 'Cosmic distance ladder', 'Distance modulus' | space, light, oscillation | – |
+| 240 | Gaps that Jupiter sweeps (kirkwood) | Among thousands of asteroids hardly one goes round exactly three times to Jupiter's once. | Wikipedia 'Kirkwood gap', 'Orbital resonance', 'Asteroid belt' | space, oscillation, chance | – |
+| 241 | Two tails, both away from the sun (comet) | On its way out the comet flies tail first. | Wikipedia 'Comet tail', 'Comet', 'Radiation pressure', 'Solar wind' | space, light, flow | – |
+| 242 | The moon shakes its head (libration) | The moon always shows one face, and yet one can see 59 % of it. | Wikipedia 'Libration', 'Tidal locking', 'Orbit of the Moon' | space, perception | – |
+| 243 | A day longer than the year (mercury) | On Mercury the sun stops, goes back a bit and goes on; from noon to noon two years pass. | Wikipedia 'Mercury (planet)', 'Spin–orbit resonance', 'Solar day' | space, angular_momentum | – |
+| 244 | To float is to fall (weightless) | At 400 km up gravity is still nine tenths as strong, and the astronaut floats all the same. | Wikipedia 'Weightlessness', 'Micro-g environment', 'International Space Station', 'Reduced-gravity aircraft' | space, momentum | – |
+| 245 | A hole twenty times as big as the stone (crater) | A piece of iron 50 metres across left a hole 1.2 km wide. | Wikipedia 'Impact crater', 'Meteor Crater', 'Impact event' | space, energy, earth | – |
+| 246 | The rain that comes from ahead (aberration) | All stars trace tiny ellipses in a year, all of the same size: the earth runs through their light. | Wikipedia 'Aberration (astronomy)', 'James Bradley' | space, light | – |
+| 247 | Why the night is black (nightdark) | In an endless old forest one sees a trunk wherever one looks; in the sky one does not. | Wikipedia 'Olbers's paradox', 'Mean free path', 'Observable universe' | space, light | – |
+| 248 | The tone of two black holes (chirp) | Two black holes circle each other ever faster, and space hums up to a chirp. | Wikipedia 'Gravitational wave', 'GW150914', 'Chirp mass' | space, sound, oscillation | – |
+| 249 | The moon that came late (romer) | Jupiter's moon Io goes into the shadow like a clock, except that the clock runs late when we are far away. | Wikipedia 'Rømer's determination of the speed of light', 'Io (moon)' | space, light | – |
+| 250 | Stars twinkle, planets do not (twinkle) | A star is a point and dances; Jupiter is a small disc, and its thousand points dance each on its own. | Wikipedia 'Twinkling', 'Astronomical seeing', 'Fried parameter' | space, light, chance | – |
+| 251 | The blue glow in the water (cherenkov) | An electron outruns light in water and draws a blue cone behind it. | Wikipedia 'Cherenkov radiation', 'Frank–Tamm formula' | atoms, light | – |
+| 252 | Drops that carry whole helpings only (millikan) | Hold a droplet of oil still between two plates and its charge comes out as a whole number of one tiny amount. | Wikipedia 'Oil drop experiment', 'Elementary charge', 'Stokes's law' | atoms, electricity | – |
+| 253 | The liquid without friction (helium) | Cooled below 2.17 K helium creeps out of its cup over the rim. | Wikipedia 'Superfluid helium-4', 'Lambda point', 'Rollin film', 'Quantum vortex' | atoms, flow | – |
+| 254 | The shirt that shines brighter than white (fluorescence) | Under invisible light a banknote, tonic water and a shirt light up, always redder than what fell on them. | Wikipedia 'Fluorescence', 'Stokes shift', 'Optical brightener', 'Quinine' | atoms, chemistry, light | – |
+| 255 | A clock made of two clocks (zircon) | Two kinds of uranium in one crystal must tell the same age, or something got lost. | Wikipedia 'Uranium–lead dating', 'Zircon', 'Age of Earth', 'Clair Cameron Patterson' | atoms, earth | – |
+| 256 | Salt turns the flame yellow (flamecolour) | Copper burns green, strontium red: each metal has a colour of its own. | Wikipedia 'Flame test', 'Pyrotechnic colorant', 'Emission spectrum' | chemistry, atoms, light | – |
+| 257 | The helper that stays behind (catalyst) | The exhaust runs over a hand's breadth of honeycomb, and what was poison comes out as nitrogen, water and carbon dioxide. | Wikipedia 'Catalytic converter', 'Catalysis', 'Arrhenius equation', 'Air–fuel ratio' | chemistry, technique | – |
+| 258 | The jet that bends (polarwater) | A rubbed comb bends a thread of water; a thread of petrol runs straight on. | Wikipedia 'Chemical polarity', 'Properties of water', 'Bond dipole moment' | chemistry, electricity | – |
+| 259 | The reaction that runs back (lechatelier) | Press the brown gas together: it turns darker and then paler again, though nothing is added. | Wikipedia 'Dinitrogen tetroxide', 'Le Chatelier's principle', 'Chemical equilibrium' | chemistry, equilibrium | – |
+| 260 | Clear until the first grain falls (crystalgrow) | A solution holds more than it can, and one crumb turns it into a stone. | Wikipedia 'Nucleation', 'Classical nucleation theory', 'Supersaturation', 'Crystal growth' | chemistry, earth, heat | – |
+| 261 | The flame that cannot get in (fireflame) | A flame runs through gas at the pace of a stroll, and a wire net stops it. | Wikipedia 'Laminar flame speed', 'Davy lamp', 'Flammability limit', 'Bunsen burner' | chemistry, heat, flow | – |
+| 262 | Why the octave melts together (consonance) | Slide one tone past another: rough, smooth, rough, and at the simple ratios suddenly calm. | Wikipedia 'Consonance and dissonance', 'Critical band', 'Roughness (psychoacoustics)' | sound, perception | – |
+| 263 | A picture made of echoes (ultrasound) | A click of a few millionths of a second goes in, and a picture comes out. | Wikipedia 'Medical ultrasound', 'Acoustic impedance', 'Phased array ultrasonics' | sound, life, technique | – |
+| 264 | The tone that carries a drop (soundlift) | Between two loudspeakers a droplet hangs in the air, held by a tone nobody hears. | Wikipedia 'Acoustic levitation', 'Acoustic radiation force' | sound, equilibrium | – |
+| 265 | The channel that carries the whale (whalesong) | A thousand metres down sound cannot get out: it is bent back from above and below. | Wikipedia 'SOFAR channel', 'Speed of sound', 'Munk profile' | sound, earth | – |
+| 266 | One station out of a hundred (radio) | Turn the knob, and out of all the waves in the room one remains. | Wikipedia 'Tuned circuit', 'Crystal radio', 'Amplitude modulation', 'Q factor' | oscillation, electricity | – |
+| 267 | The bridge that set everyone in step (footbridge) | 156 people walk and nothing happens; ten more, and the bridge sways. | Wikipedia 'Millennium Bridge, London', 'Kuramoto model' | oscillation, technique, chance | – |
+| 268 | The wave from ahead that tips sideways (rolling) | The waves come from the bow, and the ship begins to roll, more with every second wave. | Wikipedia 'Parametric oscillator', 'Mathieu function' | oscillation, flow | – |
+| 269 | Arms in, and it gets fast (twist) | The same swing, half the reach, and the turn is three times as fast: where does the extra energy come from? | Wikipedia 'Figure skating jumps', 'Angular momentum', 'Moment of inertia' | angular_momentum, energy | – |
+| 270 | Pull, and it comes to you (yoyo) | Pull the thread flat and the reel rolls towards you; pull steeply and it rolls away. | Wikipedia 'Yo-yo', 'Rolling' | angular_momentum, energy, momentum | – |
+| 271 | The satellite that lay down (explorer) | America's first satellite was to spin like a pencil round its long axis; within hours it cartwheeled. | Wikipedia 'Explorer 1', 'Poinsot's ellipsoid', 'Rotational stability' | angular_momentum, technique | – |
+| 272 | The rope walker's pole (ropewalk) | With a long drooping pole the walker has a second more to put things right. | Wikipedia 'Tightrope walking', 'Inverted pendulum' | equilibrium, life | – |
+| 273 | The wall that feels only the depth (dam) | A lake ten kilometres long presses no harder on its dam than one ten metres long. | Wikipedia 'Gravity dam', 'Arch dam', 'Grande Dixence Dam', 'Hydrostatics' | equilibrium, flow, technique | – |
+| 274 | Quicksand does not swallow you (quicksand) | Quicksand is twice as heavy as a human: one sinks to the waist and no further. | Wikipedia 'Quicksand', 'Soil liquefaction', 'Critical hydraulic gradient' | equilibrium, earth, flow | – |
+| 275 | A balance of balances (mobile) | Hang one more leaf, and every rod above has to find its place again. | Wikipedia 'Mobile (sculpture)', 'Lever', 'Center of mass' | equilibrium, geometry | – |
+| 276 | The thermometer that chirps (cricket) | Count a cricket's chirps for a quarter of a minute and you know how warm it is. | Wikipedia 'Dolbear's law', 'Q10 (temperature coefficient)', 'Snowy tree cricket' | life, heat, sound | – |
+| 277 | How chance makes an eye (eyesteps) | A flat patch of cells becomes a camera eye by steps of one per cent, each a little better. | Wikipedia 'Evolution of the eye' | life, information, chance | – |
+| 278 | How wide a vein must be (vessels) | Where a vessel forks, the cubes of the widths add up, in us and in many a leaf. | Wikipedia 'Murray's law', 'Hagen–Poiseuille equation' | life, flow | – |
+| 279 | The hammer without a kick (hammer) | Loose shot inside the head, and the hammer stays where it struck. | Wikipedia 'Dead blow hammer', 'Coefficient of restitution', 'Impulse (physics)' | momentum, technique | – |
+| 280 | Two on the ice and a rope (tugofwar) | Only one of the two pulls, and both slide, and they always meet at the same spot. | Wikipedia 'Tug of war', 'Newton's laws of motion', 'Center of mass' | momentum, energy | – |
+
+- **One start date,** `EIGHTEENTH_SERIES`, the deploy's day; provisional until then.
+- **As the seventeenth:** ten builders at most, the heavy tests last, independent readers
+  in groups of five. The black hole, the crater and the medical exhibits stay sober:
+  a model's result is told as one, no advice.
+
 ## Areas not yet touched, for the next series (noted 2026-12-21)
 
 Asked "Sind noch Themenbereiche gar nicht angetastet?", the thirteen topics

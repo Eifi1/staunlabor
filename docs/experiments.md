@@ -101,7 +101,7 @@ the theme (`features/site/site-layout.tsx`). Since 2026-12-05 the ways in are a 
 beside the page from 1024 px, the kit's `SideNav` (`docs/plan.md`, "The
 sidebar and the topics"): Start, **Exponate** `/exhibits` with its count,
 **Neu** (the list with the latest series alone, `?new=1`, `LATEST_SERIES`),
-**Themen** `/topics` with the nineteen topics under it, each filtering the
+**Themen** `/topics` with the twenty topics under it, each filtering the
 list, **Fragen** `/questions`, **Für den Unterricht** `/teaching`, **Grundlagen** `/basics` and **Über**
 `/about`, and a random exhibit at its foot; below 1024 px the same entries
 are a drawer behind the header's menu button, with the language and the
