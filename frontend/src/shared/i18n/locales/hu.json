@@ -32058,19 +32058,22 @@
             "title": "A rossz óra, kézzel kiszámolva",
             "setting": "Az 1. és a 2. műhold 40°-ra balra és jobbra, a 3. pontosan fent. A telefon órája 3 ms-ot siet.",
             "reads": "A mért távolság az 1. és a 2. műholdtól 22 964,27 km, a 3.-tól 21 090,38 km. Így K = 28 435,89 km, y = 6371 km és b = 3,000 ms.",
-            "why": "A lépésenkénti keresést ellenőrzi egy egylépéses megoldással. Levezetve: pontosan a telefon fölött p₃ = a − y + c·b. Ha innen c·b-t beírjuk az 1. műhold egyenletébe, y² kiesik."
+            "why": "A lépésenkénti keresést ellenőrzi egy egylépéses megoldással. Levezetve: pontosan a telefon fölött p₃ = a − y + c·b. Ha innen c·b-t beírjuk az 1. műhold egyenletébe, y² kiesik.",
+            "step": "A forrás az egyenleteket adja meg, a megoldásukat nem. A telefon fölött függőlegesen p₃ = a − y + c·b; az ebből kapott c·b-t az 1. műhold egyenletébe írva y² kiesik, y és b pedig közvetlenül kiszámítható."
           },
           "plane": {
             "title": "Három műhold: a hely szórása 2,6-szeres",
             "setting": "Az 1. és a 2. műhold balra és jobbra 30° magasan (48° a Föld középpontjánál), a 3. pontosan fent.",
             "reads": "Oldalt 1/(2·0,75) = 0,667, magasságban 1,5/0,25 = 6; D = √6,667 = 2,58.",
-            "why": "Azt ellenőrzi, hogyan adódnak át a mérési hibák a helyre. Levezetve: az 1. és a 2. műhold hibáinak különbsége oldalra tolja a helyet, átlaguk a 3. hibájához képest föl vagy le."
+            "why": "Azt ellenőrzi, hogyan adódnak át a mérési hibák a helyre. Levezetve: az 1. és a 2. műhold hibáinak különbsége oldalra tolja a helyet, átlaguk a 3. hibájához képest föl vagy le.",
+            "step": "A forrás mátrixa, itt három ismeretlennel: oldalirány, magasság és óra. Oldalt 1/(2·cos² 30°) marad, magasságban 1,5/(1 − sin 30°)²; D az összegük gyöke."
           },
           "space": {
             "title": "Négy műhold a térben",
             "setting": "Egy műhold pontosan fent, három körben 30° magasan, 120°-onként. A rajz a síkbeli esetet mutatja, kettővel 30° magasan.",
             "reads": "Oldalt, a két irányban együtt, (4/3)/0,75 = 1,78, magasságban (4/3)/0,25 = 5,33; D = √7,11 = 2,67.",
-            "why": "A síkból a térbe tett lépést ellenőrzi, három helyett négy ismeretlennel. Levezetve, mint a síkbeli esetben."
+            "why": "A síkból a térbe tett lépést ellenőrzi, három helyett négy ismeretlennel. Levezetve, mint a síkbeli esetben.",
+            "step": "A forrás ugyanezen mátrixa négy ismeretlennel. A körben álló három műhold oldalt (4/3)/cos² 30°-ot ad, az átlaguk a fölöttünk állóval szemben (4/3)/(1 − sin 30°)²-et; D az összegük gyöke."
           }
         },
         "eclipse": {
@@ -32141,13 +32144,15 @@
             "title": "Egyharmad a súrlódásé: 370 MW",
             "setting": "Az oldal csöve, 3 m széles, 400 m magasság.",
             "reads": "Levezetve: Q·(H − k·Q²) ott a legnagyobb, ahol a deriváltja, H − 3·k·Q², nulla, azaz h = H/3-nál.",
-            "why": "A cső legnagyobb teljesítményét ellenőrzi. Kézzel: Q = 157 m³/s, a magasság kétharmada és 0,9 a gépre: 370 MW."
+            "why": "A cső legnagyobb teljesítményét ellenőrzi. Kézzel: Q = 157 m³/s, a magasság kétharmada és 0,9 a gépre: 370 MW.",
+            "step": "A teljesítmény Q·(H − k·Q²)-tel arányos. A deriváltja, H − 3·k·Q², ott nulla, ahol a k·Q² súrlódás éppen a magasság harmadát veszi el; ebből adódik Q."
           },
           "night": {
             "title": "Ami éjjel megmarad: 0,102 GWh",
             "setting": "Az oldal városa egy éjjel-nappal egyenletesen járó erőművel, amely épp annyit termel, amennyit a város felhasznál.",
             "reads": "Levezetve: mindaz szivattyúzásra megy, amennyivel az átlagos felhasználás meghaladja a pillanatnyit, a napra összegezve.",
-            "why": "A nap számláját ellenőrzi: ötperces lépések egy másodpercenkénti összeggel szemben."
+            "why": "A nap számláját ellenőrzi: ötperces lépések egy másodpercenkénti összeggel szemben.",
+            "step": "A források ilyen eredményt nem adnak. Az erőmű mindig az átlagot adja; ahol a város kevesebbet használ, a különbség marad meg, és ezt itt az egész napra összegezzük."
           }
         },
         "windturbine": {
@@ -32185,7 +32190,8 @@
             "title": "Egy év átlagosan 6 m/s-mal: 24,7 % teljes terhelés",
             "setting": "A referenciaturbina Rayleigh-eloszlású szélben, 6 m/s éves átlaggal.",
             "reads": "Az összes szélerősségre vett integrál, zárt alakban megoldva a nem teljes gammafüggvénnyel.",
-            "why": "Az oldal összegét egy másik számítással veti össze. Levezetve: s = π/4 · (v/6)² mellett v³ és az eloszlás szorzatából a γ(5/2, s) függvény lesz. Ez 0,2467-et ad."
+            "why": "Az oldal összegét egy másik számítással veti össze. Levezetve: s = π/4 · (v/6)² mellett v³ és az eloszlás szorzatából a γ(5/2, s) függvény lesz. Ez 0,2467-et ad.",
+            "step": "A források az eloszlást és a turbinát adják meg, a hozamot nem. s = π/4 · (v/6)² mellett v³ szorozva az eloszlással a névleges teljesítményig γ(5/2, s) lesz; fölötte csak az számít, milyen gyakran esik a szél a névleges és a leállási sebesség közé."
           }
         },
         "heatpump": {
@@ -32223,7 +32229,8 @@
             "title": "Ami a konyhának marad: 1 kWh",
             "setting": "A hűtőszekrény belül 4 °C-kal, hátul 35 °C-kal, minden veszteség nélkül.",
             "reads": "Fűtésnél a melegen kijövő hő számít, hűtésnél a hidegből kihozott. A két teljesítménytényező pontosan 1-gyel tér el: ez az áram.",
-            "why": "A konyha mérlegét ellenőrzi. A lépés: a kihozott hő a konyhából visszajut, tehát a különbség marad. Kézzel: 308,15/31 − 277,15/31 = 1."
+            "why": "A konyha mérlegét ellenőrzi. A lépés: a kihozott hő a konyhából visszajut, tehát a különbség marad. Kézzel: 308,15/31 − 277,15/31 = 1.",
+            "step": "Minden kWh áramra hátul T_w/(T_w − T_c) jön ki, belül T_c/(T_w − T_c) tűnik el. A kivont hő a konyhából visszaszivárog; a különbség marad, pontosan 1."
           }
         },
         "governor": {
@@ -32360,7 +32367,8 @@
             "title": "5 mm hiba: valamivel több mint 5 m-es kör",
             "setting": "A csapok távolsága 10 cm helyett 10,5 cm, a hajtás 50°-on áll.",
             "reads": "C köre az OQ egyenest 20,5 cm-nél és 0,5 cm-nél metszi. Ezekből 25,61 cm és 1050 cm lesz; a különbség fele 512,2 cm.",
-            "why": "A nagy kört ellenőrzi. A ceruza három helyén átmenő kör sugarát mérjük. Az állandó szorzatból levezetve; hogy kör lesz belőle, az Kempénél áll."
+            "why": "A nagy kört ellenőrzi. A ceruza három helyén átmenő kör sugarát mérjük. Az állandó szorzatból levezetve; hogy kör lesz belőle, az Kempénél áll.",
+            "step": "A források szerint OC·OP mindig 525 cm². A két pont, ahol C köre az OQ egyenest metszi, így 525/20,5 és 525/0,5 cm-re kerül; az új körön egymással szemben vannak."
           },
           "eight": {
             "title": "Watt görbéje, keresztben mérve",
@@ -32372,13 +32380,15 @@
             "title": "Az ötödik hatvány",
             "setting": "Watt 20 és 10 cm-rel, a hajtás 13°-on. A ceruza 3,0854 cm-rel van a közép fölött.",
             "reads": "3,0854⁵ / (4 · 10 · 20³) = 0,00087 cm, azaz 0,0087 mm. Az oldalon 0,0090 mm áll.",
-            "why": "Azt ellenőrzi, milyen kicsi az eltérés a közép közelében. Az ötödik hatvány a forrásé, a szorzót itt vezettük le. 3 % megengedett, mert a képlet csak a közép közelében érvényes."
+            "why": "Azt ellenőrzi, milyen kicsi az eltérés a közép közelében. Az ötödik hatvány a forrásé, a szorzót itt vezettük le. 3 % megengedett, mert a képlet csak a közép közelében érvényes.",
+            "step": "A forrás az ötödik hatványt adja meg, a tényezőt nem. Az írócsúcs helyét kis y magasságokra sorba fejtve az alacsonyabb tagok kiesnek, és y⁵/(4·k·r³) marad, ahol k az összekötő rúd, r a kar."
           },
           "stroke": {
             "title": "A vonal 46,3 cm hosszú",
             "setting": "Peaucellier 25 és 10 cm-rel, a rombusz laposra csukva (90°).",
             "reads": "OP ekkor 25 + 10 = 35 cm; √(35² − 26,25²) = 23,15 cm fölfelé és ugyanennyi lefelé.",
-            "why": "Azt ellenőrzi, hol ér véget a ceruza útja. Pitagorasszal levezetve."
+            "why": "Azt ellenőrzi, hol ér véget a ceruza útja. Pitagorasszal levezetve.",
+            "step": "Ha a rombusz kilapul, OP olyan hosszú, mint a két rúd együtt. Az egyenes 26,25 cm-re van O-tól; a fél utat Pitagorasz tétele adja."
           }
         },
         "engine": {
@@ -32644,7 +32654,8 @@
             "title": "Pontosan a Jupiter haladásával szemben",
             "setting": "Cél 4,81 millió km-rel a Jupiter előtt, sebesség és irány, mint az oldal elején.",
             "reads": "Az eltérülés 49°; a 131°-kal együtt 180°. Marad 12,749 − 7,6 = 5,149 km/s.",
-            "why": "Azt ellenőrzi, hogy az előtte elrepülés fékez. Levezetve: ha a két nyíl egymással szemben áll, ki kell vonni őket."
+            "why": "Azt ellenőrzi, hogy az előtte elrepülés fékez. Levezetve: ha a két nyíl egymással szemben áll, ki kell vonni őket.",
+            "step": "A Jupiterhez képest a sebesség nagysága marad, csak az iránya fordul. Ha utána pontosan a Jupiter útjával szembe mutat, a Naphoz mért sebesség a kettő különbsége."
           },
           "loss": {
             "title": "Amit a Jupiter elveszít",
@@ -33768,7 +33779,8 @@
             "title": "Egy szelet, megmérve",
             "setting": "A Halley-üstökös, tizenkét szelet közül az első.",
             "reads": "π · 17,94² · 0,2536 / 12 = 21,37 au².",
-            "why": "A területek törvényét ellenőrzi a megrajzolt pályán. Levezetve: ha minden szelet egyforma, mindegyik az ellipszis tizenketted része."
+            "why": "A területek törvényét ellenőrzi a megrajzolt pályán. Levezetve: ha minden szelet egyforma, mindegyik az ellipszis tizenketted része.",
+            "step": "A forrás csak annyit mond, hogy egyenlő idők egyenlő területeket adnak. Tizenkét egyenlő idő tehát a teljes π·a·b ellipszist tizenkét egyenlő részre osztja, ahol b = a·√(1 − e²)."
           }
         },
         "pulsar": {
@@ -33776,7 +33788,8 @@
             "title": "112,5-szer kisebb: 12 656-szor olyan gyors",
             "setting": "100 másodpercenként egyet forduló mag, 12 km-re zsugorodva.",
             "reads": "Ha a perdület megmarad, a forgás üteme a zsugorodás négyzetével nő: (1350/12)².",
-            "why": "Az oldal alapgondolatát ellenőrzi. A lépés a forrásokból: egy golyó tehetetlenségi nyomatéka azonos tömegnél és felépítésnél a sugár négyzetével nő."
+            "why": "Az oldal alapgondolatát ellenőrzi. A lépés a forrásokból: egy golyó tehetetlenségi nyomatéka azonos tömegnél és felépítésnél a sugár négyzetével nő.",
+            "step": "Ha I·ω állandó, és I az R²-tel nő, akkor ω az 1/R²-tel nő. A sugár 1350-ről 12 km-re zsugorodik, 112,5-szeresen; négyzetre emelve 12 656."
           },
           "simulated": {
             "title": "Egy szimulációból: 1,30 ezredmásodperc",
@@ -34106,13 +34119,15 @@
             "title": "Levegő és gumik egyenlők: 76 km/h",
             "setting": "A kezdeti autó.",
             "reads": "A két erő egyenlővé téve és a sebességre megoldva.",
-            "why": "Az egyenlőséget ellenőrzi. Kézzel: a gumik 176,58 N-ja 21,24 m/s-ot ad, vagyis 76,5 km/h-t."
+            "why": "Az egyenlőséget ellenőrzi. Kézzel: a gumik 176,58 N-ja 21,24 m/s-ot ad, vagyis 76,5 km/h-t.",
+            "step": "Mindkét képlet a forrásokban áll. Egyenlővé téve, ½·ρ·c_w·A·v² = c_r·m·g, és v-re megoldva megadják a sebességet."
           },
           "thrifty": {
             "title": "Legkevesebb áram fűtéssel: 53 km/h",
             "setting": "A kezdeti autó 3 kW-tal mellette, szél nélkül.",
             "reads": "Szél nélkül az úthoz a legkevesebb áramot kérő sebesség egy köbgyök.",
-            "why": "Az oldal keresését ellenőrzi, amely nem használja ezt a képletet. Kézzel: 52,84 km/h."
+            "why": "Az oldal keresését ellenőrzi, amely nem használja ezt a képletet. Kézzel: 52,84 km/h.",
+            "step": "Az útra jutó fogyasztás gördülés + levegő + fűtés/v. Ott a legkisebb, ahol a deriváltja nulla: ρ·c_w·A·v/η = P/v², tehát v³ = η·P/(ρ·c_w·A), ahol η = 0,825."
           },
           "coasting": {
             "title": "Kiguruló autó: 478,5 N",
@@ -34164,7 +34179,8 @@
             "title": "Két szög adja a harmadikat: 36,6°",
             "setting": "Az oldal kezdete: tőkesúlyos hajó, 5 m/s, irány 60°, vitorla 25°.",
             "reads": "A vitorla szöge és a hajótesté együtt adja az érzett szél szögét.",
-            "why": "Az oldal saját erőiből: 9,95° + 26,67° = 36,6°. Azt ellenőrzi, hogy a sebesség keresése eltalálja az egyensúlyt."
+            "why": "Az oldal saját erőiből: 9,95° + 26,67° = 36,6°. Azt ellenőrzi, hogy a sebesség keresése eltalálja az egyensúlyt.",
+            "step": "A tétel a forrásban áll, a számok nem. A vitorla és a hajótest szöge az oldal oldal- és hosszirányú erőiből adódik; összegüknek az érzett szél szögének kell lennie."
           },
           "windward": {
             "title": "A szél ellen: 4,03 csomó",
@@ -34188,7 +34204,8 @@
             "title": "45° meg a fele: 50,9°",
             "setting": "A jégvitorlás óránként 10 mérföldes szélben a legjobb irányában.",
             "reads": "Ha az érzett szél szöge nem változik, a legjobb irány 45° meg a szög fele.",
-            "why": "A legjobb irány keresését ellenőrzi. Levezetve: a szélháromszögből cos γ · sin(γ − β) adódik, ez 45° + β/2-nél a legnagyobb. Az oldal egész fokokra 52°-ot talál."
+            "why": "A legjobb irány keresését ellenőrzi. Levezetve: a szélháromszögből cos γ · sin(γ − β) adódik, ez 45° + β/2-nél a legnagyobb. Az oldal egész fokokra 52°-ot talál.",
+            "step": "A szélháromszögből a széllel szembeni sebesség cos γ · sin(γ − β)-val arányos. Ez ½·(sin(2γ − β) − sin β), és 2γ − β = 90°-nál a legnagyobb."
           }
         },
         "uncertainty": {
@@ -34248,7 +34265,8 @@
             "title": "Neon-20 és 22: 9,9 mm távolság",
             "setting": "Neon, 1000 volt, 0,20 tesla és 1 milliméteres rés, mint az elején.",
             "reads": "A pontosan 22 egységhez tartozó sugár kétszerese, mínusz a pontosan 20-hoz tartozó sugár kétszerese.",
-            "why": "A lemezen lévő helyeket ellenőrzi. A lépés a forrásokból: Aston 20-as és 22-es tömege Dempster képletébe téve. A pontos tömegek nem egész számok, ez egy századmilliméter."
+            "why": "A lemezen lévő helyeket ellenőrzi. A lépés a forrásokból: Aston 20-as és 22-es tömege Dempster képletébe téve. A pontos tömegek nem egész számok, ez egy századmilliméter.",
+            "step": "Dempster képlete egy tömeghez a sugarat adja, a kép pedig két sugárnyira van a réstől. Aston 20-as és 22-es tömegét beírva és a két helyet kivonva kapjuk a távolságot."
           },
           "neon": {
             "title": "A neon a táblázatban: 20,1797",
@@ -34499,7 +34517,8 @@
             "title": "150 g a legjobb áttétellel: 2,98 mW",
             "setting": "Súly 150 g, legjobb áttétel, Hill izma.",
             "reads": "A legnagyobb teljesítmény egyetlen képletben, a legjobb súly ismerete nélkül.",
-            "why": "Azt ellenőrzi, hogy az áttétel a túl nehéz súlyt is teljes teljesítménnyel emeli. A képlet Hill egyenletéből levezetett."
+            "why": "Azt ellenőrzi, hogy az áttétel a túl nehéz súlyt is teljes teljesítménnyel emeli. A képlet Hill egyenletéből levezetett.",
+            "step": "A forrás a legnagyobb teljesítményhez tartozó terhet adja meg. Hill egyenletébe írva maga a teljesítmény b·(√(P₀ + a) − √a)² lesz. A legjobb áttétel minden súlyt erre a teherre hoz."
           }
         },
         "nim": {
@@ -34610,13 +34629,15 @@
             "title": "A puszta törvény",
             "setting": "98 % oxigén, a csipesz kalibráció nélkül számol.",
             "reads": "R = 0,4828; (3226,6 − 0,4828 · 693,4) / (2907,0 + 0,4828 · 520,6) = 91,6 %.",
-            "why": "Azt ellenőrzi, mennyire téved a kijelző kalibráció nélkül. Levezetve: a kerülővel számolt R-t a kerülő nélküli képletbe tesszük."
+            "why": "Azt ellenőrzi, mennyire téved a kijelző kalibráció nélkül. Levezetve: a kerülővel számolt R-t a kerülő nélküli képletbe tesszük.",
+            "step": "Először R a vörös fény hosszabb útjával áll elő; aztán ezt az R-t írjuk a forrás képletébe, amely a két utat egyenlőnek veszi. Az eredményt mutatja a csipesz kalibrálás nélkül."
           },
           "veins": {
             "title": "A vénák is lüktetnek",
             "setting": "98 % az artériákban, 73 % a vénákban, a vénák része 40 %.",
             "reads": "0,98 − 0,25 · 0,4 = 0,88; R = 0,893; 110 − 25 · 0,893 = 87,7 %.",
-            "why": "Azt ellenőrzi, mit mutat a csipesz, ha nem csak az artériák lüktetnek. Levezetve: ha kétféle vér lüktet, a részeik keverednek."
+            "why": "Azt ellenőrzi, mit mutat a csipesz, ha nem csak az artériák lüktetnek. Levezetve: ha kétféle vér lüktet, a részeik keverednek.",
+            "step": "Ha kétféle vér lüktet, a fény számára a keverékük számít: 0,6 · 98 % + 0,4 · 73 % = 88 %. Ebből adódik R, a forrás kalibrációs egyenesével pedig a kijelzett érték."
           }
         },
         "siphon": {
@@ -34807,7 +34828,8 @@
             "title": "Tíz lépés hosszában: még 2,0956",
             "setting": "Hosszú völgy, kiindulás 3,5-tel az aljtól balra, lépésköz 0,05, lendület nélkül.",
             "reads": "Hosszában a görbület 1, így minden lépés után a távolság 95 %-a marad.",
-            "why": "Az utat lépésről lépésre veti össze a kész szorzattal. A forrás 1 − ηλ tényezőjéből levezetve."
+            "why": "Az utat lépésről lépésre veti össze a kész szorzattal. A forrás 1 − ηλ tényezőjéből levezetve.",
+            "step": "A forrás a lépésenkénti tényezőt adja meg: 1 − ηλ. η = 0,05 és λ = 1 esetén ez 0,95; tíz lépés után 3,5 · 0,95¹⁰ marad."
           }
         },
         "mobius": {
@@ -34883,7 +34905,8 @@
             "title": "Galilei szűk látómezeje: 14,0′",
             "setting": "Galilei, 980 mm hosszú, 30-szoros, a pupilla 4 mm.",
             "reads": "Ilyen hosszú volt Galilei legerősebb távcsöve, és nagyjából ennyit nagyított. Az elülső lencse közepén átmenő sugár csak akkor éri el a pupillát, ha szinte egyenesen jön.",
-            "why": "A látómezőt ellenőrzi. Levezetve: a forrás csak annyit mond, hogy szűk volt. A pupilla szélessége feltételezés; a Hold 31′ széles."
+            "why": "A látómezőt ellenőrzi. Levezetve: a forrás csak annyit mond, hogy szűk volt. A pupilla szélessége feltételezés; a Hold 31′ széles.",
+            "step": "Egy sugár épp eléri a pupillát, ha 980 mm-en a pupilla fél átmérőjével tér el: 2/980 = 7,0′. Mindkét oldalra ez 14,0′."
           }
         },
         "thermos": {

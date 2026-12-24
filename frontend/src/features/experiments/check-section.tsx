@@ -50,9 +50,10 @@ function withUnit(text: string, unit: string): string {
 }
 
 /** What a case checks, in one line: the first sentence of its "why" (they
- *  open "Checks that …", "Prüft, …"), without the colon that leads on. */
+ *  open "Checks that …", "Prüft, …"), without the colon that leads on. A full stop
+ *  ends it only before a space: 3.83 was cut to "3." until 2026-12-24. */
 function oneLine(why: string): string {
-  const first = why.split(/(?<=[.!?:。！？：])\s*/)[0] ?? why;
+  const first = why.split(/(?<=[.!?:])\s+|(?<=[。！？：])\s*/)[0] ?? why;
   return first.replace(/[:：]$/, "");
 }
 

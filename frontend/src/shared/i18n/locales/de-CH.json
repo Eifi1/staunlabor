@@ -32058,19 +32058,22 @@
             "title": "Die falsche Uhr, von Hand gefunden",
             "setting": "Satellit 1 und 2 bei 40° links und rechts, Satellit 3 senkrecht oben. Die Handyuhr geht 3 ms vor.",
             "reads": "Gemessen sind 22 964.27 km zu Satellit 1 und 2 und 21 090.38 km zu Satellit 3. Damit ist K = 28 435.89 km, y = 6371 km und b = 3.000 ms.",
-            "why": "Prüft das schrittweise Suchen gegen eine Lösung in einem Zug. Hergeleitet: Senkrecht über dem Handy gilt p₃ = a − y + c·b. Setzt man c·b daraus in die Gleichung für Satellit 1 ein, fällt y² heraus."
+            "why": "Prüft das schrittweise Suchen gegen eine Lösung in einem Zug. Hergeleitet: Senkrecht über dem Handy gilt p₃ = a − y + c·b. Setzt man c·b daraus in die Gleichung für Satellit 1 ein, fällt y² heraus.",
+            "step": "Die Quelle nennt die Gleichungen, nicht ihre Lösung. Senkrecht über dem Telefon gilt p₃ = a − y + c·b; daraus c·b in die Gleichung zu Satellit 1 eingesetzt, fällt y² weg, und y und b lassen sich direkt ausrechnen."
           },
           "plane": {
             "title": "Drei Satelliten: der Ort 2.6-mal unschärfer",
             "setting": "Satellit 1 und 2 links und rechts in 30° Höhe (48° am Erdmittelpunkt), Satellit 3 senkrecht oben.",
             "reads": "Seitwärts zählt 1/(2·0.75) = 0.667, in der Höhe 1.5/0.25 = 6; D = √6.667 = 2.58.",
-            "why": "Prüft, wie sich Messfehler auf den Ort übertragen. Hergeleitet: Der Unterschied der Fehler von Satellit 1 und 2 schiebt den Ort zur Seite, ihr Mittel gegen den Fehler von Satellit 3 schiebt ihn auf oder ab."
+            "why": "Prüft, wie sich Messfehler auf den Ort übertragen. Hergeleitet: Der Unterschied der Fehler von Satellit 1 und 2 schiebt den Ort zur Seite, ihr Mittel gegen den Fehler von Satellit 3 schiebt ihn auf oder ab.",
+            "step": "Die Matrix der Quelle, hier mit drei Unbekannten: seitwärts, Höhe und Uhr. Seitwärts bleibt 1/(2·cos² 30°), in der Höhe 1.5/(1 − sin 30°)²; D ist die Wurzel aus der Summe."
           },
           "space": {
             "title": "Vier Satelliten im Raum",
             "setting": "Ein Satellit senkrecht oben, drei ringsum in 30° Höhe, je 120° auseinander. Gezeichnet wird der ebene Fall mit zweien in 30° Höhe.",
             "reads": "Seitwärts, beide Richtungen zusammen, (4/3)/0.75 = 1.78, in der Höhe (4/3)/0.25 = 5.33; D = √7.11 = 2.67.",
-            "why": "Prüft den Schritt von der Ebene in den Raum, mit vier Unbekannten statt drei. Hergeleitet wie im ebenen Fall."
+            "why": "Prüft den Schritt von der Ebene in den Raum, mit vier Unbekannten statt drei. Hergeleitet wie im ebenen Fall.",
+            "step": "Dieselbe Matrix der Quelle mit vier Unbekannten. Drei Satelliten ringsum geben seitwärts (4/3)/cos² 30°, ihr Mittel gegen den oben (4/3)/(1 − sin 30°)²; D ist die Wurzel aus der Summe."
           }
         },
         "eclipse": {
@@ -32141,13 +32144,15 @@
             "title": "Ein Drittel für die Reibung: 370 MW",
             "setting": "Das Rohr der Seite, 3 m breit, 400 m Höhe.",
             "reads": "Hergeleitet: Q·(H − k·Q²) ist am grössten, wo die Ableitung H − 3·k·Q² null ist, also bei h = H/3.",
-            "why": "Prüft, was ein Rohr höchstens hergibt. Von Hand: Q = 157 m³/s, davon zwei Drittel der Höhe und 0.9 für die Maschine: 370 MW."
+            "why": "Prüft, was ein Rohr höchstens hergibt. Von Hand: Q = 157 m³/s, davon zwei Drittel der Höhe und 0.9 für die Maschine: 370 MW.",
+            "step": "Die Leistung ist proportional zu Q·(H − k·Q²). Ihre Ableitung H − 3·k·Q² ist null, wo die Reibung k·Q² gerade ein Drittel der Höhe nimmt; daraus folgt Q."
           },
           "night": {
             "title": "Was nachts übrig ist: 0.102 GWh",
             "setting": "Die Stadt der Seite mit einem Kraftwerk, das Tag und Nacht gleich läuft und genau so viel erzeugt, wie sie braucht.",
             "reads": "Hergeleitet: Gepumpt wird mit allem, was der mittlere Verbrauch über dem augenblicklichen liegt, über den Tag zusammengezählt.",
-            "why": "Prüft das Konto des Tages: die Schritte von fünf Minuten gegen eine Summe Sekunde für Sekunde."
+            "why": "Prüft das Konto des Tages: die Schritte von fünf Minuten gegen eine Summe Sekunde für Sekunde.",
+            "step": "Die Quellen nennen kein solches Ergebnis. Das Werk liefert stets den Mittelwert; wo die Stadt weniger braucht, bleibt die Differenz übrig, und die ist hier über den Tag aufsummiert."
           }
         },
         "windturbine": {
@@ -32185,7 +32190,8 @@
             "title": "Ein Jahr mit 6 m/s im Mittel: 24.7 % Volllast",
             "setting": "Die Referenzanlage in Rayleigh-verteiltem Wind mit 6 m/s im Jahresmittel.",
             "reads": "Das Integral über alle Windstärken, geschlossen gelöst mit der unvollständigen Gammafunktion.",
-            "why": "Prüft die Summe der Seite gegen einen anderen Rechenweg. Hergeleitet: Setzt man s = π/4 · (v/6)² ein, wird aus v³ mal der Verteilung die Funktion γ(5/2, s). Das gibt 0.2467."
+            "why": "Prüft die Summe der Seite gegen einen anderen Rechenweg. Hergeleitet: Setzt man s = π/4 · (v/6)² ein, wird aus v³ mal der Verteilung die Funktion γ(5/2, s). Das gibt 0.2467.",
+            "step": "Die Quellen nennen Verteilung und Turbine, nicht den Ertrag. Mit s = π/4 · (v/6)² wird aus v³ mal Verteilung bis zur Nennleistung γ(5/2, s); darüber zählt nur, wie oft der Wind zwischen Nenn- und Abschaltwind liegt."
           }
         },
         "heatpump": {
@@ -32223,7 +32229,8 @@
             "title": "Was der Küche bleibt: 1 kWh",
             "setting": "Der Kühlschrank mit 4 °C innen und 35 °C hinten, ohne alle Verluste.",
             "reads": "Beim Heizen zählt die Wärme, die warm herauskommt, beim Kühlen die, die kalt herausgeholt wird. Die beiden Leistungszahlen unterscheiden sich genau um 1: den Strom.",
-            "why": "Prüft die Bilanz der Küche. Der Schritt: Die geholte Wärme dringt aus der Küche wieder ein, also bleibt der Unterschied. Von Hand: 308.15/31 − 277.15/31 = 1."
+            "why": "Prüft die Bilanz der Küche. Der Schritt: Die geholte Wärme dringt aus der Küche wieder ein, also bleibt der Unterschied. Von Hand: 308.15/31 − 277.15/31 = 1.",
+            "step": "Hinten kommt je kWh Strom T_w/(T_w − T_k) heraus, innen verschwindet T_k/(T_w − T_k). Die entzogene Wärme dringt aus der Küche wieder ein; es bleibt die Differenz, genau 1."
           }
         },
         "governor": {
@@ -32360,7 +32367,8 @@
             "title": "5 mm daneben: ein Kreis von gut 5 m",
             "setting": "Der Abstand der Bolzen ist 10.5 cm statt 10 cm, der Antrieb steht bei 50°.",
             "reads": "Der Kreis von C schneidet die Gerade OQ bei 20.5 cm und bei 0.5 cm. Daraus werden 25.61 cm und 1050 cm; die halbe Differenz ist 512.2 cm.",
-            "why": "Prüft den grossen Kreis. Gemessen wird der Radius des Kreises durch drei Orte des Stifts. Hergeleitet aus dem festen Produkt; dass es ein Kreis wird, steht bei Kempe."
+            "why": "Prüft den grossen Kreis. Gemessen wird der Radius des Kreises durch drei Orte des Stifts. Hergeleitet aus dem festen Produkt; dass es ein Kreis wird, steht bei Kempe.",
+            "step": "Nach den Quellen ist OC·OP immer 525 cm². Die zwei Punkte, in denen Cs Kreis die Linie OQ schneidet, werden so zu 525/20.5 und 525/0.5 cm; sie liegen einander auf dem neuen Kreis gegenüber."
           },
           "eight": {
             "title": "Watts Kurve, quer gemessen",
@@ -32372,13 +32380,15 @@
             "title": "Die fünfte Potenz",
             "setting": "Watt mit 20 und 10 cm, der Antrieb bei 13°. Der Stift steht 3.0854 cm über der Mitte.",
             "reads": "3.0854⁵ / (4 · 10 · 20³) = 0.00087 cm, also 0.0087 mm. Die Seite hat 0.0090 mm.",
-            "why": "Prüft, wie klein der Fehler nahe der Mitte ist. Die fünfte Potenz nennt die Quelle, den Faktor hat die Seite hergeleitet. 3 % sind erlaubt, weil die Formel nur nahe der Mitte gilt."
+            "why": "Prüft, wie klein der Fehler nahe der Mitte ist. Die fünfte Potenz nennt die Quelle, den Faktor hat die Seite hergeleitet. 3 % sind erlaubt, weil die Formel nur nahe der Mitte gilt.",
+            "step": "Die fünfte Potenz nennt die Quelle, den Faktor nicht. Entwickelt man die Lage des Stifts nach kleinen Höhen y, heben sich die niedrigeren Glieder auf, und es bleibt y⁵/(4·k·r³), mit dem Koppelglied k und dem Arm r."
           },
           "stroke": {
             "title": "Die Linie ist 46.3 cm lang",
             "setting": "Peaucellier mit 25 und 10 cm, die Raute flach zusammengeklappt (90°).",
             "reads": "OP ist dann 25 + 10 = 35 cm; √(35² − 26.25²) = 23.15 cm nach oben und gleich viel nach unten.",
-            "why": "Prüft, wo der Weg des Stifts endet. Hergeleitet mit Pythagoras."
+            "why": "Prüft, wo der Weg des Stifts endet. Hergeleitet mit Pythagoras.",
+            "step": "Liegt die Raute flach, ist OP so lang wie beide Stäbe zusammen. Die Linie steht 26.25 cm von O; den halben Weg gibt der Satz des Pythagoras."
           }
         },
         "engine": {
@@ -32644,7 +32654,8 @@
             "title": "Genau gegen Jupiters Flugrichtung",
             "setting": "Ziel 4.81 Millionen km vor Jupiter, Tempo und Richtung wie am Anfang der Seite.",
             "reads": "Die Umlenkung ist 49°; mit 131° zusammen sind das 180°. Es bleiben 12.749 − 7.6 = 5.149 km/s.",
-            "why": "Prüft, dass ein Flug vor Jupiter durch bremst. Hergeleitet: Zeigen die zwei Pfeile gegeneinander, zieht man sie ab."
+            "why": "Prüft, dass ein Flug vor Jupiter durch bremst. Hergeleitet: Zeigen die zwei Pfeile gegeneinander, zieht man sie ab.",
+            "step": "Gegenüber Jupiter bleibt das Tempo gleich, nur die Richtung dreht. Zeigt es danach genau gegen Jupiters Weg, ist das Tempo gegenüber der Sonne die Differenz der beiden."
           },
           "loss": {
             "title": "Was Jupiter verliert",
@@ -33768,7 +33779,8 @@
             "title": "Ein Stück, nachgemessen",
             "setting": "Der Halleysche Komet, das erste von zwölf Stücken.",
             "reads": "π · 17.94² · 0.2536 / 12 = 21.37 au².",
-            "why": "Prüft das Flächengesetz auf der gezeichneten Bahn. Hergeleitet: Sind alle Stücke gleich, ist jedes ein Zwölftel der Ellipse."
+            "why": "Prüft das Flächengesetz auf der gezeichneten Bahn. Hergeleitet: Sind alle Stücke gleich, ist jedes ein Zwölftel der Ellipse.",
+            "step": "Die Quelle sagt nur, dass gleiche Zeiten gleiche Flächen geben. Zwölf gleiche Zeiten teilen also die ganze Ellipse π·a·b in zwölf gleiche Stücke, mit b = a·√(1 − e²)."
           }
         },
         "pulsar": {
@@ -33776,7 +33788,8 @@
             "title": "112.5-mal kleiner: 12 656-mal so schnell",
             "setting": "Ein Kern mit einer Drehung in 100 Sekunden, auf 12 km geschrumpft.",
             "reads": "Bleibt der Drehimpuls gleich, steigt die Drehzahl mit dem Quadrat des Schrumpfens: (1350/12)².",
-            "why": "Prüft die Grundidee der Seite. Der Schritt aus den Quellen: Das Trägheitsmoment eines Balls wächst mit dem Quadrat des Radius, bei gleicher Masse und gleichem Aufbau."
+            "why": "Prüft die Grundidee der Seite. Der Schritt aus den Quellen: Das Trägheitsmoment eines Balls wächst mit dem Quadrat des Radius, bei gleicher Masse und gleichem Aufbau.",
+            "step": "Bleibt I·ω gleich und wächst I mit R², so wächst ω mit 1/R². Der Radius schrumpft von 1350 auf 12 km, also 112.5-mal; zum Quadrat 12 656."
           },
           "simulated": {
             "title": "Aus einer Simulation: 1.30 Millisekunden",
@@ -34106,13 +34119,15 @@
             "title": "Luft und Reifen gleich: 76 km/h",
             "setting": "Das Auto vom Anfang.",
             "reads": "Beide Kräfte gleichgesetzt und nach dem Tempo aufgelöst.",
-            "why": "Prüft den Gleichstand. Von Hand: 176.58 N der Reifen geben 21.24 m/s, also 76.5 km/h."
+            "why": "Prüft den Gleichstand. Von Hand: 176.58 N der Reifen geben 21.24 m/s, also 76.5 km/h.",
+            "step": "Beide Formeln stehen in den Quellen. Gleichgesetzt, ½·ρ·c_w·A·v² = c_r·m·g, und nach v aufgelöst geben sie das Tempo."
           },
           "thrifty": {
             "title": "Wenigster Strom mit Heizung: 53 km/h",
             "setting": "Das Auto vom Anfang mit 3 kW nebenher, ohne Wind.",
             "reads": "Ohne Wind ist das Tempo mit dem wenigsten Strom für den Weg eine Kubikwurzel.",
-            "why": "Prüft die Suche der Seite, die ohne diese Formel auskommt. Von Hand: 52.84 km/h."
+            "why": "Prüft die Suche der Seite, die ohne diese Formel auskommt. Von Hand: 52.84 km/h.",
+            "step": "Der Verbrauch je Weg ist Rollen + Luft + Heizung/v. Am kleinsten ist er, wo die Ableitung null ist: ρ·c_w·A·v/η = P/v², also v³ = η·P/(ρ·c_w·A) mit η = 0.825."
           },
           "coasting": {
             "title": "Ein Auto beim Ausrollen: 478.5 N",
@@ -34164,7 +34179,8 @@
             "title": "Zwei Winkel geben den dritten: 36.6°",
             "setting": "Der Beginn der Seite: Kielboot, 5 m/s, Kurs 60°, Segel 25°.",
             "reads": "Der Winkel des Segels und der des Rumpfs geben zusammen den Winkel des gespürten Windes.",
-            "why": "Aus den Kräften der Seite: 9.95° + 26.67° = 36.6°. Prüft, dass die Suche nach dem Tempo das Gleichgewicht trifft."
+            "why": "Aus den Kräften der Seite: 9.95° + 26.67° = 36.6°. Prüft, dass die Suche nach dem Tempo das Gleichgewicht trifft.",
+            "step": "Der Satz steht in der Quelle, die Zahlen nicht. Die Winkel von Segel und Rumpf folgen je aus Seiten- und Längskraft der Seite; ihre Summe muss der Winkel des gefühlten Windes sein."
           },
           "windward": {
             "title": "Gegen den Wind: 4.03 Knoten",
@@ -34188,7 +34204,8 @@
             "title": "45° und die Hälfte: 50.9°",
             "setting": "Der Eissegler in 10 Meilen pro Stunde Wind auf seinem besten Kurs.",
             "reads": "Bleibt der Winkel des gespürten Windes gleich, liegt der beste Kurs bei 45° und seiner Hälfte.",
-            "why": "Prüft die Suche nach dem besten Kurs. Hergeleitet: Das Winddreieck gibt cos γ · sin(γ − β), am grössten bei 45° + β/2. Die Seite findet auf ganze Grade 52°."
+            "why": "Prüft die Suche nach dem besten Kurs. Hergeleitet: Das Winddreieck gibt cos γ · sin(γ − β), am grössten bei 45° + β/2. Die Seite findet auf ganze Grade 52°.",
+            "step": "Aus dem Winddreieck ist das Tempo gegen den Wind proportional zu cos γ · sin(γ − β). Das ist ½·(sin(2γ − β) − sin β), am grössten bei 2γ − β = 90°."
           }
         },
         "uncertainty": {
@@ -34248,7 +34265,8 @@
             "title": "Neon 20 und 22: 9.9 mm auseinander",
             "setting": "Neon, 1000 Volt, 0.20 Tesla und 1 Millimeter Spalt, wie am Anfang.",
             "reads": "Zweimal der Radius für genau 22 Einheiten, weniger zweimal der Radius für genau 20.",
-            "why": "Prüft die Stellen auf der Platte. Der Schritt aus den Quellen: Astons Massen 20 und 22 in Dempsters Formel eingesetzt. Die genauen Massen sind nicht ganzzahlig, das macht ein Hundertstelmillimeter aus."
+            "why": "Prüft die Stellen auf der Platte. Der Schritt aus den Quellen: Astons Massen 20 und 22 in Dempsters Formel eingesetzt. Die genauen Massen sind nicht ganzzahlig, das macht ein Hundertstelmillimeter aus.",
+            "step": "Dempsters Formel gibt den Radius zu einer Masse, das Bild liegt zwei Radien vom Spalt. Astons Massen 20 und 22 eingesetzt und die beiden Orte voneinander abgezogen, das ist der Abstand."
           },
           "neon": {
             "title": "Neon in der Tabelle: 20.1797",
@@ -34499,7 +34517,8 @@
             "title": "150 g mit der besten Übersetzung: 2.98 mW",
             "setting": "Gewicht 150 g, beste Übersetzung, Hills Muskel.",
             "reads": "Die grösste Leistung in einer Formel, ohne das beste Gewicht zu kennen.",
-            "why": "Prüft, dass eine Übersetzung ein zu schweres Gewicht mit voller Leistung hebt. Die Formel ist aus Hills Gleichung hergeleitet."
+            "why": "Prüft, dass eine Übersetzung ein zu schweres Gewicht mit voller Leistung hebt. Die Formel ist aus Hills Gleichung hergeleitet.",
+            "step": "Die Quelle nennt die Last mit der grössten Leistung. In Hills Gleichung eingesetzt, wird die Leistung selbst zu b·(√(P₀ + a) − √a)². Der beste Gang bringt jedes Gewicht auf diese Last."
           }
         },
         "nim": {
@@ -34610,13 +34629,15 @@
             "title": "Das blosse Gesetz",
             "setting": "98 % Sauerstoff, der Clip rechnet ohne Eichung.",
             "reads": "R = 0.4828; (3226.6 − 0.4828 · 693.4) / (2907.0 + 0.4828 · 520.6) = 91.6 %.",
-            "why": "Prüft, wie weit die Anzeige ohne Eichung danebenliegt. Hergeleitet: Das R mit dem Umweg wird in die Formel ohne Umweg eingesetzt."
+            "why": "Prüft, wie weit die Anzeige ohne Eichung danebenliegt. Hergeleitet: Das R mit dem Umweg wird in die Formel ohne Umweg eingesetzt.",
+            "step": "Zuerst entsteht R mit dem längeren Weg des roten Lichts, dann wird dieses R in die Formel der Quelle eingesetzt, die beide Wege für gleich lang nimmt. Was herauskommt, zeigt der Clip ohne Eichung."
           },
           "veins": {
             "title": "Die Venen pulsieren mit",
             "setting": "98 % in den Arterien, 73 % in den Venen, Anteil der Venen 40 %.",
             "reads": "0.98 − 0.25 · 0.4 = 0.88; R = 0.893; 110 − 25 · 0.893 = 87.7 %.",
-            "why": "Prüft, was der Clip zeigt, wenn nicht nur die Arterien pulsieren. Hergeleitet: Pulsieren zwei Sorten Blut, mischen sich ihre Anteile."
+            "why": "Prüft, was der Clip zeigt, wenn nicht nur die Arterien pulsieren. Hergeleitet: Pulsieren zwei Sorten Blut, mischen sich ihre Anteile.",
+            "step": "Schlagen zwei Sorten Blut mit, zählt für das Licht ihre Mischung: 0.6 · 98 % + 0.4 · 73 % = 88 %. Daraus folgt R und mit der Eichgeraden der Quelle die Anzeige."
           }
         },
         "siphon": {
@@ -34807,7 +34828,8 @@
             "title": "Zehn Schritte längs: noch 2.0956",
             "setting": "Langes Tal, Start 3.5 links vom Grund, Schrittweite 0.05, kein Schwung.",
             "reads": "Längs ist die Krümmung 1, also bleiben von jedem Abstand nach einem Schritt 95 %.",
-            "why": "Prüft den Weg Schritt für Schritt gegen das fertige Produkt. Abgeleitet aus dem Faktor 1 − ηλ der Quelle."
+            "why": "Prüft den Weg Schritt für Schritt gegen das fertige Produkt. Abgeleitet aus dem Faktor 1 − ηλ der Quelle.",
+            "step": "Die Quelle nennt den Faktor je Schritt, 1 − ηλ. Mit η = 0.05 und λ = 1 ist er 0.95; nach zehn Schritten bleibt 3.5 · 0.95¹⁰."
           }
         },
         "mobius": {
@@ -34883,7 +34905,8 @@
             "title": "Galileis enges Gesichtsfeld: 14.0′",
             "setting": "Galilei, 980 mm lang, 30-fach, Pupille 4 mm.",
             "reads": "So lang war Galileis stärkstes Fernrohr, und so stark vergrösserte es ungefähr. Ein Strahl durch die Mitte der vorderen Linse trifft die Pupille nur, wenn er fast gerade kommt.",
-            "why": "Prüft das Gesichtsfeld. Hergeleitet: Die Quelle sagt nur, dass es eng war. Die Breite der Pupille ist angenommen; der Mond misst 31′."
+            "why": "Prüft das Gesichtsfeld. Hergeleitet: Die Quelle sagt nur, dass es eng war. Die Breite der Pupille ist angenommen; der Mond misst 31′.",
+            "step": "Gerade noch trifft ein Strahl die Pupille, der auf 980 mm Länge um ihren halben Durchmesser abweicht: 2/980 = 7.0′. Nach beiden Seiten sind es 14.0′."
           }
         },
         "thermos": {

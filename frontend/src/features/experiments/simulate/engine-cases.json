@@ -1415370,246 +1415370,323 @@
    ]
   ]
  },
- "inputs": {
-  "foucault_times": [
-   0.0,
-   1.3,
-   3600.0,
-   86400.0
-  ],
-  "levitation_heights": [
-   0.0,
-   0.004,
-   0.02,
-   0.0436,
-   0.046,
-   0.0481,
-   0.07,
-   0.15
-  ],
-  "circuit_times": [
-   0.0,
-   0.05,
-   0.2429,
-   0.5,
-   1.0,
-   2.5,
-   7.0,
-   15.0
-  ],
-  "vessel": {
-   "levels": [
-    0.0,
-    0.05,
-    0.2,
-    0.35,
-    0.5,
-    0.9,
-    1.0
+ "heatpump": {
+  "constants": {
+   "ZERO_K": 273.15,
+   "PLACES": [
+    "house",
+    "fridge"
    ],
-   "times": [
-    0.0,
-    5.0,
-    19.99,
-    40.0,
-    68.0,
-    70.0
-   ],
-   "samples_per_s": 10
-  },
-  "plates": {
-   "times": [
-    0.0,
-    0.003,
-    0.02,
-    0.1,
-    0.5,
-    2.0,
-    9.0
-   ],
-   "depths": [
-    0.0,
-    0.0137,
-    0.2
-   ],
-   "points": [
+   "SHARE": 0.38,
+   "SHARE_LEAST": 0.3,
+   "APPROACH_K": 5.0,
+   "COLD_LEAST": -25.0,
+   "COLD_MOST": 20.0,
+   "WARM_LEAST": 25.0,
+   "WARM_MOST": 70.0,
+   "HEAT_KWH": 10.0,
+   "MEASURED": [
     [
-     0.0,
-     0.004
+     10.0,
+     35.0,
+     4.5
     ],
     [
-     0.02,
-     0.031
+     7.0,
+     35.0,
+     4.25
     ],
     [
-     -0.045,
-     0.0602
+     2.0,
+     35.0,
+     3.4
     ],
     [
-     0.0,
-     0.0085
+     -7.0,
+     35.0,
+     2.85
     ],
     [
-     0.049,
-     0.119
+     -15.0,
+     35.0,
+     2.3
+    ],
+    [
+     7.0,
+     45.0,
+     3.4
+    ],
+    [
+     7.0,
+     55.0,
+     2.8
+    ],
+    [
+     -7.0,
+     55.0,
+     2.0
     ]
    ],
-   "terms": 16
-  },
-  "bounce_times": [
-   0.0,
-   0.05,
-   0.2,
-   0.26,
-   0.5,
-   0.9,
-   1.7,
-   3.3,
-   6.0,
-   30.0
-  ],
-  "diver": {
-   "squeezes": [
-    0.0,
-    5000.0,
-    9000.0,
-    10883.5,
-    15000.0
-   ],
-   "depths": [
-    0.0,
-    0.07,
-    0.3,
-    1.2
+   "PROPANE_FROM_C": -30.0,
+   "PROPANE_STEP_C": 5.0,
+   "PROPANE_BAR": [
+    1.6783,
+    2.0343,
+    2.4452,
+    2.9162,
+    3.4528,
+    4.0604,
+    4.7446,
+    5.5112,
+    6.366,
+    7.3151,
+    8.3646,
+    9.5207,
+    10.79,
+    12.179,
+    13.694,
+    15.343,
+    17.133,
+    19.072,
+    21.167,
+    23.429,
+    25.868,
+    28.493
    ]
   },
-  "ship": {
-   "steps": 1000,
-   "angles_deg": [
-    -180.0,
-    -172.5,
-    -165.0,
-    -157.5,
-    -150.0,
-    -142.5,
-    -135.0,
-    -127.5,
-    -120.0,
-    -112.5,
-    -105.0,
-    -97.5,
-    -90.0,
-    -82.5,
-    -75.0,
-    -67.5,
-    -60.0,
-    -52.5,
-    -45.0,
-    -37.5,
+  "machines": [
+   {
+    "machine": {
+     "place": "house",
+     "cold_c": -7.0,
+     "warm_c": 35.0,
+     "share": 0.38
+    },
+    "figures": {
+     "lift_k": 42.0,
+     "limit": 7.336904761904761,
+     "cop": 2.7880238095238092,
+     "drawn_kwh": 1.7880238095238092,
+     "back_kwh": 2.7880238095238092,
+     "gain_kwh": 2.7880238095238092,
+     "electricity_kwh": 3.586769942867879,
+     "boils_c": -12.0,
+     "condenses_c": 40.0,
+     "low_bar": 3.2297346485952807,
+     "high_bar": 13.694,
+     "squeeze": 4.239976806130491
+    }
+   },
+   {
+    "machine": {
+     "place": "house",
+     "cold_c": -7.0,
+     "warm_c": 55.0,
+     "share": 0.38
+    },
+    "figures": {
+     "lift_k": 62.0,
+     "limit": 5.29274193548387,
+     "cop": 2.011241935483871,
+     "drawn_kwh": 1.0112419354838709,
+     "back_kwh": 2.011241935483871,
+     "gain_kwh": 2.011241935483871,
+     "electricity_kwh": 4.972052254665309,
+     "boils_c": -12.0,
+     "condenses_c": 60.0,
+     "low_bar": 3.2297346485952807,
+     "high_bar": 21.167,
+     "squeeze": 6.553789181785023
+    }
+   },
+   {
+    "machine": {
+     "place": "house",
+     "cold_c": 10.0,
+     "warm_c": 35.0,
+     "share": 0.38
+    },
+    "figures": {
+     "lift_k": 25.0,
+     "limit": 12.325999999999999,
+     "cop": 4.683879999999999,
+     "drawn_kwh": 3.6838799999999994,
+     "back_kwh": 4.683879999999999,
+     "gain_kwh": 4.683879999999999,
+     "electricity_kwh": 2.134982108849928,
+     "boils_c": 5.0,
+     "condenses_c": 40.0,
+     "low_bar": 5.5112,
+     "high_bar": 13.694,
+     "squeeze": 2.484758310349833
+    }
+   },
+   {
+    "machine": {
+     "place": "house",
+     "cold_c": -15.0,
+     "warm_c": 35.0,
+     "share": 0.38
+    },
+    "figures": {
+     "lift_k": 50.0,
+     "limit": 6.162999999999999,
+     "cop": 2.3419399999999997,
+     "drawn_kwh": 1.3419399999999997,
+     "back_kwh": 2.3419399999999997,
+     "gain_kwh": 2.3419399999999997,
+     "electricity_kwh": 4.269964217699856,
+     "boils_c": -20.0,
+     "condenses_c": 40.0,
+     "low_bar": 2.4452,
+     "high_bar": 13.694,
+     "squeeze": 5.600359888761656
+    }
+   },
+   {
+    "machine": {
+     "place": "house",
+     "cold_c": 3.3,
+     "warm_c": 41.7,
+     "share": 0.5
+    },
+    "figures": {
+     "lift_k": 38.400000000000006,
+     "limit": 8.199218749999998,
+     "cop": 4.099609374999999,
+     "drawn_kwh": 3.099609374999999,
+     "back_kwh": 4.099609374999999,
+     "gain_kwh": 4.099609374999999,
+     "electricity_kwh": 2.439256788947118,
+     "boils_c": -1.7000000000000002,
+     "condenses_c": 46.7,
+     "low_bar": 4.502820967407946,
+     "high_bar": 15.93574084647404,
+     "squeeze": 3.539057173673833
+    }
+   },
+   {
+    "machine": {
+     "place": "fridge",
+     "cold_c": 4.0,
+     "warm_c": 35.0,
+     "share": 0.38
+    },
+    "figures": {
+     "lift_k": 31.0,
+     "limit": 9.94032258064516,
+     "cop": 3.777322580645161,
+     "drawn_kwh": 2.777322580645161,
+     "back_kwh": 2.777322580645161,
+     "gain_kwh": 1.0,
+     "electricity_kwh": 2.6473778149739107,
+     "boils_c": -1.0,
+     "condenses_c": 40.0,
+     "low_bar": 4.601212085908038,
+     "high_bar": 13.694,
+     "squeeze": 2.976172309453004
+    }
+   },
+   {
+    "machine": {
+     "place": "fridge",
+     "cold_c": -18.0,
+     "warm_c": 35.0,
+     "share": 1.0
+    },
+    "figures": {
+     "lift_k": 53.0,
+     "limit": 5.814150943396226,
+     "cop": 5.814150943396226,
+     "drawn_kwh": 4.814150943396226,
+     "back_kwh": 4.814150943396226,
+     "gain_kwh": 1.0,
+     "electricity_kwh": 1.719941586889502,
+     "boils_c": -23.0,
+     "condenses_c": 40.0,
+     "low_bar": 2.1915835975848874,
+     "high_bar": 13.694,
+     "squeeze": 6.248449758015488
+    }
+   },
+   {
+    "machine": {
+     "place": "house",
+     "cold_c": -25.0,
+     "warm_c": 70.0,
+     "share": 0.3
+    },
+    "figures": {
+     "lift_k": 95.0,
+     "limit": 3.6121052631578947,
+     "cop": 1.0836315789473683,
+     "drawn_kwh": 0.08363157894736828,
+     "back_kwh": 1.0836315789473683,
+     "gain_kwh": 1.0836315789473683,
+     "electricity_kwh": 9.228228665792415,
+     "boils_c": -30.0,
+     "condenses_c": 75.0,
+     "low_bar": 1.6783,
+     "high_bar": 28.493,
+     "squeeze": 16.977298456771734
+    }
+   },
+   {
+    "machine": {
+     "place": "house",
+     "cold_c": 20.0,
+     "warm_c": 25.0,
+     "share": 1.0
+    },
+    "figures": {
+     "lift_k": 5.0,
+     "limit": 59.629999999999995,
+     "cop": 59.629999999999995,
+     "drawn_kwh": 58.629999999999995,
+     "back_kwh": 59.629999999999995,
+     "gain_kwh": 59.629999999999995,
+     "electricity_kwh": 0.1677008217340265,
+     "boils_c": 15.0,
+     "condenses_c": 30.0,
+     "low_bar": 7.3151,
+     "high_bar": 10.79,
+     "squeeze": 1.4750311000533143
+    }
+   }
+  ],
+  "pressures": [
+   [
     -30.0,
-    -22.5,
-    -15.0,
-    -7.5,
+    1.6783
+   ],
+   [
+    -29.9,
+    1.6849001200925666
+   ],
+   [
+    -12.0,
+    3.2297346485952807
+   ],
+   [
     0.0,
-    7.5,
-    15.0,
-    22.5,
-    30.0,
-    37.5,
-    45.0,
-    52.5,
-    60.0,
-    67.5,
+    4.7446
+   ],
+   [
+    17.5,
+    7.8267800744286955
+   ],
+   [
+    43.0,
+    14.667149891938433
+   ],
+   [
+    74.9,
+    28.438749152717826
+   ],
+   [
     75.0,
-    82.5,
-    90.0,
-    97.5,
-    105.0,
-    112.5,
-    120.0,
-    127.5,
-    135.0,
-    142.5,
-    150.0,
-    157.5,
-    165.0,
-    172.5,
-    180.0
+    28.493
    ]
-  },
-  "colour_wavelengths": [
-   380.0,
-   437.0,
-   442.0,
-   501.1,
-   555.0,
-   568.8,
-   599.8,
-   700.0,
-   780.0
-  ],
-  "rainbow": {
-   "impacts": [
-    0.0,
-    0.2,
-    0.5,
-    0.75,
-    0.9,
-    0.99
-   ],
-   "wavelengths": [
-    400.0,
-    589.3,
-    700.0
-   ]
-  },
-  "slits_nm": [
-   405.0,
-   532.0,
-   650.0
-  ],
-  "jet": {
-   "along": [
-    0.0,
-    0.25,
-    0.5,
-    1.0
-   ],
-   "cosines": [
-    1.0,
-    0.9,
-    0.7,
-    0.66,
-    0.5,
-    0.2,
-    0.0
-   ]
-  },
-  "beats_times": {
-   "span_s": 5.0,
-   "steps": 20000
-  },
-  "chladni": {
-   "points": [
-    -1.0,
-    -0.6,
-    0.0,
-    0.35,
-    1.0
-   ],
-   "tones_hz": [
-    101.0,
-    102.4,
-    180.0,
-    517.0
-   ]
-  },
-  "kapitza_angles": [
-   0.0,
-   45.0,
-   90.0,
-   135.0,
-   180.0
   ]
  },
  "muscle": {
@@ -1416157,548 +1416234,572 @@
    }
   ]
  },
- "telescope": {
+ "sewing": {
   "constants": {
-   "MOON_KM": 3474.0,
-   "MOON_AWAY_KM": 384400.0,
-   "LIGHT_M": 5.5e-07,
-   "AIRY": 1.22,
-   "EYE_ARCMIN": 1.0,
-   "FIELD_DEG": 50.0,
-   "EVEN": 1e-09,
-   "MOST_PER_MM": 2.0,
-   "KINDS": [
-    "kepler",
-    "galilei"
+   "HOOK_TURNS": 2,
+   "CATCH": 0.5555555555555556,
+   "TIGHTEN": 0.09722222222222222,
+   "FEED": 0.06944444444444445,
+   "HOLE": 1.7,
+   "BLOCKED": 0.47,
+   "DRAWN": 114.3,
+   "REACH": 0.5,
+   "STITCH": [
+    1.0,
+    5.0
    ],
-   "OBJECTIVES_MM": [
-    200.0,
-    1200.0
+   "CLOTH": [
+    0.2,
+    6.0
    ],
-   "EYEPIECES_MM": [
-    5.0,
-    50.0
+   "PULL": [
+    0.25,
+    1.75
    ],
-   "APERTURES_MM": [
+   "RATE": [
+    100.0,
+    6000.0
+   ],
+   "BOBBIN": [
     10.0,
     100.0
    ],
-   "PUPILS_MM": [
-    2.5,
-    8.0
-   ]
+   "MOST_TURNS": 100000.0
   },
-  "telescopes": [
+  "seams": [
    {
-    "telescope": {
-     "kind": "kepler",
-     "objective_mm": 1000.0,
-     "eyepiece_mm": 25.0,
-     "aperture_mm": 60.0,
-     "pupil_mm": 4.0
+    "seam": {
+     "stitch": 2.5,
+     "cloth": 1.0,
+     "pull": 1.0,
+     "rate": 1000.0,
+     "bobbin": 50.0,
+     "loose": true
     },
     "figures": {
-     "magnification": -40.0,
-     "length_mm": 1025.0,
-     "picture_mm": 9.037460978147763,
-     "moon_seen_deg": 20.71233486248158,
-     "field_deg": 1.25,
-     "field_seen_deg": 50.0,
-     "exit_pupil_mm": 1.5,
-     "light": 225.0,
-     "brightness": 0.140625,
-     "lens_arcsec": 2.3067280831966945,
-     "finest_arcsec": 2.3067280831966945,
-     "finest_km": 4.298873333333334,
-     "fit_power": 26.010868137024282,
-     "most_power": 120.0,
-     "state": "lens"
-    },
-    "rays": [
-     {
-      "height": 0.0,
-      "angle": 0.004,
-      "ray": {
-       "first_mm": 0.0,
-       "slope": 0.004,
-       "second_mm": 4.1,
-       "leaving": -0.15999999999999998
-      }
-     },
-     {
-      "height": 25.0,
-      "angle": 0.0,
-      "ray": {
-       "first_mm": 25.0,
-       "slope": -0.025,
-       "second_mm": -0.625,
-       "leaving": 0.0
-      }
-     },
-     {
-      "height": -25.0,
-      "angle": -0.004,
-      "ray": {
-       "first_mm": -25.0,
-       "slope": 0.021,
-       "second_mm": -3.474999999999998,
-       "leaving": 0.1599999999999999
-      }
-     }
-    ]
+     "depth": 0.5,
+     "needle_thread": 3.5,
+     "bobbin_thread": 3.5,
+     "ratio": 2.8,
+     "passes": 32.65714285714286,
+     "seam": 35.714285714285715,
+     "stitches": 14285.714285714286,
+     "hook_turn": 30.0,
+     "eye_speed": 3.81
+    }
    },
    {
-    "telescope": {
-     "kind": "galilei",
-     "objective_mm": 1000.0,
-     "eyepiece_mm": 25.0,
-     "aperture_mm": 60.0,
-     "pupil_mm": 4.0
+    "seam": {
+     "stitch": 1.0,
+     "cloth": 6.0,
+     "pull": 1.75,
+     "rate": 6000.0,
+     "bobbin": 10.0,
+     "loose": true
     },
     "figures": {
-     "magnification": 40.0,
-     "length_mm": 975.0,
-     "picture_mm": 9.037460978147763,
-     "moon_seen_deg": 20.71233486248158,
-     "field_deg": 0.2350596082587993,
-     "field_seen_deg": 9.402384330351971,
-     "exit_pupil_mm": 1.5,
-     "light": 225.0,
-     "brightness": 0.140625,
-     "lens_arcsec": 2.3067280831966945,
-     "finest_arcsec": 2.3067280831966945,
-     "finest_km": 4.298873333333334,
-     "fit_power": 26.010868137024282,
-     "most_power": 120.0,
-     "state": "lens"
-    },
-    "rays": [
-     {
-      "height": 0.0,
-      "angle": 0.004,
-      "ray": {
-       "first_mm": 0.0,
-       "slope": 0.004,
-       "second_mm": 3.9,
-       "leaving": 0.16
-      }
-     },
-     {
-      "height": 25.0,
-      "angle": 0.0,
-      "ray": {
-       "first_mm": 25.0,
-       "slope": -0.025,
-       "second_mm": 0.625,
-       "leaving": 0.0
-      }
-     },
-     {
-      "height": -25.0,
-      "angle": -0.004,
-      "ray": {
-       "first_mm": -25.0,
-       "slope": 0.021,
-       "second_mm": -4.524999999999999,
-       "leaving": -0.15999999999999995
-      }
-     }
-    ]
+     "depth": 0.0,
+     "needle_thread": 1.0,
+     "bobbin_thread": 13.0,
+     "ratio": 14.0,
+     "passes": 114.3,
+     "seam": 0.7692307692307693,
+     "stitches": 769.2307692307693,
+     "hook_turn": 5.0,
+     "eye_speed": 22.86
+    }
    },
    {
-    "telescope": {
-     "kind": "kepler",
-     "objective_mm": 1000.0,
-     "eyepiece_mm": 5.0,
-     "aperture_mm": 60.0,
-     "pupil_mm": 4.0
+    "seam": {
+     "stitch": 5.0,
+     "cloth": 0.2,
+     "pull": 0.25,
+     "rate": 100.0,
+     "bobbin": 100.0,
+     "loose": true
     },
     "figures": {
-     "magnification": -200.0,
-     "length_mm": 1005.0,
-     "picture_mm": 9.037460978147763,
-     "moon_seen_deg": 103.5616743124079,
-     "field_deg": 0.25,
-     "field_seen_deg": 50.0,
-     "exit_pupil_mm": 0.3,
-     "light": 225.0,
-     "brightness": 0.005625,
-     "lens_arcsec": 2.3067280831966945,
-     "finest_arcsec": 2.3067280831966945,
-     "finest_km": 4.298873333333334,
-     "fit_power": 26.010868137024282,
-     "most_power": 120.0,
-     "state": "empty"
-    },
-    "rays": [
-     {
-      "height": 0.0,
-      "angle": 0.004,
-      "ray": {
-       "first_mm": 0.0,
-       "slope": 0.004,
-       "second_mm": 4.0200000000000005,
-       "leaving": -0.8
-      }
-     },
-     {
-      "height": 25.0,
-      "angle": 0.0,
-      "ray": {
-       "first_mm": 25.0,
-       "slope": -0.025,
-       "second_mm": -0.125,
-       "leaving": 0.0
-      }
-     },
-     {
-      "height": -25.0,
-      "angle": -0.004,
-      "ray": {
-       "first_mm": -25.0,
-       "slope": 0.021,
-       "second_mm": -3.8949999999999996,
-       "leaving": 0.7999999999999999
-      }
-     }
-    ]
+     "depth": 0.2,
+     "needle_thread": 5.4,
+     "bobbin_thread": 5.0,
+     "ratio": 2.08,
+     "passes": 21.166666666666664,
+     "seam": 100.0,
+     "stitches": 20000.0,
+     "hook_turn": 300.0,
+     "eye_speed": 0.381
+    }
    },
    {
-    "telescope": {
-     "kind": "kepler",
-     "objective_mm": 1000.0,
-     "eyepiece_mm": 37.735849056603776,
-     "aperture_mm": 60.0,
-     "pupil_mm": 4.0
+    "seam": {
+     "stitch": 1.5875,
+     "cloth": 0.5,
+     "pull": 0.8,
+     "rate": 1000.0,
+     "bobbin": 50.0,
+     "loose": false
     },
     "figures": {
-     "magnification": -26.5,
-     "length_mm": 1037.7358490566037,
-     "picture_mm": 9.037460978147763,
-     "moon_seen_deg": 13.721921846394046,
-     "field_deg": 1.8867924528301887,
-     "field_seen_deg": 50.0,
-     "exit_pupil_mm": 2.2641509433962264,
-     "light": 225.0,
-     "brightness": 0.32039871840512635,
-     "lens_arcsec": 2.3067280831966945,
-     "finest_arcsec": 2.3067280831966945,
-     "finest_km": 4.298873333333334,
-     "fit_power": 26.010868137024282,
-     "most_power": 120.0,
-     "state": "lens"
-    },
-    "rays": [
-     {
-      "height": 0.0,
-      "angle": 0.004,
-      "ray": {
-       "first_mm": 0.0,
-       "slope": 0.004,
-       "second_mm": 4.150943396226415,
-       "leaving": -0.10599999999999998
-      }
-     },
-     {
-      "height": 25.0,
-      "angle": 0.0,
-      "ray": {
-       "first_mm": 25.0,
-       "slope": -0.025,
-       "second_mm": -0.9433962264150928,
-       "leaving": -4.5102810375396984e-17
-      }
-     },
-     {
-      "height": -25.0,
-      "angle": -0.004,
-      "ray": {
-       "first_mm": -25.0,
-       "slope": 0.021,
-       "second_mm": -3.2075471698113205,
-       "leaving": 0.106
-      }
-     }
-    ]
-   },
-   {
-    "telescope": {
-     "kind": "kepler",
-     "objective_mm": 1000.0,
-     "eyepiece_mm": 25.0,
-     "aperture_mm": 100.0,
-     "pupil_mm": 7.0
-    },
-    "figures": {
-     "magnification": -40.0,
-     "length_mm": 1025.0,
-     "picture_mm": 9.037460978147763,
-     "moon_seen_deg": 20.71233486248158,
-     "field_deg": 1.25,
-     "field_seen_deg": 50.0,
-     "exit_pupil_mm": 2.5,
-     "light": 204.08163265306123,
-     "brightness": 0.12755102040816327,
-     "lens_arcsec": 1.3840368499180167,
-     "finest_arcsec": 1.5,
-     "finest_km": 2.795435685277585,
-     "fit_power": 43.351446895040475,
-     "most_power": 200.0,
-     "state": "eye"
-    },
-    "rays": [
-     {
-      "height": 0.0,
-      "angle": 0.004,
-      "ray": {
-       "first_mm": 0.0,
-       "slope": 0.004,
-       "second_mm": 4.1,
-       "leaving": -0.15999999999999998
-      }
-     },
-     {
-      "height": 25.0,
-      "angle": 0.0,
-      "ray": {
-       "first_mm": 25.0,
-       "slope": -0.025,
-       "second_mm": -0.625,
-       "leaving": 0.0
-      }
-     },
-     {
-      "height": -25.0,
-      "angle": -0.004,
-      "ray": {
-       "first_mm": -25.0,
-       "slope": 0.021,
-       "second_mm": -3.474999999999998,
-       "leaving": 0.1599999999999999
-      }
-     }
-    ]
-   },
-   {
-    "telescope": {
-     "kind": "kepler",
-     "objective_mm": 200.0,
-     "eyepiece_mm": 50.0,
-     "aperture_mm": 100.0,
-     "pupil_mm": 2.5
-    },
-    "figures": {
-     "magnification": -4.0,
-     "length_mm": 250.0,
-     "picture_mm": 1.8074921956295527,
-     "moon_seen_deg": 2.071233486248158,
-     "field_deg": 12.5,
-     "field_seen_deg": 50.0,
-     "exit_pupil_mm": 25.0,
-     "light": 16.0,
-     "brightness": 1.0,
-     "lens_arcsec": 1.3840368499180167,
-     "finest_arcsec": 15.0,
-     "finest_km": 27.954356852775845,
-     "fit_power": 43.351446895040475,
-     "most_power": 200.0,
-     "state": "wasted"
-    },
-    "rays": [
-     {
-      "height": 0.0,
-      "angle": 0.004,
-      "ray": {
-       "first_mm": 0.0,
-       "slope": 0.004,
-       "second_mm": 1.0,
-       "leaving": -0.016
-      }
-     },
-     {
-      "height": 25.0,
-      "angle": 0.0,
-      "ray": {
-       "first_mm": 25.0,
-       "slope": -0.125,
-       "second_mm": -6.25,
-       "leaving": 0.0
-      }
-     },
-     {
-      "height": -25.0,
-      "angle": -0.004,
-      "ray": {
-       "first_mm": -25.0,
-       "slope": 0.121,
-       "second_mm": 5.25,
-       "leaving": 0.016
-      }
-     }
-    ]
-   },
-   {
-    "telescope": {
-     "kind": "galilei",
-     "objective_mm": 200.0,
-     "eyepiece_mm": 50.0,
-     "aperture_mm": 100.0,
-     "pupil_mm": 4.0
-    },
-    "figures": {
-     "magnification": 4.0,
-     "length_mm": 150.0,
-     "picture_mm": 1.8074921956295527,
-     "moon_seen_deg": 2.071233486248158,
-     "field_deg": 9.54929658551372,
-     "field_seen_deg": 38.19718634205488,
-     "exit_pupil_mm": 25.0,
-     "light": 16.0,
-     "brightness": 1.0,
-     "lens_arcsec": 1.3840368499180167,
-     "finest_arcsec": 15.0,
-     "finest_km": 27.954356852775845,
-     "fit_power": 43.351446895040475,
-     "most_power": 200.0,
-     "state": "wasted"
-    },
-    "rays": [
-     {
-      "height": 0.0,
-      "angle": 0.004,
-      "ray": {
-       "first_mm": 0.0,
-       "slope": 0.004,
-       "second_mm": 0.6,
-       "leaving": 0.016
-      }
-     },
-     {
-      "height": 25.0,
-      "angle": 0.0,
-      "ray": {
-       "first_mm": 25.0,
-       "slope": -0.125,
-       "second_mm": 6.25,
-       "leaving": 0.0
-      }
-     },
-     {
-      "height": -25.0,
-      "angle": -0.004,
-      "ray": {
-       "first_mm": -25.0,
-       "slope": 0.121,
-       "second_mm": -6.850000000000001,
-       "leaving": -0.016000000000000042
-      }
-     }
-    ]
-   },
-   {
-    "telescope": {
-     "kind": "galilei",
-     "objective_mm": 1200.0,
-     "eyepiece_mm": 5.0,
-     "aperture_mm": 10.0,
-     "pupil_mm": 8.0
-    },
-    "figures": {
-     "magnification": 240.0,
-     "length_mm": 1195.0,
-     "picture_mm": 10.844953173777315,
-     "moon_seen_deg": 124.27400917488949,
-     "field_deg": 0.20833333333333334,
-     "field_seen_deg": 50.0,
-     "exit_pupil_mm": 0.041666666666666664,
-     "light": 1.5625,
-     "brightness": 2.712673611111111e-05,
-     "lens_arcsec": 13.840368499180167,
-     "finest_arcsec": 13.840368499180167,
-     "finest_km": 25.79324,
-     "fit_power": 4.335144689504047,
-     "most_power": 20.0,
-     "state": "empty"
-    },
-    "rays": [
-     {
-      "height": 0.0,
-      "angle": 0.004,
-      "ray": {
-       "first_mm": 0.0,
-       "slope": 0.004,
-       "second_mm": 4.78,
-       "leaving": 0.9600000000000001
-      }
-     },
-     {
-      "height": 25.0,
-      "angle": 0.0,
-      "ray": {
-       "first_mm": 25.0,
-       "slope": -0.020833333333333332,
-       "second_mm": 0.10416666666666785,
-       "leaving": 2.393918396847994e-16
-      }
-     },
-     {
-      "height": -25.0,
-      "angle": -0.004,
-      "ray": {
-       "first_mm": -25.0,
-       "slope": 0.016833333333333332,
-       "second_mm": -4.884166666666669,
-       "leaving": -0.9600000000000004
-      }
-     }
-    ]
+     "depth": 0.35,
+     "needle_thread": 2.2874999999999996,
+     "bobbin_thread": 1.8875,
+     "ratio": 2.62992125984252,
+     "passes": 49.9672131147541,
+     "seam": 42.05298013245033,
+     "stitches": 26490.066225165563,
+     "hook_turn": 30.0,
+     "eye_speed": 3.81
+    }
    }
   ],
-  "finest": [
+  "moments": [
    {
-    "aperture": 30.0,
-    "power": 1.0,
-    "km": 111.81742741110338
+    "turns": 0.0,
+    "loose": true,
+    "moment": {
+     "needle": 1.0,
+     "hook": 0.8888888888888888,
+     "holds": false,
+     "out": 0.0,
+     "through": 0.0,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
    },
    {
-    "aperture": 30.0,
-    "power": 20.0,
-    "km": 8.597746666666668
+    "turns": 0.3,
+    "loose": true,
+    "moment": {
+     "needle": 0.34549150281252633,
+     "hook": 0.48888888888888893,
+     "holds": false,
+     "out": 0.0,
+     "through": 0.0,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
    },
    {
-    "aperture": 30.0,
-    "power": 240.0,
-    "km": 8.597746666666668
+    "turns": 0.56,
+    "loose": true,
+    "moment": {
+     "needle": 0.03511175705587438,
+     "hook": 0.008888888888888946,
+     "holds": true,
+     "out": 0.0018882641483174978,
+     "through": 0.0,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
    },
    {
-    "aperture": 60.0,
-    "power": 1.0,
-    "km": 111.81742741110338
+    "turns": 0.61,
+    "loose": true,
+    "moment": {
+     "needle": 0.11474337861210537,
+     "hook": 0.10888888888888881,
+     "holds": true,
+     "out": 0.210176030013287,
+     "through": 0.0,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
    },
    {
-    "aperture": 60.0,
-    "power": 20.0,
-    "km": 5.59087137055517
+    "turns": 0.7,
+    "loose": true,
+    "moment": {
+     "needle": 0.3454915028125262,
+     "hook": 0.28888888888888875,
+     "holds": true,
+     "out": 0.7354186341037806,
+     "through": 0.06803601653029395,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
    },
    {
-    "aperture": 60.0,
-    "power": 240.0,
-    "km": 4.298873333333334
+    "turns": 0.79,
+    "loose": true,
+    "moment": {
+     "needle": 0.6243449435824274,
+     "hook": 0.4688888888888889,
+     "holds": true,
+     "out": 0.9939910275172273,
+     "through": 0.4219931789102634,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
    },
    {
-    "aperture": 100.0,
-    "power": 1.0,
-    "km": 111.81742741110338
+    "turns": 0.86,
+    "loose": true,
+    "moment": {
+     "needle": 0.8187119948743447,
+     "hook": 0.6088888888888888,
+     "holds": true,
+     "out": 0.927185505476222,
+     "through": 0.7596619596236204,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
    },
    {
-    "aperture": 100.0,
-    "power": 20.0,
-    "km": 5.59087137055517
+    "turns": 0.95,
+    "loose": true,
+    "moment": {
+     "needle": 0.9755282581475768,
+     "hook": 0.7888888888888888,
+     "holds": true,
+     "out": 0.5257090776852112,
+     "through": 0.9916487506502496,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
    },
    {
-    "aperture": 100.0,
-    "power": 240.0,
-    "km": 2.579324
+    "turns": 1.05,
+    "loose": true,
+    "moment": {
+     "needle": 0.9755282581475768,
+     "hook": 0.9888888888888889,
+     "holds": true,
+     "out": 0.002945544353727958,
+     "through": 1.0,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
+   },
+   {
+    "turns": 1.06,
+    "loose": true,
+    "moment": {
+     "needle": 0.9648882429441257,
+     "hook": 0.008888888888888946,
+     "holds": false,
+     "out": 0.0,
+     "through": 1.0,
+     "tight": 0.045714285714286006,
+     "passed": 1,
+     "fed": 0.0
+    }
+   },
+   {
+    "turns": 1.1,
+    "loose": true,
+    "moment": {
+     "needle": 0.9045084971874735,
+     "hook": 0.08888888888888902,
+     "holds": false,
+     "out": 0.0,
+     "through": 1.0,
+     "tight": 0.4571428571428578,
+     "passed": 1,
+     "fed": 0.0
+    }
+   },
+   {
+    "turns": 1.17,
+    "loose": true,
+    "moment": {
+     "needle": 0.740876837050858,
+     "hook": 0.2288888888888887,
+     "holds": false,
+     "out": 0.0,
+     "through": 1.0,
+     "tight": 1.0,
+     "passed": 1,
+     "fed": 0.24799999999999858
+    }
+   },
+   {
+    "turns": 1.2,
+    "loose": true,
+    "moment": {
+     "needle": 0.6545084971874738,
+     "hook": 0.28888888888888875,
+     "holds": false,
+     "out": 0.0,
+     "through": 1.0,
+     "tight": 1.0,
+     "passed": 1,
+     "fed": 0.6799999999999989
+    }
+   },
+   {
+    "turns": 1.4,
+    "loose": true,
+    "moment": {
+     "needle": 0.09549150281252639,
+     "hook": 0.6888888888888887,
+     "holds": false,
+     "out": 0.0,
+     "through": 1.0,
+     "tight": 1.0,
+     "passed": 1,
+     "fed": 1.0
+    }
+   },
+   {
+    "turns": 8.3,
+    "loose": true,
+    "moment": {
+     "needle": 0.34549150281252555,
+     "hook": 0.4888888888888907,
+     "holds": false,
+     "out": 0.0,
+     "through": 1.0,
+     "tight": 1.0,
+     "passed": 8,
+     "fed": 8.0
+    }
+   },
+   {
+    "turns": 9.0,
+    "loose": true,
+    "moment": {
+     "needle": 1.0,
+     "hook": 0.8888888888888893,
+     "holds": true,
+     "out": 0.21688819298770667,
+     "through": 1.0,
+     "tight": 0.0,
+     "passed": 8,
+     "fed": 8.0
+    }
+   },
+   {
+    "turns": 0.0,
+    "loose": false,
+    "moment": {
+     "needle": 1.0,
+     "hook": 0.8888888888888888,
+     "holds": false,
+     "out": 0.0,
+     "through": 0.0,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
+   },
+   {
+    "turns": 0.3,
+    "loose": false,
+    "moment": {
+     "needle": 0.34549150281252633,
+     "hook": 0.48888888888888893,
+     "holds": false,
+     "out": 0.0,
+     "through": 0.0,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
+   },
+   {
+    "turns": 0.56,
+    "loose": false,
+    "moment": {
+     "needle": 0.03511175705587438,
+     "hook": 0.008888888888888946,
+     "holds": true,
+     "out": 0.0018882641483174978,
+     "through": 0.0,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
+   },
+   {
+    "turns": 0.61,
+    "loose": false,
+    "moment": {
+     "needle": 0.11474337861210537,
+     "hook": 0.10888888888888881,
+     "holds": true,
+     "out": 0.210176030013287,
+     "through": 0.0,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
+   },
+   {
+    "turns": 0.7,
+    "loose": false,
+    "moment": {
+     "needle": 0.3454915028125262,
+     "hook": 0.28888888888888875,
+     "holds": true,
+     "out": 0.7354186341037806,
+     "through": 0.06803601653029395,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
+   },
+   {
+    "turns": 0.79,
+    "loose": false,
+    "moment": {
+     "needle": 0.6243449435824274,
+     "hook": 0.4688888888888889,
+     "holds": true,
+     "out": 0.9939910275172273,
+     "through": 0.4219931789102634,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
+   },
+   {
+    "turns": 0.86,
+    "loose": false,
+    "moment": {
+     "needle": 0.6260346791215567,
+     "hook": 0.47,
+     "holds": true,
+     "out": 0.9944121998551582,
+     "through": 0.42475569715472367,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
+   },
+   {
+    "turns": 0.95,
+    "loose": false,
+    "moment": {
+     "needle": 0.6260346791215567,
+     "hook": 0.47,
+     "holds": true,
+     "out": 0.9944121998551582,
+     "through": 0.42475569715472367,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
+   },
+   {
+    "turns": 1.05,
+    "loose": false,
+    "moment": {
+     "needle": 0.6260346791215567,
+     "hook": 0.47,
+     "holds": true,
+     "out": 0.9944121998551582,
+     "through": 0.42475569715472367,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
+   },
+   {
+    "turns": 1.06,
+    "loose": false,
+    "moment": {
+     "needle": 0.6260346791215567,
+     "hook": 0.47,
+     "holds": true,
+     "out": 0.9944121998551582,
+     "through": 0.42475569715472367,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
+   },
+   {
+    "turns": 1.1,
+    "loose": false,
+    "moment": {
+     "needle": 0.6260346791215567,
+     "hook": 0.47,
+     "holds": true,
+     "out": 0.9944121998551582,
+     "through": 0.42475569715472367,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
+   },
+   {
+    "turns": 1.17,
+    "loose": false,
+    "moment": {
+     "needle": 0.6260346791215567,
+     "hook": 0.47,
+     "holds": true,
+     "out": 0.9944121998551582,
+     "through": 0.42475569715472367,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
+   },
+   {
+    "turns": 1.2,
+    "loose": false,
+    "moment": {
+     "needle": 0.6260346791215567,
+     "hook": 0.47,
+     "holds": true,
+     "out": 0.9944121998551582,
+     "through": 0.42475569715472367,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
+   },
+   {
+    "turns": 1.4,
+    "loose": false,
+    "moment": {
+     "needle": 0.6260346791215567,
+     "hook": 0.47,
+     "holds": true,
+     "out": 0.9944121998551582,
+     "through": 0.42475569715472367,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
+   },
+   {
+    "turns": 8.3,
+    "loose": false,
+    "moment": {
+     "needle": 0.6260346791215567,
+     "hook": 0.47,
+     "holds": true,
+     "out": 0.9944121998551582,
+     "through": 0.42475569715472367,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
+   },
+   {
+    "turns": 9.0,
+    "loose": false,
+    "moment": {
+     "needle": 0.6260346791215567,
+     "hook": 0.47,
+     "holds": true,
+     "out": 0.9944121998551582,
+     "through": 0.42475569715472367,
+     "tight": 0.0,
+     "passed": 0,
+     "fed": 0.0
+    }
    }
   ]
  },
@@ -1417463,892 +1417564,791 @@
    }
   ]
  },
- "heatpump": {
+ "telescope": {
   "constants": {
-   "ZERO_K": 273.15,
-   "PLACES": [
-    "house",
-    "fridge"
+   "MOON_KM": 3474.0,
+   "MOON_AWAY_KM": 384400.0,
+   "LIGHT_M": 5.5e-07,
+   "AIRY": 1.22,
+   "EYE_ARCMIN": 1.0,
+   "FIELD_DEG": 50.0,
+   "EVEN": 1e-09,
+   "MOST_PER_MM": 2.0,
+   "KINDS": [
+    "kepler",
+    "galilei"
    ],
-   "SHARE": 0.38,
-   "SHARE_LEAST": 0.3,
-   "APPROACH_K": 5.0,
-   "COLD_LEAST": -25.0,
-   "COLD_MOST": 20.0,
-   "WARM_LEAST": 25.0,
-   "WARM_MOST": 70.0,
-   "HEAT_KWH": 10.0,
-   "MEASURED": [
-    [
-     10.0,
-     35.0,
-     4.5
-    ],
-    [
-     7.0,
-     35.0,
-     4.25
-    ],
-    [
-     2.0,
-     35.0,
-     3.4
-    ],
-    [
-     -7.0,
-     35.0,
-     2.85
-    ],
-    [
-     -15.0,
-     35.0,
-     2.3
-    ],
-    [
-     7.0,
-     45.0,
-     3.4
-    ],
-    [
-     7.0,
-     55.0,
-     2.8
-    ],
-    [
-     -7.0,
-     55.0,
-     2.0
-    ]
+   "OBJECTIVES_MM": [
+    200.0,
+    1200.0
    ],
-   "PROPANE_FROM_C": -30.0,
-   "PROPANE_STEP_C": 5.0,
-   "PROPANE_BAR": [
-    1.6783,
-    2.0343,
-    2.4452,
-    2.9162,
-    3.4528,
-    4.0604,
-    4.7446,
-    5.5112,
-    6.366,
-    7.3151,
-    8.3646,
-    9.5207,
-    10.79,
-    12.179,
-    13.694,
-    15.343,
-    17.133,
-    19.072,
-    21.167,
-    23.429,
-    25.868,
-    28.493
-   ]
-  },
-  "machines": [
-   {
-    "machine": {
-     "place": "house",
-     "cold_c": -7.0,
-     "warm_c": 35.0,
-     "share": 0.38
-    },
-    "figures": {
-     "lift_k": 42.0,
-     "limit": 7.336904761904761,
-     "cop": 2.7880238095238092,
-     "drawn_kwh": 1.7880238095238092,
-     "back_kwh": 2.7880238095238092,
-     "gain_kwh": 2.7880238095238092,
-     "electricity_kwh": 3.586769942867879,
-     "boils_c": -12.0,
-     "condenses_c": 40.0,
-     "low_bar": 3.2297346485952807,
-     "high_bar": 13.694,
-     "squeeze": 4.239976806130491
-    }
-   },
-   {
-    "machine": {
-     "place": "house",
-     "cold_c": -7.0,
-     "warm_c": 55.0,
-     "share": 0.38
-    },
-    "figures": {
-     "lift_k": 62.0,
-     "limit": 5.29274193548387,
-     "cop": 2.011241935483871,
-     "drawn_kwh": 1.0112419354838709,
-     "back_kwh": 2.011241935483871,
-     "gain_kwh": 2.011241935483871,
-     "electricity_kwh": 4.972052254665309,
-     "boils_c": -12.0,
-     "condenses_c": 60.0,
-     "low_bar": 3.2297346485952807,
-     "high_bar": 21.167,
-     "squeeze": 6.553789181785023
-    }
-   },
-   {
-    "machine": {
-     "place": "house",
-     "cold_c": 10.0,
-     "warm_c": 35.0,
-     "share": 0.38
-    },
-    "figures": {
-     "lift_k": 25.0,
-     "limit": 12.325999999999999,
-     "cop": 4.683879999999999,
-     "drawn_kwh": 3.6838799999999994,
-     "back_kwh": 4.683879999999999,
-     "gain_kwh": 4.683879999999999,
-     "electricity_kwh": 2.134982108849928,
-     "boils_c": 5.0,
-     "condenses_c": 40.0,
-     "low_bar": 5.5112,
-     "high_bar": 13.694,
-     "squeeze": 2.484758310349833
-    }
-   },
-   {
-    "machine": {
-     "place": "house",
-     "cold_c": -15.0,
-     "warm_c": 35.0,
-     "share": 0.38
-    },
-    "figures": {
-     "lift_k": 50.0,
-     "limit": 6.162999999999999,
-     "cop": 2.3419399999999997,
-     "drawn_kwh": 1.3419399999999997,
-     "back_kwh": 2.3419399999999997,
-     "gain_kwh": 2.3419399999999997,
-     "electricity_kwh": 4.269964217699856,
-     "boils_c": -20.0,
-     "condenses_c": 40.0,
-     "low_bar": 2.4452,
-     "high_bar": 13.694,
-     "squeeze": 5.600359888761656
-    }
-   },
-   {
-    "machine": {
-     "place": "house",
-     "cold_c": 3.3,
-     "warm_c": 41.7,
-     "share": 0.5
-    },
-    "figures": {
-     "lift_k": 38.400000000000006,
-     "limit": 8.199218749999998,
-     "cop": 4.099609374999999,
-     "drawn_kwh": 3.099609374999999,
-     "back_kwh": 4.099609374999999,
-     "gain_kwh": 4.099609374999999,
-     "electricity_kwh": 2.439256788947118,
-     "boils_c": -1.7000000000000002,
-     "condenses_c": 46.7,
-     "low_bar": 4.502820967407946,
-     "high_bar": 15.93574084647404,
-     "squeeze": 3.539057173673833
-    }
-   },
-   {
-    "machine": {
-     "place": "fridge",
-     "cold_c": 4.0,
-     "warm_c": 35.0,
-     "share": 0.38
-    },
-    "figures": {
-     "lift_k": 31.0,
-     "limit": 9.94032258064516,
-     "cop": 3.777322580645161,
-     "drawn_kwh": 2.777322580645161,
-     "back_kwh": 2.777322580645161,
-     "gain_kwh": 1.0,
-     "electricity_kwh": 2.6473778149739107,
-     "boils_c": -1.0,
-     "condenses_c": 40.0,
-     "low_bar": 4.601212085908038,
-     "high_bar": 13.694,
-     "squeeze": 2.976172309453004
-    }
-   },
-   {
-    "machine": {
-     "place": "fridge",
-     "cold_c": -18.0,
-     "warm_c": 35.0,
-     "share": 1.0
-    },
-    "figures": {
-     "lift_k": 53.0,
-     "limit": 5.814150943396226,
-     "cop": 5.814150943396226,
-     "drawn_kwh": 4.814150943396226,
-     "back_kwh": 4.814150943396226,
-     "gain_kwh": 1.0,
-     "electricity_kwh": 1.719941586889502,
-     "boils_c": -23.0,
-     "condenses_c": 40.0,
-     "low_bar": 2.1915835975848874,
-     "high_bar": 13.694,
-     "squeeze": 6.248449758015488
-    }
-   },
-   {
-    "machine": {
-     "place": "house",
-     "cold_c": -25.0,
-     "warm_c": 70.0,
-     "share": 0.3
-    },
-    "figures": {
-     "lift_k": 95.0,
-     "limit": 3.6121052631578947,
-     "cop": 1.0836315789473683,
-     "drawn_kwh": 0.08363157894736828,
-     "back_kwh": 1.0836315789473683,
-     "gain_kwh": 1.0836315789473683,
-     "electricity_kwh": 9.228228665792415,
-     "boils_c": -30.0,
-     "condenses_c": 75.0,
-     "low_bar": 1.6783,
-     "high_bar": 28.493,
-     "squeeze": 16.977298456771734
-    }
-   },
-   {
-    "machine": {
-     "place": "house",
-     "cold_c": 20.0,
-     "warm_c": 25.0,
-     "share": 1.0
-    },
-    "figures": {
-     "lift_k": 5.0,
-     "limit": 59.629999999999995,
-     "cop": 59.629999999999995,
-     "drawn_kwh": 58.629999999999995,
-     "back_kwh": 59.629999999999995,
-     "gain_kwh": 59.629999999999995,
-     "electricity_kwh": 0.1677008217340265,
-     "boils_c": 15.0,
-     "condenses_c": 30.0,
-     "low_bar": 7.3151,
-     "high_bar": 10.79,
-     "squeeze": 1.4750311000533143
-    }
-   }
-  ],
-  "pressures": [
-   [
-    -30.0,
-    1.6783
+   "EYEPIECES_MM": [
+    5.0,
+    50.0
    ],
-   [
-    -29.9,
-    1.6849001200925666
-   ],
-   [
-    -12.0,
-    3.2297346485952807
-   ],
-   [
-    0.0,
-    4.7446
-   ],
-   [
-    17.5,
-    7.8267800744286955
-   ],
-   [
-    43.0,
-    14.667149891938433
-   ],
-   [
-    74.9,
-    28.438749152717826
-   ],
-   [
-    75.0,
-    28.493
-   ]
-  ]
- },
- "sewing": {
-  "constants": {
-   "HOOK_TURNS": 2,
-   "CATCH": 0.5555555555555556,
-   "TIGHTEN": 0.09722222222222222,
-   "FEED": 0.06944444444444445,
-   "HOLE": 1.7,
-   "BLOCKED": 0.47,
-   "DRAWN": 114.3,
-   "REACH": 0.5,
-   "STITCH": [
-    1.0,
-    5.0
-   ],
-   "CLOTH": [
-    0.2,
-    6.0
-   ],
-   "PULL": [
-    0.25,
-    1.75
-   ],
-   "RATE": [
-    100.0,
-    6000.0
-   ],
-   "BOBBIN": [
+   "APERTURES_MM": [
     10.0,
     100.0
    ],
-   "MOST_TURNS": 100000.0
+   "PUPILS_MM": [
+    2.5,
+    8.0
+   ]
   },
-  "seams": [
+  "telescopes": [
    {
-    "seam": {
-     "stitch": 2.5,
-     "cloth": 1.0,
-     "pull": 1.0,
-     "rate": 1000.0,
-     "bobbin": 50.0,
-     "loose": true
+    "telescope": {
+     "kind": "kepler",
+     "objective_mm": 1000.0,
+     "eyepiece_mm": 25.0,
+     "aperture_mm": 60.0,
+     "pupil_mm": 4.0
     },
     "figures": {
-     "depth": 0.5,
-     "needle_thread": 3.5,
-     "bobbin_thread": 3.5,
-     "ratio": 2.8,
-     "passes": 32.65714285714286,
-     "seam": 35.714285714285715,
-     "stitches": 14285.714285714286,
-     "hook_turn": 30.0,
-     "eye_speed": 3.81
-    }
+     "magnification": -40.0,
+     "length_mm": 1025.0,
+     "picture_mm": 9.037460978147763,
+     "moon_seen_deg": 20.71233486248158,
+     "field_deg": 1.25,
+     "field_seen_deg": 50.0,
+     "exit_pupil_mm": 1.5,
+     "light": 225.0,
+     "brightness": 0.140625,
+     "lens_arcsec": 2.3067280831966945,
+     "finest_arcsec": 2.3067280831966945,
+     "finest_km": 4.298873333333334,
+     "fit_power": 26.010868137024282,
+     "most_power": 120.0,
+     "state": "lens"
+    },
+    "rays": [
+     {
+      "height": 0.0,
+      "angle": 0.004,
+      "ray": {
+       "first_mm": 0.0,
+       "slope": 0.004,
+       "second_mm": 4.1,
+       "leaving": -0.15999999999999998
+      }
+     },
+     {
+      "height": 25.0,
+      "angle": 0.0,
+      "ray": {
+       "first_mm": 25.0,
+       "slope": -0.025,
+       "second_mm": -0.625,
+       "leaving": 0.0
+      }
+     },
+     {
+      "height": -25.0,
+      "angle": -0.004,
+      "ray": {
+       "first_mm": -25.0,
+       "slope": 0.021,
+       "second_mm": -3.474999999999998,
+       "leaving": 0.1599999999999999
+      }
+     }
+    ]
    },
    {
-    "seam": {
-     "stitch": 1.0,
-     "cloth": 6.0,
-     "pull": 1.75,
-     "rate": 6000.0,
-     "bobbin": 10.0,
-     "loose": true
+    "telescope": {
+     "kind": "galilei",
+     "objective_mm": 1000.0,
+     "eyepiece_mm": 25.0,
+     "aperture_mm": 60.0,
+     "pupil_mm": 4.0
     },
     "figures": {
-     "depth": 0.0,
-     "needle_thread": 1.0,
-     "bobbin_thread": 13.0,
-     "ratio": 14.0,
-     "passes": 114.3,
-     "seam": 0.7692307692307693,
-     "stitches": 769.2307692307693,
-     "hook_turn": 5.0,
-     "eye_speed": 22.86
-    }
+     "magnification": 40.0,
+     "length_mm": 975.0,
+     "picture_mm": 9.037460978147763,
+     "moon_seen_deg": 20.71233486248158,
+     "field_deg": 0.2350596082587993,
+     "field_seen_deg": 9.402384330351971,
+     "exit_pupil_mm": 1.5,
+     "light": 225.0,
+     "brightness": 0.140625,
+     "lens_arcsec": 2.3067280831966945,
+     "finest_arcsec": 2.3067280831966945,
+     "finest_km": 4.298873333333334,
+     "fit_power": 26.010868137024282,
+     "most_power": 120.0,
+     "state": "lens"
+    },
+    "rays": [
+     {
+      "height": 0.0,
+      "angle": 0.004,
+      "ray": {
+       "first_mm": 0.0,
+       "slope": 0.004,
+       "second_mm": 3.9,
+       "leaving": 0.16
+      }
+     },
+     {
+      "height": 25.0,
+      "angle": 0.0,
+      "ray": {
+       "first_mm": 25.0,
+       "slope": -0.025,
+       "second_mm": 0.625,
+       "leaving": 0.0
+      }
+     },
+     {
+      "height": -25.0,
+      "angle": -0.004,
+      "ray": {
+       "first_mm": -25.0,
+       "slope": 0.021,
+       "second_mm": -4.524999999999999,
+       "leaving": -0.15999999999999995
+      }
+     }
+    ]
    },
    {
-    "seam": {
-     "stitch": 5.0,
-     "cloth": 0.2,
-     "pull": 0.25,
-     "rate": 100.0,
-     "bobbin": 100.0,
-     "loose": true
+    "telescope": {
+     "kind": "kepler",
+     "objective_mm": 1000.0,
+     "eyepiece_mm": 5.0,
+     "aperture_mm": 60.0,
+     "pupil_mm": 4.0
     },
     "figures": {
-     "depth": 0.2,
-     "needle_thread": 5.4,
-     "bobbin_thread": 5.0,
-     "ratio": 2.08,
-     "passes": 21.166666666666664,
-     "seam": 100.0,
-     "stitches": 20000.0,
-     "hook_turn": 300.0,
-     "eye_speed": 0.381
-    }
+     "magnification": -200.0,
+     "length_mm": 1005.0,
+     "picture_mm": 9.037460978147763,
+     "moon_seen_deg": 103.5616743124079,
+     "field_deg": 0.25,
+     "field_seen_deg": 50.0,
+     "exit_pupil_mm": 0.3,
+     "light": 225.0,
+     "brightness": 0.005625,
+     "lens_arcsec": 2.3067280831966945,
+     "finest_arcsec": 2.3067280831966945,
+     "finest_km": 4.298873333333334,
+     "fit_power": 26.010868137024282,
+     "most_power": 120.0,
+     "state": "empty"
+    },
+    "rays": [
+     {
+      "height": 0.0,
+      "angle": 0.004,
+      "ray": {
+       "first_mm": 0.0,
+       "slope": 0.004,
+       "second_mm": 4.0200000000000005,
+       "leaving": -0.8
+      }
+     },
+     {
+      "height": 25.0,
+      "angle": 0.0,
+      "ray": {
+       "first_mm": 25.0,
+       "slope": -0.025,
+       "second_mm": -0.125,
+       "leaving": 0.0
+      }
+     },
+     {
+      "height": -25.0,
+      "angle": -0.004,
+      "ray": {
+       "first_mm": -25.0,
+       "slope": 0.021,
+       "second_mm": -3.8949999999999996,
+       "leaving": 0.7999999999999999
+      }
+     }
+    ]
    },
    {
-    "seam": {
-     "stitch": 1.5875,
-     "cloth": 0.5,
-     "pull": 0.8,
-     "rate": 1000.0,
-     "bobbin": 50.0,
-     "loose": false
+    "telescope": {
+     "kind": "kepler",
+     "objective_mm": 1000.0,
+     "eyepiece_mm": 37.735849056603776,
+     "aperture_mm": 60.0,
+     "pupil_mm": 4.0
     },
     "figures": {
-     "depth": 0.35,
-     "needle_thread": 2.2874999999999996,
-     "bobbin_thread": 1.8875,
-     "ratio": 2.62992125984252,
-     "passes": 49.9672131147541,
-     "seam": 42.05298013245033,
-     "stitches": 26490.066225165563,
-     "hook_turn": 30.0,
-     "eye_speed": 3.81
-    }
+     "magnification": -26.5,
+     "length_mm": 1037.7358490566037,
+     "picture_mm": 9.037460978147763,
+     "moon_seen_deg": 13.721921846394046,
+     "field_deg": 1.8867924528301887,
+     "field_seen_deg": 50.0,
+     "exit_pupil_mm": 2.2641509433962264,
+     "light": 225.0,
+     "brightness": 0.32039871840512635,
+     "lens_arcsec": 2.3067280831966945,
+     "finest_arcsec": 2.3067280831966945,
+     "finest_km": 4.298873333333334,
+     "fit_power": 26.010868137024282,
+     "most_power": 120.0,
+     "state": "lens"
+    },
+    "rays": [
+     {
+      "height": 0.0,
+      "angle": 0.004,
+      "ray": {
+       "first_mm": 0.0,
+       "slope": 0.004,
+       "second_mm": 4.150943396226415,
+       "leaving": -0.10599999999999998
+      }
+     },
+     {
+      "height": 25.0,
+      "angle": 0.0,
+      "ray": {
+       "first_mm": 25.0,
+       "slope": -0.025,
+       "second_mm": -0.9433962264150928,
+       "leaving": -4.5102810375396984e-17
+      }
+     },
+     {
+      "height": -25.0,
+      "angle": -0.004,
+      "ray": {
+       "first_mm": -25.0,
+       "slope": 0.021,
+       "second_mm": -3.2075471698113205,
+       "leaving": 0.106
+      }
+     }
+    ]
+   },
+   {
+    "telescope": {
+     "kind": "kepler",
+     "objective_mm": 1000.0,
+     "eyepiece_mm": 25.0,
+     "aperture_mm": 100.0,
+     "pupil_mm": 7.0
+    },
+    "figures": {
+     "magnification": -40.0,
+     "length_mm": 1025.0,
+     "picture_mm": 9.037460978147763,
+     "moon_seen_deg": 20.71233486248158,
+     "field_deg": 1.25,
+     "field_seen_deg": 50.0,
+     "exit_pupil_mm": 2.5,
+     "light": 204.08163265306123,
+     "brightness": 0.12755102040816327,
+     "lens_arcsec": 1.3840368499180167,
+     "finest_arcsec": 1.5,
+     "finest_km": 2.795435685277585,
+     "fit_power": 43.351446895040475,
+     "most_power": 200.0,
+     "state": "eye"
+    },
+    "rays": [
+     {
+      "height": 0.0,
+      "angle": 0.004,
+      "ray": {
+       "first_mm": 0.0,
+       "slope": 0.004,
+       "second_mm": 4.1,
+       "leaving": -0.15999999999999998
+      }
+     },
+     {
+      "height": 25.0,
+      "angle": 0.0,
+      "ray": {
+       "first_mm": 25.0,
+       "slope": -0.025,
+       "second_mm": -0.625,
+       "leaving": 0.0
+      }
+     },
+     {
+      "height": -25.0,
+      "angle": -0.004,
+      "ray": {
+       "first_mm": -25.0,
+       "slope": 0.021,
+       "second_mm": -3.474999999999998,
+       "leaving": 0.1599999999999999
+      }
+     }
+    ]
+   },
+   {
+    "telescope": {
+     "kind": "kepler",
+     "objective_mm": 200.0,
+     "eyepiece_mm": 50.0,
+     "aperture_mm": 100.0,
+     "pupil_mm": 2.5
+    },
+    "figures": {
+     "magnification": -4.0,
+     "length_mm": 250.0,
+     "picture_mm": 1.8074921956295527,
+     "moon_seen_deg": 2.071233486248158,
+     "field_deg": 12.5,
+     "field_seen_deg": 50.0,
+     "exit_pupil_mm": 25.0,
+     "light": 16.0,
+     "brightness": 1.0,
+     "lens_arcsec": 1.3840368499180167,
+     "finest_arcsec": 15.0,
+     "finest_km": 27.954356852775845,
+     "fit_power": 43.351446895040475,
+     "most_power": 200.0,
+     "state": "wasted"
+    },
+    "rays": [
+     {
+      "height": 0.0,
+      "angle": 0.004,
+      "ray": {
+       "first_mm": 0.0,
+       "slope": 0.004,
+       "second_mm": 1.0,
+       "leaving": -0.016
+      }
+     },
+     {
+      "height": 25.0,
+      "angle": 0.0,
+      "ray": {
+       "first_mm": 25.0,
+       "slope": -0.125,
+       "second_mm": -6.25,
+       "leaving": 0.0
+      }
+     },
+     {
+      "height": -25.0,
+      "angle": -0.004,
+      "ray": {
+       "first_mm": -25.0,
+       "slope": 0.121,
+       "second_mm": 5.25,
+       "leaving": 0.016
+      }
+     }
+    ]
+   },
+   {
+    "telescope": {
+     "kind": "galilei",
+     "objective_mm": 200.0,
+     "eyepiece_mm": 50.0,
+     "aperture_mm": 100.0,
+     "pupil_mm": 4.0
+    },
+    "figures": {
+     "magnification": 4.0,
+     "length_mm": 150.0,
+     "picture_mm": 1.8074921956295527,
+     "moon_seen_deg": 2.071233486248158,
+     "field_deg": 9.54929658551372,
+     "field_seen_deg": 38.19718634205488,
+     "exit_pupil_mm": 25.0,
+     "light": 16.0,
+     "brightness": 1.0,
+     "lens_arcsec": 1.3840368499180167,
+     "finest_arcsec": 15.0,
+     "finest_km": 27.954356852775845,
+     "fit_power": 43.351446895040475,
+     "most_power": 200.0,
+     "state": "wasted"
+    },
+    "rays": [
+     {
+      "height": 0.0,
+      "angle": 0.004,
+      "ray": {
+       "first_mm": 0.0,
+       "slope": 0.004,
+       "second_mm": 0.6,
+       "leaving": 0.016
+      }
+     },
+     {
+      "height": 25.0,
+      "angle": 0.0,
+      "ray": {
+       "first_mm": 25.0,
+       "slope": -0.125,
+       "second_mm": 6.25,
+       "leaving": 0.0
+      }
+     },
+     {
+      "height": -25.0,
+      "angle": -0.004,
+      "ray": {
+       "first_mm": -25.0,
+       "slope": 0.121,
+       "second_mm": -6.850000000000001,
+       "leaving": -0.016000000000000042
+      }
+     }
+    ]
+   },
+   {
+    "telescope": {
+     "kind": "galilei",
+     "objective_mm": 1200.0,
+     "eyepiece_mm": 5.0,
+     "aperture_mm": 10.0,
+     "pupil_mm": 8.0
+    },
+    "figures": {
+     "magnification": 240.0,
+     "length_mm": 1195.0,
+     "picture_mm": 10.844953173777315,
+     "moon_seen_deg": 124.27400917488949,
+     "field_deg": 0.20833333333333334,
+     "field_seen_deg": 50.0,
+     "exit_pupil_mm": 0.041666666666666664,
+     "light": 1.5625,
+     "brightness": 2.712673611111111e-05,
+     "lens_arcsec": 13.840368499180167,
+     "finest_arcsec": 13.840368499180167,
+     "finest_km": 25.79324,
+     "fit_power": 4.335144689504047,
+     "most_power": 20.0,
+     "state": "empty"
+    },
+    "rays": [
+     {
+      "height": 0.0,
+      "angle": 0.004,
+      "ray": {
+       "first_mm": 0.0,
+       "slope": 0.004,
+       "second_mm": 4.78,
+       "leaving": 0.9600000000000001
+      }
+     },
+     {
+      "height": 25.0,
+      "angle": 0.0,
+      "ray": {
+       "first_mm": 25.0,
+       "slope": -0.020833333333333332,
+       "second_mm": 0.10416666666666785,
+       "leaving": 2.393918396847994e-16
+      }
+     },
+     {
+      "height": -25.0,
+      "angle": -0.004,
+      "ray": {
+       "first_mm": -25.0,
+       "slope": 0.016833333333333332,
+       "second_mm": -4.884166666666669,
+       "leaving": -0.9600000000000004
+      }
+     }
+    ]
    }
   ],
-  "moments": [
+  "finest": [
    {
-    "turns": 0.0,
-    "loose": true,
-    "moment": {
-     "needle": 1.0,
-     "hook": 0.8888888888888888,
-     "holds": false,
-     "out": 0.0,
-     "through": 0.0,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
+    "aperture": 30.0,
+    "power": 1.0,
+    "km": 111.81742741110338
    },
    {
-    "turns": 0.3,
-    "loose": true,
-    "moment": {
-     "needle": 0.34549150281252633,
-     "hook": 0.48888888888888893,
-     "holds": false,
-     "out": 0.0,
-     "through": 0.0,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
+    "aperture": 30.0,
+    "power": 20.0,
+    "km": 8.597746666666668
    },
    {
-    "turns": 0.56,
-    "loose": true,
-    "moment": {
-     "needle": 0.03511175705587438,
-     "hook": 0.008888888888888946,
-     "holds": true,
-     "out": 0.0018882641483174978,
-     "through": 0.0,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
+    "aperture": 30.0,
+    "power": 240.0,
+    "km": 8.597746666666668
    },
    {
-    "turns": 0.61,
-    "loose": true,
-    "moment": {
-     "needle": 0.11474337861210537,
-     "hook": 0.10888888888888881,
-     "holds": true,
-     "out": 0.210176030013287,
-     "through": 0.0,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
+    "aperture": 60.0,
+    "power": 1.0,
+    "km": 111.81742741110338
    },
    {
-    "turns": 0.7,
-    "loose": true,
-    "moment": {
-     "needle": 0.3454915028125262,
-     "hook": 0.28888888888888875,
-     "holds": true,
-     "out": 0.7354186341037806,
-     "through": 0.06803601653029395,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
+    "aperture": 60.0,
+    "power": 20.0,
+    "km": 5.59087137055517
    },
    {
-    "turns": 0.79,
-    "loose": true,
-    "moment": {
-     "needle": 0.6243449435824274,
-     "hook": 0.4688888888888889,
-     "holds": true,
-     "out": 0.9939910275172273,
-     "through": 0.4219931789102634,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
+    "aperture": 60.0,
+    "power": 240.0,
+    "km": 4.298873333333334
    },
    {
-    "turns": 0.86,
-    "loose": true,
-    "moment": {
-     "needle": 0.8187119948743447,
-     "hook": 0.6088888888888888,
-     "holds": true,
-     "out": 0.927185505476222,
-     "through": 0.7596619596236204,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
+    "aperture": 100.0,
+    "power": 1.0,
+    "km": 111.81742741110338
    },
    {
-    "turns": 0.95,
-    "loose": true,
-    "moment": {
-     "needle": 0.9755282581475768,
-     "hook": 0.7888888888888888,
-     "holds": true,
-     "out": 0.5257090776852112,
-     "through": 0.9916487506502496,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
+    "aperture": 100.0,
+    "power": 20.0,
+    "km": 5.59087137055517
    },
    {
-    "turns": 1.05,
-    "loose": true,
-    "moment": {
-     "needle": 0.9755282581475768,
-     "hook": 0.9888888888888889,
-     "holds": true,
-     "out": 0.002945544353727958,
-     "through": 1.0,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
-   },
-   {
-    "turns": 1.06,
-    "loose": true,
-    "moment": {
-     "needle": 0.9648882429441257,
-     "hook": 0.008888888888888946,
-     "holds": false,
-     "out": 0.0,
-     "through": 1.0,
-     "tight": 0.045714285714286006,
-     "passed": 1,
-     "fed": 0.0
-    }
-   },
-   {
-    "turns": 1.1,
-    "loose": true,
-    "moment": {
-     "needle": 0.9045084971874735,
-     "hook": 0.08888888888888902,
-     "holds": false,
-     "out": 0.0,
-     "through": 1.0,
-     "tight": 0.4571428571428578,
-     "passed": 1,
-     "fed": 0.0
-    }
-   },
-   {
-    "turns": 1.17,
-    "loose": true,
-    "moment": {
-     "needle": 0.740876837050858,
-     "hook": 0.2288888888888887,
-     "holds": false,
-     "out": 0.0,
-     "through": 1.0,
-     "tight": 1.0,
-     "passed": 1,
-     "fed": 0.24799999999999858
-    }
-   },
-   {
-    "turns": 1.2,
-    "loose": true,
-    "moment": {
-     "needle": 0.6545084971874738,
-     "hook": 0.28888888888888875,
-     "holds": false,
-     "out": 0.0,
-     "through": 1.0,
-     "tight": 1.0,
-     "passed": 1,
-     "fed": 0.6799999999999989
-    }
-   },
-   {
-    "turns": 1.4,
-    "loose": true,
-    "moment": {
-     "needle": 0.09549150281252639,
-     "hook": 0.6888888888888887,
-     "holds": false,
-     "out": 0.0,
-     "through": 1.0,
-     "tight": 1.0,
-     "passed": 1,
-     "fed": 1.0
-    }
-   },
-   {
-    "turns": 8.3,
-    "loose": true,
-    "moment": {
-     "needle": 0.34549150281252555,
-     "hook": 0.4888888888888907,
-     "holds": false,
-     "out": 0.0,
-     "through": 1.0,
-     "tight": 1.0,
-     "passed": 8,
-     "fed": 8.0
-    }
-   },
-   {
-    "turns": 9.0,
-    "loose": true,
-    "moment": {
-     "needle": 1.0,
-     "hook": 0.8888888888888893,
-     "holds": true,
-     "out": 0.21688819298770667,
-     "through": 1.0,
-     "tight": 0.0,
-     "passed": 8,
-     "fed": 8.0
-    }
-   },
-   {
-    "turns": 0.0,
-    "loose": false,
-    "moment": {
-     "needle": 1.0,
-     "hook": 0.8888888888888888,
-     "holds": false,
-     "out": 0.0,
-     "through": 0.0,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
-   },
-   {
-    "turns": 0.3,
-    "loose": false,
-    "moment": {
-     "needle": 0.34549150281252633,
-     "hook": 0.48888888888888893,
-     "holds": false,
-     "out": 0.0,
-     "through": 0.0,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
-   },
-   {
-    "turns": 0.56,
-    "loose": false,
-    "moment": {
-     "needle": 0.03511175705587438,
-     "hook": 0.008888888888888946,
-     "holds": true,
-     "out": 0.0018882641483174978,
-     "through": 0.0,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
-   },
-   {
-    "turns": 0.61,
-    "loose": false,
-    "moment": {
-     "needle": 0.11474337861210537,
-     "hook": 0.10888888888888881,
-     "holds": true,
-     "out": 0.210176030013287,
-     "through": 0.0,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
-   },
-   {
-    "turns": 0.7,
-    "loose": false,
-    "moment": {
-     "needle": 0.3454915028125262,
-     "hook": 0.28888888888888875,
-     "holds": true,
-     "out": 0.7354186341037806,
-     "through": 0.06803601653029395,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
-   },
-   {
-    "turns": 0.79,
-    "loose": false,
-    "moment": {
-     "needle": 0.6243449435824274,
-     "hook": 0.4688888888888889,
-     "holds": true,
-     "out": 0.9939910275172273,
-     "through": 0.4219931789102634,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
-   },
-   {
-    "turns": 0.86,
-    "loose": false,
-    "moment": {
-     "needle": 0.6260346791215567,
-     "hook": 0.47,
-     "holds": true,
-     "out": 0.9944121998551582,
-     "through": 0.42475569715472367,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
-   },
-   {
-    "turns": 0.95,
-    "loose": false,
-    "moment": {
-     "needle": 0.6260346791215567,
-     "hook": 0.47,
-     "holds": true,
-     "out": 0.9944121998551582,
-     "through": 0.42475569715472367,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
-   },
-   {
-    "turns": 1.05,
-    "loose": false,
-    "moment": {
-     "needle": 0.6260346791215567,
-     "hook": 0.47,
-     "holds": true,
-     "out": 0.9944121998551582,
-     "through": 0.42475569715472367,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
-   },
-   {
-    "turns": 1.06,
-    "loose": false,
-    "moment": {
-     "needle": 0.6260346791215567,
-     "hook": 0.47,
-     "holds": true,
-     "out": 0.9944121998551582,
-     "through": 0.42475569715472367,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
-   },
-   {
-    "turns": 1.1,
-    "loose": false,
-    "moment": {
-     "needle": 0.6260346791215567,
-     "hook": 0.47,
-     "holds": true,
-     "out": 0.9944121998551582,
-     "through": 0.42475569715472367,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
-   },
-   {
-    "turns": 1.17,
-    "loose": false,
-    "moment": {
-     "needle": 0.6260346791215567,
-     "hook": 0.47,
-     "holds": true,
-     "out": 0.9944121998551582,
-     "through": 0.42475569715472367,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
-   },
-   {
-    "turns": 1.2,
-    "loose": false,
-    "moment": {
-     "needle": 0.6260346791215567,
-     "hook": 0.47,
-     "holds": true,
-     "out": 0.9944121998551582,
-     "through": 0.42475569715472367,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
-   },
-   {
-    "turns": 1.4,
-    "loose": false,
-    "moment": {
-     "needle": 0.6260346791215567,
-     "hook": 0.47,
-     "holds": true,
-     "out": 0.9944121998551582,
-     "through": 0.42475569715472367,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
-   },
-   {
-    "turns": 8.3,
-    "loose": false,
-    "moment": {
-     "needle": 0.6260346791215567,
-     "hook": 0.47,
-     "holds": true,
-     "out": 0.9944121998551582,
-     "through": 0.42475569715472367,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
-   },
-   {
-    "turns": 9.0,
-    "loose": false,
-    "moment": {
-     "needle": 0.6260346791215567,
-     "hook": 0.47,
-     "holds": true,
-     "out": 0.9944121998551582,
-     "through": 0.42475569715472367,
-     "tight": 0.0,
-     "passed": 0,
-     "fed": 0.0
-    }
+    "aperture": 100.0,
+    "power": 240.0,
+    "km": 2.579324
    }
+  ]
+ },
+ "inputs": {
+  "foucault_times": [
+   0.0,
+   1.3,
+   3600.0,
+   86400.0
+  ],
+  "levitation_heights": [
+   0.0,
+   0.004,
+   0.02,
+   0.0436,
+   0.046,
+   0.0481,
+   0.07,
+   0.15
+  ],
+  "circuit_times": [
+   0.0,
+   0.05,
+   0.2429,
+   0.5,
+   1.0,
+   2.5,
+   7.0,
+   15.0
+  ],
+  "vessel": {
+   "levels": [
+    0.0,
+    0.05,
+    0.2,
+    0.35,
+    0.5,
+    0.9,
+    1.0
+   ],
+   "times": [
+    0.0,
+    5.0,
+    19.99,
+    40.0,
+    68.0,
+    70.0
+   ],
+   "samples_per_s": 10
+  },
+  "plates": {
+   "times": [
+    0.0,
+    0.003,
+    0.02,
+    0.1,
+    0.5,
+    2.0,
+    9.0
+   ],
+   "depths": [
+    0.0,
+    0.0137,
+    0.2
+   ],
+   "points": [
+    [
+     0.0,
+     0.004
+    ],
+    [
+     0.02,
+     0.031
+    ],
+    [
+     -0.045,
+     0.0602
+    ],
+    [
+     0.0,
+     0.0085
+    ],
+    [
+     0.049,
+     0.119
+    ]
+   ],
+   "terms": 16
+  },
+  "bounce_times": [
+   0.0,
+   0.05,
+   0.2,
+   0.26,
+   0.5,
+   0.9,
+   1.7,
+   3.3,
+   6.0,
+   30.0
+  ],
+  "diver": {
+   "squeezes": [
+    0.0,
+    5000.0,
+    9000.0,
+    10883.5,
+    15000.0
+   ],
+   "depths": [
+    0.0,
+    0.07,
+    0.3,
+    1.2
+   ]
+  },
+  "ship": {
+   "steps": 1000,
+   "angles_deg": [
+    -180.0,
+    -172.5,
+    -165.0,
+    -157.5,
+    -150.0,
+    -142.5,
+    -135.0,
+    -127.5,
+    -120.0,
+    -112.5,
+    -105.0,
+    -97.5,
+    -90.0,
+    -82.5,
+    -75.0,
+    -67.5,
+    -60.0,
+    -52.5,
+    -45.0,
+    -37.5,
+    -30.0,
+    -22.5,
+    -15.0,
+    -7.5,
+    0.0,
+    7.5,
+    15.0,
+    22.5,
+    30.0,
+    37.5,
+    45.0,
+    52.5,
+    60.0,
+    67.5,
+    75.0,
+    82.5,
+    90.0,
+    97.5,
+    105.0,
+    112.5,
+    120.0,
+    127.5,
+    135.0,
+    142.5,
+    150.0,
+    157.5,
+    165.0,
+    172.5,
+    180.0
+   ]
+  },
+  "colour_wavelengths": [
+   380.0,
+   437.0,
+   442.0,
+   501.1,
+   555.0,
+   568.8,
+   599.8,
+   700.0,
+   780.0
+  ],
+  "rainbow": {
+   "impacts": [
+    0.0,
+    0.2,
+    0.5,
+    0.75,
+    0.9,
+    0.99
+   ],
+   "wavelengths": [
+    400.0,
+    589.3,
+    700.0
+   ]
+  },
+  "slits_nm": [
+   405.0,
+   532.0,
+   650.0
+  ],
+  "jet": {
+   "along": [
+    0.0,
+    0.25,
+    0.5,
+    1.0
+   ],
+   "cosines": [
+    1.0,
+    0.9,
+    0.7,
+    0.66,
+    0.5,
+    0.2,
+    0.0
+   ]
+  },
+  "beats_times": {
+   "span_s": 5.0,
+   "steps": 20000
+  },
+  "chladni": {
+   "points": [
+    -1.0,
+    -0.6,
+    0.0,
+    0.35,
+    1.0
+   ],
+   "tones_hz": [
+    101.0,
+    102.4,
+    180.0,
+    517.0
+   ]
+  },
+  "kapitza_angles": [
+   0.0,
+   45.0,
+   90.0,
+   135.0,
+   180.0
   ]
  }
 }

@@ -32058,19 +32058,22 @@
             "title": "L’orologio sbagliato, trovato a mano",
             "setting": "Satelliti 1 e 2 a 40° a sinistra e a destra, satellite 3 sulla verticale. L’orologio del telefono è avanti di 3 ms.",
             "reads": "Si misurano 22 964,27 km dai satelliti 1 e 2 e 21 090,38 km dal satellite 3. Quindi K = 28 435,89 km, y = 6371 km e b = 3,000 ms.",
-            "why": "Verifica la ricerca a passi con una soluzione in un colpo solo. Derivato: sulla verticale del telefono p₃ = a − y + c·b. Mettendo c·b nell’equazione del satellite 1, y² scompare."
+            "why": "Verifica la ricerca a passi con una soluzione in un colpo solo. Derivato: sulla verticale del telefono p₃ = a − y + c·b. Mettendo c·b nell’equazione del satellite 1, y² scompare.",
+            "step": "La fonte dà le equazioni, non la soluzione. Sulla verticale del telefono vale p₃ = a − y + c·b; mettendo questo c·b nell’equazione del satellite 1, y² sparisce, e y e b si calcolano direttamente."
           },
           "plane": {
             "title": "Tre satelliti: il luogo 2,6 volte più incerto",
             "setting": "Satelliti 1 e 2 a sinistra e a destra a 30° di altezza (48° al centro della Terra), satellite 3 sulla verticale.",
             "reads": "Di lato è 1/(2·0,75) = 0,667, in altezza 1,5/0,25 = 6; D = √6,667 = 2,58.",
-            "why": "Verifica come gli errori di misura passano al luogo. Derivato: la differenza tra gli errori dei satelliti 1 e 2 sposta il luogo di lato; la loro media rispetto all’errore del satellite 3 lo alza o lo abbassa."
+            "why": "Verifica come gli errori di misura passano al luogo. Derivato: la differenza tra gli errori dei satelliti 1 e 2 sposta il luogo di lato; la loro media rispetto all’errore del satellite 3 lo alza o lo abbassa.",
+            "step": "La matrice della fonte, qui con tre incognite: lato, altezza e orologio. Di lato resta 1/(2·cos² 30°), in altezza 1,5/(1 − sin 30°)²; D è la radice della somma."
           },
           "space": {
             "title": "Quattro satelliti nello spazio",
             "setting": "Un satellite sulla verticale, tre attorno a 30° di altezza, a 120° l’uno dall’altro. È disegnato il caso piano, con due a 30° di altezza.",
             "reads": "Di lato, le due direzioni insieme, (4/3)/0,75 = 1,78, in altezza (4/3)/0,25 = 5,33; D = √7,11 = 2,67.",
-            "why": "Verifica il passaggio dal piano allo spazio, con quattro incognite invece di tre. Derivato come nel caso piano."
+            "why": "Verifica il passaggio dal piano allo spazio, con quattro incognite invece di tre. Derivato come nel caso piano.",
+            "step": "La stessa matrice della fonte con quattro incognite. Tre satelliti tutt’intorno danno di lato (4/3)/cos² 30°; la loro media rispetto a quello in alto, (4/3)/(1 − sin 30°)²; D è la radice della somma."
           }
         },
         "eclipse": {
@@ -32141,13 +32144,15 @@
             "title": "Un terzo per l’attrito: 370 MW",
             "setting": "La condotta della pagina, larga 3 m, 400 m di dislivello.",
             "reads": "Dedotto: Q·(H − k·Q²) è massimo dove la derivata H − 3·k·Q² è zero, cioè per h = H/3.",
-            "why": "Verifica il massimo di una condotta. A mano: Q = 157 m³/s, due terzi dell’altezza e 0,9 per la macchina: 370 MW."
+            "why": "Verifica il massimo di una condotta. A mano: Q = 157 m³/s, due terzi dell’altezza e 0,9 per la macchina: 370 MW.",
+            "step": "La potenza è proporzionale a Q·(H − k·Q²). La derivata H − 3·k·Q² è zero dove l’attrito k·Q² prende proprio un terzo dell’altezza; ne segue Q."
           },
           "night": {
             "title": "Quello che avanza di notte: 0,102 GWh",
             "setting": "La città della pagina con una centrale che lavora uguale giorno e notte e produce esattamente quanto essa consuma.",
             "reads": "Dedotto: si pompa con tutto ciò di cui il consumo medio supera quello del momento, sommato sulla giornata.",
-            "why": "Verifica il conto della giornata: passi di cinque minuti contro una somma secondo per secondo."
+            "why": "Verifica il conto della giornata: passi di cinque minuti contro una somma secondo per secondo.",
+            "step": "Le fonti non danno un tale risultato. La centrale fornisce sempre la media; dove la città consuma meno, avanza la differenza, qui sommata su tutto il giorno."
           }
         },
         "windturbine": {
@@ -32185,7 +32190,8 @@
             "title": "Un anno con 6 m/s di media: 24,7 % della piena potenza",
             "setting": "La turbina di riferimento in un vento distribuito secondo Rayleigh, 6 m/s di media annua.",
             "reads": "L'integrale su tutte le forze del vento, risolto in forma chiusa con la funzione gamma incompleta.",
-            "why": "Verifica la somma della pagina con un altro calcolo. Ricavato: con s = π/4 · (v/6)², v³ per la distribuzione diventa la funzione γ(5/2, s). Dà 0,2467."
+            "why": "Verifica la somma della pagina con un altro calcolo. Ricavato: con s = π/4 · (v/6)², v³ per la distribuzione diventa la funzione γ(5/2, s). Dà 0,2467.",
+            "step": "Le fonti danno la distribuzione e la turbina, non la resa. Con s = π/4 · (v/6)², v³ per la distribuzione fino alla potenza nominale diventa γ(5/2, s); oltre conta solo quanto spesso il vento sta tra velocità nominale e di arresto."
           }
         },
         "heatpump": {
@@ -32223,7 +32229,8 @@
             "title": "Ciò che resta alla cucina: 1 kWh",
             "setting": "Il frigorifero con 4 °C dentro e 35 °C dietro, senza alcuna perdita.",
             "reads": "Nel riscaldare conta il calore che esce caldo, nel raffreddare quello preso dal freddo. I due coefficienti di prestazione differiscono esattamente di 1: l’elettricità.",
-            "why": "Verifica il bilancio della cucina. Il passo: il calore portato fuori rientra dalla cucina, quindi resta la differenza. A mano: 308,15/31 − 277,15/31 = 1."
+            "why": "Verifica il bilancio della cucina. Il passo: il calore portato fuori rientra dalla cucina, quindi resta la differenza. A mano: 308,15/31 − 277,15/31 = 1.",
+            "step": "Per ogni kWh di elettricità escono dietro T_w/(T_w − T_c) e spariscono dall’interno T_c/(T_w − T_c). Il calore sottratto rientra dalla cucina; resta la differenza, esattamente 1."
           }
         },
         "governor": {
@@ -32360,7 +32367,8 @@
             "title": "5 mm di errore: un cerchio di poco più di 5 m",
             "setting": "I perni sono a 10,5 cm invece di 10 cm, il motore a 50°.",
             "reads": "Il cerchio di C taglia la retta OQ a 20,5 cm e a 0,5 cm. Ne risultano 25,61 cm e 1050 cm; metà della differenza è 512,2 cm.",
-            "why": "Verifica il grande cerchio. Si misura il raggio del cerchio che passa per tre posti della matita. Ricavato dal prodotto costante; che ne risulti un cerchio sta in Kempe."
+            "why": "Verifica il grande cerchio. Si misura il raggio del cerchio che passa per tre posti della matita. Ricavato dal prodotto costante; che ne risulti un cerchio sta in Kempe.",
+            "step": "Secondo le fonti OC·OP è sempre 525 cm². I due punti in cui il cerchio di C taglia la linea OQ diventano così 525/20,5 e 525/0,5 cm; sul nuovo cerchio stanno uno di fronte all’altro."
           },
           "eight": {
             "title": "La curva di Watt, misurata di traverso",
@@ -32372,13 +32380,15 @@
             "title": "La quinta potenza",
             "setting": "Watt con 20 e 10 cm, il motore a 13°. La matita sta 3,0854 cm sopra il mezzo.",
             "reads": "3,0854⁵ / (4 · 10 · 20³) = 0,00087 cm, cioè 0,0087 mm. La pagina ha 0,0090 mm.",
-            "why": "Verifica quanto è piccolo lo scarto vicino al mezzo. La quinta potenza è della fonte, il fattore è ricavato qui. È ammesso il 3 %, perché la formula vale solo vicino al mezzo."
+            "why": "Verifica quanto è piccolo lo scarto vicino al mezzo. La quinta potenza è della fonte, il fattore è ricavato qui. È ammesso il 3 %, perché la formula vale solo vicino al mezzo.",
+            "step": "La fonte dà la quinta potenza, non il fattore. Sviluppando la posizione della punta per piccole altezze y, i termini inferiori si annullano e resta y⁵/(4·k·r³), con la biella k e il braccio r."
           },
           "stroke": {
             "title": "La linea è lunga 46,3 cm",
             "setting": "Peaucellier con 25 e 10 cm, il rombo ripiegato del tutto (90°).",
             "reads": "OP è allora 25 + 10 = 35 cm; √(35² − 26,25²) = 23,15 cm verso l’alto e altrettanto verso il basso.",
-            "why": "Verifica dove finisce il percorso della matita. Ricavato con Pitagora."
+            "why": "Verifica dove finisce il percorso della matita. Ricavato con Pitagora.",
+            "step": "Con il rombo piatto, OP è lungo quanto le due aste insieme. La linea sta a 26,25 cm da O; Pitagora dà metà del percorso."
           }
         },
         "engine": {
@@ -32644,7 +32654,8 @@
             "title": "Dritta contro il moto di Giove",
             "setting": "Mira 4,81 milioni di km davanti a Giove, velocità e direzione come all’inizio della pagina.",
             "reads": "La deviazione è di 49°; con 131° fa 180°. Restano 12,749 − 7,6 = 5,149 km/s.",
-            "why": "Verifica che passare davanti frena. Dedotto: se le due frecce puntano l’una contro l’altra, si sottraggono."
+            "why": "Verifica che passare davanti frena. Dedotto: se le due frecce puntano l’una contro l’altra, si sottraggono.",
+            "step": "Vista da Giove la velocità resta uguale e gira solo la direzione. Se poi punta dritta contro il cammino di Giove, la velocità rispetto al Sole è la differenza delle due."
           },
           "loss": {
             "title": "Ciò che Giove perde",
@@ -33768,7 +33779,8 @@
             "title": "Una fetta, misurata",
             "setting": "La cometa di Halley, la prima di dodici fette.",
             "reads": "π · 17,94² · 0,2536 / 12 = 21,37 au².",
-            "why": "Verifica la legge delle aree sull’orbita disegnata. Dedotto: se tutte le fette sono uguali, ognuna è un dodicesimo dell’ellisse."
+            "why": "Verifica la legge delle aree sull’orbita disegnata. Dedotto: se tutte le fette sono uguali, ognuna è un dodicesimo dell’ellisse.",
+            "step": "La fonte dice solo che a tempi uguali corrispondono aree uguali. Dodici tempi uguali dividono quindi l’intera ellisse π·a·b in dodici parti uguali, con b = a·√(1 − e²)."
           }
         },
         "pulsar": {
@@ -33776,7 +33788,8 @@
             "title": "112,5 volte più piccolo: 12 656 volte più veloce",
             "setting": "Un nucleo che fa un giro in 100 secondi, ristretto a 12 km.",
             "reads": "Se il momento angolare si conserva, il ritmo sale con il quadrato del restringimento: (1350/12)².",
-            "why": "Verifica l’idea di base della pagina. Il passo dalle fonti: il momento d’inerzia di una palla cresce con il quadrato del raggio, a parità di massa e di struttura."
+            "why": "Verifica l’idea di base della pagina. Il passo dalle fonti: il momento d’inerzia di una palla cresce con il quadrato del raggio, a parità di massa e di struttura.",
+            "step": "Se I·ω resta uguale e I cresce con R², ω cresce con 1/R². Il raggio si riduce da 1350 a 12 km, 112,5 volte; al quadrato, 12 656."
           },
           "simulated": {
             "title": "Da una simulazione: 1,30 millisecondi",
@@ -34106,13 +34119,15 @@
             "title": "Aria e pneumatici pari: 76 km/h",
             "setting": "L'auto dell'inizio.",
             "reads": "Le due forze uguagliate e risolte per la velocità.",
-            "why": "Verifica la parità. A mano: i 176,58 N degli pneumatici danno 21,24 m/s, cioè 76,5 km/h."
+            "why": "Verifica la parità. A mano: i 176,58 N degli pneumatici danno 21,24 m/s, cioè 76,5 km/h.",
+            "step": "Le due formule sono nelle fonti. Uguagliate, ½·ρ·c_w·A·v² = c_r·m·g, e risolte per v danno la velocità."
           },
           "thrifty": {
             "title": "Meno corrente con il riscaldamento: 53 km/h",
             "setting": "L'auto dell'inizio con 3 kW accanto, senza vento.",
             "reads": "Senza vento la velocità con meno corrente per il tragitto è una radice cubica.",
-            "why": "Verifica la ricerca della pagina, che fa a meno di questa formula. A mano: 52,84 km/h."
+            "why": "Verifica la ricerca della pagina, che fa a meno di questa formula. A mano: 52,84 km/h.",
+            "step": "Il consumo per tratto è rotolamento + aria + riscaldamento/v. È minimo dove la derivata è zero: ρ·c_w·A·v/η = P/v², quindi v³ = η·P/(ρ·c_w·A) con η = 0,825."
           },
           "coasting": {
             "title": "Un'auto che rotola libera: 478,5 N",
@@ -34164,7 +34179,8 @@
             "title": "Due angoli danno il terzo: 36,6°",
             "setting": "L'inizio della pagina: barca a chiglia, 5 m/s, rotta 60°, vela 25°.",
             "reads": "L'angolo della vela e quello dello scafo danno insieme l'angolo del vento sentito.",
-            "why": "Dalle forze della pagina stessa: 9,95° + 26,67° = 36,6°. Verifica che la ricerca della velocità trovi l'equilibrio."
+            "why": "Dalle forze della pagina stessa: 9,95° + 26,67° = 36,6°. Verifica che la ricerca della velocità trovi l'equilibrio.",
+            "step": "Il teorema è nella fonte, le cifre no. Gli angoli della vela e dello scafo seguono dalle forze laterali e longitudinali della pagina; la loro somma deve essere l’angolo del vento sentito."
           },
           "windward": {
             "title": "Contro il vento: 4,03 nodi",
@@ -34188,7 +34204,8 @@
             "title": "45° e la metà: 50,9°",
             "setting": "Lo yacht da ghiaccio con 10 miglia all'ora di vento sulla rotta migliore.",
             "reads": "Se l'angolo del vento sentito non cambia, la rotta migliore è a 45° più la sua metà.",
-            "why": "Verifica la ricerca della rotta migliore. Derivato: il triangolo dei venti dà cos γ · sin(γ − β), massimo a 45° + β/2. La pagina trova 52° in gradi interi."
+            "why": "Verifica la ricerca della rotta migliore. Derivato: il triangolo dei venti dà cos γ · sin(γ − β), massimo a 45° + β/2. La pagina trova 52° in gradi interi.",
+            "step": "Dal triangolo del vento la velocità verso il vento è proporzionale a cos γ · sin(γ − β). Cioè ½·(sin(2γ − β) − sin β), massima a 2γ − β = 90°."
           }
         },
         "uncertainty": {
@@ -34248,7 +34265,8 @@
             "title": "Neon 20 e 22: 9,9 mm di distanza",
             "setting": "Neon, 1000 volt, 0,20 tesla e una fenditura di 1 millimetro, come all’inizio.",
             "reads": "Due volte il raggio per esattamente 22 unità, meno due volte il raggio per esattamente 20.",
-            "why": "Verifica i punti sulla lastra. Il passo dalle fonti: le masse 20 e 22 di Aston messe nella formula di Dempster. Le masse esatte non sono intere, il che fa un centesimo di millimetro."
+            "why": "Verifica i punti sulla lastra. Il passo dalle fonti: le masse 20 e 22 di Aston messe nella formula di Dempster. Le masse esatte non sono intere, il che fa un centesimo di millimetro.",
+            "step": "La formula di Dempster dà il raggio per una massa, e l’immagine sta a due raggi dalla fenditura. Si mettono le masse 20 e 22 di Aston e si sottrae un punto dall’altro: è la distanza."
           },
           "neon": {
             "title": "Il neon nelle tabelle: 20,1797",
@@ -34499,7 +34517,8 @@
             "title": "150 g con il rapporto migliore: 2,98 mW",
             "setting": "Peso 150 g, rapporto migliore, il muscolo di Hill.",
             "reads": "La potenza massima in una sola formula, senza conoscere il peso migliore.",
-            "why": "Verifica che un rapporto sollevi un peso troppo grande a piena potenza. La formula è ricavata dall’equazione di Hill."
+            "why": "Verifica che un rapporto sollevi un peso troppo grande a piena potenza. La formula è ricavata dall’equazione di Hill.",
+            "step": "La fonte dà il carico con la potenza massima. Messo nell’equazione di Hill, la potenza stessa diventa b·(√(P₀ + a) − √a)². Il rapporto migliore porta ogni peso a questo carico."
           }
         },
         "nim": {
@@ -34610,13 +34629,15 @@
             "title": "La sola legge",
             "setting": "98 % di ossigeno, la clip calcola senza taratura.",
             "reads": "R = 0,4828; (3226,6 − 0,4828 · 693,4) / (2907,0 + 0,4828 · 520,6) = 91,6 %.",
-            "why": "Verifica di quanto sbaglia la lettura senza taratura. Derivato: l’R con la deviazione è messo nella formula senza."
+            "why": "Verifica di quanto sbaglia la lettura senza taratura. Derivato: l’R con la deviazione è messo nella formula senza.",
+            "step": "Prima R nasce con il percorso più lungo della luce rossa; poi questo R va nella formula della fonte, che prende i due percorsi per uguali. Il risultato è ciò che la pinza mostra senza taratura."
           },
           "veins": {
             "title": "Anche le vene pulsano",
             "setting": "98 % nelle arterie, 73 % nelle vene, quota delle vene 40 %.",
             "reads": "0,98 − 0,25 · 0,4 = 0,88; R = 0,893; 110 − 25 · 0,893 = 87,7 %.",
-            "why": "Verifica che cosa mostra la clip quando non pulsano solo le arterie. Derivato: se pulsano due tipi di sangue, le loro quote si mescolano."
+            "why": "Verifica che cosa mostra la clip quando non pulsano solo le arterie. Derivato: se pulsano due tipi di sangue, le loro quote si mescolano.",
+            "step": "Quando pulsano due tipi di sangue, per la luce conta la miscela: 0,6 · 98 % + 0,4 · 73 % = 88 %. Ne segue R e, con la retta di taratura della fonte, la lettura."
           }
         },
         "siphon": {
@@ -34807,7 +34828,8 @@
             "title": "Dieci passi per il lungo: restano 2,0956",
             "setting": "Valle lunga, partenza a 3,5 a sinistra del fondo, ampiezza del passo 0,05, senza slancio.",
             "reads": "Per il lungo la curvatura è 1, quindi dopo ogni passo resta il 95 % della distanza.",
-            "why": "Verifica il cammino passo dopo passo con il prodotto già svolto. Derivato dal fattore 1 − ηλ della fonte."
+            "why": "Verifica il cammino passo dopo passo con il prodotto già svolto. Derivato dal fattore 1 − ηλ della fonte.",
+            "step": "La fonte dà il fattore di ogni passo, 1 − ηλ. Con η = 0,05 e λ = 1 vale 0,95; dopo dieci passi resta 3,5 · 0,95¹⁰."
           }
         },
         "mobius": {
@@ -34883,7 +34905,8 @@
             "title": "Il campo stretto di Galileo: 14,0′",
             "setting": "Galileo, lungo 980 mm, 30 volte, pupilla di 4 mm.",
             "reads": "Tanto era lungo il cannocchiale più potente di Galileo, e circa tanto ingrandiva. Un raggio per il centro della lente davanti colpisce la pupilla solo se arriva quasi diritto.",
-            "why": "Verifica il campo visivo. Derivato: la fonte dice solo che era stretto. La larghezza della pupilla è supposta; la Luna misura 31′."
+            "why": "Verifica il campo visivo. Derivato: la fonte dice solo che era stretto. La larghezza della pupilla è supposta; la Luna misura 31′.",
+            "step": "Un raggio colpisce appena la pupilla se in 980 mm devia di metà del suo diametro: 2/980 = 7,0′. Dai due lati sono 14,0′."
           }
         },
         "thermos": {

@@ -13256,6 +13256,8 @@ def _second_series(out: dict[str, Any]) -> None:
     _heatpump_cases(out)
     _muscle_cases(out)
     _sewing_cases(out)
+    _staging_cases(out)
+    _telescope_cases(out)
 
 
 #: Who sorts faster?: the page's twenty cards from 1945, sorted and reversed;
@@ -20637,9 +20639,7 @@ def _windturbine_cases(out: dict[str, Any]) -> None:
         "constants": {name: getattr(e, name) for name in names},
         "wheels": [{"wheel": asdict(w), "figures": asdict(e.figures(w))} for w in wheels],
         "machine": [[v, e.wind_w_m2(v), e.machine_w_m2(v)] for v in (0.0, 2.9, 3.0, 8.0, 11.2, 11.3, 25.0, 25.1)],
-        "tubes": [
-            [r, x, e.speed_share(r, x)] for r in (0.1, 1 / 3, 1.0) for x in (-5.6, 0.0, 1.0, 5.6)
-        ],
+        "tubes": [[r, x, e.speed_share(r, x)] for r in (0.1, 1 / 3, 1.0) for x in (-5.6, 0.0, 1.0, 5.6)],
         "marks": [[r, shift, e.marks(r, shift)] for r, shift in ((0.1, 0.0), (0.7, 0.4), (1.0, 0.95))],
     }
 

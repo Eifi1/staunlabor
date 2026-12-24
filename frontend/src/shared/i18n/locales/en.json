@@ -32058,19 +32058,22 @@
             "title": "The wrong clock, found by hand",
             "setting": "Satellites 1 and 2 at 40° left and right, satellite 3 straight overhead. The phone's clock is 3 ms fast.",
             "reads": "Measured are 22,964.27 km to satellites 1 and 2 and 21,090.38 km to satellite 3. So K = 28,435.89 km, y = 6371 km and b = 3.000 ms.",
-            "why": "Checks the search in steps against a solution in one go. Derived: straight above the phone p₃ = a − y + c·b. Put c·b from this into the equation for satellite 1, and y² drops out."
+            "why": "Checks the search in steps against a solution in one go. Derived: straight above the phone p₃ = a − y + c·b. Put c·b from this into the equation for satellite 1, and y² drops out.",
+            "step": "The source gives the equations, not their solution. Straight above the phone p₃ = a − y + c·b holds; with c·b from this put into the equation for satellite 1, y² drops out, and y and b can be worked out directly."
           },
           "plane": {
             "title": "Three satellites: the place 2.6 times as blurred",
             "setting": "Satellites 1 and 2 left and right at a height of 30° (48° at the Earth's centre), satellite 3 straight overhead.",
             "reads": "Sideways it is 1/(2·0.75) = 0.667, in height 1.5/0.25 = 6; D = √6.667 = 2.58.",
-            "why": "Checks how errors of measurement pass on to the place. Derived: the difference between the errors of satellites 1 and 2 shifts the place sideways, their mean against the error of satellite 3 shifts it up or down."
+            "why": "Checks how errors of measurement pass on to the place. Derived: the difference between the errors of satellites 1 and 2 shifts the place sideways, their mean against the error of satellite 3 shifts it up or down.",
+            "step": "The source's matrix, here with three unknowns: sideways, height and clock. Sideways 1/(2·cos² 30°) is left, in height 1.5/(1 − sin 30°)²; D is the root of their sum."
           },
           "space": {
             "title": "Four satellites in space",
             "setting": "One satellite straight overhead, three around at a height of 30°, 120° apart. Drawn is the plane case with two at a height of 30°.",
             "reads": "Sideways, both directions together, (4/3)/0.75 = 1.78, in height (4/3)/0.25 = 5.33; D = √7.11 = 2.67.",
-            "why": "Checks the step from the plane into space, with four unknowns instead of three. Derived as in the plane case."
+            "why": "Checks the step from the plane into space, with four unknowns instead of three. Derived as in the plane case.",
+            "step": "The same matrix of the source with four unknowns. Three satellites around give (4/3)/cos² 30° sideways, their mean against the one overhead (4/3)/(1 − sin 30°)²; D is the root of their sum."
           }
         },
         "eclipse": {
@@ -32141,13 +32144,15 @@
             "title": "A third for the friction: 370 MW",
             "setting": "The page’s pipe, 3 m wide, 400 m of height.",
             "reads": "Derived: Q·(H − k·Q²) is largest where its derivative H − 3·k·Q² is nought, that is at h = H/3.",
-            "why": "Checks the most a pipe gives. By hand: Q = 157 m³/s, two thirds of the height and 0.9 for the machine: 370 MW."
+            "why": "Checks the most a pipe gives. By hand: Q = 157 m³/s, two thirds of the height and 0.9 for the machine: 370 MW.",
+            "step": "The power is proportional to Q·(H − k·Q²). Its derivative H − 3·k·Q² is nought where friction k·Q² takes just a third of the height; from this follows Q."
           },
           "night": {
             "title": "What is left over at night: 0.102 GWh",
             "setting": "The page’s town with a power station that runs evenly day and night and generates exactly what the town uses.",
             "reads": "Derived: pumping takes everything by which the mean use exceeds the use of the moment, added up over the day.",
-            "why": "Checks the day’s account: steps of five minutes against a sum second by second."
+            "why": "Checks the day’s account: steps of five minutes against a sum second by second.",
+            "step": "The sources give no such result. The station always supplies the mean; where the town uses less, the difference is left over, and here it is added up over the day."
           }
         },
         "windturbine": {
@@ -32185,7 +32190,8 @@
             "title": "A year with a mean of 6 m/s: 24.7% of full power",
             "setting": "The reference turbine in Rayleigh-distributed wind with a yearly mean of 6 m/s.",
             "reads": "The integral over all strengths of wind, solved in closed form with the incomplete gamma function.",
-            "why": "Checks the page's sum against another way of reckoning. Derived: with s = π/4 · (v/6)², v³ times the distribution turns into the function γ(5/2, s). That gives 0.2467."
+            "why": "Checks the page's sum against another way of reckoning. Derived: with s = π/4 · (v/6)², v³ times the distribution turns into the function γ(5/2, s). That gives 0.2467.",
+            "step": "The sources give the distribution and the turbine, not the yield. With s = π/4 · (v/6)², v³ times the distribution up to full power turns into γ(5/2, s); above it only counts how often the wind lies between rated and cut-out speed."
           }
         },
         "heatpump": {
@@ -32223,7 +32229,8 @@
             "title": "What stays in the kitchen: 1 kWh",
             "setting": "The fridge with 4 °C inside and 35 °C at the back, without any losses.",
             "reads": "In heating the heat that comes out warm counts, in cooling the heat drawn out cold. The two coefficients of performance differ by exactly 1: the electricity.",
-            "why": "Checks the kitchen's balance. The step: the heat drawn out gets back in from the kitchen, so the difference is what stays. By hand: 308.15/31 − 277.15/31 = 1."
+            "why": "Checks the kitchen's balance. The step: the heat drawn out gets back in from the kitchen, so the difference is what stays. By hand: 308.15/31 − 277.15/31 = 1.",
+            "step": "For each kWh of electricity T_w/(T_w − T_c) comes out at the back, and T_c/(T_w − T_c) goes from the inside. The heat drawn out gets back in from the kitchen; what stays is the difference, exactly 1."
           }
         },
         "governor": {
@@ -32360,7 +32367,8 @@
             "title": "5 mm wrong: a circle of a good 5 m",
             "setting": "The pins are 10.5 cm apart instead of 10 cm, the drive stands at 50°.",
             "reads": "C's circle cuts the line OQ at 20.5 cm and at 0.5 cm. These become 25.61 cm and 1050 cm; half the difference is 512.2 cm.",
-            "why": "Checks the large circle. The radius of the circle through three places of the pen is measured. Derived from the constant product; that it becomes a circle is in Kempe."
+            "why": "Checks the large circle. The radius of the circle through three places of the pen is measured. Derived from the constant product; that it becomes a circle is in Kempe.",
+            "step": "By the sources OC·OP is always 525 cm². The two points where C's circle cuts the line OQ thus become 525/20.5 and 525/0.5 cm; they lie opposite each other on the new circle."
           },
           "eight": {
             "title": "Watt's curve, measured crosswise",
@@ -32372,13 +32380,15 @@
             "title": "The fifth power",
             "setting": "Watt with 20 and 10 cm, the drive at 13°. The pen stands 3.0854 cm above the middle.",
             "reads": "3.0854⁵ / (4 · 10 · 20³) = 0.00087 cm, that is 0.0087 mm. The page has 0.0090 mm.",
-            "why": "Checks how small the error is near the middle. The fifth power is the source's, the factor is derived here. 3 % is allowed because the formula holds only near the middle."
+            "why": "Checks how small the error is near the middle. The fifth power is the source's, the factor is derived here. 3 % is allowed because the formula holds only near the middle.",
+            "step": "The source gives the fifth power, not the factor. Expanding the pen's place for small heights y, the lower terms cancel and y⁵/(4·k·r³) is left, with the coupler k and the arm r."
           },
           "stroke": {
             "title": "The line is 46.3 cm long",
             "setting": "Peaucellier with 25 and 10 cm, the rhombus folded flat (90°).",
             "reads": "OP is then 25 + 10 = 35 cm; √(35² − 26.25²) = 23.15 cm upwards and as much downwards.",
-            "why": "Checks where the pen's way ends. Derived with Pythagoras."
+            "why": "Checks where the pen's way ends. Derived with Pythagoras.",
+            "step": "With the rhombus flat, OP is as long as both rods together. The line stands 26.25 cm from O; Pythagoras gives half the way."
           }
         },
         "engine": {
@@ -32644,7 +32654,8 @@
             "title": "Straight against Jupiter’s way",
             "setting": "Aimed 4.81 million km in front of Jupiter, speed and direction as at the start of the page.",
             "reads": "The turn is 49°; with 131° that makes 180°. What is left is 12.749 − 7.6 = 5.149 km/s.",
-            "why": "Checks that passing in front slows down. Derived: where two arrows point against each other, one is taken off the other."
+            "why": "Checks that passing in front slows down. Derived: where two arrows point against each other, one is taken off the other.",
+            "step": "Seen from Jupiter the speed stays the same and only the direction turns. If it then points straight against Jupiter's way, the speed as seen from the sun is the difference of the two."
           },
           "loss": {
             "title": "What Jupiter loses",
@@ -33768,7 +33779,8 @@
             "title": "One piece, measured",
             "setting": "Halley’s comet, the first of twelve pieces.",
             "reads": "π · 17.94² · 0.2536 / 12 = 21.37 au².",
-            "why": "Checks the law of areas on the path as drawn. Derived: if all pieces are equal, each is a twelfth of the ellipse."
+            "why": "Checks the law of areas on the path as drawn. Derived: if all pieces are equal, each is a twelfth of the ellipse.",
+            "step": "The source says only that equal times give equal areas. Twelve equal times therefore divide the whole ellipse π·a·b into twelve equal pieces, with b = a·√(1 − e²)."
           }
         },
         "pulsar": {
@@ -33776,7 +33788,8 @@
             "title": "112.5 times smaller: 12,656 times as fast",
             "setting": "A core that turns once in 100 seconds, shrunk to 12 km.",
             "reads": "If the angular momentum stays, the rate of turning rises with the square of the shrinking: (1350/12)².",
-            "why": "Tests the page's basic idea. The step from the sources: a ball's moment of inertia grows with the square of its radius, for the same mass and the same build."
+            "why": "Tests the page's basic idea. The step from the sources: a ball's moment of inertia grows with the square of its radius, for the same mass and the same build.",
+            "step": "If I·ω stays the same and I grows with R², ω grows with 1/R². The radius shrinks from 1350 to 12 km, 112.5 times; squared, 12,656."
           },
           "simulated": {
             "title": "From a simulation: 1.30 milliseconds",
@@ -34106,13 +34119,15 @@
             "title": "Air and tyres equal: 76 km/h",
             "setting": "The car from the start.",
             "reads": "Both forces set equal and solved for the speed.",
-            "why": "Checks the crossover. By hand: the tyres' 176.58 N give 21.24 m/s, so 76.5 km/h."
+            "why": "Checks the crossover. By hand: the tyres' 176.58 N give 21.24 m/s, so 76.5 km/h.",
+            "step": "Both formulas are in the sources. Set equal, ½·ρ·c_w·A·v² = c_r·m·g, and solved for v they give the speed."
           },
           "thrifty": {
             "title": "Least electricity with the heating on: 53 km/h",
             "setting": "The car from the start with 3 kW besides, without wind.",
             "reads": "Without wind the speed with the least electricity for the way is a cube root.",
-            "why": "Checks the page's search, which does without this formula. By hand: 52.84 km/h."
+            "why": "Checks the page's search, which does without this formula. By hand: 52.84 km/h.",
+            "step": "The use for each stretch of way is rolling + air + heating/v. It is least where its derivative is nought: ρ·c_w·A·v/η = P/v², so v³ = η·P/(ρ·c_w·A) with η = 0.825."
           },
           "coasting": {
             "title": "A car left to coast: 478.5 N",
@@ -34164,7 +34179,8 @@
             "title": "Two angles make the third: 36.6°",
             "setting": "The page's start: keelboat, 5 m/s, course 60°, sail 25°.",
             "reads": "The sail's angle and the hull's together give the angle of the felt wind.",
-            "why": "From the page's own forces: 9.95° + 26.67° = 36.6°. Checks that the search for the speed finds the balance."
+            "why": "From the page's own forces: 9.95° + 26.67° = 36.6°. Checks that the search for the speed finds the balance.",
+            "step": "The theorem is in the source, the figures are not. The sail's and the hull's angles each follow from the page's sideways and lengthways forces; their sum must be the angle of the felt wind."
           },
           "windward": {
             "title": "Against the wind: 4.03 knots",
@@ -34188,7 +34204,8 @@
             "title": "45° and the half: 50.9°",
             "setting": "The ice yacht in 10 miles an hour of wind on its best course.",
             "reads": "If the felt wind's angle stays the same, the best course lies at 45° and half of it.",
-            "why": "Checks the search for the best course. Derived: the wind triangle gives cos γ · sin(γ − β), greatest at 45° + β/2. The page finds 52° in whole degrees."
+            "why": "Checks the search for the best course. Derived: the wind triangle gives cos γ · sin(γ − β), greatest at 45° + β/2. The page finds 52° in whole degrees.",
+            "step": "From the wind triangle the speed to windward is proportional to cos γ · sin(γ − β). That is ½·(sin(2γ − β) − sin β), greatest at 2γ − β = 90°."
           }
         },
         "uncertainty": {
@@ -34248,7 +34265,8 @@
             "title": "Neon-20 and 22: 9.9 mm apart",
             "setting": "Neon, 1000 volts, 0.20 tesla and a slit of 1 millimetre, as at the start.",
             "reads": "Twice the radius for exactly 22 units, less twice the radius for exactly 20.",
-            "why": "Checks the places on the plate. The step from the sources: Aston’s masses 20 and 22 put into Dempster’s formula. The exact masses are not whole numbers, which makes a hundredth of a millimetre."
+            "why": "Checks the places on the plate. The step from the sources: Aston’s masses 20 and 22 put into Dempster’s formula. The exact masses are not whole numbers, which makes a hundredth of a millimetre.",
+            "step": "Dempster's formula gives the radius for a mass, and the image lies two radii from the slit. Aston's masses 20 and 22 put in and one place taken from the other: that is the gap."
           },
           "neon": {
             "title": "Neon in the tables: 20.1797",
@@ -34499,7 +34517,8 @@
             "title": "150 g in the best gear: 2.98 mW",
             "setting": "Weight 150 g, best gear, Hill's muscle.",
             "reads": "The greatest power in one formula, without knowing the best weight.",
-            "why": "Checks that a gear lifts a weight that is too heavy with full power. The formula is derived from Hill's equation."
+            "why": "Checks that a gear lifts a weight that is too heavy with full power. The formula is derived from Hill's equation.",
+            "step": "The source gives the load with the greatest power. Put into Hill's equation, the power itself becomes b·(√(P₀ + a) − √a)². The best gear brings every weight to this load."
           }
         },
         "nim": {
@@ -34610,13 +34629,15 @@
             "title": "The bare law",
             "setting": "98 % oxygen, the clip reckons without calibration.",
             "reads": "R = 0.4828; (3226.6 − 0.4828 · 693.4) / (2907.0 + 0.4828 · 520.6) = 91.6 %.",
-            "why": "Checks how far off the reading is without calibration. Derived: the R with the detour is put into the formula without it."
+            "why": "Checks how far off the reading is without calibration. Derived: the R with the detour is put into the formula without it.",
+            "step": "First R comes about with the red light's longer way; then this R is put into the source's formula, which takes both ways to be equally long. What comes out is what the clip shows without calibration."
           },
           "veins": {
             "title": "The veins beat along",
             "setting": "98 % in the arteries, 73 % in the veins, the veins’ share 40 %.",
             "reads": "0.98 − 0.25 · 0.4 = 0.88; R = 0.893; 110 − 25 · 0.893 = 87.7 %.",
-            "why": "Checks what the clip shows when not only the arteries beat. Derived: when two kinds of blood beat, their shares mix."
+            "why": "Checks what the clip shows when not only the arteries beat. Derived: when two kinds of blood beat, their shares mix.",
+            "step": "When two kinds of blood beat, the light counts their mixture: 0.6 · 98 % + 0.4 · 73 % = 88 %. From this follows R, and with the source's calibration line the reading."
           }
         },
         "siphon": {
@@ -34807,7 +34828,8 @@
             "title": "Ten steps along: 2.0956 left",
             "setting": "Long valley, start 3.5 to the left of the bottom, step size 0.05, no momentum.",
             "reads": "Along the valley the curvature is 1, so 95 % of every distance is left after a step.",
-            "why": "Checks the way step by step against the finished product. Derived from the source’s factor 1 − ηλ."
+            "why": "Checks the way step by step against the finished product. Derived from the source’s factor 1 − ηλ.",
+            "step": "The source gives the factor for each step, 1 − ηλ. With η = 0.05 and λ = 1 it is 0.95; after ten steps 3.5 · 0.95¹⁰ is left."
           }
         },
         "mobius": {
@@ -34883,7 +34905,8 @@
             "title": "Galileo’s narrow field: 14.0′",
             "setting": "Galileo, 980 mm long, 30 times, pupil 4 mm.",
             "reads": "This is how long Galileo’s most powerful telescope was, and about how much it magnified. A ray through the middle of the front lens meets the pupil only if it comes in almost straight.",
-            "why": "Checks the field of view. Derived: the source only says that it was narrow. The pupil’s width is assumed; the moon measures 31′."
+            "why": "Checks the field of view. Derived: the source only says that it was narrow. The pupil’s width is assumed; the moon measures 31′.",
+            "step": "A ray just meets the pupil if over the 980 mm it strays by half the pupil's width: 2/980 = 7.0′. To both sides that is 14.0′."
           }
         },
         "thermos": {
