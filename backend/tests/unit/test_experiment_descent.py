@@ -48,6 +48,12 @@ def test_in_the_valley_the_best_step_takes_50_and_from_0_2_on_none_arrives():
     assert [e.along(1.0, step, 10.0, 1) for step in (0.19, 0.21)] == pytest.approx([-0.9, -1.1])
 
 
+def test_a_walk_that_begins_on_the_valley_s_axis_never_feels_the_curvature_across():
+    # Why the page's limit says "across the valley".
+    assert [figures(step=step, y=0.0).state for step in (0.21, 1.0)] == ["arrived", "arrived"]
+    assert figures(step=1.0, y=0.0).steps == 1
+
+
 def test_a_smaller_step_is_slower_in_the_same_measure():
     assert figures(step=0.01).steps == 812 and figures(step=0.02).steps == 404
 

@@ -63,10 +63,9 @@ PROMISED_HOT_C = 80.0
 PROMISED_COLD_C = 9.0
 #: Between two collisions a nitrogen molecule flies this far in the room's air (Lasance), m; in thin air so much farther.
 FREE_PATH_M = 65e-9
-#: Dewar, 20 January 1893, with liquid oxygen: what evaporates in a high vacuum over what does in air; and with silver
-#: on the glass, over that in the vacuum, less than this.
+#: Dewar, 20 January 1893, with liquid oxygen: what evaporates in a high vacuum over what does in air. With silver on the
+#: glass it "is further reduced to more than a half", which may mean to under a half or to over one: no number is taken.
 DEWAR_VACUUM = 1 / 5
-DEWAR_SILVER_UNDER = 1 / 2
 
 #: The gap full of air and pumped empty, Pa.
 AIR_PA = 100_000.0

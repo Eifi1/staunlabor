@@ -235,10 +235,11 @@ def test_the_checks_hold():
 def test_the_words_carry_these_figures():
     words = _words()
     text = json.dumps(words, ensure_ascii=False)
-    for figure in ("17.5", "8.8", "58.8", "88", "72", "998", "983", "61.6", "67.1", "181.6", "178.1", "163.8", "166.0"):
+    for figure in ("17.5", "8.8", "88", "72", "998", "983", "61.6", "67.1", "181.6", "178.1", "163.8", "166.0"):
         assert figure in text, figure
     assert "928" in words["sweet"]["galton"]
     assert "173.4" in words["sweet"]["galton"]
+    assert f"{e.GALTON_WOMEN:.2f}" == "1.08" in words["sweet"]["galton"]
 
 
 @pytest.mark.parametrize(

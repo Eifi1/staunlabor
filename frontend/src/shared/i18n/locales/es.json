@@ -34880,19 +34880,19 @@
             "title": "Entre paredes plateadas: 0,31 W",
             "setting": "95 °C en una habitación a 20 °C, hueco vaciado y plateado: el inicio de la página.",
             "reads": "Dos paredes grandes, una frente a otra, intercambian radiación. Cuanto menor es ε, menos.",
-            "why": "Comprueba la plata. A mano, 0,313 W al llenar; la pared exterior está entonces a 20,6 °C."
+            "why": "Comprueba la plata. A mano, 0,313 W al llenar, con los 20,6 °C de la pared exterior que calcula la página."
           },
           "glass": {
             "title": "Entre paredes de vidrio desnudo: 16,6 W",
             "setting": "Vaciado, pero sin plata; lo demás como al inicio.",
             "reads": "La misma fórmula con la emisividad del vidrio, 0,91.",
-            "why": "Comprueba que el vacío solo no detiene la radiación. A mano, 16,6 W al llenar; la pared exterior está entonces a 53,2 °C."
+            "why": "Comprueba que el vacío solo no detiene la radiación. A mano, 16,6 W al llenar, con los 53,2 °C de la pared exterior que calcula la página."
           },
           "thin": {
             "title": "El aire enrarecido conduce aún el 31 %",
             "setting": "2 Pa de aire en el hueco plateado.",
             "reads": "Solo importa la presión por la anchura del hueco. La lista da 0,00800 en vez de 0,0260 W/(m·K) para 1 mm a 10,1 Pa; es lo mismo que 5 mm a 2,03 Pa.",
-            "why": "Comprueba el vaciado. A mano: 0,00800/0,0260 = 30,8 %."
+            "why": "La lista se calculó con la misma fórmula aproximada: se comprueba que la página la aplica bien, no el aire mismo. A mano: 0,00800/0,0260 = 30,8 %."
           },
           "promise": {
             "title": "Aún 80 °C tras seis horas",
@@ -70596,7 +70596,7 @@
         "answer": "Los segundos los cuenta una cadena de interruptores, y lo que cuenta en realidad son vibraciones. El primer interruptor cambia con cada vibración, el segundo con cada dos, el tercero con cada cuatro. Tras quince interruptores han pasado 32 768 vibraciones, y la aguja recibe un empujón. Por eso el diapasón está afinado justo a ese número: es el producto de quince doses.",
         "top": "Contar no basta: el ritmo también debe mantenerse. El truco está en el corte. El diapasón se corta del cristal de modo que vibre más rápido a unos 25 °C. Alrededor de una cima el terreno es plano, y un grado de más o de menos apenas cambia nada. Un diapasón de acero no tiene cima aquí. Con cada grado se vuelve igual de más lento.",
         "caption": "Los dos diapasones van bien a 25 °C. El cuarzo también pierde, pero tan poco que aquí casi no se ve.",
-        "numbers": "Un grado más cuesta al diapasón de cuarzo 0,003 s al día; a uno típico de acero, 7,4 s. Con diez grados más son 0,29 s y 74 s. En el cuarzo, estar diez veces más lejos de la cima cuesta cien veces más, así que tampoco a él le gusta el frío."
+        "numbers": "Un grado más cuesta al diapasón de cuarzo 0,003 s al día; a uno típico de acero, 7,4 s. Con diez grados más son 0,29 s y 74 s. En el cuarzo, estar diez veces más lejos de la cima cuesta cien veces más, y por igual a ambos lados: también con frío el reloj se atrasa."
       },
       "model": {
         "intro": "Cada púa es una barra sujeta por abajo y libre por arriba. Si se dobla, vuelve como un resorte, y su propia masa la lleva más allá del centro.",
@@ -70781,17 +70781,18 @@
         "status": {
           "start": "En la salida, la altura es {{height}} y la pendiente, {{slope}}. El primer paso va directo cuesta abajo.",
           "start_line": "Al inicio, la recta dice {{mass}} kg a 1,65 m y {{more}} kg más por cada 10 cm. Su error es {{height}} kg².",
-          "walking": "Tras {{n}} pasos: altura {{height}}, pendiente {{slope}}.",
-          "walking_line": "Tras {{n}} pasos, la recta dice {{mass}} kg a 1,65 m y {{more}} kg más por cada 10 cm. Error: {{height}} kg².",
-          "outside": "Tras {{n}} pasos, el lugar queda fuera del mapa, a una altura de {{height}}.",
-          "valley": "En el fondo del valle tras {{n}} pasos: está llano, no se puede bajar más.",
-          "deep": "En la hoya profunda tras {{n}} pasos: nada en este mapa está más bajo.",
-          "shallow": "En la hoya poco profunda tras {{n}} pasos: está llano, pero en otra parte el terreno es más bajo.",
-          "level": "En terreno llano tras {{n}} pasos, sin estar en una hoya: ninguna pendiente indica el camino.",
-          "line": "Tras {{n}} pasos, la recta se ajusta tan bien como puede una recta: {{mass}} kg a 1,65 m, {{more}} kg más por cada 10 cm. Error: {{height}} kg².",
-          "lost": "Muy lejos del mapa tras {{n}} pasos; aquí se detiene el cálculo. Los pasos son demasiado largos.",
+          "walking": "Paso {{n}}: altura {{height}}, pendiente {{slope}}.",
+          "walking_line": "Paso {{n}}: la recta dice {{mass}} kg a 1,65 m y {{more}} kg más por cada 10 cm. Error: {{height}} kg².",
+          "outside": "Paso {{n}}: el lugar queda fuera del mapa, a una altura de {{height}}.",
+          "valley": "Paso {{n}}, en el fondo del valle: está llano, no se puede bajar más.",
+          "deep": "Paso {{n}}, en la hoya profunda: nada en este mapa está más bajo.",
+          "shallow": "Paso {{n}}, en la hoya poco profunda: está llano, pero en otra parte el terreno es más bajo.",
+          "level": "Paso {{n}}, en terreno llano, sin estar en una hoya: ninguna pendiente indica el camino.",
+          "line": "Paso {{n}}: la recta se ajusta tan bien como puede una recta: {{mass}} kg a 1,65 m, {{more}} kg más por cada 10 cm. Error: {{height}} kg².",
+          "lost": "Paso {{n}}, muy lejos del mapa; aquí se detiene el cálculo. Los pasos son demasiado largos.",
           "restless": "Ni siquiera tras {{n}} pasos está en reposo; aquí se detiene el cálculo."
-        }
+        },
+        "across": "a lo ancho del valle"
       },
       "chart": {
         "height": "Hacia la derecha, los pasos; hacia arriba, la altura sobre el punto más bajo, en potencias de diez.",
@@ -71069,9 +71070,9 @@
     },
     "thermos": {
       "at": {
-        "flask": "Una botella de vidrio dentro de otra, fundidas entre sí por el cuello. Dentro hay té, recién servido a 95 °C. Fuera está la habitación.",
+        "flask": "Una botella de vidrio dentro de otra, fundidas entre sí por el cuello. Dentro hay té, echado a 95 °C; al principio el reloj marca seis horas después. Fuera está la habitación.",
         "gap": "Entre los vidrios hay un hueco de 5 mm. Puede vaciarlo con una bomba y puede platear sus paredes.",
-        "you": "¿Cuál de las dos cosas importa más? Pruébelas por separado y luego juntas. Después eche agua fría."
+        "you": "¿Basta con una de las dos cosas? Pruébelas por separado y luego juntas. Después eche agua fría."
       },
       "view_scene": "La botella en corte con los tres caminos del calor y, al lado, la temperatura de la bebida durante un día",
       "view_trick": "La temperatura del té tras seis horas según la presión del aire en el hueco, con vidrio desnudo y plateado",
@@ -71140,7 +71141,7 @@
         "neck": "El tercer camino rodea el hueco. Aquí calculamos con un solo número G para cuello y tapón.",
         "neck_numbers": "Recién llena, la botella completa pierde 2,9 W. De ellos, 2,6 W salen por cuello y tapón, nueve décimas partes. Con G el doble, el té está a 69 °C tras seis horas, en vez de a 80. Si por ahí no saliera nada, estaría a 93 °C.",
         "cold": "La botella no sabe si debe mantener caliente o frío. Solo frena el calor, en ambos sentidos. El agua a 4 °C está a 7 °C tras seis horas y a 13 °C tras un día. Para entonces, té y agua han recorrido casi la misma parte del camino hasta la temperatura de la habitación: 59 y 58 %.",
-        "dewar": "El químico y físico James Dewar construyó recipientes así para el oxígeno líquido. En 1893 informó: en alto vacío se evapora solo una quinta parte de lo que se evapora en aire. Con plata en el vidrio, eso se reduce de nuevo a menos de la mitad.",
+        "dewar": "El químico y físico James Dewar construyó recipientes así para el oxígeno líquido. En 1893 informó: en alto vacío se evapora solo una quinta parte de lo que se evapora en aire. Con plata en el vidrio se evapora aún bastante menos.",
         "mug": "Y así se enfría el café en una taza abierta:"
       },
       "symbols": {
@@ -71171,7 +71172,7 @@
         "left_out": "Se omiten el grosor y el calor de las paredes, la curvatura del hueco, las capas en la bebida, abrir y servir, y el vapor. El té se calcula como agua."
       },
       "sweet": {
-        "answer": "El vacío solo sube el té, tras seis horas, de 33 a 40 °C; la plata sola, a 43 °C. Ambas cosas juntas: 80 °C, y aún 51 °C tras un día. Los caminos van en paralelo. Si se cierra solo uno, el calor pasa por el otro, y más que antes. Solo cuando ambos están cerrados queda casi únicamente el cuello.",
+        "answer": "En este modelo, con un hueco de 5 mm, el vacío solo sube el té, tras seis horas, de 33 a 40 °C; la plata sola, a 43 °C. Ambas cosas juntas: 80 °C, y aún 51 °C tras un día. Cuál ayuda más por separado depende del hueco: con 3 mm, la plata sola llegaría a solo 36 °C y el vacío solo seguiría en 40 °C. Los caminos van en paralelo. Si se cierra solo uno, el calor pasa por el otro, y más que antes. Solo cuando ambos están cerrados queda casi únicamente el cuello.",
         "pump": "Y medio vacío no basta. Si se saca el 99 % del aire de la botella plateada, se queda en 43 °C. El hueco debe estar tan vacío que las moléculas ya casi no se encuentren entre sí, sino solo con las paredes. Con una cienmilésima del aire son 67 °C; con una millonésima, 78 °C."
       }
     },
@@ -71201,7 +71202,7 @@
         "praise": "Efecto del elogio",
         "praise_hint": "Los puntos que el elogio añade de verdad en la segunda prueba. Con 0 no hace nada.",
         "blame": "Efecto de la reprimenda",
-        "blame_hint": "Póngalo en −3: la reprimenda perjudica, y aun así los reprendidos suelen mejorar.",
+        "blame_hint": "Con un 50 % de habilidad, póngalo en −3: la reprimenda perjudica, y aun así los reprendidos suelen mejorar.",
         "best_tile": "Los mejores: cambio",
         "worst_tile": "Los peores: cambio",
         "from_to": "de {{from}} a {{to}} puntos",
@@ -71218,7 +71219,7 @@
         "caption_change": "El cambio en puntos. La marca discontinua muestra lo esperable en un grupo muy grande sin ninguna palabra.",
         "status": {
           "first": "Primera prueba: los {{n}} mejores tienen {{best}} puntos en promedio; los {{n}} peores, {{worst}}.",
-          "second": "Los {{n}} mejores: {{best}} puntos en promedio, {{down}} de ellos peor. Los {{n}} peores: {{worst}} puntos en promedio, {{up}} de ellos mejor.",
+          "second": "Los {{n}} mejores: {{best}} puntos en promedio respecto a la primera prueba, {{down}} de ellos peor. Los {{n}} peores: {{worst}} puntos en promedio, {{up}} de ellos mejor.",
           "nothing": "Las palabras no han tenido nada que ver.",
           "words": "El efecto ajustado para quienes las oyeron: elogio {{praise}}, reprimenda {{blame}} puntos.",
           "lot": "Con palabras frente a sin palabras en la segunda prueba: {{praise}} puntos entre los mejores, {{blame}} entre los peores. Solo el azar supone aquí hasta {{doubt}} puntos en unos dos de cada tres casos."
@@ -71242,7 +71243,7 @@
         "foreseen": "De la distancia a la media queda en promedio la parte r. Esa parte es a la vez la correlación de las dos pruebas.",
         "foreseen_numbers": "Con r = 0,5 cabe esperar 60 después de 70 puntos, y 40 después de 30. Algunas personas quedan muy lejos de eso; solo vale en promedio.",
         "group": "Esta es la ventaja del mejor décimo de un grupo muy grande sobre la media, medida en dispersiones, y esto es lo que retrocede. Los peores suben lo mismo.",
-        "group_numbers": "Para el mejor décimo es una ventaja de 17,5 puntos. Con r = 0,5 se pierde la mitad: 8,8 puntos, de 67,5 a 58,8.",
+        "group_numbers": "Para el mejor décimo es una ventaja de 17,5 puntos. Con r = 0,5 se pierde la mitad, unos 8,8 puntos.",
         "less": "La probabilidad de hacerlo peor la próxima vez después de x puntos, mientras no todo sea habilidad.",
         "less_numbers": "Con r = 0,5 se baja en 72 de 100 casos después de 60 puntos, y en 88 después de 70. Cuanto mejor es el día, más seguro es que le siga uno menos bueno.",
         "spread": "El grupo no se junta por ello: la segunda prueba tiene tanta dispersión como la primera. Ahora están arriba otros, que esta vez tuvieron suerte."
@@ -71275,8 +71276,8 @@
         "back": "Que no hace falta ninguna causa se ve al mirar hacia atrás. Si se eligen los mejores según la segunda prueba, en la primera habían sido menos buenos: 61,6 en vez de 67,1 puntos. Un elogio después de la primera prueba no puede tener la culpa de eso.",
         "caption_back": "Las mismas cien personas, elegidas dos veces. El círculo lleno es la prueba por la que se eligieron; la línea discontinua es la media de 50.",
         "lot": "Lo que hace de verdad una palabra solo lo muestra la comparación: el sorteo divide el grupo, a una mitad se le habla y a la otra no. Ambas van hacia la media; la diferencia entre ellas viene de la palabra, salvo por el azar. Por la misma razón, toda prueba de un tratamiento necesita un grupo de comparación.",
-        "galton": "Francis Galton lo describió en las estaturas. En 1886 publicó una tabla de 928 hijos adultos y sus padres. Los padres que medían 181,6 cm en promedio tenían hijos de 178,1 cm en promedio; con padres de 163,8 cm, los hijos medían 166,0 cm. La media estaba en 173,4 cm, y de la distancia de los padres les quedaban a los hijos unos dos tercios. Galton lo llamó «regression».",
-        "caption_galton": "Cada círculo representa a todos los hijos de padres de una misma estatura; los círculos mayores, a más hijos. La línea continua es la recta por todos los hijos; la discontinua, hijos tan altos como sus padres. Galton multiplicó por 1,08 las estaturas de las mujeres.",
+        "galton": "Francis Galton lo describió en las estaturas. En 1886 publicó una tabla de 928 hijos adultos y sus padres, con las estaturas de las mujeres multiplicadas por 1,08 para igualarlas a las de los hombres. Los padres que medían 181,6 cm en promedio tenían hijos de 178,1 cm en promedio; con padres de 163,8 cm, los hijos medían 166,0 cm. La media estaba en 173,4 cm, y de la distancia de los padres les quedaban a los hijos unos dos tercios. Galton lo llamó «regression».",
+        "caption_galton": "Cada círculo representa a todos los hijos de padres de una misma estatura; los círculos mayores, a más hijos. La línea continua es la recta por todos los hijos; la discontinua, hijos tan altos como sus padres.",
         "heights": "Una estatura no es una prueba, y suerte significa aquí todo lo que la estatura de los padres no revela. Aun así, las personas no acaban siendo todas igual de altas. Y también vale al revés: los padres de hijos muy altos son, en promedio, menos altos que ellos."
       }
     }

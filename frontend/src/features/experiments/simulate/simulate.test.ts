@@ -16979,8 +16979,10 @@ describe("the hydraulic press's port (press)", () => {
 
   it("refuses what the engine refuses", () => {
     const page: press.Press = { narrow_m: 0.01, wide_m: 0.24, stroke_m: 0.1, load_kg: 2000, air_ml: 0 };
-    const refused = (change: Partial<press.Press>, strokes = 0) => () =>
-      press.figures({ ...page, ...change }, strokes);
+    const refused =
+      (change: Partial<press.Press>, strokes = 0) =>
+      () =>
+        press.figures({ ...page, ...change }, strokes);
     expect(refused({ narrow_m: 0.001 })).toThrow(/2 mm to 10 cm/);
     expect(refused({ wide_m: 0.009 })).toThrow(/as wide as the pump's/);
     expect(refused({ stroke_m: 0 })).toThrow(/1 cm to 1 m/);
@@ -18236,7 +18238,13 @@ describe("the port of the hall that rings on (reverb)", () => {
       const levels = row.levels.map(([t]) => [t, reverb.levelDb(ways, t)]);
       expect(differences(row.levels, levels), name).toEqual([]);
       const end = row.levels[8][0];
-      expect(differences(row.levels.map(([, db]) => db), reverb.decay(ways, end, 8)), name).toEqual([]);
+      expect(
+        differences(
+          row.levels.map(([, db]) => db),
+          reverb.decay(ways, end, 8),
+        ),
+        name,
+      ).toEqual([]);
       expect(differences([row.dots_s], [reverb.dotsS(ways)]), name).toEqual([]);
       // On its way between two hits a dot is on the line from one to the other.
       const way = ways[0];
@@ -19615,7 +19623,13 @@ describe("the port of the work laid by (bow)", () => {
       const name = JSON.stringify(setup);
       expect(differences(k.figures, bow.figures(setup)), name).toEqual([]);
       const way = bow.push(setup);
-      expect(differences(k.way, [0, 1, 60, 200].map((i) => way[i])), name).toEqual([]);
+      expect(
+        differences(
+          k.way,
+          [0, 1, 60, 200].map((i) => way[i]),
+        ),
+        name,
+      ).toEqual([]);
       const drawn = k.drawn.map(([u]) => [u, bow.forceN(setup, u), bow.storedJ(setup, u)]);
       expect(differences(k.drawn, drawn), name).toEqual([]);
       const { places, time_s } = bow.fly(bow.speedMs(setup), setup.arrow_kg);
@@ -20072,7 +20086,13 @@ describe("the port of the last match (nim)", () => {
     expect(() => nim.heapsOf({ ...page, last: "draws" as nim.Last })).toThrow(/the last match one of/);
     for (const c of [16, -1, 2.5]) expect(() => nim.heapsOf({ ...page, c })).toThrow(/four heaps of 0 to 15/);
     expect(() => nim.heapsOf({ ...page, a: 0 })).toThrow(/at least one match/);
-    for (const move of [[0, 0], [0, 4], [4, 1], [3, 1], [0, 1.5]] as const) {
+    for (const move of [
+      [0, 0],
+      [0, 4],
+      [4, 1],
+      [3, 1],
+      [0, 1.5],
+    ] as const) {
       expect(() => nim.after([3, 4, 5, 0], move)).toThrow(/a move takes/);
     }
     expect(() => nim.reply([0, 0, 0, 0], "wins")).toThrow(/no match is left/);
@@ -20165,7 +20185,11 @@ describe("the port of the walk down to the valley in fog (descent)", () => {
     // AlexNet's weights stand in the page's prose only.
     expectEngineConstants([descent], c.constants, ["ALEXNET_WEIGHTS"]);
     for (const [land, x, y, ...rest] of c.lands as [descent.Land, number, number, ...number[]][]) {
-      const here = [descent.height(land, 7, x, y), ...descent.slope(land, 7, x, y), ...descent.curvatures(land, 7, x, y)];
+      const here = [
+        descent.height(land, 7, x, y),
+        ...descent.slope(land, 7, x, y),
+        ...descent.curvatures(land, 7, x, y),
+      ];
       expect(differences(rest, here), `${land} ${x} ${y}`).toEqual([]);
     }
     for (const [land, places] of Object.entries(c.bottoms)) {

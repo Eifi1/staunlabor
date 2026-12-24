@@ -18036,9 +18036,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
     },
     town: {
       tex: String.raw`E = \frac{100\,000 \cdot 4500\ \text{kWh}}{365}`,
-      symbols: [
-        { tex: "E", key: "reservoir_Etown", unit: "kWh" },
-      ],
+      symbols: [{ tex: "E", key: "reservoir_Etown", unit: "kWh" }],
     },
     friction: {
       tex: String.raw`h = f\,\frac{8}{\pi^2 g}\,\frac{Q^2}{D^5}\,L, \qquad \frac{1}{\sqrt f} = -2 \log_{10} \frac{\varepsilon}{3.7\,D}`,
@@ -19501,11 +19499,7 @@ export const CHECK_FORMULAS: Record<string, Record<string, CheckFormula>> = {
     },
     undone: {
       tex: String.raw`\begin{gathered} B_0 = \left(1 - e^{-T/\tau}\right) e^{-U/\tau} - \left(1 - e^{-U/\tau}\right) \\ |B_0| = 0.11 < s \;\Rightarrow\; D = 0 \end{gathered}`,
-      symbols: [
-        { tex: "B_0", key: "waterfall_B0" },
-        { tex: "U", key: "waterfall_U", unit: "s" },
-        ...WATERFALL_LASTS,
-      ],
+      symbols: [{ tex: "B_0", key: "waterfall_B0" }, { tex: "U", key: "waterfall_U", unit: "s" }, ...WATERFALL_LASTS],
     },
     constant: {
       tex: String.raw`a = 1 - e^{-T/\tau} = 1 - \frac{1}{e} = 63.2\,\%, \qquad T = \tau`,

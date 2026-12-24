@@ -242,6 +242,8 @@ function DescentTiles({ setup, shown, at, steps }: { setup: Setup; shown: Descen
   const high = height(land, stretch, ...at);
   const steep = Math.hypot(...slope(land, stretch, ...at));
   const deeper = land === "hills" ? p("deeper") : undefined;
+  // A walk that begins on the valley's axis never feels the curvature across, and its limit with it.
+  const where = land === "valley" ? p("across") : deeper;
   return (
     <Figures
       tiles={[
@@ -255,7 +257,7 @@ function DescentTiles({ setup, shown, at, steps }: { setup: Setup; shown: Descen
         },
         { key: "slope", label: p("slope_tile"), value: steep, digits: digitsOf(steep), unit: line ? "kg" : undefined },
         { key: "curve", label: p("curve_tile"), value: shown.strongest, digits: 2, note: deeper },
-        { key: "limit", label: p("limit_tile"), value: shown.limit, digits: 3, note: deeper },
+        { key: "limit", label: p("limit_tile"), value: shown.limit, digits: 3, note: where },
         { key: "best", label: p("best_tile"), value: shown.best, digits: 3, note: deeper },
       ]}
     />

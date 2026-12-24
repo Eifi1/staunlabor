@@ -34880,19 +34880,19 @@
             "title": "Between silvered walls: 0.31 W",
             "setting": "95 °C in a room of 20 °C, the gap pumped empty and silvered: the page’s start.",
             "reads": "Two large walls facing each other exchange radiation. The smaller ε, the less.",
-            "why": "Checks the silver. By hand 0.313 W at the filling; the outer wall is then at 20.6 °C."
+            "why": "Checks the silver. By hand 0.313 W at the filling, with the outer wall’s 20.6 °C as the page works it out."
           },
           "glass": {
             "title": "Between bare glass walls: 16.6 W",
             "setting": "Pumped empty but without silver; otherwise as at the start.",
             "reads": "The same formula with the emissivity of glass, 0.91.",
-            "why": "Checks that a vacuum alone does not stop the radiation. By hand 16.6 W at the filling; the outer wall is then at 53.2 °C."
+            "why": "Checks that a vacuum alone does not stop the radiation. By hand 16.6 W at the filling, with the outer wall’s 53.2 °C as the page works it out."
           },
           "thin": {
             "title": "Thin air still conducts 31 %",
             "setting": "2 Pa of air in the silvered gap.",
             "reads": "Only pressure times width of the gap matters. The list gives 0.00800 instead of 0.0260 W/(m·K) for 1 mm at 10.1 Pa; that is the same as 5 mm at 2.03 Pa.",
-            "why": "Checks the pumping. By hand: 0.00800/0.0260 = 30.8 %."
+            "why": "The list was worked out with the same approximation: this checks that the page applies it correctly, not the air itself. By hand: 0.00800/0.0260 = 30.8 %."
           },
           "promise": {
             "title": "Still 80 °C after six hours",
@@ -70596,7 +70596,7 @@
         "answer": "A chain of switches counts the seconds, and what it really counts is swings. The first switch flips at every swing, the second at every second one, the third at every fourth. After fifteen switches 32,768 swings have gone by, and the hand gets a push. That is why the fork is tuned to exactly this number: it is fifteen twos multiplied together.",
         "top": "Counting alone is not enough; the beat must also stay the same. The trick is in the cut: the fork is cut from the crystal in such a way that it swings fastest at about 25 °C. Around a peak the ground is level, and one degree to the side changes almost nothing. A steel fork has no peak here. It slows by the same amount with every degree.",
         "caption": "Both forks are right at 25 °C. The quartz loses too, but so little that it hardly shows here.",
-        "numbers": "One degree warmer costs the quartz fork 0.003 s a day, a typical steel fork 7.4 s. Ten degrees warmer it is 0.29 s and 74 s. For quartz, ten times as far from the peak costs a hundred times as much, so it does not like the cold either."
+        "numbers": "One degree warmer costs the quartz fork 0.003 s a day, a typical steel fork 7.4 s. Ten degrees warmer it is 0.29 s and 74 s. For quartz, ten times as far from the peak costs a hundred times as much, and equally on both sides: in the cold the watch loses too."
       },
       "model": {
         "intro": "Each tine is a bar held fast at the bottom and free at the top. Bend it and it springs back, and its own mass carries it on past the middle.",
@@ -70781,17 +70781,18 @@
         "status": {
           "start": "At the start the land is {{height}} high and the slope is {{slope}}. The first step leads straight downhill.",
           "start_line": "At the start the line says {{mass}} kg at 1.65 m and {{more}} kg more per 10 cm. Its error is {{height}} kg².",
-          "walking": "After {{n}} steps: height {{height}}, slope {{slope}}.",
-          "walking_line": "After {{n}} steps the line says {{mass}} kg at 1.65 m and {{more}} kg more per 10 cm. Error: {{height}} kg².",
-          "outside": "After {{n}} steps the place lies off the map, at a height of {{height}}.",
-          "valley": "At the bottom of the valley after {{n}} steps: it is level, there is no way further down.",
-          "deep": "In the deep hollow after {{n}} steps: nothing on this map lies lower.",
-          "shallow": "In the shallow hollow after {{n}} steps: it is level, yet elsewhere the land lies lower.",
-          "level": "On level ground after {{n}} steps without being in a hollow: no slope shows the way.",
-          "line": "After {{n}} steps the line fits as well as a straight line can: {{mass}} kg at 1.65 m, {{more}} kg more per 10 cm. Error: {{height}} kg².",
-          "lost": "Far off the map after {{n}} steps; the reckoning stops here. The steps are too long.",
+          "walking": "Step {{n}}: height {{height}}, slope {{slope}}.",
+          "walking_line": "Step {{n}}: the line says {{mass}} kg at 1.65 m and {{more}} kg more per 10 cm. Error: {{height}} kg².",
+          "outside": "Step {{n}}: the place lies off the map, at a height of {{height}}.",
+          "valley": "Step {{n}}, at the bottom of the valley: it is level, there is no way further down.",
+          "deep": "Step {{n}}, in the deep hollow: nothing on this map lies lower.",
+          "shallow": "Step {{n}}, in the shallow hollow: it is level, yet elsewhere the land lies lower.",
+          "level": "Step {{n}}, on level ground without being in a hollow: no slope shows the way.",
+          "line": "Step {{n}}: the line fits as well as a straight line can: {{mass}} kg at 1.65 m, {{more}} kg more per 10 cm. Error: {{height}} kg².",
+          "lost": "Step {{n}}, far off the map; the reckoning stops here. The steps are too long.",
           "restless": "Not at rest even after {{n}} steps; the reckoning stops here."
-        }
+        },
+        "across": "across the valley"
       },
       "chart": {
         "height": "To the right the steps, upwards the height above the lowest place, in powers of ten.",
@@ -71069,9 +71070,9 @@
     },
     "thermos": {
       "at": {
-        "flask": "A glass bottle inside a glass bottle, melted together at the neck. Inside is tea, freshly poured at 95 °C. Outside is the room.",
+        "flask": "A glass bottle inside a glass bottle, melted together at the neck. Inside is tea, poured in at 95 °C; at the start the clock stands at six hours after that. Outside is the room.",
         "gap": "Between the glasses is a gap of 5 mm. You can pump it empty, and you can silver its walls.",
-        "you": "Which of the two matters more? Try them one at a time, then together. Then pour in cold water."
+        "you": "Is one of the two enough? Try them one at a time, then together. Then pour in cold water."
       },
       "view_scene": "The flask cut open with the heat’s three ways, beside it the drink’s temperature over a day",
       "view_trick": "The tea’s temperature after six hours over the pressure of the air in the gap, for bare and for silvered glass",
@@ -71140,7 +71141,7 @@
         "neck": "The third way leads past the gap. Here we reckon with a single number G for neck and stopper.",
         "neck_numbers": "Freshly filled, the fully equipped flask loses 2.9 W. Of that, 2.6 W go through neck and stopper, nine tenths. With G twice as large, the tea is at 69 °C after six hours instead of 80. If nothing at all left that way, it would be 93 °C.",
         "cold": "The flask does not know whether to keep warm or cold. It only slows heat down, in both directions. Water at 4 °C is at 7 °C after six hours and at 13 °C after a day. By then tea and water have covered nearly the same part of the way to the room’s temperature: 59 and 58 %.",
-        "dewar": "The chemist and physicist James Dewar built such vessels for liquid oxygen. In 1893 he reported: in a high vacuum only a fifth evaporates of what does in air. With silver on the glass, that is more than halved again.",
+        "dewar": "The chemist and physicist James Dewar built such vessels for liquid oxygen. In 1893 he reported: in a high vacuum only a fifth evaporates of what does in air. With silver on the glass, clearly less again.",
         "mug": "And this is how coffee cools in an open mug:"
       },
       "symbols": {
@@ -71171,7 +71172,7 @@
         "left_out": "Left out are the thickness and the heat of the walls, the curve of the gap, layers in the drink, opening and pouring, and the steam. Tea is reckoned as water."
       },
       "sweet": {
-        "answer": "A vacuum alone lifts the tea after six hours from 33 to 40 °C, silver alone to 43 °C. Both together: 80 °C, and still 51 °C after a day. The ways lie side by side. Close only one, and the heat goes through the other, more of it than before. Only when both are shut is there hardly anything left but the neck.",
+        "answer": "In this model, with a gap of 5 mm, a vacuum alone lifts the tea after six hours from 33 to 40 °C, silver alone to 43 °C. Both together: 80 °C, and still 51 °C after a day. Which helps more alone depends on the gap: at 3 mm silver alone would reach only 36 °C, a vacuum alone would stay at 40 °C. The ways lie side by side. Close only one, and the heat goes through the other, more of it than before. Only when both are shut is there hardly anything left but the neck.",
         "pump": "And half empty will not do. Pump 99 % of the air out of the silvered flask, and it stays at 43 °C. The gap has to be so empty that the molecules hardly meet each other any more, only the walls. At a hundred-thousandth of the air it is 67 °C, at a millionth 78 °C."
       }
     },
@@ -71201,7 +71202,7 @@
         "praise": "Effect of the praise",
         "praise_hint": "So many points the praise really adds in the second test. At 0 it does nothing.",
         "blame": "Effect of the blame",
-        "blame_hint": "Do set it to −3: the blame harms, and the scolded mostly get better all the same.",
+        "blame_hint": "With 50 % skill, do set it to −3: the blame harms, and the scolded mostly get better all the same.",
         "best_tile": "The best: change",
         "worst_tile": "The worst: change",
         "from_to": "from {{from}} to {{to}} points",
@@ -71218,7 +71219,7 @@
         "caption_change": "The change in points. The broken mark shows what to expect in a very large crowd without a word.",
         "status": {
           "first": "First test: the {{n}} best have {{best}} points on average, the {{n}} worst {{worst}}.",
-          "second": "The {{n}} best: {{best}} points on average, {{down}} of them worse. The {{n}} worst: {{worst}} points on average, {{up}} of them better.",
+          "second": "The {{n}} best: {{best}} points on average against the first test, {{down}} of them worse. The {{n}} worst: {{worst}} points on average, {{up}} of them better.",
           "nothing": "The words had no part in it.",
           "words": "The effect set for those spoken to: praise {{praise}}, blame {{blame}} points.",
           "lot": "Spoken to against not spoken to in the second test: {{praise}} points among the best, {{blame}} among the worst. Chance alone makes up to {{doubt}} points here in about two cases out of three."
@@ -71242,7 +71243,7 @@
         "foreseen": "Of the distance to the mean the share r remains on average. That share is also the correlation of the two tests.",
         "foreseen_numbers": "With r = 0.5, 60 are to be expected after 70 points, and 40 after 30. Single people land far off; this holds only on average.",
         "group": "So far the best tenth of a very large crowd lies ahead of the mean, measured in spreads, and so far it falls back. The worst rise by as much.",
-        "group_numbers": "For the best tenth that is a lead of 17.5 points. With r = 0.5 half of it is lost: 8.8 points, from 67.5 to 58.8.",
+        "group_numbers": "For the best tenth that is a lead of 17.5 points. With r = 0.5 half of it is lost, about 8.8 points.",
         "less": "The chance to do worse the next time after x points, as long as not everything is skill.",
         "less_numbers": "With r = 0.5 it goes down in 72 of 100 cases after 60 points, and in 88 after 70. The better the day, the surer a less good one follows.",
         "spread": "The crowd does not draw together: the second test is spread as widely as the first. Others, who were lucky this time, are now on top."
@@ -71275,8 +71276,8 @@
         "back": "That no cause is needed shows when one looks back. Pick the best by the second test, and they had been less good in the first: 61.6 instead of 67.1 points. Praise given after the first test cannot be to blame for that.",
         "caption_back": "The same hundred people, picked twice. The filled circle is the test they were picked by; the broken line is the middle at 50.",
         "lot": "What a word really does only a comparison shows: the lot divides the group, one half is spoken to, the other is not. Both move to the middle; the difference between them comes from the word, but for chance. For the same reason every test of a treatment needs a group to compare with.",
-        "galton": "Francis Galton described it in people’s heights. In 1886 he published a table of 928 grown children and their parents. Parents who measured 181.6 cm on average had children of 178.1 cm on average; with parents of 163.8 cm the children were 166.0 cm tall. The middle lay at 173.4 cm, and of the parents’ distance from it the children kept about two thirds. Galton called it “regression”.",
-        "caption_galton": "Each circle stands for all children of parents of one height, larger circles for more children. Solid, the line through all the children; broken, children as tall as their parents. Galton multiplied the women’s heights by 1.08.",
+        "galton": "Francis Galton described it in people’s heights. In 1886 he published a table of 928 grown children and their parents, with the women’s heights multiplied by 1.08 to match the men’s. Parents who measured 181.6 cm on average had children of 178.1 cm on average; with parents of 163.8 cm the children were 166.0 cm tall. The middle lay at 173.4 cm, and of the parents’ distance from it the children kept about two thirds. Galton called it “regression”.",
+        "caption_galton": "Each circle stands for all children of parents of one height, larger circles for more children. Solid, the line through all the children; broken, children as tall as their parents.",
         "heights": "Heights are no test, and luck here means everything that the parents’ height does not tell. Even so, people do not all become equally tall. And it holds backwards too: the parents of very tall children are on average less tall than they are."
       }
     }

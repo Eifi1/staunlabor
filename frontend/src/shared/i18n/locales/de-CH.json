@@ -34880,19 +34880,19 @@
             "title": "Zwischen versilberten Wänden: 0.31 W",
             "setting": "95 °C im Zimmer von 20 °C, Spalt leer gepumpt und versilbert: der Anfang der Seite.",
             "reads": "Zwei grosse Wände, die sich gegenüberstehen, tauschen Strahlung aus. Je kleiner ε, desto weniger.",
-            "why": "Prüft das Silber. Von Hand 0.313 W beim Einfüllen; die Aussenwand hat dann 20.6 °C."
+            "why": "Prüft das Silber. Von Hand 0.313 W beim Einfüllen, mit den 20.6 °C der Aussenwand, die die Seite ausrechnet."
           },
           "glass": {
             "title": "Zwischen blanken Glaswänden: 16.6 W",
             "setting": "Leer gepumpt, aber ohne Silber; sonst wie am Anfang.",
             "reads": "Dieselbe Formel mit dem Emissionsgrad von Glas, 0.91.",
-            "why": "Prüft, dass ein Vakuum allein die Strahlung nicht aufhält. Von Hand 16.6 W beim Einfüllen; die Aussenwand hat dann 53.2 °C."
+            "why": "Prüft, dass ein Vakuum allein die Strahlung nicht aufhält. Von Hand 16.6 W beim Einfüllen, mit den 53.2 °C der Aussenwand, die die Seite ausrechnet."
           },
           "thin": {
             "title": "Dünne Luft leitet noch 31 %",
             "setting": "2 Pa Luft im versilberten Spalt.",
             "reads": "Es kommt nur auf Druck mal Spaltbreite an. Die Liste nennt 0.00800 statt 0.0260 W/(m·K) für 1 mm bei 10.1 Pa; das ist dasselbe wie 5 mm bei 2.03 Pa.",
-            "why": "Prüft das Auspumpen. Von Hand: 0.00800/0.0260 = 30.8 %."
+            "why": "Die Liste ist mit derselben Näherungsformel gerechnet: Geprüft wird, dass die Seite sie richtig anwendet, nicht die Luft selbst. Von Hand: 0.00800/0.0260 = 30.8 %."
           },
           "promise": {
             "title": "Nach sechs Stunden noch 80 °C",
@@ -70596,7 +70596,7 @@
         "answer": "Die Sekunden zählt eine Kette von Schaltern, und sie zählt in Wahrheit Schwingungen. Der erste Schalter kippt bei jeder Schwingung, der zweite bei jeder zweiten, der dritte bei jeder vierten. Nach fünfzehn Schaltern sind 32 768 Schwingungen vorbei, und der Zeiger bekommt einen Stoss. Darum ist die Gabel gerade auf diese Zahl abgestimmt: Sie entsteht, wenn man fünfzehn Zweien miteinander malnimmt.",
         "top": "Zählen allein genügt nicht, der Takt muss auch gleich bleiben. Der Trick liegt im Schnitt: Man schneidet die Gabel so aus dem Kristall, dass sie bei etwa 25 °C am schnellsten schwingt. Rund um einen Gipfel ist es flach, und ein Grad daneben ändert fast nichts. Eine Gabel aus Stahl hat hier keinen Gipfel. Sie wird mit jedem Grad gleich viel langsamer.",
         "caption": "Beide Gabeln stimmen bei 25 °C. Der Quarz verliert auch, aber so wenig, dass man es hier kaum sieht.",
-        "numbers": "Ein Grad wärmer kostet die Quarzgabel 0.003 s am Tag, eine typische Stahlgabel 7.4 s. Zehn Grad wärmer sind es 0.29 s und 74 s. Beim Quarz macht zehnmal so weit vom Gipfel hundertmal so viel aus, darum hat auch er Kälte nicht gern."
+        "numbers": "Ein Grad wärmer kostet die Quarzgabel 0.003 s am Tag, eine typische Stahlgabel 7.4 s. Zehn Grad wärmer sind es 0.29 s und 74 s. Beim Quarz macht zehnmal so weit vom Gipfel hundertmal so viel aus, und nach beiden Seiten gleich: Auch in der Kälte geht die Uhr nach."
       },
       "model": {
         "intro": "Jede Zinke ist ein Stab, der unten festhält und oben frei ist. Biegt man ihn, federt er zurück, und seine eigene Masse trägt ihn über die Mitte hinaus.",
@@ -70781,17 +70781,18 @@
         "status": {
           "start": "Am Start ist das Land {{height}} hoch, das Gefälle beträgt {{slope}}. Der erste Schritt führt gerade bergab.",
           "start_line": "Am Start sagt die Gerade {{mass}} kg bei 1.65 m und {{more}} kg mehr je 10 cm. Ihr Fehler ist {{height}} kg².",
-          "walking": "Nach {{n}} Schritten: Höhe {{height}}, Gefälle {{slope}}.",
-          "walking_line": "Nach {{n}} Schritten sagt die Gerade {{mass}} kg bei 1.65 m und {{more}} kg mehr je 10 cm. Fehler: {{height}} kg².",
-          "outside": "Nach {{n}} Schritten liegt der Ort ausserhalb der Karte, auf der Höhe {{height}}.",
-          "valley": "Nach {{n}} Schritten am Talgrund: Es ist eben, weiter geht es nicht.",
-          "deep": "Nach {{n}} Schritten in der tiefen Mulde: Tiefer liegt nichts auf dieser Karte.",
-          "shallow": "Nach {{n}} Schritten in der flachen Mulde: Es ist eben, doch anderswo liegt das Land tiefer.",
-          "level": "Nach {{n}} Schritten auf ebenem Boden, ohne in einer Mulde zu sein: Kein Gefälle weist den Weg.",
-          "line": "Nach {{n}} Schritten passt die Gerade so gut, wie eine Gerade kann: {{mass}} kg bei 1.65 m, {{more}} kg mehr je 10 cm. Fehler: {{height}} kg².",
-          "lost": "Nach {{n}} Schritten weit weg von der Karte; hier bricht die Rechnung ab. Die Schritte sind zu lang.",
+          "walking": "Schritt {{n}}: Höhe {{height}}, Gefälle {{slope}}.",
+          "walking_line": "Schritt {{n}}: Die Gerade sagt {{mass}} kg bei 1.65 m und {{more}} kg mehr je 10 cm. Fehler: {{height}} kg².",
+          "outside": "Schritt {{n}}: Der Ort liegt ausserhalb der Karte, auf der Höhe {{height}}.",
+          "valley": "Schritt {{n}}, am Talgrund: Es ist eben, weiter geht es nicht.",
+          "deep": "Schritt {{n}}, in der tiefen Mulde: Tiefer liegt nichts auf dieser Karte.",
+          "shallow": "Schritt {{n}}, in der flachen Mulde: Es ist eben, doch anderswo liegt das Land tiefer.",
+          "level": "Schritt {{n}}, auf ebenem Boden, ohne in einer Mulde zu sein: Kein Gefälle weist den Weg.",
+          "line": "Schritt {{n}}: Die Gerade passt so gut, wie eine Gerade kann: {{mass}} kg bei 1.65 m, {{more}} kg mehr je 10 cm. Fehler: {{height}} kg².",
+          "lost": "Schritt {{n}}, weit weg von der Karte; hier bricht die Rechnung ab. Die Schritte sind zu lang.",
           "restless": "Auch nach {{n}} Schritten noch nicht in Ruhe; hier bricht die Rechnung ab."
-        }
+        },
+        "across": "quer zum Tal"
       },
       "chart": {
         "height": "Nach rechts die Schritte, nach oben die Höhe über der tiefsten Stelle, in Zehnerpotenzen.",
@@ -71069,9 +71070,9 @@
     },
     "thermos": {
       "at": {
-        "flask": "Eine Glasflasche in einer Glasflasche, oben am Hals zusammengeschmolzen. Innen ist Tee, frisch eingefüllt mit 95 °C. Aussen ist das Zimmer.",
+        "flask": "Eine Glasflasche in einer Glasflasche, oben am Hals zusammengeschmolzen. Innen ist Tee, eingefüllt mit 95 °C; die Uhr steht am Anfang auf sechs Stunden danach. Aussen ist das Zimmer.",
         "gap": "Zwischen den Gläsern liegt ein Spalt von 5 mm. Sie können ihn leer pumpen, und Sie können seine Wände versilbern.",
-        "you": "Was davon macht mehr aus? Probieren Sie es einzeln, dann zusammen. Und füllen Sie danach kaltes Wasser ein."
+        "you": "Genügt eines davon? Probieren Sie es einzeln, dann zusammen. Und füllen Sie danach kaltes Wasser ein."
       },
       "view_scene": "Die Flasche im Schnitt mit den drei Wegen der Wärme, daneben die Temperatur des Getränks über einen Tag",
       "view_trick": "Die Temperatur des Tees nach sechs Stunden über dem Druck der Luft im Spalt, für blankes und für versilbertes Glas",
@@ -71140,7 +71141,7 @@
         "neck": "Der dritte Weg führt am Spalt vorbei. Hier rechnen wir mit einer einzigen Zahl G für Hals und Stopfen.",
         "neck_numbers": "Frisch gefüllt verliert die ganz ausgerüstete Flasche 2.9 W. Davon gehen 2.6 W durch Hals und Stopfen, neun Zehntel. Ist G doppelt so gross, hat der Tee nach sechs Stunden 69 °C statt 80. Ginge dort gar nichts hinaus, wären es 93 °C.",
         "cold": "Die Flasche weiss nicht, ob sie warm oder kalt halten soll. Sie bremst nur die Wärme, in beide Richtungen. Wasser mit 4 °C hat nach sechs Stunden 7 °C und nach einem Tag 13 °C. Der Tee und das Wasser haben dann fast gleich viel vom Weg zum Zimmer hinter sich: 59 und 58 %.",
-        "dewar": "Solche Gefässe baute der Chemiker und Physiker James Dewar für flüssigen Sauerstoff. 1893 berichtete er: Im Hochvakuum verdampft nur ein Fünftel dessen, was in Luft verdampft. Mit Silber auf dem Glas halbiert sich der Rest noch einmal, sogar etwas mehr.",
+        "dewar": "Solche Gefässe baute der Chemiker und Physiker James Dewar für flüssigen Sauerstoff. 1893 berichtete er: Im Hochvakuum verdampft nur ein Fünftel dessen, was in Luft verdampft. Mit Silber auf dem Glas verdampft noch einmal deutlich weniger.",
         "mug": "Und so kühlt Kaffee im offenen Becher ab:"
       },
       "symbols": {
@@ -71171,7 +71172,7 @@
         "left_out": "Weggelassen sind die Dicke und die Wärme der Wände, die Krümmung des Spalts, Schichten im Getränk, das Öffnen und Ausgiessen und der Dampf. Tee rechnen wir als Wasser."
       },
       "sweet": {
-        "answer": "Vakuum allein bringt den Tee nach sechs Stunden von 33 auf 40 °C, Silber allein auf 43 °C. Beides zusammen: 80 °C, und nach einem Tag noch 51 °C. Die Wege liegen nebeneinander. Schliesst man nur einen, geht die Wärme durch den anderen, und zwar mehr als vorher. Erst wenn beide zu sind, bleibt fast nur noch der Hals.",
+        "answer": "In diesem Modell, mit einem Spalt von 5 mm, bringt Vakuum allein den Tee nach sechs Stunden von 33 auf 40 °C, Silber allein auf 43 °C. Beides zusammen: 80 °C, und nach einem Tag noch 51 °C. Was allein mehr hilft, hängt vom Spalt ab: Bei 3 mm käme Silber allein nur auf 36 °C, Vakuum allein bliebe bei 40 °C. Die Wege liegen nebeneinander. Schliesst man nur einen, geht die Wärme durch den anderen, und zwar mehr als vorher. Erst wenn beide zu sind, bleibt fast nur noch der Hals.",
         "pump": "Und halb leer genügt nicht. Pumpt man in der versilberten Flasche 99 % der Luft ab, bleibt es bei 43 °C. Der Spalt muss so leer sein, dass die Moleküle kaum noch einander treffen, sondern nur die Wände. Bei einem Hunderttausendstel der Luft sind es 67 °C, bei einem Millionstel 78 °C."
       }
     },
@@ -71201,7 +71202,7 @@
         "praise": "Wirkung des Lobs",
         "praise_hint": "So viele Punkte bringt das Lob im zweiten Test wirklich. Bei 0 bewirkt es nichts.",
         "blame": "Wirkung des Tadels",
-        "blame_hint": "Stellen Sie ihn ruhig auf −3: Der Tadel schadet, und die Getadelten werden meist trotzdem besser.",
+        "blame_hint": "Stellen Sie ihn bei 50 % Können ruhig auf −3: Der Tadel schadet, und die Getadelten werden meist trotzdem besser.",
         "best_tile": "Die Besten: Änderung",
         "worst_tile": "Die Schlechtesten: Änderung",
         "from_to": "von {{from}} auf {{to}} Punkte",
@@ -71218,7 +71219,7 @@
         "caption_change": "Die Änderung in Punkten. Der gestrichelte Strich zeigt, was in einer sehr grossen Menge ohne jedes Wort zu erwarten ist.",
         "status": {
           "first": "Erster Test: Die {{n}} Besten liegen im Mittel bei {{best}} Punkten, die {{n}} Schlechtesten bei {{worst}}.",
-          "second": "Die {{n}} Besten: im Mittel {{best}} Punkte, {{down}} von ihnen schlechter. Die {{n}} Schlechtesten: im Mittel {{worst}} Punkte, {{up}} von ihnen besser.",
+          "second": "Die {{n}} Besten: im Mittel {{best}} Punkte gegenüber dem ersten Test, {{down}} von ihnen schlechter. Die {{n}} Schlechtesten: im Mittel {{worst}} Punkte, {{up}} von ihnen besser.",
           "nothing": "Die Worte haben dabei nichts bewirkt.",
           "words": "Die eingestellte Wirkung auf die Angesprochenen: Lob {{praise}}, Tadel {{blame}} Punkte.",
           "lot": "Angesprochene gegen nicht Angesprochene im zweiten Test: bei den Besten {{praise}}, bei den Schlechtesten {{blame}} Punkte. Der Zufall allein macht hier in etwa zwei von drei Fällen bis zu {{doubt}} Punkte aus."
@@ -71242,7 +71243,7 @@
         "foreseen": "Vom Abstand zur Mitte bleibt im Mittel der Anteil r. Dieser Anteil ist zugleich die Korrelation der beiden Tests.",
         "foreseen_numbers": "Bei r = 0.5 sind nach 70 Punkten 60 zu erwarten und nach 30 Punkten 40. Einzelne landen weit daneben, das gilt nur im Mittel.",
         "group": "So weit liegt das beste Zehntel einer sehr grossen Menge vor der Mitte, gemessen in Streuungen, und so weit fällt es zurück. Die Schlechtesten steigen um gleich viel.",
-        "group_numbers": "Für das beste Zehntel sind das 17.5 Punkte Vorsprung. Bei r = 0.5 geht die Hälfte davon verloren: 8.8 Punkte, von 67.5 auf 58.8.",
+        "group_numbers": "Für das beste Zehntel sind das 17.5 Punkte Vorsprung. Bei r = 0.5 geht die Hälfte davon verloren, rund 8.8 Punkte.",
         "less": "Die Wahrscheinlichkeit, nach x Punkten beim nächsten Mal schlechter zu sein, solange nicht alles Können ist.",
         "less_numbers": "Bei r = 0.5 geht es nach 60 Punkten in 72 von 100 Fällen abwärts, nach 70 Punkten in 88. Je besser der Tag, desto sicherer folgt ein weniger guter.",
         "spread": "Die Menge rückt dabei nicht zusammen: Der zweite Test streut so breit wie der erste. Andere, die diesmal Glück hatten, stehen jetzt vorne."
@@ -71275,8 +71276,8 @@
         "back": "Dass es keine Ursache braucht, zeigt der Blick zurück. Wählt man die Besten nach dem zweiten Test aus, waren sie im ersten weniger gut: 61.6 statt 67.1 Punkte. Ein Lob nach dem ersten Test kann daran nicht schuld sein.",
         "caption_back": "Dieselben hundert Leute, zweimal ausgewählt. Der gefüllte Kreis ist der Test, nach dem ausgewählt wurde; die gestrichelte Linie ist die Mitte bei 50.",
         "lot": "Was ein Wort wirklich bewirkt, zeigt erst der Vergleich: Das Los teilt die Gruppe, eine Hälfte wird angesprochen, die andere nicht. Zur Mitte rücken beide, der Unterschied zwischen ihnen stammt vom Wort, bis auf den Zufall. Aus demselben Grund braucht jede Prüfung einer Behandlung eine Vergleichsgruppe.",
-        "galton": "Beschrieben hat das Francis Galton an Körpergrössen. 1886 veröffentlichte er eine Tabelle von 928 erwachsenen Kindern und ihren Eltern. Eltern, die im Mittel 181.6 cm massen, hatten Kinder von im Mittel 178.1 cm; bei Eltern von 163.8 cm waren die Kinder 166.0 cm gross. Die Mitte lag bei 173.4 cm, und vom Abstand der Eltern blieben den Kindern etwa zwei Drittel. Galton nannte das «regression».",
-        "caption_galton": "Jeder Kreis steht für alle Kinder gleich grosser Eltern, grössere Kreise für mehr Kinder. Ausgezogen die Gerade durch alle Kinder, gestrichelt: Kinder so gross wie ihre Eltern. Die Grössen der Frauen hat Galton mit 1.08 malgenommen.",
+        "galton": "Beschrieben hat das Francis Galton an Körpergrössen. 1886 veröffentlichte er eine Tabelle von 928 erwachsenen Kindern und ihren Eltern; die Grössen der Frauen rechnete er mit dem Faktor 1.08 auf Männergrösse um. Eltern, die im Mittel 181.6 cm massen, hatten Kinder von im Mittel 178.1 cm; bei Eltern von 163.8 cm waren die Kinder 166.0 cm gross. Die Mitte lag bei 173.4 cm, und vom Abstand der Eltern blieben den Kindern etwa zwei Drittel. Galton nannte das «regression».",
+        "caption_galton": "Jeder Kreis steht für alle Kinder gleich grosser Eltern, grössere Kreise für mehr Kinder. Ausgezogen die Gerade durch alle Kinder, gestrichelt: Kinder so gross wie ihre Eltern.",
         "heights": "Körpergrössen sind kein Test, und Glück heisst hier: alles, was die Grösse der Eltern nicht verrät. Trotzdem werden die Menschen nicht alle gleich gross. Auch rückwärts gilt es: Die Eltern sehr grosser Kinder sind im Mittel weniger gross als diese."
       }
     }

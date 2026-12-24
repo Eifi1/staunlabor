@@ -48,6 +48,12 @@ def test_only_empty_and_silvered_together_keep_the_tea_hot():
     assert all(thermos_figures(flask).day_c < 21 for flask in (BARE, EMPTY, SILVER))
 
 
+def test_in_a_gap_of_3_mm_silver_alone_does_less_than_a_vacuum_alone(monkeypatch):
+    monkeypatch.setattr(vacuum_flask, "GAP_M", 0.003)
+    after_six = [thermos_figures(flask).six_c for flask in (EMPTY, SILVER, BOTH)]
+    assert [whole(c) for c in after_six] == ["40", "36", "80"]
+
+
 def test_what_leaves_at_the_filling_and_by_which_way():
     bare, empty, silver, both = (thermos_figures(flask).start for flask in (BARE, EMPTY, SILVER, BOTH))
     assert [f"{way.total_w:.1f}" for way in (bare, empty, silver, both)] == ["24.2", "19.3", "15.7", "2.9"]
@@ -140,9 +146,9 @@ def test_the_day_follows_the_losses_stepped_by_hand():
         assert vacuum_flask.after(flask, 6) == pytest.approx(temp, abs=0.02)
 
 
-def test_dewar_s_own_figures():
-    """1893, liquid oxygen: a high vacuum cut the evaporation to a fifth, silver by more than half again."""
-    assert vacuum_flask.DEWAR_VACUUM == 1 / 5 and vacuum_flask.DEWAR_SILVER_UNDER == 1 / 2
+def test_dewar_s_own_figure():
+    """1893, liquid oxygen: a high vacuum cut the evaporation to a fifth."""
+    assert vacuum_flask.DEWAR_VACUUM == 1 / 5
 
 
 def test_it_refuses_what_the_page_cannot_ask():

@@ -1,6 +1,6 @@
 """Nothing keeps warm, checked: the radiation between two silvered and between two bare walls, by the formula of
 Wikipedia's "Multi-layer insulation"; the thin air's conductivity against the list worked out by Lasance's
-approximation; the least temperature a maker promises after six hours, on which the neck's one number was fitted;
+approximation, the engine's own formula, so that this case checks its use and not the air; the least temperature a maker promises after six hours, on which the neck's one number was fitted;
 and with that number, unchanged, a cold filling after six hours and a hot one after a day (both derived).
 
 Read on 2026-12-24: Wikipedia's "Vacuum flask", "Multi-layer insulation", "Low emissivity", "Emissivity", "List of thermal

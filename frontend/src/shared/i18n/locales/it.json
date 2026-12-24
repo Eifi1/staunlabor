@@ -34880,19 +34880,19 @@
             "title": "Tra pareti argentate: 0,31 W",
             "setting": "95 °C in una stanza a 20 °C, intercapedine svuotata e argentata: l’inizio della pagina.",
             "reads": "Due grandi pareti affacciate scambiano radiazione. Più piccolo è ε, meno ce n’è.",
-            "why": "Verifica l’argento. A mano 0,313 W al riempimento; la parete esterna è allora a 20,6 °C."
+            "why": "Verifica l’argento. A mano 0,313 W al riempimento, con i 20,6 °C della parete esterna calcolati dalla pagina."
           },
           "glass": {
             "title": "Tra pareti di vetro nudo: 16,6 W",
             "setting": "Svuotata ma senza argento; il resto come all’inizio.",
             "reads": "La stessa formula con l’emissività del vetro, 0,91.",
-            "why": "Verifica che il vuoto da solo non ferma l’irraggiamento. A mano 16,6 W al riempimento; la parete esterna è allora a 53,2 °C."
+            "why": "Verifica che il vuoto da solo non ferma l’irraggiamento. A mano 16,6 W al riempimento, con i 53,2 °C della parete esterna calcolati dalla pagina."
           },
           "thin": {
             "title": "L’aria rarefatta conduce ancora il 31 %",
             "setting": "2 Pa d’aria nell’intercapedine argentata.",
             "reads": "Conta solo la pressione per la larghezza. L’elenco dà 0,00800 invece di 0,0260 W/(m·K) per 1 mm a 10,1 Pa; equivale a 5 mm a 2,03 Pa.",
-            "why": "Verifica lo svuotamento. A mano: 0,00800/0,0260 = 30,8 %."
+            "why": "L’elenco è calcolato con la stessa formula approssimata: si verifica che la pagina la applichi bene, non l’aria stessa. A mano: 0,00800/0,0260 = 30,8 %."
           },
           "promise": {
             "title": "Ancora 80 °C dopo sei ore",
@@ -70596,7 +70596,7 @@
         "answer": "I secondi li conta una catena di interruttori, e quello che conta davvero sono le oscillazioni. Il primo interruttore scatta a ogni oscillazione, il secondo ogni due, il terzo ogni quattro. Dopo quindici interruttori sono passate 32 768 oscillazioni e la lancetta riceve una spinta. Per questo il diapason è accordato proprio su questo numero: è il prodotto di quindici fattori 2.",
         "top": "Contare non basta, anche il ritmo deve restare uguale. Il trucco sta nel taglio: il diapason viene tagliato dal cristallo in modo che oscilli più in fretta a circa 25 °C. Intorno a una cima il terreno è piatto, e un grado di differenza non cambia quasi nulla. Un diapason d’acciaio qui non ha una cima. Rallenta di altrettanto a ogni grado.",
         "caption": "Entrambi i diapason sono giusti a 25 °C. Anche il quarzo perde, ma così poco che qui quasi non si vede.",
-        "numbers": "Un grado in più costa al diapason di quarzo 0,003 s al giorno, a un tipico diapason d’acciaio 7,4 s. Con dieci gradi in più sono 0,29 s e 74 s. Per il quarzo, stare dieci volte più lontano dalla cima costa cento volte tanto, perciò nemmeno lui ama il freddo."
+        "numbers": "Un grado in più costa al diapason di quarzo 0,003 s al giorno, a un tipico diapason d’acciaio 7,4 s. Con dieci gradi in più sono 0,29 s e 74 s. Per il quarzo, stare dieci volte più lontano dalla cima costa cento volte tanto, e allo stesso modo da entrambe le parti: anche al freddo l’orologio resta indietro."
       },
       "model": {
         "intro": "Ogni rebbio è un’asta fissata in basso e libera in alto. Se la si piega torna indietro come una molla, e la sua stessa massa la porta oltre il centro.",
@@ -70781,17 +70781,18 @@
         "status": {
           "start": "Alla partenza l’altezza è {{height}} e la pendenza {{slope}}. Il primo passo va dritto in discesa.",
           "start_line": "All’inizio la retta dice {{mass}} kg a 1,65 m e {{more}} kg in più ogni 10 cm. Il suo errore è {{height}} kg².",
-          "walking": "Dopo {{n}} passi: altezza {{height}}, pendenza {{slope}}.",
-          "walking_line": "Dopo {{n}} passi la retta dice {{mass}} kg a 1,65 m e {{more}} kg in più ogni 10 cm. Errore: {{height}} kg².",
-          "outside": "Dopo {{n}} passi il luogo è fuori dalla mappa, a un’altezza di {{height}}.",
-          "valley": "Sul fondo della valle dopo {{n}} passi: è piano, più giù non si va.",
-          "deep": "Nella conca profonda dopo {{n}} passi: nulla su questa mappa è più in basso.",
-          "shallow": "Nella conca poco profonda dopo {{n}} passi: è piano, ma altrove il terreno è più basso.",
-          "level": "Su terreno piano dopo {{n}} passi, senza essere in una conca: nessuna pendenza indica la via.",
-          "line": "Dopo {{n}} passi la retta si adatta quanto può una retta: {{mass}} kg a 1,65 m, {{more}} kg in più ogni 10 cm. Errore: {{height}} kg².",
-          "lost": "Molto lontano dalla mappa dopo {{n}} passi; qui il calcolo si ferma. I passi sono troppo lunghi.",
+          "walking": "Passo {{n}}: altezza {{height}}, pendenza {{slope}}.",
+          "walking_line": "Passo {{n}}: la retta dice {{mass}} kg a 1,65 m e {{more}} kg in più ogni 10 cm. Errore: {{height}} kg².",
+          "outside": "Passo {{n}}: il luogo è fuori dalla mappa, a un’altezza di {{height}}.",
+          "valley": "Passo {{n}}, sul fondo della valle: è piano, più giù non si va.",
+          "deep": "Passo {{n}}, nella conca profonda: nulla su questa mappa è più in basso.",
+          "shallow": "Passo {{n}}, nella conca poco profonda: è piano, ma altrove il terreno è più basso.",
+          "level": "Passo {{n}}, su terreno piano, senza essere in una conca: nessuna pendenza indica la via.",
+          "line": "Passo {{n}}: la retta si adatta quanto può una retta: {{mass}} kg a 1,65 m, {{more}} kg in più ogni 10 cm. Errore: {{height}} kg².",
+          "lost": "Passo {{n}}, molto lontano dalla mappa; qui il calcolo si ferma. I passi sono troppo lunghi.",
           "restless": "Neanche dopo {{n}} passi è in quiete; qui il calcolo si ferma."
-        }
+        },
+        "across": "di traverso alla valle"
       },
       "chart": {
         "height": "Verso destra i passi, verso l’alto l’altezza sopra il punto più basso, in potenze di dieci.",
@@ -71069,9 +71070,9 @@
     },
     "thermos": {
       "at": {
-        "flask": "Una bottiglia di vetro dentro un’altra, fuse insieme al collo. Dentro c’è del tè, appena versato a 95 °C. Fuori c’è la stanza.",
+        "flask": "Una bottiglia di vetro dentro un’altra, fuse insieme al collo. Dentro c’è del tè, versato a 95 °C; all’inizio l’orologio segna sei ore dopo. Fuori c’è la stanza.",
         "gap": "Tra i vetri c’è un’intercapedine di 5 mm. Può svuotarla con una pompa e può argentarne le pareti.",
-        "you": "Quale delle due conta di più? Le provi una alla volta, poi insieme. Dopo versi acqua fredda."
+        "you": "Basta una delle due? Le provi una alla volta, poi insieme. Dopo versi acqua fredda."
       },
       "view_scene": "La bottiglia in sezione con le tre vie del calore e, accanto, la temperatura della bevanda in un giorno",
       "view_trick": "La temperatura del tè dopo sei ore secondo la pressione dell’aria nell’intercapedine, per vetro nudo e argentato",
@@ -71140,7 +71141,7 @@
         "neck": "La terza via aggira l’intercapedine. Qui calcoliamo con un solo numero G per collo e tappo.",
         "neck_numbers": "Appena riempita, la bottiglia completa perde 2,9 W. Di questi, 2,6 W passano per collo e tappo, nove decimi. Con G doppio, dopo sei ore il tè è a 69 °C invece di 80. Se di lì non uscisse nulla, sarebbe a 93 °C.",
         "cold": "La bottiglia non sa se deve tenere caldo o freddo. Frena soltanto il calore, in entrambe le direzioni. L’acqua a 4 °C è a 7 °C dopo sei ore e a 13 °C dopo un giorno. A quel punto tè e acqua hanno percorso quasi la stessa parte della strada verso la temperatura della stanza: 59 e 58 %.",
-        "dewar": "Il chimico e fisico James Dewar costruì recipienti così per l’ossigeno liquido. Nel 1893 riferì: nel vuoto spinto evapora solo un quinto di ciò che evapora in aria. Con l’argento sul vetro, il resto scende ancora a meno della metà.",
+        "dewar": "Il chimico e fisico James Dewar costruì recipienti così per l’ossigeno liquido. Nel 1893 riferì: nel vuoto spinto evapora solo un quinto di ciò che evapora in aria. Con l’argento sul vetro ne evapora ancora nettamente meno.",
         "mug": "E così si raffredda il caffè in una tazza aperta:"
       },
       "symbols": {
@@ -71171,7 +71172,7 @@
         "left_out": "Sono trascurati lo spessore e il calore delle pareti, la curvatura dell’intercapedine, gli strati nella bevanda, l’apertura e il versare, e il vapore. Il tè è calcolato come acqua."
       },
       "sweet": {
-        "answer": "Il vuoto da solo porta il tè, dopo sei ore, da 33 a 40 °C, l’argento da solo a 43 °C. Insieme: 80 °C, e ancora 51 °C dopo un giorno. Le vie sono affiancate. Se se ne chiude una sola, il calore passa per l’altra, e più di prima. Solo quando sono chiuse entrambe resta quasi soltanto il collo.",
+        "answer": "In questo modello, con un’intercapedine di 5 mm, il vuoto da solo porta il tè, dopo sei ore, da 33 a 40 °C, l’argento da solo a 43 °C. Insieme: 80 °C, e ancora 51 °C dopo un giorno. Quale aiuti di più da solo dipende dall’intercapedine: con 3 mm l’argento da solo arriverebbe solo a 36 °C, il vuoto da solo resterebbe a 40 °C. Le vie sono affiancate. Se se ne chiude una sola, il calore passa per l’altra, e più di prima. Solo quando sono chiuse entrambe resta quasi soltanto il collo.",
         "pump": "E mezza vuota non basta. Se dalla bottiglia argentata si toglie il 99 % dell’aria, si resta a 43 °C. L’intercapedine deve essere così vuota che le molecole quasi non si incontrino più tra loro, ma solo con le pareti. A un centomillesimo dell’aria sono 67 °C, a un milionesimo 78 °C."
       }
     },
@@ -71201,7 +71202,7 @@
         "praise": "Effetto della lode",
         "praise_hint": "I punti che la lode aggiunge davvero nella seconda prova. A 0 non fa nulla.",
         "blame": "Effetto del rimprovero",
-        "blame_hint": "Lo metta pure a −3: il rimprovero nuoce, eppure i rimproverati per lo più migliorano.",
+        "blame_hint": "Con il 50 % di abilità lo metta pure a −3: il rimprovero nuoce, eppure i rimproverati per lo più migliorano.",
         "best_tile": "I migliori: cambiamento",
         "worst_tile": "I peggiori: cambiamento",
         "from_to": "da {{from}} a {{to}} punti",
@@ -71218,7 +71219,7 @@
         "caption_change": "Il cambiamento in punti. Il segno tratteggiato mostra che cosa aspettarsi in un gruppo molto grande senza una parola.",
         "status": {
           "first": "Prima prova: i {{n}} migliori hanno in media {{best}} punti, i {{n}} peggiori {{worst}}.",
-          "second": "I {{n}} migliori: in media {{best}} punti, {{down}} di loro peggio. I {{n}} peggiori: in media {{worst}} punti, {{up}} di loro meglio.",
+          "second": "I {{n}} migliori: in media {{best}} punti rispetto alla prima prova, {{down}} di loro peggio. I {{n}} peggiori: in media {{worst}} punti, {{up}} di loro meglio.",
           "nothing": "Le parole non c’entrano nulla.",
           "words": "L’effetto impostato per chi le ha sentite: lode {{praise}}, rimprovero {{blame}} punti.",
           "lot": "Con una parola contro senza, nella seconda prova: {{praise}} punti tra i migliori, {{blame}} tra i peggiori. Il caso da solo fa qui fino a {{doubt}} punti in circa due casi su tre."
@@ -71242,7 +71243,7 @@
         "foreseen": "Della distanza dalla media resta in media la quota r. Questa quota è anche la correlazione delle due prove.",
         "foreseen_numbers": "Con r = 0,5 ci si aspetta 60 dopo 70 punti, e 40 dopo 30. Singole persone finiscono lontano; vale solo in media.",
         "group": "Tanto è il vantaggio del decimo migliore di un gruppo molto grande sulla media, misurato in dispersioni, e di tanto arretra. I peggiori salgono altrettanto.",
-        "group_numbers": "Per il decimo migliore sono 17,5 punti di vantaggio. Con r = 0,5 se ne perde la metà: 8,8 punti, da 67,5 a 58,8.",
+        "group_numbers": "Per il decimo migliore sono 17,5 punti di vantaggio. Con r = 0,5 se ne perde la metà, circa 8,8 punti.",
         "less": "La probabilità di fare peggio la volta dopo x punti, finché non tutto è abilità.",
         "less_numbers": "Con r = 0,5 si scende in 72 casi su 100 dopo 60 punti, e in 88 dopo 70. Migliore è il giorno, più è sicuro che ne segua uno meno buono.",
         "spread": "Il gruppo però non si stringe: la seconda prova è dispersa quanto la prima. Ora in cima ci sono altri, che questa volta hanno avuto fortuna."
@@ -71275,8 +71276,8 @@
         "back": "Che non serva nessuna causa lo mostra lo sguardo all’indietro. Se si scelgono i migliori secondo la seconda prova, nella prima erano stati meno bravi: 61,6 invece di 67,1 punti. Una lode dopo la prima prova non può averne colpa.",
         "caption_back": "Le stesse cento persone, scelte due volte. Il cerchio pieno è la prova in base alla quale si è scelto; la linea tratteggiata è il centro a 50.",
         "lot": "Che cosa faccia davvero una parola lo mostra solo il confronto: la sorte divide il gruppo, a una metà si parla, all’altra no. Entrambe vanno verso il centro; la differenza tra loro viene dalla parola, a parte il caso. Per la stessa ragione ogni verifica di un trattamento ha bisogno di un gruppo di confronto.",
-        "galton": "Francis Galton lo descrisse nelle stature. Nel 1886 pubblicò una tabella di 928 figli adulti e dei loro genitori. I genitori che misuravano in media 181,6 cm avevano figli di 178,1 cm in media; con genitori di 163,8 cm i figli erano alti 166,0 cm. Il centro era a 173,4 cm, e della distanza dei genitori restavano ai figli circa due terzi. Galton lo chiamò «regression».",
-        "caption_galton": "Ogni cerchio sta per tutti i figli di genitori della stessa statura, i cerchi più grandi per più figli. La linea continua è la retta per tutti i figli; quella tratteggiata, figli alti come i genitori. Galton moltiplicò per 1,08 le stature delle donne.",
+        "galton": "Francis Galton lo descrisse nelle stature. Nel 1886 pubblicò una tabella di 928 figli adulti e dei loro genitori, con le stature delle donne moltiplicate per 1,08 per portarle a quelle degli uomini. I genitori che misuravano in media 181,6 cm avevano figli di 178,1 cm in media; con genitori di 163,8 cm i figli erano alti 166,0 cm. Il centro era a 173,4 cm, e della distanza dei genitori restavano ai figli circa due terzi. Galton lo chiamò «regression».",
+        "caption_galton": "Ogni cerchio sta per tutti i figli di genitori della stessa statura, i cerchi più grandi per più figli. La linea continua è la retta per tutti i figli; quella tratteggiata, figli alti come i genitori.",
         "heights": "Una statura non è una prova, e fortuna qui vuol dire tutto ciò che la statura dei genitori non rivela. Eppure le persone non diventano tutte ugualmente alte. E vale anche all’indietro: i genitori di figli molto alti sono in media meno alti di loro."
       }
     }

@@ -83,6 +83,8 @@ CHILDREN: tuple[tuple[int, ...], ...] = (
 )
 #: What Galton says: the middle of the population, inches, and the two slopes.
 GALTON_MIDDLE_IN = 68.25
+#: "All Female heights have been multiplied by 1.08" (Table I).
+GALTON_WOMEN = 1.08
 GALTON_CHILD = 2 / 3
 GALTON_PARENT = 1 / 3
 
