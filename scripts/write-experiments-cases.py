@@ -23804,7 +23804,6 @@ def _mobile_cases(out: dict[str, Any]) -> None:
     }
 
 
-
 def _twist_cases(out: dict[str, Any]) -> None:
     """A diver's twist: the page's dive, the arms back half a twist off, the water first, the water during the swing
     back, both ends of every slider; each with its figures and with nine moments of the flight."""
@@ -23825,7 +23824,6 @@ def _twist_cases(out: dict[str, Any]) -> None:
             for d in divers
         ],
     }
-
 
 
 def _twinkle_cases(out: dict[str, Any]) -> None:
@@ -23858,11 +23856,34 @@ def _catalyst_cases(out: dict[str, Any]) -> None:
     """The catalyst: seven temperatures from cold to the hottest with either wall, three times in the channel and
     five mixtures, both edges of the slider among them; and what is converted on the way along the channel."""
     e = car_catalyst
-    names = (
-        "GAS CALORIE ZERO_C PRESSURE_PA BARE_FACTOR BARE_BARRIER_CAL COATED_BARRIER_J LIGHT_OFF_C SPACE_VELOCITY_S "
-        "OCTANE_O2 OCTANE_CO2 OCTANE_H2O NITROGEN EXCHANGED LEAN_HALF CELLS_PER_IN2 WALL_MM DIAMETER_MM LENGTH_MM "
-        "INCH_MM COLDEST_C HOTTEST_C RICHEST LEANEST SHORTEST_MS LONGEST_MS"
-    ).split()
+    names = [
+        "GAS",
+        "CALORIE",
+        "ZERO_C",
+        "PRESSURE_PA",
+        "BARE_FACTOR",
+        "BARE_BARRIER_CAL",
+        "COATED_BARRIER_J",
+        "LIGHT_OFF_C",
+        "SPACE_VELOCITY_S",
+        "OCTANE_O2",
+        "OCTANE_CO2",
+        "OCTANE_H2O",
+        "NITROGEN",
+        "EXCHANGED",
+        "LEAN_HALF",
+        "CELLS_PER_IN2",
+        "WALL_MM",
+        "DIAMETER_MM",
+        "LENGTH_MM",
+        "INCH_MM",
+        "COLDEST_C",
+        "HOTTEST_C",
+        "RICHEST",
+        "LEANEST",
+        "SHORTEST_MS",
+        "LONGEST_MS",
+    ]
     degrees = (20.0, 200.0, 230.0, 400.0, 650.0, 760.0, 900.0)
     setups = [e.Setup(t, 1.0, ms, w) for w in ("coated", "bare") for t in degrees for ms in (10.0, 33.0, 300.0)]
     setups += [e.Setup(t, air) for t in (240.0, 400.0) for air in (e.RICHEST, 0.995, 1.003, 1.0077, e.LEANEST)]
@@ -23922,9 +23943,17 @@ def _romer_cases(out: dict[str, Any]) -> None:
     among them, each with light that takes no time, 16.6, Rømer's 22 and the most minutes; and the time between
     two eclipses."""
     e = roemer_light
-    names = (
-        "AU_M LIGHT_M_S JUPITER_M JUPITER_DAYS SYNODIC_DAYS IO_H VISIBLE_DAYS ROEMER_MINUTES MOST_MINUTES".split()
-    )
+    names = [
+        "AU_M",
+        "LIGHT_M_S",
+        "JUPITER_M",
+        "JUPITER_DAYS",
+        "SYNODIC_DAYS",
+        "IO_H",
+        "VISIBLE_DAYS",
+        "ROEMER_MINUTES",
+        "MOST_MINUTES",
+    ]
     days = (0.0, 1.0, 37.0, 87.444, e.VISIBLE_DAYS, 131.0, e.SYNODIC_DAYS / 2, 300.0, e.SYNODIC_DAYS)
     setups = [e.Setup(day, minutes) for day in days for minutes in (0.0, 16.6, e.ROEMER_MINUTES, e.MOST_MINUTES)]
     out["romer"] = {
@@ -23939,7 +23968,16 @@ def _fireflame_cases(out: dict[str, Any]) -> None:
     and wide nets, at the lamp, on the way and at the end; the speeds, the widest holes and Davy's gauze by themselves."""
     e = flame_speed
     names = ("SPEEDS", "LIMITS_PCT", "LIMIT_CM_S", "AIR_OXYGEN", "OXYGEN_PER_METHANE", "PECLET", "DIFFUSIVITY_MM2_S")
-    names += ("MEASURED", "DAVY_PER_INCH", "DAVY_WIRE_INCH", "INCH_MM", "METHANE_PCT", "HOLES_MM", "LONGEST_S", "ROOM_MM")
+    names += (
+        "MEASURED",
+        "DAVY_PER_INCH",
+        "DAVY_WIRE_INCH",
+        "INCH_MM",
+        "METHANE_PCT",
+        "HOLES_MM",
+        "LONGEST_S",
+        "ROOM_MM",
+    )
     setups = [
         e.Setup(pct, hole, passed)
         for pct in (3.0, 4.9, 5.0, 5.7, 7.2, 9.5, 9.9, 12.5, 14.4, 15.0, 15.1, 17.0)
@@ -24000,7 +24038,6 @@ def _helium_cases(out: dict[str, Any]) -> None:
         ],
         "shares": [[t, e.superfluid_share(t)] for t in (1.0, 1.42, 1.6, 2.1735, 2.17679, e.LAMBDA_K, 2.18, 4.2)],
     }
-
 
 
 def _muon_cases(out: dict[str, Any]) -> None:
@@ -24321,7 +24358,9 @@ def _cepheid_cases(out: dict[str, Any]) -> None:
     out["cepheid"] = {
         "constants": {name: getattr(e, name) for name in names},
         "stars": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
-        "light": [[day, e.brightness(setups[0], day), e.size(setups[0], day)] for day in (0.0, 1.3, 2.7, 4.9, 6.0, 9.9)],
+        "light": [
+            [day, e.brightness(setups[0], day), e.size(setups[0], day)] for day in (0.0, 1.3, 2.7, 4.9, 6.0, 9.9)
+        ],
         "scatter_mag": e.scatter_mag(),
         "lines": [e.leavitt_line(1), e.leavitt_line(2)],
     }
@@ -24853,11 +24892,7 @@ def _flamecolour_cases(out: dict[str, Any]) -> None:
     """Every flame alone, salted and behind the page's twelve panes, and the bounds' corners: the figures, and
     the light without the glass and behind it."""
     m = flame_colours
-    looks = [
-        m.Look(metal, sodium, panes)
-        for metal in m.METALS
-        for sodium, panes in ((0.0, 0), (0.5, 0), (0.99, 12))
-    ]
+    looks = [m.Look(metal, sodium, panes) for metal in m.METALS for sodium, panes in ((0.0, 0), (0.5, 0), (0.99, 12))]
     looks += [
         m.Look("potassium", m.MOST_SODIUM, m.MOST_PANES, m.HOTTEST_K),
         m.Look("lithium", 0.123, 1, m.COOLEST_K),
@@ -25127,7 +25162,13 @@ def _vessels_cases(out: dict[str, Any]) -> None:
     setups += [
         e.Setup(flow, share, trunk, upper, lower)
         for flow, share in ((1.0, 0.8), (5.0, 0.2))
-        for trunk, upper, lower in ((0.5, 0.79, 0.79), (0.2, 0.2, 2.5), (2.5, 2.49, 0.2), (1.0, 0.8, 0.6), (2.5, 0.2, 0.2))
+        for trunk, upper, lower in (
+            (0.5, 0.79, 0.79),
+            (0.2, 0.2, 2.5),
+            (2.5, 2.49, 0.2),
+            (1.0, 0.8, 0.6),
+            (2.5, 0.2, 0.2),
+        )
     ]
     out["vessels"] = {
         "constants": {name: getattr(e, name) for name in names.split()},

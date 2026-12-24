@@ -214,7 +214,7 @@ function CometPlay({ start, preview = false, paused = false }: { start: CometReq
           {COMET_NAMES.map((name) => (
             <Button
               key={name}
-              variant={setup.comet === name ? "primary" : "secondary"}
+              variant={setup.comet === name ? "default" : "secondary"}
               size="sm"
               aria-pressed={setup.comet === name}
               onClick={() => change({ comet: name })}

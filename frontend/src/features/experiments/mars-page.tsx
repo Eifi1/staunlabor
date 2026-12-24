@@ -34,7 +34,7 @@ const REST_S = 3;
 const clamp = (v: number, [lowest, highest]: readonly [number, number]) => Math.min(highest, Math.max(lowest, v));
 
 /** The next bus that is still on the slider: after its last one, its first again. */
-function busAfter(launch: Launch, shown: MarsFigures): number | null {
+function busAfter(shown: MarsFigures): number | null {
   if (shown.next_day === null || shown.lead_deg === null) return null;
   return shown.next_day <= DAYS[1] ? shown.next_day : nextLaunch(DAYS[0], shown.lead_deg);
 }
@@ -78,7 +78,7 @@ export function MarsPreview({ paused }: PreviewProps) {
   const defaults = useExperimentsDefaults();
   const start = defaults.data?.mars as MarsRequest | undefined;
   if (!start) return <PreviewPending />;
-  const day = busAfter(start, figures(start)) ?? start.day;
+  const day = busAfter(figures(start)) ?? start.day;
   return <MarsPlay launch={{ ...start, day }} preview paused={paused} />;
 }
 
@@ -201,7 +201,7 @@ function MarsPlay({
   if (preview || !onLaunch) return scene;
 
   const p = (key: string) => t(`experiments.mars.play.${key}`);
-  const bus = busAfter(launch, shown);
+  const bus = busAfter(shown);
   return (
     <WidgetCard
       title={p("title")}

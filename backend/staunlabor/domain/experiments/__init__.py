@@ -2871,12 +2871,12 @@ from staunlabor.domain.experiments.race import CurveKind, Race, RaceBall, cycloi
 from staunlabor.domain.experiments.race import entries as race_entries
 from staunlabor.domain.experiments.race import race as run_race
 from staunlabor.domain.experiments.race import settle as settle_race
-from staunlabor.domain.experiments.radial_velocity import figures as wobble_figures
 from staunlabor.domain.experiments.race import valley as race_valley
 from staunlabor.domain.experiments.racket_flip import energy_drift as racket_energy_drift
 from staunlabor.domain.experiments.racket_flip import figures as racket_figures
 from staunlabor.domain.experiments.racket_flip import polhode as racket_polhode
 from staunlabor.domain.experiments.racket_flip import rotate as racket_rotate
+from staunlabor.domain.experiments.radial_velocity import figures as wobble_figures
 from staunlabor.domain.experiments.radiation_shield import figures as shielding_figures
 from staunlabor.domain.experiments.rainbow import GLASS as GLASS_BEAD
 from staunlabor.domain.experiments.rainbow import WATER as WATER_DROP
@@ -3074,8 +3074,8 @@ from staunlabor.domain.experiments.travelling_salesman import tours as salesman_
 from staunlabor.domain.experiments.travelling_salesman import untangle as salesman_untangle
 from staunlabor.domain.experiments.travelling_salesman import untangled as salesman_untangled
 from staunlabor.domain.experiments.truss_forces import figures as truss_figures
-from staunlabor.domain.experiments.tuning_fork import figures as tuningfork_figures
 from staunlabor.domain.experiments.tuned_circuit import figures as radio_figures
+from staunlabor.domain.experiments.tuning_fork import figures as tuningfork_figures
 from staunlabor.domain.experiments.turing_machine import census as turing_census
 from staunlabor.domain.experiments.turing_machine import fate as turing_fate
 from staunlabor.domain.experiments.turing_machine import hydra as turing_hydra
@@ -3268,7 +3268,6 @@ __all__ = [
     "WellLaunch",
     "WheelTurns",
     "aberration_figures",
-    "dam_figures",
     "acoustic_figures",
     "adder_figures",
     "adder_way",
@@ -3449,12 +3448,13 @@ __all__ = [
     "crater_figures",
     "cricket_figures",
     "cruising_figures",
-    "crystalgrow_figures",
     "crystal_figures",
+    "crystalgrow_figures",
     "cup_level",
     "curie_figures",
     "cycloid_through",
     "cylinder_figures",
+    "dam_figures",
     "dance_run",
     "darkmatter_figures",
     "decay_continuous",
@@ -3621,8 +3621,8 @@ __all__ = [
     "heart_figures",
     "heatpack_figures",
     "heatpump_figures",
-    "helium_figures",
     "height_at",
+    "helium_figures",
     "hermann_eccentricity_path",
     "hermann_filtered",
     "hermann_picture",
@@ -3712,10 +3712,10 @@ __all__ = [
     "lung_figures",
     "lyapunov",
     "magdeburg_figures",
+    "mars_figures",
     "mask_eye_points",
     "mask_gap_path_arcmin",
     "mask_turn_path_deg",
-    "mars_figures",
     "masking_figures",
     "massspec_figures",
     "matching_answered",
@@ -3733,8 +3733,8 @@ __all__ = [
     "metronomes_in_step_s",
     "microwave_figures",
     "millikan_figures",
-    "mobile_figures",
     "miss_deg",
+    "mobile_figures",
     "mode_rates",
     "moire_dark_bands_m",
     "molecules_look",
@@ -3950,8 +3950,8 @@ __all__ = [
     "roemer_figures",
     "roll",
     "roll_figures",
-    "rotation_share",
     "ropewalk_figures",
+    "rotation_share",
     "rubber_figures",
     "run_bicycle",
     "run_cart_pole",

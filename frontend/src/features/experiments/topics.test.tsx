@@ -55,7 +55,7 @@ describe("the topics' page", () => {
     await renderTopics();
     for (const topic of TOPICS_SHOWN) {
       const { picture, examples } = TOPIC_ENTRIES[topic];
-      // A plain string: the names of 420 exhibits twice in one template are a union too large for tsc.
+      // A plain string: the names of 470 exhibits twice in one template are a union too large for tsc.
       const still: string = `[data-still="${picture}"]`;
       const title = screen.getByRole("heading", { level: 2, name: E.topics[topic] });
       let card = title.parentElement;

@@ -54,8 +54,10 @@ describe("the experiment of the week", () => {
   });
 
   it("shows every exhibit once before any a second time, the weeks shown before included", () => {
-    const shipped = EXHIBITS.filter((entry) => entry.since <= WEEKLY_BY_TOPICS).length;
-    const weeks = weeksFrom(WEEKLY_EPOCH, shipped + 1);
+    // Those shipped by the rule's start alone: a later series' exhibits come in between.
+    const pool = EXHIBITS.filter((entry) => entry.since <= WEEKLY_BY_TOPICS);
+    const shipped = pool.length;
+    const weeks = weeksFrom(WEEKLY_EPOCH, shipped + 1, pool);
     expect(new Set(weeks.slice(0, shipped)).size).toBe(shipped);
     expect(weeks.slice(0, shipped)).toContain(weeks[shipped]);
   });

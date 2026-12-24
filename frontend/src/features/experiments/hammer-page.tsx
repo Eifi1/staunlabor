@@ -14,7 +14,7 @@ import { ForceChart, FROM_S, SceneView, TO_S, type Pair } from "./hammer-views";
 import { useRunning } from "./play";
 import { RunPauseButton } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
-import { FACE_KEYS, figures, solidOf, strike, type BlowFigures, type Face, type Setup } from "./simulate/hammer";
+import { FACE_KEYS, figures, solidOf, strike, type Face, type Setup } from "./simulate/hammer";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 

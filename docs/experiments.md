@@ -65,7 +65,10 @@ model there: 127 of the 320 clearly, 155 with those in part (counted
 2026-12-23). Of the seventeenth series' hundred, which open mechanisms and technique,
 two show what an exhibit there shows (the yellow lamp, Kepler's telescope), seventeen
 only in part, and eighty-one have no model there: 129 of the 420 clearly, 174 with those
-in part (counted 2026-12-24). The first eight,
+in part (counted 2026-12-24). Of the eighteenth series' fifty, twenty of
+which open the sky and space, one shows in part what an exhibit there does (the footbridge),
+and forty-nine have no model there: 129 of the 470 clearly, 175 with those in part (counted
+2026-12-24). The first eight,
 which Marcel played with there, were first built from 2026-11-07 as the
 "Experiments" area of an engineering app, Kurvenschmiede, and moved here on
 2026-11-13 (`docs/plan.md`). The overview credits the museum in one line
