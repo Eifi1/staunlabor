@@ -2,7 +2,7 @@
 
 A file of its own, as the nineteenth's, because the others are near the size limit of
 600 code lines: the same catalogue, one entry per exhibit, built once at import, merged
-into ``DEFAULTS`` in ``experiments_defaults``. A new exhibit adds its entry here, not there.
+into ``DEFAULTS`` in ``experiments_defaults``. The twenty-first's stand in ``experiments_defaults_twentyfirst``.
 """
 
 from __future__ import annotations

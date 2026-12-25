@@ -1647,6 +1647,120 @@ were written from memory; the builders rewrite them after reading the sources.
   in groups of five. Exhibits about the body or about risk stay sober: a model's result
   is told as one, no advice.
 
+## The twenty-first series: every topic to about ninety (decided 2026-12-25)
+
+Marcel, 2026-12-25: "Anschließend mit dem nächsten 200 Exponaten fortfahren." The two
+hundred are two series of a hundred, dealt so that each spreads over the topics; no new
+topic. The rows were written from memory; the builders rewrite them after reading the sources.
+
+| # | Exhibit (id) | At the exhibit | Checked against | Topic | Model at the museum |
+| --- | --- | --- | --- | --- | --- |
+| 456 | The ball on a fingertip (fingerball) | Spun fast the ball stays on the finger, slow it falls off. | Wikipedia 'Spinning top', 'Lagrange, Euler, and Kovalevskaya tops' | angular_momentum, equilibrium | – |
+| 457 | Small means fast (somersault) | Tucked, the diver turns three times before the water; stretched, not even once. | Wikipedia 'Diving (sport)', 'Moment of inertia', 'Somersault' | angular_momentum, energy | – |
+| 458 | When the front wheel rises (wheelie) | Open the throttle and the front wheel lifts off at a certain push. | Wikipedia 'Wheelie', 'Weight transfer' | angular_momentum, momentum, technique | – |
+| 459 | The Earth is not round (earthbulge) | Turn a soft ball faster and it grows a belly; the Earth's is 21 km. | Wikipedia 'Equatorial bulge', 'Maclaurin spheroid', 'Earth ellipsoid' | angular_momentum, earth, space | – |
+| 460 | The magnet that turns (einsteindehaas) | Reverse a hanging iron rod's magnetism and it turns a little. | Wikipedia 'Einstein–de Haas effect', 'Gyromagnetic ratio' | angular_momentum, atoms, electricity | – |
+| 461 | The ball that turns late (bowlinghook) | It runs straight on the oil and turns only near the pins. | Wikipedia 'Bowling ball', 'Bowling form' | angular_momentum, momentum | – |
+| 462 | The cord that winds up (tetherball) | Pull the cord through a tube and the ball speeds up; let it wind round a pole and it does not. | Wikipedia 'Tetherball', 'Conservation of angular momentum' | angular_momentum, energy | – |
+| 463 | To space by sling (spinlaunch) | An arm of 45 m must turn 7 times a second. | Wikipedia 'SpinLaunch', 'Space launch', 'Specific strength' | angular_momentum, space, energy | – |
+| 464 | Two weights stop the satellite (despin) | Two small weights unwind on cords, fly off, and the satellite stands still. | Wikipedia 'Yo-yo de-spin' | angular_momentum, space, momentum | – |
+| 465 | The toast lands butter down (toast) | From a table it turns half round; from three metres it would not. | Wikipedia 'Buttered toast phenomenon' | angular_momentum, chance | – |
+| 466 | Light from the wheel (bikedynamo) | Ride faster: the lamp hardly gets brighter and never burns out. | Wikipedia 'Bicycle dynamo', 'Hub dynamo', 'Reactance' | electricity, angular_momentum, energy | – |
+| 467 | The asteroid that flies apart (rubblepile) | Turn it faster than once in 2.2 hours and stones lift off. | Wikipedia 'Rubble pile', 'Asteroid', 'YORP effect' | space, angular_momentum, earth | – |
+| 468 | Always at half past ten (sunsync) | The satellite passes over every place at the same local time. | Wikipedia 'Sun-synchronous orbit', 'Nodal precession' | space, angular_momentum, earth | – |
+| 469 | Speeding up or climbing? (falseclimb) | With eyes closed, a push forward feels like leaning back. | Wikipedia 'Sensory illusions in aviation', 'Otolith', 'Equivalence principle' | perception, momentum, equilibrium | – |
+| 470 | Two beeps, two flashes? (soundflash) | One flash with two beeps, and many see two flashes. | Wikipedia 'Sound-induced flash illusion', 'Multisensory integration' | perception, sound | – |
+| 471 | Small and heavy? (sizeweight) | Two boxes weigh the same, and the small one feels heavier. | Wikipedia 'Size–weight illusion' | perception, equilibrium | – |
+| 472 | The one red thing pops out (findred) | One red dot is found at once among a hundred; a red T among red Ls is not. | Wikipedia 'Visual search', 'Feature integration theory' | perception, information | – |
+| 473 | The hill everyone sees differently (contrastchart) | Stripes get finer to the right and fainter upwards; the edge of what you see is a hill. | Wikipedia 'Contrast (vision)', 'Spatial frequency' | perception, light | – |
+| 474 | Which way do the stripes go? (barberpole) | The pole turns sideways and the stripes climb. | Wikipedia 'Barberpole illusion', 'Motion perception' | perception, geometry | – |
+| 475 | The triangle nobody drew (illusorytriangle) | Three notched discs, and a white triangle lies on top. | Wikipedia 'Kanizsa triangle', 'Illusory contours' | perception, geometry | – |
+| 476 | Turning in the head (mentalrotation) | The further it is turned, the longer you need. | Wikipedia 'Mental rotation' | perception, geometry | – |
+| 477 | The tone behind the noise (tonethroughnoise) | The tone stops, the noise covers the gap, and you hear it go on. | Wikipedia 'Auditory illusion', 'Illusory continuity of tones' | perception, sound | – |
+| 478 | The dress of two colours (thedress) | The same pixels are white and gold to one, blue and black to another. | Wikipedia 'The dress', 'Color constancy' | perception, light | – |
+| 479 | How many balls can one follow? (trackballs) | Four of ten work; six are lost. | Wikipedia 'Multiple object tracking' | perception, information | – |
+| 480 | Catch the ruler (rulerdrop) | It falls 20 cm before the fingers close. | Wikipedia 'Mental chronometry', 'Free fall' | perception, momentum | – |
+| 481 | Equally loud is not equally strong (equalloud) | A low hum needs a million times the power to seem as loud. | Wikipedia 'Equal-loudness contour', 'A-weighting' | perception, sound | – |
+| 482 | Hot is a temperature (chilli) | Chilli opens the same gate as 43 °C. | Wikipedia 'TRPV1', 'Capsaicin', 'Scoville scale' | chemistry, perception, heat | – |
+| 483 | The hole in the pavement (streetpainting) | From one spot a pit opens; one step aside and it is a smear. | Wikipedia 'Anamorphosis', '3D street art' | perception, geometry | – |
+| 484 | Light in slices (dimmer) | The dimmer switches the lamp off a hundred times a second. | Wikipedia 'Dimmer', 'Phase-fired controller' | electricity, light, oscillation | – |
+| 485 | The bird on the wire (birdwire) | 10,000 volts under both feet, and nothing happens. | Wikipedia 'High voltage', 'Bird', 'Electrical injury' | electricity, life, equilibrium | – |
+| 486 | A battery made of cells (electriceel) | 6,000 cells in a row make 600 volts. | Wikipedia 'Electric eel', 'Electrocyte' | electricity, life | – |
+| 487 | The metal made of current (aluminium) | A kilogram takes 13 kWh; melting an old can takes a twentieth. | Wikipedia 'Hall–Héroult process', 'Aluminium recycling' | chemistry, electricity, energy | – |
+| 488 | Saving up for a flash (flashcharge) | Five seconds of whining, one thousandth of a second of light. | Wikipedia 'Flash (photography)', 'RC circuit' | electricity, energy, light | – |
+| 489 | The coil that throws sparks (teslacoil) | Two circuits in tune hand their energy over in a few swings. | Wikipedia 'Tesla coil' | electricity, oscillation | – |
+| 490 | The guitar that hardly sounds (guitarpickup) | Only a steel string works, and its place picks the tone. | Wikipedia 'Pickup (music technology)', 'Humbucker' | sound, electricity | – |
+| 491 | Where is the cable broken? (cableecho) | A pulse comes back after 12 microseconds, and the break is 1.2 km off. | Wikipedia 'Time-domain reflectometer', 'Characteristic impedance' | electricity, oscillation, technique | – |
+| 492 | Braking fills the battery (recuperation) | Down the pass the battery gains, but less than the climb took. | Wikipedia 'Regenerative braking' | energy, electricity, momentum | – |
+| 493 | Two wires measure a glow (thermocouple) | Join two metals, heat the joint, and a small voltage appears. | Wikipedia 'Thermocouple', 'Seebeck effect' | heat, electricity | – |
+| 494 | A spark from a crystal (piezolighter) | A small hammer hits a crystal, and 10,000 volts jump the gap. | Wikipedia 'Piezoelectricity', 'Piezo ignition' | electricity, technique, energy | – |
+| 495 | The memory that keeps forgetting (dram) | Every 64 thousandths of a second it must be read out and written again. | Wikipedia 'Dynamic random-access memory', 'Memory refresh' | information, electricity | – |
+| 496 | The storm that cuts the power (solarstorm) | In 1989 Québec was dark within 90 seconds. | Wikipedia 'Geomagnetic storm', 'March 1989 geomagnetic storm', 'Geomagnetically induced current' | space, electricity, earth | – |
+| 497 | Wind without a fan (ionwind) | A thin wire at 20,000 volts blows a candle aside. | Wikipedia 'Ion wind', 'Ion-propelled aircraft' | electricity, flow, momentum | – |
+| 498 | Hearing with 20 wires (implant) | A tune through 4 channels, then through 20. | Wikipedia 'Cochlear implant', 'Vocoder' | sound, electricity, perception | – |
+| 499 | The drum with a note (timpani) | A drum just thuds; over a kettle it sings. | Wikipedia 'Timpani', 'Vibrations of a circular membrane' | sound, oscillation, flow | – |
+| 500 | The gong blooms (gong) | The low stroke comes first, the shimmer a second later. | Wikipedia 'Gong', 'Cymbal', 'Nonlinear acoustics' | sound, oscillation, chance | – |
+| 501 | Wires that sing in the wind (aeolian) | Thinner wire or stronger wind, higher tone. | Wikipedia 'Aeolian sound', 'Kármán vortex street', 'Stockbridge damper' | sound, flow, oscillation | – |
+| 502 | The lake that chirps (lakeice) | A crack far off arrives as a falling whistle. | Wikipedia 'Dispersion relation', 'Bending waves in plates' | sound, earth, oscillation | – |
+| 503 | Blood one can hear (bloodflow) | The echo from moving blood is a little higher. | Wikipedia 'Doppler ultrasonography', 'Aliasing' | sound, life, flow | – |
+| 504 | One voice against the orchestra (singersformant) | A singer bundles sound where the orchestra is weak. | Wikipedia 'Formant', 'Singing', 'Vocal resonation' | sound, perception | – |
+| 505 | Every key two tones (dtmf) | The exchange hears two tones and knows the key. | Wikipedia 'DTMF signaling', 'Goertzel algorithm' | information, sound | – |
+| 506 | The singer between the speakers (stereo) | Nobody stands there, and yet the voice comes from the middle. | Wikipedia 'Stereophonic sound', 'Panning (audio)' | sound, perception, geometry | – |
+| 507 | The funnel makes it louder (megaphone) | No battery, and yet it carries three times as far. | Wikipedia 'Megaphone', 'Horn loudspeaker', 'Acoustic impedance' | sound, technique, geometry | – |
+| 508 | What cracks in a finger? (knucklecrack) | A bubble appears in the joint, and it needs 20 minutes before it cracks again. | Wikipedia 'Cracking joints', 'Tribonucleation' | sound, life, flow | – |
+| 509 | The chalk squeaks (chalksqueak) | Hold it steeper and it writes in dots. | Wikipedia 'Stick–slip phenomenon', 'Friction' | sound, oscillation, equilibrium | – |
+| 510 | Not too hot, not too cold (goldilocks) | Move the planet by a twentieth and its seas boil or freeze. | Wikipedia 'Circumstellar habitable zone', 'Planetary equilibrium temperature' | space, heat, earth | – |
+| 511 | Where gold comes from (goldorigin) | Iron comes from stars; gold needs neutrons faster than decay. | Wikipedia 'R-process', 'S-process', 'Nucleosynthesis' | atoms, space, chemistry | – |
+| 512 | The moon that is kneaded (io) | Io is squeezed every 42 hours, and its volcanoes never stop. | Wikipedia 'Tidal heating', 'Io (moon)' | space, heat, earth | – |
+| 513 | Brake to catch up (docking) | Speed up towards the station and you fall behind. | Wikipedia 'Space rendezvous', 'Clohessy–Wiltshire equations', 'Orbital phasing' | space, momentum, energy | – |
+| 514 | The mirror that wobbles (adaptivemirror) | A mirror that changes shape 1,000 times a second takes out the twinkle. | Wikipedia 'Adaptive optics', 'Shack–Hartmann wavefront sensor' | space, light, technique | – |
+| 515 | Circles round the pole star (startrails) | At the pole they go flat round, at the equator straight up. | Wikipedia 'Star trail', 'Diurnal motion', 'Celestial pole' | space, geometry | – |
+| 516 | The day missing every four years (leapyear) | Without it, Christmas would drift into summer. | Wikipedia 'Leap year', 'Gregorian calendar', 'Tropical year' | space, information | – |
+| 517 | The planet found by reckoning (neptune) | Uranus ran ahead, then behind; something pulled. | Wikipedia 'Discovery of Neptune', 'Uranus' | space, angular_momentum, information | – |
+| 518 | Where the air has gone (airless) | The Moon's gas is fast enough to leave; ours, mostly, is not. | Wikipedia 'Atmospheric escape', 'Maxwell–Boltzmann distribution', 'Escape velocity' | space, heat, chance | – |
+| 519 | The lake rocks (seiche) | Lake Geneva swings for hours, once every 74 minutes. | Wikipedia 'Seiche', 'Merian's formula' | oscillation, flow, earth | – |
+| 520 | The pendulum that always takes the same time (cycloidpendulum) | Wide or small, it keeps the beat between two curved cheeks. | Wikipedia 'Cycloid', 'Tautochrone curve', 'Christiaan Huygens' | oscillation, geometry, technique | – |
+| 521 | Weighing the Earth (weighearth) | Two lead balls pull two small ones aside by millimetres. | Wikipedia 'Cavendish experiment', 'Torsion spring', 'Gravitational constant' | oscillation, earth, equilibrium | – |
+| 522 | Glug, glug, glug (glugging) | Upside down it glugs; swirl it and it empties twice as fast. | Wikipedia 'Clanet and Searby 2004 abstract', 'Slug flow' | flow, oscillation, sound | – |
+| 523 | Candles that flicker in time (candlesync) | Three candles together pulse ten times a second; two bundles fall in step. | Wikipedia 'Synchronization', 'Flame' | heat, oscillation, flow | – |
+| 524 | The gas that swallows heat (carbondioxide) | Only when the bending shifts its charge does it catch heat rays. | Wikipedia 'Infrared spectroscopy', 'Carbon dioxide', 'Greenhouse gas' | atoms, oscillation, heat | – |
+| 525 | The clock in the head runs late (jetlag) | Six hours east take longer than six hours west. | Wikipedia 'Jet lag', 'Circadian rhythm', 'Phase response curve' | life, oscillation, light | – |
+| 526 | The ocean that tips over (elnino) | Every few years the warm water sloshes back east. | Wikipedia 'El Niño–Southern Oscillation', 'Delayed oscillator' | earth, oscillation, heat | – |
+| 527 | Atoms take whole portions only (franckhertz) | At 4.9 volts the current drops, and again at 9.8. | Wikipedia 'Franck–Hertz experiment' | atoms, electricity, energy | – |
+| 528 | Fourteen steps to lead (decaychain) | Uranium's daughters all tick equally fast in the end. | Wikipedia 'Decay chain', 'Secular equilibrium' | atoms, chance, earth | – |
+| 529 | Sent, not copied (teleportation) | The state is gone here and there again, but only after a phone call. | Wikipedia 'Quantum teleportation', 'No-cloning theorem' | atoms, information | – |
+| 530 | When the lattice gives way (melting) | Warm it: the atoms tremble, and suddenly the order is gone. | Wikipedia 'Melting', 'Lindemann index', 'Lennard-Jones potential' | atoms, heat, geometry | – |
+| 531 | Soap bubbles as metal (bubbleraft) | One missing row wanders through, and the metal bends. | Wikipedia 'Dislocation', 'Work hardening' | atoms, geometry, technique | – |
+| 532 | Does old window glass flow? (windowglass) | The panes are thicker at the foot, and it is not from flowing. | Wikipedia 'Glass transition', 'Glass' | atoms, heat, chemistry | – |
+| 533 | The molecules' doorman (maxwelldemon) | He sorts fast from slow, and one side gets hot for nothing. | Wikipedia 'Maxwell's demon', 'Landauer's principle' | information, heat, energy | – |
+| 534 | How radioactive is a banana? (banana) | Fifteen atoms a second, and nobody need worry. | Wikipedia 'Banana equivalent dose', 'Potassium-40', 'Sievert' | atoms, life, chance | – |
+| 535 | Oil and water, for good (mayonnaise) | 80 % oil, and it is stiff. | Wikipedia 'Mayonnaise', 'Emulsion', 'Ostwald ripening' | chemistry, geometry, flow | – |
+| 536 | Water that stands (jelly) | Two grams hold a glass of water. | Wikipedia 'Gelatin', 'Gel', 'Gelation' | chemistry, heat, atoms | – |
+| 537 | One stroke and it burns (matchstick) | The striking strip is half of the match. | Wikipedia 'Match', 'Autoignition temperature' | chemistry, heat, technique | – |
+| 538 | Drinking water from the sea (seawater) | 60 bar push it through; the salt stays behind. | Wikipedia 'Reverse osmosis', 'Seawater desalination' | chemistry, energy, flow | – |
+| 539 | The wine climbs the glass (wineglass) | It creeps up, gathers and weeps back down. | Wikipedia 'Tears of wine', 'Marangoni effect' | flow, chemistry, heat | – |
+| 540 | Kitchen foil makes silver shine (silver) | Foil, salt and hot water, and the black goes back to silver. | Wikipedia 'Tarnish', 'Galvanic cell' | chemistry, electricity | – |
+| 541 | A football pitch in a spoon (activecarbon) | A gram of charcoal has a thousand square metres. | Wikipedia 'Activated carbon', 'Langmuir adsorption model' | chemistry, geometry, atoms | – |
+| 542 | Ice that never gets wet (dryice) | It vanishes without a puddle; under pressure it melts. | Wikipedia 'Dry ice', 'Triple point', 'Sublimation (phase transition)' | chemistry, heat, atoms | – |
+| 543 | The balloon leans forwards (carballoon) | You are pressed back, and the balloon swings to the front. | Wikipedia 'Buoyancy', 'Equivalence principle' | momentum, flow, equilibrium | – |
+| 544 | A sail in one's own wind (fanboat) | A fan blows into its own sail; whether the boat moves depends on the sail. | Wikipedia 'Reaction (physics)', 'Thrust reversal' | momentum, flow | – |
+| 545 | A bang in the wall (waterhammer) | Shut the tap in a blink and 20 bar run through the pipe. | Wikipedia 'Water hammer' | flow, momentum, technique | – |
+| 546 | The bus is always late (buswait) | Every ten minutes on average, and one waits ten, not five. | Wikipedia 'Renewal theory', 'Waiting time paradox' | chance | – |
+| 547 | The holes one does not see (planeholes) | The planes that came back have no hits in the engine. | Wikipedia 'Survivorship bias', 'Abraham Wald' | chance, information | – |
+| 548 | Fifty weathers for tomorrow (forecast) | Fifty runs start almost alike; after ten days they agree on nothing. | Wikipedia 'Ensemble forecasting', 'Butterfly effect', 'Lorenz system' | earth, chance, information | – |
+| 549 | The house of cards (cardhouse) | On a tablecloth it stands, on glass it slides apart. | Wikipedia 'House of cards', 'Friction' | equilibrium, geometry | – |
+| 550 | Two nails, and one is not enough (picturenails) | Wind the cord so that the picture falls whichever nail is pulled. | Wikipedia 'Borromean rings', 'Commutator' | geometry, information | – |
+| 551 | How small may the gap be? (parking) | A car length and a metre and a half, if you turn the wheel right. | Wikipedia 'Parallel parking problem', 'Ackermann steering geometry', 'Turning radius' | geometry, technique | – |
+| 552 | A hat that never repeats (hattile) | One single shape covers the floor, and no pattern comes back. | Wikipedia 'Einstein problem' | geometry, information | – |
+| 553 | Three of five open the safe (secretshare) | Two know nothing at all; three know everything. | Wikipedia 'Shamir's secret sharing' | information, geometry, chance | – |
+| 554 | The opponent who never loses (tictactoe) | It looks at every game to the end and picks the least bad. | Wikipedia 'Minimax', 'Tic-tac-toe', 'Alpha–beta pruning' | information, chance | – |
+| 555 | Leaving the fridge open (fridgeopen) | The kitchen gets warmer. | Wikipedia 'Refrigerator', 'Coefficient of performance', 'First law of thermodynamics' | heat, energy | – |
+
+- **One start date,** `TWENTYFIRST_SERIES`, the deploy's day; provisional until then.
+- **As the twentieth:** ten builders at most, the heavy tests last, independent readers
+  in groups of five. Exhibits about the body or about risk stay sober: a model's result
+  is told as one, no advice.
+
 ## Areas not yet touched, for the next series (noted 2026-12-21)
 
 Asked "Sind noch Themenbereiche gar nicht angetastet?", the thirteen topics
