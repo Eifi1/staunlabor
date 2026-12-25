@@ -83,6 +83,7 @@ from eifi1_server_kit.user_admin.router import UserAdminDeps
 from eifi1_server_kit.user_admin.service import AdminPolicy, ErasureRun, erase_due_accounts
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from staunlabor.daily_exhibit import plan_quietly
 from staunlabor.feedback import (
     admin_hooks,
     attachment_storage_on,
@@ -265,7 +266,10 @@ def jobs_deps(database: Database, settings: Settings, accounts: AuthDeps) -> Acc
       alone they would stay for good, which no privacy policy can promise;
     * **the upload sweep**: a file uploaded and named by no report after a day
       (``UPLOAD_WAIT``), its object removed after the commit — what the erasure's
-      purge spared because it was written in the last minutes ends here too."""
+      purge spared because it was written in the last minutes ends here too.
+
+    With the prune the days' exhibits are decided (``daily_exhibit.plan_quietly``), so
+    that the site needs no second scheduled call."""
     objects = objects_for(settings)
 
     def accounts_on(session: AsyncSession, hooks: AuthHooks) -> AccountService[User, Any, Any]:
@@ -301,6 +305,9 @@ def jobs_deps(database: Database, settings: Settings, accounts: AuthDeps) -> Acc
         return await erase_due_accounts(ids, erase_one)
 
     async def prune(before: datetime) -> AccountPrune:
+        # The kit's call has room for its own jobs alone, so the days' exhibits are
+        # decided here: on their own session, and a failure stops no pruning.
+        await plan_quietly(database)
         async with database.sessions() as session, session.begin():
             return await prune_account_rows(
                 before=before,

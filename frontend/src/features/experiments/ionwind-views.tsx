@@ -141,7 +141,6 @@ const CHART = { width: 320, height: 184, left: 30, right: 308, base: 154, top: 2
 /** The wind over the voltage for the gap and the onset as set, up to where it sparks (shaded), and the setting as a dot. */
 export function WindChart({ blower, shown }: { blower: Blower; shown: WindFigures }) {
   const { t } = useTranslation();
-  const locale = useLocale();
   const hue = useChartHue();
   const c = (key: string) => t(`experiments.ionwind.chart.${key}`);
   const highest = VOLTAGES_KV[1];

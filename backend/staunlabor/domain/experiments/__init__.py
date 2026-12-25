@@ -3597,8 +3597,8 @@ from staunlabor.domain.experiments.newton_cannon import angular_momentum_per_kg 
 from staunlabor.domain.experiments.newton_cannon import grazing_speed_m_s as orbit_grazing_speed_m_s
 from staunlabor.domain.experiments.newton_rings import figures as rings_figures
 from staunlabor.domain.experiments.noise_cancelling import figures as silence_figures
-from staunlabor.domain.experiments.oblique_collision import figures as rightangle_figures
 from staunlabor.domain.experiments.object_tracking import figures as trackballs_figures
+from staunlabor.domain.experiments.oblique_collision import figures as rightangle_figures
 from staunlabor.domain.experiments.oil_drop import figures as millikan_figures
 from staunlabor.domain.experiments.oil_monolayer import figures as oilfilm_figures
 from staunlabor.domain.experiments.olbers_paradox import figures as nightdark_figures
@@ -5362,11 +5362,11 @@ __all__ = [
     "stairs_figures",
     "standup_figures",
     "starlife_figures",
+    "start_for",
+    "start_height_m",
     "startrails_direction",
     "startrails_figures",
     "startrails_picture",
-    "start_for",
-    "start_height_m",
     "state_at",
     "steady_x",
     "stereo_ears",

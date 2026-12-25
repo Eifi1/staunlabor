@@ -6,8 +6,8 @@ touches before making it:
 * [`docs/page.md`](docs/page.md) — the one shape every exhibit's page has: its
   parts' order, the bars that name them, the stage on a phone;
 * [`docs/experiments.md`](docs/experiments.md) — each exhibit: what it is, how
-  it is modelled, what checking the models found, the overview and the weekly
-  pick;
+  it is modelled, what checking the models found, the overview and the pick
+  of the day;
 * [`docs/course.md`](docs/course.md) — the basics, the course's lessons 0–6
   that moved in from Kurvenschmiede: what moved, what was cut, the formula
   rule's second step;
@@ -24,12 +24,12 @@ document it points to.
 **Staunlabor** (staunlabor.app): hands-on exhibits, computed. The exhibits,
 each a page in one shape (at the exhibit, try it with its examples to work out,
 the trick, the mathematical background, how it is computed), and an overview
-with the experiment of the week. Free,
+with the experiment of the day. Free,
 open source (code MIT, texts and drawings CC BY 4.0), **no cookies, no
 tracking, and no account needed for any exhibit**. A FastAPI backend holds the
 exhibits' engine behind a few public routes; a React SPA on `@eifi1/ui-kit`
 draws them. The second stage (`docs/plan.md`) adds invitation-only accounts on
-a database of its own, server-kit's account layer; the exhibits never touch it.
+a database of its own, server-kit's account layer; no exhibit needs it (the front page's day falls back on its own reckoning).
 It began as the "Experiments" area of Kurvenschmiede (`../kurvenschmiede`);
 the first lessons of its differential-equations course moved here too, as the
 **basics** under `/basics` (`docs/course.md`).
@@ -63,11 +63,13 @@ Test Task* is `npm run check`; `.vscode/tasks.json` has the rest, and
 
 ```bash
 cd backend && uv run pytest tests/unit/test_experiments.py -q
-cd frontend && npx vitest run src/features/experiments/weekly.test.ts
+cd frontend && npx vitest run src/features/experiments/daily.test.ts
 cd backend && uv run python ../scripts/write-experiments-cases.py         # after an engine change
 cd backend && uv run python ../scripts/write-test-fixtures.py             # after a change to a route's answer
 cd backend && uv run python ../scripts/write-checks.py                   # after a change to an engine with checks
 cd backend && uv run python ../scripts/write-course-fixtures.py           # after a change to the course's engine or routes
+node scripts/write-catalogue.mjs                                         # after a new exhibit: the server's list for the days
+cd backend && uv run python ../scripts/write-daily-cases.py              # after a change to the day's rule
 node scripts/write-previews.mjs                                          # link-preview pictures, after a new exhibit
 node scripts/write-clips.mjs cone                                        # moving cards for posts, into clips/ (not committed)
 cd backend && uv run alembic revision -m "…" --rev-id 0002                # a new migration, written by hand
@@ -100,16 +102,18 @@ backend/staunlabor/
   settings.py           the environment, read once (with server-kit's DatabaseSettings:
                         pool 1 + 1, the request's unit of work is server-kit's too);
                         bootstrap.py the first admin's setup
+  daily_exhibit.py      the experiment of the day: decided 14 days ahead by domain/daily_pick.py and kept
+                        in a table, public up to today, an admin's to change after it
   models.py             the tables: server-kit's [sql], feedback.sql and translation_review.sql
-                        mixins, named here, and the exhibit checks'
+                        mixins, named here, the exhibit checks' and the days'
 backend/alembic/        the migrations (0001: the accounts' tables, 0002: the feedback's,
                         0003: the translation review's, 0004: two-factor sign-in's,
-                        0005: the exhibit checks')
+                        0005: the exhibit checks', 0006: the days' exhibits)
 frontend/src/
   app/                  routes (every page but the overview lazy), router link
   features/experiments/ the pages, the views, the overview, the page of every
                         exhibit (a long one as <id>-page: the play, -sections:
-                        the text, -views: the drawings), the weekly pick,
+                        the text, -views: the drawings), the pick of the day,
                         simulate/ (the time loops, ported from the engine)
   features/course/      the basics: the course's lessons 0–6 and its cheat sheet
   features/site/        the footer, the about page, the imprint, the privacy policy

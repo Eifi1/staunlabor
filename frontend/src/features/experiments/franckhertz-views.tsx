@@ -105,7 +105,7 @@ function EnergyLine({ tube, flight, colour }: { tube: Tube; flight: Flight; colo
   const peak = Math.max(0, ...flight.hits_mm.map((hit, k) => (tube.volts * hit) / GAP_MM - k * step), flight.left_ev);
   const most = step ? Math.max(1.2 * step + (1.5 * tube.way_mm * MOST_V) / GAP_MM, peak) : MOST_V;
   const y = (ev: number) => SCENE.base - (ev / most) * (SCENE.base - SCENE.top);
-  const corners = [[0, 0] as const];
+  const corners: [mm: number, ev: number][] = [[0, 0]];
   flight.hits_mm.forEach((hit, k) => {
     const before = (tube.volts * hit) / GAP_MM - k * step;
     corners.push([hit, before], [hit, Math.max(0, before - step)]);

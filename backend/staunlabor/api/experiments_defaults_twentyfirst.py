@@ -10,206 +10,210 @@ from __future__ import annotations
 # The twenty-first series' modules: `from staunlabor.domain.experiments import <module>`, a line each.
 from dataclasses import asdict
 
-from staunlabor.domain.experiments import activated_carbon
-from staunlabor.domain.experiments import adaptive_optics
-from staunlabor.domain.experiments import aeolian_tone
-from staunlabor.domain.experiments import aluminium_smelting
-from staunlabor.domain.experiments import anamorphic_floor
-from staunlabor.domain.experiments import aperture_problem
-from staunlabor.domain.experiments import asteroid_spin_limit
-from staunlabor.domain.experiments import atmospheric_escape
-from staunlabor.domain.experiments import ball_on_finger
-from staunlabor.domain.experiments import balloon_in_car
-from staunlabor.domain.experiments import banana_dose
-from staunlabor.domain.experiments import bicycle_dynamo
-from staunlabor.domain.experiments import bird_on_wire
-from staunlabor.domain.experiments import bowling_hook
-from staunlabor.domain.experiments import bubble_raft
-from staunlabor.domain.experiments import cable_echo
-from staunlabor.domain.experiments import camera_flash
-from staunlabor.domain.experiments import candle_oscillator
-from staunlabor.domain.experiments import cavendish_balance
-from staunlabor.domain.experiments import chalk_squeak
-from staunlabor.domain.experiments import chilli_heat
-from staunlabor.domain.experiments import circadian_clock
-from staunlabor.domain.experiments import co2_vibration
-from staunlabor.domain.experiments import continuity_illusion
-from staunlabor.domain.experiments import cochlear_implant
-from staunlabor.domain.experiments import colour_constancy
-from staunlabor.domain.experiments import contrast_sensitivity
-from staunlabor.domain.experiments import cycloidal_pendulum
-from staunlabor.domain.experiments import doppler_ultrasound
-from staunlabor.domain.experiments import dram_refresh
-from staunlabor.domain.experiments import dry_ice
-from staunlabor.domain.experiments import earth_bulge
-from staunlabor.domain.experiments import einstein_de_haas
-from staunlabor.domain.experiments import einstein_hat
-from staunlabor.domain.experiments import electric_eel
-from staunlabor.domain.experiments import element_origin
-from staunlabor.domain.experiments import emulsion
-from staunlabor.domain.experiments import ensemble_forecast
-from staunlabor.domain.experiments import enso_oscillator
-from staunlabor.domain.experiments import equal_loudness
-from staunlabor.domain.experiments import fan_and_sail
-from staunlabor.domain.experiments import franck_hertz
-from staunlabor.domain.experiments import gelatin_gel
-from staunlabor.domain.experiments import geomagnetic_storm
-from staunlabor.domain.experiments import glass_transition
-from staunlabor.domain.experiments import glugging_bottle
-from staunlabor.domain.experiments import gong_shimmer
-from staunlabor.domain.experiments import guitar_pickup
-from staunlabor.domain.experiments import habitable_zone
-from staunlabor.domain.experiments import horn_loudspeaker
-from staunlabor.domain.experiments import house_of_cards
-from staunlabor.domain.experiments import illusory_contours
-from staunlabor.domain.experiments import inspection_paradox
-from staunlabor.domain.experiments import io_tides
-from staunlabor.domain.experiments import ionic_wind
-from staunlabor.domain.experiments import kettledrum
-from staunlabor.domain.experiments import knuckle_crack
-from staunlabor.domain.experiments import lake_seiche
-from staunlabor.domain.experiments import leap_year
-from staunlabor.domain.experiments import match_ignition
-from staunlabor.domain.experiments import maxwell_demon
-from staunlabor.domain.experiments import melting_crystal
-from staunlabor.domain.experiments import mental_rotation
-from staunlabor.domain.experiments import minimax
-from staunlabor.domain.experiments import motorbike_wheelie
-from staunlabor.domain.experiments import neptune_discovery
-from staunlabor.domain.experiments import object_tracking
-from staunlabor.domain.experiments import open_fridge
-from staunlabor.domain.experiments import orbital_rendezvous
-from staunlabor.domain.experiments import parallel_parking
-from staunlabor.domain.experiments import phase_dimmer
-from staunlabor.domain.experiments import picture_hanging
-from staunlabor.domain.experiments import piezo_igniter
-from staunlabor.domain.experiments import quantum_teleportation
-from staunlabor.domain.experiments import regenerative_braking
-from staunlabor.domain.experiments import reverse_osmosis
-from staunlabor.domain.experiments import ruler_drop
-from staunlabor.domain.experiments import secret_sharing
-from staunlabor.domain.experiments import silver_tarnish
-from staunlabor.domain.experiments import singers_formant
-from staunlabor.domain.experiments import singing_ice
-from staunlabor.domain.experiments import size_weight
-from staunlabor.domain.experiments import somatogravic_illusion
-from staunlabor.domain.experiments import somersault_tuck
-from staunlabor.domain.experiments import sound_induced_flash
-from staunlabor.domain.experiments import spin_launch
-from staunlabor.domain.experiments import star_trails
-from staunlabor.domain.experiments import stereo_panning
-from staunlabor.domain.experiments import sun_synchronous_orbit
-from staunlabor.domain.experiments import survivorship_bias
-from staunlabor.domain.experiments import tears_of_wine
-from staunlabor.domain.experiments import tesla_coil
-from staunlabor.domain.experiments import tether_winding
-from staunlabor.domain.experiments import thermocouple
-from staunlabor.domain.experiments import touch_tones
-from staunlabor.domain.experiments import tumbling_toast
-from staunlabor.domain.experiments import uranium_chain
-from staunlabor.domain.experiments import visual_search
-from staunlabor.domain.experiments import water_hammer
-from staunlabor.domain.experiments import yoyo_despin
-from staunlabor.domain.schemas.experiments import ActivecarbonIn
-from staunlabor.domain.schemas.experiments import AdaptivemirrorIn
-from staunlabor.domain.schemas.experiments import AeolianIn
-from staunlabor.domain.schemas.experiments import AirlessIn
-from staunlabor.domain.schemas.experiments import AluminiumIn
-from staunlabor.domain.schemas.experiments import BananaIn
-from staunlabor.domain.schemas.experiments import BarberpoleIn
-from staunlabor.domain.schemas.experiments import BikedynamoIn
-from staunlabor.domain.schemas.experiments import BirdwireIn
-from staunlabor.domain.schemas.experiments import BloodflowIn
-from staunlabor.domain.schemas.experiments import BowlinghookIn
-from staunlabor.domain.schemas.experiments import BubbleraftIn
-from staunlabor.domain.schemas.experiments import BuswaitIn
-from staunlabor.domain.schemas.experiments import CableechoIn
-from staunlabor.domain.schemas.experiments import CandlesyncIn
-from staunlabor.domain.schemas.experiments import CarballoonIn
-from staunlabor.domain.schemas.experiments import CarbondioxideIn
-from staunlabor.domain.schemas.experiments import CardhouseIn
-from staunlabor.domain.schemas.experiments import ChalksqueakIn
-from staunlabor.domain.schemas.experiments import ChilliIn
-from staunlabor.domain.schemas.experiments import ContrastchartIn
-from staunlabor.domain.schemas.experiments import CycloidpendulumIn
-from staunlabor.domain.schemas.experiments import DecaychainIn
-from staunlabor.domain.schemas.experiments import DespinIn
-from staunlabor.domain.schemas.experiments import DimmerIn
-from staunlabor.domain.schemas.experiments import DockingIn
-from staunlabor.domain.schemas.experiments import DramIn
-from staunlabor.domain.schemas.experiments import DryiceIn
-from staunlabor.domain.schemas.experiments import DtmfIn
-from staunlabor.domain.schemas.experiments import EarthbulgeIn
-from staunlabor.domain.schemas.experiments import EinsteindehaasIn
-from staunlabor.domain.schemas.experiments import ElectriceelIn
-from staunlabor.domain.schemas.experiments import ElninoIn
-from staunlabor.domain.schemas.experiments import EqualloudIn
-from staunlabor.domain.schemas.experiments import FalseclimbIn
-from staunlabor.domain.schemas.experiments import FanboatIn
-from staunlabor.domain.schemas.experiments import FindredIn
-from staunlabor.domain.schemas.experiments import FingerballIn
-from staunlabor.domain.schemas.experiments import FlashchargeIn
-from staunlabor.domain.schemas.experiments import ForecastIn
-from staunlabor.domain.schemas.experiments import FranckhertzIn
-from staunlabor.domain.schemas.experiments import FridgeopenIn
-from staunlabor.domain.schemas.experiments import GluggingIn
-from staunlabor.domain.schemas.experiments import GoldilocksIn
-from staunlabor.domain.schemas.experiments import GoldoriginIn
-from staunlabor.domain.schemas.experiments import GongIn
-from staunlabor.domain.schemas.experiments import GuitarpickupIn
-from staunlabor.domain.schemas.experiments import HattileIn
-from staunlabor.domain.schemas.experiments import IllusorytriangleIn
-from staunlabor.domain.schemas.experiments import ImplantIn
-from staunlabor.domain.schemas.experiments import IoIn
-from staunlabor.domain.schemas.experiments import IonwindIn
-from staunlabor.domain.schemas.experiments import JellyIn
-from staunlabor.domain.schemas.experiments import JetlagIn
-from staunlabor.domain.schemas.experiments import KnucklecrackIn
-from staunlabor.domain.schemas.experiments import LakeiceIn
-from staunlabor.domain.schemas.experiments import LeapyearIn
-from staunlabor.domain.schemas.experiments import MatchstickIn
-from staunlabor.domain.schemas.experiments import MaxwelldemonIn
-from staunlabor.domain.schemas.experiments import MayonnaiseIn
-from staunlabor.domain.schemas.experiments import MegaphoneIn
-from staunlabor.domain.schemas.experiments import MeltingIn
-from staunlabor.domain.schemas.experiments import MentalrotationIn
-from staunlabor.domain.schemas.experiments import NeptuneIn
-from staunlabor.domain.schemas.experiments import ParkingIn
-from staunlabor.domain.schemas.experiments import PicturenailsIn
-from staunlabor.domain.schemas.experiments import PiezolighterIn
-from staunlabor.domain.schemas.experiments import PlaneholesIn
-from staunlabor.domain.schemas.experiments import RubblepileIn
-from staunlabor.domain.schemas.experiments import RecuperationIn
-from staunlabor.domain.schemas.experiments import RulerdropIn
-from staunlabor.domain.schemas.experiments import SeawaterIn
-from staunlabor.domain.schemas.experiments import SecretshareIn
-from staunlabor.domain.schemas.experiments import SeicheIn
-from staunlabor.domain.schemas.experiments import SilverIn
-from staunlabor.domain.schemas.experiments import SingersformantIn
-from staunlabor.domain.schemas.experiments import SizeweightIn
-from staunlabor.domain.schemas.experiments import SolarstormIn
-from staunlabor.domain.schemas.experiments import SomersaultIn
-from staunlabor.domain.schemas.experiments import SoundflashIn
-from staunlabor.domain.schemas.experiments import SpinlaunchIn
-from staunlabor.domain.schemas.experiments import StartrailsIn
-from staunlabor.domain.schemas.experiments import StereoIn
-from staunlabor.domain.schemas.experiments import StreetpaintingIn
-from staunlabor.domain.schemas.experiments import SunsyncIn
-from staunlabor.domain.schemas.experiments import TeleportationIn
-from staunlabor.domain.schemas.experiments import TeslacoilIn
-from staunlabor.domain.schemas.experiments import TetherballIn
-from staunlabor.domain.schemas.experiments import ThedressIn
-from staunlabor.domain.schemas.experiments import ThermocoupleIn
-from staunlabor.domain.schemas.experiments import TictactoeIn
-from staunlabor.domain.schemas.experiments import TimpaniIn
-from staunlabor.domain.schemas.experiments import ToastIn
-from staunlabor.domain.schemas.experiments import TonethroughnoiseIn
-from staunlabor.domain.schemas.experiments import TrackballsIn
-from staunlabor.domain.schemas.experiments import WaterhammerIn
-from staunlabor.domain.schemas.experiments import WeighearthIn
-from staunlabor.domain.schemas.experiments import WheelieIn
-from staunlabor.domain.schemas.experiments import WindowglassIn
-from staunlabor.domain.schemas.experiments import WineglassIn
+from staunlabor.domain.experiments import (
+    activated_carbon,
+    adaptive_optics,
+    aeolian_tone,
+    aluminium_smelting,
+    anamorphic_floor,
+    aperture_problem,
+    asteroid_spin_limit,
+    atmospheric_escape,
+    ball_on_finger,
+    balloon_in_car,
+    banana_dose,
+    bicycle_dynamo,
+    bird_on_wire,
+    bowling_hook,
+    bubble_raft,
+    cable_echo,
+    camera_flash,
+    candle_oscillator,
+    cavendish_balance,
+    chalk_squeak,
+    chilli_heat,
+    circadian_clock,
+    co2_vibration,
+    cochlear_implant,
+    colour_constancy,
+    continuity_illusion,
+    contrast_sensitivity,
+    cycloidal_pendulum,
+    doppler_ultrasound,
+    dram_refresh,
+    dry_ice,
+    earth_bulge,
+    einstein_de_haas,
+    einstein_hat,
+    electric_eel,
+    element_origin,
+    emulsion,
+    ensemble_forecast,
+    enso_oscillator,
+    equal_loudness,
+    fan_and_sail,
+    franck_hertz,
+    gelatin_gel,
+    geomagnetic_storm,
+    glass_transition,
+    glugging_bottle,
+    gong_shimmer,
+    guitar_pickup,
+    habitable_zone,
+    horn_loudspeaker,
+    house_of_cards,
+    illusory_contours,
+    inspection_paradox,
+    io_tides,
+    ionic_wind,
+    kettledrum,
+    knuckle_crack,
+    lake_seiche,
+    leap_year,
+    match_ignition,
+    maxwell_demon,
+    melting_crystal,
+    mental_rotation,
+    minimax,
+    motorbike_wheelie,
+    neptune_discovery,
+    object_tracking,
+    open_fridge,
+    orbital_rendezvous,
+    parallel_parking,
+    phase_dimmer,
+    picture_hanging,
+    piezo_igniter,
+    quantum_teleportation,
+    regenerative_braking,
+    reverse_osmosis,
+    ruler_drop,
+    secret_sharing,
+    silver_tarnish,
+    singers_formant,
+    singing_ice,
+    size_weight,
+    somatogravic_illusion,
+    somersault_tuck,
+    sound_induced_flash,
+    spin_launch,
+    star_trails,
+    stereo_panning,
+    sun_synchronous_orbit,
+    survivorship_bias,
+    tears_of_wine,
+    tesla_coil,
+    tether_winding,
+    thermocouple,
+    touch_tones,
+    tumbling_toast,
+    uranium_chain,
+    visual_search,
+    water_hammer,
+    yoyo_despin,
+)
+from staunlabor.domain.schemas.experiments import (
+    ActivecarbonIn,
+    AdaptivemirrorIn,
+    AeolianIn,
+    AirlessIn,
+    AluminiumIn,
+    BananaIn,
+    BarberpoleIn,
+    BikedynamoIn,
+    BirdwireIn,
+    BloodflowIn,
+    BowlinghookIn,
+    BubbleraftIn,
+    BuswaitIn,
+    CableechoIn,
+    CandlesyncIn,
+    CarballoonIn,
+    CarbondioxideIn,
+    CardhouseIn,
+    ChalksqueakIn,
+    ChilliIn,
+    ContrastchartIn,
+    CycloidpendulumIn,
+    DecaychainIn,
+    DespinIn,
+    DimmerIn,
+    DockingIn,
+    DramIn,
+    DryiceIn,
+    DtmfIn,
+    EarthbulgeIn,
+    EinsteindehaasIn,
+    ElectriceelIn,
+    ElninoIn,
+    EqualloudIn,
+    FalseclimbIn,
+    FanboatIn,
+    FindredIn,
+    FingerballIn,
+    FlashchargeIn,
+    ForecastIn,
+    FranckhertzIn,
+    FridgeopenIn,
+    GluggingIn,
+    GoldilocksIn,
+    GoldoriginIn,
+    GongIn,
+    GuitarpickupIn,
+    HattileIn,
+    IllusorytriangleIn,
+    ImplantIn,
+    IoIn,
+    IonwindIn,
+    JellyIn,
+    JetlagIn,
+    KnucklecrackIn,
+    LakeiceIn,
+    LeapyearIn,
+    MatchstickIn,
+    MaxwelldemonIn,
+    MayonnaiseIn,
+    MegaphoneIn,
+    MeltingIn,
+    MentalrotationIn,
+    NeptuneIn,
+    ParkingIn,
+    PicturenailsIn,
+    PiezolighterIn,
+    PlaneholesIn,
+    RecuperationIn,
+    RubblepileIn,
+    RulerdropIn,
+    SeawaterIn,
+    SecretshareIn,
+    SeicheIn,
+    SilverIn,
+    SingersformantIn,
+    SizeweightIn,
+    SolarstormIn,
+    SomersaultIn,
+    SoundflashIn,
+    SpinlaunchIn,
+    StartrailsIn,
+    StereoIn,
+    StreetpaintingIn,
+    SunsyncIn,
+    TeleportationIn,
+    TeslacoilIn,
+    TetherballIn,
+    ThedressIn,
+    ThermocoupleIn,
+    TictactoeIn,
+    TimpaniIn,
+    ToastIn,
+    TonethroughnoiseIn,
+    TrackballsIn,
+    WaterhammerIn,
+    WeighearthIn,
+    WheelieIn,
+    WindowglassIn,
+    WineglassIn,
+)
 
 TWENTYFIRST_DEFAULTS: dict[str, object] = {
     # The twenty-first series.

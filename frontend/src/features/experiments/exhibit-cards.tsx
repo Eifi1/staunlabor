@@ -40,7 +40,7 @@ export function ExhibitGrid({
   memory = "",
 }: {
   entries: readonly ExhibitEntry[];
-  current: Exhibit;
+  current?: Exhibit;
   progressive?: boolean;
   /** The list's filter, under which its length is remembered. */
   memory?: string;
@@ -134,7 +134,7 @@ function ExhibitCard({ entry, current, tried }: { entry: ExhibitEntry; current: 
             </CardTitle>
             {current && (
               <Chip size="xs" tone="brand">
-                {t("experiments.overview.week.current")}
+                {t("experiments.overview.day.current")}
               </Chip>
             )}
             {/* At least three lines, the most a summary takes at most widths, so

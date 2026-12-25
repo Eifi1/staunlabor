@@ -105,6 +105,14 @@ function armN(c: Chalk): number | null {
   return board === null ? null : (STICK_MU * board) / Math.abs(tilt(c).along);
 }
 
+/** The chalk's speed along the board a step later while it touches: it stays put until the push beats sticking. */
+function rubbed(u: number, push: number, board: number): number {
+  if (u === 0 && Math.abs(push) <= STICK_MU * board) return 0;
+  const way = Math.sign(u !== 0 ? u : push);
+  const next = u + (STEP_S * (push - way * SLIDE_MU * board)) / ARM_KG;
+  return u !== 0 && next * u <= 0 ? 0 : next;
+}
+
 /** The engine's `write`: the line of a chalk that does not wedge, the arm being the spring. */
 export function write(c: Chalk): Line {
   check(c);
@@ -139,11 +147,7 @@ export function write(c: Chalk): Line {
         u = Math.sign(u) * Math.max(0, Math.abs(u) + SLIDE_MU * w);
         [y, w, touching, since] = [0, 0, true, x + STEP_S * u];
       }
-    } else if (u !== 0 || Math.abs(push) > STICK_MU * board) {
-      const way = Math.sign(u !== 0 ? u : push);
-      const next = u + (STEP_S * (push - way * SLIDE_MU * board)) / ARM_KG;
-      u = u !== 0 && next * u <= 0 ? 0 : next;
-    }
+    } else u = rubbed(u, push, board);
     const nowStill = touching && u === 0;
     if (nowStill && !still && i >= first) line.stops.push(x - origin);
     still = nowStill;

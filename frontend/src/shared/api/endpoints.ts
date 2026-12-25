@@ -68,6 +68,8 @@ export const queryKeys = {
   experimentsChair: ["experiments", "chair"] as const,
   experimentsChladni: ["experiments", "chladni"] as const,
   experimentsChecks: ["experiments", "checks"] as const,
+  experimentsDaily: ["experiments", "daily"] as const,
+  adminDaily: ["admin", "experiments", "daily"] as const,
   experiments: (exhibit: string, payload: unknown) => ["experiments", exhibit, payload] as const,
   courseDefaults: ["course", "defaults"] as const,
   /** One widget of the course and the numbers it was asked with. */

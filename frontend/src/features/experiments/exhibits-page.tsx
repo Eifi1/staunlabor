@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useLocale } from "@/shared/i18n/index";
@@ -10,7 +9,7 @@ import { EXHIBITS, EXHIBITS_PATH, LATEST_SERIES, LEVELS, TOPICS_SHOWN, isNew, le
 import { RandomButton } from "./random-button";
 import { TopicHead } from "./topics-page";
 import { useTried } from "./tried";
-import { dayIn, weekOf, weeklyExhibit } from "./weekly";
+import { useDaily } from "./use-daily";
 
 /**
  * Every exhibit, on a page of its own (Marcel, 2026-11-20: the front page
@@ -34,8 +33,7 @@ export function ExhibitsPage() {
     title: `${t("experiments.overview.all")} — ${t("app.name")}`,
     description: t("experiments.list.lead"),
   });
-  const [week] = useState(() => weekOf(dayIn()));
-  const current = weeklyExhibit(week);
+  const current = useDaily()?.today.exhibit;
   const tried = useTried((s) => s.tried);
   const forget = useTried((s) => s.forget);
   const [params, setParams] = useSearchParams();

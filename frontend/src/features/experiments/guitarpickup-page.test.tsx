@@ -62,7 +62,7 @@ describe("the guitar that hardly sounds", () => {
     await says(P.status.steel_hum, { string: "0.43", hum: "0.20", silent: "1,293" });
     setSlider(P.pickup, "100");
     await waitFor(() => expect(sliderText(P.pickup)).toMatch(/^100\.0/));
-    for (const name of Object.values(P.places)) expect(screen.getByRole("radio", { name })).not.toBeChecked();
+    for (const name of Object.values<string>(P.places)) expect(screen.getByRole("radio", { name })).not.toBeChecked();
   });
 
   it("sets up the check cases' pickups", async () => {

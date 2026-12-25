@@ -129,6 +129,7 @@ function IoSliders({ moon, onMoon }: { moon: Moon; onMoon: (change: Partial<Moon
       />
       <SliderField
         label={p("loss")}
+        unit=""
         value={moon.loss}
         min={LOSS[0]}
         max={LOSS[1]}

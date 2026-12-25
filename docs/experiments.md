@@ -96,8 +96,9 @@ einige Experimente". Since 2026-11-19 the first screen is the experiment of
 the day's alone (Marcel: "Das erste was ein neuer Nutzer auf staunlabor.app
 sieht soll das Experiment des Tages sein und nicht überladen werden"); since
 2026-11-20 it is the experiment of the **week** (Marcel: "Stelle auf
-Experiment of the week um"), and since the
-same day it is the "stage" Marcel chose of three drafts (a design canvas with
+Experiment of the week um"), and since 2026-12-25 it is the day's again (Marcel, with
+645 exhibits: "Mit der Anzahl sollte vielleicht auf ein Experiment des Tages umgestellt
+werden"). Since 2026-11-20 it is the "stage" Marcel chose of three drafts (a design canvas with
 an exhibition, a stage and a lab overview, each for a desktop and a phone):
 "Das zweite und passe es so an, dass das Experiment der Woche ganz zu sehen
 ist". The header stays at the top and holds the name, which leads to the
@@ -119,11 +120,11 @@ of at most 1160 px (`page-shell.ts`). Top to bottom (`overview-page.tsx`):
   2026-11-20 to "Exponate wie im Science Center – zum Ausprobieren und
   Nachrechnen.": the old one was "zu lang und nicht relevant für das
   Experiment", Marcel). It replaced the week's question as the page's `h1`.
-* **The experiment of the week on a stage**, under the headline, as an
+* **The experiment of the day on a stage**, under the headline, as an
   exhibit stands in a museum with its label under it: the drawing, playing, in
   a box at most 52 rem wide whatever the window (Marcel: the picture should
-  stop growing with the screen), and under it the week, Monday to Sunday
-  ("23.–29. Nov."), the exhibit's name, the question to guess at (Fraunces,
+  stop growing with the screen), and under it the day ("Dienstag, 29.
+  Dezember"), the exhibit's name, the question to guess at (Fraunces,
   24 px; the 36 px question in the middle of the screen "sieht schlecht aus"),
   and the two ways on: into the exhibit, and to the page of all exhibits.
   The whole stage fits the first screen (Marcel: "so, dass das Experiment der
@@ -135,6 +136,9 @@ of at most 1160 px (`page-shell.ts`). Top to bottom (`overview-page.tsx`):
   above the question (Marcel, 2026-11-20, of three orders shown: "Bild über
   Frage beim Handy"). The summary and the text at the exhibit,
   which stood beside the drawing before, are the card's and the page's.
+* **The last seven days**, a line of links under the stage, the latest first
+  (`LastDays`; Marcel, 2026-12-25), so that a day missed is not lost. The weeks
+  had no such list.
 * **The site in figures**, a band across the window (Marcel: "Wo ist die
   bottom line mit den key facts zur Seite?"): the built exhibits, their
   topics, the equations the pages write out (`facts.ts`, held to a count of
@@ -257,49 +261,46 @@ no fade, no rising card, no smooth scroll and no playing preview: on
 Windows' animation effects being off. A link to the list's old place,
 `/#all-exhibits`, goes on to `/exhibits`.
 
-**The pick: next, the one from what has been shown least** (`weekly.ts`;
+**The pick: next, the one from what has been shown least** (`domain/daily_pick.py`;
 Marcel, 2026-12-21: "Keine Unterscheidung nach Erstelldatum, nur nach bereits
 behandelt und als nächstes ein Exponat, das aus den am wenigsten vorgestellten
-Bereichen kommt"). One exhibit a **week**, Monday to Sunday (Marcel, 2026-11-20:
-"Stelle auf Experiment of the week um"; from 2026-11-12 it was one a day). From
-`WEEKLY_BY_TOPICS` (the Monday after the deploy that brings the rule) each
-week's exhibit is, of those shipped by its Monday: one shown the fewest times
-so far (so every exhibit once before any twice), not last week's when all have
-had as many turns; of those, one whose least shown topic has been shown least
-often (a topic's count is the weeks whose exhibit was about it, from the epoch
-on); then one whose topics were shown longest ago, by the one of them shown last
-(Marcel, 2026-12-23: "nach Unterrepräsentierung sortiert (Themen und zuletzt
-gezeigt)"; the counts alone brought a topic back within four weeks 23 times in
-three years, this never, worked out that day with the live site's 190 exhibits);
-then one whose most shown topic has been shown least, so an exhibit only
-about a rare topic comes before one also about a common one; a tie, and early
-there are many, goes by a hash of the week and the exhibit, the same for
-everybody and not the order the exhibits were made in. Walked over the first
-250 weeks with the 250 exhibits, every exhibit comes once before any comes
-twice, and the topics that still have an exhibit to show stay within two weeks
-of each other once each has had its first turn (`weekly.test.ts`); a small
-topic, such as information's twelve, has shown all of its own before the others
-and waits for the next turn. A new exhibit takes its turn as soon as it
-ships, as its topics' counts call for it: a new topic, shown never, comes the
-Monday after its first exhibit ships. A week shown does not move, since a
-week's exhibit depends only on the weeks before it and on what had shipped by
-its Monday; so `since` is still the day an exhibit **ships**, and an exhibit's
-topics, once shipped, are not changed (each week after would move). The week
-is Zurich's, so one week has one exhibit whoever asks; the pick needs no
-server, no table and no admin.
+Bereichen kommt"). One exhibit a **day** (Marcel, 2026-12-25; one a week from
+2026-11-20, one a day before that). With 645 exhibits a round of weeks would have
+taken twelve years, a round of days takes less than two. A day's exhibit is, of
+those shipped by the day: one shown the fewest times so far (so every exhibit once
+before any twice), not the day before's when all have had as many turns; of those,
+one whose least shown topic has been shown least often; then one whose topics were
+shown longest ago, by the one of them shown last (Marcel, 2026-12-23: "Themen und
+zuletzt gezeigt"); then one whose most shown topic has been shown least, so an
+exhibit only about a rare topic comes before one also about a common one; a tie
+goes by a hash of the day and the exhibit, the same for everybody and not the order
+the exhibits were made in.
 
-**Before it**, from the epoch (`WEEKLY_EPOCH`, 2026-11-23) to 2026-12-21, the
-weeks came from a random draw in rounds of every exhibit with a memory (Marcel
-chose it on 2026-11-12 over a fixed rotation and an admin's choice): each round
-drawn week by week by a generator seeded with its number, from the exhibits
-whose last turn was half a round back, with maluses for a topic last week's
-shared and for last week's follower in the round before (Marcel, 2026-11-15:
-"Tagesminus sollte weniger zählen"; the bonus for waiting went on 2026-11-23,
-"Wochenbonus kann dann gestrichen werden"). It showed cradle, waterwheel,
-wave, coriolis and sky, kept in `weekly.ts` as shown. It held a new exhibit
-back to the next round, most of a year with 35 in the first, so of the 155
-added by the eleventh series none would have been shown before July 2027;
-that is why it went.
+**The days are kept, not reckoned** (`staunlabor/daily_exhibit.py`, the table
+`daily_exhibits`; Marcel: "Dann wird live geloggt, welche schon dran waren"). A day
+is decided 14 days before it comes and then stands: a post about it can be
+prepared, and neither a new series nor a changed topic moves a day decided or
+shown, as it could when every browser walked the weeks from the first one. The
+daily call (03:30, the accounts' own) decides them, and so does the first request
+that finds a day missing. `GET /experiments/daily` gives today and the last seven
+days, never the days to come. On the admin's page (`daily-section.tsx`) an admin sees the
+two weeks and may give a day to come another exhibit; one already planned changes
+places with it. Today is never changed. The day is Zurich's, whoever asks.
+
+**When the server does not answer** within a second and a half, or fails, the page
+reckons the day itself (`daily.ts`: the same rule from `DAILY_FROM` on), so the front
+page needs no database. The two agree on 120 days written by
+`scripts/write-daily-cases.py` (`daily.test.ts`, `test_daily_pick.py`); they part
+where a walk cannot know, after an admin's choice and after a series that shipped
+when its days were already decided, so the server's answer goes first. The server
+knows the exhibits from `domain/exhibits.json`, which `scripts/write-catalogue.mjs`
+writes from `exhibits.ts` and `daily-start.ts`; `daily.test.ts` fails when it is stale.
+
+**The weeks before it** (`SHOWN_WEEKS` in `daily-start.ts`) count as shown once each.
+The first five, cradle, waterwheel, wave, coriolis and sky, came from a random draw in
+rounds of every exhibit with a memory (Marcel chose it on 2026-11-12), which held a new
+exhibit back to the next round and went for that; from 2026-12-28 the rule above
+picked the weeks, until the deploy that brought the days.
 
 **The previews are the pages' own auto modes** (`preview-mode.tsx`): each
 page's play component takes `preview` and `paused`, and in a preview it starts
@@ -1050,7 +1051,7 @@ number in a cycle; let go at the tuned swing the row is together after `Γ`
 groups in two angles; the skew curve's numbers above and its two sides; the
 short ones fall behind the most.
 
-**Joins the experiment of the week** with its first round, as every exhibit
+**Joins the experiment of the day** with its first round, as every exhibit
 of the second series does: `SECOND_SERIES` in `exhibits.ts`, the day of the
 joint deploy (Marcel, 2026-11-15), is before `WEEKLY_EPOCH`.
 
@@ -1862,7 +1863,7 @@ window's two edges and the balance. Topic "equilibrium". **No route**: the
 port's (`simulate/levitation.ts`), held to the engine exactly, the grid and
 the bisections included.
 
-**Joins the experiment of the week** on `SECOND_SERIES`, with the second series.
+**Joins the experiment of the day** on `SECOND_SERIES`, with the second series.
 
 **Left out, and said:** the spin itself (taken fast enough for the magnet to
 follow the field and slow enough for the axis to follow its turns; that speed
@@ -1923,7 +1924,7 @@ the coil and both together over time. Topics "oscillation" and "electricity",
 lesson `second_order`. **No route**: the port's (`simulate/circuit.ts`), held
 to the engine exactly in all three regimes and a hair either side of the edge.
 
-**Joins the experiment of the week** on `SECOND_SERIES`, with the second series.
+**Joins the experiment of the day** on `SECOND_SERIES`, with the second series.
 
 **Left out, and said:** the iron core's losses (its magnetisation lags, eddy
 currents) and its saturation (a fixed `L`), the capacitors' leakage; the
@@ -2000,7 +2001,7 @@ plates' times over the field. Topic "electricity", lesson `first_order`. **No
 route**: the port's (`simulate/plates.ts`), held to the engine to 10⁻⁹ over
 three columns and eight plates, the currents' stream function included.
 
-**Joins the experiment of the week** on `SECOND_SERIES`, with the second series.
+**Joins the experiment of the day** on `SECOND_SERIES`, with the second series.
 
 **Left out, and said:** the field's true shape and its fraying at the column's
 ends (its strength is an assumption), the currents' own field, the spine of
@@ -2065,7 +2066,7 @@ until still over the restitution for both, and without air
 heights, from a dull one with 10 strikes before the closed-form rest to one with
 723.
 
-**Joins the experiment of the week** on `SECOND_SERIES`, with the second series.
+**Joins the experiment of the day** on `SECOND_SERIES`, with the second series.
 
 **Left out, and said:** the restitution's dependence on the speed; the time on
 the plate at each strike (under 0.1 ms), which in reality ends the series with
@@ -2120,7 +2121,7 @@ stacks of 1 to 20, eight stacks that hold or tip, one a block off its footing,
 and nine reaches. The preview pushes the nine out to the furthest and back,
 every stack on the way holding (each condition is linear along it).
 
-**Joins the experiment of the week** on `SECOND_SERIES`, with the second series.
+**Joins the experiment of the day** on `SECOND_SERIES`, with the second series.
 
 **Left out, and said:** stacks with several blocks to a layer, some as
 counterweights, which reach further (Paterson and Zwick); friction (the blocks
@@ -2173,7 +2174,7 @@ the engine over six runs of 1500 steps (both ways off the hover depth, from the
 surface unsqueezed and squeezed hard, a deep bottle, a heavy wide diver in a
 short one), the bubble, the lift, the hover depths and the figures.
 
-**Joins the experiment of the week** on `SECOND_SERIES`, with the second series.
+**Joins the experiment of the day** on `SECOND_SERIES`, with the second series.
 
 **Left out, and said:** the water that must run into the tube before the
 bubble shrinks; the water's and the bottle's give; the air in the neck,
@@ -2261,7 +2262,7 @@ mapping, and four beads (glass, water, a dense one at 1.9, one without
 dispersion at 1.3): angles, shares, traced paths, profiles, the ring's colours
 and the figures.
 
-**Joins the experiment of the week** on `SECOND_SERIES`, with the second series.
+**Joins the experiment of the day** on `SECOND_SERIES`, with the second series.
 
 **Left out, and said:** the beads' size (in very small beads the waves widen
 the ring and add faint rings inside it); light reflected twice or more inside
@@ -2347,7 +2348,7 @@ cloudy one, a short clear wide one) at four places each, eight heights of the
 sun (one where the air mass is within a hair of 1) with the ozone and without,
 and the light scattered down at exactly one air and near it.
 
-**Joins the experiment of the week** on `SECOND_SERIES`, with the second series.
+**Joins the experiment of the day** on `SECOND_SERIES`, with the second series.
 
 **Left out, and said:** light scattered more than once (it whitens a very
 cloudy tube and the horizon); larger particles that scatter every colour
@@ -2420,7 +2421,7 @@ exhibit's, a wide pair near the wall, a far one, one barely wider apart than a
 slit) and three lasers: intensities, stripes, colours, both patterns and the
 figures.
 
-**Joins the experiment of the week** on `SECOND_SERIES`, with the second series.
+**Joins the experiment of the day** on `SECOND_SERIES`, with the second series.
 
 **Left out, and said:** the wall's nearness; the laser beam's width and
 spread, which make the stripes fade up and down; the slits' edges and
@@ -2475,7 +2476,7 @@ shape, three forks (the exhibit's, a low heavy one ringing long, a high light
 one ringing short) with five riders each, and the loudness and the sound over
 five seconds.
 
-**Joins the experiment of the week** on `SECOND_SERIES`, with the second series.
+**Joins the experiment of the day** on `SECOND_SERIES`, with the second series.
 
 **Left out, and said:** the sounding boxes and the room; the rider's own pull
 on the mode's shape; the prongs' coupling and the stem; the ear, which hears
@@ -2779,7 +2780,7 @@ go as the case says.
 metronomes was not checked (no source read for it), so the page names no
 museum, per `docs/plan.md`'s rule.
 
-**Joins the experiment of the week** with the third series: `THIRD_SERIES` in
+**Joins the experiment of the day** with the third series: `THIRD_SERIES` in
 `exhibits.ts`.
 
 ## The Galton board (`experiments.galton`)
@@ -2838,7 +2839,7 @@ bins, the first five balls' turns, the middle and variance. The preview pours
 run after run at five times real time, each from the next seed, and its first
 frame stands at 60 % of the first run, a half-grown heap.
 
-**Joins the experiment of the week** on `THIRD_SERIES`, with the third series.
+**Joins the experiment of the day** on `THIRD_SERIES`, with the third series.
 
 **Left out, and said:** how a tilt or the pins' shape sets `p` (the page takes
 `p` as given, the same at every pin); balls that skip a pin or knock into each
@@ -3119,7 +3120,7 @@ the plan's reference, states no formula (it names the nodes and loops and the
 parametric drive), so the formulas are quoted from "String vibration" and
 "Standing wave".
 
-**Joins the experiment of the week** with the third series: `THIRD_SERIES` in
+**Joins the experiment of the day** with the third series: `THIRD_SERIES` in
 `exhibits.ts`.
 
 ## The third polarising filter (`experiments.polarizer`)
@@ -3180,7 +3181,7 @@ Polaroid, a poor one passing a tenth across) by five stacks (one filter to
 five, angles below 0° and past 180°), the middle over half a turn behind a
 crossed and a slanted last, six counts between up to sixty, and the figures.
 
-**Joins the experiment of the week** on `THIRD_SERIES`, with the third series.
+**Joins the experiment of the day** on `THIRD_SERIES`, with the third series.
 
 **Left out, and said:** colour (a real sheet's `k₁` and `k₂` change with the
 wavelength; crossed Polaroid looks slightly blue); light reflected between
@@ -3273,7 +3274,7 @@ the beam's light in its bins, and the figures; past the laser's cosine and
 sine the trace is arithmetic and square roots only, so the two agree to the
 last bits.
 
-**Joins the experiment of the week** on `THIRD_SERIES`, with the third series.
+**Joins the experiment of the day** on `THIRD_SERIES`, with the third series.
 
 **Left out, and said:** the round jet's other direction (the page computes in
 the section the jet falls in, and rays outside it are missing); the jet's
@@ -3360,7 +3361,7 @@ deck from 80°, over; a 30 cm hull with 2.5 kg at 30 cm from −30°), each
 build's arm, B and waterline at 49 heels over a whole turn, G, I and the
 figures.
 
-**Joins the experiment of the week** on `THIRD_SERIES`, with the third series.
+**Joins the experiment of the day** on `THIRD_SERIES`, with the third series.
 
 **Left out, and said:** the water the rolling hull carries along (the roll
 period's a₄₄), heave (it floats on its displacement at every angle at once),
@@ -3467,7 +3468,7 @@ block at a time, on the engine's blocks, and the flux is written out there
 test's, went, and with them the port's copies of the blocks, the skin and the
 table's constants).
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** the blocks' size (the half-space holds only while the
 penetration depth is smaller than the block; under a small cube heat also
@@ -3568,7 +3569,7 @@ fronts at four instants. The pitch at an angle, which the page hears from
 check: `pitchHz` and `EXHIBIT_SPEED_M_S`, only the test's, went, and with
 `pitchHz` its refusal of a cosine past one and of the fronts' pile-up).
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** wind and a moving listener; that an approaching source
 also gets louder, not only higher; air's absorption of high notes and the
@@ -3676,7 +3677,7 @@ is held to the engine over three rulers held each way, the grid at 4, 5, 37
 and 200 pieces, the elastica at eight loads from nothing to twice the
 critical one, bowed either way, and the elliptic integrals.
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** a ruler never quite straight and a load never quite
 central (a real ruler bends a little before the critical load and its flaw
@@ -3801,7 +3802,7 @@ and the shell): the first three sweeps, the relaxed potential and field, the
 sweep it settled after, the middle's and the surface's fields, the figures,
 and the field read at twelve points from the middle to far outside.
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** the third dimension (a cut through a long cage of
 bars, the field across them, where a real cage is a mesh closed on every
@@ -3900,7 +3901,7 @@ high on the dial, a lamp slower than the dial, a mark undecided while its
 spokes stand), each over 268 flash rates across the dial, and where it
 stands at the first flashes and an hour on.
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** the eye beyond the nearest spoke: at half a spoke a
 flash no direction; where a picture comes back only after two or more fast
@@ -4013,7 +4014,7 @@ draws are held through the needles they lay, and the drops as the page makes
 them, `needles` and then `crossings` (2026-12-02, the dead-code check:
 `uniforms` and `drop`, only the test's, went).
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** needles that bounce, roll or land on one another;
 lines with a width; a hand that does not throw at random. The drawing clips
@@ -4139,7 +4140,7 @@ The flywheel's runs are replayed through the page's own `step`
 (2026-12-02, the dead-code check: `advance` and `run`, only the test's, went;
 the page's colours take the room from `ROOM_C`).
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** that the air takes time to warm and cool, which in a
 real engine sets its speed and thins its loop (the brake `b` stands in for
@@ -4268,7 +4269,7 @@ written out in `simulate.test.ts` (2026-12-02, the dead-code check: `run`,
 `cranked`, `coefficients`, `speedMS`, `wanderedM` and four constants, only
 the test's, went).
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** the liquid's inertia (all that water does: lag,
 coasting, Taylor's vortices); the cylinders' ends, top and bottom; the ink's
@@ -4377,7 +4378,7 @@ a side touching) compared at each curve's scale, since no two libms round
 port's `arc` (2026-12-02, the dead-code check: `roadSlope` and the bounds of
 the sides, only the test's, went).
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** everything but the geometry: slipping, the give of
 wheel and road, the forces (the pace is a steady pedalling, though the
@@ -4494,7 +4495,7 @@ one step, and the measured `⟨x²⟩` as the squares times a step's variance
 five constants, only the test's, went). The preview runs run after run at five times real time from a
 quarter into the first, so its still has a track.
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** the droplet's momentum (under a microsecond); its
 slow rise towards the cover glass, across the picture; droplets touching
@@ -4614,7 +4615,7 @@ narrowest hole): every point's image after two and four reflections and a fan
 of nine rays, numbers below a picometre compared as nought (an image's x on
 the axis is the rounding of a fan's sines).
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** the third dimension (the mirrors are round, and rays
 outside the section are missing; by the axis's symmetry, "on the other side"
@@ -4735,7 +4736,7 @@ through the page's own `advance`; the energy and the drops' power are written
 out in `simulate.test.ts` (2026-12-02, the dead-code check: `run`, `energyJ`,
 `dropsPowerW` and three constants, only the test's, went).
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** the drops as drops (each pair adds 2 % at once, which
 makes the first spark some 1 % later than the steady current); the drops'
@@ -4871,7 +4872,7 @@ and the flow at thirteen swings and the elliptic integrals at five
 parameters. The searches for the resonance peaks and the flames' spacing are
 not ported; the page names the tones by the formula.
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** how tall a real flame stands for its flow and how it
 flickers (the height is taken in step with the flow); the holes, which as
@@ -5003,7 +5004,7 @@ step, the hanging chain, its centre, the bottom's start and a run of 1.25
 hangs 0.8 s, falls at a tenth of real time and holds its end 1.2 s; its
 still is two thirds into the collapse.
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** air; any swing or twist of the slinky; the hand,
 which lets go of the top turn at once; a real slinky's turns closing over a
@@ -5114,7 +5115,7 @@ draw back exactly (2026-12-02, the dead-code check: `uniforms` and
 throws run after run, a throw every half second, from three throws into the
 first.
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** dice that are not fair or stay on an edge; a hand
 that miscounts; the time between the throws (a die goes only at a throw, an
@@ -5225,7 +5226,7 @@ The light at a place is written out in `simulate.test.ts` on the port's `δ`
 (2026-12-02, the dead-code check: `seen` and `nearest`, only the test's,
 went).
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** the eye's averaging taken as ideal, over a patch some
 lines wide but smaller than a band (under three lines the page says the
@@ -5348,7 +5349,7 @@ between `LAMP_NEAREST` and `LAMP_FARTHEST` itself (2026-12-02, the dead-code
 check: the port's `check`, only the test's, went, and with it its refusal of
 a lamp inside the rim and of three reflections).
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** the third dimension (the light comes in from above
 over the rim; the upright wall turns its way across the cup as here and leaves
@@ -5457,7 +5458,7 @@ The width across a direction is the support's two sides, added in
 `simulate.test.ts` (2026-12-02, the dead-code check: `widthM`, only the
 test's, went).
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** everything but the geometry: slipping, the give of
 rollers, board and floor, the forces; the rollers lie parallel, and the
@@ -5578,7 +5579,7 @@ The preview fires
 Newton's picture: 5, 6.5 and 7.4 km/s, the circle and 9 km/s, each until it
 lands or has gone round once, and again.
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** the air (Newton's own assumption); the Earth's
 turning (the speeds are against the stars); its flattening, the Moon and the
@@ -5709,7 +5710,7 @@ dead-code check: the equations' right side, `rates`, which neither the page
 nor a test called, went). The preview is
 the beaker at four minutes a second.
 
-**Joins the experiment of the week** on `FOURTH_SERIES`, with the fourth series.
+**Joins the experiment of the day** on `FOURTH_SERIES`, with the fourth series.
 
 **Left out, and said:** bromide's own pace (above); the catalyst's total
 (`z` is not bounded by it, Field's Eqs. (10)–(12)); the reagents used up over
@@ -5822,7 +5823,7 @@ from 1, 2³¹ and 2³¹ − 1, two of them across the circle), face for face. Th
 preview rolls a game every 0.4 s, thirty a run, each run from the next seed,
 its first frame twelve games in.
 
-**Joins the experiment of the week** on `FIFTH_SERIES`, with the fifth series.
+**Joins the experiment of the day** on `FIFTH_SERIES`, with the fifth series.
 
 **Left out, and said:** dice that are not fair and a hand that rolls
 unevenly; which die to take when both choose at once rather than one after
@@ -5988,7 +5989,7 @@ from the arXiv PDFs, Jundt et al. from the authors' PDF at UNSW (the
 equation and the ratios transcribed from the page), Rossing's lay paper
 from its HTML.
 
-**Joins the experiment of the week** on `FIFTH_SERIES`, with the fifth
+**Joins the experiment of the day** on `FIFTH_SERIES`, with the fifth
 series.
 
 ## The dancing drop (`experiments.leidenfrost`)
@@ -6212,7 +6213,7 @@ run — a held run and a surge; the run's unaccounted energy is not written
 (a few µJ of 65 J, where a last bit of a `sin` is a part in 10⁸), the
 port closes its own account instead. The preview presses the rings in turn.
 
-**Joins the experiment of the week** on `FIFTH_SERIES`, with the fifth series.
+**Joins the experiment of the day** on `FIFTH_SERIES`, with the fifth series.
 
 **Left out, and said:** the iron's saturation and losses; the ring's
 inductance changing with height and the core's top end (the ring flies on
@@ -6399,7 +6400,7 @@ sound"; Sarpotdar et al.'s flame moved up the tube), a count of nought;
 `rijke`, Rijke's own tube with 1 kW at 20 cm sounds (Wikipedia, §Discovery),
 derived, since the losses and the wire are the page's.
 
-**Joins the experiment of the week** on `FIFTH_SERIES`, with the fifth
+**Joins the experiment of the day** on `FIFTH_SERIES`, with the fifth
 series.
 
 ## The bent electron beam (`experiments.beam`)
@@ -6482,7 +6483,7 @@ enough to catch the beam): figures, the axis field, the poles, the fields at
 four points and the traced beam. Not ported: the point dipole, the checks'
 alone. The preview swings the voltage from 120 to 300 V and back every 10 s.
 
-**Joins the experiment of the week** on `FIFTH_SERIES`, with the fifth series.
+**Joins the experiment of the day** on `FIFTH_SERIES`, with the fifth series.
 
 **Left out, and said:** the gas (the electrons that make it glow lose a
 little energy; the beam spreads); the field's unevenness across the bulb and
@@ -6604,7 +6605,7 @@ start's path and where the paths meet, and five tallies (the check's ten
 thousand rows, one past 2³² − 1). The preview walks all six paths of a row,
 holds it two seconds, then the next seed's.
 
-**Joins the experiment of the week** on `FIFTH_SERIES`, with the fifth series.
+**Joins the experiment of the day** on `FIFTH_SERIES`, with the fifth series.
 
 **Left out, and said:** dice that are not fair or are laid out of order, a
 visitor who miscounts; a real deck, whose cards are not independent (the
@@ -6789,7 +6790,7 @@ page's loop run at a second a step for 6000 s at `ε` = 0.1 and 0.4, the
 amplitudes in the ratio 2 to 10⁻¹⁴ (Stuart–Landau's `|A|_max ∝ √(Re −
 Re_cr)`; Mukherjee and Paul's Eq. (5)).
 
-**Joins the experiment of the week** on `FIFTH_SERIES`, with the fifth
+**Joins the experiment of the day** on `FIFTH_SERIES`, with the fifth
 series.
 
 ## The endless scale (`experiments.shepard`)
@@ -6923,7 +6924,7 @@ the article's source text, Deutsch from the *Acoustics Today* PDF (the
 line-end hyphens joined), the ASA demonstration's description from its page
 at Stanford's CCRMA.
 
-**Joins the experiment of the week** on `FIFTH_SERIES`, with the fifth
+**Joins the experiment of the day** on `FIFTH_SERIES`, with the fifth
 series.
 
 ## Milk now or later? (`experiments.coffee`)
@@ -6997,7 +6998,7 @@ long wait in a warm room with much milk, a little coffee in a cold room in a
 fast mug), each poured at once, at a third and at the end, read at eight
 times.
 
-**Joins the experiment of the week** on `FIFTH_SERIES`, with the fifth
+**Joins the experiment of the day** on `FIFTH_SERIES`, with the fifth
 series.
 
 **Left out, and said:** evaporation and radiation, which make hot coffee lose
@@ -7105,7 +7106,7 @@ three builds, five axles (the one along the field held below 10⁻¹⁹ T on bot
 sides instead, its 10⁻²¹ T being the rounding's), six speeds, single frames as
 a hand gives them and four steady runs, replayed frame by frame.
 
-**Joins the experiment of the week** on `FIFTH_SERIES`, with the fifth series.
+**Joins the experiment of the day** on `FIFTH_SERIES`, with the fifth series.
 
 **Left out, and said:** the coil's own inductance, 0.24 H (the turns as one
 bundle, the loop formula), which at a turn a second would delay the current
@@ -7236,7 +7237,7 @@ the crossing, the section and its outline, the room in both slots; thirty
 points about the slot against both middles, both slots' edges, and the
 figures.
 
-**Joins the experiment of the week** on `FIFTH_SERIES`, with the fifth series.
+**Joins the experiment of the day** on `FIFTH_SERIES`, with the fifth series.
 
 **Left out, and said:** everything but the geometry: no forces, the turn the
 hand's; the pane is thin (off the axle's plane the hyperboloid's sections are
@@ -7399,7 +7400,7 @@ figure for the three sounds, the aim and both lifts at seven pitches, `e_P`,
 the far dish's realistic gain and the air at those pitches, ISO 9613-1 on four
 other days, a fan of nine rays, the image of 241 and the beam of 41.
 
-**Joins the experiment of the week** on `FIFTH_SERIES`, with the fifth series.
+**Joins the experiment of the day** on `FIFTH_SERIES`, with the fifth series.
 
 **Left out, and said** (in the realistic estimate too): the ground and every
 other echo; the head's shadow beyond keeping the ear off the focus; the
@@ -7541,7 +7542,7 @@ chart flies about 80 launches and two searches for the best fill when the
 build or the pressure changes, never for the fill alone. The preview launches the page's bottle again and again; its
 picture is taken 1.5 s in.
 
-**Joins the experiment of the week** on `FIFTH_SERIES`, with the fifth
+**Joins the experiment of the day** on `FIFTH_SERIES`, with the fifth
 series.
 
 **Left out, and said:** the water's own speed in the bottle (it would make the
@@ -7714,7 +7715,7 @@ from the page's start thrown at once till it lands. The preview runs at a
 quarter of real time, knocks at 0.3 s of the chain's time and hangs up afresh
 1.5 s later.
 
-**Joins the experiment of the week** on `FIFTH_SERIES`, with the fifth series.
+**Joins the experiment of the day** on `FIFTH_SERIES`, with the fifth series.
 
 **Left out, and said:** the links' stiffness and play (a bead chain bends
 freely; a kink is as sharp as 3 cm allows); real air drag, which grows with
@@ -7847,7 +7848,7 @@ the eye misses, and on the middle line; 100° in the middle and near a mirror;
 image, sight line and figure, and over fifteen angles (the counts at six
 places, the copies, the changes, the extremes).
 
-**Joins the experiment of the week** on `FIFTH_SERIES`, with the fifth series.
+**Joins the experiment of the day** on `FIFTH_SERIES`, with the fifth series.
 
 **Left out, and said:** the third dimension (block and eye at one height, seen
 from above); the block a point (a real one has a size, and near a mirror or
@@ -7961,7 +7962,7 @@ and six crossings directly. The preview is the page's pendulum with the
 glass on the left eye; its picture is taken 2.25 s in, the bob on its way
 right and seen behind the plane.
 
-**Joins the experiment of the week** on `FIFTH_SERIES`, with the fifth
+**Joins the experiment of the day** on `FIFTH_SERIES`, with the fifth
 series.
 
 **Left out, and said:** that the delay depends on how bright the scene is
@@ -8083,7 +8084,7 @@ roller at 15) at fourteen progresses (each quarter, the ends and middles, a
 float's hair before one), their poses, rotations, segments, arcs, drawn
 points, a coarse track node by node, and the figures.
 
-**Joins the experiment of the week** on `FIFTH_SERIES`, with the fifth
+**Joins the experiment of the day** on `FIFTH_SERIES`, with the fifth
 series.
 
 **Left out, and said:** everything but the geometry: the slope (the floor is
@@ -8214,7 +8215,7 @@ into the basin; too little water; a fast thin jet off a wide disc in soapy
 water, a few long steps; a soapy bell on the Moon): every thinned point, the
 ends, the figures and the thrown water, to 10⁻⁹.
 
-**Joins the experiment of the week** on `FIFTH_SERIES`, with the fifth series.
+**Joins the experiment of the day** on `FIFTH_SERIES`, with the fifth series.
 
 **Left out, and said:** the air inside (a closed bell traps it, and a pressure
 difference across the sheet makes it fatter or slimmer; here none, as in an
@@ -8345,7 +8346,7 @@ rim, where an arcsine's sine may round to either side of one), the sky's
 elevations, the light let in at eight heights, the index and the light at five
 wavelengths, to 10⁻⁹.
 
-**Joins the experiment of the week** on `FIFTH_SERIES`, with the fifth series.
+**Joins the experiment of the day** on `FIFTH_SERIES`, with the fifth series.
 
 **Left out, and said:** waves (a rippled surface breaks the window up); the
 sky's own brightness and colour (every part as bright, and white); the
@@ -8478,7 +8479,7 @@ level and halfway back; wishes changed before the axle gets there) and the
 figures, to 10⁻⁹. The preview: over after a second, back after six, from rest
 after ten.
 
-**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+**Joins the experiment of the day** on `SIXTH_SERIES`, with the sixth series.
 
 **Left out, and said:** the spokes and the hub, the wheel's bearing, the arms'
 own motion while tilting, the handles' offset from the hub, air; the twist
@@ -8589,7 +8590,7 @@ light build, a 100 t ring at 5 m at −600 a minute, a toy at rest), each turned
 at six rates, to 10⁻⁹. Topics "angular momentum" and "equilibrium", no lesson.
 The preview turns the mill at 30 a minute.
 
-**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+**Joins the experiment of the day** on `SIXTH_SERIES`, with the sixth series.
 
 **Left out, and said:** the wheel's width (a wide cylinder cannot roll on a
 circle without slipping across, which is what grinds; German Wikipedia's
@@ -8731,7 +8732,7 @@ and a wide light one at 20°) at ten times each (the start, shares of the run,
 a hair before the lift-off, the lift-off, past it, `t₀`, past `t₀`), the tilt
 up to `t₀` itself, the energy, the figures, and the scaled toys, to 10⁻⁹.
 
-**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+**Joins the experiment of the day** on `SIXTH_SERIES`, with the sixth series.
 
 **Left out, and said:** everything but Moffatt's air: rolling friction and
 slipping at the contact, the boundary layer the air forms in a wider gap
@@ -8889,7 +8890,7 @@ nearest the rim, a steep rest, another fork and toothpick), their parts'
 places, centres, heights at eight tilts, swings and figures. The preview
 swings the page's forks 6° either side.
 
-**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+**Joins the experiment of the day** on `SIXTH_SERIES`, with the sixth series.
 
 **Left out, and said:** the toothpick sliding along the rim (the friction it
 needs is given), the rim's roundness, the swing dying away, turning about the
@@ -9053,7 +9054,7 @@ force and place compared against the largest of its row, to 10⁻⁹. Topics
 "equilibrium" and "geometry", no lesson. The preview walks the walker from bank
 to bank and back in ten seconds.
 
-**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+**Joins the experiment of the day** on `SIXTH_SERIES`, with the sixth series.
 
 **Left out, and said:** the width (each pair one stick, every crossing counted
 half), tipping and twisting sideways, the sticks bending and the wood crushing,
@@ -9173,7 +9174,7 @@ page computes every number it shows sixty times a second, so it has one, as
 the siren's and the galton board's closed forms do. The preview shows the two
 views from above; its picture is taken 2.5 s in, the tall end at 165°.
 
-**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+**Joins the experiment of the day** on `SIXTH_SERIES`, with the sixth series.
 
 **Left out, and said:** the second eye, whose disparity shows which end is
 nearer, and the eye's focusing up close, both weakening the illusion (Project
@@ -9318,7 +9319,7 @@ has one, as the trapezoid window's closed forms do. The preview has the adult
 walk from the far corner towards the child and back in 8 s; its picture is
 taken 0.4 s in, the adult barely out of the far corner.
 
-**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+**Joins the experiment of the day** on `SIXTH_SERIES`, with the sixth series.
 
 **Left out, and said:** the second eye and a moving head, which see the true
 distances (Wikipedia: the peephole "forces the observer to use one eye … It
@@ -9762,7 +9763,7 @@ ring against a 100,000-point Fourier sum of the case's own trapezoids, 0.1751
 (Seebeck 1841, p. 422, from the Gallica scan, transcribed from the page
 image, and 1843, §20, from Wikisource). All within 1e-12 but the sum's 1e-7.
 
-**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+**Joins the experiment of the day** on `SIXTH_SERIES`, with the sixth series.
 
 ## The plucked string (`experiments.pluck`)
 
@@ -9902,7 +9903,7 @@ source text, Russell's page from its HTML, Helmholtz from the saltire.com
 edition of Ellis's translation (its footnote marker and a clause skipped with
 "…", `\(\tfrac13\)` written "1/3").
 
-**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+**Joins the experiment of the day** on `SIXTH_SERIES`, with the sixth series.
 
 ## The organ pipes (`experiments.pipes`)
 
@@ -10062,7 +10063,7 @@ and p. 41, "Acoustic resonance"'s overblown octave), 1.0·10⁻⁴ apart (the
 tables' numbers), 2·10⁻⁴ allowed; `range` (derived), the lowest tone's window
 by two bisections, 9 against `(¾/¼)²`, Fletcher's "nearly 10 to 1", to 10⁻⁹.
 
-**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+**Joins the experiment of the day** on `SIXTH_SERIES`, with the sixth series.
 
 ## The electrostatic dance (`experiments.dance`)
 
@@ -10212,7 +10213,7 @@ against the IPhO 2004 solution's (d6), (e), (f17)–(f22), to 10⁻⁹; `stop`
 Aranson et al. were read as PDFs (the equations from the rendered pages), the
 IPhO solution as a PDF, Wikipedia from its wikitext.
 
-**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+**Joins the experiment of the day** on `SIXTH_SERIES`, with the sixth series.
 
 ## The moon walk (`experiments.moon`)
 
@@ -10303,7 +10304,7 @@ for the leg, Earth, Mars and the Moon marked, the walker's speed across.
 **No route**: the defaults carry the walker. Topic "energy", no lesson. The
 preview walks on the Moon at 1.4 m/s, hopping.
 
-**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+**Joins the experiment of the day** on `SIXTH_SERIES`, with the sixth series.
 
 **Left out, and said:** the legs' own weight and swing, knee, ankle and the
 foot's roll, both feet on the ground between steps (with which people walk
@@ -10494,7 +10495,7 @@ metallic surfaces that reflect light will thus have low emissivities") and the
 Leslie's cube caption; no source states the polished mug's or the mirrored
 hand's apparent temperature, hence `derived`.
 
-**Joins the experiment of the week** on `SIXTH_SERIES`, with the sixth series.
+**Joins the experiment of the day** on `SIXTH_SERIES`, with the sixth series.
 
 ## The bicycle that steers itself (`experiments.bicycle`)
 
@@ -10635,7 +10636,7 @@ paper and S6.1 (the supplement's JBike6 `Izz` of a wheel is the benchmark's
 `Iyy`: its axes quoted); `skate`, the skate's least stable speed, 2.841 against
 the supplement's 2.8 (a tenth, 1.8 % allowed). None is `derived`.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 ## The theremin (`experiments.theremin`)
@@ -10732,7 +10733,7 @@ gaps (below and above the reach), the hand's capacitance for three balls,
 three tuned circuits and eleven notes. The page adds six equations, five in
 what happens and one in how it is computed, ten with the checks'.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 **Left out, and said:** the antenna's real shape, a rod; the arm and the
@@ -10903,7 +10904,7 @@ section, `r₀` for `μ_r` as in Gollwitzer's eq. 2.5a), the thin fluid's fastes
 rate at 27 mT, 36.17 per second, 10⁻⁹; `water`, water's slowest ripple, 17.05
 mm, against Wikipedia's 1.7 cm, half a unit of the last digit.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 ## The compass needles (`experiments.compass`)
@@ -10997,7 +10998,7 @@ equations (three in what happens, four in how it is computed, one in the
 trick), thirteen with the checks'. The preview stirs the square disc from seed
 1 and again 3 s after it rests; its picture is taken at 2.5 s.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 **Left out, and said:** that a needle is no point (the 2.8 times above; the
@@ -11145,7 +11146,7 @@ against Espy's 125, half its last digit allowed; `lawrence`, Lawrence's parcel
 (15 °C, 80 %, its dew point 11.58 °C by the Magnus formula with his
 coefficients) at 429.30 m against his iterated 429.3 m, within Espy's 1 %.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 ## The breakfast egg (`experiments.egg`)
@@ -11290,7 +11291,7 @@ up" puts Williams's egg at sea level, where the water boils at 99.997 °C,
 shown as 100.0; the centre's holds the clock at ten minutes, the hard egg's
 sets it past its time, so the page stops at it with the answer out.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 ## When does the ice hold? (`experiments.ice`)
@@ -11453,7 +11454,7 @@ lake in its own inches and °F (14 °F, 126 °F·days, 8.98 in, 22.81 cm),
 equations 15, 18 and 21 with 5 cm of snow, 6.82 cm. A sixth case, `person`
 (Gold's `√(80/3.5)` = 4.78 cm), went with Gold's formula.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 ## The felt temperature (`experiments.chill`)
@@ -11593,7 +11594,7 @@ skin's and the still air's balances, −18.67 °C, 4 · 10⁻¹⁶ apart. Derive
 no source states this model's number: the index's own model computes the
 cheek, not the whole cylinder.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 ## The hollow face (`experiments.mask`)
@@ -11701,7 +11702,7 @@ six equations (five in what happens, one in how it is computed), eleven with
 the checks'. The preview has the visitor walk ±30° in 6 s; its picture is
 taken 1.5 s in, at 30°, the face turned 60°.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 **Left out, and said:** the second eye, which close up sees the true depths
@@ -11836,7 +11837,7 @@ spot's edges, the guessed card and four measured widths, to 10⁻⁹. The page
 adds five equations, all in what happens, eleven with the checks'. The
 preview is the view from above at the vanishing distance, the dot gone.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 **Left out, and said:** the spread between people (±1.1° in place alone,
@@ -11984,7 +11985,7 @@ adds six equations (four in what happens, two in how it is computed), eleven
 with the checks'. The preview swings the mortar from black to white and back
 in 8 s; its picture is taken at 2 s, mid-grey.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 **Left out, and said:** how strongly people see the tilt (the model gives the
@@ -12115,7 +12116,7 @@ seconds, held a moment, then the next seed; its first frame some sixty
 guesses. The page adds eight equations (five in what happens, two in how it is
 computed, one in the trick), thirteen with the checks'.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 **Left out, and said:** why people underestimate large counts and how they
@@ -12324,7 +12325,7 @@ the date it was written; the module and the case cite 2008. The task's
 `p = n − 2`, both confirmed; Monty Fall's 1/2 confirmed by Rosenthal and
 Wikipedia.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 ## The sticker album (`experiments.album`)
@@ -12477,7 +12478,7 @@ the article (taken out on 2026-10-11 as original research); the case cites
 the earlier revision and Price's notes, and stays derived. Wikipedia names
 no packets; the packets' step is the case's own.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 ## The forest fire (`experiments.forest`)
@@ -12562,7 +12563,7 @@ after forest of 50 × 50 at 60 %, each from the next seed. The page adds
 eight equations, four in what happens, three in how it is computed and one in
 the trick, thirteen with the checks'.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 **Left out, and said:** wind and slopes; trees that burn longer than a step
@@ -12705,7 +12706,7 @@ before the run to past it, every figure and ring both ways, the bells' tones
 and the fading. The page adds eight equations (seven in what happens, one in
 how it is computed), fourteen with the checks'.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 **Left out, and said:** rolling resistance and the air; the speed each bell
@@ -12852,7 +12853,7 @@ equations of motion, both flights (thinned) and figures, and the lift's fit at
 six spin factors. The page adds six equations (five in what happens, one in
 how it is computed), eleven with the checks'.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 **Left out, and said:** the spin's slow decay in flight; how the drag changes
@@ -12989,7 +12990,7 @@ crossing), four crossings, the page's hose followed through seven flows,
 four runs (without water, calmed, whipping, flat) and a stretch nudged the
 other way, to 10⁻⁹. The page adds seven equations, thirteen with the checks'.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 **Left out, and said:** damping in the wall and the air (so without water it
@@ -13129,7 +13130,7 @@ figures, spans and mixtures, sRGB's curve, the matrix, the chromaticities and
 eight discs against the outlines, two centred on the rod's side and corner.
 The page adds five equations, all in what happens, eleven with the checks'.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 **Left out, and said:** the lamps' real colours (more saturated than the
@@ -13254,7 +13255,7 @@ computed. The page adds eight equations (seven in what happens, one in how it
 is computed), fourteen with the checks'. The preview shoots the page's shot at
 a quarter speed; its picture is taken 2.4 s in, 0.38 s after the hit.
 
-**Joins the experiment of the week** on `SEVENTH_SERIES`, with the seventh
+**Joins the experiment of the day** on `SEVENTH_SERIES`, with the seventh
 series.
 
 **Left out, and said:** friction between the balls (throw), the balls'
@@ -13410,7 +13411,7 @@ Wikipedia's equation, derived, 10⁻¹⁴), `energy` (Åström and Furuta's rate
 boundary conditions and Käpernick and Graichen's account, derived). Every quote
 was read on 2026-12-15.
 
-**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+**Joins the experiment of the day** on `EIGHTH_SERIES`, with the eighth series.
 
 ## Eyes three metres apart (`experiments.depth`)
 
@@ -13526,7 +13527,7 @@ disparities directly. The page adds six equations (all in the background),
 twelve with the checks'. The preview opens the mirrors from 65 mm to 3 m and
 closes them in 8 s, both views; its picture is taken 4 s in, wide open.
 
-**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+**Joins the experiment of the day** on `EIGHTH_SERIES`, with the eighth series.
 
 **Left out, and said:** that the mirrors set each viewpoint back as well; the
 other cues to distance and size (the haze over far things, the size a house is
@@ -13673,7 +13674,7 @@ its rounding where the browser's loop would not. The page adds seven equations
 (five in the background, two in how it is computed), twelve with the checks'.
 The preview is the grid itself, still.
 
-**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+**Joins the experiment of the day** on `EIGHTH_SERIES`, with the eighth series.
 
 **Left out, and said:** the straightness of the lines, which Geier and
 colleagues found to be what matters; the jumps of the eyes, without which
@@ -13801,7 +13802,7 @@ side. The page adds eight equations (seven in the background, one in how it is
 computed), thirteen with the checks'. The preview: 7 s in, stopped, the felt
 figure rising.
 
-**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+**Joins the experiment of the day** on `EIGHTH_SERIES`, with the eighth series.
 
 **Left out, and said:** the feet's pressure, which follows the specific force
 too, is lumped with the inner ear (one sense, one threshold); the joints and
@@ -13948,7 +13949,7 @@ exact; `floating` (derived), 9.479 mm by 200 halvings of eq. 6, 10⁻⁹; `bounc
 (derived), hanging, 17.09 Hz with the stiffness as a difference over ±1 µm,
 10⁻⁷.
 
-**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+**Joins the experiment of the day** on `EIGHTH_SERIES`, with the eighth series.
 
 ## The terrella (`experiments.terrella`)
 
@@ -14031,7 +14032,7 @@ the stream as the page does, by `launch` and `fly`. The page adds six equations 
 the background, two in how it is computed), eleven with the checks'. The preview: the
 start, 3 s in.
 
-**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+**Joins the experiment of the day** on `EIGHTH_SERIES`, with the eighth series.
 
 **Left out, and said:** the gas, its glow and the discharge (the electrons are given
 their energy, not accelerated by a field); the electric field and the space charge;
@@ -14166,7 +14167,7 @@ and past it, four landings and two refusals. The page adds seven equations (five
 in the background, two in how it is computed), twelve with the checks'. The
 preview: 1 s in at a quarter of real time, the coins in flight.
 
-**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+**Joins the experiment of the day** on `EIGHTH_SERIES`, with the eighth series.
 
 **Left out, and said:** the coin's rim, where the currents turn back sooner
 than in a plate without end, and the field reaching it before and after the
@@ -14293,7 +14294,7 @@ noons and skies, and the year's curve every seventh day (2026) and every 61st
 in how it is computed), fourteen with the checks'. The preview runs the start's day
 at two hours a second.
 
-**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+**Joins the experiment of the day** on `EIGHTH_SERIES`, with the eighth series.
 
 **Left out, and said:** the air's refraction, which lifts the low Sun; the Sun's
 breadth, which blurs the shadow's edge; ground that is not level; that a person is
@@ -14418,7 +14419,7 @@ their counts, radii of gyration, dimensions and newest places, `λc` over four
 cells and the finger. The page adds eight equations, four in the background,
 three in how it is computed and one in the trick, thirteen with the checks'.
 
-**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+**Joins the experiment of the day** on `EIGHTH_SERIES`, with the eighth series.
 
 **Left out, and said:** the ink itself (its viscosity, surface tension, the
 film it leaves, how fast the plates part); the lattice step stands for the
@@ -14552,7 +14553,7 @@ fiftieth) and the limits. The page adds nine equations (six in the mathematical
 background, two in how it is computed, one in the trick), fifteen with the checks'.
 The preview walks the town's walker 300 steps at 60 a second, then the next seed's.
 
-**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+**Joins the experiment of the day** on `EIGHTH_SERIES`, with the eighth series.
 
 **Left out, and said:** a walker who remembers where he has been, prefers a
 direction or stops; streets that end or are not square; the time a step takes;
@@ -14704,7 +14705,7 @@ NRC's), eight radii and three spirals. The page adds seven equations, twelve
 with the checks'. The preview turns the slats from radial to 65° and back in
 8 s; its picture 3 s in, at 55°.
 
-**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+**Joins the experiment of the day** on `EIGHTH_SERIES`, with the eighth series.
 
 **Left out, and said:** how fast the fire draws the air in (taken) and that a
 stronger fire draws faster (Hartl et al.'s `Γ*` grew with the heat release at
@@ -14820,7 +14821,7 @@ columns and the measured fits at eleven humidities. The page adds nine equations
 (eight in the background, one in how it is computed), fifteen with the checks'.
 The preview: the bird in the page's room, dipping in real time.
 
-**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+**Joins the experiment of the day** on `EIGHTH_SERIES`, with the eighth series.
 
 **Left out, and said:** the bird's own motion fanning its head, which Güémez et
 al. hold responsible for the period growing as `(100 − H)^1.82` below 75 % and
@@ -15015,7 +15016,7 @@ against `1.84118·343.2/(2π·0.2)`, 4.5·10⁻⁵, 10⁻⁴ (its setting at 600
 `damping` (derived), the page's echo at 250 Hz, the walls' and the end's losses
 added in decibels, 4.91 dB, 5.8·10⁻⁵, 10⁻⁴.
 
-**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+**Joins the experiment of the day** on `EIGHTH_SERIES`, with the eighth series.
 
 ## The vibrating drumhead (`experiments.drum`)
 
@@ -15151,7 +15152,7 @@ Russell's 0.436 a; `strobe` (derived), the start's 0.9625 Hz as the smallest of
 sources' rounded roots worked by hand, so the tolerances are the rounding's
 (3·10⁻⁶ to 4·10⁻⁶, 2·10⁻⁴ for the alias).
 
-**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+**Joins the experiment of the day** on `EIGHTH_SERIES`, with the eighth series.
 
 ## The tea leaves in the cup (`experiments.teacup`)
 
@@ -15233,7 +15234,7 @@ the wall). The page adds nine equations (seven in the mathematical background, t
 in how it is computed), fifteen with the checks'. The preview stirs and lets the
 flakes gather for 12 s, again and again.
 
-**Joins the experiment of the week** on `EIGHTH_SERIES`, with the eighth series.
+**Joins the experiment of the day** on `EIGHTH_SERIES`, with the eighth series.
 
 **Left out, and said:** the wall's own layer, where the water goes down and which
 brakes too in a narrow cylinder; a real stir's eddies; the surface's waves and dip
@@ -15406,7 +15407,7 @@ not use these data, and the formula for uneven days, `n!·e_n(p)`, is the case's
 allowed 5 % (three standard errors of a thousand rooms' mean, 12.19/√1000 = 0.39, are
 4.7 %).
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## Muons in the mist (`experiments.cloud`)
 
@@ -15564,7 +15565,7 @@ CSDA range lies 0.76 % beyond the projected one); `latent_heat`, the curve's slo
 Clausius–Clapeyron at 25 °C, 43.39 kJ/mol against Wikipedia's infobox 44.0 kJ/mol (which
 names no temperature; the page takes the standard state's), 1.4 % off, allowed 3 %.
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## The stone that spins back (`experiments.rattleback`)
 
@@ -15711,7 +15712,7 @@ second at a time, back at 3.5795 s against their 112 time units, 3.5765 s, allow
 away), 0.0620027 against `½(α·ω_x0² + β·ω_y0² + γ·ω_z0²)` = 0.0620028 by hand with
 `ψ_p ≈ −17°`, allowed 10⁻⁴ (the rounded angle).
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## The vortices in the gap (`experiments.couette`)
 
@@ -15852,7 +15853,7 @@ onset put into the thin gap's Taylor number), 1708.3 against 1707.72 at `μ = 0.
 off, allowed 1 % (terms of order `1 − η`); `ring_height` (derived: a ring is half a
 wavelength), 0.5040 mm against `π·d/3.117` = 0.5039 mm, 0.02 % off, allowed 1 %.
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## Kites and darts (`experiments.penrose`)
 
@@ -15981,7 +15982,7 @@ ways the corners meet at the 681 inner vertices of five cuts, told apart without
 figures' names, 7, exact; `ace`, the share of the 265 inner notches holding two kites and
 nothing else, 1, exact.
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## The talking tubes (`experiments.vowels`)
 
@@ -16111,7 +16112,7 @@ Arai's i's F2, 2293 Hz against the 45 men's 2322.778 Hz, 1.3 % off, allowed two 
 deviations, 11.7 %; `vowel_a`, Arai's a's F1, 671 against 756.489 Hz, 11.3 % off,
 allowed 16.5 %.
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## The tuning fork's pure tone (`experiments.tuningfork`)
 
@@ -16258,7 +16259,7 @@ Wikipedia's second shape by halving, 0.78344, 2.9·10⁻⁶, allowed 10⁻⁵, w
 `across`, Russell's "approximately 5 dB" across the tines, the page's 5.43 dB, 8.6 % off,
 allowed 10 % (half a decibel).
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## The sounding bars (`experiments.xylophone`)
 
@@ -16397,7 +16398,7 @@ rectangular, 0.493 against the measured 481.6/925.2 = 0.521, 5.3 % off, allowed 
 own finite elements gave 0.500); `rolling` (derived: `v = √(2·a·s)`), the ball at the last
 bar, 0.59324 m/s, exact.
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## Floating over graphite (`experiments.graphite`)
 
@@ -16536,7 +16537,7 @@ slab in eq. 46's two), 7.44 Hz at 115 mm, 1.6·10⁻⁸ off, allowed 10⁻⁶; `
 without a diamagnet, 0 mm, exact; `frog`, Berry & Geim's 1400.9 T²/m against the page's
 1400.4, 3.7·10⁻⁴ off, allowed 4·10⁻⁴ (their `g`).
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## Cracking Caesar's shift (`experiments.caesar`)
 
@@ -16659,7 +16660,7 @@ can come, χ² written out over all 26 letters for each shift, 35.75 %, 1.1 % of
 4.0 %; `unicity`, the page's formula for 26! keys, 27.62 letters, against the source's
 88.4/3.2 = 27.625, allowed 6·10⁻⁴ (its 88.4 is rounded to a tenth).
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## The vortex street (`experiments.vortex`)
 
@@ -16791,7 +16792,7 @@ the page's 0.2093 against the quoted formula's 0.1941, 7.8 % off, allowed 10 % (
 Wikipedia's 0.18–0.22); `circulation` (derived: Kármán's speed solved for the circulation),
 20.80 cm²/s against 20.78 by hand with Lamb's rounded 0.281, 10⁻³ off, allowed 2·10⁻³.
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## The Magdeburg hemispheres (`experiments.magdeburg`)
 
@@ -16922,7 +16923,7 @@ von ... acht Pferden", Guericke's 2686 lb a team, Watt's 180 lbf and the pound-f
 `saentis`, the air at 2502 m, 74,664 Pa against the barometric formula with its constants,
 exact.
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## Power from the legs (`experiments.pedal`)
 
@@ -17052,7 +17053,7 @@ heater against `E = K_e·ω`, `τ = K_T·I`, Joule's heat, `P = τ·ω` and the 
 `pedal_force`, the fit adult's 95.37 N at 58.898 rpm against `P = τ·ω` and the 170 mm crank,
 exact.
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## Solar cells in a row (`experiments.solar`)
 
@@ -17182,7 +17183,7 @@ its equation by hand, 111.86 mA, exact; `motor_point` (derived: no source joins 
 sun's 2334.4 rpm by halving the voltage instead of the current, exact; `start` (derived), how far
 the lamp may stand for the motor to start, 58.11 cm, exact.
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## The pupil and the light (`experiments.pupil`)
 
@@ -17324,7 +17325,7 @@ the troland is proportional to the pupil's area), 12.3 against the paper's 2 to
 does not say where it sampled its curve), Figure 19's slope 0.836772, the page
 0.8367720 with 81 points a tenth of a decade apart, allowed 10⁻⁶.
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## Conic sections of light (`experiments.conics`)
 
@@ -17454,7 +17455,7 @@ quoted for the shift); `parabola_focus`, the focus `p/2` = 0.14434 m beyond the 
 `hyperbola`, at 20° `||PF₁| − |PF₂||` at 120° against `2a` = 2.22668 m ("Dandelinsche
 Kugel", "Hyperbola", the German vertices).
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## The mirror's hot spot (`experiments.hotspot`)
 
@@ -17627,7 +17628,7 @@ image), 32.8 W/m² from the rays through the focus followed to the image, exact;
 15.4 MW/(m²·sr) takes the sun a hair wider); `card` (derived: the card's model
 is the page's), 91.3 °C at the image by Stefan–Boltzmann on both faces, exact.
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## Floating on air (`experiments.hover`)
 
@@ -17766,7 +17767,7 @@ puck pushed at 3 m/s, 99.58 m, against its equation of motion (Couette's shear, 
 equation with `c_d` = 1) stepped by classical Runge–Kutta, 400 steps a time constant for 60 of
 them, 2·10⁻¹¹ off, allowed 10⁻⁸.
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## The tablecloth trick (`experiments.tablecloth`)
 
@@ -17901,7 +17902,7 @@ constant force's impulse is the force times the time), 0.3016 N·s on the page's
 against Wikipedia's `F_k = μ_k·F_n` and `J = ∫F dt = Δp` with the olympiad's kinematics,
 exact.
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## One shadow for every triangle (`experiments.triangles`)
 
@@ -18055,7 +18056,7 @@ quartic's roots counted by hand with every `s` positive and short of the wall, e
 projection formula: the midpoint's shadow at `z_B/(z_A + z_B)`, the depths `s·H/ℓ`),
 0.82609 with Grunert's distances, exact.
 
-**Joins the experiment of the week** on `NINTH_SERIES`, with the ninth series.
+**Joins the experiment of the day** on `NINTH_SERIES`, with the ninth series.
 
 ## The wire through the ice (`experiments.wire`)
 
@@ -18162,7 +18163,7 @@ in Nye's formula only `k` differs), 24.26, exact; `telford`, Telford and Turner'
 against their "about 45 atmospheres", allowed half an atmosphere; `transition`, the load at Drake
 and Shreve's 1 bar on the page's wire, 0.801 kg, exact.
 
-**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+**Joins the experiment of the day** on `TENTH_SERIES`, with the tenth series.
 
 ## The chain fountain (`experiments.chain`)
 
@@ -18281,7 +18282,7 @@ off, allowed 15 % (Pantaleone's 0.12 for a chain of the same size); `measured_sp
 Pantaleone's 0.69 of `√(2gh)` against the page's 0.747 for his chain (2.35 m, 30 m, `β = 0`,
 the push of his 0.12 rise), 8 % off, allowed 13 %, three of his standard deviations.
 
-**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+**Joins the experiment of the day** on `TENTH_SERIES`, with the tenth series.
 
 ## A current in the fingertips (`experiments.feel`)
 
@@ -18401,7 +18402,7 @@ through 300 Ω + 2·15 kΩ, 24.24 V, exact; `fingertips_25`, 25 V across Biegelm
 0.3715 mA, exact; `iec_wet` (derived), the standard's 0.5 mA through 300 Ω + 2·4 kΩ, 4.15 V,
 exact.
 
-**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+**Joins the experiment of the day** on `TENTH_SERIES`, with the tenth series.
 
 ## The bathtub vortex (`experiments.drain`)
 
@@ -18528,7 +18529,7 @@ water at 6.74 mm against their `1.25` in the exponent, 6.72 mm, 0.26 % off, allo
 the page's speed 1 cm out, 0.703 m/s, against Wikipedia's Burgers vortex with their pull, exact;
 `bucket`, the rigid rotation's 0.127 mm by Menker and Herczyński's paraboloid, exact.
 
-**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+**Joins the experiment of the day** on `TENTH_SERIES`, with the tenth series.
 
 ## The whirling string (`experiments.whirl`)
 
@@ -18665,7 +18666,7 @@ speed the crank's power, `a·ω` times the top piece's pull across it, against t
 without crank or air are not on the page; their "Set it up" sets what it can, the speed, and for
 the conical one a single ball on 0.8 m.
 
-**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+**Joins the experiment of the day** on `TENTH_SERIES`, with the tenth series.
 
 ## The floating ring magnets (`experiments.stack`)
 
@@ -18797,7 +18798,7 @@ his cylinder floating 15.95 mm over another against the dipole force's 15.90 mm,
 1 %; `balance`, the balance under the page's five rings, 0.6793 N, the four floating rings' weight
 (Purdue), exact.
 
-**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+**Joins the experiment of the day** on `TENTH_SERIES`, with the tenth series.
 
 ## The jumping water arcs (`experiments.arcs`)
 
@@ -18918,7 +18919,7 @@ the growth rate's maximum found by hand, `ka` = 0.69702, 36.057 mm, 0.06 % off, 
 `growth`, a 1 cm jet's e-fold 0.1175 s against Bush's `2.91·√(ρR₀³/σ)` = 0.1205 s ("about 1/8
 s"), 2.5 % off, allowed 3 % (√8 = 2.83 against 2.91, viscosity 0.4 %).
 
-**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+**Joins the experiment of the day** on `TENTH_SERIES`, with the tenth series.
 
 ## Fire from air (`experiments.piston`)
 
@@ -19038,7 +19039,7 @@ the article's `−W = α·P₁V₁((V₂/V₁)^(1−γ) − 1)` and "Fire piston
 `slow`, 2:1 in 20 s with the wall, 203 140 Pa against Boyle's 202 650 Pa, 0.24 % off, allowed 1 %,
 with UCSB's "If you do this slowly … the temperature remains (at least roughly) constant".
 
-**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+**Joins the experiment of the day** on `TENTH_SERIES`, with the tenth series.
 
 ## The ballistic pendulum (`experiments.ballistic`)
 
@@ -19165,7 +19166,7 @@ the restitution's `ΔT` at `e = 0`, exact; `reduced`, Robins' pendulum at the wo
 box on 1 m rods swung to 10°, 2.0102 s against Wikipedia's `4·√(L/g)·K(sin(θ₀/2))` (K summed by
 hand) and the DLMF's `4K`, exact.
 
-**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+**Joins the experiment of the day** on `TENTH_SERIES`, with the tenth series.
 
 ## Music from a bucket (`experiments.bucket`)
 
@@ -19273,7 +19274,7 @@ at 100 Hz, −8.68 dB against two opposite monopoles averaged over the sphere in
 `low_gain` (derived), the closed bucket over the pin at 50 Hz, 76.12 dB against `40·log₁₀(240/3)`,
 1.1·10⁻⁴ off, allowed 10⁻³.
 
-**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+**Joins the experiment of the day** on `TENTH_SERIES`, with the tenth series.
 
 ## The bottle organ (`experiments.bottles`)
 
@@ -19390,7 +19391,7 @@ bottles' gap to his formula); `octave` (derived), a quarter of the air doubling 
 1.4333, 4.7 % off, allowed 11.6 % (Wolfe's 1.6); `series` (derived), the page's tone three quarters
 full, 198.03 Hz, against the formula over `√(1 + q/3)`, 198.09 Hz, 2.9·10⁻⁴ off, allowed 10⁻³.
 
-**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+**Joins the experiment of the day** on `TENTH_SERIES`, with the tenth series.
 
 ## The picture split in two (`experiments.shares`)
 
@@ -19533,7 +19534,7 @@ dark less light pixels against the six patterns worked through by hand, −1/12,
 perfect prediction, exact; `acuity`, 1.75 mm dots merging from 6.016 m against Wikipedia's
 "approximately 1.75 mm apart" at 6 m, 0.27 % off, allowed 0.29 % (the 1.75's rounding).
 
-**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+**Joins the experiment of the day** on `TENTH_SERIES`, with the tenth series.
 
 ## The prisoner's dilemma (`experiments.dilemma`)
 
@@ -19663,7 +19664,7 @@ one generation of the single round, 21.6 % against the encyclopedia's `p_i* = p_
 Fig. 1's payoffs worked by hand (29/134.25) and "in the single-shot Prisoner's Dilemma, to
 defect always is an evolutionarily stable strategy", exact.
 
-**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+**Joins the experiment of the day** on `TENTH_SERIES`, with the tenth series.
 
 ## The cube through the cube (`experiments.rupert`)
 
@@ -19784,7 +19785,7 @@ its side 0.81650 edges against Steininger and Yurkevich's √(2/3), exact; `wall
 (the corners projected with their `M`, the shadow gift-wrapped, `μ` halved 60 times):
 1.0144731, 1.0606409, 1.0108181, each cut to six places their table's, exact.
 
-**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+**Joins the experiment of the day** on `TENTH_SERIES`, with the tenth series.
 
 ## Bubbles in thick oil (`experiments.bubbles`)
 
@@ -19903,7 +19904,7 @@ Taylor and Acrivos's drag solved by halving, 28.26 mm/s, 9·10⁻⁶ off (the ai
 apart at the top as at the start, against Stimson and Jeffery in Datt and Elfring's words, with
 Steinberger et al. as where it stops holding, exact.
 
-**Joins the experiment of the week** on `TENTH_SERIES`, with the tenth series.
+**Joins the experiment of the day** on `TENTH_SERIES`, with the tenth series.
 
 ## The rings under the lens (`experiments.rings`)
 
@@ -20035,7 +20036,7 @@ crown on flint touching, exact; `fizeau`, the rings from one wash-out to the nex
 Fizeau's 983, 0.42 % off, allowed 1.2 % (D'Anna and Corridoni's 986 ± 12); `contour`, a hollow of
 1.05 µm in red light of 700 nm, three fringes against the optical flat's 350 nm a fringe, exact.
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## One wire, two shapes (`experiments.cylinder`)
 
@@ -20155,7 +20156,7 @@ of a circle of 20 cm, the wire behind the star's tip seen from the back eye on t
 by −90°, −0.19592 m, exact; `length` (derived), the arc-length integral by Simpson's rule on 2000 strips,
 1.78589 m, the page's 720 chords 7·10⁻⁶ short, allowed 10⁻⁵.
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## The magnet that turns light (`experiments.faraday`)
 
@@ -20279,7 +20280,7 @@ Faraday's §2232 and the optical isolator, exact; `heavy_glass`, six times water
 Faraday's §2215, exact; `blue`, blue at 450 nm against red at 643.3 nm, 2.12 against Jain et al.'s
 λ⁻² (2.04), 3.6 % off, allowed 5 %.
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## Throwing through prism goggles (`experiments.goggles`)
 
@@ -20391,7 +20392,7 @@ the first throw through Spang's 16°, 16° against their throwers' 13.5°, 19 % 
 off, allowed 20 %; `share`, what the second throw takes from the first's miss, 11 % against Kitazawa's
 ∼9 % as Fernández-Ruiz and Díaz give it, 22 % off, allowed 25 %.
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## When does the spark jump? (`experiments.spark`)
 
@@ -20516,7 +20517,7 @@ lie from their mean; `centimetre`, the page's start, 35,637 V by hand, exact, wi
 words; `wall` (derived), 42.15 Pa, exact; `glow` (derived), 1 kV first lights the gap at 1233 Pa, the formula
 turned round and iterated by hand against the page's halving, exact.
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## Pumping by the rope (`experiments.pumping`)
 
@@ -20619,7 +20620,7 @@ of the rope, a 5° swing keeps 1.0015 of itself after 20 swings, allowed 1 % (10
 `6s²` = 1.5 %; `botafumeiro` (derived), 20.6 m raised 2.9 m from 13° passes 82° at the 8th pull, exact by
 Butikov's factor, against the real censer's ~17 cycles (Sanmartín).
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## The ball in the loop (`experiments.loop`)
 
@@ -20730,7 +20731,7 @@ at the foot from its least start, 6 weights against Pendrill's 6g, exact; `leave
 run's leave of the block from 28 cm, 131.81° against `N = 0` from Newton's law and the energy found by
 halving, 2·10⁻⁹ off, allowed 10⁻⁸.
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## The top that stands on its head (`experiments.tippe`)
 
@@ -20846,7 +20847,7 @@ against Bou-Rabee et al.'s Theorem 4.1 turned round (`Fr²` = 8.1), exact; `jell
 (derived), the least spin for the climb, 37.35 rad/s by halving on the two energies, exact; `level`, Ueda
 et al.'s Fig. 3, level after 2.33 s read off the figure, the page's 2.329 s, allowed 2 %.
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## The racket that turns over (`experiments.racket`)
 
@@ -20972,7 +20973,7 @@ flat, 0.506 s, 2 · 10⁻¹² off; `period`, the time loop's first and third fli
 against Mardešić et al.'s integral by Simpson's rule, exact; `ideal`, the racket's 166.828° against Van
 Damme et al.'s `π(1 − 0.0732)`, 2.6 · 10⁻⁵ off, allowed 5.4 · 10⁻⁵.
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## Two blocks count π (`experiments.blocks`)
 
@@ -21078,7 +21079,7 @@ against Wikipedia's one-dimensional elastic collision, exact; `last_hit` (derive
 the crossing of Galperin's unfolded line with the ray at 31θ = 177.0°, 3·10⁻¹⁵ off, allowed 10⁻⁹; `lossy` (derived),
 37 hits at `e` = 0.9 against Wikipedia's restitution in the centre of momentum frame, worked hit by hit, exact.
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## The rope round the bollard (`experiments.capstan`)
 
@@ -21201,7 +21202,7 @@ for two supercarriers, exact; `catch` (derived), three turns of climbing rope, s
 `e^((μs − μk)·φ)` = 1.458 times holding, from the capstan equation with either coefficient and Kane's
 measured pair, exact.
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## The jump in the sink (`experiments.jump`)
 
@@ -21343,7 +21344,7 @@ four-digit constants), allowed 10⁻³; `curvature`, the open edge with the curv
 `Fr₁` 8.08, 2·10⁻⁴ off, allowed 10⁻³; `puddle`, Bhagat et al.'s 5.51 cm against the page's 5.49 cm,
 0.4 % off, allowed 5 % (their 2018 scatter about 0.289): two theories, not one formula twice.
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## The plank, flat and on edge (`experiments.girder`)
 
@@ -21470,7 +21471,7 @@ the load at a quarter, 25.7 mm against `F·a·(L² − a²)^(3/2)/(9√3·LEI)`,
 `σ = 3FL/(2bd²)` at 68 N/mm², exact; `galileo`, on edge over flat, 6.67 against Galileo's "ratio of the
 width to the thickness", exact.
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## Thrown or made up? (`experiments.runs`)
 
@@ -21578,7 +21579,7 @@ account of Varga's rule; `typical`, Schilling's (5) with (2) for 200 tosses, 7.9
 current run in fractions, 0.455621, exact; `thousand`, the page's thousand rows from 1990, 807 with a
 run of six against 0.80682, 0.02 % off, allowed 5 % (three standard errors are 4.6 %).
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## Two losing games that win (`experiments.parrondo`)
 
@@ -21705,7 +21706,7 @@ against the 1.37 read off Fig. 3, 1.6 % off, allowed a tenth (three standard err
 runs and the reading); `critical`, the ε at which two and two stop winning after 100 games, 0.01206
 against "about 0.012", 0.5 % off, allowed 5 %.
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## The heat pad with the click (`experiments.heatpack`)
 
@@ -21826,7 +21827,7 @@ over its course (Kong et al.'s eq. 3), 229.8 kJ/kg against eq. 7 and its 230, 2�
 `surface`, the page's 58 °C against Mydske et al.'s 56.2 °C measured at the hottest spot, 3.2 % off,
 allowed 5 % (one temperature against a surface).
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## The strip of two metals (`experiments.bimetal`)
 
@@ -21938,7 +21939,7 @@ exact; `tip` (derived), the page's tip at 120 °C, 5.987 mm against `R − R·co
 exact; `contact` (derived), the contact 3 mm above at 70.07 °C, Newton's method against the engine's
 halving, exact; `coil` (derived), the dial thermometer's coil at 60 °C, 91.2° against `κ·L`, exact.
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## The bell under the glass (`experiments.vacuum`)
 
@@ -22065,7 +22066,7 @@ table's 64–68 nm, 1.0 % off its middle, allowed 3.0 %; `transition`, the air's
 `R = 10`, 2.83 dB against ISO's term with Fischer and Marques' parameter, 0.0013 % off (the standard's 8.686),
 allowed 0.002 %; `pad`, the foam's floor −52.02 dB against German Wikipedia's `α₄`, exact.
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## Floating in sound (`experiments.acoustic`)
 
@@ -22178,7 +22179,7 @@ the review's eq. 40, 1.2·10⁻⁴ off, allowed 10⁻³; `tremble`, fused silica
 review's eq. 41, 66.0 Hz at the node, 0.2 % off, allowed 0.5 %; `edge` (derived), the foam bead a millionth of
 a decibel over its least level 1.0721 mm under its node against λ/8 = 1.0726 mm, 4.3·10⁻⁴ off, allowed 10⁻³.
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## The corner reflector (`experiments.catseye`)
 
@@ -22315,7 +22316,7 @@ reflection to 16.59° against the critical angle and Snell's law worked by hand 
 degrees: 0.510 to 0.477 between 12.5° and 13.5°); `moon_trip`, 2.5684 s against `2L/c` with Murphy's mean
 distance and the defined `c`, exact.
 
-**Joins the experiment of the week** on `ELEVENTH_SERIES`, with the eleventh series.
+**Joins the experiment of the day** on `ELEVENTH_SERIES`, with the eleventh series.
 
 ## The pendulum clock's escapement (`experiments.escapement`)
 
@@ -22434,7 +22435,7 @@ condition), 1.6·10⁻⁴ off, allowed 10⁻³; `before`, a push a degree before
 day against Hoyng's (C6), 1.3·10⁻⁴ off, allowed 10⁻³; `anchor`, Hoyng's working point A (14.72 kg,
 Q 2000), +9.79 s a day against his eq. (20) and his "∼ 10 sec/day", 4·10⁻⁵ off, allowed 10⁻³.
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## The stone on a film of water (`experiments.stone`)
 
@@ -22547,7 +22548,7 @@ Hamrock's 0.53, 0.7 % off, allowed 1 % (his two digits); `spin_down` (derived: t
 Runge–Kutta by hand, 3·10⁻¹⁴ off, allowed 10⁻⁹; `dry`, 37,143 N at the rim against Mechanics Map's
 collar bearing with granite's 0.6, exact.
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## The wheel turned by heat (`experiments.curie`)
 
@@ -22676,7 +22677,7 @@ force density along the rim), 2.56 mN·m at rest summed over the field by a mean
 10⁻⁷ off, allowed 10⁻⁵; `cooling` (derived: Newton's law round the loop), 35.48 °C where the turning rim
 comes back to the magnet against Runge–Kutta lap after lap, exact to 10⁻¹⁴.
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## Music through the bone (`experiments.bone`)
 
@@ -22794,7 +22795,7 @@ points), 19.63 dB at 500 Hz, exact; `power`, 3.43·10⁻¹³ W against Wikibooks
 against Moore with Physclips' water and Wikipedia's air, exact; `steel_air`, 3.58·10⁻⁵ against Moore with
 Wikipedia's steel, exact.
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## Sticks standing in the air (`experiments.tensegrity`)
 
@@ -22909,7 +22910,7 @@ Aloui et al.'s √3, exact; `no_prestress` (derived), just fitting, the stiffnes
 1.2·10⁻¹⁰ N/m against Maxwell's rule's naught, allowed 10⁻⁶ N/m; `prestress` (derived), 1 mm short,
 73.42 N/m against Guest's stress matrix along the mechanism by hand, 1.7·10⁻⁵ off, allowed 10⁻⁴.
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## The pump without a motor (`experiments.ram`)
 
@@ -23021,7 +23022,7 @@ of his pipe a beat against his 6¾ lignes (15.23 mm), 0.6 % off, allowed 5 % (hi
 100 pieds); `wikipedia`, 15.7 % of the water at 2 m and 10 m against its 14 % at 70 %, 12 % off, allowed a
 seventh (its own 60 to 80 %).
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## The grease spot between two lamps (`experiments.photometer`)
 
@@ -23151,7 +23152,7 @@ spot's `((1 − R)² − T²)/R` = 0.1000, exact; `turn_round`, the mean of the 
 against the *Britannica*'s turned screen, 10⁻⁸ off, allowed 10⁻⁶; `weber` (derived: no source gives the
 stretch), 7.70 mm at the middle against `C = ±c` solved by hand from Hubbe's form of the sheet, exact.
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## The simplest motor (`experiments.homopolar`)
 
@@ -23284,7 +23285,7 @@ disc (eq. 19), their `cel` transcribed and the midpoint rule over 2000 radii, 1.
 Simpson's rule, exact; `spin_up` (derived: Stewart's equation with the air), 328.6 rad/s one second after
 closing against 20 000 steps of Runge–Kutta, 10⁻¹³ apart.
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## The bungee jump (`experiments.bungee`)
 
@@ -23392,7 +23393,7 @@ Fehren et al.'s measured 2.7 g in its sources), exact; `heavy`, a rope as heavy 
 acceleration as the rope goes taut against Heck et al.'s eq. 1, 1.625 g, exact; `earlier` (derived), the run's
 time to the rope's end, 2.0021 s, against eq. 10 integrated by the midpoint rule, 6·10⁻¹² off, allowed 10⁻⁹.
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## The pendulum with a free disc (`experiments.clutch`)
 
@@ -23506,7 +23507,7 @@ mass, tied against free, 1.2207 against the University of Maryland's `mL² + mr�
 kept, exact; `bar`, Estupiñán et al.'s bar with the disc at 95 cm, 1.867 s against their 1.880 s, 0.7 % off,
 allowed 2 % (their three timings at one place spread by up to 3.4 %, their own fit puts g 2.85 % low).
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## The chain falling on a scale (`experiments.scale`)
 
@@ -23610,7 +23611,7 @@ their measured 38 ms, 2.4 % off, allowed 5.3 % (their sensor's 2 ms); `momentum`
 last link), the ball chain's reading at 0.5 s against Newton's second law for the whole chain, the hanging part
 stepped by Runge–Kutta every 10 µs, 0.6160 N, 2·10⁻¹⁰ off, allowed 10⁻⁷.
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## The cat that turns as it falls (`experiments.cat`)
 
@@ -23727,7 +23728,7 @@ less, exact; `zero`, both halves' angular momenta differentiated by hand from th
 together naught against Montgomery's assumption and Guyou's words, 8·10⁻⁹ of a half's, allowed 10⁻⁶; `drop`, the
 fall's time from 20 inches, 0.3219 s against `√(2d/g)` with Gerathewohl and Stallings' drop, exact.
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## The ring the water holds (`experiments.tension`)
 
@@ -23837,7 +23838,7 @@ page's factor 0.9432 against Zuidema and Waters' 0.9371 for its reading of 77.11
 `wide_ring` (derived), a ring of 50 mm with a 0.05 mm wire pulling hardest at 3.877 mm against Maxwell and
 Rayleigh's flat edge upright at `√2·a` = 3.855 mm, 0.57 %, allowed 1 %.
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## The crystal that sees double (`experiments.spar`)
 
@@ -23959,7 +23960,7 @@ allowed 0.5 %; `huygens`, the rhomb's ray, 6.241° against Huygens' "about 6 deg
 point by bisection), exact; `pair`, two crystals 45° apart, four images of a quarter against Huygens' four and Malus's
 law, exact.
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## The glass that vanishes in oil (`experiments.cloak`)
 
@@ -24079,7 +24080,7 @@ air, the index ratio in a liquid), the rod in water 26.59 mm against `EFL = nD/(
 451.0 nm, exact; `vanish`, the rod in its own liquid of 1.47134, seen over 0 % of its width against "neither
 reflection nor refraction", exact.
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## The one comes first most often (`experiments.benford`)
 
@@ -24191,7 +24192,7 @@ Hill's 5/9, 0.04 % off, allowed a thousandth; `two_breaks` (derived), a stick br
 exact; `limit`, the bisection's 15.5073 against Wikipedia's (Fisher and Yates') 15.51 at eight
 degrees and 5 %, allowed half a hundredth.
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## When to take it? (`experiments.secretary`)
 
@@ -24301,7 +24302,7 @@ off, allowed a thousandth (the sum's step `1/n`); `two_best`, one of the best tw
 exercise 3's (a) plus (b) in fractions for every pair, the best `r` = 35, `s` = 67, exact; `rounds`, a thousand rounds
 from 1960 with 37 looked at, 0.372 against 0.371043, 0.26 % off, allowed three standard errors (12.4 %).
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## The echo that chirps (`experiments.stairs`)
 
@@ -24403,7 +24404,7 @@ Huygens' 45.9 cm seen level, 373.6 Hz, against Bilsen's recorded 2.704 ms (369.8
 340 m/s against the page's 343, 0.9 %); `far_field` (derived), the page's stairs from 50 m, the top pair's 524.84 Hz
 against the projected step, 7·10⁻⁷ off, allowed 3·10⁻⁵ (`(L/r)²`, here 2·10⁻⁵).
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## The rubber band that warms up (`experiments.rubber`)
 
@@ -24517,7 +24518,7 @@ allowed 1 %; `newton` (derived: the stretched surface), a minute after the stret
 Cardano's root, exact (Nagdi's "elongate it at least 50% ... it retracts and lifts the weight", Gough's "shorter with
 heat"); `modulus`, the rubber's G at 25 °C, 0.428 against Wood and Martin's 0.422 MPa, 1.6 % off, allowed 10 %.
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## The table that stops wobbling (`experiments.table`)
 
@@ -24625,7 +24626,7 @@ plane); `centred`, the top's largest tilt on a hump of 10° right under the midd
 of the unit circle"); `steepest`, the page's steepest ground, 35.26°, against the cube's edge, `asin(1/√3)` (their
 abstract and tripod, Martin's eq. 6, Devlin's 35 degrees), exact.
 
-**Joins the experiment of the week** on `TWELFTH_SERIES`, with the twelfth series.
+**Joins the experiment of the day** on `TWELFTH_SERIES`, with the twelfth series.
 
 ## The lynx and the hare (`experiments.predator`)
 
@@ -24722,7 +24723,7 @@ the balance, 9.27 years against `2π/√(αγ)` (Wikipedia, Lotka), 8·10⁻⁶ 
 four printed digits, `ode45` at its default setting); `food`, the lynxes after 200 years with food for 100 thousand
 against German Wikipedia's `N₂*` with `α₂ = 0`, 13.24 thousand, 2.6·10⁻⁸ off, allowed 10⁻⁶.
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## How a flu spreads (`experiments.epidemic`)
 
@@ -24846,7 +24847,7 @@ rate, `ln 2/A`, 0.5665, 0.1 % off (the first boy's own infections thin the susce
 mean miss, 17.2 of 298); `textbook`, 744 ever ill against Li's "close to 730" of the textbooks'
 fits, 1.9 % off, allowed 3 %.
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## The compost heap that heats itself (`experiments.compost`)
 
@@ -24984,7 +24985,7 @@ core on day 3, 59.18 °C, against the equations stepped by hand every six minute
 allowed 10⁻⁷; `balance` (derived), the 942 MJ set free against what the hand's run lost through the
 dome, the core still holds and the rim gave, 5·10⁻¹¹ off, allowed 10⁻⁹.
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## The spark in the nerve (`experiments.nerve`)
 
@@ -25110,7 +25111,7 @@ Kalu's 5.6 per µm, 56, 18 % fast, allowed a quarter (the squid's membrane in a 
 perfect insulator); `pain`, the 1 µm fibre's 0.853 m/s against the C fibres' 0.5 to 2.0 m/s (English
 Wikipedia), 32 % under the range's middle, the whole range allowed (60 %).
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## The pulse in the artery (`experiments.heart`)
 
@@ -25225,7 +25226,7 @@ flowing after the valve has closed against German Wikipedia's "etwa 35 ml", 24 %
 "rund", and the model's even half sine); `sv_pp`, SV/PP over C, 1.54 against Westerhof et al.'s most, 1.6,
 3.7 % under, allowed 10 %.
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## Ants find the shorter way (`experiments.ants`)
 
@@ -25352,7 +25353,7 @@ branches, no run settled against Perna et al.'s "only possible if ... a > 1", al
 (derived), the first ant offered the late short branch, 3.09·10⁻⁵ against `k²/(k² + (k + M)²)` with the 3576
 marks counted by hand, exact.
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## Why the elephant has thick legs (`experiments.scaling`)
 
@@ -25465,7 +25466,7 @@ Kleiber's 26 groups, 0.75592 against his printed 0.756, 0.011 % off, allowed hal
 0.066 %; `upright`, the upright load from 0.04 to 300 kg rising 1.222 times against Biewener's "fairly
 constant", 22 % off, allowed the 31 % his smallest bone area, `W^0.72`, would give.
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## How the zebra gets its stripes (`experiments.zebra`)
 
@@ -25582,7 +25583,7 @@ cheetah's chemical wave-length 5.9671 cells against Turing's (6.8) searched by h
 two nearest whole numbers, Turing's rule); `tail` (derived), the widest strip that only rings grow on,
 1.785 cells, against Woolley et al.'s (16) and (20) for cells, exact.
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## Why the earth does not freeze (`experiments.greenhouse`)
 
@@ -25699,7 +25700,7 @@ IPCC's 159 W/m², 4.2 % off, allowed a twentieth (one temperature for the whole 
 mean of many); `course` (derived), the page's earth 2 years after the CO₂ doubled, 288.77 K, against the
 closed solution of `C·dT/dt = b·(T∞⁴ − T⁴)` solved by halving, 5·10⁻¹² off, allowed 10⁻⁹.
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## Ebb and flow (`experiments.tides`)
 
@@ -25816,7 +25817,7 @@ page's curve, 12.42060120 h against the M₂ tide's 12.4206012 h ("Theory of tid
 `fortnight`, half the synodic month, 14.76529443 days against the MSf tide's 14.765294442, 7·10⁻¹⁰ off, allowed
 10⁻⁸.
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## Why winter is cold (`experiments.seasons`)
 
@@ -25937,7 +25938,7 @@ without sunrise at 69°, 41 against "Polar night"'s "about December 1 to January
 1.7·10⁻⁴ off, allowed 5·10⁻⁴; `half_years`, the summer half of the year less the winter half, 7.561 days against
 "Season"'s 7.56, 1.5·10⁻⁴ off, allowed 10⁻³. None derived.
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## Where did the earth shake? (`experiments.quake`)
 
@@ -26046,7 +26047,7 @@ Wood–Anderson at 2080 times against Richter's 1 µm, 0.2 % off, allowed 1.16 %
 surface 40 km west and 30 km north of the middle, found at 40 km west, exact; `depth` (derived), a quake 30 km
 deep, 60 km east and 30 km south, found 30 km deep, exact.
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## The phases of the moon (`experiments.phases`)
 
@@ -26167,7 +26168,7 @@ sun's limit 16.60° against German Wikipedia's 16.6° (NASA's "about 17°"), all
 hours before a full moon 5° from the descending node, 7 eclipses against "Lunar phase"'s "between four and seven",
 exact.
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## Why it is colder on the mountain (`experiments.mountain`)
 
@@ -26272,7 +26273,7 @@ off, allowed 2 %; `pressure`, the standard atmosphere at the Säntis's 2501 m, 7
 `alps`, the standard's 12.64 K between Zürich-Fluntern and the Säntis against the WMO's 10.5 K, 20.4 % off,
 allowed a quarter (the standard's 6.5 K/km lies 12 to 20 % over Rolland's Alpine 5.4 to 5.8).
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## Who sorts faster? (`experiments.sorting`)
 
@@ -26377,7 +26378,7 @@ and its table's 45.689, exact; `quick_mean`, quicksort's mean for twenty, 71.105
 recurrence in fractions, exact; `twenty`, the fewest for twenty, 62 against "Comparison sort"'s table and 20!'s bit
 length, exact; `million`, the fewest for a million, 18,488,885 against the same table, exact.
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## The tower of Hanoi (`experiments.hanoi`)
 
@@ -26466,7 +26467,7 @@ exact; `brahma`, sixty-four at a move a second, 584.5 billion Julian years again
 count, exact; `anywhere` (derived), the scrambled tower's moves left, 13, against a breadth-first search over all 243
 positions, exact.
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## The Game of Life (`experiments.conway`)
 
@@ -26570,7 +26571,7 @@ settled from 173 against Gardner, exact; `pulsar`, the pulsar from 32 against Ga
 against English Wikipedia, exact; `soup`, the page's soup on its torus, 0.028699 against Cornu & Hilhorst's 0.02872,
 0.07 % off, allowed a half (one soup: twenty spread by 17 %).
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## An error that gives itself away (`experiments.hamming`)
 
@@ -26675,7 +26676,7 @@ none mended against Hamming §4, exact; `block_error`, a block wrong at 10 %, 0.
 `seven_percent`, the message's bits wrong at 10 %, 6.69 % against MacKay's "about 7%", read as 6.5 to 7.5 %,
 deviation 4.5 % of an allowed 7.1 %.
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## How much is in a message? (`experiments.entropy`)
 
@@ -26766,7 +26767,7 @@ a huffman tree", 135 bits against Wikipedia, exact; `german`, the entropy of the
 Wikipedia, to every digit printed; `english`, MacKay's Huffman code, 4.145 against his 4.15, two decimals; and
 `three_tosses`, the coin of 0.9, 1.598 bits for three tosses against his exercise 5.21, exact.
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## A secret agreed in public (`experiments.keys`)
 
@@ -26848,7 +26849,7 @@ Wikipedia, exact; `eighteen`, the 18th power in 5 steps against Diffie and Hellm
 Wikipedia's table, exact; `leaps`, `11ˣ mod 29 = 3`, x = 17 against German Wikipedia, exact; `two_hundred`, the power
 of ten of the steps at 200 digits, 30.10 against the paper's 30, within its rounding.
 
-**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+**Joins the experiment of the day** on `FOURTEENTH_SERIES`, with the fourteenth series.
 
 ## Reckoning with switches (`experiments.adder`)
 
@@ -26915,7 +26916,7 @@ exact; `sixty_five`, 32 places' 65 delays against Wikipedia, stepped and not tak
 `minus_one`, 1111 + 0011 read as −1 + 3 = 2 against Wikipedia, exact; `average`, 4.619 for 40 places against the
 report's 4.62, within its rounding.
 
-**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+**Joins the experiment of the day** on `FOURTEENTH_SERIES`, with the fourteenth series.
 
 ## The machine of four rules (`experiments.turing`)
 
@@ -26984,7 +26985,7 @@ machines; `three`, 21, and `four`, 107, run; `five`, 47,176,870 as the sum of th
 15 steps between the 16 configurations Wikipedia lists for two strokes; `count`, 16,679,880,978,201 machines of five
 cards.
 
-**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+**Joins the experiment of the day** on `FOURTEENTH_SERIES`, with the fourteenth series.
 
 ## All the lights on (`experiments.lights`)
 
@@ -27075,7 +27076,7 @@ Sitaraman's lemma, exact; `ring_six` (derived), 16 of 64 against Sitaraman's pat
 `2^(|V| − δ)`, exact; `nine`, 256 ways from all on to all off on 9 × 9 against the table's 8 and OEIS A075462, exact;
 `fifteen`, 5 × 5 all on to all off in 15 against OEIS A075464 and Jaap's Puzzle Page, exact.
 
-**Joins the experiment of the week** on `THIRTEENTH_SERIES`, with the thirteenth series.
+**Joins the experiment of the day** on `THIRTEENTH_SERIES`, with the thirteenth series.
 
 ## Growth with a limit (`experiments.yeast`)
 
@@ -27157,7 +27158,7 @@ Wikipedia's `K·r/4`, exact; `settles` (derived), 552.6 with a harvest of 50 aga
 quadratic solved by hand; `emptied` (derived), hour 44.2 with a harvest of 100 against
 `∫dN/(H − growth)` by Simpson's rule, allowed 10⁻⁹.
 
-**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+**Joins the experiment of the day** on `FOURTEENTH_SERIES`, with the fourteenth series.
 
 ## Chance in heredity (`experiments.drift`)
 
@@ -27239,7 +27240,7 @@ Wikipedia's rule, exact; `newcomer`, 196.7 generations for one copy of 100 again
 1.6 % off, allowed 2 %; `half`, 42.7 generations from one half with 16 flies against the
 diffusion formula's 44.4, 3.7 % off, allowed 5 %.
 
-**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+**Joins the experiment of the day** on `FOURTEENTH_SERIES`, with the fourteenth series.
 
 ## How big is the earth? (`experiments.eratosthenes`)
 
@@ -27317,7 +27318,7 @@ two cases' "Set it up"; the preview. `simulate.test.ts` (3 tests).
 ("Great-circle distance") with its coordinates, 843,278 m; `disc` (derived), Cleomedes' 7.2° on a flat earth,
 6315.7 km; `meridian`, the whole meridian, 40,007.863 km ("Earth's circumference").
 
-**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+**Joins the experiment of the day** on `FOURTEENTH_SERIES`, with the fourteenth series.
 
 ## The surfer who throws dice (`experiments.surfer`)
 
@@ -27389,7 +27390,7 @@ figure 3; `farm` (derived), F's 41.68 % on the ring with six farm pages against 
 error's factor from round 59 to 60, 0.85, after Haveliwala and Kamvar; `run`, 38.49 % of 100,000 clicks on B against
 38.44 %, allowed one per cent of it, some three times the scatter.
 
-**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+**Joins the experiment of the day** on `FOURTEENTH_SERIES`, with the fourteenth series.
 
 ## How far is a star? (`experiments.parallax`)
 
@@ -27457,7 +27458,7 @@ Star"); `ellipse` (derived), 61 Cygni's short axis, 0.450″; `reach` (derived),
 light-years; `tycho` (derived), 700 Saturn distances, 0.106 light-years against the page's 0.108, allowed 5 % for the
 round 700.
 
-**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+**Joins the experiment of the day** on `FOURTEENTH_SERIES`, with the fourteenth series.
 
 ## The shortest round trip (`experiments.salesman`)
 
@@ -27533,7 +27534,7 @@ and a half times the scatter of our average; `steps`, 56,320 additions for twelv
 the Held–Karp algorithm; `mean` (derived), 1077 km as the average of all 2520 trips through eight towns, by each leg's
 share `2/(n − 1)`; `ring` (derived), 621 km round twelve pins on a circle, from the shortest trip not crossing itself.
 
-**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+**Joins the experiment of the day** on `FOURTEENTH_SERIES`, with the fourteenth series.
 
 ## The wave nobody notices at sea (`experiments.tsunami`)
 
@@ -27595,7 +27596,7 @@ JetStream); `green`, 1.989 m against 2, and `edge`, 1.6 m (both George, Ketcheso
 the dispersion relation; `current` (derived), 1.30 m/s against 1.32, allowed 2 %; `hilo` (derived), 14.98 hours against
 14.8, allowed 3.5 % for a sea not equally deep.
 
-**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+**Joins the experiment of the day** on `FOURTEENTH_SERIES`, with the fourteenth series.
 
 ## The glacier flows (`experiments.glacier`)
 
@@ -27729,7 +27730,7 @@ against the page's 88.005 % at 1454 florets, allowed 10⁻⁴; `spokes` (derived
 at 137.3°, 57.727 %; `found`, 137.47° against 137.4505°, 0.014 % off, allowed 0.17 % for the sway
 that is left.
 
-**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+**Joins the experiment of the day** on `FOURTEENTH_SERIES`, with the fourteenth series.
 
 ## How blood loads and unloads oxygen (`experiments.oxygen`)
 
@@ -27796,7 +27797,7 @@ by the standard curve against 75.05, allowed 0.73 % (Severinghaus' ±0.0055); `m
 Böning's coefficient against 33.8, allowed 2 %, as far as the two published slopes lie apart;
 `best` (derived), `201·tanh(n/4·ln(p_L/p_G))` = 114.3 ml, exact.
 
-**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+**Joins the experiment of the day** on `FOURTEENTH_SERIES`, with the fourteenth series.
 
 ## A machine that learns from its mistakes (`experiments.perceptron`)
 
@@ -27862,7 +27863,7 @@ by the count of linear dichotomies `2·Σ C(n − 1, k)`; `layers`, "either or" 
 "Perzeptron"); `pair` (derived), two mistakes where Novikoff's limit is two; `push` (derived), 2.64 as the first dot's
 length squared.
 
-**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+**Joins the experiment of the day** on `FOURTEENTH_SERIES`, with the fourteenth series.
 
 ## Why mountains have roots (`experiments.iceberg`)
 
@@ -28107,7 +28108,7 @@ with Kepler and with the camera of 1999; 51 Pegasi b; a planet changed by hand; 
 mass to two figures); `middle` (derived), 104.2 millionths; `signal` (derived), 4.46 against 4.43 (Wikipedia's 29
 millionths in 6.5 hours, Tenenbaum et al. 2012).
 
-**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+**Joins the experiment of the day** on `FOURTEENTH_SERIES`, with the fourteenth series.
 
 ## Why one gets tired (`experiments.sleep`)
 
@@ -28173,7 +28174,7 @@ the site, 1.4 % off, allowed 6 %; `engineers`, 3.61 h less after a night shift a
 Torsvall's 3.3, 9.3 % off, allowed 15 %; `clockless` (derived), 22.53 h against two
 logarithms; `usual` (derived), 8.06 h against the night solved from its two ends.
 
-**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+**Joins the experiment of the day** on `FOURTEENTH_SERIES`, with the fourteenth series.
 
 ## When an eye sees sharply (`experiments.eye`)
 
@@ -28240,7 +28241,7 @@ about 11 cm (Duane) against 10.5, allowed half a centimetre; `glasses`, −8.84 
 against −8.85, the source having cut off, not rounded; `blur`, 6 minutes of arc against 5.8,
 allowed half a minute; `lens`, 9.75 mm at 3 dioptres against 9.52, allowed the standard error of 22 people, 0.25.
 
-**Joins the experiment of the week** on `FOURTEENTH_SERIES`, with the fourteenth series.
+**Joins the experiment of the day** on `FOURTEENTH_SERIES`, with the fourteenth series.
 
 ## How fast does rain fall? (`experiments.raindrop`)
 
@@ -28472,7 +28473,7 @@ seconds, within 2 %, three times the count's own scatter; `scarce`, derived: the
 pieces against the law, within 0.3 %; `middle`, the middle reading of the middle jar of 1913, 69.0 % after 125 minutes,
 computed 126.0, within the 7 % by which the authors' constant scatters.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## The sieve of primes (`experiments.primes`)
 
@@ -28526,7 +28527,7 @@ rounds; `thousand`, 168 after eleven; `twins`, 35 pairs; `integral`, `li(1000)` 
 within the half its rounding leaves; `euclid`, 59, the smaller factor of 30,031; `mullin`, 6,221,671, the eighth term of
 the Euclid–Mullin sequence.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## From one to billions (`experiments.copies`)
 
@@ -28594,7 +28595,7 @@ rounding; `tenfold`, 3.32 rounds against the 3.33 printed, within 0.3 %; `dilute
 strongest solution, 17.23 rounds computed and 17.20 measured, within 1.2 %; `spent`, 299 ng after 45 rounds, 3.31·10¹²
 copies measured against 3.61·10¹² computed, 9 % apart, 20 % allowed, as the authors' own six runs span 82 to 114 %.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## Four colours are enough (`experiments.fourcolours`)
 
@@ -28658,7 +28659,7 @@ polynomial; `twelve`, 240 ways (OEIS A218514); `bern`, eleven neighbours. Derive
 countries can have; `schwyz`, four colours from the odd ring; `peeled`, four colours, one more than the three painted
 neighbours.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## Mendel's peas (`experiments.peas`)
 
@@ -28721,7 +28722,7 @@ views and twelve legends, the harvest, the riddle, looking inside, the backcross
 1.3 % apart, 6 % allowed; `back`, 102 counted against 104, 2.0 % apart, 14 % allowed, each twice what chance alone
 scatters; `ten`, Fisher's 0.0563, to the digits he prints.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## The wind that goes round (`experiments.lows`)
 
@@ -28773,7 +28774,7 @@ Meteorology*): `swing`, 17.45 h at `f` = 10⁻⁴ 1/s; `straight`, 18.9 m/s for 
 along straight lines, 500 km out; `drag`, 31.4° on a day with thermals; `nearest`, derived, 387.7 km, allowed 0.1 %;
 `equator`, derived, 41.2 m/s at 50 km, allowed 0.1 %.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## Why one always waits (`experiments.queue`)
 
@@ -28825,7 +28826,7 @@ Erlang's 0.100 of 1909, so 90 % wait; `together`, 4.26 minutes at two tills with
 tills of 95 %; `even`, 0.6667 waiting at two thirds with equal services; `morning`, 7.65 people after 200 services from
 Abate and Whitt's table.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## The moth that turned black (`experiments.moth`)
 
@@ -28893,7 +28894,7 @@ allowed; `floor`, 9 % (derived); `half`, 54.2 % against 460 of 860 in 1985, 1.3 
 against 25.8 % of 933 in 1991, 8.5 % apart, 11 % allowed, the last two twice what chance alone scatters. These two
 counts are among those the model was fitted to, or of the same place and years, and the page says so.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## The jam out of nothing (`experiments.jam`)
 
@@ -28955,7 +28956,7 @@ second (the engine's run: 532, 0.9 % off, allowed 2 %); `stop`, 27 km/h backward
 real ring against 18.9 at 30 % dawdling, 5.5 % off, allowed 10 %; that share is the page's choice, and the page says
 so.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## Why a geyser takes breaks (`experiments.geyser`)
 
@@ -29067,7 +29068,7 @@ to the engine.
 11 · 8 + 1 · 4 = 92; `four`, 17 boards for four queens (OEIS A319283); `nodes`, 2057 boards (A319235); `first`, 876
 tests to the first solution (Wirth). Derived: `tests`, 8 · (2057 − 92) = 15,720, whose result alone the source has.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## The flock without a leader (`experiments.flock`)
 
@@ -29126,7 +29127,7 @@ figure of 1995, 0.91 (0.939, 5 %) and 0.69 (0.772, 11.9 % off, allowed 15 %; the
 `seen`, derived, 12.5 others within sight at a spacing of 0.5 (13.0, 5 %); `apart`, the same flight at spacing 2 as at
 0.5 with the seven nearest, exact.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## The dance that shows the way (`experiments.waggle`)
 
@@ -29191,7 +29192,7 @@ up", the preview. `simulate.test.ts` (4 tests) holds the port to the engine.
 of 8.6 % allowed, a test of the fit and no forecast; `far`, 4.08 s against "about 4 seconds" at 4500 m, 12.5 % allowed;
 `noon`, 33.2° in an hour against 33.8° for the moment of noon (derived), 3 % allowed; `aside`, 202 m (derived), exact.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## A million in twenty questions (`experiments.halving`)
 
@@ -29248,7 +29249,7 @@ Knuth's mean of a search that ends in a gap; `one`, 500,000.5; `lie`, 25. Derive
 answer against the count's 24.81, 2 % allowed; `dodge`, 30 questions against the page that dodges, a thousand million
 numbers, played to the end.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## The shadow of the earth's core (`experiments.core`)
 
@@ -29365,7 +29366,7 @@ taken in steps, the limit against its neighbours, the refusals; `simulate/cases/
 0.99 bar; `predawn` 0.0981 against 0.096 ± 0.007 bar a metre; `foot` 62.0 against 59.8 µm; `noon` 11.7 against 11.0 bar
 at 45 m, where nothing was fitted; `limit` 116.0 against 116.22 m, no forecast.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## Nine metres down, summer comes in January (`experiments.cellar`)
 
@@ -29428,7 +29429,7 @@ against 177.5, allowed 2 %; `year_reach`, 14.6 m for a hundredth of the year aga
 `day_reach`, 0.76 m for the day against 0.80, allowed 5 %, the digest rounds; `frost`, 2.27 m under the air of Davos,
 **derived** from the wave.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## Seven bridges, one walk (`experiments.bridges`)
 
@@ -29487,7 +29488,7 @@ engine.
 `fifteen`, 16 (§15); `house`, 64 − 8 − 4 − 8 = 44 (Sillke). Derived: `star`, 264 · 10 = 2640 (A135388); `today`, 12;
 `round`, 7 + 4/2 = 9 crossings.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## Seeing with the ears (`experiments.bat`)
 
@@ -29603,7 +29604,7 @@ does not say the number exists.
 **Its checks** (six, `domain/checks/barcode.py`; read on 2026-12-23). Sourced: `pen`, 89; `swap`, 10; `missed`, 10/90 =
 11.11 %; `isbn`, 132 = 12 · 11; `iban`, remainder 1. Derived: `ahv`, 130 − 123 = 7.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## The island drifts away (`experiments.hawaii`)
 
@@ -29816,7 +29817,7 @@ shares, bits and errors are equal, not close.
 **Its checks** (six, `domain/checks/pixels.py`; read on 2026-12-23). Sourced: `mean`, −415.375; `error`, 312/64 = 4.875;
 `step`, 8. Derived: `bits`, 34; `squares`, 200,537 on both sides; `edge`, tan(π/16) = 19.9 %.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## The text nobody wrote (`experiments.babble`)
 
@@ -29877,7 +29878,7 @@ only, quoted, not computed.
 **Its checks** (six, `domain/checks/babble.py`; read on 2026-12-23). Sourced: `even`, 4.76 bits; `letters`, 4.03;
 `pairs`, 3.32; `e`, 12 %. Derived: `abra`, 0.80 bits; `fork`, a sixth of a bit.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## There are no half seats (`experiments.seats`)
 
@@ -29941,7 +29942,7 @@ against the act's way after Hagenbach-Bischoff, the cantons against the ordinanc
 `bias`, ½ · (½ + ⅓ + ¼) = 0.542 seats, which 2000 random elections meet within 4 % (8 % allowed; their mean scatters by
 1.8 %).
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## Who goes with whom (`experiments.matching`)
 
@@ -30000,7 +30001,7 @@ engine.
 picture); `ten`, 10 rounds; `slowest`, 21 questions (Wayne's slide). Derived: `four`, 3 + 2 + 2 + 2 = 9 questions, from the
 places the paper circles.
 
-**Joins the experiment of the week** on `FIFTEENTH_SERIES`, with the fifteenth series.
+**Joins the experiment of the day** on `FIFTEENTH_SERIES`, with the fifteenth series.
 
 ## The drop that turns it all (`experiments.titration`)
 
@@ -30062,7 +30063,7 @@ the equal amounts, 3.70 and 10.30, by OpenStax's formulas for each stretch; `vin
 `half`, the pH equal to pKa; `thin`, derived: the leap a hundred times thinner, 8.00, by the quadratic with water's own
 ions; `pink`, derived: 74 % of the dye pink at drop 501, by its two steps.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## Light gives the element away (`experiments.balmer`)
 
@@ -30128,7 +30129,7 @@ the site's own way to the screen, close to the eye's and not exact.
 `sun_sodium`, 2 lines, counted in two tables. Derived: `coarse`, 4 + 1 = 5 lines, from the distances of the three yellow
 ones.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## The shot that came back (`experiments.goldfoil`)
 
@@ -30207,7 +30208,7 @@ against the 3988 counted, 25 % off, allowed 30 %; `screen`, their small screen a
 against 3.7·10⁻⁷, 15 % off, allowed 40 % (their 20 % on the charge, squared); `ball` (derived),
 the largest ball that throws back, 44.32 fm, from Rutherford's energy of a charged ball.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## Current from lemons (`experiments.voltaic`)
 
@@ -30332,7 +30333,7 @@ page and the port.
 line, 3.03 V, 1.5 % off within 2 % for values read off his curves; `current`, derived: the weak lamp's 70.5 pA with the
 assumed yield; `wave_wait`, derived: 6889 s by the lecture's way.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## Through the wall (`experiments.tunnel`)
 
@@ -30494,7 +30495,7 @@ model 51.5; `thrice`, derived: the table read three times in a row, 84.95; `stop
 78.2 °C; `above`, a vapour of 97.90 over 98.07; `alike`, derived: benzene and toluene boiled six times by Fenske's
 equation, 96.34.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## The pattern behind the crystal (`experiments.bragg`)
 
@@ -30609,7 +30610,7 @@ gas's way; the preview. `simulate.test.ts` (4 tests) holds the port to the engin
 at 700 K and 1 atm from NIST-JANAF, within 8 %; `heat`, 52.6 kJ a mole from the same table, within 2 %; `flow`, about
 25 % after 0.36 s at 475 °C and 300 atm (Ernst), within 10 %.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## Water taken apart into two gases (`experiments.electrolysis`)
 
@@ -30670,7 +30671,7 @@ to rounding; `grains`, 142 to 72 in 1800, within 2.1 % (a grain on each reading)
 1.229 V, within 0.05 %; `whole`, 39.4 kWh/kg at 1.48 V, within 0.5 %; `industry`, 51 kWh/kg at 1.9 V, within 2.5 %;
 `share`, 77.9 % at 1.9 V, within 0.1 %.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## The colour comes from the size (`experiments.quantumdot`)
 
@@ -30738,7 +30739,7 @@ for the page and the port.
 microscope and the reading; `electron_level`, derived: 2.39 eV for the electron alone at 2.2 nm; `box_sum`, derived: the
 whole box at 5 nm, 2.24 eV, where 2.04 are measured; `atoms`, derived: 2393 in a grain of 5 nm.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## Two coins that made no agreement (`experiments.entangled`)
 
@@ -30863,7 +30864,7 @@ equation; `faraday`, his 6 parts of carbon to 22 of carbonic acid; `gain`, deriv
 caught; `heat`, Hamins' 77 ± 9 W; `stearin`, derived: its heat from the oxygen against its measured heat of combustion
 less the vapour's; `beaker`, the tealight's 13 s under 400 mL against 14.1, 20 % allowed.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## The black pen is many-coloured (`experiments.chromatography`)
 
@@ -30930,7 +30931,7 @@ words. `chromatography-page.test.tsx` (7 tests) and `simulate.test.ts` (4 tests)
 allowed; `neighbours`, a resolution of 1.48; `four_times`, twice the resolution at four times the way; `overlap`,
 LibreTexts' 0.13 % at 1.5 against 0.135, 5 % allowed.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## Up or down, never between (`experiments.spin`)
 
@@ -31045,7 +31046,7 @@ the page and the port.
 nature; `gram`, 3.2 g of ice to a gram at −6 °F (the winter services' chart); `store`, 233 J/g for all the ice at −21.1 °C
 (Oró et al.); `closed`, derived: 14.45 g melted in the closed glass, by the balance of heat.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## Cold slows the glow (`experiments.glowstick`)
 
@@ -31106,7 +31107,7 @@ twelve legends; level, the cold one ahead, burnt out, dark; two alike; two "Set 
 as long at 14 and twice as bright at 34 as at 24 °C, within 12 %; `milk`, 404 hours at 4 °C for 53 at 25 °C, within 2 %;
 `school`, a class's mean of 58.6 kJ/mol, within 5 %.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## Balls that order themselves (`experiments.packing`)
 
@@ -31168,7 +31169,7 @@ after five sudden stops and five slow fades.
 `squares`, derived, π/4, within 0.2 %; `gap`, derived, six balls that miss one; `space`, π/(3√2); `copper`, NIST's 8.96
 g/cm³ from the cube's side, within 0.5 %; `alone`, derived, a lone ball at strength 0.5 as high on average, within 5 %.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## The eavesdropper who gives herself away (`experiments.photonkey`)
 
@@ -31287,7 +31288,7 @@ photons, by halving (derived); `clamped`, 11.11 atoms against the threshold's 11
 box's 52.8 photons a lifetime against 55.2, 4.3 % off within 10 % (derived); `lamp`, 0.000298 photons; `tube`, 634
 million against 638, 0.5 % off within 1 % (derived).
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## The egg that grows in water (`experiments.osmosis`)
 
@@ -31351,7 +31352,7 @@ per cent sugar solution's 2/3 atm, 3.6 % off; `saline`, 308 mmol of particles; `
 burst, 3.9 % above the middle of that group; `sea`, 27 atm, 6.7 % off, to show where the law ends; `halfday`, derived:
 the egg after twelve hours, 94.7 g, the square of its water half way.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## Paper, sheet metal or lead? (`experiments.shielding`)
 
@@ -31474,7 +31475,7 @@ leaves out; `finland`, 180 Bq/m³; `basement`, a cellar in Kazakhstan with a fan
 its inflow estimated by the authors from the same readings; `half_life`, LNHB's 3.8232 days; `month` and `chain`,
 derived with Bateman's formula, radium-226 standing in for the inflow.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## How soap carries grease into water (`experiments.soap`)
 
@@ -31536,7 +31537,7 @@ was not laid through, 16.3 against 16.0 (13 % allowed: the list's other method h
 `singles`, the mass action by hand at 50 mmol/L, 9.08; `ball`, 56 against about 62 (12 %); `grease`, 0.77 g/L of oil in
 3 % of SDS against 0.67 (25 %); `price`, derived: 35.7 g of SDS a gram of oil.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## The chain reaction on a leash (`experiments.reactor`)
 
@@ -31598,7 +31599,7 @@ off within 0.5 %; `period`, 14 s against 15.2, 8.7 % off within 10 %, since the 
 1.444 times; `delay`, 12.96 s from the handbook's table against 13.04, 0.6 % off within 1 %; `shutdown`, 80 s against
 81.6, 1.9 % off within 3 %; `brake`, 1.200 against 1.182 after 40 s, 1.5 % off within 2 % (derived).
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## A thread out of a beaker (`experiments.polymer`)
 
@@ -31656,7 +31657,7 @@ Flory's and Stockmayer's formulas over many draws; the refusals. `polymer-page.t
 199; `alone`, a tenth of the chains; `ten_thousand`, 98.87 % (derived); `net`, 1/√2; `edge`, the NASA report's measured
 border, where only the last red hand brings the net.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## Caesar's last breath (`experiments.breath`)
 
@@ -31758,7 +31759,7 @@ binding energies; the drop against the curve; the refusals. `binding-page.test.t
 `carbon`, 7.2747 against 7.274; `nickel`, 8.79456 against 8.7945; `drop`, 8.76085 for iron-56 by the formula; `uranium`,
 201.24 against the mean of 202.79, 0.77 % off within 5 %; `sun`, 4.2592 against 4.26 billion kg a second.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## Why the bottle fizzes (`experiments.soda`)
 
@@ -31817,7 +31818,7 @@ their words. `soda-page.test.tsx` (7 tests) and `simulate.test.ts` (3 tests) for
 5 °C, 1.5 % off; `table`, the bottlers' 3.72 atm, 1.4 % off; `germ`, the smallest hollow, 0.5 µm; `candy`, the mint's
 limit of 3.2 g/L, 4.7 % off; `half`, derived: the half-empty bottle's 2.86 bar.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## An atom afloat (`experiments.iontrap`)
 
@@ -31882,7 +31883,7 @@ DLMF's series for `b₁(q)`; `swing`, 4.9366 MHz from DLMF's continued fraction;
 (derived), 110.74 eV; `pair`, 5 µm in Innsbruck's string (Häffner and others 2008) against 4.96,
 allowed 10 %; `still` (derived), 36.17 ns.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## Where is the electron? (`experiments.orbitals`)
 
@@ -31994,7 +31995,7 @@ water at 25 °C under 1 %, 166 mg and pH 7.29; `cube`, derived: 268 mg by the cu
 balance; `growth`, derived: 0.27 mm a year by Dreybrodt and Romanov's formula from two amounts by hand; `year`, derived:
 91 g from a litre a day.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## The thin shield (`experiments.ozone`)
 
@@ -32192,7 +32193,7 @@ jerk at the start, that nobody pulls down harder than he weighs.
 `six_hundred`, 444.8 N; `hook`, 1226 N; `plain`, 0.7477, all exact; `lifting`, 7.913 against the catalogue's 7.91 (its
 `K` fitted to that table); `lowering`, 12.84 against 12.80, the same `K` on the other table.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The one that is left (`experiments.resistance`)
 
@@ -32249,7 +32250,7 @@ refusals; `resistance-page.test.tsx` and `simulate.test.ts` for the page and the
 moments; `median`, 60 at fifteen mutations against the rule's 59.2; `above_five`, 18.3 dishes against the experiment's 29,
 40 % allowed, and the case says that the model is only roughly right there.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The link previews
 
@@ -33018,7 +33019,7 @@ views and ten legends, the lone pairs taken away, a formula, where the model is 
 `water`, 104.48°, which the push is chosen for, within 0.2 %; `ammonia`, 106.67°, within 0.5 %; `seesaw`, 87.81° in SF₄,
 within 1 %; `arrows`, derived, the bonds' sum 2·cos(θ/2), within 0.2 %.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## Oil, one molecule thin (`experiments.oilfilm`)
 
@@ -33076,7 +33077,7 @@ their words. `oilfilm-page.test.tsx` (8 tests) and `simulate.test.ts` (3 tests) 
 `cubes`, Bayreuth's 7.4·10²³; `shape`, derived: back to Avogadro's constant within 1.2 % (1.5 % allowed; not independent);
 `sixth`, derived: 1.77 for a tenth, exact.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## First red, then white, never green (`experiments.glow`)
 
@@ -33139,7 +33140,7 @@ his two measurements, no green on the screen at any temperature, the refusals. `
 Pringsheim's 2940 µm·K, 1.4 % off within 2 %; `lamp_colour`, illuminant A's x = 0.44758; `old_colour`, the old account's
 x = 0.2399; `efficacy`, 54.7 lm/W at 4000 K; `red_over_blue`, derived: 1217.8 at 1100 K.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## Same formula, another shape (`experiments.isomers`)
 
@@ -33195,7 +33196,7 @@ marked atoms on every skeleton, the refusals, the checks' words. `isomers-page.t
 build on the page; `isobutane`, the sum of the paths 9; `pairs`, six in 2,3-dimethylpentane; `neopentane`, NIST's 9.45 °C,
 within 5 %; `dimethylbutane`, NIST's 58.05 °C, within 1 %.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## Sugar turns the light (`experiments.sugarlight`)
 
@@ -33262,7 +33263,7 @@ to the engine.
 `grape`, 12.49° in green from Circular 44, within 1 %; `split`, −32.66 for 100 by the analysts' formula, within 6 %;
 `mixed`, 40 % of the turn at 70 to 30, exact.
 
-**Joins the experiment of the week** on `SIXTEENTH_SERIES`, with the sixteenth series.
+**Joins the experiment of the day** on `SIXTEENTH_SERIES`, with the sixteenth series.
 
 ## The ball in the tower (`experiments.damper`)
 
@@ -33313,7 +33314,7 @@ read**: Den Hartog's *Mechanical Vibrations* (no open text found); Puzyrov and A
 11.262 m; `pistons`, 0.134 in Habib and others' example against 0.1336 by the simple rule; `new_beat`, 7.0433 s from the
 zero of the source's denominator. Derived: `points`, 14.177 cm; `still`, the tower at rest and the ball at 100 cm.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Three gears in one hub (`experiments.planetary`)
 
@@ -33356,7 +33357,7 @@ and the teeth at every contact for all ways and seven sets of teeth, the refusal
 (Sheldon Brown), `super_wide` 1.384 of the SW (Wikipedia, within 0.1 %), `ring_held` 0.3 and
 `backwards` −24/56 (Wikipedia), `axle`, a third of the driver's torque on the axle (derived).
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Blood does not turn sour so easily (`experiments.buffer`)
 
@@ -33417,7 +33418,7 @@ breath, the refusals, the checks held to their words.
 `capacity_lungs`, 55.3, derived; `sprint`, the hydrogen ions measured after a sprint, 74 nmol/L, against the model's 98
 (33 % off, 40 % allowed). 74 is the paper's own mean of the ions; those of its mean pH would be 72.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The clock whose pendulums are all alike (`experiments.atomclock`)
 
@@ -33469,7 +33470,7 @@ defaults carry the start and the seed, the port (`simulate/atomclock.ts`) is hel
 (Ramsey's), within 2 %, the flashes' length; `chance`, 1.6·10⁻¹⁴ at a second (Guéna et al. 2012)
 against the scatter of the clock left to itself for 5000 pairs, within 20 %; `height`, 1.09·10⁻¹⁹ a millimetre (Bothwell et al. 2022), within 0.5 %.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Silence from two sounds (`experiments.silence`)
 
@@ -33524,7 +33525,7 @@ six checks. `silence-page.test.tsx` (7 tests) and `simulate.test.ts` (3 tests) h
 6.02 dB, both exact; `weak`, −20 dB, and `ears`, Wikipedia's 800 Hz doubled at the other ear, derived; `knock`, 1.124 by
 a sum over the pressure, derived; `patch`, 0.088 wavelengths at 300 Hz, within the 0.6 % its last digit leaves open.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The finger in the field (`experiments.touch`)
 
@@ -33591,7 +33592,7 @@ patent's layers in series, exact; `wire`, 0.751 pF against the middle of TB3064'
 `between` (derived), 23.42 mm for a finger at 23.5 mm; `ghosts`, four places from TB3064's two
 columns and two rows.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The differential (`experiments.differential`)
 
@@ -33654,7 +33655,7 @@ stands; `inner`, 32.4° on a radius of 5 m; `circle`, 11.7 m at full lock by Wik
 (derived), 9.42 m in a full circle; `seventy`, the source's 70 N·m on the icy wheel and so on the other; `locked`
 (derived), 25 %. All exact.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The heap gets no steeper (`experiments.sandpile`)
 
@@ -33703,7 +33704,7 @@ packing the sand; water that drains, dries or is too much. The density, 1600 kg/
 37.6°; `upright` (derived), 14.1 cm; `example`, 4 topplings, exact; `level`, 2.08 against 17/8, 2 % off, 3 % allowed;
 `mean`, 35.94, exact but for rounding.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Half a tennis court in the chest (`experiments.lung`)
 
@@ -33751,7 +33752,7 @@ over seven trees. Six equations, twelve with the checks'. The preview divides to
 exact; `speed`, 8.0 mm/s in the table's division 17, 3.0 % off, allowed half a unit of the source's one digit;
 `balls` (derived), 60.4 m²; `wide` (derived), 8.32 L; `spreading`, Pe 0.98 after 17 divisions.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Nothing but triangles (`experiments.truss`)
 
@@ -33813,7 +33814,7 @@ only sinks, a pulled rod's ends part and a pushed one's meet); idle rods; the re
 34.6 kN at a joint of equilateral triangles, upside down and so pushed; `pratt` and `howe` (derived), ±212.1 kN in the second
 diagonal by a cut; `chord` (derived), 150 kN from the bridge as one beam; `euler`, 258.4 kN; all exact.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## A finger lifts a car (`experiments.press`)
 
@@ -33865,7 +33866,7 @@ strokes and down again; 10 mL of air, a wider pump; two "Set it up"; a stroke dr
 0.2 % (the page's oil gives 0.16 %); `oil`, 0.45 % at 1000 psi, which holds the units only, since the modulus is made
 from it; `air`, 2.4317 mL (derived); `work`, 3405 J, within 0.05 %.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Five pins and one key (`experiments.lock`)
 
@@ -33922,7 +33923,7 @@ to fit and turned; a key against the rule; the master key and a mixture; another
 1024; `lock_a`, 32 (all Blaze); `six_pins`, 64 (Wikipedia, "Master keying"). Derived: `four_steps`, 10,483, and
 `ten_depths`, 79,666, the rule from Blaze and from the dealer's table, the count by trying every row. All exact.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The body that always gets up (`experiments.gomboc`)
 
@@ -33982,7 +33983,7 @@ to the low, and a weighted disc against its integral; the refusals; the checks. 
 (derived); `two`, two equilibria of the solid; `low`, 48.26 mm by Sloan's equation; `half_turn`, 2.73 mm against a sum over
 the volume (derived), within 0.1 %; `hollow`, 0.0368 against differences on his equation (derived), within 0.1 %.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The zinc that gives itself up (`experiments.rust`)
 
@@ -34042,7 +34043,7 @@ a can. The salt water's fits are used for rain and tap water too, an assumption.
 (derived); the iron beside zinc in sea water, 28 millionths, by one balance for the whole drop (derived, within 3 %); tin's
 ten times (derived); the width under rain against 2 mm (within 25 %, off by 18 %); 86.7 years in the open.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The lamp that takes all colours (`experiments.sodium`)
 
@@ -34103,7 +34104,7 @@ the camera, the twin, any single wavelength, the refusals, the checks. `sodium-p
 lines' mean; `no_colour`, derived: C* = 0 for the orange, 0.02 allowed; `twin_yellow`, derived: x = 0.5702; `red_by_day`,
 L* = 41.3 from the maker's #af363c, the page 40.9, within 3 %; `daylight`, x = 0.31272; `white_led`, x = 0.3756.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The echo out of the water (`experiments.mri`)
 
@@ -34164,7 +34165,7 @@ refusals; the checks' words. `mri-page.test.tsx` (8 tests) and `simulate.test.ts
 million; `echo`, 0.368; `half`, Hahn's half with 90° twice, 0.478; `contrast`, white matter 0.396. Derived: `fan`, 0.409
 after 10 ms, against 10,000 arrows summed.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The washboard in the gravel road (`experiments.washboard`)
 
@@ -34226,7 +34227,7 @@ five checks. `washboard-page.test.tsx` (6 tests) and `simulate.test.ts` (3 tests
 (0.70 m/s) and 900 g (1.37 m/s) read off the paper's Figure 10 (measured or from its model, it does not clearly say), 2.8 and 1.8 % off; `rate`, equation (10) by hand; `stepped`, the equation of motion stepped by
 Runge–Kutta, derived, 0.01 % off; `takeoff`, the height at which the path falls with `g`, derived.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Hot and cold on one plate (`experiments.microwave`)
 
@@ -34281,7 +34282,7 @@ its surroundings; cold places at rest for twelve ovens; the refusals; the six ch
 SciELO paper; `depth`, 37 % left at Püschner's depth; `bounce` (derived), the same field summed as waves running to and
 fro between the side walls, 0.4 % off because the page stops at 16 half waves.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## What carries a wing (`experiments.wing`)
 
@@ -34333,7 +34334,7 @@ its streamline; the momentum downwards; the shape; the wind tunnel; the loads; t
 `circulation`, 18.20 m²/s; `warrior`, 69.7 kg/m²; `tunnel`, 1.0707 measured against the model's 1.21, 20 % allowed. Derived:
 `pressure`, 1.2131, Bernoulli's pressure added up round the outline; `lead`, 10.96 cm at 2°, the dust's 10.93.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Six corners save wax (`experiments.honeycomb`)
 
@@ -34387,7 +34388,7 @@ room; the refusals; the checks. `honeycomb-page.test.tsx` (7 tests) and `simulat
 1.1398 m by his constant; `corner`, 120° by Plateau's law; `honey`, 0.656 kg (derived); `tip`, 109.47°; `bottom`, 20.41 mm²
 against three faces of a rhombic dodecahedron (derived).
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Four clocks in the sky (`experiments.gps`)
 
@@ -34439,7 +34440,7 @@ sky; `plane` (derived), D = 2.58; `space` (derived), D = 8/3, both from Wikipedi
 **Checked by** `tests/unit/test_experiment_gps.py` (the page's figures, bounds and checks), `gps-page.test.tsx`,
 `simulate.test.ts`.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Sharp and blurred (`experiments.camera`)
 
@@ -34492,7 +34493,7 @@ places where the disc is just the one allowed, the stops, the refusals, the chec
 Nasse; `hyperfocal`, 10.47 m; `lamps`, 1.761 mm; `pinhole`, 0.259 mm by Young; `phone`, f/8.5 against a table rounded to
 f/8, within 10 %.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The star that shifts (`experiments.lensing`)
 
@@ -34546,7 +34547,7 @@ of 1919, the ring's start and size, the disc's edge before it, the two pictures 
 (0.876); `nearest`, 0.88″ for star 3 (0.878); `line`, 1.98″ from the seven stars (1.95, within the paper's 0.12); `focus`, 542 au
 (547.8); `ring`, 1.295″ from 1000 au by a formula made for galaxies (1.296).
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The shadow mostly misses (`experiments.eclipse`)
 
@@ -34599,7 +34600,7 @@ other tilts; the umbra; the bars; the kinds' edges; the refusals; the checks), `
 10.138); `distance`, 0.8977 on 12 August 2026 (0.8989); `season`, 173.3 days (173.31); `saros`, 6585.3158 days between the
 eclipses of 2027 and 2045; `flat` (derived), 1236.8 new moons in the century, an eclipse at each of 1237 without a tilt.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## A lake for a battery (`experiments.reservoir`)
 
@@ -34725,7 +34726,7 @@ against the measured 2.85, 2.2 % off; `radiators`, 2.60 against 2.80, 7.2 % off,
 allowed 10 %, the share fitted to the same table); `boils`, 3.2297 against 3.2300 bar; `condenses`, 14.667 bar;
 `kitchen`, 1 kWh (derived: the heat drawn comes back in).
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The balls that throttle the steam (`experiments.governor`)
 
@@ -34780,7 +34781,7 @@ two tests in `simulate.test.ts` for the port.
 `droop`, 17.19 %; `edge`, a friction of 1.789/s; `runaway`, 65 a minute after 4 s. Derived: `slower`, 46.83 a minute from
 steam equal to load; `beat`, 1.717 s, `2π/(ω·sin φ)` from the cubic at the edge.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Too cold, too hot, too cold (`experiments.shower`)
 
@@ -34832,7 +34833,7 @@ supply lines (the hot water's way from the boiler). The ten metres are chosen so
 `creeps`, 0.3695 against 1/e (0.4 %); `grows`, 1.571; `period`, 4 delays; `half`, 52.0 °C at `kτ` = 1, by Wikipedia's
 method of steps; `remembers`, 27.7 °C, the undelayed answer a delay later.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Twice as fast, four times as far (`experiments.brakes`)
 
@@ -34887,7 +34888,7 @@ best slip against the whole curve; ways and speeds against each other; the refus
 **Its checks** (six, `domain/checks/brakes.py`; read on 2026-12-23): `fifty`, 37.6 m; `sixty`, 14.2 m; `hundred`, 39.3 m,
 each within the table's rounding; `thirty`, 50 km/h; `ice` (derived), 33.166 km/h; `locked`, 0.6372 on wet asphalt.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Straight out of nothing but circles (`experiments.linkage`)
 
@@ -34931,7 +34932,7 @@ equations, twelve with the checks'. No lesson, no sound, no route, nothing store
 **Checked by** `tests/unit/test_experiment_linkage.py` (the rods' lengths all round, the page's figures, bounds and
 checks), `linkage-page.test.tsx`, `simulate.test.ts` (seven linkages, five poses each).
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Four strokes, one of them pushes (`experiments.engine`)
 
@@ -34985,7 +34986,7 @@ pressure's formula; `wheel`, 617 J.
 speed against its equation of motion stepped by hand, the refusals, the checks. `engine-page.test.tsx` (5 tests) and
 `simulate.test.ts` (2 tests).
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The crank that walks (`experiments.strider`)
 
@@ -35029,7 +35030,7 @@ the law of cosines, triangle by triangle; `quiet_hip` (derived), 0.078 cm.
 **Checked by** `tests/unit/test_experiment_strider.py` (the rods' lengths all round, ten printed angles, the page's
 figures, bounds and checks), `strider-page.test.tsx`, `simulate.test.ts` (twelve walkers).
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Why the power goes so high (`experiments.powerline`)
 
@@ -35133,7 +35134,7 @@ refusals; the six checks. `sewing-page.test.tsx` (7 tests) and `simulate.test.ts
 50 against 54.8 with a thickness of our own, allowed 15 %; `ratio`, 2.5 (Coats), the thickness fitted; `axle`, none
 (Wikipedia, "Bobbin": the case "has to be free-floating").
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Fifty times a second (`experiments.mains`)
 
@@ -35182,7 +35183,7 @@ the shares' sum; the step; the sliders' corners; the refusals; the checks), `mai
 **Its checks** (six, `domain/checks/mains.py`; read on 2026-12-23): `falls`, 0.1 Hz a second; `table`, 16.5 GW a hertz; `stays`, 0.18 Hz
 (0.1818 here); `lowest`, derived, 0.778 Hz (0.780); `used_up`, derived, 0.333 Hz; `clocks`, 360 s (345.6).
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The rocket that throws itself away (`experiments.staging`)
 
@@ -35232,7 +35233,7 @@ landing, stages that differ (but for the Saturn V).
 2.19 times; `saturn`, 11.8 against 12.6 km/s; `split`, half and half. Derived: `moon_burn`, 3.10 against 3.16 km/s;
 `most`, 2.81 % of payload reach 9.4 km/s.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## A boost from Jupiter (`experiments.slingshot`)
 
@@ -35277,7 +35278,7 @@ model's speeds far away against Voyager's at 30 days; `in_front` (derived), 5.14
 **Checked by** `tests/unit/test_experiment_slingshot.py` (the closed form against the path stepped by Runge–Kutta, the
 rule of the closest point, the page's figures), `slingshot-page.test.tsx`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Stopping in a tenth of a second (`experiments.airbag`)
 
@@ -35334,7 +35335,7 @@ tests) and two tests in `simulate.test.ts`, which hold the port to the engine.
 150 g (HyperPhysics, "Seatbelt Physics"), within its rounding; `fall`, 10 m, allowed 2 %; `slack` (derived), 0.35 m;
 `early` (derived), 131.1 g.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The hoop that does not fall (`experiments.hulahoop`)
 
@@ -35386,7 +35387,7 @@ hoop's thickness, the air.
 **Its checks** (six, `domain/checks/hulahoop.py`; read on 2026-12-23). Sourced: `level`, 11.75 cm; `push`, 4.913 weights;
 `returns`, −5.754 a metre. Derived: `cone`, 12.89 cm; `swing`, 2.149 s, in the live run; `trails`, 2.602°.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The Moon brakes the day (`experiments.moonbrake`)
 
@@ -35435,7 +35436,7 @@ meetings, both rates at six distances, fourteen settings).
 397 against 400 ± 7 days; `close`, 1.54 against 1.5 billion years; `to_moon`, 0.120 against 0.121 TW; `longer`, 2.09 against
 2.3 ms a century, the sun's tide missing; `month`, 27.28 against 27.32 days.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Heavy goes slowly (`experiments.muscle`)
 
@@ -35482,7 +35483,7 @@ stretched.
 
 **Near it**: power from the legs (`experiments.pedal`) and the tackle (`experiments.pulleys`), both linked.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Work laid by (`experiments.bow`)
 
@@ -35532,7 +35533,7 @@ sources; Newton's law along the string's way), `bow-page.test.tsx` (5 tests) and
 **Its checks** (five, `domain/checks/bow.py`; read on 2026-12-24), all sourced: `stored`, 32.5 against the measured 33.2 J; `speed`,
 52.2 against 52.09 m/s; `share`, 88.9 %; `time`, 14.4 ms against the 12 to 14 heard; `heavy`, 86.8 against Kooi's 89.8 %.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The falling weight that throws (`experiments.trebuchet`)
 
@@ -35578,7 +35579,7 @@ published; the energy at every corner of the sliders), `trebuchet-page.test.tsx`
 **Its checks** (five, `domain/checks/trebuchet.py`; read on 2026-12-23), all sourced: `fall`, 38.09 kJ; `start`, 3.34 m/s²;
 `reach`, 249.6 against 250 m; `share`, 91.2 against 91.4 %; `air`, 228 against 224.6 m, the source's own estimate.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The rock that flows upwards (`experiments.waterfall`)
 
@@ -35636,7 +35637,7 @@ the page and the port.
 20.8 against 20 s, both used for choosing `τ` and `s`; `thirty`, 18.6 against observer W.'s mean of 19 s, not used for it;
 `undone`, 20 s one way and 10 s back, nothing; `constant`, 63.2 % after one `τ`; `shortest`, 4.3 s, the law stepped, derived.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The wood that comes back (`experiments.boomerang`)
 
@@ -35689,7 +35690,7 @@ perfect circle, that the lift does no work, the throws that fail, the bounds, th
 throw at half the speed; `lift`, 3.27 N; `flick`, 22.5 turns a second at 15 m/s; `strips`, a throw of 120 g added up from
 48 pieces of the disc and stepped by the midpoint rule, derived, 0.05 % off.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The colour that is not there (`experiments.afterimage`)
 
@@ -35741,7 +35742,7 @@ measured hues, the source's four examples, build-up and fading, the screen's gam
 47.1° against 48.6°; `all_hues`, a correlation of 0.836 against 0.81 (0.61 to 0.92); `build_up`, 96.4 % with the middle of 4 to
 8 s. Derived: `blue_cones`, 1.267; `wall`, 4.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## It says red and it is blue (`experiments.stroop`)
 
@@ -35797,7 +35798,7 @@ refusals), `stroop-page.test.tsx` (7 tests, a whole run by the keyboard among th
 ruin"); `time` (derived), 673 ms (with "Wald's equation"); `turn` (derived), 55.5 ms, allowed 10 % for the steps of 5 ms;
 `delay` (derived), 192 ms, allowed 5 %.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## More keys, more thinking time (`experiments.choice`)
 
@@ -35846,7 +35847,7 @@ among them) and three tests in `simulate.test.ts`.
 **Its checks** (five, `domain/checks/choice.py`): `young`, 76.9 ms/bit; `short`, 89 ms/bit, allowed 0.6 % for the source's
 rounding; `older`, 396.5 ms (the page 396.6); `coin`, 0.8816 bit (Wikipedia, "Entropy"); `eight` (derived), 393 ms.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The small one that topples the big (`experiments.dominoes`)
 
@@ -35902,7 +35903,7 @@ within 0.1 %; `measured`, 1.37 against the page's 1.63, allowed 25 %; `whitehead
 the thickness assumed; `toronto`, 42 inches against 1.055 m, within 2 %; `reach`, 1/0.7; `best`, 1.85 read off the figure
 against 1.81, within 5 %.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Twelve fifths do not meet (`experiments.temperament`)
 
@@ -35952,7 +35953,7 @@ of fifths; Werckmeister's twelve notes against the published ones; the errors' s
 **Its checks** (six, `domain/checks/temperament.py`; read on 2026-12-23). Sourced: `comma`, 23.46 ct; `wolf`, 35.68 ct;
 `sharp_third`, 41.06 ct; `werckmeister`, 3.91 ct. Derived: `fifth_beats`, 0.89 a second; `third_beats`, 10.38.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Where does the sound come from? (`experiments.locate`)
 
@@ -36000,7 +36001,7 @@ tests) and two tests in `simulate.test.ts`.
 `one_degree`, 1.12° against 1°, allowed 15 %; `half_swing`, 174.7° against 180°, allowed 5 %. Derived: `doubled`, 1.98
 against 2, allowed 2 %; `turned`, 311.8 µs.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## A tap for the current (`experiments.transistor`)
 
@@ -36048,7 +36049,7 @@ the channel's depth are only suggested.
 20.5 mA by the square law; `lamp`, 97.3 mA, the channel summed (derived); `pair`, 4.97 V, the two currents set equal
 (derived); `seep`, 0.044 % by the swing; `energy`, 1 nJ by `C·V²`.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## What the ear does not miss (`experiments.masking`)
 
@@ -36101,7 +36102,7 @@ spreading's pieces meet; what is left out is hidden by what remains, over a grid
 **Its checks** (six, `domain/checks/masking.py`): `quiet`, 22.95 dB at 100 Hz; `same`, 71.63 dB; `above`, 36.67 dB at 2000 Hz;
 `below`, 27.36 dB at 800 Hz; `cd`, 1411.2 kbit/s; `one_tone` (derived), 1.6 kbit/s.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The field that turns (`experiments.rotor`)
 
@@ -36152,7 +36153,7 @@ two tests in `simulate.test.ts`.
 allowed 2 %), and `start`, 32.29 Nm (32.19, allowed 1 %), both Rostock's; `curve`, 146.4 Nm at 20 % slip (146.1; TU
 Darmstadt's solution 2.14, which rounded its 182.6 Nm up to 183); `one` (derived), 12.72 Nm; `run_up` (derived), 0.262 s.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The picture you can look round (`experiments.hologram`)
 
@@ -36210,7 +36211,7 @@ the rays that meet in the card; the piece's first dark place by summing the ligh
 page 493.2, 2 ‰ allowed; `twin`, 43.2° (Wikipedia); `look_round`, derived, half the ball at 35.9 mm; `piece`, derived, 0.0253
 mm; `green`, derived, 6.48°.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Shorter, and nothing missing (`experiments.zip`)
 
@@ -36257,7 +36258,7 @@ unpacked by Python's `zlib` and by the engine; RFC 1951's own words; every figur
 **Its checks** (five, `domain/checks/zip.py`): `blah`, 18 characters (Feldspar); `file` (derived), 80 bits, `run` (derived),
 46, and `longer` (derived), 34, added up from RFC 1951's tables; `rarity` (derived), 36.1 powers of ten.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Further with dents (`experiments.golfball`)
 
@@ -36304,7 +36305,7 @@ the checks), `golfball-page.test.tsx` and `simulate.test.ts` (seven strokes), th
 **Its checks** (six, `domain/checks/golfball.py`): `men`, 251 m (10 % allowed); `women`, 199 m; `half`, 0.5 (15 %); `tunnel`,
 Davies's 0.36 N (30 %); `decay`, 23.8 s; `steps` (derived), both flights in speed and slope, 327.1 m together.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## A hand on the wall (`experiments.maze`)
 
@@ -36350,7 +36351,7 @@ port, not yet run.
 steps (Tarry); `turns` (derived), −4; `drunk` (derived), 630 steps there and back (Sylvester); `dead_ends`, 0.2945 of the
 cells, the page 0.2910, 3 % allowed; `filling`, 122 steps left when the dead ends are filled (Wikipedia).
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Two lights, one movement (`experiments.phi`)
 
@@ -36412,7 +36413,7 @@ the page and the port.
 allowed); `nothing`, two lights at once, `stepped`, 66 % at 180 ms, and `long_flash`, −28 ms, against the detector stepped by
 hand, derived.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Greenland is not that big (`experiments.worldmap`)
 
@@ -36456,7 +36457,7 @@ three times 60°. Seven equations, thirteen with the checks'. No lesson, no soun
 **Checked by** `tests/unit/test_experiment_worldmap.py` (the slopes against the maps themselves, the ellipses against
 small circles, the piece rigid on the ball, the page's figures), `worldmap-page.test.tsx`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The triangle that cannot be (`experiments.impossible`)
 
@@ -36510,7 +36511,7 @@ closes nowhere else in front; the faces' order; the cut edge on from the spot; t
 the view from infinitely far); `behind`, no gap; and derived `ten`, 30.08 cm, and `near`, 103.9 cm, by two lines of sight
 cut with a plane; `thicker`, 55.3 %.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## A gram more or less (`experiments.weber`)
 
@@ -36565,7 +36566,7 @@ chance; the refusals), `weber-page.test.tsx` (7 tests, a whole run by the keyboa
 (measured, allowed 5 %); `light`, 85 % (Hiramatsu, a value the model is fitted to); `doubled`, 10 g (Wikipedia's example);
 `steps` (derived), 68 by hand and 67 counted; `stairs`, 70.7 % (Levitt).
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The same grey twice (`experiments.samegrey`)
 
@@ -36613,7 +36614,7 @@ over a raster; the sign in the stripes over heights 1 to 6 and spreads 0.1 to 5;
 **Its checks** (five, `domain/checks/samegrey.py`): `middle`, 50 (119 is the nearest grey, 50.03); `gilchrist`, 6.4;
 `grounds` (derived), 4.12; `stripes` (derived), −2.21; `whole` (derived), 15.6.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The bang that flies along (`experiments.boom`)
 
@@ -36665,7 +36666,7 @@ the block in `simulate.test.ts` are written, not yet run.
 `carpet`, 89.0 against DLR's 88 km (on a round Earth); `rule`, 81.1 against 80.5 km, a quarter allowed since the rule names no
 speed; `even`, 25.45 s, and `standard`, 49.71 s by Simpson's rule with three temperatures, both derived.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## One tone made of many (`experiments.timbre`)
 
@@ -36765,7 +36766,7 @@ refusals, the checks. `decibel-page.test.tsx` (5 tests) and `simulate.test.ts` (
 **Its checks** (six, `domain/checks/decibel.py`): `one`, 58.04 dB; `two`, 3.01 dB; `far`, −6.02 dB; `ten`, twice as loud;
 `warren`, half as loud at twice the distance (0.5 % allowed: he rounds 6.02 to 6); `eleventh` (derived), 0.41 dB.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Fast when near, slow when far (`experiments.areas`)
 
@@ -36814,7 +36815,7 @@ piece on 45 paths, a tug of any size, the page's figures), `areas-page.test.tsx`
 km/s, and `millennium`, 25.46 au, each within 1 % (Horizons); `mercury`, 58.97 km/s (NASA's fact sheet); `winter`, 178.84
 days (Wikipedia's "Season"); `piece` (derived), 21.37 au².
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The star that becomes a top (`experiments.pulsar`)
 
@@ -36868,7 +36869,7 @@ by hand; the brake stepped against its closed form; the refusals; the checks), `
 1.30 ms; `breakup`, 1650 turns a second; `crab_age`, 1257 years; `longer`, 36.4 against 38 ns a day; `birth`, 16.8 against
 19 ms.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The wheel that catches the train (`experiments.flywheel`)
 
@@ -36924,7 +36925,7 @@ the refusals), `flywheel-page.test.tsx` (7 tests) and two tests in `simulate.tes
 
 **Near it**: the lake for a battery (`experiments.reservoir`), which the page links for a town's electricity.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## How long a hall rings on (`experiments.reverb`)
 
@@ -36977,7 +36978,7 @@ three tests in `simulate.test.ts`.
 2.33 both, tolerance 3 %: his factor is 0.164, the halls are no boxes, and in Boston brick stands in for his plaster on tile); `path`, 7.8 m; `cube`, 10.74 s; `felt`, 0.112 s
 after Eyring; `twice` (derived), 21.48 s.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The compass without a magnet (`experiments.gyrocompass`)
 
@@ -37032,7 +37033,7 @@ energy; the rest against Christou's formula; the pole; the refusals), `gyrocompa
 `ship`, 2.5° (2.54); `fast`, 5° (5.12); `moment`, Chalmers' 145 grains at an inch, 2.34 mN·m, for which a plain disc gives 2.01, allowed
 15 %; `damped` (derived), 1.57° left of 5 after one swing.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The pole star will not stay (`experiments.precession`)
 
@@ -37088,7 +37089,7 @@ refusals; the checks), `precession-page.test.tsx` and `simulate.test.ts` (rates,
 15.95″; `moon`, 34.72 against 34.46″; `polaris`, 0.459 against 0.4603°; `thuban`, 4792 against 4829 years before 2000; `vega`,
 4.83 against 5.77°, the simple circle's error.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Light that pushes (`experiments.lightsail`)
 
@@ -37134,7 +37135,7 @@ for JPL's square sail, within 1 %; `tilt`, 35.264° (Macdonald and McInnes); `fa
 **Checked by** `tests/unit/test_experiment_lightsail.py` (the loop against the ellipse and Kepler's third law, smaller steps, the
 page's figures); `lightsail-page.test.tsx` and `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Does falling sand weigh? (`experiments.hourglass`)
 
@@ -37190,7 +37191,7 @@ the six checks. `hourglass-page.test.tsx` (6 tests) and two tests in `simulate.t
 but for the source's `g`; `steady`, 0.0766 N, allowed 2 %; `measured`, 0.087 N as printed in the figure, 11 % off, allowed 15;
 `lightest`, −1.41 N, and `bump`, 77.1 µN (both derived), by the acceleration of the sand's centre of mass.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Where the blow does not sting (`experiments.sweetspot`)
 
@@ -37245,7 +37246,7 @@ the most there could be); a hand's width, softness and push; higher shapes; stri
 −5.59 m/s by Cross's eq. 4; `node`, 16.1 against the measured 15.8 cm; `hand`, 33.4 against 33 cm; `held_pitch`, 167
 against the measured 171 Hz.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## What a car's own headwind costs (`experiments.cruising`)
 
@@ -37289,7 +37290,7 @@ the fuel's energy for moving the car, a share that depends on the load, so one n
 `headwind`, 14.2 kW; `coasting`, a Toyota Corolla of the EPA's list at 100 km/h, 478.5 N against 464.7 here. Derived:
 `equal`, 76.5 km/h; `thrifty`, 52.8 km/h.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## In a zigzag against the wind (`experiments.sail`)
 
@@ -37347,7 +37348,7 @@ four winds' courses, sixteen settings).
 ways (derived: from the engine's own forces, it tests the search for the speed); `windward`, 4.28 against 4.03 knots (sourced); `across`, 7.06 against 6.12 (sourced); `ice`, 3.78 against 4
 times the wind (sourced); `rule`, 52° against 50.9° (derived).
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The narrower, the wider (`experiments.uncertainty`)
 
@@ -37403,7 +37404,7 @@ by 300 strips.
 
 **Near it**: the double slit (`experiments.slits`) and one electron after another (`experiments.electrons`), both linked.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Scales for atoms (`experiments.massspec`)
 
@@ -37452,7 +37453,7 @@ in `simulate.test.ts` (twelve settings) are written, not yet run.
 100.5 against 100; `gap` (derived), 9.93 against 9.94 mm; `neon`, 20.1800 against 20.1797; `chlorine`, 35.4529 against
 the middle of 35.446 to 35.457; `tube`, 27.88 µs.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Two flashes, one place (`experiments.positron`)
 
@@ -37501,7 +37502,7 @@ lost; the hill and the filter without chance; the refusals; the checks), `positr
 1.7 mm; `direct`, 3.9 against 4 mm; `spread`, the drawn clock errors against 26.8 mm; `hill`, half as bright twice as far out
 (derived); `ring`, 103.6 pairs a mm² (derived).
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Why the Sun does not go out (`experiments.fusion`)
 
@@ -37552,7 +37553,7 @@ against 130.5 W/m³, within 8 % as the lecture takes S as fixed; `steep`, 3.96 a
 **Checked by** `tests/unit/test_experiment_fusion.py` (25 tests: finer strips, the paper's closed formula, the pairs' spread, every
 figure above, the refusals); `fusion-page.test.tsx` and `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Too close to Saturn (`experiments.roche`)
 
@@ -37601,7 +37602,7 @@ turn; `earth`, 18 478 against 18 470 km; `torn`, 0.090093 against 0.090068; `sto
 Tiscareno et al. (2013, arXiv 1302.1253, eq. 1) for a ball without internal strength;
 `pan`, 13.84 against 13.80 hours; `ring` (derived, Kepler's laws in full), 33.5 rounds.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The beat of the ice ages (`experiments.iceage`)
 
@@ -37657,7 +37658,7 @@ refusals; the checks), `iceage-page.test.tsx` and `simulate.test.ts` (constants,
 442.3 against 440.5; `warm`, 538.4 against 541.6; `stretched`, 1.236 against 1.23; `tilt_beat`, 40.8 against 41 thousand years;
 `ice_beat`, 95 against "approximately" 100.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## The battery as a rocking chair (`experiments.lithium`)
 
@@ -37707,7 +37708,7 @@ sooner; heat and cold; ageing; the phone's own control.
 against about 140; `gram`, 13,903 against 13,901 C; `rest`, 3.728 V by the fits written out again; `three_percent`, the end
 at 0.12 of 4 A; `whole_charge`, 5499 s against an integral over the level (derived).
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Who takes the last match (`experiments.nim`)
 
@@ -37751,7 +37752,7 @@ and `simulate.test.ts` (3 tests, 24 games) are written, not yet run.
 example); `count`, 35 (Bouton); `trying`, 64 lost positions of 512 found by trying all games; `misere`, four of five
 (Bouton); `guess` (derived), 25 % from 1, 1 and 2.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Down to the valley in fog (`experiments.descent`)
 
@@ -37801,7 +37802,7 @@ normal equations, the valley by its closed form; the refusals; the checks); `des
 left after each step, by Goh's formulas (Distill 2017); `line`, 6.1272 kg per 10 cm, and `left`, 0.2497 kg², from Wikipedia's
 example; `ten` (derived), 3.5 · 0.95¹⁰ = 2.0956.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Three letters, one building block (`experiments.codon`)
 
@@ -37853,7 +37854,7 @@ codes from Python's own generator; 2000 strands edited at random). `codon-page.t
 (MedlinePlus); `third`, 69 % (68.9 here; Novozhilov et al.); `silent` (derived), 134; `cost`, 5.19 (Santos and Monteagudo);
 `dealt` (derived), 9.410 by hand, 9.407 in the first 10,000.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Red light through the finger (`experiments.oximeter`)
 
@@ -37899,7 +37900,7 @@ fingers. Five equations on the page, eleven with the checks'.
 **Checked by** `tests/unit/test_experiment_oximeter.py` (what cancels, the law against the calibration, the page's figures);
 `oximeter-page.test.tsx` and `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Two coils and no wire between (`experiments.transformer`)
 
@@ -37999,7 +38000,7 @@ and when, both sides of the peak, the refusals, the six checks. `quartz-page.tes
 45 °C, exact; `real_fork`, 36,293 Hz as printed; `year`, −110 s at ten degrees, 2.5 % off, allowed 3 (the source's β is
 −0.035); `cold_month`, −35.25 s, and `micron`, −52.6 s a day (both derived).
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Uphill first, then down (`experiments.siphon`)
 
@@ -38055,7 +38056,7 @@ along the hose, the ways it ends, the refusals, the checks); `siphon-page.test.t
 and `parts`, 12 344 m (Hughes and Gurung); `highest`, 9.94 m (Boatwright, Hughes and Barry); `smooth` (derived), 8.1 cm/s by
 Hagen and Poiseuille.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Six arms from one grain of ice (`experiments.snowflake`)
 
@@ -38100,7 +38101,7 @@ a cell and the length of a step.
 **Its checks** (five, `domain/checks/snowflake.py`; read on 2026-12-24): `first`, 0.5005, and `plate`, 331 cells (Reiter);
 `water` (derived), 55.0 cells of ice; `corner` (derived), 2.27; `alike`, 100 % (Li and Schaposnik 2015).
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 
 ## Two lenses and the moon (`experiments.telescope`)
@@ -38155,7 +38156,7 @@ Derived: `keyhole`, 14.0′ for a tube of 980 mm.
 
 **Near it:** the eye (`experiments.eye`), linked; the camera (`experiments.camera`) has diffraction at its small stops.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## A sheet with only one side (`experiments.mobius`)
 
@@ -38211,7 +38212,7 @@ at three pulls for every twist and cut; the half-twists seen along the long band
 crossings; `third`, 80 cm, and `rings`, two (MathWorld's table); `edge`, 80 cm (Wikipedia); `surface`, 7.62 cm (MathWorld);
 `shortest`, 8.66 cm (Schwartz): the page's figure held to the theorem, no test of the model, and no strip is that short.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Nothing keeps warm (`experiments.thermos`)
 
@@ -38264,7 +38265,7 @@ conductivity at 2.03 Pa (a list worked out by the engine's own formula: it check
 **Checked by** `tests/unit/test_experiment_thermos.py` (every figure above, the wall's balance, the day against Euler's rule, the
 refusals), `thermos-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` for the port.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## After the best comes the middling (`experiments.regression`)
 
@@ -38310,7 +38311,7 @@ change as bars, by lot four, with a mark for what a large crowd does without a w
 5 %; `best_tenth`, 67.55 points; `fifty` (derived), 10.3 points for the lowest fifty of a thousand, a drawn crowd, allowed 30 %;
 `children`, 2/3, and `parents`, 1/3, Galton's own fractions, allowed 5 %.
 
-**Joins the experiment of the week** on `SEVENTEENTH_SERIES`, with the seventeenth series.
+**Joins the experiment of the day** on `SEVENTEENTH_SERIES`, with the seventeenth series.
 
 ## Too fast at the edge (`experiments.darkmatter`)
 
@@ -38363,7 +38364,7 @@ the other law's two limits; the fit against a search), `darkmatter-page.test.tsx
 km/s; `core` (derived), 11.27 thousand million suns one core out; `heavy` (derived), 5.24; `law`, 168.2 km/s; `missing`
 (derived), 184.6 thousand million suns against the best halo's 190, allowed 5 %, the ring's own measuring error.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The tail that flies ahead (`experiments.comet`)
 
@@ -38414,7 +38415,7 @@ written, not yet run.
 Erasmus's gas tail, allowed the measurement's own uncertainty (5, 6.5 and 15 %); `nearest`, 7.76° at Halley's nearest point (derived);
 `grain`, 0.59 au after 60 days by Kepler's equations for ellipse and hyperbola (derived).
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The moon shakes its head (`experiments.libration`)
 
@@ -38462,7 +38463,7 @@ empty focus, Kepler's equation, the refusals, the checks. `libration-page.test.t
 two lunes (derived, allowed 0.02 %, since horizon and lunes add up only nearly); `nod`, 6.688°; `shake`, 7°54′, allowed 1 %; `seen`,
 59 %, allowed half its last digit.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The clock that runs slow in flight (`experiments.muon`)
 
@@ -38507,7 +38508,7 @@ Stewart), allowed 10 %; `summit`, "approximately 10.2" at 0.9952 c, allowed 2.5 
 left after 456 m without time dilation (Wikipedia); `ring`, 64.419 µs in CERN's storage ring (Bailey et al.), allowed their 0.2 %.
 None is derived.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## Big stars live short lives (`experiments.starlife`)
 
@@ -38562,7 +38563,7 @@ third; `m67`, 1.222 suns, the page 13 % more, allowed 15 %; `pleiades` (derived)
 **Checked by** `tests/unit/test_experiment_starlife.py` (13 tests), `starlife-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts`.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## A crater far bigger than its stone (`experiments.crater`)
 
@@ -38616,7 +38617,7 @@ Crater's 1.2 km, the page 30 % more, allowed 35 %.
 
 **Checked by** `tests/unit/test_experiment_crater.py` (12 tests), `crater-page.test.tsx` (6 tests) and two tests in `simulate.test.ts`.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## So close that light goes round (`experiments.blackhole`)
 
@@ -38664,7 +38665,7 @@ evenly over the drawing, though light seen from afar slows down near the hole.
 167.27° at 2.7 `r_s`, and `far`, 17.75° at 8 (the page 17.76°), against Iyer and Petters' two series; `sgra`, 48.7 µas (53.3, within
 the measurement's 14 %); `m87` (derived), 39.5 µas from the paper's 3.8 for GM/c² (37.9, within its 10.5 %).
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## Five places to keep pace (`experiments.lagrange`)
 
@@ -38712,7 +38713,7 @@ pressure, motion out of the plane, and so the halo orbits real probes fly.
 
 **Checked by** `tests/unit/test_experiment_lagrange.py`, `lagrange-page.test.tsx`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The bus to Mars runs every 26 months (`experiments.mars`)
 
@@ -38755,7 +38756,7 @@ far point; the braking at Mars.
 (NASA); `window`, 779.94 days (NASA's fact sheet), the page 779.85; `wait`, 453.97 days (NASA), allowed 0.1 %; `fast` (derived), 154.97 days with 4 km/s by
 Kepler's second law, the area summed in strips.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## A crumb that lights up the sky (`experiments.meteor`)
 
@@ -38808,7 +38809,7 @@ shock wave, the real air's layers; so the page does not say where the first fain
 **Checked by** `tests/unit/test_experiment_meteor.py` (every figure above, the path against the integral, the refusals),
 `meteor-page.test.tsx` (4 tests) and two tests in `simulate.test.ts` for the port.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The star that tells how far it is (`experiments.cepheid`)
 
@@ -38848,7 +38849,7 @@ sets the answer. A star whose brightness is moved by hand is "Ihr Stern" and has
 `andromeda`, 2.52 million light-years (the eclipsing pair), the page 2.79, allowed 12 % for the unknown dust; `hubble`, 275,000 parsecs (Hubble 1929), the page
 275,423; `leavitt`, 0.48 (her circular), the page 0.492; `kinds` (derived), a factor of 1.995.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The star that trembles (`experiments.wobble`)
 
@@ -38895,7 +38896,7 @@ earth's own way and the star's steady speed, both taken off; Kepler's curve in t
 **Checked by** `tests/unit/test_experiment_wobble.py` (every figure above; the speed against differences of the place; noise alone in 200 searches
 never passing for a planet more often than said; the refusals), `wobble-page.test.tsx` (7 tests) and three tests in `simulate.test.ts` for the port.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## Gaps that Jupiter sweeps (`experiments.kirkwood`)
 
@@ -38937,7 +38938,7 @@ group"; JPL's approximate positions, astrodynamic parameters and Small-Body Data
 **Checked by** `tests/unit/test_experiment_kirkwood.py` (14 tests: every figure above, the refusals), `kirkwood-page.test.tsx` (6 tests) and three tests in
 `simulate.test.ts` for the port.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## A day longer than the year (`experiments.mercury`)
 
@@ -38982,7 +38983,7 @@ checks. `mercury-page.test.tsx` (7 tests) and two tests in `simulate.test.ts` ar
 **Its checks** (six, `domain/checks/mercury.py`): `day`, 175.94 d and `venus`, 116.75 d (NASA); `still`, "approximately four" days, allowed 5 %; `width`,
 1.733°; `swing`, 23.65° to either side (1896), allowed 0.2 %; `back` (derived), 1.1108° against the sum of the two speeds' difference.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## To float is to fall (`experiments.weightless`)
 
@@ -39029,7 +39030,7 @@ drift against the equations stepped, the refusals, the checks. `weightless-page.
 4.92 m in the first second from NASA's 132 m in 5.18 s, 0.6 %; `arc`, 20 to 25 s (NASA), allowed that span; `lap`, the ISS's 92.9 minutes, 0.3 %;
 `rest` (derived), 0.389 millionths of g from the Clohessy-Wiltshire equations and the ISS's lap, 0.6 %.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The moon that comes late (`experiments.romer`)
 
@@ -39076,7 +39077,7 @@ opposition and coming out after it.
 **Checked by** `tests/unit/test_experiment_romer.py` (16 tests: every figure above, the refusals, the checks). `romer-page.test.tsx` (7 tests) and two
 tests in `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The channel that carries the whale's song (`experiments.whalesong`)
 
@@ -39126,7 +39127,7 @@ times (both derived).
 
 **Checked by** `tests/unit/test_experiment_whalesong.py`, `whalesong-page.test.tsx`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The rain that comes from ahead (`experiments.aberration`)
 
@@ -39173,7 +39174,7 @@ of arc in the source, so 2 and 2.7 %); `bradley`, 8 min 12 s; `sunlight`, 8.3167
 
 **Checked by** `tests/unit/test_experiment_aberration.py`, `aberration-page.test.tsx`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The blue glow in the water (`experiments.cherenkov`)
 
@@ -39216,7 +39217,7 @@ electron stands at the end of its way until the reader presses run.
 lecture), each allowed its rounding; `widest`, 41°, allowed half a degree; `lecture` (derived), 30.6° for the lecture's 0.869 of light's
 speed; `photons`, 200 to 300 a centimetre at an index of about 1.5 (the lecture), the page 271, allowed 20 %; `blue` (derived), 3.01 times as much at 450 as at 650 nm.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## Drops that carry whole helpings only (`experiments.millikan`)
 
@@ -39267,7 +39268,7 @@ reckoning only, since he had the radius from that speed; `slip` (derived), 1.060
 charge by Stokes alone over the corrected one, allowed 0.5 %; `hold` (derived), 2484 V from his voltage and times, allowed 1 %;
 `helping`, the elementary charge from ten drops, and `old`, Millikan's 1.5924·10⁻¹⁹ C with his viscosity, each allowed 0.5 %.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## Why the night is black (`experiments.nightdark`)
 
@@ -39314,7 +39315,7 @@ fourteen powers of ten is what the page rests on.
 (derived), 77.7 %; `bright`, 184 980 suns from the sun's share of the sky, allowed a thousandth; `drawn` (derived), 300 woods' mean against 77.7 %,
 allowed 2 %, being chance.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## Stars twinkle, planets do not (`experiments.twinkle`)
 
@@ -39367,7 +39368,7 @@ the index, the refusals, the checks). `twinkle-page.test.tsx` (5 tests) and thre
 `17.34·D^(−7/3)` (Osborn), allowed 4 %, the formula being the limit of wide mirrors; `horizon`, 1.9 times the zenith at 30° by
 `(cos γ)^(−11/6)`; `planet` (derived), Jupiter's 0.5 % by the mirror's formula with `θz` for `D`, allowed 4 % for the same reason.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The tone of two black holes (`experiments.chirp`)
 
@@ -39416,7 +39417,7 @@ orbit from the quadrupole formula, the same formula by another way.
 **Checked by** `tests/unit/test_experiment_chirp.py` (every figure above; the closed forms against the orbit's loss stepped by the midpoint rule; the energy against the quadrupole
 power; the refusals), `chirp-page.test.tsx` (7 tests) and three tests in `simulate.test.ts` for the port.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The cup that empties itself (`experiments.helium`)
 
@@ -39466,7 +39467,7 @@ twelve with the checks'. The drops are a sign, not a count. With reduced motion 
 12 % (10 % off); `daunt`, 7.5·10⁻⁵ cm³ a second and centimetre below 1.5 K, allowed 10 %; and derived: `speed`, 35.3 cm/s; `empty`, 5.30 hours, strip by
 strip; `friction`, 27 million hours from the thin-film equation.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## A clock made of two clocks (`experiments.zircon`)
 
@@ -39514,7 +39515,7 @@ line's 1240 ± 9; `meteorites`, Patterson's 4550 ± 70, the page 31 more; `half`
 
 **Checked by** `tests/unit/test_experiment_zircon.py` (19 tests), `zircon-page.test.tsx` (7 tests) and two tests in `simulate.test.ts`.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The helper that stays behind (`experiments.catalyst`)
 
@@ -39563,7 +39564,7 @@ allowed 10 %, not independent of the course's figure). Derived: `warm`, 95.3 %; 
 **Checked by** `tests/unit/test_experiment_catalyst.py` (25 tests: the figures above, the refusals, the checks). `catalyst-page.test.tsx` (6 tests) and two
 tests in `simulate.test.ts` pass since 2026-12-24.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The flame behind the net (`experiments.fireflame`)
 
@@ -39606,7 +39607,7 @@ cone on a burner, blow-off and flash-back.
 **Its checks** (six, `domain/checks/fireflame.py`): `exact`, 9.48 % (three digits); `fastest`, NACA's 33.8 cm/s, allowed 11 % (37.2 here); `narrowest`, 3.6 mm, allowed 13 %;
 `lean`, 4.6 mm at 7.2 %, allowed 25 %; `davy`, 25.4/7 mm, allowed 14 %; `gauze` (derived), 0.653 mm.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The shirt that shines brighter than white (`experiments.fluorescence`)
 
@@ -39660,7 +39661,7 @@ bleaches, that some of the glow is lost in the cloth; pigments that turn infrare
 **Checked by** `tests/unit/test_experiment_fluorescence.py` (14 tests), `fluorescence-page.test.tsx` (6 tests) and three tests in
 `simulate.test.ts`; the last two are written, not yet run.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## A pinch of salt turns the flame yellow (`experiments.flamecolour`)
 
@@ -39722,7 +39723,7 @@ Analytical Chemistry 2.1, on LibreTexts; 1.0397, allowed half a per cent); `lamp
 1860 in the English of chemteam.info, Wikipedia's "Flame", "Cobalt glass" and "Pyrotechnic colorant". Not read: Russell's
 book, the *Annalen*.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The jet that bends (`experiments.polarwater`)
 
@@ -39775,7 +39776,7 @@ the page 27.2, 12 % allowed); `ions`, 0.3 nmol/L (the page 0.28); `bjerrum`, 0.7
 
 **Checked by** `tests/unit/test_experiment_polarwater.py`, `polarwater-page.test.tsx`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## Clear until the first grain falls (`experiments.crystalgrow`)
 
@@ -39833,7 +39834,7 @@ how fast crystals grow.
 **Checked by** `tests/unit/test_experiment_crystalgrow.py` (34 tests); `crystalgrow-page.test.tsx` (5 tests) and two tests in
 `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The reaction that runs back (`experiments.lechatelier`)
 
@@ -39882,7 +39883,7 @@ sliders, the checks. `lechatelier-page.test.tsx` (6 tests) and three tests in `s
 (JANAF), 1 %; `textbook`, 0.144 bar at 298 K (ChemPRIME), 2 %; `green`, 34 % of 550 nm light through 3 cm (Dixon); **derived**:
 `settled`, 1.52 times as dense at half the volume; `soon`, 2.1 µs (from Borrell's two limits).
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## Why the octave melts together (`experiments.consonance`)
 
@@ -39938,7 +39939,7 @@ please, and what music means by a chord. The strength of the partials is an assu
 the listeners' peak (the page 1200, allowed their 95 % interval); `stretched`, 1278 cents, the listeners' peak with stretched partials
 (the page 1284.5, likewise). Derived: `bar`, 1165.1 cents; `pure`, 25.77 Hz above 440 Hz.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## A picture made of echoes (`experiments.ultrasound`)
 
@@ -39982,7 +39983,7 @@ No diagnosis, no advice, no picture of a body. No sound, nothing stored.
 **Checked by** `tests/unit/test_experiment_ultrasound.py` (28 tests): every figure above, the shadow, the grain, the refusals, the checks.
 `ultrasound-page.test.tsx` (7 tests) and two tests in `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## Into a twist in mid-air (`experiments.twist`)
 
@@ -40035,7 +40036,7 @@ the paper conserves (ϱ is negative in the first swing, so the checks write |ϱ|
 way). `twist-page.test.tsx` (6 tests) and the port's block in `simulate.test.ts` (2) are written, not yet run on 2026-12-24; a script held
 the port to the engine's cases.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## One station out of many (`experiments.radio`)
 
@@ -40079,7 +40080,7 @@ diode, with their whistle at 9 kHz; each station's sound is worked out by itself
 **Checked by** `tests/unit/test_experiment_radio.py` (13 tests; among them the circuit's equation stepped by Runge–Kutta until it has settled, and
 the first-order tone against the whole envelope); `radio-page.test.tsx` (7 tests) and three tests in `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The bridge that began to sway (`experiments.footbridge`)
 
@@ -40131,7 +40132,7 @@ from the paper.
 **Checked by** `tests/unit/test_experiment_footbridge.py` (20 tests: every figure above, the time loop against the growth and the sway of an
 evenly mixed crowd). `footbridge-page.test.tsx` (6 tests) and the port's block in `simulate.test.ts` (4) pass since 2026-12-24.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The reel that follows its thread (`experiments.yoyo`)
 
@@ -40178,7 +40179,7 @@ All exact to rounding.
 **Checked by** `tests/unit/test_experiment_yoyo.py` (9 tests); `yoyo-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are written, not yet
 run.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The tone that carries a drop (`experiments.soundlift`)
 
@@ -40235,7 +40236,7 @@ round radius on); swinging, spinning, evaporating; how it breaks up.
 
 **Checked by** `tests/unit/test_experiment_soundlift.py`, `soundlift-page.test.tsx`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The wave from ahead that tips sideways (`experiments.rolling`)
 
@@ -40282,7 +40283,7 @@ and the course, and that waves change GM's mean.
 
 **Checked by** `tests/unit/test_experiment_rolling.py`, `rolling-page.test.tsx`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The satellite that lay down (`experiments.explorer`)
 
@@ -40334,7 +40335,7 @@ double bracket stepped with their precession left in.
 
 **Checked by** `tests/unit/test_experiment_explorer.py`, `explorer-page.test.tsx`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The rope walker's pole (`experiments.ropewalk`)
 
@@ -40382,7 +40383,7 @@ by steps of 20 µs; `droop`, 254.3 kg·m² by 20 000 pieces.
 **Checked by** `tests/unit/test_experiment_ropewalk.py` (20 tests: every figure above, the refusals, the checks). `ropewalk-page.test.tsx` (7 tests) and
 two tests in `simulate.test.ts` pass since 2026-12-24.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The wall that feels only the depth (`experiments.dam`)
 
@@ -40432,7 +40433,7 @@ it is no tool for planning a wall.
 
 **Checked by** `tests/unit/test_experiment_dam.py`, `dam-page.test.tsx`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## Quicksand does not swallow you (`experiments.quicksand`)
 
@@ -40480,7 +40481,7 @@ chest lighter; the lift on the load.
 **Its checks** (six, `domain/checks/quicksand.py`): `density`, 1990 kg/m³ (soil mechanics' formula); `critical`, 0.624 (arXiv:1304.4895); `half`, 0.5
 (*Nature*'s summary); `water`, 0.99 (a swimming bulletin); derived: `waist`, 1.032 m (de Leva) and `load`, 72.27 kg.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## A balance of balances (`experiments.mobile`)
 
@@ -40526,7 +40527,7 @@ rods that bend, and that parts must not touch.
 tree). `mobile-page.test.tsx` (5 tests) and the port's block in `simulate.test.ts` (2) are written, not yet run on 2026-12-24; a script held
 the port to the engine's cases.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The hammer without a kick (`experiments.hammer`)
 
@@ -40573,7 +40574,7 @@ patent's 45 ± 15 %; `impulse`, 6.4 N·s. Derived: `late`, 1.4 m/s; `contact`, 1
 
 **Checked by** `tests/unit/test_experiment_hammer.py`, `hammer-page.test.tsx`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The thermometer that chirps (`experiments.cricket`)
 
@@ -40624,7 +40625,7 @@ hundred, as single crickets differ. Derived: `doubling`, 1.97 from Walker's prin
 **Checked by** `tests/unit/test_experiment_cricket.py` (14 tests); `cricket-page.test.tsx` (8 tests) and two tests in `simulate.test.ts` are written, not
 yet run.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## Two on the ice and a rope (`experiments.tugofwar`)
 
@@ -40664,7 +40665,7 @@ A chart of the two places over time. "The trick": the meeting spot against the p
 **Checked by** `tests/unit/test_experiment_tugofwar.py` (every figure above, the closed form against the equations stepped, the energy's
 account, the refusals, the checks). `tugofwar-page.test.tsx` (7 tests) and two tests in `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## Where the vessel forks (`experiments.vessels`)
 
@@ -40709,7 +40710,7 @@ widths. Five equations (four in the mathematical background, one in how it is co
 **Checked by** `tests/unit/test_experiment_vessels.py` (10 tests); `vessels-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are written, not
 yet run.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## How chance makes an eye (`experiments.eyesteps`)
 
@@ -40757,7 +40758,7 @@ the brain; diffraction; how light-sensitive cells and transparent tissue came ab
 
 **Checked by** `tests/unit/test_experiment_eyesteps.py`, `eyesteps-page.test.tsx`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `EIGHTEENTH_SERIES`, with the eighteenth series.
+**Joins the experiment of the day** on `EIGHTEENTH_SERIES`, with the eighteenth series.
 
 ## The missing window (`experiments.changeblind`)
 
@@ -40808,7 +40809,7 @@ bars, then links to `phi` and `stroop`. **Nothing is held.** Four equations, ten
 **Checked by** `tests/unit/test_experiment_changeblind.py` (the closed forms against every place in the row, the chances' sums and 4000
 drawn searches), `changeblind-page.test.tsx`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## A thumb's width of sharp seeing (`experiments.fovea`)
 
@@ -40854,7 +40855,7 @@ checks'. No course lesson, no sound.
 
 **Checked by** `tests/unit/test_experiment_fovea.py` (14 tests), `fovea-page.test.tsx`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Caraway and mint, mirrored (`experiments.mirrormolecule`)
 
@@ -40900,7 +40901,7 @@ In the docstring only: what happens behind the four neighbours.
 **Checked by** `tests/unit/test_experiment_mirrormolecule.py` (13 tests: the hand against the rule and against PubChem, 20,000 random
 poses, the sentences' figures); `mirrormolecule-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Flour that goes up in a flash (`experiments.surface`)
 
@@ -40942,7 +40943,7 @@ the checks'. **No route**: the port (`simulate/surface.ts`) is held to the engin
 
 **Checked by** `tests/unit/test_experiment_surface.py`, `surface-page.test.tsx`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Concrete hardens under water (`experiments.concrete`)
 
@@ -40985,7 +40986,7 @@ and the wall's slow drying; the cube's own drying from the outside inwards. The 
 
 **Checked by** `tests/unit/test_experiment_concrete.py`, `concrete-page.test.tsx`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Power from hydrogen, without fire (`experiments.fuelcell`)
 
@@ -41034,7 +41035,7 @@ Cell Handbook's 0.675 a volt; `six_tenths`, 0.612 V against 0.60 at 6.04 A; `fou
 `peak`, 5.73 against 5.75 W; `wheel`, 2.2 against 2.5. The middle three are of the cell the numbers were fitted to: they show the
 fit is right, not that the model foretells another cell.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## A fish up close, a cat from afar (`experiments.hybrid`)
 
@@ -41080,7 +41081,7 @@ Derived: `lines`, 0.936; `double`, 2; `points`, the contrast from the points, 0.
 **Checked by** `tests/unit/test_experiment_hybrid.py` (12 tests); `hybrid-page.test.tsx` (7 tests) and three tests in `simulate.test.ts` are written,
 not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The spinner between two fingers (`experiments.spinner`)
 
@@ -41140,7 +41141,7 @@ brakes come from the same measurement; both say so.
 **Checked by** `tests/unit/test_experiment_spinner.py` (17 tests); `spinner-page.test.tsx` (6 tests) and three tests in
 `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The white ring in the tube (`experiments.whitering`)
 
@@ -41187,7 +41188,7 @@ rings. The times are rough.
 seven hours against the formula's 0.769; `root`, 1.221, derived. For the two measured ones only the pressures' ratio is printed;
 the 220 hPa are assumed.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Cooling with light (`experiments.lasercooling`)
 
@@ -41229,7 +41230,7 @@ formula; `tuned`, 204 µK by Chang and others'; `sodium`, 235 µK against 240 me
 
 **Checked by** `tests/unit/test_experiment_lasercooling.py`; `lasercooling-page.test.tsx` and the block in `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Lemon on the apple (`experiments.browning`)
 
@@ -41283,7 +41284,7 @@ three derived: `mixture`, pH 2.90; `pause`, 11.1 minutes; `stepped`, 3.22 with t
 **Checked by** `tests/unit/test_experiment_browning.py` (32 tests); `browning-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Red cabbage, blue cabbage (`experiments.cabbage`)
 
@@ -41338,7 +41339,7 @@ and three derived: `glass`, 1 % of green light at pH 0; `baking`, pH 8.35; `wash
 **Checked by** `tests/unit/test_experiment_cabbage.py` (33 tests); `cabbage-page.test.tsx` (5 tests) and two tests in `simulate.test.ts` are
 written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Why carrots are orange (`experiments.dyecolour`)
 
@@ -41395,7 +41396,7 @@ swallows equally strongly is an assumption.
 off, both among the values `V₀` is fitted to; `lutein`, 445 nm, 0.3 % off, not fitted; `kuhn`, the formula by hand for seven double
 bonds, 405 nm; `levels`, derived: 1.02 eV in the bare box at nine; `carrot`, derived: the absorbance 21.5.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The wind makes the day longer (`experiments.daylength`)
 
@@ -41437,7 +41438,7 @@ weather; that a single year can swing by up to 2 ms; it is no forecast.
 
 **Checked by** `tests/unit/test_experiment_daylength.py`, `daylength-page.test.tsx`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Equal by eye (`experiments.misjudge`)
 
@@ -41482,7 +41483,7 @@ rounded start. Derived: `turned`, −9.8 %; `short`, 1.0 %; `long`, 9.7 %; `repe
 **Checked by** `tests/unit/test_experiment_misjudge.py` (the closed formula against its integrals, the t table against the distribution summed, every
 figure of the prose); `misjudge-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Two points, one touch (`experiments.twopoint`)
 
@@ -41531,7 +41532,7 @@ one measurement's values are not another's.
 
 **Checked by** `tests/unit/test_experiment_twopoint.py` (28 tests), `twopoint-page.test.tsx` (5 tests) and two tests in `simulate.test.ts`.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Yellow without yellow (`experiments.metamer`)
 
@@ -41589,7 +41590,7 @@ brightness; `lemon`, 0.591 against the page's 0.596, the chart's value being for
 `pure_yellow`, green to red 0.630; `missing_red`, red to green −0.335, 0.8 % off. The derived ones are reckoned from BT.2020's
 three-digit coordinates, not from our wavelengths, so they hold to 0.02 to 0.8 %, not to the last digit.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The beat in the head (`experiments.tapping`)
 
@@ -41628,7 +41629,7 @@ click, then links to `metronomes` and `choice`. Six equations, twelve with the c
 **Its checks** (six, `domain/checks/tapping.py`): `half` −1/2, exact; `slope` 0.00124, allowed 0.1 %; `pace` 675.18 ms; `together` 44.45 ms (Delignières), the page's 45.26 being
 1.8 % off, allowed 10.4 %, the error of a mean of ten people: with another `α` it would not agree, so it proves little; `alike` (derived) −1/3; `alone` (derived) 190.5 ms.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## What is the little rotor at the back for? (`experiments.helicopter`)
 
@@ -41677,7 +41678,7 @@ the engine is off.
 414; `share`, 0.090 against 0.097; `momentum`, 99.1 kW. Derived: `first_turn`, 2.07 s against 2.12 with the torque from the push that was read;
 `settled`, 19.4 °/s.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Going right begins with left (`experiments.countersteer`)
 
@@ -41734,7 +41735,7 @@ solution by hand; `hold`, 1.04 N·m. Fajans was read in his own copy, kept by th
 **Checked by** `tests/unit/test_experiment_countersteer.py` (18 tests), `countersteer-page.test.tsx` (6 tests, on faked frames) and three
 tests in `simulate.test.ts`.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The ball that does not tumble (`experiments.spiralpass`)
 
@@ -41778,7 +41779,7 @@ damping, the spin's slow loss, and what a tumbling ball's turning adds to drag a
 second against 0.948; `lean`, 3.53° against 3.54. Derived: `least`, 437 turns a minute; `broadside`, 8.35 N, from Alam's
 coefficient and an air density of our choice; `kept`, 60°.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Why a cloud becomes a disc (`experiments.disc`)
 
@@ -41828,7 +41829,7 @@ checks); `disc-page.test.tsx` and the port's block in `simulate.test.ts` are wri
 taken from the same measurement; `mercury`, 6.34°; derived: `round`, 28.8 against 30°; `spin`, 0.263 against 0.268, both within what
 800 clumps by chance allow; `meeting`, one half, the circle at the end.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Feeling out atoms (`experiments.stm`)
 
@@ -41878,7 +41879,7 @@ written, not yet run; the port was held to the 23 engine cases with node.
 **Its checks** (six, `domain/checks/stm.py`; read on 2026-12-24): `tenfold`, 9.89 against "an order of magnitude"; `wall`, 7.76 against
 7.77 by the paper's rounded exponent; derived: `gap`, 0.461 nm; `atom`, 1.99; `layer`, 119; `settle`, seven.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## A click at the dark exit (`experiments.twoways`)
 
@@ -41928,7 +41929,7 @@ mirror by mirror; `twoways-page.test.tsx` (7 tests) and two tests in `simulate.t
 **Its checks** (six, `domain/checks/twoways.py`; read on 2026-12-24). Sourced: `dark`, all of 40 000 photons at exit 1; `quarter`,
 24.8 % of 40 000 at exit 2; `third`; `almost`, 0.95; `turn`, 0.25 at 60°. Derived: `photons`, 4/3 on average.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The washing machine that walks (`experiments.spindryer`)
 
@@ -41981,7 +41982,7 @@ tub striking the cabinet; a towel that gets lighter as it dries; dampers that ru
 German Wikipedia's 715; `own`, 151 rpm; `swing`, 4.15 mm at 300 rpm, read off the run; `share`, 291 N; derived: `slip`, 370.6 rpm, the
 run's first slip found by halving.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Seeing without light (`experiments.electronmicroscope`)
 
@@ -42033,7 +42034,7 @@ the middle taken (5.98); `crossing` (derived), 0.343 nm sought as the smallest o
 **Checked by** `tests/unit/test_experiment_electronmicroscope.py` (22 tests), `electronmicroscope-page.test.tsx` (5 tests) and two tests in
 `simulate.test.ts`.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Click, pause, click, click (`experiments.geiger`)
 
@@ -42079,7 +42080,7 @@ written, not yet run.
 **Its checks** (six, `domain/checks/geiger.py`; read on 2026-12-24): `none`, 54.3 empty intervals against Bateman's 54; `scatter`, 0.954
 against chance's 1, a measurement; `short`, 0.393; `minute`, 10.95; `dead`, 0.2 s; `percent`, 5000 s, derived.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Light from a crystal (`experiments.led`)
 
@@ -42130,7 +42131,7 @@ written, not yet run; the port was held to the engine's cases with node.
 `mean`, 5.48 (all 10⁻³⁴ J·s, on the readings the 0.33 V come from: they check the arithmetic); `width`, 28.3 against 28.4 nm; `red`, 1.74 V
 in Wikipedia's 1.63 to 2.03.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## A coil that sings (`experiments.loudspeaker`)
 
@@ -42171,7 +42172,7 @@ everything that is not proportional to the voltage; beyond the maker's ±10 mm t
 **Its checks** (six, `domain/checks/loudspeaker.py`; read on 2026-12-24). Sourced: `box_tone`, 61.3 Hz against 61; `box_quality`,
 0.884 against 0.88; `loudness`, 87.6 dB against 86; `peak`, 27.6 Ω; `share`, 0.26 %. Derived: `flat_box`, 44.4 L.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The particle that goes through the earth (`experiments.neutrino`)
 
@@ -42222,7 +42223,7 @@ as a ball of even density.
 in 32,500 t if none changed (298.4); `seen` (derived), 42.6 a day (43.6); `alike`, 2.336·10⁶ (2.336); `lead` (derived), 4.661 light-years
 (4.663).
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Weighed by a wire (`experiments.straingauge`)
 
@@ -42270,7 +42271,7 @@ against the straight line); `full`, 10 mV at a thousandth; `cell`, 1.0 ± 0.1 mV
 **Checked by** `tests/unit/test_experiment_straingauge.py` (22 tests); `straingauge-page.test.tsx` (8 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Why bulbs die when switched on (`experiments.inrush`)
 
@@ -42320,7 +42321,7 @@ hotter as it thins: the 26 % take its temperature as it is now.
 against General Electric's 0.13; `lit_large`, 0.54 against 0.67 s, the worst of the four lamps; `service`, 23 % of the life
 against English Wikipedia's 25 % for 1 % of the diameter; `spot`, 1.085, derived.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Warm in the snow house (`experiments.igloo`)
 
@@ -42368,7 +42369,7 @@ derived by hand from the sources' values.
 **Checked by** `tests/unit/test_experiment_igloo.py` (25 tests); `igloo-page.test.tsx` (7 tests) and four tests in `simulate.test.ts` are
 written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The lightning and the ball (`experiments.lightningrod`)
 
@@ -42410,7 +42411,7 @@ the ground current does is the US National Weather Service's sentence, how to cr
 
 **Checked by** `tests/unit/test_experiment_lightningrod.py` (21 tests), `lightningrod-page.test.tsx` (7 tests), `simulate.test.ts` (3 tests).
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The current that steps aside (`experiments.hall`)
 
@@ -42457,7 +42458,7 @@ the resistance that grows with the field.
 `p_drift` (derived), 12.51 against 12.495 m/s by mobility and resistance. The germanium's are of the very crystals the numbers
 come from: they show that the page reckons right, not that every such crystal gives them.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The train that floats on current (`experiments.maglev`)
 
@@ -42507,7 +42508,7 @@ the motor's limits. No full-size train of this kind had been built by the paper'
 3.6 km/h; `eighty`, 80 % at twice that; `most`, 76.4 t; derived: `takeoff`, 3.756 km/h, found by halving on the height the page
 shows, and `height`, 5.57 cm.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The card without a battery (`experiments.rfid`)
 
@@ -42560,7 +42561,7 @@ written, not yet run; the port was held to the engine's cases with node.
 rounded; `best_loop`, 11.3 cm, found by searching; `induced`, 8.29 V; `capacitor`, 32.2 pF; derived: `limits`, 7.5 A/m fallen to 1.5 at
 6.94 cm, and `answer`, 1793 ppm by both circuits solved as two equations.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Pictures made of dust (`experiments.copier`)
 
@@ -42607,7 +42608,7 @@ written, not yet run; the port was held to the engine's cases with node.
 **Its checks** (six, `domain/checks/copier.py`; read on 2026-12-24): `thin` and `thick`, 350.4 and 344.1 V against the measured half of
 700 V; `full`, 146.9 V; `pull`, 1.88 nN; derived: `yield`, 0.402, and `covered`, 0.785.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Why the clarinet sounds so low (`experiments.clarinet`)
 
@@ -42653,7 +42654,7 @@ of real low notes, a real cone's cut-off tip and its reed. The rounding of the w
 `twelfth`, 525 Hz; `least`, 39.4 % against 39.3. Derived: `swing`, 1.186 against 1.2; `third`, 33.0 % against a third. **Not read**: Ollivier's
 paper beyond its abstract; McIntyre, Schumacher and Woodhouse (1983), which the others cite.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The voice in helium (`experiments.heliumvoice`)
 
@@ -42700,7 +42701,7 @@ derived: `sf6`, 137.8 m/s, the page 138.8; `half`, 484.4 m/s; `walls`, Story's 3
 **Checked by** `tests/unit/test_experiment_heliumvoice.py` (41 tests); `heliumvoice-page.test.tsx` (4 tests) and two tests in
 `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The note the bell does not have (`experiments.churchbell`)
 
@@ -42745,7 +42746,7 @@ the page 457.3; `small`, the prime at 895 Hz; `gap`, −192.1 cents; and one der
 **Checked by** `tests/unit/test_experiment_churchbell.py` (20 tests); `churchbell-page.test.tsx` (6 tests) and two tests in `simulate.test.ts`
 are written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The bow that sticks and slips (`experiments.bowedstring`)
 
@@ -42790,7 +42791,7 @@ the width of the hair, the instrument's body, and how a tone starts from rest.
 **Its checks** (six, `domain/checks/bowedstring.py`; read on 2026-12-24). Sourced: `slip_speed`, 0.45 m/s; `slip_share`, 10 %; `way`, 0.306 mm;
 `most`, 0.649 N; `least`, 0.0325 N. Derived: `lens`, 0.425 mm.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The gecko on the pane (`experiments.gecko`)
 
@@ -42833,7 +42834,7 @@ written, not yet run.
 against 21.8 N/cm²; `stress`, 569 against 576 kPa; `hundred`, ten times the force; derived: `threshold`, 220 384 tips, by the
 force per area instead of the sum.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## A thousand fireflies, one flash (`experiments.firefly`)
 
@@ -42889,7 +42890,7 @@ paper's nine (10 % allowed; single draws take 5 to 27); `standoff`, 0.5822, equa
 and after fifty;
 derived: `meeting`, the thirteenth flash after the first.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Why big islands have more kinds (`experiments.islands`)
 
@@ -42939,7 +42940,7 @@ written, not yet run.
 to; `ninety`, 30.6 years, and `scatter`, 4.30, MacArthur and Wilson's equations 13a and 17a; `galapagos`, 2.45 against 2, counted islands
 against a rough rule, 23 % allowed; derived: `balance`, the crossing worked by hand, 1.39 a year, and `farther`, 2.90.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## How much light a leaf needs (`experiments.leaf`)
 
@@ -42991,7 +42992,7 @@ which highest rate; the one at 2000 is taken); `even_day` (derived), 40.6; `offi
 against 1000 lx; `last_green`, 1.17 against 1.09, as the paper averages nine leaves' curves and the page takes one of the
 averages.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Where noise comes round the corner (`experiments.noisewall`)
 
@@ -43032,7 +43033,7 @@ model misses by 58 %, allowed 60 %; `light` (derived) 13.7 mm.
 
 **Checked by** `tests/unit/test_experiment_noisewall.py`, `noisewall-page.test.tsx`, `noisewall-filters.test.ts`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Why the shrew is always eating (`experiments.shrew`)
 
@@ -43094,7 +43095,7 @@ line of conductance was not made for elephants, nor for a human without a coat.
 **Checked by** `tests/unit/test_experiment_shrew.py` (17 tests); `shrew-page.test.tsx` (7 tests) and three tests in
 `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Three counts, three winners (`experiments.vote`)
 
@@ -43137,7 +43138,7 @@ three voters, 5.75 % for 5.556 %. Derived: `worth`, 1/7.
 **Checked by** `tests/unit/test_experiment_vote.py` (121 tests: the counts against ballots read one by one, the share of circles against every election of three
 and five voters, every figure of the prose); `vote-page.test.tsx` (7 tests) and three tests in `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## A line made of nothing but circles (`experiments.epicycles`)
 
@@ -43186,7 +43187,7 @@ Derived: `turns`, −3; `corner`, 0.0404; `needed`, 21; `mean`, 0.0982.
 **Checked by** `tests/unit/test_experiment_epicycles.py` (15 tests); `epicycles-page.test.tsx` (6 tests) and the port's block in
 `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Billions of keys in the blood (`experiments.antibody`)
 
@@ -43236,7 +43237,7 @@ run-up before the first division, T cells, cells that die.
 **Checked by** `tests/unit/test_experiment_antibody.py` (11 tests); `antibody-page.test.tsx` (7 tests) and three tests in
 `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The padlock anyone can close (`experiments.padlock`)
 
@@ -43284,7 +43285,7 @@ Derived: `burglar`, 499 990 divisions, counted; `owner`, 1328 steps.
 **Checked by** `tests/unit/test_experiment_padlock.py` (24 tests); `padlock-page.test.tsx` (7 tests) and four tests in
 `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The code with a hole in it (`experiments.qrcode`)
 
@@ -43333,7 +43334,7 @@ written, not yet run; the port was held to the engine's cases with node, 504 com
 `quarter`, 25 % at level Q (Denso Wave); `modules`, 359 for the message (Table 1); `thirty`, 14 bytes spoilt by a real blot, 31.8 %
 against "approx. 30"; derived: `told`, 25 of 44 lost, 56.8 %; `two_points`, the line from its points 2 and 5.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## A thread that folds itself (`experiments.folding`)
 
@@ -43384,7 +43385,7 @@ power of ten. Derived: `count`, 40,617 shapes from OEIS A001411; `share`, 43.4 %
 **Checked by** `tests/unit/test_experiment_folding.py` (29 tests); `folding-page.test.tsx` (7 tests) and five tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node, step for step.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The indicator and the heart (`experiments.ticking`)
 
@@ -43432,7 +43433,7 @@ and its nerves. The pulses are the model's account of the sinus node, which reac
 **Its checks** (six, `domain/checks/ticking.py`; read on 2026-12-24): `dark`, 0.520 s; `period`, 0.822 s, derived; `stuck`, 50 kΩ,
 derived; `led`, 90 a minute, derived; `jerky`, 19.07837 from Zonneveld's table; `round`, 6.3807 from the series for small μ.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Flip, mirror, find (`experiments.grover`)
 
@@ -43479,7 +43480,7 @@ which box is full and says so: it draws the search, it does not replace the mach
 **Its checks** (six, `domain/checks/grover.py`; read on 2026-12-24), all sourced: `four`, 1; `eight`, 25/32; `blind`, 13/28 by hand;
 `million`, 804 rounds; `early`, 0.8442 after 596; `late`, 0.0945 after 1448.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## How often must one listen? (`experiments.sampling`)
 
@@ -43526,7 +43527,7 @@ eleven with the checks'. Nothing is recorded or stored.
 **Checked by** `tests/unit/test_experiment_sampling.py` (25 tests); `sampling-page.test.tsx` (7 tests) and two tests in `simulate.test.ts`
 are written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Which machine pays more often? (`experiments.bandit`)
 
@@ -43571,7 +43572,7 @@ Six equations, twelve with the checks'. Linked: when to take it, into the valley
 **Checked by** `tests/unit/test_experiment_bandit.py` (every figure of the prose); `bandit-page.test.tsx` (8 tests) and three tests in `simulate.test.ts` are
 written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The egg in the sheet (`experiments.eggcatch`)
 
@@ -43624,7 +43625,7 @@ of sheet and hands, that they wrap round the shell and spread the force, the way
 **Checked by** `tests/unit/test_experiment_eggcatch.py` (27 tests); `eggcatch-page.test.tsx` (6 tests) and three tests in `simulate.test.ts`
 are written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The bay that swings with the tide (`experiments.fundy`)
 
@@ -43670,7 +43671,7 @@ against Rao's 2.5. Derived: `echoes`, 5.05 m as a sum of 200 echoes; `once`, 1.5
 Garrett's paper in Nature (1972; his figures are quoted from his lecture of 2004), McMillan and Haynes (2008), whose server did not answer,
 and Desplanque and Mossman (2004), behind a bot check.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## What a jet engine pushes against (`experiments.jetengine`)
 
@@ -43716,7 +43717,7 @@ losses in the fan; the fuel's own mass in the jet, at most 2.2 % of the air; a b
 `middle_fan`, 12.26 against 12.75, both allowed 5 %; `cruise`, 19.82 against 16.88, allowed 20 %; `efficiency`, 0.778. Derived:
 `no_fan`, 42.03 kN; `wake`, 3.56 MW.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Falling twice, braking twice (`experiments.parachute`)
 
@@ -43760,7 +43761,7 @@ and that a sport canopy of today is a wing that glides and flares.
 against 126 (400 to 425 feet a second); `starnes`, 109 s against 116.0; `closed`, 48.2 m/s against 48.3; `landing`, 5.78 m/s.
 Derived: `at_once`, 72.9 times the weight against 71.9.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## A nudge, years ahead (`experiments.asteroid`)
 
@@ -43805,7 +43806,7 @@ the rule; `enough`, 8.6 mm/s.
 **Checked by** `tests/unit/test_experiment_asteroid.py` (25 tests); `asteroid-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are
 written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Long waves come first (`experiments.swell`)
 
@@ -43851,7 +43852,7 @@ written, not yet run.
 before the swell of 14; `guadalupe`, 14,350 against Munk's 13,500 km; `half`, 10.93 m/s, half a crest's speed; `waves`, 5.76 against 5¾;
 derived: `origin`, 6.17 days against the 6 that were set.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The house on cushions (`experiments.baseisolation`)
 
@@ -43892,7 +43893,7 @@ furthest sample is not quite the turning point).
 **Checked by** `tests/unit/test_experiment_baseisolation.py` (20 tests: every figure above); `baseisolation-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are written,
 not yet run. **Not read**: Kelly's paper of 1990 in *Earthquake Spectra*, Housner and Jennings, Clough and Penzien themselves.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Why 35 degrees are not 35 degrees (`experiments.wetbulb`)
 
@@ -43939,7 +43940,7 @@ habituation, thirst.
 their 192; `limit`, 30.3 °C against Vecellio et al.'s 30.55 ± 0.98; derived: `share`, 74.3 %; `sweat`, 0.41 L an hour; `shut`, 2.56 °C an
 hour.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The tower the wind has drawn (`experiments.towershape`)
 
@@ -43991,7 +43992,7 @@ page's 1.5 % less, its curve joins the ends only); `panels`, 106.92 m from heigh
 **Checked by** `tests/unit/test_experiment_towershape.py` (29 tests); `towershape-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Ten kilos in the hand, over a hundred in the arm (`experiments.forearm`)
 
@@ -44033,7 +44034,7 @@ are written, not yet run.
 `lifter`, 1818 against 1927 N (*University Physics*, the muscle vertical there); `varies`, 32.5 % against "at least 30 %"; derived:
 `peak`, 4 cm at 82.3°; `work`, 71.3 J.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The pipe that beats copper (`experiments.heatpipe`)
 
@@ -44078,7 +44079,7 @@ limits such as boiling in the wick. In the engine's docstring too: the head acro
 **Its checks** (six, `domain/checks/heatpipe.py`; read on 2026-12-24). Sourced, all from the thesis's Table 6-2: `wide_below`,
 `thin_below` and `thin_above`, allowed 8 %; `thin_level`, allowed 15 %. Derived: `rod`, 333.6 K; `flow`, 16.96 mg/s.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The rope and the road (`experiments.suspension`)
 
@@ -44119,7 +44120,7 @@ would sink from 1.60 to 1.64 m if only the road counted.
 
 **Checked by** `tests/unit/test_experiment_suspension.py`, `suspension-page.test.tsx`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The hob that stays cold (`experiments.inductionhob`)
 
@@ -44157,7 +44158,7 @@ allowed); `foil`, 1.78 mΩ; `coil`, 129.3 W; `pan`, 2.277 Ω, the paper's integr
 **Checked by** `tests/unit/test_experiment_inductionhob.py` (15 tests); `inductionhob-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are
 written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The sun that laps itself (`experiments.sunspots`)
 
@@ -44197,7 +44198,7 @@ NASA's words. Five equations, eleven with the checks'. Nothing stored.
 **Checked by** `tests/unit/test_experiment_sunspots.py` (22 tests); `sunspots-page.test.tsx` (8 tests) and three tests in `simulate.test.ts` are
 written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## A bar of chocolate lifts a car (`experiments.foodenergy`)
 
@@ -44246,7 +44247,7 @@ parts of heat for one of work. Derived: `car`, 228.2 m; `bomb`, 2.80 °C; `rest`
 **Checked by** `tests/unit/test_experiment_foodenergy.py` (22 tests); `foodenergy-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The well that flows by itself (`experiments.wellwater`)
 
@@ -44293,7 +44294,7 @@ exercise in Open-File Report 90-183; `double`, twice the lowering at twice the t
 22.4 l/s; `neighbour`, 30.7 l/s; `years`, 198. **Not read**: Thiem's book of 1906 and Bear (1972), only as Wikipedia reports them; the pages
 of the Survey's Water Science School through a reading tool alone (its server refused a plain request), so no check quotes them.
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## Why a river winds (`experiments.meander`)
 
@@ -44344,7 +44345,7 @@ and Wolman's USGS paper 282-B (refused).
 **Checked by** `tests/unit/test_experiment_meander.py` (34 tests); `meander-page.test.tsx` (5 tests) and three tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (figures to 1e-14, the line to 1e-9 m).
 
-**Joins the experiment of the week** on `NINETEENTH_SERIES`, with the nineteenth series.
+**Joins the experiment of the day** on `NINETEENTH_SERIES`, with the nineteenth series.
 
 ## The gyro against rolling (`experiments.shipgyro`)
 
@@ -44387,7 +44388,7 @@ and `small_tip`, 0.942°, the pair's transfer functions. Derived: `torque`, 36 6
 `part_speed`, 10 500 N·m·s at 5700 turns a minute. **Not read**: Perez and Steinmann (2009), only by way of Sathit; the reports of Schlick's trials
 (behind a bot challenge or a paywall), so that the page does not name them.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The tone nobody plays (`experiments.missingtone`)
 
@@ -44433,7 +44434,7 @@ against some 220 (2 % allowed). Derived: `slope`, 204 Hz (0.1 % allowed, 0.03 Hz
 **Checked by** `tests/unit/test_experiment_missingtone.py` (15 tests); `missingtone-page.test.tsx` (6 tests) and four tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (to 1e-14).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Sound that takes aim (`experiments.soundbeam`)
 
@@ -44481,7 +44482,7 @@ first three metres.
 counted on the curve; `soundbeam-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are written, not yet run; the port was held to
 the engine's cases with node (to 2e-16).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The chimney that breaks as it falls (`experiments.chimneyfall`)
 
@@ -44530,7 +44531,7 @@ fast as the stone at 35.3° above the level (Santa Barbara's lecture demonstrati
 **Checked by** `tests/unit/test_experiment_chimneyfall.py` (32 tests); `chimneyfall-page.test.tsx` (7 tests) and four tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (to 1e-15).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Light bounces like a ball (`experiments.compton`)
 
@@ -44569,7 +44570,7 @@ with the gamma ray.
 **Checked by** `tests/unit/test_experiment_compton.py` (25 tests); `compton-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Always at a right angle (`experiments.rightangle`)
 
@@ -44612,7 +44613,7 @@ body twice as heavy; `hydrogen`, Blackett's 9.35° (the page 9.21°, 2 % allowed
 **Checked by** `tests/unit/test_experiment_rightangle.py` (81 tests); `rightangle-page.test.tsx` (7 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Struck low, it comes back (`experiments.cueball`)
 
@@ -44659,7 +44660,7 @@ ball comes back less far), the speed a low strike costs, a slanted cue and its h
 equations of motion); `cueball-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are written, not yet run; the
 port was held to the engine's cases with node, to the last bit.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The race with the soup can (`experiments.souprace`)
 
@@ -44710,7 +44711,7 @@ abstract by way of a search.
 `souprace-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with
 node (1e-13).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The disc that does not tip over (`experiments.frisbee`)
 
@@ -44752,7 +44753,7 @@ written, not yet run; the port was held to the engine's cases with node (to 5e-1
 **Its checks** (six, `domain/checks/frisbee.py`; read on 2026-12-24). Sourced: `far`, 25.6 m against 25 (held to 4 %); `high`, 2.58 m against
 2.55 (2 %); `glide`, 19.6° against 19.3 (2 %). Derived: `roll`, 3.01° a second; `nose`, −290°/s²; `stone`, 8.71 m.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The tree that gives way (`experiments.treewind`)
 
@@ -44797,7 +44798,7 @@ paywalls or a bot check; Rudnicki and others (2004) in its abstract only.
 **Checked by** `tests/unit/test_experiment_treewind.py` (30 tests); `treewind-page.test.tsx` (6 tests) and four tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node, equal to the last bit.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The stone that bends the wrong way (`experiments.curling`)
 
@@ -44840,7 +44841,7 @@ band. **Nothing is held.** Five equations, eleven with the checks'.
 **Checked by** `tests/unit/test_experiment_curling.py` (14 tests); `curling-page.test.tsx` (7 tests) and four tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (4e-16).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## One wing, no engine (`experiments.mapleseed`)
 
@@ -44888,7 +44889,7 @@ seed kept from turning would tip over instead of lying flat.
 **Its checks** (six, `domain/checks/mapleseed.py`; read on 2026-12-24). Sourced: `sink`, 1.069 m/s; `printed`, 14.7 turns a second against
 14.9 measured; `drift`, 43.8 m against 43.9; `start`, 0.86 m against "about 1 m", allowed 25 %. Derived: `balance`, 0.7226; `flat`, 1.637 m/s.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The free kick round the wall (`experiments.freekick`)
 
@@ -44936,7 +44937,7 @@ abstract was).
 **Checked by** `tests/unit/test_experiment_freekick.py` (17 tests); `freekick-page.test.tsx` (6 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The telescope that turns by turning a wheel (`experiments.reactionwheel`)
 
@@ -44986,7 +44987,7 @@ NASA's "approximately 90 degrees in 15 minutes" (5.9 % off, 10 % allowed). Deriv
 **Checked by** `tests/unit/test_experiment_reactionwheel.py` (26 tests); `reactionwheel-page.test.tsx` (6 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (to 1e-15).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The stone that skips over water (`experiments.stoneskip`)
 
@@ -45036,7 +45037,7 @@ length and the speed it costs, against a time loop of another kind. **Not read**
 **Checked by** `tests/unit/test_experiment_stoneskip.py` (16 tests); `stoneskip-page.test.tsx` (4 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (to 1e-15).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## What others do not see (`experiments.colourblind`)
 
@@ -45079,7 +45080,7 @@ held.** Nothing moves. Five equations, eleven with the checks'.
 **Checked by** `tests/unit/test_experiment_colourblind.py` (14 tests); `colourblind-page.test.tsx` (7 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node, to the last bit.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The picture in the pattern (`experiments.magiceye`)
 
@@ -45127,7 +45128,7 @@ Derived: `crossed`, 166.7 mm, two straight lines crossed by halving; `farther`, 
 **Checked by** `tests/unit/test_experiment_magiceye.py` (45 tests, the lines of sight crossed a second way among them); `magiceye-page.test.tsx` (7
 tests) and three tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## How much fits into your head? (`experiments.sevendigits`)
 
@@ -45177,7 +45178,7 @@ Derived: `four`, 12 digits.
 within 0.3 digits while three pairs of runs in ten and more lie half a digit or more apart); `sevendigits-page.test.tsx` (6 tests) and three
 tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## When a light holds still (`experiments.flicker`)
 
@@ -45225,7 +45226,7 @@ Reports 5, 2015, 7861; 12 % allowed). Derived: `hard`, 4/π; `mains`, 0.056 at 1
 **Checked by** `tests/unit/test_experiment_flicker.py` (32 tests); `flicker-page.test.tsx` (7 tests) and four tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Half an hour in the dark (`experiments.darkadapt`)
 
@@ -45281,7 +45282,7 @@ total bleach; `red_lamp`, 11.13 scotopic trolands. **Not read**: Pugh 1975, Mahr
 **Checked by** `tests/unit/test_experiment_darkadapt.py` (21 tests); `darkadapt-page.test.tsx` (6 tests) and three tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (to 4e-15).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The flash that lags (`experiments.flashlag`)
 
@@ -45329,7 +45330,7 @@ not yet run.
 `stopped`, 0; `turned`, −15 against −18.0 ms (21 %); `cancelled`, 23.4 against 26 ms (25 %); `aligned`, 65.1 against 65 %, the value the scatter is
 chosen by. Derived: `way`, 1.24 % for 68.9 ms at 18 % a second.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The cube that flips by itself (`experiments.neckercube`)
 
@@ -45369,7 +45370,7 @@ flipping slows during the first minutes, the finger's delay. One minute does not
 (4.78, allowed 34 %, the error of five observers' mean: an order of magnitude, no more); `chance` scatter over mean 1 without fatigue (0.91, allowed 12 %); `peak` 3.50 s, exact;
 `twice` (derived) twice the wait at twice `τ_a` (1.96, allowed 3 %).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Stripes nobody drew (`experiments.machbands`)
 
@@ -45416,7 +45417,7 @@ screen's 129 steps up the ramp, and the other accounts (edge and bar detectors, 
 **Checked by** `tests/unit/test_experiment_machbands.py` (25 tests); `machbands-page.test.tsx` (7 tests) and four tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (1114 numbers, the largest difference 3·10⁻¹⁵).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## One voice in the crowd (`experiments.cocktail`)
 
@@ -45465,7 +45466,7 @@ written, not yet run; the port was held to the engine's cases with node.
 against 10.8 (10 %); `higher`, 6.1 against 7.6 (20 %, the listeners' own spread); `behind`, 0; `echo`, 2.66 dB with nothing in common. Derived:
 `errors`, 9.61 dB, both errors averaged over their bell curves.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Head first (`experiments.standup`)
 
@@ -45511,7 +45512,7 @@ muscles' strength, where the swing comes from.
 **Checked by** `tests/unit/test_experiment_standup.py` (24 tests); `standup-page.test.tsx` (7 tests) and four tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (1e-14).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## When the ladder slips (`experiments.ladder`)
 
@@ -45554,7 +45555,7 @@ the official rule as its source has it and no advice.
 **Checked by** `tests/unit/test_experiment_ladder.py` (71 tests); `ladder-page.test.tsx` (7 tests) and three tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node, to 2e-16.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Is the crown gold? (`experiments.crown`)
 
@@ -45599,7 +45600,7 @@ Latin, the Carmen de ponderibus.
 **Checked by** `tests/unit/test_experiment_crown.py` (29 tests); `crown-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The dome that cracks at the foot (`experiments.dome`)
 
@@ -45648,7 +45649,7 @@ thesis on masonry domes (MIT 2006; the server gave no PDF), Heyman's minimum thi
 **Checked by** `tests/unit/test_experiment_dome.py` (31 tests); `dome-page.test.tsx` (6 tests) and four tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (to 3e-14).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The crane that leans back when empty (`experiments.crane`)
 
@@ -45694,7 +45695,7 @@ derived, on the assumed 11 m and 29 t: `full`, 42.7 t·m; `forwards`, 2.07 t; `b
 **Checked by** `tests/unit/test_experiment_crane.py` (15 tests); `crane-page.test.tsx` (6 tests) and two tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node, to the last bit.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The shrimp with the bang (`experiments.pistolshrimp`)
 
@@ -45740,7 +45741,7 @@ Au and Banks 1998.
 **Checked by** `tests/unit/test_experiment_pistolshrimp.py` (34 tests); `pistolshrimp-page.test.tsx` (4 tests) and four tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (to 1e-9).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The satellite that stands still (`experiments.geostation`)
 
@@ -45787,7 +45788,7 @@ with node (no difference).
 **Its checks** (six, `domain/checks/geostation.py`; read on 2026-12-25). Sourced: `height`, 35,786 km; `elevation`, 38.1935° (the page 38.170);
 `azimuth`, 140.7685°; `delay`, 240 ms (the page 238.7); `edge`, 81.326° (the page 81.300). Derived: `slip`, −1.2804° a day.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The boat that weighs nothing (`experiments.boatlift`)
 
@@ -45829,7 +45830,7 @@ written, not yet run; the port was held to the engine's cases with node (no diff
 **Its checks** (six, `domain/checks/boatlift.py`; read on 2026-12-25). Sourced: `same_weight`, 500 t; `centimetre`, 2 t; `peterborough`, 130.8 against
 the ASME's 130.6 t. Derived: `half_turn`, 240 s; `level_limit`, 1.984 kWh; `gates_shut`, 2.808 kWh.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Three tonnes that float (`experiments.balloon`)
 
@@ -45874,7 +45875,7 @@ weather, a launch above the sea.
 **Checked by** `tests/unit/test_experiment_balloon.py` (12 tests); `balloon-page.test.tsx` (7 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node, equal to the last bit.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## More grain, but no more pressure below (`experiments.silo`)
 
@@ -45921,7 +45922,7 @@ same run's end); `bigger`, 21.3 % in the 60 cm box (23.5 here, with the small bo
 **Checked by** `tests/unit/test_experiment_silo.py` (34 tests); `silo-page.test.tsx` (7 tests) and four tests in `simulate.test.ts` are written,
 not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## A piano in the ear (`experiments.cochlea`)
 
@@ -45971,7 +45972,7 @@ Hz at 16.31 mm against the map's 16.45 (1.5 % allowed). Derived: `octave`, 4.89 
 **Checked by** `tests/unit/test_experiment_cochlea.py` (17 tests); `cochlea-page.test.tsx` (6 tests) and four tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (worst 2e-12).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The tower that does not fall (`experiments.pisa`)
 
@@ -46023,7 +46024,7 @@ needed: the row's bearing capacity is, as the authors say, not what threatened t
 **Checked by** `tests/unit/test_experiment_pisa.py` (30 tests); `pisa-page.test.tsx` (7 tests) and three tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (to 5e-16).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The dune that walks (`experiments.dunes`)
 
@@ -46069,7 +46070,7 @@ figure, 5 % allowed); `face`, 34°. Derived: `turnover`, 18.44 years; `catch`, 4
 **Checked by** `tests/unit/test_experiment_dunes.py` (26 tests); `dunes-page.test.tsx` (7 tests) and four tests in `simulate.test.ts` are written, not
 yet run; the port was held to the engine's cases with node (to 8e-16).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The dune that hums (`experiments.singingsand`)
 
@@ -46112,7 +46113,7 @@ integrated.
 **Checked by** `tests/unit/test_experiment_singingsand.py` (24 tests); `singingsand-page.test.tsx` (6 tests) and three tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node, equal to the last bit.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The hole that shortens the flute (`experiments.fluteholes`)
 
@@ -46160,7 +46161,7 @@ the lowest hole's place in tune, 306.8 mm against the manual's 305; `all_open`, 
 hole (arXiv:1106.0655): `forked`, 500.6 Hz; `forked_high`, 904.2. **Not read**: Coltman 1979, Benade, Hopkin, Nederveen, which the manual and
 the paper cite.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Voices across the lake (`experiments.nightsound`)
 
@@ -46205,7 +46206,7 @@ the speed); `shear`, 4 m/s a kilometre for 7.5 °C a kilometre (to 12 %, the sou
 
 **Checked by** `tests/unit/test_experiment_nightsound.py`, `nightsound-page.test.tsx`, `simulate.test.ts`.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## A song as a groove (`experiments.vinyl`)
 
@@ -46251,7 +46252,7 @@ beyond the abstract, IEC 60098, the AES's papers.
 **Checked by** `tests/unit/test_experiment_vinyl.py` (31 tests); `vinyl-page.test.tsx` (7 tests) and four tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (4e-15).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Green below, red above (`experiments.aurora`)
 
@@ -46300,7 +46301,7 @@ energies, air other than the Standard's. The build-up after the electrons come b
 **Checked by** `tests/unit/test_experiment_aurora.py` (28 tests); `aurora-page.test.tsx` (7 tests) and four tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (to 2e-15).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The whip that outruns sound (`experiments.whipcrack`)
 
@@ -46350,7 +46351,7 @@ of the mass in the far half; `clock`, 0.398 s.
 **Checked by** `tests/unit/test_experiment_whipcrack.py` (22 tests); `whipcrack-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (worst 5e-16).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Braking until the tank is empty (`experiments.moonlanding`)
 
@@ -46397,7 +46398,7 @@ engine only.
 which none lands as gently on less); `moonlanding-page.test.tsx` (7 tests) and four tests in `simulate.test.ts` are written, not yet run; the
 port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The piano that is out of tune on purpose (`experiments.pianostretch`)
 
@@ -46446,7 +46447,7 @@ ear's own liking for wide octaves, and that single octaves scatter round the smo
 **Checked by** `tests/unit/test_experiment_pianostretch.py` (15 tests); `pianostretch-page.test.tsx` (7 tests) and four tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (to 5e-15).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The figure eight of the noon sun (`experiments.analemma`)
 
@@ -46487,7 +46488,7 @@ time, every hour but noon. On other worlds the twelve months are twelve parts of
 **Checked by** `tests/unit/test_experiment_analemma.py` (17 tests); `analemma-page.test.tsx` (6 tests) and three tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (values to 1e-9, the day of a flat crest to 1e-5).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Blunt flies cooler (`experiments.heatshield`)
 
@@ -46535,7 +46536,7 @@ angle assumed). Derived: `flow`, 7.8 MW/m² from Sutton's and Graves's own coeff
 **Checked by** `tests/unit/test_experiment_heatshield.py` (20 tests); `heatshield-page.test.tsx` (5 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (to 2e-14).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## A rope into space (`experiments.spaceelevator`)
 
@@ -46586,7 +46587,7 @@ beyond the abstract (Europe PMC) and the supplement.
 **Checked by** `tests/unit/test_experiment_spaceelevator.py`; `spaceelevator-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (to 4e-16).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The heavier, the smaller (`experiments.whitedwarf`)
 
@@ -46634,7 +46635,7 @@ tonnes a cubic centimetre (1 %).
 **Checked by** `tests/unit/test_experiment_whitedwarf.py` (20 tests); `whitedwarf-page.test.tsx` (7 tests) and five tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (6e-15).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Junk that makes junk (`experiments.spacejunk`)
 
@@ -46679,7 +46680,7 @@ air); `best_case`, 318 against "about twice" 200 (25 % allowed); `air`, 353 agai
 **Checked by** `tests/unit/test_experiment_spacejunk.py` (27 tests); `spacejunk-page.test.tsx` (7 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (to 2e-16).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## A telescope as large as the earth (`experiments.radiodish`)
 
@@ -46729,7 +46730,7 @@ them.
 **Checked by** `tests/unit/test_experiment_radiodish.py` (28 tests); `radiodish-page.test.tsx` (6 tests) and five tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (2e-14).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Glue needs closeness (`experiments.superglue`)
 
@@ -46773,7 +46774,7 @@ figures make 114). Derived: `near`, 339 against 350 N (4 %); `far`, 0.64 against
 **Checked by** `tests/unit/test_experiment_superglue.py` (23 tests); `superglue-page.test.tsx` (6 tests) and three tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## A spoon of powder holds a glass of water (`experiments.diaper`)
 
@@ -46822,7 +46823,7 @@ against 58.8 (10 %); `tight`, 16.8 against 15.8 (8 %); `kept_out`, 23.2 % (the p
 **Checked by** `tests/unit/test_experiment_diaper.py` (103 tests); `diaper-page.test.tsx` (5 tests) and four tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (no difference above 2e-11).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The sea is turning more acidic (`experiments.oceanacid`)
 
@@ -46867,7 +46868,7 @@ Ocean with the seasons (582, 14 % off, 20 % allowed: the model has only a yearly
 **Checked by** `tests/unit/test_experiment_oceanacid.py` (40 tests); `oceanacid-page.test.tsx` (6 tests) and three tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (to 2e-14).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Four atoms of silver (`experiments.darkroom`)
 
@@ -46910,7 +46911,7 @@ Hamilton and Urbach (1966, named by Adler), Tani in *Physics Today* (only its fi
 **Checked by** `tests/unit/test_experiment_darkroom.py` (12 tests); `darkroom-page.test.tsx` (7 tests) and three tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (to 2e-16).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Every sunset on the moon (`experiments.redmoon`)
 
@@ -46956,7 +46957,7 @@ and, at 440 nm, 20.7 against 22.2, and the page says so); `airless`, 0. Derived:
 **Checked by** `tests/unit/test_experiment_redmoon.py` (16 tests); `redmoon-page.test.tsx` (6 tests) and three tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (no difference above 1e-14).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Together they melt sooner (`experiments.solder`)
 
@@ -47002,7 +47003,7 @@ eutectic is left, and changes in the solid. **Left out, and not said:** the cruc
 **Checked by** `tests/unit/test_experiment_solder.py` (22 tests); `solder-page.test.tsx` (6 tests) and five tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (to 3e-14).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Lime swapped for salt (`experiments.softener`)
 
@@ -47047,7 +47048,7 @@ button shows the brine before it). Derived: `lasts`, 166.7 L; `freed`, 92.4 % in
 **Checked by** `tests/unit/test_experiment_softener.py` (19 tests); `softener-page.test.tsx` (6 tests) and five tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The hose that takes three people (`experiments.firehose`)
 
@@ -47095,7 +47096,7 @@ the jolt on opening, the jet's reach.
 **Checked by** `tests/unit/test_experiment_firehose.py` (21 tests); `firehose-page.test.tsx` (6 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Hard by quenching (`experiments.steel`)
 
@@ -47143,7 +47144,7 @@ these bars); `half`, 54 HRC half and half (55.3). Derived: `left`, 13.9 % austen
 **Checked by** `tests/unit/test_experiment_steel.py` (38 tests); `steel-page.test.tsx` (7 tests) and four tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Chocolate that snaps (`experiments.chocolate`)
 
@@ -47191,7 +47192,7 @@ cold instead of one). Derived: `grown`, 4.13 %, the logistic equation solved by 
 **Checked by** `tests/unit/test_experiment_chocolate.py` (28 tests); `chocolate-page.test.tsx` (6 tests) and four tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Sulphur makes the tyre (`experiments.vulcanise`)
 
@@ -47239,7 +47240,7 @@ crystals, tearing, oxygen and ageing, the time of the cure, and what else is in 
 **Checked by** `tests/unit/test_experiment_vulcanise.py` (36 tests, one of them throws 40,000 chains); `vulcanise-page.test.tsx` (6 tests) and
 four tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (to 3e-16).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Walk in a boat and it slides away (`experiments.boatwalk`)
 
@@ -47280,7 +47281,7 @@ Derived: `closed`, 0.942 m. The canoe is an exercise worked in a forum, with its
 **Checked by** `tests/unit/test_experiment_boatwalk.py` (16 tests); `boatwalk-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The jump on the scale (`experiments.forceplate`)
 
@@ -47325,7 +47326,7 @@ three test what follows from them, not a prediction.
 `forceplate-page.test.tsx` (6 tests) and four tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node
 (1e-14).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Curls that hate water (`experiments.haircurl`)
 
@@ -47374,7 +47375,7 @@ hair, and say so. Derived: `damp`, 75.8 against 79.1 % lost, from the source's s
 **Checked by** `tests/unit/test_experiment_haircurl.py` (24 tests); `haircurl-page.test.tsx` (6 tests) and three tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Half as fast as the jet (`experiments.pelton`)
 
@@ -47415,7 +47416,7 @@ the usual 46 % assumed for Bieudron's rated speed (17 %). Derived: `board`, 0.5.
 **Checked by** `tests/unit/test_experiment_pelton.py` (14 tests); `pelton-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (no difference above 1e-15).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Cooling without power (`experiments.claycooler`)
 
@@ -47461,7 +47462,7 @@ allowed), and their pot was narrower and taller, with water added every half hou
 **Checked by** `tests/unit/test_experiment_claycooler.py` (28 tests); `claycooler-page.test.tsx` (6 tests) and three tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (863 numbers, 2 parts in 10¹⁵).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Not how far, but how much rope (`experiments.climbingrope`)
 
@@ -47508,7 +47509,7 @@ here: the rule leaves the weight out). Derived: `static`, 11.2 kN; `braking`, 0.
 **Checked by** `tests/unit/test_experiment_climbingrope.py` (39 tests); `climbingrope-page.test.tsx` (7 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## A push like two sheets of paper (`experiments.iondrive`)
 
@@ -47553,7 +47554,7 @@ cruise phase), 1.82 against 1.81 km/s; `chemical`,
 `iondrive-page.test.tsx` (5 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with
 node (3 parts in 10¹⁶).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The kernel as a boiler (`experiments.popcorn`)
 
@@ -47592,7 +47593,7 @@ both); `steam`, 5.74. Derived: `water`, 287 against 286.
 **Checked by** `tests/unit/test_experiment_popcorn.py` (18 tests); `popcorn-page.test.tsx` (6 tests) and four tests in `simulate.test.ts` are written, not
 yet run; the port was held to the engine's cases with node (5e-15).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Smoke swallows the current (`experiments.smokealarm`)
 
@@ -47638,7 +47639,7 @@ none (1 %); `foot`, 2.01 against 2 %. Derived: `sixth`, 8.33 against 8 (5 %: 0.1
 **Checked by** `tests/unit/test_experiment_smokealarm.py` (31 tests); `smokealarm-page.test.tsx` (6 tests) and three tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (largest difference 7e-15).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Heat finds the gap (`experiments.thermalbridge`)
 
@@ -47688,7 +47689,7 @@ advice and does not say whether mould grows on a real wall.
 **Checked by** `tests/unit/test_experiment_thermalbridge.py` (14 tests); `thermalbridge-page.test.tsx` (6 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (largest difference 5e-11).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Hotter than boiling (`experiments.pressurecooker`)
 
@@ -47735,7 +47736,7 @@ for 3 cm at 99.5 °C (16.25). Derived: `above`, 112.42 °C (112.60); `chemistry`
 **Checked by** `tests/unit/test_experiment_pressurecooker.py` (42 tests); `pressurecooker-page.test.tsx` (6 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (2 parts in 10¹⁵).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Four degrees at the bottom (`experiments.lakefreeze`)
 
@@ -47782,7 +47783,7 @@ peak). The page does not say whether ice bears a load.
 `lakefreeze-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with
 node (6 parts in 10¹⁶).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The taller, the better it draws (`experiments.chimneydraft`)
 
@@ -47822,7 +47823,7 @@ Wikipedia's formula. Derived: `best`, 293 °C from Rankine's half density; `duct
 **Checked by** `tests/unit/test_experiment_chimneydraft.py` (41 tests); `chimneydraft-page.test.tsx` (5 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's 29 cases with node.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## When the mirror fogs (`experiments.fogmirror`)
 
@@ -47867,7 +47868,7 @@ again by another method.
 **Checked by** `tests/unit/test_experiment_fogmirror.py` (17 tests); `fogmirror-page.test.tsx` (7 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (largest difference 8e-16).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## When all atoms do the same (`experiments.condensate`)
 
@@ -47915,7 +47916,7 @@ Derived: `ordinary`, 7.84 of 40 000, Boltzmann's sum by hand (1e-6).
 **Checked by** `tests/unit/test_experiment_condensate.py` (23 tests); `condensate-page.test.tsx` (6 tests) and four tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (largest difference 2e-15).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Warm in the crowd (`experiments.penguins`)
 
@@ -47964,7 +47965,7 @@ a lone bird's here, 4.1 on 100 by 61 cells; at a wind of 2 7.5 and 7.7): below a
 **Checked by** `tests/unit/test_experiment_penguins.py` (43 tests); `penguins-page.test.tsx` (8 tests) and three tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The reactor nobody built (`experiments.oklo`)
 
@@ -48015,7 +48016,7 @@ molecules; `latest`, 930 million years.
 **Checked by** `tests/unit/test_experiment_oklo.py` (16 tests, the neutrons' ends summing to all of them among them); `oklo-page.test.tsx` (7 tests)
 and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (2 parts in 10¹⁶).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Where X-rays come from (`experiments.xraytube`)
 
@@ -48061,7 +48062,7 @@ against a measured 3.9 J, held to 30 %; `moseley`, 8.00 keV. Derived: `lines`, 2
 **Checked by** `tests/unit/test_experiment_xraytube.py` (14 tests); `xraytube-page.test.tsx` (6 tests) and three tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (largest relative difference 7e-15).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The energy that was missing (`experiments.betadecay`)
 
@@ -48103,7 +48104,7 @@ E's shape is carried on, not measured; the neutrino's mass counts at the end onl
 **Checked by** `tests/unit/test_experiment_betadecay.py` (32 tests); `betadecay-page.test.tsx` (8 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node, to 2·10⁻¹⁴.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The wind that shook a bridge apart (`experiments.flutter`)
 
@@ -48149,7 +48150,7 @@ equation stepped by Runge and Kutta; `stiffer`, 60.0 km/h.
 **Checked by** `tests/unit/test_experiment_flutter.py` (17 tests); `flutter-page.test.tsx` (6 tests) and three tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (largest difference 3e-14).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The dice nobody can know (`experiments.quantumdice`)
 
@@ -48193,7 +48194,7 @@ standard errors.
 **Checked by** `tests/unit/test_experiment_quantumdice.py` (21 tests); `quantumdice-page.test.tsx` (8 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (largest difference 5e-14).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Iron's hidden magnets (`experiments.domains`)
 
@@ -48239,7 +48240,7 @@ opposing field in steel.
 **Checked by** `tests/unit/test_experiment_domains.py` (23 tests); `domains-page.test.tsx` (8 tests) and three tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (every domain the same, fields within 4e-16).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The mass that stays put (`experiments.seismometer`)
 
@@ -48272,7 +48273,7 @@ frequencies); `halfwave`, his e^(−π) = 4.3 % against the stepped jerk (allowe
 
 **Checked by** `tests/unit/test_experiment_seismometer.py` (28 tests: every figure above); `seismometer-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The clock runs slow in the mountains (`experiments.gravitypendulum`)
 
@@ -48318,7 +48319,7 @@ Derived: `gain`, 228.8 s from equator to pole.
 **Checked by** `tests/unit/test_experiment_gravitypendulum.py` (33 tests); `gravitypendulum-page.test.tsx` (7 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Springs alone will not do (`experiments.shockabsorber`)
 
@@ -48364,7 +48365,7 @@ None holds the model against a measured car; none was found in the open.
 **Checked by** `tests/unit/test_experiment_shockabsorber.py` (29 tests, among them both closed forms against their integrals over the frequency);
 `shockabsorber-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (3e-11).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Why coffee spills (`experiments.coffeespill`)
 
@@ -48418,7 +48419,7 @@ first), a cup that widens upwards.
 (6 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (largest
 difference 7e-15).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## How far is house from mouse? (`experiments.editdistance`)
 
@@ -48462,7 +48463,7 @@ of ten. **Nothing is held; nothing is stored or sent.** Four equations, ten with
 `editdistance-page.test.tsx` (7 tests) and three tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with
 node, and the drawings and formulas were rendered in all seven languages there.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Important, seen from where? (`experiments.pagerank`)
 
@@ -48510,7 +48511,7 @@ against 3.6; `blend`, 20.7 %, the mean of two views reckoned round by round. Der
 **Checked by** `tests/unit/test_experiment_pagerank.py` (46 tests); `pagerank-page.test.tsx` (8 tests) and three tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (3397 values, no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Noise one does not hear (`experiments.fmradio`)
 
@@ -48558,7 +48559,7 @@ written, not yet run; the port was held to the engine's cases with node (6e-13).
 18.75 against the lecture's 19 dB (2 % allowed); `height`, 15.00 against 14.97 dB (1 %); `beat`, 34.34 against 33.72 dB (3 %: the page's low-pass
 dampens the highest tones, where the beat's noise is strongest). Derived: `thirty`, 30°.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The switch that counts (`experiments.rcd`)
 
@@ -48600,7 +48601,7 @@ figures. The other path is drawn as a resistor, never as a person; no advice, no
 **Checked by** `tests/unit/test_experiment_rcd.py` (36 tests); `rcd-page.test.tsx` (7 tests) and three tests in `simulate.test.ts` are written, not
 yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Why geese fly in a wedge (`experiments.vformation`)
 
@@ -48644,7 +48645,7 @@ the model, one in how it is computed, eleven with the checks'. No course lesson,
 **Checked by** `tests/unit/test_experiment_vformation.py` (12 tests); `vformation-page.test.tsx` (6 tests) and four tests in `simulate.test.ts` are written, not
 yet run; the port was held to the engine's cases with node (at most 1e-8 apart, at the best gap's search).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The jolt that stops the chaos (`experiments.defib`)
 
@@ -48692,7 +48693,7 @@ disturbance's decay by Sugimura and Kori. Derived: `delivered`, 95.0 % after 12 
 **Checked by** `tests/unit/test_experiment_defib.py` (16 tests); `defib-page.test.tsx` (6 tests) and four tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Warm feet would be costly (`experiments.countercurrent`)
 
@@ -48738,7 +48739,7 @@ birds are not known, so an agreement would be chosen.
 **Checked by** `tests/unit/test_experiment_countercurrent.py` (17 tests); `countercurrent-page.test.tsx` (5 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Positive, and mostly healthy still (`experiments.bayestest`)
 
@@ -48777,7 +48778,7 @@ the question. Four equations, ten with the checks'. No sound, nothing stored. No
 **Checked by** `tests/unit/test_experiment_bayestest.py` (96 tests); `bayestest-page.test.tsx` (8 tests) and three tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (17 settings, no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Whoever has less is likelier to lose (`experiments.ruin`)
 
@@ -48825,7 +48826,7 @@ players.
 `ruin-page.test.tsx` (6 tests) and four tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (60
 tables, six rows of games, no difference).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The warm wind from the cold mountain (`experiments.foehn`)
 
@@ -48871,7 +48872,7 @@ Derived: `poisson`, 11.3 against 12.0 K by the potential temperature (7 %, the s
 **Checked by** `tests/unit/test_experiment_foehn.py` (15 tests); `foehn-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are written,
 not yet run; the port was held to the engine's cases with node (3e-16).
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## First nothing, then all of it (`experiments.ketchup`)
 
@@ -48918,7 +48919,7 @@ what comes out during the jolt itself is not given. The task's blood was dropped
 **Checked by** `tests/unit/test_experiment_ketchup.py` (16 tests); `ketchup-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## Why a knot holds (`experiments.knots`)
 
@@ -48964,7 +48965,7 @@ not proportional to the force. The thief knot (Leuthäusser's eq. 21, Patil's Γ
 **Checked by** `tests/unit/test_experiment_knots.py` (34 tests); `knots-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are written, not
 yet run; the port was held to the engine's cases with node (1e-13), and the drawings were rendered in seven languages with no label outside or on another.
 
-**Joins the experiment of the week** on `TWENTIETH_SERIES`, with the twentieth series.
+**Joins the experiment of the day** on `TWENTIETH_SERIES`, with the twentieth series.
 
 ## The pendulum that always takes the same time (`experiments.cycloidpendulum`)
 
@@ -49005,7 +49006,7 @@ the string does not lie cleanly.
 **Checked by** `tests/unit/test_experiment_cycloidpendulum.py` (22 tests); `cycloidpendulum-page.test.tsx` (8 tests) and two tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (1e-16).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The cord that winds up (`experiments.tetherball`)
 
@@ -49049,7 +49050,7 @@ from the involute's length; `taken`, 1.6875 kg·m²/s, Newton's law stepped 20 0
 **Checked by** `tests/unit/test_experiment_tetherball.py`, both paths against Newton's law among them; `tetherball-page.test.tsx` (5 tests)
 and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (1e-15).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Small means fast (`experiments.somersault`)
 
@@ -49092,7 +49093,7 @@ paper's own table); `flight`, 1.55 s (the source's whole range); `filmed`, 1.87 
 the dive); `somersault-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the
 engine's cases with node (2e-16).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The ball that turns late (`experiments.bowlinghook`)
 
@@ -49140,7 +49141,7 @@ papers' equations stepped by 0.1 ms (1e-3 allowed for the steps); `real`, 15 m o
 equations of motion); `bowlinghook-page.test.tsx` (7 tests) and three tests in `simulate.test.ts` are written, not yet run; the port
 was held to the engine's cases with node (1e-14).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The Earth is not round (`experiments.earthbulge`)
 
@@ -49180,7 +49181,7 @@ three-axed shape from a day of 2.65 h on: the page says so where it applies (κ 
 **Checked by** `tests/unit/test_experiment_earthbulge.py` (26 tests, among them the pull summed over the ball by discs); `earthbulge-page.test.tsx` (6
 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (2e-12).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Always at half past ten (`experiments.sunsync`)
 
@@ -49218,7 +49219,7 @@ gyroscope wheel, the noon sun's figure eight, the geostationary satellite and th
 formula is within half a per cent); `sunsync-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held
 to the engine's cases with node (3e-14).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Two weights stop the satellite (`experiments.despin`)
 
@@ -49262,7 +49263,7 @@ yo-yo with springs, which makes up for part of the errors, is named only in the 
 **Checked by** `tests/unit/test_experiment_despin.py` (36 tests, both conservation laws in every phase among them); `despin-page.test.tsx` (6 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (2e-14).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Small and heavy? (`experiments.sizeweight`)
 
@@ -49307,7 +49308,7 @@ says "alike", since a gram's step in the box is felt by up to 2.2 g.
 **Checked by** `tests/unit/test_experiment_sizeweight.py` (28 tests); `sizeweight-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts` are written, not yet run.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## White and gold, or blue and black? (`experiments.thedress`)
 
@@ -49350,7 +49351,7 @@ and `blue`, b* −65.3.
 **Checked by** `tests/unit/test_experiment_thedress.py` (34 tests); `thedress-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are
 written, not yet run.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The ball on a fingertip (`experiments.fingerball`)
 
@@ -49394,7 +49395,7 @@ the ball's wall and valve. Below 0.5 rad/s the rubbing fades in, so that a still
 **Checked by** `tests/unit/test_experiment_fingerball.py` (22 tests); `fingerball-page.test.tsx` (6 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (7e-15).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## To space by sling (`experiments.spinlaunch`)
 
@@ -49442,7 +49443,7 @@ drag, wind, the earth's turning.
 **Checked by** `tests/unit/test_experiment_spinlaunch.py` (25 tests); `spinlaunch-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are written,
 not yet run; the port was held to the engine's cases with node (6e-12).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The guitar that hardly sounds (`experiments.guitarpickup`)
 
@@ -49482,7 +49483,7 @@ against −3 dB (all Tillman) and `doubled` (Wikipedia) are sourced, `first` 0.5
 **Checked by** `tests/unit/test_experiment_guitarpickup.py` (25 tests); `guitarpickup-page.test.tsx` (5 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (2e-14).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Catch the ruler! (`experiments.rulerdrop`)
 
@@ -49528,7 +49529,7 @@ device adds.
 **Checked by** `tests/unit/test_experiment_rulerdrop.py` (19 tests); `rulerdrop-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## When the front wheel rises (`experiments.wheelie`)
 
@@ -49568,7 +49569,7 @@ point, from the energy. The sourced ones are published formulas and one publishe
 **Checked by** `tests/unit/test_experiment_wheelie.py` (16 tests, 101 with their parameters); `wheelie-page.test.tsx` (8 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the
 engine's cases with node (4e-15).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The match and its strip (`experiments.matchstick`)
 
@@ -49611,7 +49612,7 @@ ignition time under a heat flux (746.6 here); `quick`, 0.425 m/s; `warm`, 1 K.
 **Checked by** `tests/unit/test_experiment_matchstick.py` (17 tests); `matchstick-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The toast lands on its butter (`experiments.toast`)
 
@@ -49655,7 +49656,7 @@ forms; `smooth`, 0.713 rad, Borghi's; `filmed_little`, 6.93 rad/s, and `filmed_m
 `toast-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are written, not yet run; the port was held to the
 engine's cases with node (1e-15).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The hill everyone sees differently (`experiments.contrastchart`)
 
@@ -49701,7 +49702,7 @@ sight, the slant at the picture's edges, and that a curve of averaged numbers is
 **Checked by** `tests/unit/test_experiment_contrastchart.py` (21 tests); `contrastchart-page.test.tsx` (6 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (4e-15).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The magnet that turns (`experiments.einsteindehaas`)
 
@@ -49746,7 +49747,7 @@ ratio; `berlin`, 2.00 cm, their equation 16 with their readings (1 %); `ten`, 9.
 `einsteindehaas-page.test.tsx` (7 tests) and three tests in `simulate.test.ts` are written, not yet run; the port was held to the
 engine's cases with node (1e-15).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Saving up for a flash (`experiments.flashcharge`)
 
@@ -49795,7 +49796,7 @@ voltage left when the tube goes out, a battery running down, electronics that cu
 **Checked by** `tests/unit/test_experiment_flashcharge.py`; `flashcharge-page.test.tsx` (7 tests) and two tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Light from the wheel (`experiments.bikedynamo`)
 
@@ -49842,7 +49843,7 @@ circuit passes on 54 % there, so if anything it brakes too much. A first text ha
 **Checked by** `tests/unit/test_experiment_bikedynamo.py`; `bikedynamo-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Speeding up or climbing? (`experiments.falseclimb`)
 
@@ -49887,7 +49888,7 @@ the pilot and tips the pull further back). The angle between nose and path, too.
 open and the delay against small steps); `falseclimb-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are written,
 not yet run; the port was held to the engine's cases with node (1e-13).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Which way do the stripes go? (`experiments.barberpole`)
 
@@ -49933,7 +49934,7 @@ the checks'. No lesson fits (there is no differential equation). No sound, nothi
 **Checked by** `tests/unit/test_experiment_barberpole.py`, the ends followed one by one among them; `barberpole-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (1e-13).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## How many balls can one follow? (`experiments.trackballs`)
 
@@ -49977,7 +49978,7 @@ of the field of view, how far from the gaze a ball is.
 **Checked by** `tests/unit/test_experiment_trackballs.py` (12 tests); `trackballs-page.test.tsx` (6 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node, equal to the last digit.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The one red thing pops out (`experiments.findred`)
 
@@ -50021,7 +50022,7 @@ for two digits); `guided`, 0.5, half of them red. Derived: `all_red`, 1330 ms; `
 **Checked by** `tests/unit/test_experiment_findred.py` (14 tests, 3000 drawn searches among them); `findred-page.test.tsx` (6 tests) and
 three tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (1e-12).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The bird on the wire (`experiments.birdwire`)
 
@@ -50065,7 +50066,7 @@ to the 500 is our reading). Derived: `full_load`, 3.91 mV; `phases`, 11,547 V, f
 **Checked by** `tests/unit/test_experiment_birdwire.py` (21 tests); `birdwire-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's 26 cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The storm that cuts the power (`experiments.solarstorm`)
 
@@ -50111,7 +50112,7 @@ rounds); `depth`, 871 km (1 ‰, the formula's 503 is rounded); `severe`, 60 A, 
 **Checked by** `tests/unit/test_experiment_solarstorm.py` (20 tests); `solarstorm-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's 16 storms with node (no difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The asteroid that flies apart (`experiments.rubblepile`)
 
@@ -50159,7 +50160,7 @@ slowing down as it sheds.
 `rubblepile-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the
 engine's cases with node (1e-15).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The triangle nobody drew (`experiments.illusorytriangle`)
 
@@ -50205,7 +50206,7 @@ figures were squares). Derived: `tolerance`, 1.875°, from the 15′; `leeway`, 
 `illusorytriangle-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the
 engine's cases with node (1e-16).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## One flash, two beeps (`experiments.soundflash`)
 
@@ -50256,7 +50257,7 @@ also answer nought, which counts as wrong there and does not exist in the model;
 `soundflash-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's
 cases with node (2e-15).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The tone behind the noise (`experiments.tonethroughnoise`)
 
@@ -50308,7 +50309,7 @@ under the page's (5 % allowed). Derived: `wide`, 63.31 dB; `page`, 58.75 dB, the
 **Checked by** `tests/unit/test_experiment_tonethroughnoise.py` (21 tests); `tonethroughnoise-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (3e-16).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Turning in the head (`experiments.mentalrotation`)
 
@@ -50355,7 +50356,7 @@ against 1.8913 s (the table is rounded). Derived: `slowest`, 6 s; `mirrored`, 3.
 `mentalrotation-page.test.tsx` and four tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's
 cases with node (1e-13).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Equally loud is not equally strong (`experiments.equalloud`)
 
@@ -50397,7 +50398,7 @@ against 30.3, 2 %. Derived: `million`, 967 000; `turned`, 30.7 phon, by halving 
 **Checked by** `tests/unit/test_experiment_equalloud.py` (21 tests); `equalloud-page.test.tsx` (8 tests) and three tests in `simulate.test.ts` are written, not yet
 run; the port was held to the engine's cases with node (3e-16).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Hot like heat (`experiments.chilli`)
 
@@ -50439,7 +50440,7 @@ name its ten degrees), `like` 42.96 °C and `cool` 31.16 °C derived.
 **Checked by** `tests/unit/test_experiment_chilli.py` (24 tests); `chilli-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (1e-16).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The hole in the pavement (`experiments.streetpainting`)
 
@@ -50478,7 +50479,7 @@ All closed forms, held to 10⁻⁹.
 **Checked by** `tests/unit/test_experiment_streetpainting.py` (17 tests, among them the leaning box's corners on the onlooker's lines of sight); `streetpainting-page.test.tsx`
 (7 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (1e-14).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Light in slices (`experiments.dimmer`)
 
@@ -50521,7 +50522,7 @@ temperature, light that grows faster than heat, the dimmer's losses and choke, t
 `dimmer-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's
 cases with node (2e-10).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The metal that current sets free (`experiments.aluminium`)
 
@@ -50566,7 +50567,7 @@ allowed); `gas`, 1.22 kg, with no metal lost; `best`, 46 %.
 `aluminium-page.test.tsx` (5 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's
 cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## A battery made of cells (`experiments.electriceel`)
 
@@ -50602,7 +50603,7 @@ four sliders on logarithmic tracks, a status, eight figures; a chart of the powe
 **Checked by** `tests/unit/test_experiment_electriceel.py` (79 tests with their parameters); `electriceel-page.test.tsx` (5 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's
 cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The lake that whistles (`experiments.lakeice`)
 
@@ -50653,7 +50654,7 @@ microphone lying on the ice picks up.
 **Checked by** `tests/unit/test_experiment_lakeice.py` (19 tests); `lakeice-page.test.tsx` (7 tests) and two tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Where is the cable broken? (`experiments.cableecho`)
 
@@ -50700,7 +50701,7 @@ given, 0.85 is assumed). Derived: `time`, 12.00 µs; `joint`, 0.5.
 resistances); `cableecho-page.test.tsx` (7 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was
 held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The coil that throws sparks (`experiments.teslacoil`)
 
@@ -50745,7 +50746,7 @@ the tall coil; the recharging.
 **Checked by** `tests/unit/test_experiment_teslacoil.py`; `teslacoil-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The old pane with the thick foot (`experiments.windowglass`)
 
@@ -50793,7 +50794,7 @@ checks'. No course lesson, no sound, nothing stored.
 **Checked by** `tests/unit/test_experiment_windowglass.py`; `windowglass-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Two wires measure a glow (`experiments.thermocouple`)
 
@@ -50836,7 +50837,7 @@ course lesson, no sound, nothing stored.
 **Checked by** `tests/unit/test_experiment_thermocouple.py`; `thermocouple-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Leaving the fridge open (`experiments.fridgeopen`)
 
@@ -50877,7 +50878,7 @@ stove, and that the coefficient changes with the temperatures.
 **Checked by** `tests/unit/test_experiment_fridgeopen.py` (18 tests, the day stepped in minutes among them); `fridgeopen-page.test.tsx` (6 tests) and
 two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Braking fills the battery (`experiments.recuperation`)
 
@@ -50922,7 +50923,7 @@ standing still, that only driven wheels recuperate, and whether the motor is str
 **Checked by** `tests/unit/test_experiment_recuperation.py` (19 tests, the drive stepped in half-seconds among them); `recuperation-page.test.tsx`
 (6 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The memory that keeps forgetting (`experiments.dram`)
 
@@ -50964,7 +50965,7 @@ them in an older SDRAM chip; `ten_warmer`, 39.2 %; `hot`, 126 ms at 85 °C; `nud
 **Checked by** `tests/unit/test_experiment_dram.py` (21 tests); `dram-page.test.tsx` (7 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## A spark from a crystal (`experiments.piezolighter`)
 
@@ -51009,7 +51010,7 @@ they do not test a lighter. Derived: `thumb`, 119.9 V; `spark`, 0.632 mJ.
 **Checked by** `tests/unit/test_experiment_piezolighter.py` (24 tests); `piezolighter-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Wind without a fan (`experiments.ionwind`)
 
@@ -51052,7 +51053,7 @@ here, 10 % allowed, the page's own choice). Derived: `share`, 0.88 %; `economy`,
 `ionwind-page.test.tsx` (5 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's
 cases with node.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Wires that sing in the wind (`experiments.aeolian`)
 
@@ -51095,7 +51096,7 @@ its tone. **Nothing is held.** Five equations, eleven with the checks'. No cours
 **Checked by** `tests/unit/test_experiment_aeolian.py` (16 tests); `aeolian-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Blood one can hear (`experiments.bloodflow`)
 
@@ -51139,7 +51140,7 @@ Derived: `backwards`, −2400 Hz; `depth`, 9.625 cm; `angle`, 18.3 %.
 pulse, the refusals, the checks. `bloodflow-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the
 engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The drum with a note (`experiments.timpani`)
 
@@ -51183,7 +51184,7 @@ stiffness, the round bottom and its hole, the hall, the mallet; the head lies in
 **Checked by** `tests/unit/test_experiment_timpani.py` (33 tests, the integrals against slow quadrature among them); `timpani-page.test.tsx` (6
 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Hearing with 20 wires (`experiments.implant`)
 
@@ -51228,7 +51229,7 @@ no case: the calculator is not a listener.
 **Checked by** `tests/unit/test_experiment_implant.py` (14 tests); `implant-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (6e-16).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Every key two tones (`experiments.dtmf`)
 
@@ -51270,7 +51271,7 @@ the plain sum of the engine's own samples; `twist`, 1.259; `apart`, 13.70 ms. De
 **Checked by** `tests/unit/test_experiment_dtmf.py` (14 tests); `dtmf-page.test.tsx` (8 tests) and three tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (2e-13).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The gong that blooms (`experiments.gong`)
 
@@ -51311,7 +51312,7 @@ Duhamel's integral mode by mode without stretching (1 % allowed for it); `balanc
 **Checked by** `tests/unit/test_experiment_gong.py` (22 tests, the coupling against its energy's slope and a run without loss among them); `gong-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the
 engine's cases with node (5e-13).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## One voice against the orchestra (`experiments.singersformant`)
 
@@ -51356,7 +51357,7 @@ draws the resonances together and lets them go. Nothing stored.
 **Checked by** `tests/unit/test_experiment_singersformant.py` (21 tests); `singersformant-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The voice between the speakers (`experiments.stereo`)
 
@@ -51404,7 +51405,7 @@ allowed 30 % (two listening tests that disagree); `twice`, 33.3 %; `worth`, 0.05
 **Checked by** `tests/unit/test_experiment_stereo.py` (16 tests); `stereo-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (8e-14).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Louder without a battery (`experiments.megaphone`)
 
@@ -51447,7 +51448,7 @@ question. Nothing moves. Five equations, eleven with the checks'. Links to /loud
 **Checked by** `tests/unit/test_experiment_megaphone.py` (42 tests); `megaphone-page.test.tsx` (7 tests) and two tests in `simulate.test.ts` are written, not yet
 run; the port was held to the engine's cases with node (1e-11).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Not too hot, not too cold (`experiments.goldilocks`)
 
@@ -51492,7 +51493,7 @@ that keep one face to their star, seas under ice.
 **Checked by** `tests/unit/test_experiment_goldilocks.py` (27 tests); `goldilocks-page.test.tsx` (7 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (exact).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Brake to catch up (`experiments.docking`)
 
@@ -51531,7 +51532,7 @@ Newton's cannon, weightlessness and the swing-by, and the course's lesson on sec
 model over a lap at 5 km, within 15 m at 20 km); `docking-page.test.tsx` (7 tests) and two tests in `simulate.test.ts` are written, not yet run; the
 port was held to the engine's cases with node (1e-10 m).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## What cracks in a finger (`experiments.knucklecrack`)
 
@@ -51584,7 +51585,7 @@ The straight line of the second pull is drawn, not derived.
 **Checked by** `tests/unit/test_experiment_knucklecrack.py` (17 tests); `knucklecrack-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (1e-15).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Circles round the pole star (`experiments.startrails`)
 
@@ -51623,7 +51624,7 @@ source rounds; 0.27 % off); `vega`, 51° 13′; `tilt`, 43°. Derived: `up`, 19.
 `startrails-page.test.tsx` (7 tests) and three tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node
 (2e-16).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The squeaking chalk (`experiments.chalksqueak`)
 
@@ -51669,7 +51670,7 @@ chalk is unknown); `own`, 1926 Hz; `limit`, 0.2605 m/s; `slow`, 1546 Hz; `line`,
 **Checked by** `tests/unit/test_experiment_chalksqueak.py` (23 tests); `chalksqueak-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts`, written and not yet run.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The moon that Jupiter kneads (`experiments.io`)
 
@@ -51708,7 +51709,7 @@ volcanoes stand.
 by hand); `io-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases
 with node (6e-15).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Where gold comes from (`experiments.goldorigin`)
 
@@ -51752,7 +51753,7 @@ the gold. **Nothing is held.** Four equations, ten with the checks'. No course l
 **Checked by** `tests/unit/test_experiment_goldorigin.py` (15 tests); `goldorigin-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The mirror that wobbles (`experiments.adaptivemirror`)
 
@@ -51793,7 +51794,7 @@ six moments, and the formula is itself approximate).
 **Checked by** `tests/unit/test_experiment_adaptivemirror.py` (21 tests); `adaptivemirror-page.test.tsx` (5 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (1e-14).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The day that comes every four years (`experiments.leapyear`)
 
@@ -51830,7 +51831,7 @@ beginning in the 383rd year.
 `leapyear-page.test.tsx` (7 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (no
 difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Where the air has gone (`experiments.airless`)
 
@@ -51874,7 +51875,7 @@ dense lunar air's own temperature.
 **Checked by** `tests/unit/test_experiment_airless.py` (24 tests); `airless-page.test.tsx` (7 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was
 held to the engine's cases with node (1e-15).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The planet found by reckoning (`experiments.neptune`)
 
@@ -51921,7 +51922,7 @@ page 326.5°); `mass`, 17.15 Earth masses (10 %; 18.2); `swing`, 890″ (the pag
 ellipse); `neptune-page.test.tsx` (7 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with
 node (1e-11, the search to 1e-6°).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The lake that rocks (`experiments.seiche`)
 
@@ -51966,7 +51967,7 @@ bed throws back); `fading`, −1.41 cm after ten hours, stepped in time.
 **Checked by** `tests/unit/test_experiment_seiche.py` (21 tests); `seiche-page.test.tsx` (6 tests) and four tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (2e-16).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Weighing the Earth (`experiments.weighearth`)
 
@@ -52008,7 +52009,7 @@ sides with 30 nN of draught.
 `weighearth-page.test.tsx` (7 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node
 (4e-15).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Candles that flicker in time (`experiments.candlesync`)
 
@@ -52053,7 +52054,7 @@ room's temperature. The model was fitted to the leap by its authors, so that cas
 **Checked by** `tests/unit/test_experiment_candlesync.py` (15 tests); `candlesync-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (2e-13).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The clock in the head runs late (`experiments.jetlag`)
 
@@ -52095,7 +52096,7 @@ Derived: `even`, 6.35 days; `west`, 5.88 days by Simpson's rule.
 **Checked by** `tests/unit/test_experiment_jetlag.py` (26 tests); `jetlag-page.test.tsx` (7 tests) and two tests in `simulate.test.ts` are written,
 not yet run; the port was held to the engine's cases with node (to 4e-15).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The warm water that sloshes back (`experiments.elnino`)
 
@@ -52139,7 +52140,7 @@ calculation and not nature; `stepped`, 2.1545 °C, the rule without units by Run
 **Checked by** `tests/unit/test_experiment_elnino.py` (10 tests); `elnino-page.test.tsx` (7 tests) and two tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (4e-15).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Glug, glug, glug (`experiments.glugging`)
 
@@ -52182,7 +52183,7 @@ water as extra height, a swirl that fades or breaks, and how narrow a core may b
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (1e-15). Inspired by a
 museum's race between two bottles, one glugging, one swirled; why it glugs, the rhythm and the swirl too strong are ours.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Fourteen steps to lead (`experiments.decaychain`)
 
@@ -52225,7 +52226,7 @@ gram's atoms as a chart. **Nothing is held.** Five equations, eleven with the ch
 **Checked by** `tests/unit/test_experiment_decaychain.py`; `decaychain-page.test.tsx` (5 tests) and four tests in `simulate.test.ts` are written, not yet
 run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The gas that swallows heat (`experiments.carbondioxide`)
 
@@ -52266,7 +52267,7 @@ the air as a whole.
 **Checked by** `tests/unit/test_experiment_carbondioxide.py` (21 tests); `carbondioxide-page.test.tsx` (5 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was
 held to the engine's cases with node (1e-13).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Sent, not copied (`experiments.teleportation`)
 
@@ -52309,7 +52310,7 @@ share of 1/3; `light`, 4.67 ms.
 **Checked by** `tests/unit/test_experiment_teleportation.py` (15 tests); `teleportation-page.test.tsx` (6 tests) and three tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node (1e-16).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The atom that takes no halves (`experiments.franckhertz`)
 
@@ -52357,7 +52358,7 @@ lost in bounces (about one part in 180 000), and that more voltage draws more el
 `franckhertz-page.test.tsx` (5 tests) and three tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (equal
 to the last digit).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Soap bubbles as metal (`experiments.bubbleraft`)
 
@@ -52401,7 +52402,7 @@ Nothing is held. Eight equations, fourteen with the checks'. Waits for Run under
 **Checked by** `tests/unit/test_experiment_bubbleraft.py` (25 tests), the push a second way by letting the row creep; `bubbleraft-page.test.tsx`
 (6 tests) and three tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (1e-15).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## When the lattice gives way (`experiments.melting`)
 
@@ -52441,7 +52442,7 @@ Derived: `half`, 9.6 K against 10; `tremble`, 2.67 % against 2.57; `stored`, 1.0
 **Checked by** `tests/unit/test_experiment_melting.py` (16 tests); `melting-page.test.tsx` (5 tests) and four tests in `simulate.test.ts` are written, not yet
 run; the port was held to the engine's cases with node (no difference) and ran both recorded runs again to their end.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Ice that never gets wet (`experiments.dryice`)
 
@@ -52481,7 +52482,7 @@ at 180 K against 0.2739; `bottle`, 295.69 K against 295.55; `volume`, 546.6 L ag
 **Checked by** `tests/unit/test_experiment_dryice.py` (28 tests); `dryice-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are written, not yet
 run; the port was held to the engine's cases with node (no difference beyond the last bit).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The molecules' doorman (`experiments.maxwelldemon`)
 
@@ -52527,7 +52528,7 @@ very many; `bill`, 1182.8·10⁻²¹ J.
 **Checked by** `tests/unit/test_experiment_maxwelldemon.py` (30 tests); `maxwelldemon-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (4e-13).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The banana that ticks (`experiments.banana`)
 
@@ -52568,7 +52569,7 @@ hours, children.
 **Checked by** `tests/unit/test_experiment_banana.py` (13 tests); `banana-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are written, not yet
 run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Eighty per cent oil, and it stands (`experiments.mayonnaise`)
 
@@ -52616,7 +52617,7 @@ has 4 Pa and would hardly stay); drops of many sizes, threads of protein between
 **Checked by** `tests/unit/test_experiment_mayonnaise.py` (30 tests); `mayonnaise-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Drinking water from the sea (`experiments.seawater`)
 
@@ -52657,7 +52658,7 @@ error in thick brine.
 **Checked by** `tests/unit/test_experiment_seawater.py` (22 tests); `seawater-page.test.tsx` (5 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was
 held to the engine's cases with node (equal to the last digit).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Water that stands (`experiments.jelly`)
 
@@ -52704,7 +52705,7 @@ one set at 26.5 °C (1.6 %; 32.2); `warmed`, 30 % left at 28 °C (10 %; 31); `fi
 **Checked by** `tests/unit/test_experiment_jelly.py` (29 tests); `jelly-page.test.tsx` (7 tests) and two tests in `simulate.test.ts` are written, not yet
 run; the port was held to the engine's cases with node (to 1.4e-13).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The balloon leans forwards (`experiments.carballoon`)
 
@@ -52748,7 +52749,7 @@ wooden ball of 80 g and 6 cm, the drag coefficient 0.47 at every speed.
 `carballoon-page.test.tsx` (5 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the
 engine's cases with node (2e-13).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The wine climbs the glass (`experiments.wineglass`)
 
@@ -52785,7 +52786,7 @@ Nothing stored, no sound; for a reader who asked for less motion the clock stand
 
 **Checked by** `tests/unit/test_experiment_wineglass.py` (14 tests); `wineglass-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (1e-15).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## A bang in the wall (`experiments.waterhammer`)
 
@@ -52830,7 +52831,7 @@ head for the copper pipe at Adelaide (0.4 %; 59.0); `torn`, 102.7 m after the ga
 **Checked by** `tests/unit/test_experiment_waterhammer.py` (17 tests, one the momentum the push takes away); `waterhammer-page.test.tsx` (6 tests)
 and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The sulphur leaves, the silver stays (`experiments.silver`)
 
@@ -52872,7 +52873,7 @@ measurement of a spoon on foil: none was found.
 **Checked by** `tests/unit/test_experiment_silver.py` (13 tests, the German sentences' figures among them); `silver-page.test.tsx` (6 tests) and two tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## A football pitch in a spoon (`experiments.activecarbon`)
 
@@ -52918,7 +52919,7 @@ allowed). Derived: `surface`, 1140 m² (only the step from round pores to flat s
 **Checked by** `tests/unit/test_experiment_activecarbon.py` (23 tests); `activecarbon-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The bus is always late (`experiments.buswait`)
 
@@ -52964,7 +52965,7 @@ stop after 20 000 mean gaps, 9.84 min against 10 (3 %).
 **Checked by** `tests/unit/test_experiment_buswait.py` (46 tests); `buswait-page.test.tsx` (6 tests) and two tests in `simulate.test.ts` are written, not yet run; the
 port was held to the engine's cases with node (2e-14).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The holes one does not see (`experiments.planeholes`)
 
@@ -53005,7 +53006,7 @@ numbers of hits: `back`, 344.3; `engine_holes`, 56.5; `armour`, 18.6.
 **Checked by** `tests/unit/test_experiment_planeholes.py` (15 tests); `planeholes-page.test.tsx` (7 tests) and three tests in `simulate.test.ts` are written, not yet
 run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## A sail in one's own wind (`experiments.fanboat`)
 
@@ -53048,7 +53049,7 @@ Derived: `fan`, 0.3405 N; `enough`, 71.94 %; `metre`, 4.146 s against steps of a
 **Checked by** `tests/unit/test_experiment_fanboat.py` (19 tests); `fanboat-page.test.tsx` (5 tests) and two tests in `simulate.test.ts` are written,
 not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Fifty weathers for tomorrow (`experiments.forecast`)
 
@@ -53096,7 +53097,7 @@ ECMWF gives the rule alone, both shares are counted in the model.
 **Checked by** `tests/unit/test_experiment_forecast.py` (9 tests); `forecast-page.test.tsx` (8 tests) and three tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node (1.3e-13).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The house of cards (`experiments.cardhouse`)
 
@@ -53144,7 +53145,7 @@ certificate could not be verified); `second`, 5/7 of tan 25°; `reach`, one card
 **Checked by** `tests/unit/test_experiment_cardhouse.py` (166 tests); `cardhouse-page.test.tsx` (7 tests) and two tests in `simulate.test.ts` are
 written, not yet run; the port was held to the engine's cases with node, to 2e-15.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Backing into the gap (`experiments.parking`)
 
@@ -53184,7 +53185,7 @@ allowed: its corners are sharp). Derived: `compact`, 5.945 m; `turn`, 44.46°; `
 **Checked by** `tests/unit/test_experiment_parking.py` (32 tests, among them the least gap found again by driving, for cars of many sizes);
 `parking-page.test.tsx` (8 tests) and two tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (7e-15).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Two nails, and one is not enough (`experiments.picturenails`)
 
@@ -53224,7 +53225,7 @@ picture's weight.
 **Checked by** `tests/unit/test_experiment_picturenails.py` (21 tests); `picturenails-page.test.tsx` (10 tests) and two tests in `simulate.test.ts`
 are written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## Three of five open the safe (`experiments.secretshare`)
 
@@ -53258,7 +53259,7 @@ whole fan fits. Five equations, eleven with the checks'. **Nothing is held**, no
 **Checked by** `tests/unit/test_experiment_secretshare.py` (32 tests); `secretshare-page.test.tsx` (9 tests) and three tests in `simulate.test.ts` are written, not yet
 run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## The opponent who never loses (`experiments.tictactoe`)
 
@@ -53303,7 +53304,7 @@ Derived: `cut`, 10 positions of 14 on the trick's board; `guess`, 50 % lost ther
 second way; pruning against the whole search; the page never losing, whatever the visitor does). `tictactoe-page.test.tsx` (7 tests) and three tests in
 `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node.
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 
 ## A hat that never repeats (`experiments.hattile`)
 
@@ -53344,4 +53345,4 @@ a limit); `shell`, three plain neighbours round every mirrored hat; `ways`, six 
 **Checked by** `tests/unit/test_experiment_hattile.py` (15 tests, the good places against every shorter move among them); `hattile-page.test.tsx` (7 tests)
 and three tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with node (no difference).
 
-**Joins the experiment of the week** on `TWENTYFIRST_SERIES`, with the twenty-first series.
+**Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.

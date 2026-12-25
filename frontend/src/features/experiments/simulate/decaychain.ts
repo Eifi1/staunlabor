@@ -98,7 +98,7 @@ function doublings(seconds: number): { now: number; table: Table }[] {
   const move = RATES.map((rate, i) =>
     RATES.map((_, j) => (j === i ? (fastest - rate) * step : j === i + 1 ? rate * step : 0)),
   );
-  let term = RATES.map((_, i) => RATES.map((_, j) => (i === j ? 1 : 0)));
+  let term: Table = RATES.map((_, i) => RATES.map((_, j) => (i === j ? 1 : 0)));
   let table: Table = term;
   for (let k = 1; k <= TERMS; k++) {
     term = times(term, move).map((row) => row.map((value) => value / k));

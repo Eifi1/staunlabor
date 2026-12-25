@@ -51,7 +51,7 @@ import { SkyPage } from "./sky-page";
 import { SlitsPage } from "./slits-page";
 import { BeatsPage } from "./beats-page";
 import { ChladniPage } from "./chladni-page";
-import { weeklyExhibit } from "./weekly";
+import { reckonedDaily } from "./daily";
 import { CheckSection } from "./check-section";
 import { CheckStatus } from "./check-status";
 import { ExhibitPreview } from "./exhibit-preview";
@@ -163,21 +163,20 @@ describe("the overview", { timeout: 480_000 }, () => {
     expect(new Set(icons).size).toBe(EXHIBITS.length);
   });
 
-  it("heads the page with what the site is, and shows the week's exhibit on a stage under it", async () => {
+  it("heads the page with what the site is, and shows the day's exhibit on a stage under it", async () => {
     await renderOverview();
-    const today = weeklyExhibit(DAY);
+    const today = DAILY.today.exhibit;
     // The page's one heading of the first rank says what the site is, across
     // the page (Marcel, 2026-11-20), and one line under it.
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(E.overview.claim.replace(/<\/?em>/g, ""));
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByText(E.overview.lead)).toBeInTheDocument();
     expect(E.overview.lead).not.toMatch(/twin/);
-    // The stage: the week, Monday to Sunday (Intl sets thin spaces round the
-    // dash, hence \s), the exhibit's name, the question, the two ways on.
+    // The stage: the day, the exhibit's name, the question, the two ways on.
     const stage = screen.getByRole("region", { name: E.exhibits[today].title });
-    expect(within(stage).getByText(new RegExp(`${E.overview.week.eyebrow} · 5\\s–\\s11 Apr`))).toBeInTheDocument();
+    expect(within(stage).getByText(`${E.overview.day.eyebrow} · Wednesday 7 April`)).toBeInTheDocument();
     expect(within(stage).getByText(E.exhibits[today].question)).toBeInTheDocument();
-    expect(within(stage).getByRole("link", { name: new RegExp(E.overview.week.open) })).toHaveAttribute(
+    expect(within(stage).getByRole("link", { name: new RegExp(E.overview.day.open) })).toHaveAttribute(
       "href",
       exhibitEntry(today).path,
     );
@@ -185,10 +184,25 @@ describe("the overview", { timeout: 480_000 }, () => {
     expect(within(stage).getByRole("link", { name: E.overview.all })).toHaveAttribute("href", "/exhibits");
     // The question alone: the summary is the list's, the longer text the page's.
     expect(within(stage).queryByText(E.exhibits[today].summary)).toBeNull();
-    // The past weeks are not listed: the list below has every exhibit, with
-    // the same cards (Marcel, 2026-11-20), and a dialog only repeated it.
     expect(within(stage).getAllByRole("link")).toHaveLength(2);
     expect(within(stage).queryByRole("button")).toBeNull();
+  });
+
+  it("lists the last days under the stage, each with the way to its exhibit", async () => {
+    await renderOverview();
+    const links = within(screen.getByRole("navigation", { name: E.overview.day.past })).getAllByRole("link");
+    expect(links.map((link) => link.getAttribute("href"))).toEqual(
+      DAILY.past.map(({ exhibit }) => exhibitEntry(exhibit).path),
+    );
+    expect(links[0]).toHaveTextContent("Tue 6 Apr");
+    expect(links[0]).toHaveTextContent(E.exhibits[DAILY.past[0].exhibit].title);
+  });
+
+  it("reckons the day's exhibit itself when the server does not answer", async () => {
+    mockExperiments({ daily: null });
+    await renderOverview();
+    const { today } = reckonedDaily(DAY);
+    expect(await screen.findByRole("region", { name: E.exhibits[today.exhibit].title })).toBeInTheDocument();
   });
 
   it("shows six exhibits drawn at random as a part of its own, and the way to all of them", async () => {

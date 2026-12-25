@@ -112,7 +112,7 @@ def test_the_clock_draws_the_same_minute_again_and_scatters_as_chance_does():
     first = banana_dose.decays(rate)
     assert first == banana_dose.decays(rate, banana_dose.SEED)
     assert first != banana_dose.decays(rate, banana_dose.SEED + 1)
-    assert list(first) == sorted(first) and 0 < first[0] and first[-1] <= 60
+    assert list(first) == sorted(first) and first[0] > 0 and first[-1] <= 60
     counts = [len(banana_dose.decays(rate, seed)) for seed in range(400)]
     mean = 60 * rate
     assert statistics.fmean(counts) == pytest.approx(mean, abs=4 * math.sqrt(mean / 400))

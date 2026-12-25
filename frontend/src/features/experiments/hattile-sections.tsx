@@ -110,7 +110,7 @@ function TrickChart() {
   return (
     <SeriesChart
       rows={rows}
-      series={[{ key: "share", label: k("axis_share"), color: hue(4), curve: "linear" as const, points: true }]}
+      series={[{ key: "share", label: k("axis_share"), color: hue(4), curve: "linear" as const, dot: true }]}
       axes={[{ id: "y", title: k("axis_share"), domain: [0, 110], format: (v) => formatNumber(v, 0, locale) }]}
       x={{ key: "x", title: k("axis_length"), format: (v) => formatNumber(v, 0, locale) }}
       references={[{ axis: "y", value: 100, label: k("whole") }]}

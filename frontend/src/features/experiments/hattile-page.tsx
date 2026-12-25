@@ -56,7 +56,7 @@ function nextGood({ steps, columns, rows }: Floor): readonly [number, number] | 
 type Translate = (key: string, values?: Record<string, string>) => string;
 
 /** What the line under the floor says. */
-function statusOf(t: Translate, locale: string, floor: Floor, hats: Count, found: Fit): string {
+function statusOf(t: Translate, locale: string, hats: Count, found: Fit): string {
   const s = (key: string, values?: Record<string, string>) => t(`experiments.hattile.play.status.${key}`, values);
   const whole = (v: number) => formatNumber(v, 0, locale);
   if (found.length === 0)
@@ -263,7 +263,7 @@ function FloorCard({ setup, onSetup }: CardProps) {
             </figcaption>
           </figure>
           <p className="text-sm font-medium text-primary" role="status">
-            {statusOf(t, locale, setup, hats, found)}
+            {statusOf(t, locale, hats, found)}
           </p>
         </div>
         <div className={SIDE.column}>

@@ -148,14 +148,14 @@ function Grip({ frame, floor, zoom, onMove }: { frame: Frame; floor: Floor; zoom
           const p = at(e);
           if (!p) return;
           e.currentTarget.setPointerCapture?.(e.pointerId);
-          from.current = { x: p.x, y: p.y, dx, dy };
+          from.current = { x: p[0], y: p[1], dx, dy };
           setHeld(true);
         }}
         onPointerMove={(e) => {
           const start = from.current;
           const p = start && at(e);
           if (!start || !p) return;
-          onMove(nearest(floor.steps, start.dx + p.x - start.x, -(start.dy + p.y - start.y)));
+          onMove(nearest(floor.steps, start.dx + p[0] - start.x, -(start.dy + p[1] - start.y)));
         }}
         onPointerUp={release}
         onPointerCancel={release}

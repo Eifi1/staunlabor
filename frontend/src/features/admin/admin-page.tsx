@@ -8,11 +8,12 @@ import {
 } from "@eifi1/ui-kit/accounts";
 import { LANGUAGE_CODES } from "@/shared/i18n/languages";
 import { useRoles } from "@/features/account/roles";
+import { DailySection } from "./daily-section";
 
 /**
  * The admin's page: the kit's admin sections on server-kit's `user_admin_router`, one under the
  * other — the counts, the accounts with what an admin may do to each, the invitations, the
- * log, and the test mail. One page, since the site has few accounts and one admin; the
+ * log, and the test mail — and the site's own, the days' exhibits (`DailySection`). One page, since the site has few accounts and one admin; the
  * overview's tiles link to the sections on it.
  *
  * The reviewer's scope is on (the seven languages, the areas `experiments` and `legal`, the
@@ -36,6 +37,7 @@ export function AdminPage() {
           deletion_requests: "?state=deletion_requested#users",
         }}
       />
+      <DailySection />
       <AccountUserRosterSection
         roles={roles}
         twoFactorReset

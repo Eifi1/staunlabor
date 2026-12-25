@@ -10563,6 +10563,7 @@ class SizeweightIn(_In):
     small_g: float = Field(ge=175, le=475, default=375.0)
     large_g: float = Field(ge=175, le=575, default=375.0)
 
+
 # ── the dress of two colours ─────────────────────────────────────────────────
 # No route: the page asks the port (``simulate/thedress.ts``).
 
@@ -10573,7 +10574,6 @@ class ThedressIn(_In):
 
     kelvin: float = Field(ge=2800, le=20000, default=6500.0)
     level: float = Field(ge=0.5, le=5, default=1.0)
-
 
 
 # ── the triangle nobody drew ─────────────────────────────────────────────────
@@ -11386,6 +11386,8 @@ class WeighearthIn(_In):
     gap_cm: float = Field(ge=20, le=50, default=22.5)
     swing_min: float = Field(ge=5, le=30, default=13.9)
     push_nn: float = Field(ge=-100, le=100, default=0.0)
+
+
 # ── where the air has gone ───────────────────────────────────────────────────
 # No route: the page asks the port (``simulate/airless.ts``).
 

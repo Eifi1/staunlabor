@@ -1,4 +1,5 @@
 import { fireEvent, screen } from "@testing-library/react";
+import type { Daily } from "@/features/experiments/daily";
 import { EXHIBITS } from "@/features/experiments/exhibits";
 import fixtures from "@/features/experiments/test-fixtures.json";
 import { mockApi } from "@eifi1/ui-kit/testing";
@@ -16,11 +17,23 @@ export const UNCHECKED = {
   checked: [] as { exhibit: string; checked_on: string }[],
 };
 
+/** The experiment of the day as the server answers it (`daily_exhibit.py`), on
+ *  Wednesday 7 April 2027. */
+export const DAILY: Daily = {
+  today: { day: "2027-04-07", exhibit: "cradle" },
+  past: [
+    { day: "2027-04-06", exhibit: "sky" },
+    { day: "2027-04-05", exhibit: "arch" },
+  ],
+};
+
 /** The engine's answers (`test-fixtures.json`, the API's answers to the
  *  defaults, written by `scripts/write-test-fixtures.py`), at the routes the
- *  backend serves them on; nothing checked yet. */
-export function mockExperiments() {
+ *  backend serves them on; nothing checked yet. `daily: null` for a server that
+ *  has no exhibit of the day: a route left out is refused. */
+export function mockExperiments({ daily = DAILY }: { daily?: Daily | null } = {}) {
   mockApi(api, {
+    ...(daily && { "GET /experiments/daily": daily }),
     "GET /experiments/checks": UNCHECKED,
     "GET /experiments/chair": fixtures.chair,
     "GET /experiments/chladni": fixtures.chladni,
