@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "shockabsorber": {
+      "at": {
+        "car": "Une voiture passe sur une bosse. Vous en voyez un quart : une roue, le ressort posé dessus et le morceau de caisse qu’il porte. Au début, l’amortisseur manque à côté du ressort.",
+        "you": "Regardez combien de temps la caisse continue d’osciller. Posez ensuite un amortisseur : un usé, un bon, un très dur. La barre à droite indique avec quelle force le pneu appuie sur la route.",
+        "real": "Notre voiture est calculée. Sa masse, ses ressorts et ses amortisseurs sont des valeurs typiques d’une grande berline, tirées d’un cours universitaire. Les chiffres ne disent rien de l’état d’une vraie voiture."
+      },
+      "view_scene": "Une roue sur la route, au-dessus le ressort, l’amortisseur et un morceau de caisse, qui passe sur une bosse. À droite, une barre pour la charge du pneu",
+      "view_body": "De combien la caisse est au-dessus et au-dessous de son repos, pendant dix secondes",
+      "view_load": "Avec quelle force le pneu appuie sur la route, la première seconde et demie",
+      "view_trick": "Deux courbes selon le taux d’amortissement : les secousses et la variation de la charge du pneu, avec leurs minimums à des endroits différents",
+      "scene": {
+        "body": "caisse, 300 kg",
+        "time": "temps : {{s}} s",
+        "height": "caisse : {{cm}} cm",
+        "load": "charge du pneu",
+        "air": "en l’air",
+        "ground": "au sol"
+      },
+      "chart": {
+        "this": "avec cet amortisseur",
+        "without": "sans amortisseur",
+        "axis_time": "secondes depuis le pied de la bosse",
+        "body_caption": "La caisse, en centimètres au-dessus (+) et au-dessous (−) de son repos.",
+        "load_caption": "La charge du pneu ; 100 % est la charge au repos. À 0 %, la roue est en l’air."
+      },
+      "trick": {
+        "shake": "secousses, minimales à {{z}}",
+        "load": "variation de charge, minimale à {{z}}",
+        "usual": "gris : l’usage, 0,2 à 0,4",
+        "axis": "taux d’amortissement",
+        "caption": "Route rugueuse, voiture du début : chaque courbe en multiple de son propre minimum. Ce qui dépasse l’image est coupé en haut."
+      },
+      "play": {
+        "title": "Passez sur la bosse",
+        "hint": "Regardez d’abord sans amortisseur, puis avec un bon. Ensuite : qu’est-ce qui empire quand l’amortisseur est très dur ?",
+        "caption": "Roue, route et mouvements à la même échelle ; ressort et amortisseur sont un schéma. En tirets, le repos de la caisse. La barre s’arrête à 400 %, le nombre dessous continue.",
+        "damper_choice": "Amortisseur",
+        "dampers": {
+          "none": "aucun",
+          "worn": "usé",
+          "good": "bon",
+          "hard": "très dur"
+        },
+        "damper": "Amortisseur",
+        "damper_hint": "Force pour un mètre par seconde entre la roue et la caisse. Le repère, 1500, est la valeur du cours. « Usé » veut dire ici : un quart de cette valeur, notre hypothèse.",
+        "spring": "Ressort",
+        "spring_hint": "Force par mètre d’écrasement. 20 kN/m est la valeur du cours.",
+        "height": "Hauteur de la bosse",
+        "height_hint": "La bosse fait toujours 1 m de long et elle est arrondie.",
+        "speed": "Vitesse",
+        "calm_tile": "Calme après (moins d’un dixième de la hauteur de la bosse)",
+        "calm_none": "pas en 9 s",
+        "push_tile": "Plus forte secousse de la caisse",
+        "least_tile": "Plus faible charge du pneu",
+        "heat_tile": "Changé en chaleur dans l’amortisseur",
+        "ratio_tile": "Taux d’amortissement",
+        "body_tile": "Rythme de la caisse",
+        "wheel_tile": "Rythme de la roue",
+        "shake_tile": "Route rugueuse : secousses au-dessus du minimum possible",
+        "load_tile": "Route rugueuse : variation de charge au-dessus du minimum possible",
+        "endless": "sans amortisseur, cela croît sans fin",
+        "status": {
+          "none": "Sans amortisseur, la caisse oscille encore de haut en bas après 10 secondes.",
+          "weak": "Avec si peu d’amortissement, il faut plus de 9 secondes à la caisse pour se calmer.",
+          "calm": "Après {{s}} s, la caisse est calme.",
+          "air": "Pendant ces 10 secondes, la roue est en l’air {{s}} s en tout.",
+          "ground": "La roue reste sur la route."
+        }
+      },
+      "sweet": {
+        "trick": "Un amortisseur n’amortit pas le choc, mais l’oscillation qui suit. Le choc, c’est le ressort qui l’encaisse : il cède, et la caisse suit lentement. Mais il ne fait que garder l’énergie, puis il la rend. L’amortisseur pousse de l’huile à travers des ouvertures étroites et en fait de la chaleur.",
+        "jolt": "La secousse isolée, il la rend même plus dure, car il lie la roue et la caisse. Sur la bosse du début, on a dans ce modèle 4,5 m/s² sans amortisseur, 9,1 avec le bon et 12,8 avec le très dur. En échange, la caisse est calme après 0,7 s avec le bon, après 3,1 s avec l’usé, et jamais sans amortisseur.",
+        "compromise": "Quelle force lui faut-il alors ? Sur une route rugueuse, il y a deux réponses. Pour peu de secousses, l’amortisseur doit rester faible. Pour que le pneu appuie régulièrement sur la route et adhère bien, il doit être plus fort.",
+        "numbers": "Pour cette voiture, les secousses sont minimales à un taux d’amortissement de 0,20, et la charge du pneu est la plus régulière à 0,42. Le bon amortisseur, à 0,32, se place entre les deux : 6 % de secousses et 2 % de variation de charge de plus que nécessaire. Avec l’usé, c’est 19 et 63 %, avec le très dur 69 et 22 %.",
+        "limit": "Le cours donne pour les voitures des taux d’amortissement de 0,2 à 0,4. Si nos deux valeurs tombent presque exactement là, cela tient aussi à cette voiture précise et à la route supposée. Avec un ressort plus souple ou plus dur, elles se déplacent."
+      },
+      "model": {
+        "intro": "Deux masses l’une au-dessus de l’autre, des ressorts entre elles : la caisse repose sur le ressort de suspension, la roue sur son pneu, et celui-ci est aussi un ressort, bien plus raide.",
+        "beats": "Le rythme de la caisse et celui de la roue. Pour la caisse, ressort et pneu l’un après l’autre agissent comme un seul ressort un peu plus souple. La roue oscille entre les deux. Les formules supposent que l’autre masse ne fait rien pendant ce temps.",
+        "beat_numbers": "Avec les valeurs du début, la caisse oscille 1,2 fois par seconde, une fois en 0,8 s, et la roue 12,3 fois. Un ressort deux fois plus raide n’aide pas : la caisse oscille alors 1,6 fois par seconde et, après 10 secondes, encore de 3,3 cm ; avec le plus souple, de 3,0 cm.",
+        "ratio": "Le taux d’amortissement compare l’amortisseur à celui avec lequel la caisse n’oscillerait tout juste plus. Zéro veut dire : pas d’amortisseur. Un veut dire : tout juste plus d’oscillation.",
+        "ratio_numbers": "Le bon amortisseur a 0,32, l’usé 0,08, le très dur 1,08.",
+        "energy": "Où va le mouvement ? Sur la bosse du début, 245 J deviennent de la chaleur dans le bon amortisseur. Sans amortisseur, c’est zéro : l’énergie va et vient entre ressorts et masses. Dans ce modèle, la roue rebondit alors sans fin et passe en l’air 4,3 secondes sur 10. Un vrai pneu amortit un peu lui-même, et sa roue se calmerait plus tôt.",
+        "rough_intro": "Une route rugueuse n’est pas un choc isolé, mais un tremblement continu d’ondes longues et courtes. Si l’on suppose que sa pente change tout à fait au hasard, la secousse moyenne et la variation moyenne de la charge se calculent directement.",
+        "rough": "J₁ est l’accélération moyenne de la caisse, J₂ la variation moyenne de la charge du pneu. Dans les deux, c figure une fois en bas et une fois en haut : trop peu d’amortissement laisse tout osciller, trop transmet chaque inégalité. La rugosité et la vitesse sont dans le facteur omis.",
+        "best": "L’amortisseur aux secousses minimales. Il croît avec la raideur du ressort : à un ressort plus dur, il faut un amortisseur plus fort.",
+        "best_numbers": "Pour la voiture du début, c’est 908 N·s/m. La charge du pneu la plus régulière demande 1924 N·s/m, un peu plus du double. Avec un amortisseur fixe, on ne peut pas avoir les deux.",
+        "damper": "On calme une tour entière autrement, avec une lourde boule :",
+        "washboard": "Pourquoi certaines routes deviennent rugueuses toutes seules, c’est ce que montre"
+      },
+      "computed": {
+        "pair": "En haut la caisse, au milieu la roue, en bas la force S du ressort et de l’amortisseur entre les deux. Elle pousse l’une vers le haut et l’autre aussi fort vers le bas. Sur la roue agit aussi le pneu, qui appuie contre la route. Toutes les distances se comptent depuis le repos.",
+        "air": "Une condition s’ajoute : le pneu peut appuyer sur la route, mais pas tirer dessus. Là où sa charge deviendrait nulle, la roue décolle.",
+        "steps": "La page calcule 10 secondes par pas de 1 ms avec la méthode de Runge-Kutta, à nouveau à chaque changement. « Calme » veut dire que la caisse reste plus près de son repos qu’un dixième de la hauteur de la bosse.",
+        "assumed": "Du cours viennent 300 kg de caisse, 30 kg de roue, 20 kN/m pour le ressort, 160 kN/m pour le pneu et 1500 N·s/m pour l’amortisseur. Sont supposés la forme de la bosse et le quart de force qui reste à un amortisseur usé.",
+        "left_out": "On laisse de côté les trois autres roues, donc le tangage et le roulis, les frottements, l’amortissement dans le pneu, les butées du ressort et le siège. Les vrais amortisseurs freinent le plus souvent davantage à la détente qu’à la compression. Les valeurs pour la route rugueuse ne valent que tant que la roue ne décolle pas."
+      },
+      "symbols": {
+        "fs": "rythme de la caisse",
+        "fu": "rythme de la roue",
+        "K": "ressort et pneu l’un après l’autre",
+        "k": "raideur du ressort",
+        "kt": "raideur du pneu",
+        "ms": "masse de la caisse sur cette roue",
+        "mu": "masse de la roue",
+        "zeta": "taux d’amortissement, sans unité",
+        "c": "force de l’amortisseur",
+        "J1": "accélération moyenne de la caisse",
+        "J2": "variation moyenne de la charge du pneu",
+        "M": "masse de la caisse et de la roue",
+        "A": "abréviation, ne dépend pas de l’amortisseur",
+        "c1": "amortisseur aux secousses minimales",
+        "xs": "hauteur de la caisse au-dessus de son repos",
+        "xu": "hauteur de la roue au-dessus de son repos",
+        "y": "hauteur de la route sous la roue",
+        "S": "force du ressort et de l’amortisseur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shockabsorber": {
+          "body": {
+            "title": "La caisse oscille à 1,225 Hz",
+            "setting": "La voiture du début avec le bon amortisseur.",
+            "reads": "La formule du cours avec ressort et pneu en série ; il y trouve 7,70 rad/s.",
+            "why": "Vérifie le rythme auquel la caisse continue d’osciller."
+          },
+          "ratio": {
+            "title": "Le bon amortisseur : taux 0,325",
+            "setting": "Amortisseur 1500 N·s/m, ressort 20 kN/m.",
+            "reads": "La formule du cours ; arrondi à 0,32 dans le cours.",
+            "why": "Vérifie le taux d’amortissement sur lequel repose la comparaison."
+          },
+          "wheel": {
+            "title": "La roue oscille à 12,33 Hz",
+            "setting": "La voiture du début avec le bon amortisseur.",
+            "reads": "La formule du cours avec ressort et pneu en parallèle ; il attend 11 à 13 Hz.",
+            "why": "Vérifie le rythme de la roue. Le cours écrit 6000 rad/s comme résultat ; c’est le carré, la racine vaut 77,5."
+          },
+          "comfort": {
+            "title": "Secousses minimales à 908 N·s/m",
+            "setting": "Ressort 20 kN/m, route rugueuse ; le curseur est sur 900.",
+            "reads": "La formule d’un mémoire de master pour l’amortisseur à l’accélération minimale.",
+            "why": "Vérifie une moitié du compromis."
+          },
+          "grip": {
+            "title": "La charge la plus régulière à 1924 N·s/m",
+            "setting": "Ressort 20 kN/m, route rugueuse ; le curseur est sur 1925.",
+            "reads": "La formule du même mémoire pour la variation de la charge du pneu.",
+            "why": "Vérifie l’autre moitié du compromis.",
+            "step": "Le mémoire donne J₂ pour chaque amortisseur. J₂² a la forme a/c + b·c, minimale là où c² = a/b."
+          },
+          "after": {
+            "title": "Une demi-seconde après le pied de la bosse : 9,19 mm",
+            "setting": "Bon amortisseur, bosse de 5 cm, 10 km/h ; la caisse 0,5 s après le pied de la bosse.",
+            "reads": "La fonction de transfert du mémoire, de la route à la caisse.",
+            "why": "Vérifie le trajet, que la page calcule pas à pas, avec la solution exacte. La roue reste sur la route.",
+            "step": "Après la bosse, quatre parts de l’oscillation s’éteignent, une pour chaque zéro p du dénominateur. L’intégrale de la bosse avec e^(−pt) donne la taille de chacune ; leur somme est la hauteur de la caisse."
+          }
+        }
+      },
+      "symbols": {
+        "shockabsorber_fs": "rythme de la caisse",
+        "shockabsorber_K": "ressort et pneu l’un après l’autre",
+        "shockabsorber_ms": "masse de la caisse sur cette roue",
+        "shockabsorber_k": "raideur du ressort",
+        "shockabsorber_kt": "raideur du pneu",
+        "shockabsorber_zeta": "taux d’amortissement, sans unité",
+        "shockabsorber_c": "force de l’amortisseur",
+        "shockabsorber_fu": "rythme de la roue",
+        "shockabsorber_mu": "masse de la roue",
+        "shockabsorber_c1": "amortisseur aux secousses minimales",
+        "shockabsorber_c2": "amortisseur à la charge du pneu la plus régulière",
+        "shockabsorber_M": "masse de la caisse et de la roue",
+        "shockabsorber_A": "abréviation, ne dépend pas de l’amortisseur",
+        "shockabsorber_xs": "hauteur de la caisse au-dessus de son repos",
+        "shockabsorber_t": "temps depuis le pied de la bosse",
+        "shockabsorber_p": "solutions de D(p) = 0, deux pour la caisse et deux pour la roue",
+        "shockabsorber_D": "dénominateur de la fonction de transfert, D′ sa dérivée",
+        "shockabsorber_R": "part de la bosse : intégrale de y·e^(−pt)"
+      }
+    }
+  }
+}

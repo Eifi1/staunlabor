@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "missingtone": {
+      "at": {
+        "note": "Une note grave n’est pas un seul son, mais plusieurs à la fois : le fondamental et, au-dessus, des partiels de fréquence double, triple, quadruple. Un petit haut-parleur, celui d’un téléphone par exemple, ne rend presque pas les plus graves.",
+        "strike": "Barrez un partiel après l’autre, en partant du bas, et activez le son. La note devient plus mince. Devient-elle aussi plus aiguë ?"
+      },
+      "view_tone": "En haut, douze partiels selon leur fréquence et une flèche à la hauteur perçue ; en bas, l’onde qu’ils forment",
+      "view_match": "Courbe : à quel point l’onde se superpose à elle-même après un retard de 0 à 33 millisecondes",
+      "view_trick": "La hauteur du modèle quand trois partiels montent ensemble de 0 à 200 hertz",
+      "play": {
+        "title": "Barrer le fondamental",
+        "hint": "Touchez une barre ou prenez le petit haut-parleur. Observez la flèche et la durée de la répétition.",
+        "strike": "Barrer le plus grave",
+        "whole": "Note entière",
+        "speaker": "Haut-parleur",
+        "speaker_large": "grand",
+        "speaker_small": "petit, dès 300 Hz",
+        "partials": "Partiels qui participent",
+        "partial": "Partiel {{n}}",
+        "partial_axis": "Partiel, selon sa fréquence",
+        "note": "Fréquence de la note",
+        "speaker_from": "Le haut-parleur joue dès",
+        "speaker_hint": "En dessous, il ne joue rien du tout dans ce modèle. Un vrai s’affaiblit peu à peu vers le grave.",
+        "shift": "Tous les partiels montent de",
+        "shift_hint": "En pour cent de la fréquence de la note. L’écart entre voisins reste le même, mais les partiels ne sont plus des multiples entiers, sauf à 0 et à 100 %.",
+        "sound_hint": "Un son continu fait exactement de ces partiels. Votre propre haut-parleur omet peut-être déjà les plus graves ; au casque, la différence s’entend mieux.",
+        "listen": "Écouter",
+        "listen_mix": "les partiels",
+        "listen_pure": "son pur à la flèche",
+        "caption": "Les barres pleines sonnent, les pointillées non. En gris : ce que le haut-parleur ne joue pas. La flèche montre la hauteur que trouve le modèle. Dessous, l’onde et la mesure de sa meilleure répétition.",
+        "match_caption": "À quel point l’onde se superpose à elle-même, décalée du temps indiqué en bas : en haut tout à fait, à la ligne médiane pas du tout. Les longs retards comptent moins (tirets), ceux plus courts qu’un cycle du partiel le plus grave qui sonne pas du tout (gris). Le point est la hauteur ; un point vide convient presque aussi bien.",
+        "pitch": "Hauteur dans le modèle",
+        "lowest": "Partiel le plus grave qui sonne",
+        "delay": "Meilleure répétition après",
+        "match": "Degré de superposition",
+        "status": {
+          "silent": "Silence : aucun partiel ne sonne.",
+          "single": "Un seul partiel : un son pur de {{hz}} Hz.",
+          "there": "Le partiel le plus grave qui sonne est à la hauteur même : {{hz}} Hz.",
+          "missing": "Rien ne sonne à {{hz}} Hz, et pourtant l’onde se répète {{hz}} fois par seconde.",
+          "nearly": "Rien ne sonne à {{hz}} Hz. Après {{ms}} ms, l’onde se superpose le mieux à elle-même, mais pas exactement.",
+          "wavers": "Deux hauteurs conviennent presque aussi bien : {{hz}} et {{other}} Hz.",
+          "few": "Avec si peu de partiels, certaines personnes entendent plutôt les sons isolés."
+        }
+      },
+      "sweet": {
+        "answer": "Le minuscule haut-parleur ne joue pas du tout la basse. Il joue les partiels au-dessus : d’une note de 100 Hz, par exemple 300, 400 et 500 Hz. Ils retombent tous ensemble exactement toutes les dix millisecondes, cent fois par seconde. À ce rythme commun, l’ouïe reconnaît la note, même sans le fondamental.",
+        "test": "N’entend-on peut-être que l’écart entre voisins ? Trois partiels à 800, 1000 et 1200 Hz sont espacés de 200 Hz. Si on les monte tous de 90 Hz, l’écart reste de 200 Hz. La hauteur monte pourtant : d’environ 20 Hz selon les publications, de 18 dans le modèle.",
+        "caption": "Trois partiels, au départ 800, 1000 et 1200 Hz. Vers la droite : de combien de hertz tous montent. Vers le haut : la hauteur dans le modèle, en hertz. Tirets : l’écart entre voisins. Cercle : la valeur publiée.",
+        "jump": "Un peu après le milieu, la hauteur du modèle saute vers le bas, de 221 à 185 Hz, puis remonte à 200 : décalés d’une note entière, ce sont de nouveau des multiples exacts, chacun avec le numéro suivant. Autour du saut, deux hauteurs conviennent presque aussi bien."
+      },
+      "model": {
+        "intro": "Le modèle compare l’onde à elle-même. Il la superpose à elle-même, décalée d’un court instant, et regarde quand elle coïncide de nouveau.",
+        "partials": "Le partiel n se trouve à n fois la note. Le décalage est nul tant que vous ne touchez pas à son curseur. Ici, tous les partiels ont la même force.",
+        "match": "À quel point l’onde se superpose à elle-même après le retard : la moyenne des cosinus, 1 pour une répétition exacte. Les ingénieurs l’appellent autocorrélation. Le point de l’oscillation où commence chaque partiel ne compte pas.",
+        "exact": "Après un cycle de la note, le partiel n a accompli exactement n cycles et chaque cosinus vaut 1. C’est vrai pour tout choix de partiels, donc aussi sans le premier.",
+        "pitch": "La hauteur du modèle correspond au retard qui convient le mieux. Les longs retards comptent moins et, dès 33 millisecondes, plus du tout. Avec une telle pondération, un modèle de l’audition a retrouvé la limite mesurée d’environ 30 Hz, au-dessous de laquelle on ne reconnaît plus les mélodies.",
+        "shift": "Pour quelques partiels voisins et de petits décalages : c’est celui du milieu, le numéro k, qui décide. La hauteur ne bouge que d’un k-ième du décalage, d’un cinquième pour k = 5. Des mesures précises ont trouvé un peu plus que cette part.",
+        "listeners": "Tout le monde n’entend pas la même chose. Avec peu de partiels, les uns entendent la note commune, d’autres plutôt les sons isolés. Le modèle n’en sait rien.",
+        "distortion": "On a longtemps cru que l’oreille créait elle-même le son absent, par distorsion. Puis on a couvert de bruit l’endroit où il devrait naître, et la hauteur restait audible.",
+        "links": "De quoi un son est mélangé, et une cloche à laquelle manque sa propre note :"
+      },
+      "computed": {
+        "search": "Rien ne se déroule ici dans le temps. À chaque changement, la page cherche tous les sommets de la courbe, d’un cycle du partiel le plus grave qui sonne jusqu’à 33 millisecondes, et prend celui dont la valeur pondérée est la plus haute.",
+        "peak": "Sur un sommet, la pente est nulle. La page parcourt la courbe à petits pas et, là où la pente passe de plus à moins, elle divise le pas en deux cinquante fois.",
+        "astray": "Deux ou trois partiels aigus d’une note grave égarent le modèle : si d’une note de 60 Hz on ne joue que 600, 660 et 720 Hz, il répond 332 Hz. Aucune des sources ne dit qu’une oreille en fait autant.",
+        "left_out": "L’oreille elle-même est laissée de côté : elle sépare les partiels graves et regroupe les aigus, certains comptent plus que d’autres, leur intensité varie, et tout bruit alentour."
+      },
+      "symbols": {
+        "fn": "fréquence du partiel n",
+        "n": "numéro du partiel",
+        "f0": "fréquence de la note",
+        "D": "décalage de tous les partiels",
+        "r": "superposition de l’onde à elle-même, 1 = exacte",
+        "tau": "retard",
+        "N": "nombre de partiels qui sonnent",
+        "P": "hauteur",
+        "taustar": "retard qui convient le mieux",
+        "T": "plus long retard qui compte, 0,033 s",
+        "k": "numéro du partiel du milieu",
+        "fk": "fréquence du partiel du milieu",
+        "slope": "pente de la courbe"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "missingtone_P": "hauteur",
+        "missingtone_f0": "fréquence de la note",
+        "missingtone_n": "numéro du partiel",
+        "missingtone_D": "décalage de tous les partiels",
+        "missingtone_k": "numéro du partiel du milieu",
+        "missingtone_tau": "retard",
+        "missingtone_T": "plus long retard qui compte",
+        "missingtone_gcd": "plus grand commun diviseur",
+        "missingtone_dP": "montée publiée de la hauteur",
+        "missingtone_w": "poids de la répétition"
+      },
+      "cases": {
+        "missingtone": {
+          "telephone": {
+            "title": "Une voix d’homme au téléphone : 150 Hz",
+            "setting": "Note de 150 Hz, tous les partiels, haut-parleur dès 300 Hz.",
+            "reads": "La hauteur reste celle de la voix, bien que seuls passent le deuxième partiel et les suivants.",
+            "why": "Vérifie le petit haut-parleur sur l’exemple de la source."
+          },
+          "fifth": {
+            "title": "Deux sons, une note plus grave : 100 Hz",
+            "setting": "Note de 100 Hz, partiels 2 et 3 seulement.",
+            "reads": "200 et 300 Hz coïncident de nouveau après dix millisecondes.",
+            "why": "Vérifie le plus petit cas : deux partiels sans fondamental."
+          },
+          "evens": {
+            "title": "Les pairs seulement : 200 Hz",
+            "setting": "Note de 100 Hz, partiels 2, 4 et 6 seulement.",
+            "reads": "Le plus grand commun diviseur des trois fréquences.",
+            "why": "Vérifie que la hauteur peut aussi monter : d’une octave."
+          },
+          "shifted": {
+            "title": "Décalés de 90 Hz : environ 220 Hz",
+            "setting": "Note de 200 Hz, partiels 4, 5 et 6, plus hauts de 45 % de la note : 890, 1090 et 1290 Hz.",
+            "reads": "Les 200 Hz sans décalage et la montée publiée d’environ 20 Hz.",
+            "why": "Vérifie que ce n’est pas l’écart entre voisins qui fait la hauteur. La source arrondit ; le modèle dit 217,6 Hz."
+          },
+          "slope": {
+            "title": "Un dixième du décalage : 204 Hz",
+            "setting": "Note de 200 Hz, partiels 9, 10 et 11, plus hauts de 20 % de la note : 1840, 2040 et 2240 Hz.",
+            "reads": "La hauteur bouge du décalage divisé par le numéro du partiel du milieu.",
+            "why": "Vérifie la règle pour des partiels aigus. Les voisins ramènent le sommet de 0,03 Hz.",
+            "step": "La source ne donne que la pente, à peu près un divisé par le numéro du partiel du milieu. Pour un décalage de 40 Hz et le numéro 10, cela fait 4 Hz au-dessus de 200."
+          },
+          "line": {
+            "title": "Dix millisecondes comptent 0,697",
+            "setting": "Note de 100 Hz, tous les partiels, haut-parleur dès 300 Hz.",
+            "reads": "Une répétition exacte compte pour ce que la droite laisse encore à son retard.",
+            "why": "Vérifie la pondération par laquelle le modèle préfère les répétitions courtes.",
+            "step": "La source décrit la droite en mots : linéaire, et dès 33 ms environ plus rien ne compte. En partant de 1 à zéro, il reste 1 − 10/33 après 10 ms."
+          }
+        }
+      }
+    }
+  }
+}

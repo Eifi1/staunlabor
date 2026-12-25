@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "ruin": {
+      "at": {
+        "purses": "On the table lie two purses of chips, ten in yours and thirty in the other. Each round a coin is tossed: on heads you get a chip from the other purse, on tails you give one away. You play until a purse is empty.",
+        "wheel": "Instead of the coin a roulette wheel can decide. You bet on red, 18 of the 37 pockets. On black you lose, and on the green zero as well. Some wheels have two zeros, which makes 38 pockets."
+      },
+      "view_game": "Both purses and the way of the chips from round to round",
+      "view_chance": "The chance of all the chips by one’s own share",
+      "view_finer": "The same quarter of the money in ever finer chips",
+      "scene": {
+        "mine": "You: {{n}}",
+        "other": "The other: {{n}}",
+        "top": "The other purse is empty: {{n}} ×",
+        "foot": "Your purse is empty: {{n}} ×",
+        "round": "Round {{n}}",
+        "over": "Over after round {{n}}"
+      },
+      "play": {
+        "title": "Until a purse is empty",
+        "hint": "Fill the purses, choose the coin or the wheel, and the stake. “Everything” stakes the whole purse, or only as much as is still missing. “+100” plays a hundred games at once.",
+        "coin": "Coin or wheel",
+        "coins": {
+          "fair": "Fair coin",
+          "zero": "Red, one zero",
+          "zeros": "Red, two zeros"
+        },
+        "stake": "Stake a round",
+        "stakes": {
+          "one": "One chip",
+          "all": "Everything"
+        },
+        "speed": "Rounds a second",
+        "per_s": "{{n}}/s",
+        "mine": "Chips in your purse",
+        "other": "Chips in the other purse",
+        "chips": "chips",
+        "more": "A hundred more games",
+        "caption": "Above, all the chips, yours on the left, those of the other purse on the right. Below, the chips in your purse, round by round of this game: at the foot your purse is empty, at the top the other, dashed the start. The numbers count the games that ended there.",
+        "status": {
+          "fair": "{{coin}}: all the chips end up with you with a probability of {{chance}} %. That is just your share of the chips.",
+          "unfair": "{{coin}}: all the chips end up with you with a probability of {{chance}} %; with the fair coin it would be {{fair}} %. Until the end you stake {{staked}} chips on average and lose {{lost}} on average."
+        },
+        "tally_none": "No game has ended yet.",
+        "tally": "Games played: {{games}}. Of these the other purse was empty first in {{won}}, that is {{share}} %. Rounds a game on average: {{rounds}}.",
+        "chance": "Chance of all the chips",
+        "share": "Your share of the chips",
+        "ceiling": "At most, however full your purse",
+        "rounds": "Rounds on average",
+        "staked": "Chips staked on average",
+        "lost": "Lost on average",
+        "kept": "Left at the end on average"
+      },
+      "chart": {
+        "axis": "Chips in your purse at the start",
+        "caption": "The chance to have all the chips at the end, by how many of them are yours at the start. The dot is your setting. The ring shows in what share of the games played so far the other purse was empty first."
+      },
+      "finer": {
+        "axis": "Chips in your purse, three times as many in the other",
+        "all": "Everything on red, one zero",
+        "caption": "A quarter of all the money in ever finer chips, one of them staked a round: the chance to have everything at the end. For comparison, everything staked on red each round."
+      },
+      "model": {
+        "intro": "The game stands in a single number: the chips in your purse. Each round it goes up or down, until it stands at naught or at all the chips. That is a random walk between two ends at which it stops.",
+        "step": "The chance from k chips on is the mean of the chances one chip higher and one chip lower, each counted by how likely it is to come next. With an empty purse it is naught, with all the chips one.",
+        "fair": "With the fair coin the chance rises in equal steps from naught to one, so it is your share of the chips. And the game takes on average as many rounds as your chips times the other’s.",
+        "fair_numbers": "Ten against thirty: 25 % and 300 rounds on average. Fifty against fifty: 50 % and 2500 rounds.",
+        "unfair": "On red with one zero the steps are no longer equal: each is 19/18 times as large as the one before, with two zeros 10/9 times. With every chip more in the other purse the bound shrinks by the same factor, and not even the fullest purse of your own gets past it.",
+        "unfair_numbers": "Ten against thirty on red: 9.3 % with one zero, 2.8 % with two. A hundred against a hundred with one zero: 0.45 %, and it never gets beyond 0.45 %, however many chips of your own you bring.",
+        "cost": "What you are short of at the end on average is the share the zero takes from every stake, 1/37 or 2/38, times all the chips you staked until then. With the fair coin that is naught: on average you keep what you brought.",
+        "cost_numbers": "Ten against thirty, one zero, one chip a round: from a purse of ten, 232 chips are staked on average, since the same chips cross the table again and again. One thirty-seventh of that is 6.3 chips.",
+        "bold": "Whoever stakes everything each round, or only as much as is still missing, is done sooner. Then only the share x counts, no longer the number of chips. Below a half you must win the round and play on with twice the share. From a half on one win is enough, and after a loss the rest is left.",
+        "bold_numbers": "Ten against thirty with one zero: 23.7 %, after 1.5 rounds and 19.7 chips staked on average. It is mathematically proven that on such a wheel no way of staking gives a larger chance. It stays under the fair 25 %, and on average one loses this way too.",
+        "bank": "And the bank? It does not win every game. On average it wins because of the zero, and since it has far more, it is hardly ever the one that has to stop. A bank that never runs dry ruins everyone who plays on and on with probability one, even with the fair coin. With one zero, ten chips last 370 rounds on average at one chip a round.",
+        "history": "The problem is old: Christiaan Huygens set it in his book on games of chance in 1657, with twelve points for each player. The name “gambler’s ruin” came only much later.",
+        "links": "How a walk without ends finds home, how two losing games win, how long the unlucky runs get, and how one finds the better machine:"
+      },
+      "symbols": {
+        "unit": "chips",
+        "rounds": "rounds",
+        "Pk": "probability of getting all the chips from k chips on",
+        "k": "chips in your purse now",
+        "N": "all the chips together",
+        "p": "probability of winning a round: 1/2, 18/37 or 18/38",
+        "q": "probability of losing a round, 1 − p",
+        "P": "probability of having all the chips at the end",
+        "a": "chips in your purse at the start",
+        "b": "chips in the other purse at the start",
+        "R": "rounds until a purse is empty, on average",
+        "r": "losing over winning: 19/18 with one zero, 10/9 with two",
+        "edge": "share the zero takes from every stake on average: 0, 1/37 or 2/38",
+        "S": "all the chips you stake until the end, on average",
+        "F": "probability of having everything at the end when staking everything each round",
+        "x": "your share of all the chips"
+      },
+      "computed": {
+        "system": "The equation for the chances links three neighbours, the counterpart in steps of a differential equation of second order. It has two basic solutions, the constant 1 and the powers of r. How much of each is needed the two ends say. With the fair coin the two fall together, and k itself, the straight line, takes the place of the second.",
+        "rounds": "At one chip a round there are as many rounds as chips staked, so the average loss gives their number as well. With the fair coin this would be naught over naught; there the product of the two purses holds.",
+        "bold": "For the stake “Everything” the page follows the rule from round to round and keeps count of how likely the game is still going on, until that lies under 10⁻¹⁸.",
+        "games": "The games shown are really played, round by round, with random numbers from a procedure (Mulberry32). Every restart takes others. They scatter about the computed chance, a hundred games often by some percentage points.",
+        "left_out": "Left out are a table’s lowest and highest stake, roulette’s other bets, rules that give half the stake back at zero, doubling after a loss, and more than two players. The chips stand for nothing; no money is played for."
+      },
+      "sweet": {
+        "why": "An unlucky stretch empties the small purse long before the large one: ten chips lost, and yours is empty; the other can bear thirty. Fair only means that on average nobody wins. Of a hundred games of ten against thirty you lose your ten chips 75 times on average and win thirty 25 times, and 75 times 10 is as much as 25 times 30.",
+        "zero": "With a zero it also matters how fine the chips are. Change the same quarter of the money into smaller ones, one of them a round: the fair coin stays at 25 %. On red with one zero it is 23.0 % for one chip against three, 9.3 % for ten against thirty, and 1.3 % for 25 against 75.",
+        "cost": "The zero takes its thirty-seventh not once from your purse, but from every stake. Finer chips mean more rounds, and each chip is staked many times. No way of staking undoes that: on average you always lose a thirty-seventh of everything you staked."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ruin": {
+          "pennies": {
+            "title": "Eight against five with the fair coin: 5/13",
+            "setting": "8 chips against 5, fair coin, one chip a round.",
+            "reads": "Two players toss a coin, and each time the loser gives the winner a penny, until one has them all. The player with 8 pennies ends penniless against one with 5 with probability 5/13.",
+            "why": "Checks the probability that one’s own purse is empty first against the source’s fraction: 0.3846."
+          },
+          "long": {
+            "title": "Fifty against fifty: 2500 rounds",
+            "setting": "50 chips against 50, fair coin, one chip a round.",
+            "reads": "With the fair coin it takes x times (a − x) rounds on average if one starts with x chips and wants a. With 50 and the target 100 that is 2500, surprisingly many.",
+            "why": "Checks the average length of a game against the source’s number."
+          },
+          "zero": {
+            "title": "Ten against thirty on red: 9.3 %",
+            "setting": "10 chips against 30, red with one zero, one chip a round.",
+            "reads": "The source gives the probability of being ruined from z chips before one has M. One less that is the chance of all the chips. A plain bet on red wins in 18 of 37 pockets.",
+            "why": "Checks the chance with one zero, worked out here in whole fractions: 0.0932 instead of a quarter."
+          },
+          "finer": {
+            "title": "Every chip changed for two: 2.6 %",
+            "setting": "20 chips against 60, red with one zero, one chip a round.",
+            "reads": "The source says how the chance changes when all the chips become twice as many and one is still staked a round. If the bet is unfair, it gets smaller.",
+            "why": "Checks the page’s trick: the same money in finer chips, and 9.3 % becomes 2.6 %."
+          },
+          "bold": {
+            "title": "Everything staked, one against seven: red three times",
+            "setting": "1 chip against 7, red with one zero, everything each round.",
+            "reads": "Whoever stakes everything each round and has an eighth of the money must win three times in a row: 1, 2, 4, 8. The source gives p³ for it.",
+            "why": "Checks the rule the page follows for the stake “Everything” against the source’s value: 0.1151."
+          },
+          "drawn": {
+            "title": "A thousand games played, five against fifteen",
+            "setting": "5 chips against 15, fair coin, one chip a round.",
+            "reads": "The other ends penniless with the probability that is one’s own share of all the chips: 5/20.",
+            "why": "Checks the page’s games, played round by round, against the computed chance: 263 of the first thousand. Played games scatter, so 17 % is allowed, a little over three standard errors."
+          }
+        }
+      },
+      "symbols": {
+        "ruin_P1": "probability that player one ends penniless",
+        "ruin_P2": "probability that player two ends penniless",
+        "ruin_n12": "the two players’ chips at the start",
+        "ruin_g": "rounds until the end, on average",
+        "ruin_x": "one’s own chips at the start",
+        "ruin_a": "all the chips together, the target",
+        "ruin_p": "probability of winning a round",
+        "ruin_q": "probability of losing a round",
+        "ruin_qz": "probability of being ruined before the target",
+        "ruin_f": "probability of reaching a from x chips, one chip a round",
+        "ruin_F": "probability of winning everything when staking everything each round; in brackets one’s own share"
+      }
+    }
+  }
+}

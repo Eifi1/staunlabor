@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "pagerank": {
+      "at": {
+        "web": "Dix petites pages web renvoient les unes aux autres : les actualités, quatre sur la cuisine, quatre sur le ciel et une boutique. Aucune des neuf autres ne renvoie à la boutique. Elle s’est donc offert une ferme de liens : huit pages vides qui ne pointent que vers elle.",
+        "start": "Un surfeur parcourt ce réseau de clic en clic. Le plus souvent il suit un lien, de temps en temps il repart. La page où il se trouve le plus souvent à la longue arrive en tête. Vous décidez d’où il peut repartir : de partout, ou seulement des pages que vous touchez.",
+        "surfer": "Le calcul est celui avec lequel un moteur de recherche a débuté en 1998. Une autre page montre d’où il vient ; ici, il n’est question que des pages de départ :"
+      },
+      "view_web": "Le réseau : pages en anneaux aussi grands que leur part, liens en flèches, le surfeur",
+      "view_bars": "Part de chaque page depuis les pages de départ, à côté de sa part avec toutes au départ",
+      "view_votes": "Les parts vues de chaque page prise seule, et leur moyenne",
+      "page_label": "{{page}} {{name}}, part {{share}} %",
+      "farm_pages": "Pages de la ferme",
+      "pages": {
+        "A": "Actualités",
+        "B": "Pain",
+        "C": "Soupe",
+        "D": "Épices",
+        "E": "Marché",
+        "F": "Lune",
+        "G": "Télescope",
+        "H": "Planètes",
+        "I": "Calendrier",
+        "J": "Boutique",
+        "plain": "Page {{page}}"
+      },
+      "play": {
+        "title": "D’où part le surfeur ?",
+        "hint": "Touchez une page, les actualités par exemple : le surfeur ne repart alors que de là. Vous pouvez en choisir plusieurs ; toucher à nouveau en retire une.",
+        "step": "Un clic de plus",
+        "web": "Réseau",
+        "webs": {
+          "town": "Dix pages",
+          "four": "Quatre pages"
+        },
+        "speed": "Clics par seconde",
+        "speeds": {
+          "2": "2",
+          "50": "50",
+          "5000": "5000"
+        },
+        "caption_web": "L’aire d’un anneau est la part de la page, son remplissage le parcours jusqu’ici, à partir de 20 clics. Une maison marque une page de départ choisie ; sans maison, toutes le sont. En pointillé : le surfeur n’y arrive jamais.",
+        "caption_bars": "Contour : la part à la longue, depuis vos pages de départ. Rempli : la fréquence des passages jusqu’ici. Le trait : la part quand toutes les pages sont au départ.",
+        "everywhere": "Toutes au départ",
+        "farm": "Pages de la ferme de liens",
+        "farm_hint": "Autant de pages vides ne renvoient qu’à {{shop}}, et {{shop}} ne renvoie qu’à elles.",
+        "caught": "Lien de {{page}} vers {{shop}}",
+        "caught_hint": "Quelqu’un s’est laissé prendre par la boutique ou a laissé son lien dans un commentaire.",
+        "d": "Probabilité d de suivre un lien",
+        "d_hint": "Sinon le surfeur repart. 0,85 est la valeur habituelle.",
+        "status": {
+          "every": "Départ : toutes les pages.",
+          "from": "Départ seulement ici : {{homes}}.",
+          "many": "Départ sur {{count}} pages.",
+          "front": "En tête : {{page}} avec {{share}} %.",
+          "level": "À égalité en tête : {{count}} pages avec {{share}} % chacune."
+        }
+      },
+      "figures": {
+        "clicks": "Clics",
+        "begins": "commence ici : {{page}}",
+        "followed": "dernier, par lien : {{page}}",
+        "jumped": "dernier, reparti de : {{page}}",
+        "farm_page": "page de la ferme {{page}}",
+        "first": "En tête : {{page}}",
+        "several": "plusieurs",
+        "last": "Page {{page}}",
+        "unreached": "jamais atteinte ; avec toutes au départ : place {{before}}",
+        "place": "place {{place}} ; avec toutes au départ : {{before}}",
+        "entering": "Arrive du dehors : {{page}}",
+        "boost": "la ferme le multiplie par {{factor}}",
+        "boost_and_votes": "fois {{factor}} par la ferme, plus les départs chez elle",
+        "no_farm": "pas de ferme, donc rien de plus",
+        "never": "Pages qu’il ne voit jamais",
+        "of": "sur {{count}}, sans la ferme",
+        "restart": "Un nouveau départ, en moyenne tous les",
+        "restart_unit": "clics"
+      },
+      "votes": {
+        "from": "vu depuis",
+        "share": "part de la page, en %",
+        "farm": "{{count}} × p. de ferme",
+        "farm_column": "Ferme",
+        "mean": "Moyenne"
+      },
+      "sweet": {
+        "trick": "L’astuce est dans le nouveau départ. Si le surfeur peut repartir de partout, chaque page a une voix, chaque page de la ferme aussi. Dans ce réseau cela fait 18 voix, dont 9 à la boutique : la sienne et celles de ses huit pages de ferme. Une page que personne d’autre ne cite devient ainsi la plus importante, avec 23,4 %. Sans ferme, elle aurait 1,5 %.",
+        "caption": "Chaque ligne est le réseau vu d’une seule page : voilà comment 100 % se répartissent sur les pages. Vide : aucun chemin n’y mène. En bas, la moyenne de toutes les voix, c’est-à-dire le classement avec toutes les pages au départ. Calculé avec la ferme, le lien et le d réglés plus haut.",
+        "read": "Avec les réglages du début, lisez la colonne J : depuis les neuf autres pages, la boutique ne se voit pas ; toutes ses voix viennent de son propre coin. Elle se donne elle-même 54,1 %, chaque page de la ferme lui donne 45,9 %. Si l’on n’interroge que les neuf, on obtient un classement sans elle. Si les dix votent, mais pas la ferme, il lui reste 5,4 % et la place 7.",
+        "mean": "La part d’une page vue de plusieurs pages de départ est la moyenne de ses parts vues de chacune. Choisir des pages de départ, c’est donc décider quelles voix comptent.",
+        "bubble": "Cela a son revers. Qui part du pain dans ce réseau ne voit jamais sept des dix pages : aucun lien ne mène de la cuisine au ciel. Vu du télescope, le télescope arrive en tête avec 38,4 % et le pain a 5,9 %. Les deux classements sont bien calculés ; aucun n’est le vrai."
+      },
+      "model": {
+        "intro": "Une page est importante si des pages importantes y renvoient. Mais l’importance doit bien venir de quelque part, et c’est du nouveau départ : c’est là qu’elle entre dans le réseau, les liens ne font que la transmettre.",
+        "share": "Le surfeur est sur la page i soit parce qu’il en est reparti, soit parce qu’un lien l’y a mené depuis une page j, qui partage sa part également entre ses liens. Avec n pages de départ choisies, v vaut 1/n pour chacune d’elles et zéro pour toutes les autres. La somme des parts est 1.",
+        "before": "Si aucune page n’est choisie, v est le même pour toutes, celles de la ferme comprises. C’est le classement tel qu’il fut d’abord publié.",
+        "farm_intro": "La ferme ne crée donc rien tant que le surfeur ne part jamais de chez elle. Elle retient seulement ce qui entre : de la boutique on va à une page de la ferme, et de là on revient à la boutique.",
+        "farm": "Si le surfeur ne part ni de la boutique ni d’une page de la ferme, la ferme multiplie x, ce qui arrive du dehors par des liens, par 3,6 pour d = 0,85. De rien elle fait 3,6 fois rien.",
+        "caught": "Voilà pourquoi la soupe est dangereuse. Si elle place un seul lien vers la boutique, 3,1 % arrivent avec les actualités au départ, et la ferme en fait 11,1 % : place 5 sur 10.",
+        "votes": "Si au contraire toutes les pages sont au départ et que personne du dehors ne renvoie à la boutique, toute sa part vient des voix de son coin : une à elle et m de la ferme, parmi N voix dans tout le réseau.",
+        "history": "Les inventeurs ont vu les deux dès 1998. Ils ont fait repartir le surfeur de la seule page de l’informaticien John McCarthy, puis de la seule page de Netscape. La page d’un professeur du département de McCarthy était au centile 100,00 dans le premier cas, 93,89 dans le second. De tels classements personnels, écrivaient-ils, sont pratiquement à l’abri des manipulations d’intérêt commercial.",
+        "trust": "En 2004, Zoltán Gyöngyi, Hector Garcia-Molina et Jan Pedersen en ont fait TrustRank : des experts examinent à la main un petit choix de bonnes pages, et le surfeur ne repart que de là. L’idée suppose que les bonnes pages renvoient rarement aux mauvaises.",
+        "price": "Le prix : quelqu’un doit choisir les pages de départ, et une bonne page à laquelle aucun chemin ne mène de là n’obtient rien, pas plus que la ferme. Dans un moteur de recherche d’aujourd’hui, un tel classement n’est qu’un critère parmi beaucoup d’autres."
+      },
+      "computed": {
+        "web": "Le réseau de dix pages est une invention de Staunlabor, y compris le vide entre cuisine et ciel. Le réseau de quatre pages est l’exemple d’un cours de Stanford. Ici, chaque page a au moins un lien.",
+        "system": "Aucun temps ne s’écoule ici : les parts sont la solution d’un système d’équations linéaires à une inconnue par page, 20 au plus. On le résout par élimination. Pour un vrai réseau, on transmet plutôt les parts tour après tour, jusqu’à ce que plus rien ne change.",
+        "run": "Le surfeur tire un nombre au hasard à chaque clic. S’il est inférieur à d, il suit un lien, sinon il repart d’une des pages de départ. Pour d = 0,85, cela arrive en moyenne tous les 6,7 clics. Plus il continue, plus ses visites se rapprochent des parts calculées.",
+        "left_out": "On laisse de côté tout ce qu’un moteur de recherche regarde par ailleurs, d’abord les mots cherchés, et aussi la façon de trouver et de vérifier les pages de départ. Personne ne clique ainsi ; le surfeur est une image du calcul."
+      },
+      "symbols": {
+        "x_i": "part de la page i",
+        "d": "probabilité de suivre un lien",
+        "v_i": "part des nouveaux départs sur la page i : 1 sur le nombre de pages de départ, sinon 0",
+        "j": "chaque page j avec un lien vers la page i",
+        "L_j": "nombre de liens sur la page j",
+        "y": "part de la boutique",
+        "x": "ce qui arrive à la boutique par des liens du dehors",
+        "N": "nombre de toutes les pages, celles de la ferme comprises",
+        "m": "nombre de pages de la ferme",
+        "vec": "toutes les parts, écrites l’une sous l’autre",
+        "vec_v": "tous les v, écrits de même",
+        "M": "table des liens : colonne j, ligne i, on lit 1 sur le nombre de liens de la page j si l’un d’eux mène à i, sinon 0",
+        "I": "la matrice identité : 1 sur la diagonale, 0 ailleurs",
+        "x_S": "part de la page i vue des pages de départ S",
+        "S": "les pages de départ choisies, s est l’une d’elles",
+        "size": "combien il y en a",
+        "x_s": "part de la page i vue de la seule page s"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "pagerank_x": "part de la page i",
+        "pagerank_d": "probabilité de suivre un lien",
+        "pagerank_v": "part des nouveaux départs sur la page i : 1 sur le nombre de pages de départ, sinon 0",
+        "pagerank_j": "chaque page j avec un lien vers la page i",
+        "pagerank_L": "nombre de liens sur la page j",
+        "pagerank_y": "part de la boutique",
+        "pagerank_in": "ce qui arrive à la boutique par des liens du dehors",
+        "pagerank_N": "nombre de toutes les pages, celles de la ferme comprises",
+        "pagerank_m": "nombre de pages de la ferme",
+        "pagerank_both": "part de B, le pain, avec C et G au départ",
+        "pagerank_single": "part de B vue de C seule ou de G seule"
+      },
+      "cases": {
+        "pagerank": {
+          "one": {
+            "title": "D’une seule page : A a 29,4 %",
+            "setting": "Le réseau de quatre pages, d = 0,8, départ sur A seulement.",
+            "reads": "Une diapositive d’un cours de Stanford donne pour ce réseau 0,294, 0,118, 0,327 et 0,261.",
+            "why": "Vérifie le nouveau départ d’une seule page sur un exemple d’autrui."
+          },
+          "pair": {
+            "title": "De deux pages : C a 29,4 %",
+            "setting": "Le réseau de quatre pages, d = 0,8, départ sur A et B.",
+            "reads": "La même diapositive donne 0,26, 0,20, 0,29 et 0,23.",
+            "why": "Vérifie que les nouveaux départs se répartissent également. La diapositive coupe après deux chiffres : il peut donc manquer un centième."
+          },
+          "all": {
+            "title": "Des quatre : C a 39,7 %",
+            "setting": "Le réseau de quatre pages, d = 0,8, toutes au départ.",
+            "reads": "La même diapositive donne 0,13, 0,10, 0,39 et 0,36.",
+            "why": "Vérifie le cas de comparaison, le classement sans page de départ choisie. Là aussi, on coupe après deux chiffres."
+          },
+          "boost": {
+            "title": "La ferme multiplie par 3,6",
+            "setting": "Dix pages, huit de ferme, d = 0,85, départ sur les actualités seules, lien de la soupe vers la boutique.",
+            "reads": "La ferme multiplie ce qui vient du dehors par 1/(1 − d²) ; pour 0,85, le cours donne 3,6.",
+            "why": "Vérifie qu’une ferme où quelque chose entre est aussi forte que d’ordinaire : la boutique a ici 3,6036 fois ce qui entre."
+          },
+          "farm": {
+            "title": "Toutes au départ : la boutique a 23,4 %",
+            "setting": "Comme au début : dix pages, huit de ferme, d = 0,85, aucun lien vers la boutique.",
+            "reads": "Le cours additionne ce qui vient du dehors, ce que rendent les pages de la ferme et les départs de la boutique elle-même.",
+            "why": "Vérifie d’où vient la force de la ferme quand chaque page a une voix.",
+            "step": "Le cours néglige le dernier terme, (1 − d)/N, très petit. Dans un réseau de N = 18 pages seulement, il compte, donc il reste : 3,6036 · 0,15/18 = 3,0 % de ses propres départs et 0,85/1,85 · 8/18 = 20,4 % de la ferme, en tout 23,4 %."
+          },
+          "blend": {
+            "title": "Deux départs font la moyenne : le pain a 20,7 %",
+            "setting": "Dix pages sans ferme, d = 0,85, départ sur la soupe et le télescope.",
+            "reads": "Haveliwala l’a montré en 2003 : si l’on mélange les pages de départ, les classements se mélangent dans la même proportion.",
+            "why": "Vérifie le théorème sur lequel repose l’astuce de cette page : 35,6 % depuis la soupe et 5,9 % depuis le télescope, chacun calculé à part tour par tour, donnent en moyenne 20,7 %."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "treewind": {
+      "at": {
+        "storm": "Egy fa áll a viharban. A szél nyomja a koronát, a törzs pedig 20 m hosszú emelőként feszíti a gyökereket. De ha jobban megnézzük, a korona nem marad olyan, amilyen volt: a gallyak és a tűk hátrahajlanak és egymáshoz simulnak.",
+        "page": "Itt ugyanaz a fa kétszer áll ugyanabban a szélben. Balra a korona merev marad, jobbra összehajlik. Hagyja erősödni a szelet: mennyivel tovább bírja a jobb oldali fa?"
+      },
+      "view_scene": "Két egyforma fa egymás mellett, a szél balról fúj: a bal oldali koronája széles marad, a jobb oldalié keskenyebb lesz; amelyik túl van a határán, a földön fekszik",
+      "view_chart": "Terhelés a szél függvényében: a merev fa görbéje meredekebb, és 85 km/h-nál metszi a határt, az engedőé csak 120 km/h-nál",
+      "scene": {
+        "wind": "Szél: {{kmh}} km/h",
+        "stiff": "Merev korona",
+        "gives": "Engedő korona",
+        "stands": "áll, a határ {{percent}}%-ánál",
+        "snapped": "eltört a törzse",
+        "uprooted": "gyökerestül kidőlt"
+      },
+      "chart": {
+        "axis": "Terhelés a tőnél, kN m",
+        "foot": "Szél, km/h",
+        "limit": "ennyit bír a fa",
+        "stiff": "merev",
+        "gives": "enged",
+        "caption": "A kezdeti erdeifenyő, 25 m magas és 30 cm vastag. Ahol egy görbe metszi a szaggatott vonalat, ott dől ki a fa."
+      },
+      "play": {
+        "title": "Jöjjön a vihar",
+        "hint": "Az indítógomb erősíti a szelet, a csúszka megállítja. Csökkentse a szelet, és mindkét fa újra áll.",
+        "caption": "A két fa egyforma, csak a koronájuk nem. A jobb oldalit annyival keskenyebbre rajzoltuk, amennyivel az ellenállási tényezője csökkent. A törzsek túl vastagok, a dőlés csak jelzésszerű.",
+        "species": "Fa",
+        "pine": "Erdeifenyő",
+        "spruce": "Lucfenyő",
+        "roots": "Gyökerek",
+        "shallow": "sekélyek",
+        "deep": "mélyek",
+        "wind": "Szél a koronánál",
+        "wind_hint": "Egyenletes szél, lökések nélkül. 90 km/h fölött nincs mérés: ott a korona a modellben nem hajlik tovább össze.",
+        "height": "Magasság",
+        "diameter": "Törzsátmérő",
+        "diameter_hint": "Mellmagasságban, a talaj fölött 1,3 m-rel mérve. Nem minden párosítás nő erdőben: 15 cm-en 35 m magasság itt már gyenge szélben kidől.",
+        "stands": "Az engedő fa eddig áll",
+        "stiff_stands": "A merev fa eddig áll",
+        "load": "Terhelés a tőnél, engedő",
+        "stiff_load": "Terhelés a tőnél, merev",
+        "snap": "A törzs ennyit bír",
+        "uproot": "A gyökerek ennyit bírnak",
+        "push": "Nyomás a koronán, engedő",
+        "drag": "Ellenállási tényező, engedő",
+        "area": "A korona felülete nyugalomban",
+        "stem": "A törzs tömege",
+        "status": {
+          "calm": "Szélcsend: semmi sem nyomja a koronákat.",
+          "same": "36 km/h-ig ebben a modellben egyik korona sem hajlik össze. A két fa ugyanannyit visel.",
+          "both_stand": "Mindkét fa áll. Az engedő a merev terhelésének {{percent}}%-át viseli.",
+          "one_down": "A merev fa a földön, az engedő áll: a terhelésnek csak {{percent}}%-át viseli.",
+          "both_down": "Mindkettő a földön. A merev fa {{stiff}} km/h-ig állt, az engedő {{gives}} km/h-ig.",
+          "thin": "Mindkettő a földön: ez a törzs olyan vékony, hogy már {{gives}} km/h-nál eltörik, mielőtt a korona összehajlana."
+        }
+      },
+      "sweet": {
+        "answer": "Mert a koronájuk enged. A szélben összehajlik, kisebb felületet mutat neki, és könnyebben elengedi maga mellett. Ezért a nyomás lassabban nő, mint egy merev dolgon. Ebben a modellben egy 25 m magas erdeifenyő merev koronával 85 km/h-nál a földön feküdne. Engedő koronával a modellben 120 km/h-ig áll.",
+        "gain": "90 km/h-nál a szél az összehajlott koronát akkora erővel nyomja, amekkorával valamivel több mint 210 kg nehezedik, a merevet úgy, mint valamivel több mint 420 kg: fele a terhelés. Az erdeifenyő így mintegy 40%-kal erősebb szelet bír, mielőtt kidől. A lucfenyő kevésbé hajlik össze. Ugyanolyan magasan és vastagon 68 helyett 85 km/h-ig áll.",
+        "real": "Az engedő fa is kidőlhet. A Klaus viharnál, amely 2009-ben Délnyugat-Franciaországot érte, 72 km/h alatt nem jegyeztek fel kárt, 151 km/h fölött a fák több mint fele eltört. Ezek egy másodperces széllökések. A modell viszont egyenletes széllel számol a koronánál. A lökések és a lengés tovább terhelik a fát."
+      },
+      "model": {
+        "intro": "A szél nyomja a koronát, a törzs a nyomást a talajnak adja át. Ha a fa kidől, vagy a törzs enged, vagy a gyökerek.",
+        "push": "A szél nyomása a koronán. A korona nyugalmi felülete számít, rombusznak véve. Ha C nem változna, kétszeres szél négyszeres nyomást hozna.",
+        "folds": "A korona enged: minél erősebb a szél, annál kisebb az ellenállási tényező. Az erdeifenyőnél n = 0,75, a lucfenyőnél 0,51. A kétszeres szél, 43 helyett 86 km/h, így az erdeifenyőnek csak 2,4-szeres nyomást hoz.",
+        "measured": "Ezek az értékek szélcsatornás kísérletekből származnak, és 36 és 90 km/h között érvényesek. Alatta és fölötte C a modellben nem változik. A lucfenyőre a ForestGALES erdészeti modell ugyanazokat az értékeket veszi, mint egy másik fajra, a szitkalucra. A biológiában −n neve Vogel-kitevő. Egy másik kísérletben fiatal tűlevelűek koronája 72 km/h-nál 36–54%-kal kisebb felületet mutatott a szélnek (Rudnicki, Mitchell és Novak, 2004).",
+        "load": "A tőnél ébredő terhelés a nyomás szorozva a korona közepének magasságával. Ehhez jön még 13,6%, mert a megdőlt fa súlya is húz.",
+        "limits": "Amennyit a fa bír. A törzs akkor törik el, ha a külső rétegében a feszültség eléri a nyers fa szilárdságát. Lent épp annyival vastagabb, hogy a feszültség mindenhol egyforma. Hogy a gyökerek mennyit bírnak, azt olyan kísérletekből tudjuk, amelyekben fákat csörlővel húztak ki: a törzs tömegével nő.",
+        "which": "A törzs szilárdsága a vastagság köbével nő, a gyökerek tartása lassabban. Ezért a modellben a vékony fák eltörnek, a vastagok gyökerestül dőlnek ki. 25 m magasságnál és sekély gyökereknél a határ az erdeifenyőnél mintegy 25 cm, a lucfenyőnél mintegy 28 cm."
+      },
+      "computed": {
+        "direct": "Itt nincs szükség időbeli lépésekre: a szél egyenletes, és a terhelés azonnal követi. Azt a szelet keressük, amelynél a terhelés éppen akkora, amekkorát a fa bír.",
+        "wind": "Az első sor a merev fára érvényes: a terhelése a szél négyzetével nő. A második ezt számítja át az engedőre, amelynek terhelése csak u-nak a 2 − n-edik hatványával nő. A harmadik lép a helyébe, ha 90 km/h-nál több jön ki. 36 km/h-ig a kettő egyenlő.",
+        "numbers": "A korona, a fa és a gyökerek összes száma a ForestGALES-ből, a brit erdészeti kutatás szélkockázati modelljéből származik. Eszerint a kezdeti erdeifenyő koronája 4,3 m széles és 9,2 m magas, tehát 20 m², a törzse 612 kg. A gyökerei 86 kN m-t bírnak, a törzse 111 kN m-t. Tehát gyökerestül dőlne ki.",
+        "left_out": "Nem számoltuk a széllökéseket és a lengést, a védelmet adó szomszéd fákat, a korhadást, a nedves vagy fagyott talajt és a havat. Az is hiányzik, hogy a szeles helyeken a fák erősebben gyökereznek. Hogy egy adott fa biztonságos-e, azt ez az oldal nem mondja meg."
+      },
+      "symbols": {
+        "F": "a szél nyomása a koronán",
+        "rho": "a levegő sűrűsége",
+        "C": "a korona ellenállási tényezője",
+        "A": "a korona felülete nyugalomban",
+        "u": "szél a koronánál",
+        "c": "a fafaj tényezője, 1 m/s-ra vonatkoztatva",
+        "n": "mennyire enged a korona",
+        "M": "terhelés a törzs tövénél",
+        "w": "pótlék a megdőlt fa súlyáért, 1,136",
+        "a": "a korona közepének magassága",
+        "MT": "amennyit a törzs bír, a tőnél",
+        "k": "amennyit az ágak és göcsök a szilárdságból meghagynak",
+        "sigma": "a nyers fa szilárdsága",
+        "d": "törzsátmérő mellmagasságban",
+        "MW": "amennyit a gyökerek bírnak",
+        "K": "a gyökerek tartása a törzs kilogrammjára",
+        "m": "a törzs tömege",
+        "us": "szél, ameddig a merev fa áll",
+        "umax": "szél, ameddig az engedő fa áll",
+        "u0": "szél, amelytől a korona összehajlik, 10 m/s",
+        "u1": "szél, ameddig mértek, 25 m/s",
+        "Mmax": "a törzs és a gyökerek értéke közül a kisebb",
+        "M0": "terhelés 10 m/s-nál"
+      }
+    },
+    "checks": {
+      "cases": {
+        "treewind": {
+          "vogel": {
+            "title": "Erdeifenyő a szélcsatornában: −0,72 a kitevő",
+            "setting": "Erdeifenyő, 25 m, 30 cm, 65 km/h szél.",
+            "reads": "Mennyivel lassabban nő a nyomás a széllel, mint a négyzete.",
+            "why": "A korona összehajlását ellenőrzi. Az érték egy 2019-es áttekintésben áll, az oldal száma a ForestGALES-ben. Mindkettő Mayhead méréseire (1973) megy vissza, és 4% a különbségük."
+          },
+          "half": {
+            "title": "90 km/h-nál fele terhelés",
+            "setting": "Erdeifenyő, 25 m, 30 cm, 90 km/h szél.",
+            "reads": "Az engedő korona terhelése osztva a merevével.",
+            "why": "Ez a teljes nyereség: ebben a modellben az összehajlás ennél többet nem hoz az erdeifenyőnek.",
+            "step": "A két terhelés csak az ellenállási tényezőben különbözik. Ez a 10 m/s-nál mért értékétől u-nak a −0,75-ödik hatványával csökken. 25 m/s-nál 2,5 a −0,75-ödiken = 0,503 marad."
+          },
+          "snap": {
+            "title": "A törzs 111 kN m-t bír",
+            "setting": "Erdeifenyő, 25 m, 30 cm.",
+            "reads": "A tőnél ébredő terhelés, amelynél a törzs eltörik.",
+            "why": "A fát és a vastagságot ellenőrzi. A vastagság köbösen számít: egy hiba ott azonnal kitűnne.",
+            "step": "π/32 · 0,85 · 46 MPa · (0,3 m)³ = 103,6 kN m mellmagasságban. Ott az emelőkar 1,3 m-rel rövidebb, mint a talajnál. A tőre átszámítva: 103,6 · 20,38/19,08 = 110,7 kN m."
+          },
+          "uproot": {
+            "title": "A gyökerek 86 kN m-t bírnak",
+            "setting": "Erdeifenyő, 25 m, 30 cm, sekély gyökerek.",
+            "reads": "A tőnél ébredő terhelés, amelynél a gyökerek engednek.",
+            "why": "A két érték közül a kisebb dönt: ez az erdeifenyő gyökerestül kidől, mielőtt a törzse eltörne.",
+            "step": "A törzs térfogata 8,6·10⁻⁵ · 30^1,634 · 25^1,080 = 0,720 m³. Szorozva 850 kg/m³-rel 612 kg, szorozva 140,1 N m/kg-mal 85,8 kN m."
+          },
+          "stiff": {
+            "title": "Merev lucfenyő: 68 km/h-ig",
+            "setting": "Lucfenyő, 25 m, 30 cm, sekély gyökerek, 68 km/h szél.",
+            "reads": "A szél, ameddig a lucfenyő merev koronával áll.",
+            "why": "Együtt ellenőrzi a nyomást, az emelőkart és a határt. A korona ellenállását a ForestGALES a szitkalucra adja meg, és a lucfenyőre ugyanazt veszi.",
+            "step": "A gyökerek 85,8 kN m-t bírnak. 1 m/s-nál a terhelés 0,5 · 1,136 · 1,2226 · 0,726 · 24,4 m² · 19,33 m = 238 N m, és a négyzettel nő. √(85 804/238) = 19,0 m/s, azaz 68 km/h."
+          },
+          "gives": {
+            "title": "Engedő lucfenyő: 85 km/h-ig",
+            "setting": "Lucfenyő, 25 m, 30 cm, sekély gyökerek, 83 km/h szél.",
+            "reads": "A szél, ameddig a lucfenyő engedő koronával áll.",
+            "why": "Az oldal válasza, arra a fára, amelynél az összehajlás végig hat. Az összehajlás (n = 0,51) is a szitkalucé.",
+            "step": "10 m/s-tól a terhelés u² helyett u-nak az 1,49-edik hatványával nő. A 19,0 m/s-ból 10 · 1,90 a 2/1,49-ediken = 23,7 m/s lesz, azaz 85 km/h."
+          }
+        }
+      },
+      "symbols": {
+        "treewind_F": "a szél nyomása a koronán",
+        "treewind_u": "szél a koronánál",
+        "treewind_V": "Vogel-kitevő",
+        "treewind_M": "terhelés a törzs tövénél",
+        "treewind_Ms": "terhelés a merev fa tövénél",
+        "treewind_u0": "szél, amelytől a korona összehajlik, 10 m/s",
+        "treewind_n": "mennyire enged a korona",
+        "treewind_MT": "amennyit a törzs bír, a tőnél",
+        "treewind_k": "amennyit az ágak és göcsök a szilárdságból meghagynak",
+        "treewind_sigma": "a nyers fa szilárdsága",
+        "treewind_d": "törzsátmérő mellmagasságban",
+        "treewind_a": "a korona közepének magassága",
+        "treewind_MW": "amennyit a gyökerek bírnak",
+        "treewind_K": "a gyökerek tartása a törzs kilogrammjára",
+        "treewind_rhoH": "a nyers fa sűrűsége",
+        "treewind_VH": "a törzs térfogata",
+        "treewind_us": "szél, ameddig a merev fa áll",
+        "treewind_w": "pótlék a megdőlt fa súlyáért, 1,136",
+        "treewind_rho": "a levegő sűrűsége",
+        "treewind_C0": "a merev korona ellenállási tényezője",
+        "treewind_A": "a korona felülete nyugalomban",
+        "treewind_umax": "szél, ameddig az engedő fa áll"
+      }
+    }
+  }
+}

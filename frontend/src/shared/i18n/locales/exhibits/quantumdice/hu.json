@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "quantumdice": {
+      "at": {
+        "sources": "Nullák és egyesek sora születik, bitről bitre. Ön választja ki, honnan jön: egy számítógép számolási szabályából, egyes fotonokból egy féligáteresztő tükörnél vagy a π számjegyeiből.",
+        "machine": "Minden bit előtt egy gép fogad arra, mi jön. Ismeri a szabályt, és tudja, hány kezdőérték van, mást nem. Minden bit után kihúzza az összes kezdőértéket, amely nem illik. A titkos kezdőértéket Ön állítja be.",
+        "stand_in": "A számítógépben nem repül foton. Ennek az oldalnak a fotonjait egy második számolt generátor játssza el, a kvantumelmélet esélyeivel. Az oldal tehát azt mutatja, mit mond az elmélet, és nem bizonyítja."
+      },
+      "view_scene": "A bitek forrása, a még illő kezdőértékek, az utolsó bitek és a gép fogadásai",
+      "view_bets": "A megnyert fogadások aránya a bitek száma szerint",
+      "view_pairs": "Bitek párokban, és ami az egyes párokból marad",
+      "view_times": "Mennyi ideig tart minden kezdőértéket kipróbálni",
+      "scene": {
+        "fitting": "Illő kezdőértékek",
+        "only": "kezdőérték: {{seed}}",
+        "none": "egyik sem illik",
+        "fell": "Kijött",
+        "bit": "{{n}}. bit",
+        "bet": "A gép fogadása",
+        "caption_computer": "A számítógép minden számot az előzőből számol ki, és 1-et ad, ha az a felső félbe esik. Kitöltve: megnyert fogadás. Szaggatottan: elveszett. A sáv minden feleződésnél ugyanannyival rövidül.",
+        "caption_photon": "Minden foton átmegy a tükrön (1), vagy visszaverődik (0). Kitöltve: megnyert fogadás. Szaggatottan: elveszett. A sáv minden feleződésnél ugyanannyival rövidül.",
+        "caption_pi": "A π jegyei kettes számrendszerben, egymás után. Kitöltve: megnyert fogadás. Szaggatottan: elveszett. A sáv minden feleződésnél ugyanannyival rövidül."
+      },
+      "bets": {
+        "axis": "Bitek",
+        "caption": "A megnyert fogadások aránya az első bit óta. A puszta találgatás hosszú távon 50 %-ot hoz."
+      },
+      "times": {
+        "bits": "{{n}} bit",
+        "years": "{{years}} év"
+      },
+      "bent": {
+        "title": "Az egyenlőtlen tükör",
+        "hint": "{{n}} foton egy tükörnél, amely nem pontosan a felét engedi át. Neumann János fogása az egyenlőtlen bitekből kiegyensúlyozottakat csinál.",
+        "caption": "Az első 16 pár. A 01 és a 10 egyformán gyakori: ezek első bitje marad. A 00 és a 11 kiesik.",
+        "through": "A tükör átenged",
+        "raw": "Egyesek előtte",
+        "clean": "Egyesek utána",
+        "kept": "Megmaradó bitek",
+        "passed": "Egyenlőség próbája: átment (P legalább {{level}})",
+        "failed": "Egyenlőség próbája: megbukott (P kisebb, mint {{level}})"
+      },
+      "play": {
+        "title": "Fogadás a következő bitre",
+        "hint": "Hagyja jönni a biteket, és nézze, hogyan fogad a gép. Aztán cserélje a számítógépet a fotonra.",
+        "source": "Honnan jönnek a bitek",
+        "sources": {
+          "computer": "Számítógép",
+          "photon": "Foton",
+          "pi": "π"
+        },
+        "other_photons": "Más fotonok",
+        "seed": "Az Ön titkos kezdőértéke",
+        "seed_hint": "Ezzel a számmal kezd számolni a számítógép. Ugyanaz a kezdőérték mindig ugyanazt a sort adja.",
+        "seed_bits": "A kezdőérték hossza",
+        "seed_bits_hint": "k bittel 2^k kezdőérték van: 16 bitnél 65 536. A gép mindet kipróbálja. A 15-nél lévő jel: ennyi kulcsot hagyott egy hiba a Debianban.",
+        "bits": "Bitek eddig",
+        "one": "Egy bittel tovább",
+        "status": {
+          "start": "A gép {{seeds}} lehetséges kezdőértékkel indul.",
+          "many": "{{n}} bit után még {{left}} kezdőérték illik.",
+          "one": "{{n}} bit után már csak egy kezdőérték illik: {{seed}}. A gép erre fogad.",
+          "none": "{{n}} bit után egy kezdőérték sem illik. A gépnek csak a találgatás marad.",
+          "won": "A {{from}}. bittől {{counted}} fogadásból {{won}} jött be."
+        }
+      },
+      "figures": {
+        "won": "Megnyert fogadások",
+        "usual": "Bitek, míg a számítógépnél átlagosan egy kezdőérték marad",
+        "ones": "Egyesek",
+        "frequency": "P-érték: egyforma sok?",
+        "runs": "P-érték: elég váltás?",
+        "too_short": "csak {{n}} bittől",
+        "failed": "megbukott, {{level}} alatt",
+        "passed": "átment, legalább {{level}}",
+        "from": "a {{n}}. bittől számolva"
+      },
+      "model": {
+        "answer": "Van-e valódi véletlen? A kvantumelmélet szokásos olvasata szerint igen. Hogy egy foton merre megy a féligáteresztő tükörnél, az eszerint előre sehol sincs eldöntve. Ezt semmilyen számsor nem bizonyíthatja. A számítógép közönséges véletlenje viszont ki van számolva: aki ismeri a szabályt és a kezdőértéket, minden bitet előre tud.",
+        "generator": "Park és Miller szabálya (1988): minden szám az előző 16 807-szerese, abból az m-mel való osztás maradéka. A bit 1, ha a szám a felső félbe esik. X₀ a kezdőérték; az első bit X₂-ből jön, mert X₁ kis kezdőértékeknél mindig kicsi.",
+        "left": "Egy rossz kezdőérték minden bitet nagyjából ½ eséllyel él túl. Ennyi kezdőérték illik még átlagosan n bit után. Az 1905-ös kezdőértéknél 8 bit után 273, 18 után már csak a jó.",
+        "usual": "Átlagosan ennyi bit kell, míg a jó egyedül marad: 16 bit hosszúságnál 17,3. Legkésőbb 33 bit után a 65 536 kezdőérték mindegyike megvan, és a gép minden további fogadást megnyer.",
+        "photon": "A féligáteresztő tükörnél nincs megtalálható kezdőérték. Az oldal első fotonjainál a 18. bit után véletlenül még illik egy, a 21. után már egy sem. A 34. bittől a gép 167 fogadásból 80-at nyer meg, nagyjából a felét. Az egyes foton nem jósolható meg, a sok foton mintája igen:",
+        "independent": "Amit a kvantumelmélet egy pontosan a felét áteresztő tükörről mond: minden n bites sor egyformán valószínű. Ami eddig kijött, semmit sem mond a következő bitről. Ezért nem segít semmilyen fogadási mód.",
+        "bell": "Az értelmezés nincs eldöntve. De Broglie és Bohm értelmezésében minden rögzített, mégis ugyanazok a gyakoriságok jönnek ki; a foton ott sem jósolható meg, mert pontos kiindulási helye ismeretlen marad. Az ellen, hogy a részecskék egyszerűen kész válaszokat hordoznának magukkal, az összefonódott párokkal végzett kísérletek szólnak:",
+        "tests": "Hogy egy sor véletlennek látszik-e, azt próbák vizsgálják. Az oldal az amerikai NIST tizenöt próbájából kettőt számol ki. A 0,01 alatti P-érték bukást jelent. Ez egy teljesen véletlen sorral is megesik, százból nagyjából egyszer.",
+        "frequency": "Az első próba: nagyjából ugyanannyi az egyes, mint a nulla? P₁ annak az esélye, hogy egy véletlen sor legalább ennyire egyenlőtlen lesz.",
+        "runs": "A második próba: nagyjából annyiszor vált-e a sor, ahányszor kell? A 0101… túl gyakran vált, a 0000…1111 túl ritkán.",
+        "pi": "A π első száz jegye mindkét próbán átmegy, pedig mindegyik rögzített. Kétszáz jegy után a π megbukik az elsőn: csak 80 egyes van. A sikeres próba tehát nem bizonyítja a véletlent, a sikertelen pedig nem cáfolja. Az emberek által kitalált sorok könnyebben elárulják magukat:"
+      },
+      "computed": {
+        "machine": "A gép az összes kezdőértékkel egyszerre számol, minden bitet összevet, és megtartja az illőket. Arra fogad, amit a többségük mond; ha már egy sem illik, újra az utolsó bitre tesz. A számolás a 34. bittől indul.",
+        "photons": "A fotonokat a Mulberry32 generátor játssza el. Ennek is van kezdőértéke. A gép csak azért nem találja meg, mert más szabály szerint keres.",
+        "pairs": "Az egyenlőtlen tükörnél a 01 és a 10 egyformán valószínű, amíg a fotonok függetlenek. Ezért kiegyensúlyozott az ilyen párok első bitje. 70 %-nál 100 párból átlagosan 42 marad, és ugyanennyi bit. A legjobb tükörnél, 50 %-nál, a párok fele, a bitek negyede.",
+        "left_out": "Nincs a modellben: az elveszett fotonok, a foton nélküli kattanások és az érzékelő szünete minden kattanás után. Ezek a valódi eszközök bitjeit egyenlőtlenné vagy egymástól függővé teszik. A titkok védelmére használt generátorok is sokkal erősebbek, mint az itteni."
+      },
+      "sweet": {
+        "trick": "A számolt véletlent nem a külseje árulja el. Csak annyi sor van, ahány kezdőérték, és minden bit nagyjából a felüket kihúzza. Kétszer annyi kezdőérték ezért csak egyetlen bittel kerül többe a gépnek. Ami igazán lassítja, az a próbálgatás ideje.",
+        "caption": "Minden kezdőérték egyszer kipróbálva, másodpercenként egymilliárdot feltételezve. A sáv a kezdőérték hossza, mellette az idő áll. Ez csak akkor igaz, ha a generátor nem enged rövidebb utat.",
+        "debian": "Túl kevés kezdőérték valóban előfordult: a Debian Linux OpenSSL programjának egy módosítása csak 32 768 különböző titkos kulcsot hagyott, annyit, amennyit 15 bit ad. A 2006. szeptemberi kiadásban volt benne."
+      },
+      "symbols": {
+        "X": "a generátor i-edik száma; X₀ a kezdőérték",
+        "b": "az i-edik bit, 0 vagy 1",
+        "m": "a szám, amellyel osztunk, 2 147 483 647",
+        "R": "n bit után átlagosan illő kezdőértékek",
+        "k": "a kezdőérték hossza bitben",
+        "n": "a bitek száma",
+        "N": "bitek átlagosan, míg csak a jó kezdőérték illik",
+        "P": "pontosan ennek a sornak az esélye",
+        "PF": "az első próba P-értéke",
+        "PV": "a második próba P-értéke",
+        "S": "egyesek száma mínusz nullák száma",
+        "V": "egyforma bitekből álló szakaszok",
+        "h": "az egyesek aránya",
+        "erfc": "a haranggörbe két vége alatti terület (komplementer hibafüggvény)",
+        "p": "a tükör által áteresztett arány",
+        "q": "a bitet adó párok aránya"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quantumdice": {
+          "minstd": {
+            "title": "A tízezredik szám",
+            "setting": "1-es kezdőérték, a szabály tízezer lépése.",
+            "reads": "A C++ szabvány ettől a generátortól az 1 043 618 065 számot követeli meg.",
+            "why": "Lépésről lépésre ellenőrzi a számítógép szabályát."
+          },
+          "frequency": {
+            "title": "Egyesek és nullák a π-ben",
+            "setting": "A π első 100 bináris jegye, mint a NIST példájában.",
+            "reads": "NIST: 42 egyes, S = −16, P-érték 0,109599.",
+            "why": "Az első próbát ellenőrzi az azt előíró hivatal kidolgozott példáján."
+          },
+          "runs": {
+            "title": "Váltások a π jegyeiben",
+            "setting": "A π ugyanazon 100 bináris jegye.",
+            "reads": "NIST: 52 szakasz, P-érték 0,500798.",
+            "why": "A második próbát ellenőrzi a hivatal kidolgozott példáján."
+          },
+          "alone": {
+            "title": "Mikor van meg a kezdőérték",
+            "setting": "12 bites kezdőértékek, a 4096-ból minden tizenhatodik titokként.",
+            "reads": "Az összeg átlagosan 13,33 bitet ad.",
+            "why": "Azt ellenőrzi, hogy minden bit nagyjából a kezdőértékek felét húzza ki.",
+            "step": "A 4095 rossz kezdőérték mindegyike ½ eséllyel él túl egy bitet. Így n bit után (1 − 2⁻ⁿ) a 4095-ödiken annak az esélye, hogy egy sem maradt. Az ellentétes esélyek n = 0, 1, 2 … esetén összeadva az átlagos bitszámot adják."
+          },
+          "kept": {
+            "title": "Amit a fogás meghagy",
+            "setting": "70 %-ot áteresztő tükör, százszor 1000 pár.",
+            "reads": "Wikipedia: a párok p² + (1 − p)² része kiesik, itt 0,58. Marad 0,42.",
+            "why": "Neumann János fogásának hozamát ellenőrzi."
+          },
+          "half": {
+            "title": "Fogadások a fotonra",
+            "setting": "Féligáteresztő tükör, száz sor, soronként 200 foton.",
+            "reads": "A fogadások fele nyer.",
+            "why": "Azt ellenőrzi, hogy a fotonnál semmit sem ér a kezdőértékek kihúzása.",
+            "step": "Minden foton ½ eséllyel választ, minden korábbitól függetlenül. Az 1-re tett fogadás tehát ½ eséllyel nyer, a 0-ra tett is, akármilyen gyakran fogadunk egyikre vagy másikra."
+          }
+        }
+      },
+      "symbols": {
+        "quantumdice_X": "a generátor i-edik száma; X₀ a kezdőérték",
+        "quantumdice_P1": "az első próba P-értéke",
+        "quantumdice_P2": "a második próba P-értéke",
+        "quantumdice_n": "a bitek száma",
+        "quantumdice_S": "egyesek száma mínusz nullák száma",
+        "quantumdice_erfc": "a haranggörbe két vége alatti terület (komplementer hibafüggvény)",
+        "quantumdice_V": "egyforma bitekből álló szakaszok",
+        "quantumdice_h": "az egyesek aránya",
+        "quantumdice_N": "bitek átlagosan, míg csak a jó kezdőérték illik",
+        "quantumdice_p": "a tükör által áteresztett arány",
+        "quantumdice_q": "a bitet adó párok aránya",
+        "quantumdice_w": "a megnyert fogadások aránya",
+        "quantumdice_g": "az 1-re tett fogadások aránya"
+      }
+    }
+  }
+}

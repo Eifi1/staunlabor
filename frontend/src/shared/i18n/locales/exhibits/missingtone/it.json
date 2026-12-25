@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "missingtone": {
+      "at": {
+        "note": "Una nota grave non è un solo suono, ma molti insieme: la fondamentale e, sopra, parziali con frequenza doppia, tripla, quadrupla. Un piccolo altoparlante, per esempio in un telefono, quasi non riproduce i più gravi.",
+        "strike": "Cancellate un parziale dopo l’altro, partendo dal basso, e attivate il suono. La nota si assottiglia. Diventa anche più acuta?"
+      },
+      "view_tone": "In alto dodici parziali secondo la frequenza e una freccia all’altezza; in basso l’onda che formano",
+      "view_match": "Curva: quanto l’onda combacia con sé stessa dopo un ritardo da 0 a 33 millisecondi",
+      "view_trick": "L’altezza del modello quando tre parziali salgono insieme da 0 a 200 hertz",
+      "play": {
+        "title": "Cancellare la fondamentale",
+        "hint": "Toccate una barra o scegliete l’altoparlante piccolo. Osservate la freccia e la durata della ripetizione.",
+        "strike": "Togli il più grave",
+        "whole": "Nota intera",
+        "speaker": "Altoparlante",
+        "speaker_large": "grande",
+        "speaker_small": "piccolo, da 300 Hz",
+        "partials": "Parziali che partecipano",
+        "partial": "Parziale {{n}}",
+        "partial_axis": "Parziale, secondo la frequenza",
+        "note": "Frequenza della nota",
+        "speaker_from": "L’altoparlante suona da",
+        "speaker_hint": "Sotto, in questo modello, non suona nulla. Uno vero si affievolisce a poco a poco verso il basso.",
+        "shift": "Tutti i parziali più alti di",
+        "shift_hint": "In percentuale della frequenza della nota. La distanza tra vicini non cambia, ma i parziali non sono più multipli interi, tranne allo 0 e al 100 %.",
+        "sound_hint": "Un suono continuo fatto esattamente di questi parziali. Forse il vostro altoparlante omette già i più gravi; con le cuffie la differenza si sente meglio.",
+        "listen": "Ascoltare",
+        "listen_mix": "i parziali",
+        "listen_pure": "suono puro alla freccia",
+        "caption": "Le barre piene suonano, quelle tratteggiate no. Grigio: ciò che l’altoparlante non riproduce. La freccia indica l’altezza trovata dal modello. Sotto, l’onda con la misura della sua ripetizione migliore.",
+        "match_caption": "Quanto l’onda combacia con sé stessa se spostata del tempo indicato sotto: in alto del tutto, sulla linea mediana per niente. I ritardi lunghi contano meno (tratteggio), quelli più corti di un ciclo del parziale più grave che suona per niente (grigio). Il punto è l’altezza; un punto vuoto va quasi altrettanto bene.",
+        "pitch": "Altezza nel modello",
+        "lowest": "Parziale più grave che suona",
+        "delay": "Ripetizione migliore dopo",
+        "match": "Quanto combacia",
+        "status": {
+          "silent": "Silenzio: nessun parziale suona.",
+          "single": "Un solo parziale: un suono puro di {{hz}} Hz.",
+          "there": "Il parziale più grave che suona sta proprio all’altezza: {{hz}} Hz.",
+          "missing": "A {{hz}} Hz non suona nulla, eppure l’onda si ripete {{hz}} volte al secondo.",
+          "nearly": "A {{hz}} Hz non suona nulla. Dopo {{ms}} ms l’onda combacia meglio con sé stessa, ma non esattamente.",
+          "wavers": "Due altezze vanno bene quasi allo stesso modo: {{hz}} e {{other}} Hz.",
+          "few": "Con così pochi parziali, alcune persone sentono piuttosto i singoli suoni."
+        }
+      },
+      "sweet": {
+        "answer": "Il minuscolo altoparlante il basso non lo suona affatto. Suona i parziali che stanno sopra: di una nota di 100 Hz, per esempio, 300, 400 e 500 Hz. Tutti tornano a coincidere esattamente ogni dieci millisecondi, cento volte al secondo. Da questo ritmo comune l’udito riconosce la nota, anche se manca la fondamentale.",
+        "test": "Forse si sente soltanto la distanza tra vicini? Tre parziali a 800, 1000 e 1200 Hz distano 200 Hz l’uno dall’altro. Se salgono tutti di 90 Hz, la distanza resta di 200 Hz. L’altezza sale comunque: di circa 20 Hz secondo quanto pubblicato, di 18 nel modello.",
+        "caption": "Tre parziali, all’inizio 800, 1000 e 1200 Hz. Verso destra: di quanti hertz salgono tutti. Verso l’alto: l’altezza nel modello, in hertz. Tratteggio: la distanza tra vicini. Cerchio: il valore pubblicato.",
+        "jump": "Poco dopo la metà l’altezza del modello salta verso il basso, da 221 a 185 Hz, e poi risale a 200: spostati di una nota intera sono di nuovo multipli esatti, ciascuno con il numero successivo. Attorno al salto due altezze vanno bene quasi allo stesso modo."
+      },
+      "model": {
+        "intro": "Il modello confronta l’onda con sé stessa. La sovrappone spostata di un breve tempo e guarda quando torna a combaciare.",
+        "partials": "Il parziale n sta a n volte la nota. Lo spostamento è zero finché non muovete il suo cursore. Qui tutti i parziali sono ugualmente forti.",
+        "match": "Quanto l’onda combacia con sé stessa dopo il ritardo: la media dei coseni, 1 per una ripetizione esatta. In ingegneria si chiama autocorrelazione. Da che punto dell’oscillazione parte ogni parziale non conta.",
+        "exact": "Dopo un ciclo della nota il parziale n ha compiuto esattamente n cicli e ogni coseno vale 1. Vale per qualunque scelta di parziali, quindi anche senza il primo.",
+        "pitch": "L’altezza del modello corrisponde al ritardo che va meglio. I ritardi lunghi contano meno e, da 33 millisecondi in su, nulla. Con una ponderazione simile un modello dell’udito ha riprodotto il limite misurato di circa 30 Hz, sotto il quale le melodie non si riconoscono più.",
+        "shift": "Per pochi parziali vicini e piccoli spostamenti: decide quello di mezzo, il numero k. L’altezza si muove solo di un k-esimo dello spostamento, di un quinto per k = 5. Misure accurate hanno trovato un po’ più di questa quota.",
+        "listeners": "Non tutti sentono allo stesso modo. Con pochi parziali alcuni sentono la nota comune, altri piuttosto i singoli suoni. Il modello non ne sa nulla.",
+        "distortion": "A lungo si è creduto che fosse l’orecchio stesso a creare il suono mancante, per distorsione. Poi si coprì di rumore il punto in cui dovrebbe nascere, e l’altezza si sentiva ancora.",
+        "links": "Di che cosa è mescolato un suono, e una campana a cui manca la propria nota:"
+      },
+      "computed": {
+        "search": "Qui nulla scorre nel tempo. A ogni modifica la pagina cerca tutti i picchi della curva, da un ciclo del parziale più grave che suona fino a 33 millisecondi, e prende quello con il valore ponderato più alto.",
+        "peak": "Su un picco la pendenza è zero. La pagina percorre la curva a piccoli passi e, dove la pendenza passa da più a meno, dimezza il passo cinquanta volte.",
+        "astray": "Due o tre parziali acuti di una nota grave ingannano il modello: se di una nota di 60 Hz suonano solo 600, 660 e 720 Hz, risponde 332 Hz. Nessuna delle fonti dice che un orecchio faccia lo stesso.",
+        "left_out": "È tralasciato l’orecchio stesso: separa i parziali gravi e raggruppa quelli acuti, alcuni contano più di altri, conta quanto sono forti, e ogni rumore attorno."
+      },
+      "symbols": {
+        "fn": "frequenza del parziale n",
+        "n": "numero del parziale",
+        "f0": "frequenza della nota",
+        "D": "spostamento di tutti i parziali",
+        "r": "quanto l’onda combacia con sé stessa, 1 = esattamente",
+        "tau": "ritardo",
+        "N": "numero di parziali che suonano",
+        "P": "altezza",
+        "taustar": "ritardo che va meglio",
+        "T": "ritardo più lungo che conta, 0,033 s",
+        "k": "numero del parziale di mezzo",
+        "fk": "frequenza del parziale di mezzo",
+        "slope": "pendenza della curva"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "missingtone_P": "altezza",
+        "missingtone_f0": "frequenza della nota",
+        "missingtone_n": "numero del parziale",
+        "missingtone_D": "spostamento di tutti i parziali",
+        "missingtone_k": "numero del parziale di mezzo",
+        "missingtone_tau": "ritardo",
+        "missingtone_T": "ritardo più lungo che conta",
+        "missingtone_gcd": "massimo comun divisore",
+        "missingtone_dP": "aumento pubblicato dell’altezza",
+        "missingtone_w": "peso della ripetizione"
+      },
+      "cases": {
+        "missingtone": {
+          "telephone": {
+            "title": "Una voce maschile al telefono: 150 Hz",
+            "setting": "Nota di 150 Hz, tutti i parziali, altoparlante da 300 Hz.",
+            "reads": "L’altezza resta quella della voce, anche se passano solo il secondo parziale e quelli sopra.",
+            "why": "Verifica l’altoparlante piccolo con l’esempio della fonte."
+          },
+          "fifth": {
+            "title": "Due suoni, una nota più grave: 100 Hz",
+            "setting": "Nota di 100 Hz, solo i parziali 2 e 3.",
+            "reads": "200 e 300 Hz tornano a coincidere dopo dieci millisecondi.",
+            "why": "Verifica il caso più piccolo: due parziali senza fondamentale."
+          },
+          "evens": {
+            "title": "Solo i pari: 200 Hz",
+            "setting": "Nota di 100 Hz, solo i parziali 2, 4 e 6.",
+            "reads": "Il massimo comun divisore delle tre frequenze.",
+            "why": "Verifica che l’altezza può anche salire: di un’ottava."
+          },
+          "shifted": {
+            "title": "Spostati di 90 Hz: circa 220 Hz",
+            "setting": "Nota di 200 Hz, parziali 4, 5 e 6, più alti del 45 % della nota: 890, 1090 e 1290 Hz.",
+            "reads": "I 200 Hz senza spostamento e l’aumento pubblicato di circa 20 Hz.",
+            "why": "Verifica che non è la distanza tra vicini a fare l’altezza. La fonte arrotonda; il modello dice 217,6 Hz."
+          },
+          "slope": {
+            "title": "Un decimo dello spostamento: 204 Hz",
+            "setting": "Nota di 200 Hz, parziali 9, 10 e 11, più alti del 20 % della nota: 1840, 2040 e 2240 Hz.",
+            "reads": "L’altezza si muove dello spostamento diviso per il numero del parziale di mezzo.",
+            "why": "Verifica la regola per i parziali acuti. I vicini tirano indietro il picco di 0,03 Hz.",
+            "step": "La fonte dà solo la pendenza, all’incirca uno diviso il numero del parziale di mezzo. Con 40 Hz di spostamento e il numero 10 sono 4 Hz sopra i 200."
+          },
+          "line": {
+            "title": "Dieci millisecondi contano 0,697",
+            "setting": "Nota di 100 Hz, tutti i parziali, altoparlante da 300 Hz.",
+            "reads": "Una ripetizione esatta conta quanto la retta lascia ancora al suo ritardo.",
+            "why": "Verifica la ponderazione con cui il modello preferisce le ripetizioni brevi.",
+            "step": "La fonte descrive la linea a parole: retta, e da circa 33 ms in poi non conta più nulla. Partendo da 1 a zero, dopo 10 ms resta 1 − 10/33."
+          }
+        }
+      }
+    }
+  }
+}

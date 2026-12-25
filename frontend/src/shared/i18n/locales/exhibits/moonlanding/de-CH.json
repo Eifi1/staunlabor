@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "moonlanding": {
+      "at": {
+        "moon": "Eine Landefähre kommt auf den Mond herunter. Ein Fallschirm nützt hier nichts, denn es gibt keine Luft. Bremsen kann nur das Triebwerk unter der Fähre, und das nur, solange im Tank noch etwas ist.",
+        "page": "Sie entscheiden, in welcher Höhe das Triebwerk zündet, oder fliegen selbst. Die Fähre ist etwa so schwer wie die von Apollo 11 und beginnt in 150 m Höhe, mit 5 m/s nach unten. Die 400 kg im Tank haben wir gewählt."
+      },
+      "view_scene": "Die Landefähre über dem Mondboden, daneben der Tank und das Tempo",
+      "view_chart": "Diagramm: Höhe über dem Tempo, mit der Grenze, ab der Bremsen nicht mehr reicht",
+      "view_cost": "Diagramm: verbrannter Treibstoff über der Zündhöhe",
+      "scene": {
+        "lit": "Zündung bei {{at}} m",
+        "tank": "Tank",
+        "speed": "Tempo",
+        "faster": "Zeitraffer {{rate}}×"
+      },
+      "play": {
+        "title": "Landen Sie die Fähre",
+        "hint": "In welcher Höhe muss das Triebwerk zünden, damit möglichst wenig verbrennt? Danach fliegen Sie von Hand.",
+        "caption": "Der Strich beim Tempo steht bei 3 m/s: Für so viel waren die Beine der Apollo-Fähre gebaut. Steigt die Fähre, wird das Tempo negativ. Ist sie schneller, als der Balken reicht, zeigt es nur die Zahl.",
+        "pilot": "Wer fliegt?",
+        "plan": "Nach Plan",
+        "hand": "Von Hand",
+        "at_once": "Sofort zünden",
+        "last_moment": "Im letzten Moment",
+        "second_late": "Eine Sekunde zu spät",
+        "engine_on": "Triebwerk an",
+        "engine_off": "Triebwerk aus",
+        "ignition": "Zündhöhe",
+        "ignition_hint": "Bis hierher fällt die Fähre frei. Dann bremst sie mit vollem Schub auf 1 m/s und sinkt so weiter bis zum Boden.",
+        "height": "Höhe am Anfang",
+        "height_hint": "Bei Apollo 11 begann in rund 150 m Höhe die letzte Phase der Landung.",
+        "start_speed": "Tempo am Anfang",
+        "start_speed_hint": "Gerade nach unten.",
+        "thrust": "Voller Schub",
+        "thrust_hint": "43.6 kN gab das Triebwerk von Apollo im Betrieb höchstens. Die volle Fähre dieser Seite wiegt auf dem Mond 12 kN.",
+        "fuel": "Treibstoff im Tank",
+        "fuel_hint": "Brennstoff und Oxidator zusammen. Mehr davon macht die Fähre auch schwerer.",
+        "height_tile": "Höhe",
+        "speed_tile": "Tempo nach unten",
+        "time_tile": "Flugzeit",
+        "used_tile": "Verbrannt",
+        "paid_tile": "Vom Triebwerk geleistet",
+        "second_tile": "Eine Sekunde Schweben",
+        "least_tile": "Sparsamster Plan",
+        "status": {
+          "fall": "Freier Fall. Das Triebwerk zündet in {{at}} m Höhe.",
+          "never": "Freier Fall. Das Triebwerk bleibt aus.",
+          "off": "Das Triebwerk ist aus. Der Mond zieht die Fähre nach unten.",
+          "full": "Voller Schub.",
+          "hold": "Die Fähre sinkt mit 1 m/s. Jede Sekunde kostet rund {{kg}} kg.",
+          "dry": "Der Tank ist leer, nichts bremst mehr.",
+          "landed": "Gelandet mit {{v}} m/s nach {{t}} s. Verbrannt: {{kg}} kg.",
+          "spared": "Im letzten Moment gezündet, wären es nur {{kg}} kg.",
+          "sparing": "Viel sparsamer geht es in diesem Modell nicht.",
+          "crash_unlit": "Das Triebwerk blieb aus: Aufprall mit {{v}} m/s.",
+          "crash_dry": "Der Tank war leer, bevor die Fähre unten war: Aufprall mit {{v}} m/s.",
+          "crash_late": "Der Weg reichte nicht zum Bremsen: Aufprall mit {{v}} m/s.",
+          "crash_hand": "Aufprall mit {{v}} m/s. Die Beine sind für 3 m/s gebaut.",
+          "hopeless": "Von hier ist es nicht zu schaffen: Wann immer das Triebwerk zündet, setzt die Fähre schneller auf, als die Beine aushalten.",
+          "try": "Geben Sie eine Zündhöhe vor.",
+          "gentlest": "Zu schaffen ist es trotzdem: In {{at}} m Höhe gezündet, setzt die Fähre mit {{v}} m/s auf, und das halten die Beine aus."
+        }
+      },
+      "chart": {
+        "axis_height": "Höhe, m",
+        "axis_speed": "Tempo nach unten, m/s",
+        "too_late": "zu spät",
+        "caption": "Der Flug läuft von oben links los. In der farbigen Fläche reicht auch voller Schub nicht mehr, um rechtzeitig auf 1 m/s zu kommen, gerechnet mit vollem Tank."
+      },
+      "trick": {
+        "axis_fuel": "Verbrannt, kg",
+        "axis_height": "Zündhöhe, m",
+        "late": "zu spät",
+        "lands": "gelandet",
+        "dry": "Tank leer",
+        "caption": "Was die Fähre dieser Seite mit 400 kg im Tank verbrennt, je nachdem, in welcher Höhe das Triebwerk zündet. In den farbigen Flächen prallt sie auf."
+      },
+      "sweet": {
+        "time": "Auf dem Mond muss das Triebwerk zweierlei leisten: das Tempo wegnehmen, mit dem die Fähre kommt, und alles, was der Mond unterwegs dazugibt. Der Mond gibt jede Sekunde 1.6 m/s dazu, ob die Fähre fällt, bremst oder schwebt. Bei dieser Fähre kostet jede Sekunde darum rund 4 kg. Sparen heisst: schnell unten sein.",
+        "moment": "Am sparsamsten ist es deshalb, zu fallen und im letzten Moment voll zu bremsen. Von 150 m aus zündet das Triebwerk dann in 43.4 m Höhe und verbrennt 62 kg. Zündet es schon in 100 m Höhe, sind es 350 kg, und ab etwa 112 m reichen die 400 kg nicht mehr. Doch der letzte Moment verzeiht nichts: Eine Sekunde später, und die Fähre prallt mit 15 m/s auf, das sind 56 km/h.",
+        "apollo": "Apollo 11 flog nicht so knapp. Die Mannschaft liess sich für die letzten 150 m 148 Sekunden Zeit und suchte dabei einen Platz ohne Krater und Felsen. In diesem Modell kostet allein diese Zeit rund 610 kg, etwa das Zehnfache der sparsamsten Landung. Nach dem Bericht der NASA hätte der Treibstoff beim Aufsetzen noch für 40 bis 50 Sekunden gereicht."
+      },
+      "model": {
+        "intro": "Ein Triebwerk schleudert Gas nach unten und stösst sich daran ab. Wie viel Tempo es der Fähre nehmen kann, hängt nur davon ab, wie schnell das Gas ist und welcher Teil der Masse verbrennt.",
+        "rocket": "Die Raketengleichung. Das Gas dieses Triebwerks ist rund 2990 m/s schnell.",
+        "law": "Diese Leistung muss zweierlei decken: das Tempo, das am Ende fehlt, und das, was der Mond während der ganzen Flugzeit dazugibt. Anfang und Ende sind gegeben, also zählt nur die Zeit. Das gilt für jeden Flug, auch für den von Hand.",
+        "second": "So viel verbrennt eine Fähre, die ihr Tempo hält, in jeder Sekunde. Mit vollem Tank sind es hier 4.0 kg.",
+        "meaning": "Am kürzesten dauert die Landung, wenn die Fähre zuerst frei fällt und dann bis zum Boden mit vollem Schub bremst. Dass dies auch am wenigsten verbrennt, hat J. S. Meditch 1964 für die Mondlandung gezeigt.",
+        "latest": "Der letzte Moment, wenn man die Masse festhält: Der Schub muss auf dem Bremsweg die Energie der Höhe und der Bewegung aufnehmen. Von Hand gibt das 43.5 m. Gerechnet mit dem Treibstoff, der dabei verbrennt, sind es 43.4 m.",
+        "weak": "Ein schwächeres Triebwerk braucht länger und muss früher zünden: Mit 20 kN sind es 95 m Höhe und 82 kg.",
+        "to_staging": "Was die Raketengleichung beim Start verlangt, zeigt",
+        "to_parachute": "Wie es geht, wo Luft bremst, zeigt"
+      },
+      "computed": {
+        "system": "So ändern sich Tempo, Weg und Masse bei vollem Schub. Alle drei stehen in geschlossener Form da, kleine Zeitschritte braucht es nicht.",
+        "legs": "Der geplante Flug besteht aus höchstens vier Abschnitten: freier Fall, voller Schub, Sinken mit 1 m/s und, wenn der Tank leer ist, wieder freier Fall. Wo einer endet, wird durch Halbieren gesucht. Von Hand rechnet die Seite Bild für Bild mit denselben Formeln.",
+        "chosen": "Aus den Berichten der NASA stammen der Schub, das Tempo des Gases, die 3 m/s für die Beine und die 7 Tonnen, die Apollo 11 beim Aufsetzen ohne den Rest in den Tanks wog. Die Höhe und das Tempo am Anfang sind gerundet: Der Plan sah in 152 m Höhe 4.9 m/s nach unten vor.",
+        "left_out": "Weggelassen ist der Weg zur Seite: Apollo kam in dieser Höhe auch noch mit rund 17 m/s vorwärts und flog darum schräg. Das echte Triebwerk liess sich nur zwischen 10 und 60 Prozent regeln oder voll aufdrehen; gedrosselt verbrannte es etwas mehr. Die Zeit zum Zünden, der Staub und die Form des Bodens fehlen ebenfalls."
+      },
+      "symbols": {
+        "dv": "vom Triebwerk geleistete Tempoänderung",
+        "ve": "Tempo des Gases, rund 2990 m/s",
+        "m0": "Masse am Anfang",
+        "m": "Masse der Fähre im Moment",
+        "v0": "Tempo nach unten am Anfang",
+        "v": "Tempo nach unten",
+        "g": "Fallbeschleunigung auf dem Mond, 1.625 m/s²",
+        "h0": "Höhe am Anfang",
+        "v1": "Tempo nach dem Bremsen, 1 m/s",
+        "F": "voller Schub",
+        "hz": "letzte mögliche Zündhöhe",
+        "t": "Zeit seit dem Anfang",
+        "mdot": "verbrannte Masse pro Sekunde",
+        "va": "Tempo beim Zünden",
+        "ma": "Masse beim Zünden",
+        "tb": "Zeit seit dem Zünden",
+        "s": "Weg nach unten seit dem Zünden",
+        "q": "verbrannte Masse pro Sekunde bei vollem Schub"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "moonlanding_dv": "vom Triebwerk geleistete Tempoänderung",
+        "moonlanding_ve": "Tempo des Gases, rund 2990 m/s",
+        "moonlanding_m0": "Masse am Anfang",
+        "moonlanding_g": "Fallbeschleunigung auf dem Mond, 1.625 m/s²",
+        "moonlanding_v0": "Tempo nach unten am Anfang",
+        "moonlanding_h0": "Höhe am Anfang",
+        "moonlanding_v1": "Tempo nach dem Bremsen, 1 m/s",
+        "moonlanding_F": "voller Schub",
+        "moonlanding_hz": "letzte mögliche Zündhöhe",
+        "moonlanding_t": "Dauer",
+        "moonlanding_mb": "verbrannter Treibstoff",
+        "moonlanding_m1": "Masse mit leerem Tank",
+        "moonlanding_v": "Tempo am Boden",
+        "moonlanding_hd": "Höhe, in der der Tank leer ist",
+        "moonlanding_ts": "Zeit mit 1 m/s, bis der Tank leer ist",
+        "moonlanding_tb": "Dauer des Bremsens",
+        "moonlanding_sb": "Weg beim Bremsen"
+      },
+      "cases": {
+        "moonlanding": {
+          "seconds": {
+            "title": "16 Sekunden länger: 26 m/s",
+            "setting": "Die Fähre sinkt aus 16 m Höhe mit 1 m/s, also 16 s lang.",
+            "reads": "Was das Triebwerk leistet; verglichen mit dem Zuschlag im Plan von Apollo 11 für 120 statt 104 Sekunden.",
+            "why": "Prüft, dass jede Flugsekunde 1.6 m/s kostet. Die NASA rechnete mit ganzen Fuss pro Sekunde, darum ist ein halbes Prozent erlaubt."
+          },
+          "margin": {
+            "title": "32 Sekunden Reserve: 137 kg",
+            "setting": "Die Fähre sinkt aus 32 m Höhe mit 1 m/s, also 32 s lang.",
+            "reads": "Der verbrannte Treibstoff; verglichen mit der Reserve im Plan von Apollo 11, 301 Pfund für 32 Sekunden.",
+            "why": "Prüft Masse und Gastempo zusammen an einer Zahl der NASA. Das echte Triebwerk verbrannte gedrosselt etwas mehr als das Modell, darum sind 10 % erlaubt."
+          },
+          "rocket": {
+            "title": "100 Sekunden Sinken: 392 kg",
+            "setting": "Die Fähre sinkt aus 100 m Höhe mit 1 m/s bis zum Boden.",
+            "reads": "Der verbrannte Treibstoff nach der Raketengleichung.",
+            "why": "Prüft, dass die Fähre unterwegs leichter wird und darum immer weniger braucht."
+          },
+          "fall": {
+            "title": "Ohne Triebwerk: 22.6 m/s",
+            "setting": "Die Fähre beginnt in 150 m Höhe mit 5 m/s. Das Triebwerk bleibt aus.",
+            "reads": "Das Tempo beim Aufprall nach dem Gesetz des freien Falls.",
+            "why": "Prüft den freien Fall mit der Schwerkraft des Mondes."
+          },
+          "latest": {
+            "title": "Der letzte Moment: 43.4 m",
+            "setting": "Die Fähre beginnt in 150 m Höhe mit 5 m/s, der Schub ist 43.6 kN, der Tank voll.",
+            "reads": "Die tiefste Zündhöhe, von der aus die Fähre am Boden noch auf 1 m/s kommt.",
+            "why": "Prüft das Bremsen über die Energie, ohne die Zeit. Von Hand bleibt die Masse gleich, in Wahrheit nimmt sie beim Bremsen um knapp 1 % ab; darum ist ein halbes Prozent erlaubt.",
+            "step": "Der Schub arbeitet auf der Strecke der Zündhöhe, die Schwerkraft auf der ganzen Höhe. Zusammen ändern sie die Bewegungsenergie: F · h_z = m · g · h₀ + ½ · m · (v₀² − v₁²). Nach h_z aufgelöst, steht die Formel da."
+          },
+          "empty": {
+            "title": "Sofort gezündet: 12.6 m/s",
+            "setting": "Das Triebwerk zündet schon in 150 m Höhe, im Tank sind 400 kg.",
+            "reads": "Das Tempo beim Aufprall, nachdem der Tank leer geworden ist.",
+            "why": "Prüft Bremsen, Sinken und Fallen zusammen. Von Hand bleibt die Masse in der einen Sekunde des Bremsens gleich, darum ist ein Tausendstel erlaubt.",
+            "step": "Die 400 kg reichen für 165.8 m/s. Davon gehen 4 m/s für das Bremsen von 5 auf 1 m/s weg, der Rest hält der Schwerkraft stand: beim Bremsen und danach beim Sinken mit 1 m/s. So bleiben noch 48.6 m, die die Fähre aus 1 m/s heraus frei fällt."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "rcd": {
+      "at": {
+        "box": "En el cuadro eléctrico, junto a los interruptores automáticos, suele haber uno más ancho con un botón de prueba. Dentro hay un anillo de hierro por el que pasan los dos cables del circuito: el que va al aparato y el que vuelve.",
+        "you": "Aquí se abre una derivación para la corriente, por ejemplo a través de una persona hacia la tierra. Usted decide cuánta resistencia tiene. ¿Lo nota el interruptor? ¿Y con qué rapidez debe actuar?"
+      },
+      "view_scene": "Dos cables van de la red, a través de un interruptor y un anillo de hierro, al aparato; detrás del anillo sale una derivación",
+      "view_wave": "Arriba, las corrientes de ida y vuelta en el anillo; abajo, lo que queda de ambas, a lo largo del tiempo",
+      "view_zones": "Cuánto puede durar cada corriente: la curva c1, los escalones del interruptor y la corriente de la derivación",
+      "scene": {
+        "ring": "Anillo de hierro",
+        "out": "ida {{amps}} A",
+        "back": "vuelta {{amps}} A",
+        "load": "Aparato",
+        "trip": "Disparador",
+        "mains": "230 V",
+        "time": "{{ms}} ms",
+        "astray": "{{ma}} mA",
+        "ground": "a tierra",
+        "wires": "de cable a cable"
+      },
+      "wave": {
+        "above": "Por el anillo, ida y vuelta, en A",
+        "below": "Lo que queda, en mA",
+        "caption": "Abajo corre el tiempo en milisegundos; en 0 se abre la derivación. La corriente de vuelta cuenta al revés porque atraviesa el anillo en sentido contrario. Lo que queda tiene abajo una escala propia, mucho más fina, que se adapta; la línea discontinua es la corriente asignada del interruptor."
+      },
+      "zones": {
+        "c1": "Curva c1: por debajo, la fibrilación es improbable",
+        "steps": "Lo máximo que puede tardar el de {{ma}} mA",
+        "along": "Corriente en la derivación, en mA",
+        "caption": "Hacia arriba, la duración; ambos ejes en potencias de diez. La línea gruesa es su corriente mientras puede fluir como máximo; una flecha significa que el interruptor no está obligado a cortar. La curva vale para corriente alterna de la mano izquierda a los pies."
+      },
+      "compare": {
+        "view": "Dos barras: cuánto recibe cada interruptor de aquello a lo que está ajustado",
+        "breaker": "Interruptor automático de 16 A",
+        "breaker_says": "Pasan {{amps}} A; debe soportar {{holds}} A durante una hora",
+        "ring": "Interruptor diferencial de 30 mA",
+        "ring_says": "Faltan {{ma}} mA; desde {{rated}} mA debe cortar",
+        "caption": "El mismo instante para dos interruptores: 10 A en el aparato, 230 mA a tierra. La raya es la marca propia de cada uno, 18,1 A o 30 mA; las barras son múltiplos de ella."
+      },
+      "play": {
+        "title": "Abrir una derivación",
+        "hint": "Deje correr el tiempo: tras dos oscilaciones se abre la derivación. Cambie después su resistencia, el interruptor o el destino de la derivación, y deje correr el tiempo otra vez.",
+        "caption": "40 veces más lento que en la realidad. Las flechas muestran la corriente en este instante; los números, su valor eficaz. Si falta corriente, el anillo se ilumina; cuánto brilla es solo indicativo. Aquí el interruptor se toma el tiempo máximo permitido.",
+        "path": "La derivación lleva",
+        "path_ground": "a tierra",
+        "path_wires": "al otro cable",
+        "rated": "Corriente asignada del interruptor",
+        "load": "Corriente en el aparato",
+        "load_hint": "Lo que necesita el aparato, en valor eficaz. Un hervidor de 2300 W toma 10 A.",
+        "path_kohm": "Resistencia de la derivación",
+        "path_kohm_hint": "Todo lo que hay en la derivación, en conjunto. Cuanto más, menos corriente la toma.",
+        "out": "Ida",
+        "back": "Vuelta",
+        "missing": "Falta",
+        "share": "Parte que falta",
+        "limit": "Corte a más tardar tras",
+        "curve": "Sin corte, en c1 tras",
+        "status": {
+          "must_high": "Faltan {{missing}} mA. El interruptor debe cortar tras {{limit}} ms como máximo. Sin él, la corriente alcanzaría la curva c1 tras {{curve}} ms.",
+          "must_low": "Faltan {{missing}} mA. El interruptor debe cortar tras {{limit}} ms como máximo. Ni siquiera sin él alcanzaría esta corriente la curva c1.",
+          "may_high": "Faltan {{missing}} mA, más de la mitad de {{rated}} mA pero menos del total: el interruptor puede cortar, pero no está obligado. Si no corta, la curva c1 se alcanza tras {{curve}} ms.",
+          "may_low": "Faltan {{missing}} mA, más de la mitad de {{rated}} mA pero menos del total: el interruptor puede cortar, pero no está obligado. Esta corriente no alcanza la curva c1.",
+          "not_high": "Faltan {{missing}} mA, como mucho la mitad de {{rated}} mA: el interruptor no debe cortar. Tras {{curve}} ms se alcanza la curva c1.",
+          "not_low": "Faltan {{missing}} mA, como mucho la mitad de {{rated}} mA: el interruptor no debe cortar. Esta corriente no alcanza la curva c1.",
+          "blind_high": "Vuelve tanto como va, al anillo no le falta nada: el interruptor no corta, aunque {{astray}} mA toman la derivación. Tras {{curve}} ms se alcanza la curva c1.",
+          "blind_low": "Vuelve tanto como va, al anillo no le falta nada: el interruptor no corta, aunque {{astray}} mA toman la derivación. Esta corriente no alcanza la curva c1."
+        }
+      },
+      "model": {
+        "intro": "En un circuito no se pierde corriente: tanta como va al aparato por un cable vuelve por el otro. El interruptor hace pasar los dos por el mismo anillo de hierro. Como lo atraviesan en sentidos opuestos, sus campos magnéticos se anulan en el hierro.",
+        "ring": "Alrededor del anillo solo cuenta la suma de las corrientes que pasan por su hueco: ida menos vuelta, en cada instante.",
+        "any_load": "Si pasan 10 A por el aparato y 230 mA por la derivación a tierra, por el anillo van 10,23 A y vuelven 10 A: falta el 2,2 %. Sin derivación no queda nada en el modelo, tan poco con 16 A como con 1 A. Por eso el interruptor puede vigilar corrientes tan pequeñas.",
+        "to_transformer": "Lo que queda imanta el hierro al ritmo de la red. Un bobinado alrededor del anillo lo convierte en la corriente que dispara el interruptor. Es un transformador:",
+        "astray": "Por la derivación fluye lo que la tensión de la red empuja a través de su resistencia. Si lleva a tierra, eso es justo lo que falta en el anillo.",
+        "resistance": "El control empieza en 1000 Ω. Es lo que la asociación BEAMA calcula para el interior del cuerpo; la piel puede añadir varios miles de ohmios, y se suman el calzado y el suelo. Un informe de la IEC de 1984 da para 220 V, de mano a mano o de mano a pie: como máximo 1000 Ω en el 5 % de las personas, como máximo 1350 Ω en la mitad.",
+        "times": "Esto es lo máximo que puede tardar un interruptor sin retardo según la norma EN 61008-1. Hasta la mitad de su corriente asignada no debe cortar; entre la mitad y el total puede hacerlo. Entre dos escalones, la página toma el tiempo más largo.",
+        "curve": "El peligro de una corriente depende también de su duración. En la fibrilación ventricular, las fibras del músculo cardíaco se contraen sin orden y el corazón deja de bombear. El informe de la IEC traza una curva, c1, por debajo de la cual eso es improbable: 500 mA durante 10 ms, 50 mA durante 1 s, 40 mA a partir de 3 s. Se basa sobre todo en experimentos con animales. En este cálculo, 230 mA la alcanzan tras unos 0,3 s; un interruptor de 30 mA debe haber cortado tras 0,04 s."
+      },
+      "computed": {
+        "closed": "Nada se calcula paso a paso: las corrientes son senoides de 50 Hz a 230 V y los tiempos salen de las fórmulas. Salvo en las flechas y las ondas, todos los valores son eficaces; la cresta de una onda es 1,41 veces mayor.",
+        "between": "Entre dos puntos conocidos, la curva c1 es aquí recta si ambos ejes van en potencias de diez. De ahí sale cuándo la alcanza una corriente.",
+        "chosen": "El informe da 500 mA a 10 ms, 400 mA a 100 ms, 50 mA a 1 s y 40 mA a partir de 3 s. Entre medias solo habla de una curva suave. Hemos leído en su figura 365 mA a 200 ms, 200 mA a 350 ms y 100 mA a 500 ms, con una precisión de una décima parte más o menos.",
+        "left_out": "Se han omitido: la piel, cuya resistencia baja mientras fluye la corriente; el momento del latido en que llega la descarga; las pequeñas corrientes que se escapan a tierra en toda instalación; la corriente continua, que un anillo así no nota; y el arco entre los contactos.",
+        "to_mains": "Por qué la corriente de la red oscila cincuenta veces por segundo:"
+      },
+      "sweet": {
+        "trick": "El interruptor no nota que alguien toca el cable. Nota que falta corriente. Un interruptor automático corriente solo ve lo que va: 10,23 A en vez de 10 A. Uno de 16 A debe soportar 18,1 A durante una hora sin disparar. Aquí no es demasiado lento: no hay nada que pueda notar, pues protege los cables de un exceso de corriente. En el anillo, en cambio, quedan 230 mA, más de siete veces los 30 mA desde los que el interruptor debe cortar.",
+        "thirty": "¿Por qué justo 30 mA? Por debajo de su corriente asignada, un interruptor nunca está obligado a cortar, ni al cabo de horas. Con 30 mA, eso queda por debajo de los 40 mA en que termina la curva c1. Con uno de 100 mA podrían fluir casi 100 mA, que en este cálculo alcanzan c1 tras medio segundo. Según BEAMA, los de 100 mA o más protegen contra incendios, pero no del todo a las personas.",
+        "limits": "El interruptor no evita la descarga: hasta que corta, fluye toda la corriente. Por debajo de la curva la fibrilación es improbable, no imposible. Y si la derivación lleva de un cable al otro, toda la corriente vuelve por el anillo. Entonces hasta una persona es para el interruptor un aparato como cualquier otro."
+      },
+      "symbols": {
+        "H": "campo magnético en el hierro",
+        "s": "pequeño tramo del recorrido alrededor del anillo",
+        "i_out": "corriente por el anillo hacia el aparato, en este instante",
+        "i_back": "corriente de vuelta por el anillo, en este instante",
+        "t": "tiempo",
+        "missing": "corriente que falta, valor eficaz",
+        "U": "tensión de la red, 230 V",
+        "R": "resistencia de toda la derivación",
+        "t_off": "tiempo hasta el corte",
+        "rated": "corriente asignada del interruptor, por ejemplo 30 mA",
+        "t_curve": "tiempo tras el que la corriente alcanza la curva c1",
+        "I": "corriente en la derivación",
+        "first": "el punto conocido anterior: tiempo y corriente",
+        "second": "el punto conocido siguiente: tiempo y corriente",
+        "k": "qué parte del camino entre los dos puntos, de 0 a 1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rcd_i_out": "corriente por el anillo hacia el aparato, en este instante",
+        "rcd_i_back": "corriente de vuelta por el anillo, en este instante",
+        "rcd_missing": "corriente que falta, valor eficaz",
+        "rcd_U": "tensión de la red, 230 V",
+        "rcd_R": "resistencia de toda la derivación",
+        "rcd_t_off": "tiempo hasta el corte",
+        "rcd_rated": "corriente asignada del interruptor, por ejemplo 30 mA",
+        "rcd_I_c1": "corriente de la curva c1 para una duración"
+      },
+      "cases": {
+        "rcd": {
+          "body": {
+            "title": "La corriente por 1000 Ω: 230 mA",
+            "setting": "Derivación a tierra de 1,0 kΩ.",
+            "reads": "BEAMA: si alguien toca la tensión de la red y la tierra, la corriente es del orden de 230 mA; el interior del cuerpo tiene unos 1000 Ω.",
+            "why": "Comprueba la corriente en la derivación. A mano: 230 V entre 1000 Ω."
+          },
+          "fast": {
+            "title": "Cinco veces lo necesario: 40 ms",
+            "setting": "Interruptor de 30 mA, derivación de 1,5 kΩ: faltan 153 mA.",
+            "reads": "BEAMA: los interruptores de 30 mA cortan en 40 ms con 150 mA.",
+            "why": "Comprueba el más corto de los tres escalones."
+          },
+          "half": {
+            "title": "Hasta 15 mA no corta",
+            "setting": "Interruptor de 30 mA, derivación de 15,4 kΩ: faltan 14,9 mA, justo por debajo del límite.",
+            "reads": "Un interruptor solo puede disparar por encima de la mitad de su corriente asignada.",
+            "why": "Busca la mayor corriente faltante con la que no debe cortar."
+          },
+          "second": {
+            "title": "La curva c1 a 50 mA: un segundo",
+            "setting": "Derivación de 4,6 kΩ: 50 mA.",
+            "reads": "El informe IEC 479-1 de 1984 sitúa la curva en 50 mA para 1 s.",
+            "why": "Comprueba cuándo alcanza una corriente la curva."
+          },
+          "wires": {
+            "title": "De cable a cable: no falta nada",
+            "setting": "Derivación de 1,0 kΩ, de un cable al otro.",
+            "reads": "Un interruptor así no puede distinguir la corriente que pasa por una persona de la que pasa por un aparato.",
+            "why": "Comprueba el límite del interruptor: corriente faltante 0."
+          },
+          "sum": {
+            "title": "Lo que queda en el anillo",
+            "setting": "10 A en el aparato, derivación de 1,0 kΩ a tierra.",
+            "reads": "El interruptor mide la diferencia entre las corrientes de los dos conductores; si no suman cero, hay corriente que va a otro sitio.",
+            "why": "Comprueba las ondas del dibujo: el valor eficaz de su diferencia en 400 instantes de una oscilación.",
+            "step": "Van 10 A + 230 V/1000 Ω = 10,23 A y vuelven 10 A. Quedan 0,23 A = 230 mA."
+          }
+        }
+      }
+    }
+  }
+}

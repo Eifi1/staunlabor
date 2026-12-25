@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "aurora": {
+      "at": {
+        "look": "Bal oldalon egy sarki fény áll a magasság szerint, 90-től 400 km-ig. Fentről elektronok hullanak a levegőbe, és világításra késztetik. A függöny lent zöld, fent vörös. Mindkét szín ugyanattól az anyagtól ered: magányos oxigénatomoktól.",
+        "why": "A gerjesztett oxigénatom nem világít azonnal. A zöld fényig átlagosan háromnegyed másodpercet vár, a vörösig több mint két percet. Ha előbb nekiütközik egy másik részecske, az energia fény nélkül vész el. Lent a levegő olyan sűrű, hogy szinte egyetlen atomnak sincs két perc nyugalma. Ezért ott csak a zöld marad.",
+        "stop": "Tolja el a magasságot, és nézze meg jobb oldalon, száz atomból hány jut el a világításig. Aztán állítsa le az elektronokat: melyik szín alszik ki előbb?"
+      },
+      "view_scene": "Sarki fény a magasság szerint, lent zöld, fent vörös, mellette színenként száz gerjesztett oxigénatom, kitöltve azok, amelyek világítanak",
+      "view_chart": "Száz gerjesztett atomból ennyi világít a magasság szerint: zölden szinte mindenütt a legtöbb, vörösen csak nagyon fent",
+      "scene": {
+        "height": "Magasság: {{km}} km",
+        "green": "zölden világít: 100-ból {{n}}",
+        "red": "vörösen világít: 100-ból {{n}}"
+      },
+      "chart": {
+        "green": "zöld",
+        "red": "vörös, a fele {{km}} km-től",
+        "axis_share": "100 gerjesztett atomból világít",
+        "axis_height": "Magasság (km)",
+        "caption": "Folytonos vonal a zöld, szaggatott a vörös. A pont ott áll, ahol a vörös atomok fele még az ütközés előtt világít."
+      },
+      "sweet": {
+        "trick": "A szín elárulja, mennyi nyugalma volt az atomnak. 110 km magasan átlagosan 30 s múlva jön olyan részecske, amely elveszi a zöld állapot energiáját. Addigra az atom rég világított. A vörös állapotét már 16 ezredmásodperc után elveszi egy ütközés: tízezer atomból körülbelül egy világít. 300 km magasan ez 167 s-ig tart, és több mint a felük vörösen világít.",
+        "height": "A szín szempontjából tehát csak a magasság számít. Ebben a modellben 218 km-től a vörös van túlsúlyban, akármilyen elektronok jönnek. Ez a szám egy feltevésen múlik, amelyet a háttér ismertet. Az elektronok azt döntik el, milyen magasan világít a levegő: a gyorsak mélyre hatolnak, és zöld fényt adnak, a lassúak fent maradnak, és vöröset."
+      },
+      "model": {
+        "intro": "A gerjesztett atomnak két kiútja van: világít, vagy egy ütközés elveszi az energiáját. Az nyer, ami gyakrabban történik.",
+        "share": "A világító atomok P aránya a világítás üteme osztva a két ütem összegével. A zöldnél A = 1,34 másodpercenként, a vörösnél 0,0075.",
+        "loss": "A veszteség minden gáznál a részecskék száma szorozva egy mért vagy számított k számmal. A vöröstől főleg a nitrogénmolekulák veszik el az energiát. A zöldnek alig ártanak; attól az oxigénatomok és -molekulák veszik el, de azok is ritkán.",
+        "numbers": "A NIST adatai szerint a vörös állapot 134 s-ig vár, nagyjából 180-szor annyi ideig, mint a zöld. Más források a vörösre 100 vagy 107 s-ot adnak.",
+        "energy": "Hogy milyen mélyre jutnak az elektronok, azt Fang és társai (2010) közelítése mondja meg: az E energiából és az adott magasság fölötti levegő tömegéből következik, hány ionpár keletkezik ott kilométerenként. Minél több az energia, annál mélyebben. Itt az 1 keV-os elektronok 156 km-en adják a legfényesebb zöldet, az 5 keV-osak 114 km-en, a 20 keV-osak 99 km-en.",
+        "light": "Vörösen az az oxigén világít, amelyet maga az elektron gerjesztett. A zöld kerülőt tesz: az elektron egy nitrogénmolekulát gerjeszt, és az adja tovább az energiát egy oxigénatomnak. W az az arány, amelyben ez sikerül.",
+        "assumed": "Két feltevésnek nincs forrása: a nitrogén és az oxigén a levegő tömegében való részesedése szerint veszi fel az energiát, és minden ionpárra egy gerjesztett részecske jut. Ezért a színek magassága megbízhatóbb, mint az egymáshoz mért fényességük. Hogy a 0,2 keV-os elektronok itt kilencszer annyi vörös fotont adnak, mint zöldet, csak ezekkel a feltevésekkel igaz.",
+        "edge": "Miért ér véget lent a zöld? Az Egyesült Államok National Park Service-ének cikke az ütközéseket nevezi meg, amelyek körülbelül 95 km alatt már nem engednek zöldet. Ebben a modellben 90 km-en még 100 atomból 70 világít. Ott főleg az oxigénatomok hiányoznak, amelyek átvennék a nitrogéntől az energiát: 90 km-en ez már csak 100-ból 9 esetben sikerül, 110 km-en 62-ben. A Wikipédia is ezt az okot adja meg.",
+        "to_terrella": "Hogy a sarki fény miért áll gyűrűkben a pólusok körül, azt itt láthatja:",
+        "to_balmer": "Hogy miért csak saját színei vannak minden elemnek, azt itt láthatja:"
+      },
+      "computed": {
+        "system": "Ha az elektronok leállnak, két készlet ürül ki: a nitrogénben lévő energia és a zöld állapotú oxigénatomoké. Az első tölti a másodikat.",
+        "balance": "N az a ütemmel fogy. Z megkapja, amit N elveszít, és maga a g ütemmel fogy.",
+        "solved": "Ennyi zöld marad t idő múlva, ha előtte minden egyensúlyban volt. A vörösnek csak egy készlete van, és egyszerűen exponenciálisan csökken. 114 km-en 5 s múlva a zöldnek egy századrésze sincs meg. 285 km-en egy perc múlva a vörös 38 %-a még megvan.",
+        "sources": "A levegő az 1976-os U.S. Standard Atmosphere, a táblázatának 21 magasságában, közöttük a logaritmusban egyenessel összekötve. A világítás üteme a NIST-től, a veszteségek Chiang és társai (2018) cikkéből és a GLOW számítógépes modellből származnak. Fang cikkét nem tudtuk elolvasni; a számai az eppaurora programcsomagban állnak. A nitrogénen át vezető kerülő számait Whiter és társai (2022), valamint Llewellyn és társai (1999) adják meg.",
+        "left_out": "Kimaradt a nitrogén kék és vörös fénye, amely az erős sarki fényeket lent ibolyával szegélyezi, és a zöld további forrásai, amelyek főleg mélyen számítanak. Minden zöld felvillanás egy vörös állapotú atomot is hagy maga után; ezt nem számoltuk. A valódi elektronoknak egyszerre sokféle energiájuk van, és a pólusok fölött a levegő nem mindig a standard légkör."
+      },
+      "symbols": {
+        "P": "a gerjesztett atomok közül a világítók aránya",
+        "A": "a világítás üteme",
+        "L": "az ütközések okozta veszteség üteme",
+        "k": "az i gáz veszteségi együtthatója",
+        "n": "az i gáz részecskéi egy köbcentiméterben",
+        "q": "ionpárok egy kilométernyi magasságban, minden fentről jövő keV után",
+        "R": "vörös fotonok kilométerenként",
+        "G": "zöld fotonok kilométerenként",
+        "mO": "az oxigénatomok része a levegő tömegében",
+        "mN": "a nitrogén része a levegő tömegében",
+        "W": "az az arány, amelyben a nitrogén olyan oxigénatomnak adja az energiáját, amely zölden világíthat",
+        "b": "a látható zöld része ennek az állapotnak a fényében, 0,94",
+        "E": "egy elektron energiája",
+        "y": "a magasság fölötti levegő tömege, az elektron hatótávolságához mérve (mértékegység nélkül)",
+        "f": "az energiának ebben a mélységben maradó része, görbeként",
+        "rho": "a levegő sűrűsége",
+        "H": "skálamagasság: ennyivel följebb a nyomás bő harmadára esik",
+        "eps": "egy ionpár energiája, 0,035 keV",
+        "N": "gerjesztett nitrogénmolekulák, amelyek energiája még zöld atomhoz jut",
+        "Z": "oxigénatomok zöld állapotban",
+        "a": "az az ütem, amellyel a nitrogén elveszíti az energiáját",
+        "g": "az az ütem, amellyel a zöld állapot véget ér, fénnyel vagy ütközéssel",
+        "t": "az elektronok leállása óta eltelt idő"
+      },
+      "play": {
+        "title": "Egy kikapcsolható sarki fény",
+        "hint": "Tolja a magasságot 110-ről 300 km-re. Aztán állítsa le az elektronokat, és várjon.",
+        "stop": "Elektronok leállítása",
+        "again": "Elektronok újra",
+        "beam": "Milyen elektronok jönnek",
+        "beams": {
+          "slow": "lassúak",
+          "both": "mindkettő",
+          "fast": "gyorsak"
+        },
+        "height": "Magasság",
+        "height_hint": "Itt nézheti meg, milyen gyakran ütköznek egy atomnak. A jelek 110 és 300 km-nél állnak.",
+        "fast": "A gyorsak energiája",
+        "fast_hint": "Több energiával mélyebbre jutnak. A lassú elektronok energiája mindig 0,2 keV. A „mindkettő” beállításnál mindkét fajta az energia felét hozza.",
+        "off": "A leállítás óta eltelt idő",
+        "off_hint": "0 s-nál az elektronok még jönnek. Utána az idő úgy telik, mint az órán, 120 s-ig.",
+        "green_peak": "A zöld itt a legfényesebb",
+        "red_peak": "A vörös itt a legfényesebb",
+        "green_wait": "Várakozás a zöld fényre",
+        "red_wait": "Várakozás a vörös fényre",
+        "warm": "Ott a levegő hőmérséklete",
+        "pairs": "Ionpár keV-onként",
+        "caption": "A színek olyan fényesek, amilyennek a modell ott adja őket; a halványat kiemeltük, hogy a vörös is látsszék. Jobb oldalon minden kör egy gerjesztett atom.",
+        "status": {
+          "wait": "{{km}} km magasan egy zöld állapotú atomnak {{green}} múlva ütközik neki valami, egy vörös állapotúnak {{red}} múlva. Így jut el a világításig a zöldek közül {{green_share}}, a vörösek közül {{red_share}}.",
+          "off": "{{s}} s-mal a leállítás után itt ennyi maradt a zöld fényből: {{green}}, a vörösből: {{red}}."
+        }
+      }
+    },
+    "checks": {
+      "cases": {
+        "aurora": {
+          "green_wait": {
+            "title": "Várakozás a zöldre: 0,75 s",
+            "setting": "400 km magasan, ahol már szinte semmi sem zavar.",
+            "reads": "A zöldet adó állapot átlagosan 0,7 s-ig tart.",
+            "why": "Az oldal várakozási idejét egy szakemberével veti össze. A forrás egyetlen számjegyet ad, ezért 7 % az eltérési keret."
+          },
+          "red_wait": {
+            "title": "Várakozás a vörösre: 134 s",
+            "setting": "400 km magasan, ahol már szinte semmi sem zavar.",
+            "reads": "A vörös állapotból öt átmenet vezet ki; a NIST mindegyiknek megadja az ütemét.",
+            "why": "A második várakozási időt ellenőrzi. A National Park Service körülbelül 100 s-ot ad; a források itt nem egyeznek.",
+            "step": "Az ütemek összege 0,007475 másodpercenként. Egy osztva az összeggel az átlagos várakozási idő, 133,8 s."
+          },
+          "green_hit": {
+            "title": "100 km-en: ütközés 9,03 s múlva",
+            "setting": "100 km magasan, a standard légkör egyik sora.",
+            "reads": "A részecskék száma a táblázatból, a veszteségi együtthatók a GLOW modellből valók.",
+            "why": "Azt ellenőrzi, miért lehetséges mélyen a zöld: rövidebb ideig vár, mint amennyi idő a következő ütközésig telik.",
+            "step": "195,08 K-en az atomok miatt 4,298·10¹¹ · 2·10⁻¹⁴ = 0,0086, a molekulák miatt 2,151·10¹² · 4,75·10⁻¹⁴ = 0,1021 másodpercenként. Egy osztva az összeggel 9,03 s."
+          },
+          "red_hit": {
+            "title": "250 km-en: ütközés 47,6 s múlva",
+            "setting": "250 km magasan, a standard légkör egyik sora.",
+            "reads": "A részecskék száma a táblázatból, a veszteségi együtthatók egy 2018-as cikkből valók.",
+            "why": "Azt ellenőrzi, miért kell a vöröshöz magasság: az ütközés még itt is gyakran megelőzi a fényt.",
+            "step": "941,3 K-en a nitrogén miatt 0,01082, az oxigénmolekulák miatt 0,00077, az oxigénatomok miatt 0,00941 másodpercenként. Egy osztva az összeggel 47,6 s."
+          },
+          "warm": {
+            "title": "200 km-en: 854,56 K",
+            "setting": "200 km magasan.",
+            "reads": "Az a hőmérséklet, amelyet a standard légkör I. táblázata 200 km-re közöl.",
+            "why": "A hőmérséklettől függ a veszteség és az, milyen mélyre jutnak az elektronok."
+          },
+          "pairs": {
+            "title": "28,6 ionpár keV-onként",
+            "setting": "Csak gyors elektronok, 5 keV.",
+            "reads": "Az elektron ionpáronként 35 eV-ot ad le, vagyis keV-onként 1000/35 pár keletkezik.",
+            "why": "Azt ellenőrzi, hogy az oldal a teljes energiát elosztja-e a levegőben. A görbe közelítés, és fél százalékon belül talál."
+          }
+        }
+      },
+      "symbols": {
+        "aurora_tau": "átlagos várakozás a fényig",
+        "aurora_A": "a világítás üteme, minden vonal együtt",
+        "aurora_t": "az ütközésig eltelő idő, átlagosan",
+        "aurora_k": "az adott gáz veszteségi együtthatója",
+        "aurora_n": "részecskék egy köbcentiméterben",
+        "aurora_T": "a levegő hőmérséklete",
+        "aurora_Tinf": "hőmérséklet a legfelső részen, 1000 K",
+        "aurora_T10": "hőmérséklet 120 km-en, 360 K",
+        "aurora_lambda": "az emelkedés meredeksége, 0,01875",
+        "aurora_xi": "magasság 120 km fölött, a csökkenő nehézségi erővel helyesbítve",
+        "aurora_Z": "magasság",
+        "aurora_r0": "a standard légkör földsugara, 6356,766 km",
+        "aurora_N": "ionpárok keV-onként",
+        "aurora_E": "a fentről jövő energia",
+        "aurora_eps": "egy ionpár energiája"
+      }
+    }
+  }
+}

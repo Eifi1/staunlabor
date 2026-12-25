@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "gravitypendulum": {
+      "at": {
+        "clock": "Zwei gleiche Pendeluhren. Die eine bleibt, wo sie richtig gestellt wurde: im Tal bei der Zugspitze. Die andere kommt auf den Gipfel, 2206 m höher.",
+        "you": "Sie bringen die zweite Uhr an einen anderen Breitengrad, auf eine andere Höhe, in die Wärme oder die Kälte. Nach 30 Tagen vergleichen Sie die Zeiger."
+      },
+      "view_scene": "Links die nördliche Hälfte der Erde mit den beiden Orten, rechts die beiden Pendeluhren mit der Schwerebeschleunigung und dem Gangfehler",
+      "view_parts": "Vier Balken und ihre Summe: was Breitengrad, Höhe, Fels und Wärme am Gang der Uhr ändern",
+      "view_chart": "Wie viel eine Uhr aus dem Tal in der Höhe verliert: in freier Luft, auf einer Hochebene und nach den Messungen am Wank und auf der Zugspitze",
+      "scene": {
+        "home": "richtig gestellt",
+        "there": "auf Reisen",
+        "days": "Mittag nach {{n}} Tagen",
+        "slow": "{{time}} nach",
+        "fast": "{{time}} vor",
+        "right": "geht richtig",
+        "pole": "Pol",
+        "equator": "Äquator"
+      },
+      "parts": {
+        "slow": "← bremst",
+        "fast": "beschleunigt →",
+        "latitude": "Breitengrad",
+        "height": "Höhe",
+        "rock": "Fels darunter",
+        "warmth": "Wärme",
+        "total": "zusammen",
+        "caption": "Was den Gang ändert, in Sekunden im Tag. Der längste Balken füllt immer die halbe Breite."
+      },
+      "chart": {
+        "loss": "Verlust in s im Tag",
+        "height": "Höhe in m",
+        "air": "freie Luft",
+        "plate": "Hochebene",
+        "caption": "Punkte: nach der gemessenen Schwere im Tal, auf dem Wank und auf der Zugspitze. Beide Berge liegen zwischen den Linien des Modells: Ihr Fels hält einen Teil des Verlusts zurück."
+      },
+      "play": {
+        "title": "Schicken Sie die Uhr auf Reisen",
+        "hint": "Wohin müssen Sie die Uhr bringen, damit sie vorgeht statt nach?",
+        "zugspitze": "Auf die Zugspitze",
+        "balloon": "Gleich hoch im Ballon",
+        "cayenne": "Paris nach Cayenne",
+        "pole": "Äquator zum Pol",
+        "set_here": "Hier richtig stellen",
+        "caption": "Höhen stark überhöht gezeichnet, die beiden Orte auf zwei Seiten der Erde. Den Unterschied im Schwingen sieht man nicht, erst die Zeiger zeigen ihn.",
+        "days": "Tage",
+        "days_hint": "So lange läuft die Uhr am neuen Ort.",
+        "there_deg": "Breitengrad",
+        "there_deg_hint": "0° am Äquator, 90° am Pol, im Norden wie im Süden.",
+        "there_m": "Höhe über Meer",
+        "there_m_hint": "Die Marke: die Messstation auf der Zugspitze.",
+        "rock": "Fels darunter",
+        "rock_hint": "0 %: im Ballon. 100 %: auf einer sehr breiten Hochebene. Berge liegen dazwischen; mit 67 % ergibt sich, was für die Zugspitze gemessen ist.",
+        "warmer": "Wärmer als am Ausgangsort",
+        "warmer_hint": "Eine Stahlstange wird in der Wärme länger. Unter null: kälter.",
+        "home_deg": "Ausgangsort: Breitengrad",
+        "home_deg_hint": "Hier wurde die Uhr richtig gestellt.",
+        "home_m": "Ausgangsort: Höhe",
+        "home_m_hint": "Der Anteil des Felses gilt auch hier.",
+        "gain": "Gang im Tag",
+        "gain_note": "Minus: Sie geht nach",
+        "gravity": "Schwere am neuen Ort",
+        "gravity_note": "am Ausgangsort {{g}} m/s²",
+        "kilo": "Ein Kilogramm wiegt",
+        "kilo_note": "auf der Federwaage vom Ausgangsort",
+        "screw": "Pendel verstellen um",
+        "screw_note": "Minus: kürzer, damit die Uhr stimmt",
+        "status": {
+          "slow": "Die Uhr geht {{s}} s im Tag nach. In 30 Tagen fehlen ihr {{time}}.",
+          "fast": "Die Uhr geht {{s}} s im Tag vor. In 30 Tagen gewinnt sie {{time}}.",
+          "right": "Die Uhr geht hier auf weniger als 0.05 s im Tag genau."
+        }
+      },
+      "model": {
+        "answer": "Nein, nicht alles ist überall gleich schwer. Die Erde zieht am Pol ein halbes Prozent stärker als am Äquator und auf einem Berg etwas schwächer als im Tal. Eine Federwaage, die am Pol stimmt, zeigt für ein Kilogramm am Äquator in diesem Modell 994.7 g. Eine Balkenwaage merkt nichts: Ihre Gewichtsstücke werden im gleichen Mass leichter.",
+        "period": "Ein Pendel fällt immer wieder zur Mitte zurück. Zieht die Erde schwächer, fällt es langsamer, und jede Schwingung dauert länger. Die Uhr zählt nur Schwingungen: Dauern sie länger, geht sie nach. Die Formel gilt für kleine Ausschläge.",
+        "gain": "Was die Uhr an einem Tag gewinnt: Es zählt nur, wie sich Schwere und Pendellänge gegenüber dem Ausgangsort verändert haben. Ein Tausendstel weniger Schwere kostet 43 Sekunden im Tag.",
+        "places": "Am Äquator ist die Schwere aus zwei Gründen kleiner: Die Erde dreht sich dort am schnellsten, und sie ist dort dicker, die Oberfläche also weiter von der Mitte entfernt. Mit der Höhe nimmt die Schwere ab, weil man sich von der ganzen Erde entfernt. In freier Luft kosten 100 m rund 1.4 Sekunden im Tag.",
+        "rock": "Der Fels unter der Uhr zieht mit. Die Formel gilt für eine flache, sehr breite Platte, so dick wie die Höhe; das Modell rechnet mit dem Anteil p davon. Ein Berg ist keine solche Platte, deshalb stellen Sie p selbst ein.",
+        "richer": "1672 fiel das zum ersten Mal auf. Jean Richer verglich in Cayenne, nahe am Äquator, ein Sekundenpendel mit dem Pariser Mass: Es musste um eineinviertel Linien kürzer sein, das sind 2.8 mm. Das Modell ergibt 2.9 mm. Seine Uhr, schreibt Newton, ging dort 2 min 28 s im Tag nach; im Modell sind es 2 min 8 s.",
+        "caves": "Auch ein Loch im Boden macht leichter. Ein leerer Hohlraum von 10 m Radius, dessen Mitte 20 m unter der Uhr liegt, würde sie im Fels unseres Modells um 0.008 s im Tag bremsen, um eine Sekunde in rund vier Monaten. Dafür nimmt man empfindliche Schweremesser; mit ihnen sucht man Hohlräume im Boden.",
+        "to_escapement": "Was das Pendel einer Uhr in Gang hält:",
+        "to_foucault": "Ein Pendel, an dem man sieht, dass die Erde sich dreht:"
+      },
+      "computed": {
+        "normal": "Die Schwere auf Meereshöhe nach dem Breitengrad: die Formel des Weltmodells WGS 84. Drehung und Abplattung der Erde stecken schon darin.",
+        "fall": "Die Abnahme mit der Höhe in freier Luft. Das letzte Glied macht auf 9000 m nur noch einen kleinen Teil aus.",
+        "screw": "So weit muss man das Pendel verstellen, damit es am neuen Ort wieder in einer Sekunde einmal hinüberschwingt. l ist seine Länge dort, mit der Wärme gewachsen.",
+        "parts": "Die Balken nehmen die Einflüsse nacheinander: zuerst der Breitengrad, dann die Höhe, dann der Fels, dann die Wärme. So ergeben sie zusammen genau den Gang.",
+        "chosen": "Der Anteil des Felses ist angepasst, nicht vorausgesagt: Mit 67 % kommt der Verlust auf der Zugspitze heraus, der aus der gemessenen Schwere folgt, 23.0 s im Tag. Für den Wank bräuchte es 87 %, für Bouguers Messung in Quito 46 %.",
+        "left_out": "Weggelassen ist die Luft. Sie trägt das Pendel ein wenig, oben weniger als unten: Nach Messungen an Sternwarten, 0.15 s im Tag je Zentimeter Quecksilber, holte die Uhr auf der Zugspitze so etwa 2.5 s im Tag auf. Weggelassen sind auch die Weite des Ausschlags, der Stoss der Hemmung und schwere oder leichte Gesteine in der Nähe."
+      },
+      "sweet": {
+        "rock": "Ein Berg besteht aus Fels, und Fels zieht auch an. Müsste die Uhr oben nicht schneller gehen? Der Fels hilft wirklich, aber zu wenig. Selbst eine endlos breite Hochebene gibt im Modell nur gut ein Drittel dessen zurück, was die Höhe kostet.",
+        "measured": "Am Wank, dem Nachbarberg, und auf der Zugspitze ist die Schwere sehr genau gemessen. Eine Uhr aus dem Tal verlöre danach auf dem Wank 9.3 s im Tag, auf der Zugspitze 23.0 s. Im Ballon neben dem Zugspitzgipfel wären es im Modell 30.3 s.",
+        "cold": "Eine echte Uhr verriete den Berg nicht so leicht: Oben ist es kälter, und eine kalte Stahlstange ist kürzer. Bei 14.3 °C weniger verliert die Uhr auf der Zugspitze im Modell nur noch 15.9 s im Tag."
+      },
+      "symbols": {
+        "T": "Dauer einer ganzen Schwingung, hin und zurück",
+        "l": "Länge des Pendels am neuen Ort",
+        "l0": "Länge am Ausgangsort",
+        "g": "Schwerebeschleunigung am neuen Ort",
+        "g0": "Schwerebeschleunigung am Ausgangsort",
+        "dt": "was die Uhr an einem Tag gewinnt; unter null verliert sie",
+        "h": "Höhe über Meer",
+        "phi": "Breitengrad",
+        "dl": "Verstellung des Pendels; unter null kürzer",
+        "gamma": "Schwere auf Meereshöhe",
+        "gplate": "Zug des Felses unter dem Ort",
+        "p": "Anteil der Felsplatte, der zählt",
+        "G": "Gravitationskonstante",
+        "rho": "Dichte des Felses, 2670",
+        "gammae": "Schwere am Äquator auf Meereshöhe, 9.7803",
+        "k": "Formzahl der Schwere, 0.0019319",
+        "e2": "Abplattung als Exzentrizität im Quadrat, 0.0066944",
+        "gh": "Schwere in der Höhe h, in freier Luft",
+        "a": "Radius der Erde am Äquator, 6 378 137",
+        "f": "Abplattung der Erde, 0.0033528",
+        "m": "Fliehkraft gegen Schwere am Äquator, 0.0034498"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gravitypendulum": {
+          "cayenne": {
+            "title": "Richers Pendel in Cayenne",
+            "setting": "Von Paris, 49°, nach Cayenne, 5°, beide auf Meereshöhe.",
+            "reads": "Um wie viel das Sekundenpendel dort kürzer sein muss.",
+            "why": "Vergleicht mit der ersten Messung überhaupt, von 1672. Eineinviertel Linien zu 2.2558 mm sind 2.82 mm; Richer gab auf Viertellinien an."
+          },
+          "quito": {
+            "title": "Ohne Hochland auf der Höhe von Quito",
+            "setting": "Vom Meer auf 2857 m am Äquator, nur Luft darunter.",
+            "reads": "Um wie viel leichter ein Kilogramm auf der Federwaage wird.",
+            "why": "Vergleicht mit dem Wert zu Bouguers Reise: ein 1118tel, aus dem Abstandsgesetz für eine runde Erde. Gemessen hat Bouguer nur ein 1331tel, weil das Hochland mitzieht."
+          },
+          "wank": {
+            "title": "Eine Uhr auf dem Wank",
+            "setting": "Aus dem Tal, 735 m, auf den Wank, 1738 m, mit einer breiten Felsplatte darunter.",
+            "reads": "Wie viel die Uhr dort im Tag verliert.",
+            "why": "Vergleicht mit der Schwere, die 2019 im Tal und auf dem Berg gemessen wurde. Der Berg ist keine endlose Platte: Gemessen ist der Verlust etwas grösser."
+          },
+          "pole": {
+            "title": "Die Schwere am Pol",
+            "setting": "Vom Äquator zum Pol, auf Meereshöhe.",
+            "reads": "Die Schwerebeschleunigung am neuen Ort.",
+            "why": "Prüft die Formel nach dem Breitengrad an ihrem Ende. Das Blatt der Vermessungsbehörde druckt den Wert am Pol eigens ab."
+          },
+          "warm": {
+            "title": "Eine Stahlstange in der Wärme",
+            "setting": "Derselbe Ort, 2.2 °C wärmer, das sind 4 °F.",
+            "reads": "Wie viel die Uhr im Tag verliert.",
+            "why": "Vergleicht mit der Faustregel der Encyclopædia Britannica von 1911: Rund 4 °F mehr kosten eine Sekunde im Tag. Die Quelle rundet auf ganze Grad."
+          },
+          "gain": {
+            "title": "Vom Äquator zum Pol: 229 s vor",
+            "setting": "Vom Äquator zum Pol, auf Meereshöhe.",
+            "reads": "Wie viel die Uhr im Tag gewinnt.",
+            "why": "Prüft den Schritt von der Schwere zur Uhr. Mehr kann der Breitengrad allein auf Meereshöhe nicht ausmachen.",
+            "step": "Das Blatt nennt am Pol 9.83218 m/s² und am Äquator 9.78033 m/s². Ihr Verhältnis ist 1.0053024, die Wurzel daraus 1.0026477. Was über eins hinausgeht, mal 86400 Sekunden, ergibt 228.8 s."
+          }
+        }
+      },
+      "symbols": {
+        "gravitypendulum_T": "Dauer einer ganzen Schwingung, hin und zurück",
+        "gravitypendulum_l": "Länge des Pendels am neuen Ort",
+        "gravitypendulum_l0": "Länge am Ausgangsort",
+        "gravitypendulum_g": "Schwerebeschleunigung am neuen Ort",
+        "gravitypendulum_g0": "Schwerebeschleunigung am Ausgangsort",
+        "gravitypendulum_dt": "was die Uhr an einem Tag gewinnt; unter null verliert sie",
+        "gravitypendulum_h": "Höhe über Meer",
+        "gravitypendulum_phi": "Breitengrad",
+        "gravitypendulum_dl": "Verstellung des Pendels; unter null kürzer",
+        "gravitypendulum_gamma": "Schwere auf Meereshöhe",
+        "gravitypendulum_loss": "was die Uhr an einem Tag verliert",
+        "gravitypendulum_short": "um so viel ist das Pendel kürzer",
+        "gravitypendulum_dm": "was die Federwaage je Kilogramm weniger zeigt",
+        "gravitypendulum_gp": "Schwere am Pol auf Meereshöhe",
+        "gravitypendulum_ge": "Schwere am Äquator auf Meereshöhe",
+        "gravitypendulum_alpha": "Dehnung von Stahl",
+        "gravitypendulum_theta": "um so viel ist es wärmer"
+      }
+    }
+  }
+}

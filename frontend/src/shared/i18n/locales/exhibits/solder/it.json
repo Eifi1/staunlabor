@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "solder": {
+      "at": {
+        "crucible": "Nel crogiolo ci sono 100 grammi di piombo e stagno fusi, a 350 °C. Si raffreddano. Il piombo da solo comincia a solidificare a 327 °C, lo stagno da solo a 232 °C.",
+        "halt": "Mescolandoli, succede più tardi: con il 62 % di stagno, in questo modello tutto resta liquido fino a 182 °C. Le tabelle danno di solito 183 °C. Lì il termometro si ferma finché l’ultimo resto non è solido.",
+        "computed": "Il crogiolo è calcolato. Le temperature seguono dalle energie dei due metalli. La rapidità con cui si raffredda è un’ipotesi."
+      },
+      "view_scene": "Un crogiolo con cento grammi di liquido e cristalli, accanto il diagramma di fase di piombo e stagno",
+      "view_curve": "La temperatura nel crogiolo nel tempo",
+      "view_ideal": "Dove comincia la solidificazione secondo la quota di stagno: calcolato e con la stima più semplice",
+      "view_melting": "Quattro punti di fusione a confronto",
+      "scene": {
+        "melt": "Liquido",
+        "lead": "Cristalli di piombo",
+        "tin": "Cristalli di stagno",
+        "fine": "Miscela fine"
+      },
+      "chart": {
+        "melt": "liquido",
+        "paste": "pasta",
+        "solid": "solido",
+        "lead": "solo piombo",
+        "tin": "solo stagno"
+      },
+      "curve": {
+        "axis": "minuti dalla colata",
+        "halt": "sosta: {{n}} min",
+        "caption": "Il raffreddamento da 350 a 100 °C. In tratto spesso: la sosta mentre il resto solidifica. Il punto è il momento nel crogiolo."
+      },
+      "ideal_view": {
+        "axis": "stagno, % in peso",
+        "computed": "calcolo della pagina",
+        "estimate": "stima più semplice",
+        "caption": "Dove il liquido comincia a solidificare. Tratteggiata: la stima che conosce solo i punti e i calori di fusione dei metalli."
+      },
+      "melting_view": {
+        "lead": "Piombo",
+        "tin": "Stagno",
+        "lead_free": "Stagno con un po’ di argento e rame",
+        "both": "Stagno e piombo, 62 % di stagno",
+        "caption": "Dove il liquido finisce di solidificare. Piombo, stagno e i due insieme dal modello; la lega senza piombo da una misura dell’istituto statunitense NIST."
+      },
+      "play": {
+        "title": "Il crogiolo si raffredda",
+        "hint": "Scelga la quota di stagno e avvii il raffreddamento. Quando arrivano i cristalli, e dove si ferma il termometro?",
+        "tin": "Stagno nella lega",
+        "tin_hint": "Quota del peso; il resto è piombo.",
+        "minutes": "Tempo dalla colata",
+        "minutes_hint": "L’animazione lo mostra 30 volte più veloce.",
+        "caption": "A sinistra il crogiolo, un quadretto per ogni grammo; i cristalli veri non si dispongono così. A destra il diagramma di fase: tratteggiata la quota di stagno, il punto grande la temperatura. Nella pasta la barra spessa va dalla miscela dei cristalli a quella del liquido.",
+        "begins_tile": "Inizio solidificazione",
+        "ends_tile": "Tutto solido da",
+        "melt_tile": "Ancora liquido",
+        "halt_tile": "Durata della sosta",
+        "melt_tin_tile": "Stagno nel liquido",
+        "crystal_tin_tile": "Stagno nei cristalli",
+        "preset": {
+          "lead": "Piombo",
+          "forty": "40 % stagno",
+          "lowest": "62,1 % stagno",
+          "tin": "Stagno"
+        },
+        "status": {
+          "melt": "{{t}} °C: tutto è liquido. La solidificazione comincia a {{begins}} °C.",
+          "paste_lead": "{{t}} °C: una pasta di {{crystals}} g di cristalli ricchi di piombo e {{melt}} g di liquido.",
+          "paste_tin": "{{t}} °C: una pasta di {{crystals}} g di cristalli ricchi di stagno e {{melt}} g di liquido.",
+          "halt": "{{t}} °C, e il termometro resta fermo finché tutto è solido. Ancora {{melt}} g di liquido.",
+          "solid": "{{t}} °C: tutto è solido. L’ultimo resto è solidificato a {{ends}} °C."
+        }
+      },
+      "model": {
+        "intro": "Quando il liquido si raffredda, dapprima solidifica solo una parte. Se contiene molto piombo, si formano cristalli fatti soprattutto di piombo. Il liquido trattiene lo stagno e se ne arricchisce; perciò deve fare sempre più freddo perché arrivino altri cristalli. Se contiene molto stagno, accade lo stesso a ruoli scambiati. Così nasce una pasta. Alla fine ogni resto ha la stessa miscela, con il 62 % di stagno: l’eutettico. Solidifica a 182 °C, a una sola temperatura. Qui vale dal 19 al 96,5 % di stagno; più vicino ai metalli puri tutto è solido prima.",
+        "lever": "La regola della leva: tutto lo stagno sta nel liquido o nei cristalli. Ne segue quanta parte del peso è ancora liquida. Più la lega è vicina alla miscela del liquido, più è grande.",
+        "lever_numbers": "Con il 40 % di stagno la solidificazione comincia a 235 °C. Quando la pasta arriva a 182 °C, il liquido ha il 62,1 % di stagno e i cristalli il 18,9 %. Di 100 g, 48,8 g sono allora ancora liquidi.",
+        "halt": "Tanto dura la sosta: solidificando, il resto cede calore, esattamente quanto il crogiolo ne perde verso la stanza. Perciò la temperatura resta ferma.",
+        "halt_numbers": "Nel modello il resto eutettico cede 44,2 J per grammo. Supponiamo che il crogiolo perda 0,1 W per ogni grado in più rispetto alla stanza. Allora il termometro sta fermo 4,7 minuti con il 62,1 % di stagno, e solo 2,3 con il 40 %. Viceversa, la lunghezza della sosta dice quanto liquido era rimasto; si leggono così anche le curve di raffreddamento misurate.",
+        "ideal": "La stima più semplice mostra perché un’aggiunta abbassa il punto di fusione. x è la quota degli atomi del liquido che appartengono al metallo che solidifica. Se è minore di 1, T è minore del punto di fusione.",
+        "ideal_numbers": "Calcolate per il piombo e per lo stagno, le due linee si incrociano al 35 % di stagno e a 80 °C. La lega non scende tanto. La stima fa solidificare i due metalli puri e li lascia mescolare nel liquido senza preferenze. Secondo i dati con cui calcola questa pagina, invece, i cristalli di piombo accolgono fino al 19 % di stagno, e nel liquido i due si mescolano malvolentieri. La stima mostra dunque perché il punto di fusione scende, non di quanto."
+      },
+      "computed": {
+        "system": "Il diagramma non è copiato ma calcolato. Il liquido, i cristalli ricchi di piombo e quelli ricchi di stagno hanno ciascuno un’energia che dipende da temperatura e miscela. I numeri vengono dalla banca dati delle leghe per saldatura dell’istituto statunitense NIST.",
+        "balance": "Liquido e cristalli coesistono quando nessun atomo guadagna cambiando parte. Deve valere per il piombo e per lo stagno.",
+        "gibbs": "L’energia di una miscela: quella dei due metalli, il guadagno dal disordine e quanto i due si costano a vicenda.",
+        "solved": "Per ogni temperatura il metodo di Newton trova le due miscele che coesistono. Il punto in cui si incontrano le linee dei due lati, il computer lo cerca dimezzando. Trova 182,2 °C con il 62,13 % di stagno nel liquido, il 18,91 % e il 96,59 % nei cristalli, gli stessi quattro numeri del NIST.",
+        "cooling": "Il raffreddamento: il crogiolo perde calore tanto più in fretta quanto più è caldo rispetto alla stanza.",
+        "steps": "Il calore H di liquido e cristalli segue dalle stesse energie. Il computer scende grado per grado e chiede quanto tempo serve al crogiolo per perdere la differenza. K = 0,1 W/K e una stanza a 25 °C sono ipotesi: ne dipendono tutti i minuti di questa pagina, non le temperature né i grammi alla sosta.",
+        "left_out": "Tralasciato: un liquido vero si raffredda spesso un po’ sotto il suo punto di solidificazione prima che arrivino cristalli. Qui i cristalli tengono sempre la loro miscela in equilibrio con il liquido; per questo gli atomi dovrebbero spostarsi nel solido, e in una colata non c’è il tempo. In realtà quindi alla fine resta piuttosto più eutettico. Manca anche ciò che cambia ancora nel metallo solido."
+      },
+      "sweet": {
+        "trick": "Perché ciascuno dei due metalli diluisce l’altro. Nello stagno puro, a 232 °C, tanti atomi lasciano i cristalli quanti vi si riattaccano. Se nel liquido c’è piombo, meno atomi di stagno raggiungono i cristalli di stagno, ma ne partono altrettanti: i cristalli fondono. Solo quando fa più freddo resistono di nuovo. Per i cristalli di piombo è lo stagno a disturbare.",
+        "both": "Più piombo abbassa quindi il punto in cui arrivano i cristalli di stagno, e più stagno quello dei cristalli di piombo. Al 62 % di stagno le due linee si incontrano, nel modello a 182 °C. Con questi due metalli non si scende oltre. E solo qui la lega solidifica a un’unica temperatura, come un metallo puro.",
+        "paste": "Ogni altra miscela nel mezzo diventa pasta: con il 60 % di stagno solo tra 188 e 182 °C, con il 40 % tra 235 e 182 °C. In elettronica dà fastidio: se il giunto si muove mentre è pasta, poi può condurre male. Nell’unire tubi era voluto: la pasta si poteva modellare intorno al giunto.",
+        "lead_free": "Nell’UE dal luglio 2006 il piombo è limitato nella maggior parte dei nuovi apparecchi elettronici di consumo. Al suo posto c’è spesso stagno con un po’ di argento e rame. Anche lì l’aggiunta abbassa il punto di fusione, ma solo a 217 °C: 15 gradi sotto lo stagno puro, 35 sopra la lega con piombo.",
+        "salt": "Lo stesso fa il sale con il ghiaccio:"
+      },
+      "symbols": {
+        "s": "quota liquida del peso",
+        "c": "stagno nella lega",
+        "cS": "stagno nel liquido",
+        "cK": "stagno nei cristalli",
+        "x": "quota degli atomi di un metallo; nell’energia G quella dello stagno",
+        "dH": "calore di fusione del metallo puro: piombo 4774, stagno 7029",
+        "R": "costante dei gas, 8,314",
+        "T": "temperatura",
+        "Tm": "punto di fusione del metallo puro: piombo 600,6, stagno 505,1",
+        "dt": "durata della sosta",
+        "m": "peso della lega, 100 g",
+        "h": "calore ceduto da un grammo del resto solidificando",
+        "K": "calore perso per grado sopra la stanza, ipotesi 0,1",
+        "TE": "temperatura della sosta, 182,2",
+        "TR": "temperatura della stanza, 25",
+        "mu": "potenziale chimico: energia per mole di i nel liquido (S) e nei cristalli (K)",
+        "i": "il metallo: piombo (Pb) o stagno (Sn)",
+        "G": "energia di Gibbs per mole della miscela",
+        "Gi": "la stessa per i metalli puri nella stessa forma",
+        "L": "quanto costa mescolare, secondo la temperatura",
+        "H": "calore nel crogiolo",
+        "t": "tempo dalla colata"
+      }
+    },
+    "checks": {
+      "cases": {
+        "solder": {
+          "lowest": {
+            "title": "Il punto di fusione più basso",
+            "setting": "62,1 % di stagno, il momento in cui il termometro si ferma.",
+            "reads": "Wikipedia: 63/37, la lega eutettica, ha il punto di fusione più basso di tutte le leghe stagno-piombo, 183 °C.",
+            "why": "Verifica la temperatura calcolata con quella usuale. La pagina trova 182,2 °C, come il calcolo del NIST; sono 0,8 gradi in meno."
+          },
+          "crystals": {
+            "title": "Stagno nei cristalli di piombo",
+            "setting": "40 % di stagno, il momento in cui comincia la sosta.",
+            "reads": "NIST, sistema Pb-Sn: a 182,2 °C i cristalli ricchi di piombo contengono il 18,91 % di stagno.",
+            "why": "Verifica che la pagina risolva bene gli equilibri. Entrambi calcolano con la stessa descrizione dei metalli."
+          },
+          "sixty": {
+            "title": "Lega con il 60 % di stagno",
+            "setting": "60 % di stagno, subito dopo la colata.",
+            "reads": "Wikipedia: la lega 60/40 fonde a 188 °C.",
+            "why": "Verifica la linea su cui comincia la solidificazione, accanto al punto più basso. Al di sotto la lega è ancora una pasta, fino a 182 °C."
+          },
+          "lever": {
+            "title": "Quanto è ancora liquido alla sosta",
+            "setting": "40 % di stagno, il momento in cui comincia la sosta.",
+            "reads": "Wikipedia: la regola della leva. NIST: 62,13 % di stagno nel liquido, 18,91 % nei cristalli.",
+            "why": "Verifica a mano i grammi nel crogiolo.",
+            "step": "Dai cristalli alla lega ci sono 40 − 18,91 = 21,09 punti percentuali, dai cristalli al liquido 62,13 − 18,91 = 43,22. La quota liquida è 21,09/43,22; di 100 g sono 48,8 g."
+          },
+          "halt": {
+            "title": "La sosta dello stagno puro",
+            "setting": "Stagno puro, il momento in cui comincia la sosta.",
+            "reads": "Wikipedia: lo stagno fonde a 231,93 °C e per farlo richiede 7,03 kJ/mol; un corpo perde calore in proporzione alla differenza di temperatura; nel passaggio di fase la temperatura resta costante.",
+            "why": "Verifica il tempo al termometro, per gli 0,1 W per grado ipotizzati.",
+            "step": "7030 J/mol diviso 118,71 g/mol fa 59,2 J/g, quindi 5922 J per 100 g. Il crogiolo è più caldo della stanza di 206,93 gradi e perde 20,7 W. 5922 J diviso 20,7 W dà 286 s."
+          },
+          "ideal": {
+            "title": "Dove si incrociano le stime",
+            "setting": "35,3 % di stagno, subito dopo la colata. La stima è nella figura sotto l’esperimento, non nel crogiolo.",
+            "reads": "Wikipedia: la formula della soluzione ideale; stagno 505,08 K e 7,03 kJ/mol, piombo 600,61 K e 4,77 kJ/mol.",
+            "why": "Verifica la stima più semplice con i calori di fusione di un’altra fonte. La lega stessa resta liquida solo fino a 182 °C, non fino a 80.",
+            "step": "All’incrocio i due metalli solidificano dallo stesso liquido. Allora le loro quote di atomi devono sommare a 1. A 353,4 K sono 0,487 per lo stagno e 0,513 per il piombo; sono 80 °C."
+          }
+        }
+      },
+      "symbols": {
+        "solder_TE": "punto di fusione più basso",
+        "solder_cK": "stagno nei cristalli",
+        "solder_cS": "stagno nel liquido",
+        "solder_c": "stagno nella lega",
+        "solder_dt": "durata della sosta",
+        "solder_m": "peso della lega, 100 g",
+        "solder_h": "calore ceduto da un grammo del resto solidificando",
+        "solder_K": "calore perso per grado sopra la stanza, ipotesi 0,1",
+        "solder_TR": "temperatura della stanza, 25",
+        "solder_T": "temperatura",
+        "solder_R": "costante dei gas, 8,314",
+        "solder_TS": "dove comincia la solidificazione",
+        "solder_mS": "liquido nel crogiolo",
+        "solder_Tm": "punto di fusione dello stagno",
+        "solder_xi": "quota del metallo i negli atomi del liquido",
+        "solder_dHi": "calore di fusione del metallo i",
+        "solder_Ti": "punto di fusione del metallo i"
+      }
+    }
+  }
+}

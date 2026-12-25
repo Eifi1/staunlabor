@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "ruin": {
+      "at": {
+        "purses": "Sur la table se trouvent deux bourses de jetons, dix dans la vôtre et trente dans l’autre. À chaque manche, on lance une pièce : sur face, vous recevez un jeton de l’autre bourse, sur pile, vous en donnez un. On joue jusqu’à ce qu’une bourse soit vide.",
+        "wheel": "À la place de la pièce, une roulette peut décider. Vous misez sur le rouge, 18 des 37 cases. Sur le noir vous perdez, et sur le zéro vert aussi. Certaines roulettes ont deux zéros, ce qui fait 38 cases."
+      },
+      "view_game": "Les deux bourses et le chemin des jetons de manche en manche",
+      "view_chance": "La chance d’avoir tous les jetons selon sa propre part",
+      "view_finer": "Le même quart de l’argent en jetons toujours plus petits",
+      "scene": {
+        "mine": "Vous : {{n}}",
+        "other": "L’autre : {{n}}",
+        "top": "L’autre bourse est vide : {{n}} ×",
+        "foot": "Votre bourse est vide : {{n}} ×",
+        "round": "Manche {{n}}",
+        "over": "Fini à la manche {{n}}"
+      },
+      "play": {
+        "title": "Jusqu’à ce qu’une bourse soit vide",
+        "hint": "Remplissez les bourses, choisissez la pièce ou la roulette, et la mise. « Tout » mise toute la bourse, ou seulement ce qui manque encore. « +100 » joue cent parties d’un coup.",
+        "coin": "Pièce ou roulette",
+        "coins": {
+          "fair": "Pièce équitable",
+          "zero": "Rouge, un zéro",
+          "zeros": "Rouge, deux zéros"
+        },
+        "stake": "Mise par manche",
+        "stakes": {
+          "one": "Un jeton",
+          "all": "Tout"
+        },
+        "speed": "Manches par seconde",
+        "per_s": "{{n}}/s",
+        "mine": "Jetons dans votre bourse",
+        "other": "Jetons dans l’autre bourse",
+        "chips": "jetons",
+        "more": "Cent parties de plus",
+        "caption": "En haut, tous les jetons, les vôtres à gauche, ceux de l’autre bourse à droite. Dessous, les jetons de votre bourse, manche après manche de cette partie : en bas, votre bourse est vide, en haut l’autre ; en tirets, le début. Les nombres comptent les parties qui ont fini là.",
+        "status": {
+          "fair": "{{coin}} : tous les jetons finissent chez vous avec une probabilité de {{chance}} %. C’est justement votre part des jetons.",
+          "unfair": "{{coin}} : tous les jetons finissent chez vous avec une probabilité de {{chance}} % ; avec la pièce équitable, ce serait {{fair}} %. Jusqu’à la fin, vous misez en moyenne {{staked}} jetons et en perdez en moyenne {{lost}}."
+        },
+        "tally_none": "Aucune partie n’est encore finie.",
+        "tally": "Parties jouées : {{games}}. L’autre bourse s’est vidée d’abord dans {{won}}, soit {{share}} %. Manches par partie en moyenne : {{rounds}}.",
+        "chance": "Chance d’avoir tous les jetons",
+        "share": "Votre part des jetons",
+        "ceiling": "Au plus, si pleine que soit votre bourse",
+        "rounds": "Manches en moyenne",
+        "staked": "Jetons misés en moyenne",
+        "lost": "Perdus en moyenne",
+        "kept": "Reste à la fin en moyenne"
+      },
+      "chart": {
+        "axis": "Jetons dans votre bourse au début",
+        "caption": "La chance d’avoir tous les jetons à la fin, selon combien d’entre eux sont à vous au début. Le point est votre réglage. L’anneau montre dans quelle part des parties jouées jusqu’ici l’autre bourse s’est vidée d’abord."
+      },
+      "finer": {
+        "axis": "Jetons dans votre bourse, trois fois plus dans l’autre",
+        "all": "Tout sur le rouge, un zéro",
+        "caption": "Un quart de tout l’argent en jetons toujours plus petits, un seul misé par manche : la chance de tout avoir à la fin. Pour comparer, tout misé sur le rouge à chaque manche."
+      },
+      "model": {
+        "intro": "La partie tient en un seul nombre : les jetons de votre bourse. À chaque manche, il monte ou descend, jusqu’à zéro ou jusqu’à tous les jetons. C’est une marche aléatoire entre deux bouts où elle s’arrête.",
+        "step": "La chance à partir de k jetons est la moyenne des chances avec un jeton de plus et un de moins, chacune comptée selon sa probabilité de venir ensuite. Avec la bourse vide, elle est nulle ; avec tous les jetons, elle vaut un.",
+        "fair": "Avec la pièce équitable, la chance monte de zéro à un par pas égaux : c’est donc votre part des jetons. Et la partie dure en moyenne autant de manches que vos jetons fois ceux de l’autre.",
+        "fair_numbers": "Dix contre trente : 25 % et 300 manches en moyenne. Cinquante contre cinquante : 50 % et 2500 manches.",
+        "unfair": "Sur le rouge avec un zéro, les pas ne sont plus égaux : chacun vaut 19/18 fois le précédent, avec deux zéros 10/9 fois. À chaque jeton de plus dans l’autre bourse, la limite diminue du même facteur, et même la bourse la plus pleine ne la dépasse pas.",
+        "unfair_numbers": "Dix contre trente sur le rouge : 9,3 % avec un zéro, 2,8 % avec deux. Cent contre cent avec un zéro : 0,45 %, et cela ne dépasse pas 0,45 %, quel que soit le nombre de vos jetons.",
+        "cost": "Ce qui vous manque à la fin en moyenne, c’est la part que le zéro prend sur chaque mise, 1/37 ou 2/38, fois tous les jetons misés jusque-là. Avec la pièce équitable, c’est nul : en moyenne, vous gardez ce que vous avez apporté.",
+        "cost_numbers": "Dix contre trente, un zéro, un jeton par manche : d’une bourse de dix, on mise en moyenne 232 jetons, car les mêmes jetons traversent sans cesse la table. Un trente-septième de cela fait 6,3 jetons.",
+        "bold": "Qui mise tout à chaque manche, ou seulement ce qui manque encore, finit plus vite. Alors seule la part x compte, et non plus le nombre de jetons. Au-dessous de la moitié, il faut gagner la manche et continuer avec une part doublée. À partir de la moitié, un gain suffit, et après une perte il reste le surplus.",
+        "bold_numbers": "Dix contre trente avec un zéro : 23,7 %, en moyenne après 1,5 manche et 19,7 jetons misés. Il est démontré mathématiquement que, sur une telle roulette, aucune façon de miser ne donne une plus grande chance. Elle reste sous les 25 % équitables, et en moyenne on perd aussi de cette façon.",
+        "bank": "Et la banque ? Elle ne gagne pas chaque partie. En moyenne, elle gagne à cause du zéro, et comme elle a bien plus, ce n’est presque jamais elle qui doit s’arrêter. Une banque jamais à sec ruine avec une probabilité de un quiconque joue sans s’arrêter, même avec la pièce équitable. Avec un zéro, dix jetons durent en moyenne 370 manches, à un jeton par manche.",
+        "history": "Le problème est ancien : Christiaan Huygens l’a posé en 1657 dans son livre sur les jeux de hasard, avec douze points pour chaque joueur. Le nom de « ruine du joueur » n’est venu que bien plus tard.",
+        "links": "Comment une marche sans bouts retrouve la maison, comment deux jeux perdants gagnent, quelle longueur prennent les séries et comment trouver la meilleure machine :"
+      },
+      "symbols": {
+        "unit": "jetons",
+        "rounds": "manches",
+        "Pk": "probabilité d’obtenir tous les jetons à partir de k",
+        "k": "jetons dans votre bourse maintenant",
+        "N": "tous les jetons ensemble",
+        "p": "probabilité de gagner une manche : 1/2, 18/37 ou 18/38",
+        "q": "probabilité de perdre une manche, 1 − p",
+        "P": "probabilité d’avoir tous les jetons à la fin",
+        "a": "jetons dans votre bourse au début",
+        "b": "jetons dans l’autre bourse au début",
+        "R": "manches jusqu’à ce qu’une bourse soit vide, en moyenne",
+        "r": "perdre sur gagner : 19/18 avec un zéro, 10/9 avec deux",
+        "edge": "part que le zéro prend en moyenne sur chaque mise : 0, 1/37 ou 2/38",
+        "S": "tous les jetons que vous misez jusqu’à la fin, en moyenne",
+        "F": "probabilité de tout avoir à la fin en misant tout à chaque manche",
+        "x": "votre part de tous les jetons"
+      },
+      "computed": {
+        "system": "L’équation des chances relie trois voisins ; c’est l’équivalent par pas d’une équation différentielle du second ordre. Elle a deux solutions de base, la constante 1 et les puissances de r. Les deux bouts disent combien il faut de chacune. Avec la pièce équitable, les deux se confondent, et k lui-même, la droite, prend la place de la seconde.",
+        "rounds": "À un jeton par manche, il y a autant de manches que de jetons misés ; la perte moyenne donne donc aussi leur nombre. Avec la pièce équitable, on aurait zéro sur zéro ; là vaut le produit des deux bourses.",
+        "bold": "Pour la mise « Tout », la page suit la règle de manche en manche et tient le compte de la probabilité que la partie dure encore, jusqu’à ce qu’elle passe sous 10⁻¹⁸.",
+        "games": "Les parties montrées sont vraiment jouées, manche après manche, avec des nombres aléatoires issus d’un calcul (Mulberry32). Chaque redémarrage en prend d’autres. Elles se dispersent autour de la chance calculée ; pour cent parties, souvent de quelques points de pour cent.",
+        "left_out": "Sont laissés de côté la mise minimale et la mise maximale d’une table, les autres paris de la roulette, les règles qui rendent la moitié de la mise au zéro, le doublement après une perte et plus de deux joueurs. Les jetons ne représentent rien ; on ne joue pas d’argent."
+      },
+      "sweet": {
+        "why": "Une mauvaise série vide la petite bourse bien avant la grande : dix jetons perdus et la vôtre est vide ; l’autre en supporte trente. Équitable veut seulement dire qu’en moyenne personne ne gagne. Sur cent parties de dix contre trente, vous perdez en moyenne 75 fois vos dix jetons et en gagnez 25 fois trente, et 75 fois 10 font autant que 25 fois 30.",
+        "zero": "Avec un zéro, la finesse des jetons compte aussi. Changez le même quart de l’argent en jetons plus petits, un par manche : la pièce équitable reste à 25 %. Sur le rouge avec un zéro, c’est 23,0 % pour un jeton contre trois, 9,3 % pour dix contre trente et 1,3 % pour 25 contre 75.",
+        "cost": "Le zéro ne prend pas son trente-septième une seule fois sur votre bourse, mais sur chaque mise. Des jetons plus petits veulent dire plus de manches, et chaque jeton est misé bien des fois. Aucune façon de miser n’y change rien : en moyenne, vous perdez toujours un trente-septième de tout ce que vous avez misé."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ruin": {
+          "pennies": {
+            "title": "Huit contre cinq avec la pièce équitable : 5/13",
+            "setting": "8 jetons contre 5, pièce équitable, un jeton par manche.",
+            "reads": "Deux joueurs lancent une pièce, et chaque fois le perdant donne un penny au gagnant, jusqu’à ce que l’un les ait tous. Le joueur qui a 8 pennies contre 5 finit sans rien avec la probabilité 5/13.",
+            "why": "Vérifie la probabilité que sa propre bourse soit vide d’abord avec la fraction de la source : 0,3846."
+          },
+          "long": {
+            "title": "Cinquante contre cinquante : 2500 manches",
+            "setting": "50 jetons contre 50, pièce équitable, un jeton par manche.",
+            "reads": "Avec la pièce équitable, il faut en moyenne x fois (a − x) manches si l’on commence avec x jetons et que l’on en veut a. Avec 50 et le but 100, cela fait 2500, étonnamment beaucoup.",
+            "why": "Vérifie la durée moyenne d’une partie avec le nombre de la source."
+          },
+          "zero": {
+            "title": "Dix contre trente sur le rouge : 9,3 %",
+            "setting": "10 jetons contre 30, rouge avec un zéro, un jeton par manche.",
+            "reads": "La source donne la probabilité d’être ruiné avec z jetons avant d’en avoir M. Un moins celle-ci est la chance d’avoir tous les jetons. Un pari simple sur le rouge gagne dans 18 cases sur 37.",
+            "why": "Vérifie la chance avec un zéro, calculée ici en fractions exactes : 0,0932 au lieu d’un quart."
+          },
+          "finer": {
+            "title": "Chaque jeton changé en deux : 2,6 %",
+            "setting": "20 jetons contre 60, rouge avec un zéro, un jeton par manche.",
+            "reads": "La source dit comment change la chance quand tous les jetons deviennent deux fois plus nombreux et qu’on en mise toujours un par manche. Si le pari est inéquitable, elle diminue.",
+            "why": "Vérifie l’astuce de la page : le même argent en jetons plus petits, et 9,3 % deviennent 2,6 %."
+          },
+          "bold": {
+            "title": "Tout misé, un contre sept : trois fois rouge",
+            "setting": "1 jeton contre 7, rouge avec un zéro, tout à chaque manche.",
+            "reads": "Qui mise tout à chaque manche et possède un huitième de l’argent doit gagner trois fois de suite : 1, 2, 4, 8. La source donne p³.",
+            "why": "Vérifie la règle que suit la page pour la mise « Tout » avec la valeur de la source : 0,1151."
+          },
+          "drawn": {
+            "title": "Mille parties jouées, cinq contre quinze",
+            "setting": "5 jetons contre 15, pièce équitable, un jeton par manche.",
+            "reads": "L’autre finit sans rien avec la probabilité qui est sa propre part de tous les jetons : 5/20.",
+            "why": "Vérifie les parties de la page, jouées manche après manche, avec la chance calculée : 263 des mille premières. Les parties jouées se dispersent ; 17 % sont donc admis, un peu plus de trois erreurs types."
+          }
+        }
+      },
+      "symbols": {
+        "ruin_P1": "probabilité que le joueur un finisse sans rien",
+        "ruin_P2": "probabilité que le joueur deux finisse sans rien",
+        "ruin_n12": "jetons des deux joueurs au début",
+        "ruin_g": "manches jusqu’à la fin, en moyenne",
+        "ruin_x": "ses propres jetons au début",
+        "ruin_a": "tous les jetons ensemble, le but",
+        "ruin_p": "probabilité de gagner une manche",
+        "ruin_q": "probabilité de perdre une manche",
+        "ruin_qz": "probabilité d’être ruiné avant le but",
+        "ruin_f": "probabilité d’atteindre a à partir de x jetons, un jeton par manche",
+        "ruin_F": "probabilité de tout gagner en misant tout à chaque manche ; entre parenthèses, sa propre part"
+      }
+    }
+  }
+}

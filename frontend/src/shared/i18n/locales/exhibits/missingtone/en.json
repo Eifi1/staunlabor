@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "missingtone": {
+      "at": {
+        "note": "A low note is not one tone but many at once: the fundamental, and above it partials at twice, three times, four times its frequency. A small loudspeaker, in a telephone for example, hardly brings out the lowest of them.",
+        "strike": "Strike out one partial after the other, from the bottom up, and turn the sound on. The note gets thinner. Does it get higher, too?"
+      },
+      "view_tone": "Above, twelve partials over their frequency and an arrow at the pitch; below, the wave they make",
+      "view_match": "Curve: how well the wave fits itself after a delay of 0 to 33 milliseconds",
+      "view_trick": "The model’s pitch as three partials move up together by 0 to 200 hertz",
+      "play": {
+        "title": "Strike out the fundamental",
+        "hint": "Tap a bar, or take the small loudspeaker. Watch the arrow and the length of the repeat.",
+        "strike": "Strike the lowest",
+        "whole": "Whole note",
+        "speaker": "Loudspeaker",
+        "speaker_large": "large",
+        "speaker_small": "small, from 300 Hz",
+        "partials": "Partials that take part",
+        "partial": "Partial {{n}}",
+        "partial_axis": "Partial, by its frequency",
+        "note": "Frequency of the note",
+        "speaker_from": "Loudspeaker plays from",
+        "speaker_hint": "Below that it plays nothing at all in this model. A real one fades gradually towards the bottom.",
+        "shift": "All partials higher by",
+        "shift_hint": "In per cent of the note’s frequency. The distance between neighbours stays the same, but the partials are no longer whole multiples of it, except at 0 and 100 %.",
+        "sound_hint": "A steady tone of exactly these partials. Your own loudspeaker may leave out the lowest by itself; with headphones you hear the difference better.",
+        "listen": "Listen to",
+        "listen_mix": "the partials",
+        "listen_pure": "pure tone at the arrow",
+        "caption": "Full bars sound, dashed ones do not. Grey: what the loudspeaker does not play. The arrow shows the pitch the model finds. Below, the wave, with its best repeat measured off.",
+        "match_caption": "How well the wave fits itself when moved by the time below: at the top fully, at the middle line not at all. Long delays count for less (dashed), those shorter than one cycle of the lowest sounding partial not at all (grey). The dot is the pitch; an open dot fits almost as well.",
+        "pitch": "Pitch in the model",
+        "lowest": "Lowest partial that sounds",
+        "delay": "Best repeat after",
+        "match": "How well it fits",
+        "status": {
+          "silent": "Silence: no partial sounds.",
+          "single": "A single partial: a pure tone of {{hz}} Hz.",
+          "there": "The lowest partial that sounds lies at the pitch itself: {{hz}} Hz.",
+          "missing": "Nothing sounds at {{hz}} Hz, and yet the wave repeats {{hz}} times a second.",
+          "nearly": "Nothing sounds at {{hz}} Hz. After {{ms}} ms the wave fits itself best, but not exactly.",
+          "wavers": "Two pitches fit almost equally well: {{hz}} and {{other}} Hz.",
+          "few": "With so few partials, some people rather hear the single tones."
+        }
+      },
+      "sweet": {
+        "answer": "The tiny loudspeaker does not play the bass at all. It plays the partials above it: of a note of 100 Hz, say, 300, 400 and 500 Hz. They all fall together again exactly every ten milliseconds, a hundred times a second. From this common beat our hearing tells the note, even when the fundamental is missing.",
+        "test": "Do we perhaps only hear the distance between neighbours? Three partials at 800, 1000 and 1200 Hz lie 200 Hz apart. Move them all up by 90 Hz, and the distance is still 200 Hz. The pitch rises all the same: by about 20 Hz according to the reports, by 18 in the model.",
+        "caption": "Three partials, at first 800, 1000 and 1200 Hz. To the right: by how many hertz all move up. Upwards: the pitch in the model, in hertz. Dashed: the distance between neighbours. Circle: the reported value.",
+        "jump": "A little past the middle the model’s pitch jumps down, from 221 to 185 Hz, and then climbs back to 200: moved by a whole note they are exact multiples again, each only one number further on. Around the jump two pitches fit almost equally well."
+      },
+      "model": {
+        "intro": "The model compares the wave with itself. It lays the wave over itself, moved by a small time, and looks when it fits again.",
+        "partials": "Partial n lies at n times the note. The shift is naught as long as you leave its slider alone. All partials are equally strong here.",
+        "match": "How well the wave fits itself after the delay: the mean of the cosines, 1 for an exact repeat. Engineers call it autocorrelation. Where in its swing each partial begins makes no difference.",
+        "exact": "After one cycle of the note, partial n has exactly n cycles behind it, and every cosine is 1. That holds for any choice of partials, so also without the first.",
+        "pitch": "The model’s pitch belongs to the delay that fits best. Long delays count for less, and from 33 milliseconds on for nothing. With such a weighting a model of hearing met the measured limit of some 30 Hz, below which melodies are no longer recognised.",
+        "shift": "For a few neighbouring partials and small shifts: the middle one, number k, decides. The pitch moves only by one k-th of the shift, for k = 5 by a fifth. Exact measurements found a little more than this share.",
+        "listeners": "Not everyone hears the same. With few partials some hear the common note, others rather the single tones. The model knows nothing of this.",
+        "distortion": "For a long time the ear was thought to make the missing tone itself, by distortion. Then the place where it would have to arise was drowned in noise, and the pitch could still be heard.",
+        "links": "What a sound is mixed from, and a bell whose note is missing from it:"
+      },
+      "computed": {
+        "search": "Nothing here runs in time. At every change the page looks for all peaks of the curve, from one cycle of the lowest sounding partial to 33 milliseconds, and takes the one with the highest weighted value.",
+        "peak": "At a peak the slope is naught. The page feels its way along the curve in small steps, and where the slope turns from plus to minus it halves the step fifty times.",
+        "astray": "Two or three high partials of a low note lead the model astray: with only 600, 660 and 720 Hz played of a note of 60, it answers with 332 Hz. None of the sources says an ear does so, too.",
+        "left_out": "Left out is the ear itself: that it parts low partials and runs high ones together, that some partials count for more than others, how loud they are, and any noise beside them."
+      },
+      "symbols": {
+        "fn": "frequency of partial n",
+        "n": "number of the partial",
+        "f0": "frequency of the note",
+        "D": "shift of all partials",
+        "r": "how well the wave fits itself, 1 = exactly",
+        "tau": "delay",
+        "N": "number of sounding partials",
+        "P": "pitch",
+        "taustar": "delay that fits best",
+        "T": "longest delay that counts, 0.033 s",
+        "k": "number of the middle partial",
+        "fk": "frequency of the middle partial",
+        "slope": "slope of the curve"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "missingtone_P": "pitch",
+        "missingtone_f0": "frequency of the note",
+        "missingtone_n": "number of the partial",
+        "missingtone_D": "shift of all partials",
+        "missingtone_k": "number of the middle partial",
+        "missingtone_tau": "delay",
+        "missingtone_T": "longest delay that counts",
+        "missingtone_gcd": "greatest common divisor",
+        "missingtone_dP": "reported rise of the pitch",
+        "missingtone_w": "weight of the repeat"
+      },
+      "cases": {
+        "missingtone": {
+          "telephone": {
+            "title": "A man’s voice on the telephone: 150 Hz",
+            "setting": "Note of 150 Hz, all partials, loudspeaker from 300 Hz.",
+            "reads": "The pitch stays the voice’s, though only the second partial and those above get through.",
+            "why": "Checks the small loudspeaker with the source’s example."
+          },
+          "fifth": {
+            "title": "Two tones, one lower note: 100 Hz",
+            "setting": "Note of 100 Hz, partials 2 and 3 alone.",
+            "reads": "200 and 300 Hz fall together again after ten milliseconds.",
+            "why": "Checks the smallest case: two partials without a fundamental."
+          },
+          "evens": {
+            "title": "The even ones alone: 200 Hz",
+            "setting": "Note of 100 Hz, partials 2, 4 and 6 alone.",
+            "reads": "The greatest common divisor of the three frequencies.",
+            "why": "Checks that the pitch can rise, too: by an octave."
+          },
+          "shifted": {
+            "title": "Moved up by 90 Hz: some 220 Hz",
+            "setting": "Note of 200 Hz, partials 4, 5 and 6, higher by 45 % of the note: 890, 1090 and 1290 Hz.",
+            "reads": "The 200 Hz without a shift and the reported rise of about 20 Hz.",
+            "why": "Checks that it is not the distance between neighbours that makes the pitch. The source rounds; the model says 217.6 Hz."
+          },
+          "slope": {
+            "title": "A tenth of the shift: 204 Hz",
+            "setting": "Note of 200 Hz, partials 9, 10 and 11, higher by 20 % of the note: 1840, 2040 and 2240 Hz.",
+            "reads": "The pitch moves by the shift divided by the number of the middle partial.",
+            "why": "Checks the rule for high partials. The neighbours pull the peak back by 0.03 Hz.",
+            "step": "The source gives only the slope, roughly one over the number of the middle partial. For a shift of 40 Hz and number 10 that is 4 Hz above 200."
+          },
+          "line": {
+            "title": "Ten milliseconds count 0.697",
+            "setting": "Note of 100 Hz, all partials, loudspeaker from 300 Hz.",
+            "reads": "An exact repeat counts for as much as the straight line still leaves at its delay.",
+            "why": "Checks the weighting by which the model prefers short repeats.",
+            "step": "The source describes the line in words: straight, and from about 33 ms on nothing counts. Starting from 1 at naught, 1 − 10/33 is left after 10 ms."
+          }
+        }
+      }
+    }
+  }
+}

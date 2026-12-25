@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "smokealarm": {
+      "at": {
+        "two": "A smoke alarm hangs on the ceiling. Inside is one of two ideas. In the ion alarm a weak radioactive source, mostly americium-241, makes the air conduct, and a barely measurable current flows between two plates. In the light alarm a beam of light passes an eye that does not see it.",
+        "you": "Here both sit in the same smoke. You set how large its droplets are and let it grow denser. Which one sounds first?"
+      },
+      "view_scene": "On the left the chamber of the ion alarm with drifting ions, on the right that of the light alarm with its beam and its eye, both in the same smoke",
+      "view_chart": "How much smoke each of the two alarms needs, by the size of the droplets",
+      "names": {
+        "ion": "Ion alarm",
+        "light": "Light alarm"
+      },
+      "scene": {
+        "alarm": "Alarm",
+        "current": "Current: {{share}} %",
+        "light": "Light: {{share}} %"
+      },
+      "chart": {
+        "up": "mg of smoke per m³",
+        "along": "size of the droplets in µm",
+        "flames": "Flames",
+        "embers": "Embers",
+        "caption": "Both axes go in powers of ten. The dot is your smoke: where it lies above a line, that alarm sounds. Grey: where the mass of the smoke lay in experiments with flames and with smouldering things."
+      },
+      "share": {
+        "view": "One droplet of 1 µm and beside it the same mass as 125 droplets of 0.2 µm",
+        "coarse": "One droplet of 1 µm",
+        "fine": "125 of 0.2 µm",
+        "ions": "Ions caught: {{times}}×",
+        "light": "Light in the eye: {{times}}×",
+        "caption": "As much smoke on the left as on the right, worked out for thin smoke. The smaller value is 1 each time."
+      },
+      "play": {
+        "title": "Let the smoke in",
+        "hint": "Choose flames or embers and let the time run: the smoke grows ten times as dense every 3 seconds. Note which alarm sounds first, then take the other smoke.",
+        "caption": "Under each chamber stands what the alarm measures; the mark shows where it sounds. The current’s bar has to fall below the mark, the light’s has to rise past it; that bar ends at twice as much. Droplets and ions are drawn far too large, and their number is only a hint. The beam is really infrared, so invisible.",
+        "size": "Size of the droplets",
+        "size_hint": "Their diameter. 1 µm is a thousandth of a millimetre. Flames tend to make fine smoke, embers coarse smoke.",
+        "mass": "Smoke in the air",
+        "mass_hint": "The mass of all droplets in a cubic metre of air.",
+        "drop": "Ion alarm sounds at a drop of",
+        "drop_hint": "So far the current has to fall before this alarm sounds. The smaller the value, the more sensitive it is.",
+        "ion_alarm": "Ion alarm needs",
+        "light_alarm": "Light alarm needs",
+        "even": "Both equally fast at",
+        "number": "Droplets per cm³",
+        "millions": "million",
+        "lost": "Light lost over 1 m",
+        "preset": {
+          "flames": "Flames",
+          "embers": "Embers"
+        },
+        "status": {
+          "none": "All is still quiet: {{left}} % of the current is left, and the eye gets {{share}} % of the light it takes to sound the alarm.",
+          "ion_only": "The ion alarm sounds: {{left}} % of the current is left. The light alarm stays silent until there are {{light}} mg/m³.",
+          "light_only": "The light alarm sounds. The ion alarm stays silent until there are {{ion}} mg/m³: {{left}} % of the current is left.",
+          "both_ion": "Both sound. For the ion alarm {{ion}} mg/m³ were enough, the light alarm needed {{light}}.",
+          "both_light": "Both sound. For the light alarm {{light}} mg/m³ were enough, the ion alarm needed {{ion}}.",
+          "both_even": "Both sound, and at almost the same smoke: the ion alarm from {{ion}} mg/m³, the light alarm from {{light}}."
+        }
+      },
+      "model": {
+        "intro": "Smoke is made of tiny droplets and bits of soot. The model takes droplets all of one size, of an oily liquid with which such alarms were measured in 1980. As much smoke means here: as many milligrams in a cubic metre of air.",
+        "number": "So many droplets are in a cubic centimetre. A droplet half as large weighs an eighth; at the same mass there are eight times as many.",
+        "balance": "In the ion alarm alpha particles knock electrons out of the molecules of the air. So pairs of positive and negative ions keep forming. They vanish in two ways: two meet and cancel each other, or one sticks to a droplet. In balance as many vanish as are made. η sums up the chamber in one number.",
+        "current": "Solve this for the number of ions, take the current as proportional to it, and Hosemann’s formula follows. What counts is the number of droplets times their diameter. A droplet that has caught an ion hardly helps the current: for the weak electric field it is far too sluggish.",
+        "current_numbers": "The current is of the order of picoamperes. One picoampere is about 6 million elementary charges a second. The source gives no value for η; this page chooses 50 per cm². Then 2.5 million droplets of 0.2 µm in every cm³ take 38 % off the current.",
+        "to_geiger": "The Geiger counter too relies on radiation making a gas conduct:",
+        "light": "In the light alarm the eye stays dark in clean air. Droplets turn light aside, some of it into the eye. If they are much smaller than the wavelength, this goes with the sixth power of their diameter: half the size, 64 times less light from each.",
+        "light_numbers": "At the same mass there are eight times as many, yet only an eighth of the light remains. The beam here has a wavelength of 0.94 µm, and the rule holds up to about 0.1 µm. For larger droplets the page computes more exactly, see below.",
+        "to_sky": "The same scattering by very small particles colours the sky:",
+        "measured": "In 1980 Mulholland and Liu measured three alarms of each kind in such a mist. In the two ion alarms they could evaluate, the signal grew with the power 1.1 and 0.81 of the diameter; the model says 1. The light alarms noticed nothing of droplets up to 0.1 µm. Above that their signal rose with the fourth to fifth power up to 0.5 µm, in the model with a little over the sixth. So the difference here is larger than the measured one: at 0.58 µm an ion alarm needed four times as many droplets as a light alarm, in the model it is 31 times as many.",
+        "fires": "The same paper reports experiments with Douglas fir, PVC and rigid foam: burning with flames, most of the smoke’s mass was in particles of about 0.1 to 0.3 µm; smouldering, of 0.5 to 1.5 µm. In fire tests by the US institute NIST in homes, light alarms responded to smouldering fires 30 minutes earlier on average than ion alarms; with flames the ion alarms were somewhat faster."
+      },
+      "computed": {
+        "closed": "No motion is computed: for every density of the smoke the page works out current and light anew. How fast the smoke grows denser is our choice.",
+        "mie": "If a droplet is about as large as the wavelength, waves from all its parts overlap. Gustav Mie wrote this as a sum for a ball; the page adds terms until further ones no longer matter. Large droplets scatter mostly forwards. That is why the eye looks towards the beam at a slant, 21° off its direction, as in one of the alarms of 1980.",
+        "chosen": "Three things are chosen. First, η. Second, the smoke at which the light alarm sounds: droplets of 0.3 µm that weaken a beam of light by 6.5 % over a metre. The weakening is the source’s yardstick, 2 % a foot; the size is ours. Third, the current falls by 23 % before the alarm; that you can change. So both are equally fast at 0.30 µm, about where the source too found both kinds equally strong. At 5 % it would be at 0.41 µm, at 50 % at 0.25 µm.",
+        "left_out": "Left out are: smoke of particles of different sizes; flakes of soot that swallow light instead of scattering it; particles that collide and grow; the smoke’s way into the housing; and the second, smoke-free chamber with which some ion alarms make up for the weather."
+      },
+      "sweet": {
+        "trick": "Both alarms wait for particles, not for heat. In one, current is suddenly missing because ions stick to the droplets. In the other there is suddenly light where there should be none. But they do not see the same smoke equally well: divide a droplet of 1 µm into 125 small ones, and in the model these together catch 25 times as many ions and throw 79 times less light into the eye.",
+        "which": "That is why in the model the ion alarm is the first to sound in fine smoke, the kind flames make: at 0.2 µm it needs 5.5 mg/m³, the light alarm 47. In coarse smoke from embers it is the other way round: at 1 µm the light alarm needs 0.6 mg/m³, the ion alarm 137.",
+        "swiss": "In Switzerland, says the Federal Office of Public Health, ion alarms were built into fire alarm systems until early 2000. Old ones count as radioactive waste. Only specialists of the company that installed the system, or companies it charges with it, may take them down and dispose of them.",
+        "to_shielding": "Why the alpha particles stay inside the alarm:"
+      },
+      "symbols": {
+        "N": "droplets per cubic centimetre",
+        "m": "mass of the smoke in the air",
+        "rho": "density of the droplets, 0.99 g/cm³",
+        "D": "diameter of the droplets",
+        "q": "pairs of ions made per cubic centimetre and second",
+        "alpha": "how easily two ions cancel each other",
+        "n": "ions of one kind per cubic centimetre",
+        "C": "how easily an ion sticks to a droplet, 0.3 cm²/s",
+        "eta": "the chamber’s constant, here 50 per cm²",
+        "I": "current in smoke",
+        "I0": "current in clean air",
+        "S": "light that reaches the eye",
+        "lambda": "wavelength of the beam, 0.94 µm",
+        "S12": "scattering amplitudes for the light’s two directions of vibration",
+        "ab": "shares of the single spherical waves, from size and refractive index",
+        "pitau": "how each spherical wave depends on the angle",
+        "order": "number of the spherical wave, 1, 2, 3 …"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smokealarm": {
+          "current": {
+            "title": "The current after Hosemann: 38.2 % less",
+            "setting": "0.2 µm, 10.37 mg/m³: number times diameter is as large as the chamber’s constant η.",
+            "reads": "Mulholland and Liu print Hosemann’s formula for the loss of current, with N·D and η.",
+            "why": "Checks the page’s current. By hand: ½ + 1 − √(¼ + 1) = 0.382."
+          },
+          "size": {
+            "title": "The current and the size: about proportional",
+            "setting": "1.3 µm, 11.4 mg/m³, which is 10,000 droplets per cm³. Compared with as many of 0.05 µm.",
+            "reads": "Measured on two ion alarms: the signal grows with the power 1.1 and 0.81 of the diameter, within ±20 % of Hosemann’s 1.",
+            "why": "Checks the model against a measurement. The mean of the two is 0.955, the page gives 0.998; the source’s 20 % are allowed."
+          },
+          "sample": {
+            "title": "Light scattered by a ball: Bohren and Huffman’s example",
+            "setting": "A ball of refractive index 1.55 whose girth is 5.213 wavelengths, at 18°. What is set up is a droplet of similar size, 1.3 µm.",
+            "reads": "The manual of the program miepython reprints the example of Bohren and Huffman’s textbook: 0.35688492 of the light straight ahead.",
+            "why": "Checks Mie’s sum to seven places with another’s program."
+          },
+          "blind": {
+            "title": "Droplets the light alarm does not see",
+            "setting": "0.1 µm, 1.56 mg/m³, which is 3 million droplets per cm³.",
+            "reads": "The light alarms in the experiment did not respond to droplets of 0.1 µm and less at up to 3 million per cm³.",
+            "why": "Checks that the light alarm is almost blind here: it gets 0.4 % of the light it needs to sound; up to 1 % counts as nothing."
+          },
+          "sixth": {
+            "title": "Half the size, eight times the smoke",
+            "setting": "0.1 µm, 433 mg/m³: here the light alarm just sounds. Compared with 0.05 µm.",
+            "reads": "Rayleigh’s formula: the scattered light grows with the sixth power of the diameter as long as that is below a tenth of the wavelength.",
+            "why": "Checks the light alarm in fine smoke: 8.33 against 8. At 0.1 µm the rule no longer quite holds; 5 % are allowed.",
+            "step": "Droplets half as large scatter 2⁶ = 64 times less each, and at the same mass there are 2³ = 8 times as many. For the same light it takes 64/8 = 8 times the mass."
+          },
+          "foot": {
+            "title": "The alarm’s yardstick: 2 % a foot",
+            "setting": "0.3 µm, 12.3 mg/m³: the smoke at which the light alarm sounds.",
+            "reads": "Mulholland and Liu: the alarm corresponds to smoke of an optical density of 0.029 per metre, which is 2 % weakening per foot.",
+            "why": "Checks the number of droplets and their shadow. Computed exactly it is 2.01 %; the source rounds."
+          }
+        }
+      },
+      "symbols": {
+        "smokealarm_N": "droplets per cubic centimetre",
+        "smokealarm_D": "diameter of the droplets",
+        "smokealarm_I": "current in smoke",
+        "smokealarm_I0": "current in clean air",
+        "smokealarm_eta": "the chamber’s constant",
+        "smokealarm_R": "the alarm’s signal divided by the number of droplets",
+        "smokealarm_k": "measured powers of the two ion alarms",
+        "smokealarm_S11": "light scattered to one angle",
+        "smokealarm_n": "refractive index of the ball",
+        "smokealarm_lambda": "wavelength of the light",
+        "smokealarm_S": "light that reaches the eye",
+        "smokealarm_SA": "light at which the alarm sounds",
+        "smokealarm_m": "mass of the smoke in the air",
+        "smokealarm_L": "one foot"
+      }
+    }
+  }
+}

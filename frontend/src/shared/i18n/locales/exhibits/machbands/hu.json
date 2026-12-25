@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "machbands": {
+      "at": {
+        "picture": "Balra egyenletes sötétszürke, jobbra egyenletes világosszürke, közöttük átmenet. Ahol kezdődik, ott többnyire sötét vonal látszik, ahol véget ér, ott világos. Egyik sincs odarajzolva.",
+        "try": "Vigye végig rajta a mérőpontot: az átmenettől balra és jobbra a fény mindenütt ugyanakkora. Takarja le az átmenetet, vagy szűkítse, amíg csak egy éles határ marad. Itt az Ön szeme mér; az oldal semmit sem tárol és nem küld el.",
+        "history": "Ernst Mach fizikus 1865-ben írta le a csíkokat. Azt sejtette, hogy a retina szomszédos sejtjei gátolják egymást. 1956-ban Hartline, Wagner és Ratliff ilyen gátlást mért a tőrfarkú rák szemében: a szomszédra eső fény gyengíti a szem egy-egy részszemének válaszát, annál jobban, minél közelebb van a szomszéd."
+      },
+      "view": "Balra sötét-, jobbra világosszürke, közöttük átmenet; alatta a fény görbéje a mérőponttal",
+      "view_covered": "Szürke lap takarja az átmenetet, két egyenletes felület marad; alatta a fény görbéje",
+      "chart": {
+        "subtraction": "egy kivonás",
+        "evened": "kilenc szűrő",
+        "band": "a világos vonal magassága, a különbség %-a",
+        "ramp": "az átmenet szélessége, a kép %-a",
+        "caption": "Milyen magasra rajzolja a két számítás a világos vonalat a kezdőértékekkel. A bal szélen az éles határ áll."
+      },
+      "play": {
+        "title": "A szem a mérőműszer ellen",
+        "hint": "Először csak nézze. Azután takarja le az átmenetet, alakítsa éles határrá, és kapcsolja be a számításokat.",
+        "cover": "Letakar",
+        "uncover": "Kitakar",
+        "harden": "Éles határ",
+        "soften": "Átmenet",
+        "curve": "Görbe a kép alatt",
+        "curve_light": "csak a fény",
+        "curve_subtraction": "egy kivonás",
+        "curve_evened": "kilenc szűrő",
+        "caption_light": "Fent a kép, alatta a fény a kép mentén, a fehér százalékában. A görbének nincs csúcsa: balra és jobbra lapos.",
+        "caption_subtraction": "Színesen az, ami egy helyből marad, ha a körülötte lévő fény egy részét levonjuk. Az átmenet végein a görbe túllendül, amíg levonunk valamit.",
+        "caption_evened": "Színesen kilenc különböző szélességű, egymáshoz igazított szűrő válasza. Az átmenet végein csúcsok állnak, az éles határnál szinte semmi.",
+        "ramp": "Az átmenet szélessége",
+        "ramp_hint": "A kép szélességének százalékában. A 0 éles határ.",
+        "meter": "A mérőpont helye",
+        "meter_hint": "Balról jobbra, a kép szélességének százalékában. A kép fényét méri, a lap alatt is.",
+        "share": "Levont rész",
+        "share_hint": "A környező átlagos fény mekkora részét vonjuk le. A 30 %-os kezdőérték feltevés, nem mérés.",
+        "reach": "A kivonás hatótávolsága",
+        "reach_hint": "Meddig átlagolunk körben: egy haranggörbe szórása, a kép szélességének százalékában. A 3 %-os kezdőérték is feltevés.",
+        "light_tile": "Fény a mérőpontnál",
+        "level": "szürkeérték: {{n}} a 255-ből",
+        "subtraction_tile": "Világos vonal, egy kivonás",
+        "evened_tile": "Világos vonal, kilenc szűrő",
+        "reads": "a világos és a sötét különbségének %-ában; a mérőpontnál a számítás {{v}} %-ot ad",
+        "status": {
+          "covered": "Az átmenet le van takarva. Két egyenletes felület marad: balra a fehér fényének 10 %-a, jobbra 70 %-a.",
+          "edge": "Éles határ: a kísérletekben itt nem láttak ilyen vonalakat.",
+          "edge_subtraction": "Az egyszerű kivonás éppen itt várja a legerősebbeket, a kilenc szűrő szinte semmit.",
+          "edge_nothing": "Semmit sem vonunk le, így a kivonás sehol sem vár vonalat, a kilenc szűrő itt szinte semmit.",
+          "narrow": "Keskeny átmenet: a vonalak is elkeskenyednek. Az éles határnál a kísérletek szerint eltűnnek.",
+          "ramp": "Lát egy sötét vonalat az átmenet alsó végén és egy világosat a felsőn? Egyik sincs a képen."
+        }
+      },
+      "model": {
+        "intro": "A szem nem fénymérő. Már a retinában is különbségekre válaszolnak a sejtek: a saját helyükre eső fény ingerli, a mellettük lévő gátolja őket. Az oldal ezt kétféleképpen számolja végig, a kép egyetlen vonala mentén.",
+        "reading": "Az egyszerű kivonás: a hely fénye, mínusz a környező átlagos fény egy része. A nevező gondoskodik arról, hogy egy egyenletes felület a saját fényét adja. Az átmenet felső vége körül az egyik oldal még sötétebb, ezért kevesebbet vonunk le, és a hely világosabbnak hat. Az alsó végen fordítva van.",
+        "overshoot": "Ennyivel lendül túl a görbe, a világos és a sötét különbségének részeként: I az éles határnál, II egy olyan átmenet végén, amely legalább háromszor olyan széles, mint a hatótávolság. A kezdőértékekkel ez 21,4 % és 2,6 %.",
+        "fails": "Így a vonalak a megfelelő helyre kerülnek. Csakhogy az éles határnál kellene a legerősebbnek lenniük, és a kísérletekben éppen ott nem láttak egyet sem. Az egyszerű kivonás tehát önmagában nem elég. Frederick Kingdom 2014-ben olyan számítást javasolt, amely mindkettőt eltalálja.",
+        "filter": "Kilenc szűrőt vesz, mindegyik kétszer olyan széles, mint az előző. Mindegyik főleg ott válaszol, ahol a fény meredeksége változik: a felső végen világossal, az alsón sötéttel. Ez egy szűrő válasza egy 1-gyel emelkedő képre. Éles határnál mind a kilenc egyforma erősen válaszol, átmenetnél a keskenyek gyengébben, mint a szélesek.",
+        "evening": "Ezután egymáshoz igazítja a szűrőket: amelyik erősen válaszol, azt jobban tompítja. Átmenetnél a keskeny szűrők így jobban járnak, és a végek kiemelkednek. Éles határnál mind egyforma erős, tehát semmi sem tolódik el.",
+        "result": "Ebben a modellben a kezdőértékek átmeneténél 5,9 %-os vonal áll, az éles határnál 1,3 % marad. Ez a maradék széles, lapos süllyedés, nem vonal. Kingdom szerint éles határnál valóban látszik egy gyenge, széles világosodás és sötétedés, amely nem tartozik Mach vonalai közé. A modellben azért keletkezik, mert még szélesebb szűrők hiányoznak.",
+        "others": "Ezzel a kérdés nem dőlt el. Más modellek szerint az agy határokra és vonásokra bontja a képet, megint mások a megszokással magyarázzák a vonalakat, mert az ívelt felületeken gyakran valóban vannak ilyen fények. Kingdom maga írja, hogy a számítását még új méréseken kell próbára tenni. Az egyenletes szürkékből álló lépcső pedig, amelyet gyakran összetévesztenek Mach csíkjaival, más érzékcsalódás: 23 emberből 14 látta egyenetlennek a fokait, ellentétes irányú színátmenet előtt pedig már senki, pedig a lépcső ugyanaz maradt.",
+        "hermann_link": "A kivonás ott is csak félig segít:",
+        "samegrey_link": "Ugyanez az összevetés a környezettel, egész felületekre:"
+      },
+      "symbols": {
+        "R": "amit a sejt jelez, fényként",
+        "L": "a hely fénye, a fehér része",
+        "w": "a levont rész, 0 és 0,5 között",
+        "M": "a környező átlagos fény, haranggörbével súlyozva",
+        "B": "a világos vonal magassága, a világos és a sötét különbségének része",
+        "s": "a kivonás hatótávolsága, szórás",
+        "widths": "képszélesség",
+        "W": "az átmenet szélessége",
+        "A": "a szűrő válasza",
+        "sigma": "a szűrő szélessége, 0,007 és 1,79 között",
+        "uv": "távolság az átmenet felső és alsó végétől",
+        "g": "a szűrő erősítése",
+        "a": "a legerősebb válasza erre a képre",
+        "mean": "a kilenc legerősebb válasz átlaga",
+        "k": "az igazítás erőssége, 0,5",
+        "L0": "a sötét felület fénye és a különbség a világosig",
+        "x": "hely, az átmenet közepétől",
+        "J": "egy nullánál kezdődő emelkedés átlaga",
+        "phi": "haranggörbe és a tőle balra eső terület"
+      },
+      "computed": {
+        "system": "Itt semmi sem mozog, ezért nincs időbeli egyenlet. Az átmenetben a fény egyenes vonalban nő; a képernyő ehhez az sRGB-görbe szerinti szürkeértékeket kapja, balra 89-et, jobbra 218-at.",
+        "mean": "Egyenes átmenetnél a környező átlagnak zárt képlete van, amelyet itt vezettünk le. Az éles határnál a haranggörbe alatti terület marad belőle.",
+        "nine": "A kilenc szűrőhöz sem kell a képen végigösszegezni. Csak a legerősebb válaszukat keresi a gép ismételt felezéssel. Kingdom adatai nem egészen illenek össze: kilenc szűrő 0,007 és 0,43 képszélesség között nem duplázódhat minden lépésben. Az oldal a számot és a duplázást tartja meg, a legszélesebb így 1,79. Legerősebb válasznak a csúcsértéket veszi. Egy vonal magassága itt az átmenet végétől számított legmagasabb érték, mínusz az érték a kép egytizedével távolabb.",
+        "left_out": "Kimaradt: a szem életlensége, a képernyő távolsága, a kép második iránya, és hogy a szem válasza nem a fénnyel arányosan nő. A képernyő legfeljebb 129 fokozatban rajzolja az átmenetet; ha széles, finom fokozatok látszhatnak. Az egyforma számok csak olyan képernyőn jelentenek egyforma fényt, amely mindenütt egyformán világos."
+      },
+      "sweet": {
+        "trick": "A trükk: a szem főleg azt jelzi, hol változik valami. Egyenletes felületen egy hely olyan, mint a szomszédja, az átmenet végén már nem. Ott megtörik a fény görbéje, és a szem a törésből vonalat csinál. Így a körvonalak akkor is kiemelkednek, ha a különbség gyenge.",
+        "edge": "Törés kell hozzá, ugrás nem jó: az éles határnál a vonalak eltűnnek. Ezen válik el a két számítás. Az egyszerű kivonásnál a vonal egyre nő, ahogy az átmenet szűkül. A kilenc szűrőnél a képszélesség 14 %-ánál a legmagasabb, azután csökken."
+      }
+    },
+    "checks": {
+      "cases": {
+        "machbands": {
+          "grey": {
+            "title": "70 % fény: 218-as szürkeérték",
+            "setting": "Kezdőértékek.",
+            "reads": "A fehér fényének 70 %-ához az sRGB-görbe 217,8-et ad.",
+            "why": "Azt ellenőrzi, hogy a világos felületnek a képernyőn valóban annyi a fénye, amennyit a görbe mutat. A szürkeértékek egész számok."
+          },
+          "two_spreads": {
+            "title": "Két hatótávolságnyi átmenet: 8,4 %",
+            "setting": "Átmenet 5 %, hatótávolság 2,5 %, levont rész 30 %.",
+            "reads": "Két szóráson belül egy haranggörbe 95,45 %-a van; a magassága ismert.",
+            "why": "Az egyszerű kivonást ellenőrzi egy átmenet felső végén a haranggörbe ismert értékeivel.",
+            "step": "Két szóráson túl van az egész sötét felület, (1 − 0,9545)/2. Maga az emelkedés ehhez (φ(0) − φ(2))/2-t ad. A környezetből összesen a különbség 19,5 %-a hiányzik; 0,3/0,7-tel szorozva 8,4 %."
+          },
+          "hard": {
+            "title": "Éles határ, a fele levonva: 50 %",
+            "setting": "Éles határ, levont rész 50 %, hatótávolság 2 %.",
+            "reads": "Kingdom szerint egyetlen szűrő az éles határoknál jósolja a legerősebb sávokat, ahol egy sem jelenik meg.",
+            "why": "Azt a jóslatot ellenőrzi, amelyen az egyszerű kivonás megbukik.",
+            "step": "Közvetlenül a határ mellett a környezet fele sötét. Hiányzik tehát a különbség fele; w/(1 − w) = 1-gyel szorozva 50 %."
+          },
+          "filter": {
+            "title": "Egy szűrő az átmenetnél: 0,28",
+            "setting": "Kezdőértékek; a negyedik szűrő, a képszélesség 5,6 %-a, az átmenet felső végén.",
+            "reads": "Kingdom 1. egyenlete adja meg a szűrő alakját.",
+            "why": "Az oldal zárt képletét ellenőrzi a kép fölötti összeggel.",
+            "step": "Az 1. egyenlet szűrőjét 40 000 csíkban az átmenetre fektetjük, és megszorozzuk az ottani fénnyel; az összeg a válasz."
+          },
+          "alike": {
+            "title": "Éles határ: az igazítás nem változtat",
+            "setting": "Éles határ, egyébként kezdőértékek.",
+            "reads": "Éles határra minden szűrő egyforma erősen válaszol, ezért az igazítás semmit sem tol el közöttük.",
+            "why": "Azt ellenőrzi, miért nem rajzol a kilenc szűrő vonalat az éles határnál: a legkeskenyebb és a legszélesebb ugyanakkora erősítést kap."
+          }
+        }
+      },
+      "symbols": {
+        "machbands_n": "szürkeérték, 0 és 255 között",
+        "machbands_B": "a világos vonal magassága, a különbség része",
+        "machbands_w": "a levont rész",
+        "machbands_phi": "a haranggörbe magassága",
+        "machbands_A": "a szűrő válasza",
+        "machbands_F": "szűrő Kingdom 1. egyenlete szerint",
+        "machbands_S": "0-ról 1-re emelkedő kép",
+        "machbands_y": "hely a szűrőn belül",
+        "machbands_g": "a legkeskenyebb és a legszélesebb szűrő erősítése"
+      }
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "coffeespill": {
+      "at": {
+        "corridor": "Lleva usted una taza llena de café por el pasillo, con toda calma. A los pocos pasos se derrama igualmente. ¿Qué ha hecho mal?",
+        "page": "Aquí lleva una taza en un modelo, mostrado tan despacio que se ve la ola. Cambie el paso, la taza y la mano y vea cuándo llega el café al borde."
+      },
+      "view_scene": "La taza en corte, va y viene, y el café está más alto en una pared",
+      "view_wave": "Altura del café en la pared delantera según el tiempo, con el borde",
+      "view_pace": "Altura de la ola según los pasos por segundo, con y sin el segundo ritmo de la mano, con el borde",
+      "view_trick": "Tres líneas a lo largo de tres pasos: el ritmo de los pasos, el segundo ritmo, el doble de rápido, y el café, que casi oscila con este",
+      "play": {
+        "title": "Lleve la taza",
+        "hint": "Cada botón cambia una sola cosa del comienzo: una taza estrecha, un bol ancho, espuma encima o una mano sin segundo ritmo. «Taza» vuelve al comienzo.",
+        "set_mug": "Taza",
+        "set_narrow": "Taza estrecha",
+        "set_bowl": "Bol ancho",
+        "set_foam": "Con espuma",
+        "set_smooth": "Sin segundo ritmo",
+        "caption": "En el dibujo la taza va y viene tanto como en el modelo, medido con el centímetro de abajo a la izquierda. A trazos: el café en reposo. A la derecha: lo que falta hasta el borde.",
+        "pace_label": "{{f}} pasos por segundo",
+        "step_label": "Paso {{step}}",
+        "way_label": "Se camina hacia aquí →",
+        "pace": "Pasos por segundo",
+        "pace_hint": "La marca indica el paso con el que el segundo ritmo es justo el del café.",
+        "across": "Anchura de la taza",
+        "across_hint": "Por dentro, de pared a pared. Todos los recipientes tienen aquí 9,5 cm de alto.",
+        "depth": "Profundidad del café",
+        "depth_hint": "Menos café apenas cambia el ritmo, pero el borde queda más alto.",
+        "sway": "Recorrido con los pasos",
+        "sway_hint": "Cuánto va la taza hacia delante y hacia atrás con cada paso. Supuesto, no medido.",
+        "second": "Recorrido en el segundo ritmo",
+        "second_hint": "Cuánto se mueve además en el ritmo el doble de rápido. Supuesto, no medido.",
+        "dying": "Rapidez con que se apaga la ola",
+        "dying_hint": "Grande significa que la ola se calma pronto. Las marcas: 0,67 medido en una taza de café, 2,93 en un recipiente plano bajo 1 cm de espuma.",
+        "status": {
+          "spills": "En el paso {{step}}, a los {{s}} s, el café pasa el borde.",
+          "second": "Lo hace sobre todo el segundo ritmo de la mano: {{beat}} veces por segundo, y el café oscila por sí solo {{own}} veces.",
+          "steps": "Lo hacen sobre todo los propios pasos: {{beat}} por segundo, y el café oscila por sí solo {{own}} veces.",
+          "start": "Solo lo causa el arranque repentino: después la ola se quedaría en {{most}} mm, por debajo del borde.",
+          "dry": "En 30 s no se derrama nada. Una vez estable, la ola mide {{most}} mm, y el borde está {{rim}} mm por encima del café en reposo.",
+          "late": "En 30 s no se derrama nada, pero la ola aún crece hasta {{most}} mm, y el borde está {{rim}} mm por encima del café en reposo."
+        },
+        "own": "Ritmo propio del café",
+        "beat": "Segundo ritmo de la mano",
+        "swings": "Oscilaciones del café por paso",
+        "worst": "Peor paso",
+        "wave_steps": "Ola de los pasos",
+        "wave_second": "Ola del segundo ritmo",
+        "most": "Ola ya estable",
+        "rim": "Hasta el borde"
+      },
+      "chart": {
+        "axis_front": "Altura en la pared delantera, mm",
+        "axis_time": "Tiempo, s",
+        "axis_most": "Ola ya estable, mm",
+        "axis_pace": "Pasos por segundo",
+        "rim": "Borde",
+        "both": "Mano con ambos ritmos",
+        "alone": "Solo con los pasos",
+        "caption_wave": "Desde el primer paso. Cuando el café está bajo delante, está alto detrás; por eso la curva tiene un borde arriba y otro abajo.",
+        "caption_pace": "El punto es usted. Lo que sería más alto que el dibujo corre por su borde superior."
+      },
+      "trick": {
+        "steps": "Pasos: {{n}} oscilación por paso",
+        "second": "Segundo ritmo de la mano: {{n}} por paso",
+        "coffee": "El café por sí solo: {{n}} por paso",
+        "step": "Paso {{step}}",
+        "caption": "Las tres dibujadas con la misma altura: aquí solo importa el ritmo."
+      },
+      "sweet": {
+        "trick": "El truco está en el ritmo, no en la fuerza. El café oscila por sí solo en la taza, casi dos veces por paso. La mano no solo acompaña los pasos: también tiembla un poco, el doble de rápido. Ese pequeño temblor empuja al café siempre en el momento justo, y la ola crece.",
+        "numbers": "En el modelo la taza va y viene 5 mm con los pasos, y eso da una ola de solo 2,7 mm. En el segundo ritmo son apenas 0,7 mm, y dan 15 mm. Ambos recorridos son supuestos. Juntos pasan el borde en el quinto paso.",
+        "ways": "Ayuda todo lo que no acierta el ritmo o frena la ola. Con 1,4 pasos por segundo la ola del modelo mide 4 mm, con 2,0 pasos 8 mm. En una taza estrecha son 3 mm, bajo la espuma 6 mm. En cambio, al bol ancho le aciertan los propios pasos: en él el café oscila una vez por paso."
+      },
+      "model": {
+        "intro": "Si se empuja una taza, el café sube en una pared y baja en la otra, y luego al revés. Cuántas veces por segundo lo decide la taza, no el empujón.",
+        "own": "Cuanto más ancha la taza, más despacio oscila el café. La profundidad solo cuenta si hay poco café: si no, la tangente hiperbólica (tanh) es casi 1.",
+        "own_numbers": "En una taza de 8,2 cm de ancho resultan 3,3 oscilaciones por segundo, tanto con 8 cm como con 6 cm de café. Con 5 cm de ancho son 4,3; en un bol de 25 cm, solo 1,7.",
+        "push_intro": "¿Y cómo se mueve la taza? En 2016 J. Han fijó un teléfono a una taza como aparato de medida y caminó con ella. En la dirección de la marcha halló no solo el ritmo de los pasos, sino también sus múltiplos. El segundo, el doble de rápido, coincidía con el ritmo del café.",
+        "push": "Por eso el recorrido de la taza tiene en el modelo dos partes: una al ritmo de los pasos y otra el doble de rápida.",
+        "push_assumed": "Cuántos milímetros son, Han no lo dice. 5 mm y 0,7 mm son suposiciones de esta página; puede cambiar ambas.",
+        "wave": "Cada ritmo mantiene su propia ola. Abajo está lo lejos que queda del ritmo del café. Si lo acierta, ahí solo queda el amortiguamiento, y la ola se hace alta.",
+        "wave_numbers": "Con 1,7 pasos por segundo la ola del segundo ritmo es 21 veces más alta que su recorrido. Los dos ritmos juntos llegan a 17 mm, y hasta el borde hay 15 mm.",
+        "out": "En rigor, el modelo solo vale para olas pequeñas; una que se derrama ya es grande. Tampoco incluye que el café puede girar en círculo, que se camina de forma irregular y que la mano inclina la taza. El número del paso es, pues, un ejemplo, no una predicción.",
+        "to_resonance": "Una mesa que empuja una varilla al ritmo justo:",
+        "to_footbridge": "Pasos que hacen oscilar un puente:"
+      },
+      "computed": {
+        "equation": "La altura a del café en la pared oscila como un peso en un muelle. La impulsa la aceleración de la taza.",
+        "solved": "La ecuación se resuelve en forma cerrada, partiendo del reposo: a las dos olas estables se suma una libre que se apaga. Luego la página busca, durante 30 s, el primer momento en que la ola llega al borde delante o detrás. Solo se cuenta la forma más lenta de la ola; con un empuje lento lleva el 84 % de la inclinación.",
+        "sources": "Las fórmulas están en F. Dodge, que escribió sobre el líquido que se agita en los depósitos para vuelos espaciales, y en M. Reclari y otros, que movieron recipientes en círculo. El amortiguamiento de 0,67 lo midió Han en una taza de café; 2,93, en un recipiente plano bajo 1 cm de espuma. Con la taza agarrada desde arriba, y al caminar hacia atrás, halló más débiles los ritmos rápidos.",
+        "differs": "No todo concuerda. En 2012 H. Mayer y R. Krechetnikov vieron la causa en el ritmo de los propios pasos; Han, en el segundo. Para una taza de 8,2 cm de ancho Han da 3,95 Hz; su fórmula da 3,3 Hz, y 3,95 Hz solo con 5,9 cm. En la vida diaria se dan unos dos pasos por segundo: entonces, en el modelo, la más afectada es una taza de 5,7 cm de ancho."
+      },
+      "symbols": {
+        "omega": "ritmo propio del café, 2π por las oscilaciones por segundo",
+        "g": "gravedad, 9,81 m/s²",
+        "k": "número fijo para recipientes redondos, 1,841",
+        "R": "mitad de la anchura de la taza",
+        "h": "profundidad del café",
+        "x": "recorrido de la taza en la dirección de la marcha",
+        "X1": "recorrido al ritmo de los pasos",
+        "X2": "recorrido en el segundo ritmo",
+        "Omega": "ritmo de los pasos, 2π por los pasos por segundo",
+        "t": "tiempo",
+        "f": "pasos por segundo",
+        "A": "altura de la ola en la pared, ya estable",
+        "Gamma": "con qué fuerza el recorrido de la taza empuja la ola; 1,54 con café profundo",
+        "X": "recorrido de la taza en este ritmo, X₁ o X₂",
+        "Omegan": "este ritmo, Ω o 2Ω",
+        "gamma": "amortiguamiento: rapidez con que se apaga una ola",
+        "a": "altura del café en la pared sobre el reposo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "coffeespill": {
+          "mug": {
+            "title": "Café en la taza: 3,34 Hz",
+            "setting": "Una taza de 8,2 cm de ancho con 8 cm de café.",
+            "reads": "El ritmo propio del café.",
+            "why": "Comprueba la fórmula para recipientes redondos tal como la escriben Reclari y otros."
+          },
+          "bowl": {
+            "title": "Café en un bol poco lleno: 1,69 Hz",
+            "setting": "Un bol de 20 cm de ancho con 4 cm de café.",
+            "reads": "El ritmo propio del café.",
+            "why": "Comprueba el mismo ritmo allí donde cuenta la profundidad, con la fórmula de Dodge."
+          },
+          "steps": {
+            "title": "Ola de los pasos: 2,69 mm",
+            "setting": "La taza del comienzo a 1,7 pasos por segundo.",
+            "reads": "La ola ya estable debida solo a los pasos.",
+            "why": "Comprueba la ola lejos del ritmo propio.",
+            "step": "Reclari da la ola sin amortiguamiento, para un recipiente movido en círculo; con un vaivén, la altura en la pared es la misma. El amortiguamiento se añade como describe Dodge. A mano, sin él: 1,54 · 5 · 114/(440 − 114) = 2,7 mm."
+          },
+          "fits": {
+            "title": "Segundo ritmo acertado: 16,9 mm",
+            "setting": "La taza del comienzo a 1,669 pasos por segundo: el segundo ritmo es justo el del café.",
+            "reads": "La ola ya estable del segundo ritmo.",
+            "why": "Comprueba el punto más alto, donde solo el amortiguamiento limita la ola.",
+            "step": "En el ritmo propio desaparece la diferencia entre los ritmos. A mano: 1,54 · 0,7 · 21/(2 · 0,67) = 16,9 mm."
+          },
+          "moment": {
+            "title": "Un segundo tras el primer paso: 5,67 mm",
+            "setting": "La taza del comienzo, 1 s después de arrancar.",
+            "reads": "La altura del café en la pared delantera.",
+            "why": "Comprueba el crecimiento desde el reposo, no solo la ola ya formada.",
+            "step": "Cada empujón anterior inició una ola que sigue oscilando libre y se apaga. Todas sumadas, en 4000 partes, dan la altura."
+          }
+        }
+      },
+      "symbols": {
+        "coffeespill_omega": "ritmo propio del café, 2π por f₀",
+        "coffeespill_f0": "oscilaciones del café por segundo",
+        "coffeespill_g": "gravedad, 9,81 m/s²",
+        "coffeespill_k": "número fijo para recipientes redondos, 1,841",
+        "coffeespill_R": "mitad de la anchura del recipiente",
+        "coffeespill_h": "profundidad del café",
+        "coffeespill_Gamma": "con qué fuerza el recorrido de la taza empuja la ola, 1,54",
+        "coffeespill_gamma": "amortiguamiento, 0,67 por segundo",
+        "coffeespill_A": "altura de la ola, ya estable",
+        "coffeespill_Omega": "ritmo de los pasos, 2π · 1,7 por segundo",
+        "coffeespill_X1": "recorrido al ritmo de los pasos, 5 mm",
+        "coffeespill_X2": "recorrido en el segundo ritmo, 0,7 mm",
+        "coffeespill_a": "altura del café en la pared delantera",
+        "coffeespill_x": "recorrido de la taza",
+        "coffeespill_t": "tiempo desde el primer paso, 1 s",
+        "coffeespill_s": "momento de un empujón anterior",
+        "coffeespill_omega1": "ritmo de la ola libre que se apaga"
+      }
+    }
+  }
+}

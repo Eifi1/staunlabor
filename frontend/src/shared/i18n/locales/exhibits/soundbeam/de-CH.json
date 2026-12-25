@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "soundbeam": {
+      "at": {
+        "row": "Acht Lautsprecher stehen in einer Reihe und spielen denselben Ton. Keiner dreht sich. Trotzdem kann die Reihe den Ton dorthin schicken, wo Sie sitzen, und daneben wird es leise.",
+        "delay": "Dazu beginnt jeder ein klein wenig später als sein Nachbar, um Bruchteile einer Tausendstelsekunde. Suchen Sie die Verspätung, bei der es an Ihrem Platz laut wird."
+      },
+      "view_waves": "Von oben: die Reihe der Lautsprecher, davor die Wellen ihres Tons und Ihr Platz",
+      "view_directions": "Kurve: wie viel Schall in jede Richtung geht, von 90 Grad links bis 90 Grad rechts",
+      "view_arrows": "Acht Pfeile aneinandergelegt, für drei Richtungen: gerade, gebogen, zum Ring geschlossen",
+      "play": {
+        "title": "Zielen Sie auf den Platz",
+        "hint": "Verschieben Sie die Verspätung, bis der Strahl den Kopf trifft. Ein Tipp ins Bild setzt Sie um.",
+        "take_aim": "Zielen",
+        "together": "Alle zugleich",
+        "delay": "Verspätung je Lautsprecher",
+        "delay_hint": "Plus: Jeder beginnt später als sein Nachbar links. Minus: früher.",
+        "seat": "Ihr Platz",
+        "seat_hint": "0° ist geradeaus vor der Reihe, plus ist rechts.",
+        "tone": "Ton",
+        "tone_hint": "Eine Welle ist {{cm}} cm lang.",
+        "spacing": "Abstand der Lautsprecher",
+        "speakers": "Anzahl Lautsprecher",
+        "sound_hint": "Derselbe Ton, so laut, wie er an Ihrem Platz ankommt. Wo es still ist, hören Sie nichts.",
+        "caption": "Von oben, 6 m breit. Hell: Wellenberge, dunkel: Täler, einfarbig: still. Gestrichelt: wo alle im Takt sind. Eine Schwingung dauert hier eine Sekunde. Dass Schall mit der Entfernung leiser wird, zeigt das Bild nicht. Die Zahlen gelten für weit weg.",
+        "chart_caption": "Wie viel weit weg in jeder Richtung ankommt, in Dezibel unter dem vollen Pegel. Dreiecke: alle im Takt. Punkt: Ihr Platz. Was mehr als 40 dB darunter liegt, zeichnet die Kurve am unteren Rand.",
+        "still": "still",
+        "aim": "Die Verspätung zielt auf",
+        "width": "Strahl, von still bis still",
+        "side": "Stärkster Nebenstrahl",
+        "gain": "Am Platz, gegen einen allein",
+        "phase": "Versatz je Nachbar",
+        "last": "Der letzte beginnt nach",
+        "status": {
+          "ahead": "Geradeaus treffen sich alle Wellen im Takt.",
+          "right": "{{deg}}° nach rechts treffen sich alle Wellen im Takt.",
+          "left": "{{deg}}° nach links treffen sich alle Wellen im Takt.",
+          "many": "In {{n}} Richtungen treffen sich alle Wellen im Takt.",
+          "none": "In keiner Richtung treffen sich alle Wellen im Takt.",
+          "wide": "Ganz still ist es nirgends vor der Reihe.",
+          "seat_still": "An Ihrem Platz heben sie sich auf.",
+          "seat_full": "An Ihrem Platz ist es so laut, wie es mit dieser Reihe geht.",
+          "seat_less": "An Ihrem Platz kommen {{db}} dB weniger an, als wenn alle im Takt wären."
+        }
+      },
+      "sweet": {
+        "answer": "Wer rechts vor der Reihe sitzt, hat von jedem Lautsprecher zum nächsten ein Stück weniger Weg. Beginnt der nähere genau um so viel später, wie der Schall für das Stück braucht, kommen alle Wellen im Takt an. Für 30° nach rechts sind es bei 17 cm Abstand 8.5 cm und 248 Millionstelsekunden.",
+        "caption": "Jeder Pfeil steht für die Welle eines Lautsprechers, 1000 Hz, 17 cm Abstand. Links die Richtung neben dem Strahl, rechts, was von acht übrig bleibt. Im Strahl zeigen alle Pfeile gleich. Daneben ist jeder gegen den letzten verdreht: Bei 7.2° bleibt die gestrichelte Strecke, 5.1. Bei 14.6° schliesst sich der Ring, und es ist still.",
+        "pitch": "Wohin der Strahl zeigt, hängt nicht von der Tonhöhe ab: Die Verspätung gleicht einen Weg aus. Wie breit er ist, schon. Geradeaus gezielt, ist es bei 1000 Hz nach 14.6° still, eine Oktave höher schon nach 7.2°. Ein Ton von 200 Hz ist zu tief für diese Reihe: Er geht fast ungebündelt weg, und 30° daneben fehlen nur 2 dB.",
+        "apart": "Hohe Töne bringen dafür einen zweiten Strahl. Zielt die Reihe mit 2000 Hz auf 30° rechts, geht ebenso viel nach 31° links, denn um eine ganze Schwingung versetzt passen die Wellen auch zusammen. Stehen die Lautsprecher weniger als eine halbe Wellenlänge auseinander, gibt es im Modell nie mehr als einen Strahl."
+      },
+      "model": {
+        "intro": "Gerechnet wird für einen Platz weit weg, viele Reihenlängen vor den Lautsprechern. Dort laufen die Wege von allen Lautsprechern nebeneinander her.",
+        "way": "Um so viel kürzer ist der Weg vom rechten Nachbarn, wenn Sie unter dem Winkel θ rechts von geradeaus sitzen.",
+        "aim": "Links der Weg, den der Schall während der Verspätung zurücklegt. Ist er gleich lang wie das Stück, das der Nachbar näher ist, kommen beide Wellen im Takt an. Die Tonhöhe kommt nicht vor. Ist er länger als der Abstand selbst, gibt es keine solche Richtung.",
+        "share": "q zählt, um wie viele Schwingungen jede Welle der ihres linken Nachbarn voraus ist. A ist, was von N gleich starken Wellen übrig bleibt: alles, wenn q ganz ist; nichts, wenn N·q ganz ist, q aber nicht. Dazwischen liegen schwächere Nebenstrahlen. Bei acht Lautsprechern hat der stärkste knapp ein Viertel des vollen Schalldrucks.",
+        "edges": "Auf beiden Seiten des Strahls liegt hier die erste stille Richtung. Je länger die Reihe und je kürzer die Welle, desto schmaler der Strahl. Wird der Sinus grösser als 1, gibt es auf dieser Seite keine.",
+        "second": "Auch um ganze Schwingungen versetzt sind die Wellen im Takt. Jede ganze Zahl m, die einen Sinus zwischen −1 und 1 ergibt, steht für einen gleich starken Strahl; m = 0 ist der gezielte.",
+        "low": "Tiefe Töne lassen sich so kaum lenken. Von Reihen unter etwa drei Metern berichtet eine Quelle, dass sie unterhalb von 100 Hz anfangen, rundum zu strahlen. Dazu passt das Modell: Zwölf Lautsprecher im Abstand von 25 cm haben erst ab 114 Hz überhaupt eine stille Richtung.",
+        "elsewhere": "Mit derselben Rechnung lenken Radargeräte ihren Strahl, ohne die Antenne zu drehen. Umgekehrt horcht eine Reihe von Mikrofonen in eine gewählte Richtung.",
+        "links": "Wellen, die sich verstärken oder auslöschen, gibt es auch hier:"
+      },
+      "computed": {
+        "closed": "Hier läuft keine Rechnung in der Zeit: Die Kurve wertet die Formel für A in jeder Richtung aus. Den stärksten Nebenstrahl sucht die Seite zwischen den ersten beiden stillen Richtungen, indem sie das Suchstück immer wieder um ein Drittel kürzt.",
+        "level": "Aus dem Anteil am vollen Schalldruck werden Dezibel. Ein halber Druck sind 6 dB weniger.",
+        "picture": "Für das Bild addiert die Seite an jedem Punkt die Wellen aller Lautsprecher, jede auf ihrem eigenen Weg. Der Bruch r/rₙ nimmt die Abnahme mit der Entfernung heraus, damit auch der Rand hell bleibt.",
+        "left_out": "Weggelassen ist, dass echte Lautsprecher hohe Töne schon selbst nach vorne bündeln. Hier strahlt jeder nach allen Seiten gleich, auch nach hinten. Ebenso fehlen Echos von Boden und Wänden, die in einem Raum die stillen Stellen füllen."
+      },
+      "symbols": {
+        "x": "Stück, um das der Nachbar näher ist",
+        "d": "Abstand der Lautsprecher",
+        "theta": "Richtung, von geradeaus nach rechts",
+        "theta0": "Richtung, in die gezielt wird",
+        "c": "Schallgeschwindigkeit, 343 m/s",
+        "tau": "Verspätung von Nachbar zu Nachbar",
+        "q": "Vorsprung von Nachbar zu Nachbar, in Schwingungen",
+        "f": "Frequenz des Tons",
+        "lambda": "Wellenlänge",
+        "A": "Anteil am vollen Schalldruck",
+        "N": "Anzahl Lautsprecher",
+        "m": "ganze Zahl",
+        "L": "Pegel, verglichen mit dem Strahl",
+        "p": "Schwingung an einem Punkt, 1 = alle im Takt",
+        "n": "Nummer des Lautsprechers",
+        "rn": "Weg vom Lautsprecher n",
+        "r": "Weg von der Mitte der Reihe",
+        "t": "Zeit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soundbeam": {
+          "radar": {
+            "title": "Ein Radar zielt auf 40°: 347.1° Versatz",
+            "setting": "Acht Lautsprecher, 15 cm Abstand, 3430 Hz, auf 40° gezielt.",
+            "reads": "Von Nachbar zu Nachbar wird der Ton um den Weg d·sin θ versetzt, in Winkelgraden einer Schwingung.",
+            "why": "Prüft die Verspätung an einem vorgerechneten Radarbeispiel. In Luft hat ein Ton von 3430 Hz dieselbe Wellenlänge, 10 cm."
+          },
+          "second": {
+            "title": "Dieselbe Reihe hat einen zweiten Strahl: −1.4°",
+            "setting": "Wie zuvor, der Platz fast geradeaus.",
+            "reads": "Eine ganze Schwingung weniger passt auch, und das liegt fast geradeaus.",
+            "why": "Prüft die weiteren Strahlen, wo die Elemente weiter als eine halbe Welle auseinander stehen.",
+            "step": "Nach der ersten Quelle passen die Wellen auch um ganze Schwingungen versetzt zusammen; die Zahlen stehen in der zweiten. Eine Schwingung weniger: sin θ = sin 40° − 10/15 = −0.024."
+          },
+          "direction": {
+            "title": "250 Millionstelsekunden: 30°",
+            "setting": "Abstand 17.15 cm, Verspätung 250 µs.",
+            "reads": "In der Verspätung kommt der Schall 8.575 cm weit, halb so weit wie der Abstand.",
+            "why": "Prüft die Richtung, die eine Verspätung ergibt.",
+            "step": "Die erste Quelle nennt den kürzeren Weg d·sin θ, die zweite die Schallgeschwindigkeit. Der Weg c·τ wird ihm gleichgesetzt: sin θ = 0.08575/0.1715 = 1/2."
+          },
+          "silence": {
+            "title": "Die erste stille Richtung: 14.5°",
+            "setting": "Alle zugleich, Abstand eine halbe Welle, 17.15 cm.",
+            "reads": "Der Sinus ist ein Viertel: die Wellenlänge, geteilt durch achtmal den Abstand.",
+            "why": "Prüft, wie breit der Strahl ist.",
+            "step": "Der Zähler der Formel wird zum ersten Mal null, wenn N·ψ/2 = π ist. Mit ψ = 2π·d·sin θ/λ folgt sin θ = λ/(N·d) = 1/4."
+          },
+          "sidebeam": {
+            "title": "Der stärkste Nebenstrahl: −13 dB",
+            "setting": "Die Reihe, wie sie zu Beginn steht.",
+            "reads": "Er liegt 13 dB unter dem Strahl.",
+            "why": "Prüft die Suche nach dem Nebenstrahl. Die Quelle rundet; für acht Lautsprecher rechnet die Seite −12.8 dB."
+          },
+          "eight": {
+            "title": "Acht im Takt gegen einen: 18 dB",
+            "setting": "Auf den Platz bei 30° gezielt.",
+            "reads": "Achtmal der Schalldruck eines einzigen, in Dezibel.",
+            "why": "Prüft den Pegel im Strahl.",
+            "step": "Die Quelle gibt das Mass, 20·log(p₁/p₂). Acht gleiche Wellen im Takt haben achtmal den Druck: 20·log 8 = 18.06 dB."
+          }
+        }
+      },
+      "symbols": {
+        "soundbeam_theta": "Richtung, von geradeaus nach rechts",
+        "soundbeam_theta0": "Richtung, in die gezielt wird",
+        "soundbeam_d": "Abstand der Nachbarn",
+        "soundbeam_lambda": "Wellenlänge",
+        "soundbeam_dphi": "Versatz von Nachbar zu Nachbar",
+        "soundbeam_c": "Schallgeschwindigkeit, 343 m/s",
+        "soundbeam_tau": "Verspätung von Nachbar zu Nachbar",
+        "soundbeam_N": "Anzahl Lautsprecher",
+        "soundbeam_L": "Pegel des Nebenstrahls gegen den Strahl",
+        "soundbeam_dL": "Unterschied der Pegel",
+        "soundbeam_p1": "Schalldruck von acht Lautsprechern im Takt",
+        "soundbeam_p2": "Schalldruck eines einzigen"
+      }
+    }
+  }
+}

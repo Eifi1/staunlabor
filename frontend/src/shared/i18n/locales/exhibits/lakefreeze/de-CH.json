@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "lakefreeze": {
+      "at": {
+        "lake": "Ein See liegt in der kalten Luft und kühlt ab, Tag für Tag. Sie sehen ihn aufgeschnitten, mit der Temperatur oben und unten und dem Eis.",
+        "play": "Tauschen Sie dann das Wasser aus: einmal gegen eines, das mit jedem Grad Kälte schwerer wird, einmal gegen eines, dessen Eis sinkt."
+      },
+      "view": {
+        "lake": "Ein aufgeschnittener See mit seinen Temperaturen, dem Eis und drei Fischen",
+        "air": "Luft {{temp}}",
+        "ice": "Eis {{m}} m",
+        "deep": "{{m}} m tief"
+      },
+      "chart": {
+        "view": "Die Eisdicke über die Tage des Winters, wenn Eis schwimmt und wenn es sinkt",
+        "floats": "Eis schwimmt",
+        "sinks": "Eis sinkt",
+        "up": "Eisdicke, m",
+        "along": "Tage seit Beginn der Kälte",
+        "caption": "Schwimmendes Eis bremst sich selbst: Je dicker es ist, desto langsamer wächst es. Sinkendes Eis wächst gleichmässig weiter, bis der See voll ist."
+      },
+      "density": {
+        "view": "Die Dichte von Wasser zwischen 0 und 10 °C mit dem Gipfel bei knapp 4 °C",
+        "up": "Dichte von Wasser, kg/m³",
+        "along": "Temperatur, °C",
+        "stays": "Kälteres bleibt oben",
+        "goes_down": "Kälteres sinkt",
+        "caption": "Die Unterschiede sind winzig, die Achse beginnt nicht bei null. Eis läge weit unter dem Bild, bei 916 kg/m³."
+      },
+      "play": {
+        "title": "Lassen Sie den See zufrieren",
+        "hint": "Lassen Sie die Tage laufen. Wechseln Sie dann das Wasser und vergleichen Sie denselben Tag.",
+        "world": "Wasser im See",
+        "worlds": {
+          "real": "Echtes Wasser",
+          "plain": "Ohne Vier-Grad-Gipfel",
+          "sinks": "Eis, das sinkt"
+        },
+        "speeds": {
+          "1": "1 Tag/s",
+          "5": "5 Tage/s"
+        },
+        "day": "Tag",
+        "day_unit": "d",
+        "air": "Luft",
+        "depth": "Tiefe des Sees",
+        "stir": "So tief rührt der Wind",
+        "stir_hint": "Unter 4 °C kühlt nur noch die Schicht, die der Wind umrührt. Rührt er bis zum Grund, wird der ganze See kalt.",
+        "caption": "Je dunkler das Wasser, desto wärmer. Die Schlaufen zeigen, wo es sich mischt. Fische und Eisstücke sind nicht massstäblich und nur gezeichnet, wo genug Wasser offen ist.",
+        "first_tile": "Erstes Eis am Tag",
+        "solid_tile": "Durchgefroren am Tag",
+        "deep_tile": "Wasser am Grund",
+        "frozen_tile": "Vom See gefroren",
+        "status": {
+          "mixing": "Der ganze See mischt sich und kühlt: überall {{top}} °C.",
+          "skin": "Oben ist das Wasser {{top}} °C kalt und leichter. Unten bleibt es bei {{deep}} °C.",
+          "stirred": "Der Wind rührt bis zum Grund, der ganze See kühlt weiter: {{top}} °C.",
+          "ice": "Oben liegen {{ice}} cm Eis, am Grund sind es {{deep}} °C.",
+          "ice_cold": "Oben liegen {{ice}} cm Eis, darunter ist das Wasser überall 0 °C kalt.",
+          "chilling": "Das Eis sinkt, schmilzt unten und kühlt dabei das tiefe Wasser: noch {{deep}} °C.",
+          "filling": "Der See füllt sich vom Grund her mit Eis: {{share}} % sind gefroren.",
+          "solid": "Der See ist durchgefroren, alle {{depth}} m."
+        }
+      },
+      "sweet": {
+        "peak": "Zwei Eigenheiten des Wassers wirken zusammen. Die erste: Am schwersten ist es bei knapp 4 °C. Solange der See wärmer ist, sinkt abgekühltes Wasser, und alles mischt sich. Darunter wird kälteres Wasser leichter und bleibt oben. Nur diese dünne Schicht muss noch auf 0 °C, und deshalb beginnt das Eis dort.",
+        "floats": "Die zweite: Eis schwimmt. Ein Kubikmeter davon ist 84 kg leichter als ein Kubikmeter Wasser. Das Eis liegt als Deckel auf dem See, und die Wärme muss durch ihn hinaus. Beim See am Anfang der Seite verliert er am Tag 100 im Modell nur noch ein Zehntel dessen, was offenes Wasser verlöre.",
+        "both": "Oft heisst es, ohne den Gipfel bei 4 °C fröre ein See vom Grund her. Im Modell genügt das nicht: Das Eis kommt dann später, am Tag 8.4 statt 5.1, und das Wasser darunter ist 0 statt 4 °C kalt, aber der Deckel hält. Erst wenn das Eis sinkt, friert der See von unten, und nach 106 Tagen ist er durch. Mit Deckel ist das Eis dann erst etwa einen Meter dick."
+      },
+      "model": {
+        "intro": "Ein Quadratmeter See von oben bis unten genügt als Modell. Die Zahlen gelten für den See am Anfang der Seite: 5 m tief, 10 °C warm, Luft von −10 °C, und der Wind rührt den obersten Meter um.",
+        "density": "So schwer ist Wasser bei jeder Temperatur zwischen 0 und 40 °C. Am schwersten ist es bei 3.98 °C. Bei 0 °C ist ein Kubikmeter 132 g leichter, das genügt zum Schwimmen.",
+        "cooling": "Je grösser der Unterschied zur Luft, desto schneller kühlt der See. Ein tieferer See braucht im gleichen Mass länger.",
+        "mixing": "Bis knapp 4 °C sinkt alles Wasser, das oben abkühlt. Der ganze See kühlt darum als eines, und das dauert 4.3 Tage.",
+        "skin": "Das erste Eis. Der erste Teil ist die Zeit für den ganzen See bis zum Gipfel, der zweite die Zeit für die gerührte Schicht allein. Sie dauert nur 0.8 Tage.",
+        "plain": "Wäre kälteres Wasser immer schwerer, müsste der ganze See auf 0 °C, bevor Eis bleibt. Das dauert 8.4 Tage.",
+        "ice": "So dick wird schwimmendes Eis. Die Wärme muss durch das Eis hinaus, darum wächst es immer langsamer. Am Tag 100 sind es 99 cm.",
+        "ice_link": "Wie Eis auf einem See Tag für Tag wächst, auch unter Schnee:",
+        "sinks": "Wenn Eis sänke, bliebe das Wasser oben offen und verlöre jeden Tag gleich viel Wärme. Zuerst schmölze das Eis unten und kühlte das tiefe Wasser auf 0 °C, in 3.9 Tagen. Dann bliebe es liegen, bis der See voll ist.",
+        "real": "In einem wirklichen See ist die Grenze zwischen kaltem und tiefem Wasser nicht scharf. Bei starkem Wind oder in einem flachen See kühlt vor dem Eis alles Wasser gegen 0 °C. Den Wind stellen Sie mit dem Regler ein.",
+        "cellar_link": "Auch der Boden hält den Frost von der Tiefe fern:"
+      },
+      "computed": {
+        "closed": "Jeder Abschnitt des Winters hat eine geschlossene Formel. Es braucht keine Zeitschritte, nur die Tage, an denen ein Abschnitt in den nächsten übergeht.",
+        "newton": "Die Gleichung hinter dem Abkühlen: Was der See an Wärme verliert, fehlt ihm an Temperatur. Für die gerührte Schicht steht d an der Stelle von D.",
+        "chosen": "Der Wärmeverlust, 20 W je Quadratmeter und Grad, ist eine Schätzung für Seen in Südfinnland. Das Modell nimmt ihn für Wasser und Eis gleich an. Angenommen sind auch die 10 °C am Anfang, die gleichbleibende Luft und dass sinkendes Eis das tiefe Wasser gleichmässig kühlt und lückenlos liegt.",
+        "left_out": "Weggelassen sind Sonne, Schnee, Zuflüsse, die Wärme des Seegrunds und die Wärme, die das tiefe Wasser an das Eis abgibt. Wächst das Eis in Wasser von 4 °C hinein, braucht es 5 % mehr Wärmeverlust. Das Modell sagt nicht, ob Eis trägt."
+      },
+      "symbols": {
+        "T": "Temperatur des Wassers",
+        "T0": "Temperatur am Anfang, 10 °C",
+        "Ta": "Temperatur der Luft",
+        "Tm": "Temperatur, bei der Wasser am schwersten ist, 3.98 °C",
+        "t": "Zeit",
+        "tau": "Zeitkonstante: Nach dieser Zeit sind noch 37 % des Unterschieds zur Luft übrig",
+        "tice": "Zeit bis zum ersten Eis",
+        "tcold": "Zeit, bis der ganze See 0 °C hat",
+        "tsolid": "Zeit, bis der See durchgefroren ist",
+        "rho": "Dichte des Wassers",
+        "rhom": "grösste Dichte, 999.975",
+        "rhow": "Dichte des Wassers für die Wärmerechnung, 1000",
+        "rhoi": "Dichte des Eises, 916.2",
+        "a": "Zahlen der Formel: 301.797, 522528.9 und 69.34881",
+        "c": "Wärmekapazität des Wassers, 4184",
+        "D": "Tiefe des Sees",
+        "d": "Tiefe, bis zu der der Wind rührt",
+        "gamma": "Wärmeverlust je Quadratmeter und Grad, 20",
+        "theta": "Frostsumme: Grad unter null mal Zeit",
+        "h": "Dicke des Eises",
+        "k": "Wärmeleitfähigkeit des Eises, 2.22",
+        "L": "Schmelzwärme, 333 550"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lakefreeze": {
+          "light": {
+            "title": "Wasser bei 0 °C: 999.843 kg/m³",
+            "setting": "Echtes Wasser, Tag 30, das Wasser gleich unter dem Eis.",
+            "reads": "Wikipedia nennt die Dichte von Wasser bei 0 °C auf acht Stellen.",
+            "why": "Prüft, ob die Formel der Seite kaltes Wasser leichter macht. Bei 3.98 °C sind es 999.975 kg/m³."
+          },
+          "peak": {
+            "title": "Der ganze See auf 3.98 °C: 4.33 Tage",
+            "setting": "Der See am Anfang der Seite: 5 m tief, 10 °C warm, Luft −10 °C.",
+            "reads": "Newtons Abkühlungsgesetz, mit dem Wärmeverlust, den Leppäranta für Seen in Südfinnland schätzt.",
+            "why": "Prüft das Abkühlen, solange sich alles mischt. Von Hand: 12.11 · ln(20/13.98) = 4.33 Tage."
+          },
+          "plain": {
+            "title": "Ohne Gipfel: Eis erst nach 8.39 Tagen",
+            "setting": "Derselbe See mit Wasser, das mit jedem Grad Kälte schwerer wird.",
+            "reads": "Wäre Wasser am Gefrierpunkt am schwersten, würde sich der See bis dahin mischen. Newtons Gesetz gibt die Zeit bis 0 °C.",
+            "why": "Prüft den See ohne den Vier-Grad-Gipfel. Von Hand: 12.11 · ln 2 = 8.39 Tage."
+          },
+          "first": {
+            "title": "Das erste Eis: nach 5.14 Tagen",
+            "setting": "Echtes Wasser, der Wind rührt den obersten Meter um.",
+            "reads": "Bei wenig Wind liegt nur eine dünne kalte Schicht über dem Wasser von 4 °C, wenn das Eis kommt.",
+            "why": "Prüft, wann das Eis beginnt. Von Hand: 4.33 + 2.42 · ln(13.98/10) = 5.14 Tage.",
+            "step": "Die Quelle nennt keine Zeit. Hier kühlt zuerst der ganze See bis 3.98 °C, dann nur noch der oberste Meter, beides nach Newtons Gesetz."
+          },
+          "floating": {
+            "title": "Schwimmendes Eis am Tag 100: 98.6 cm",
+            "setting": "Echtes Wasser, Tag 100.",
+            "reads": "Eis auf Wasser wächst mit der Wurzel aus der Frostsumme, gebremst durch den Übergang zur Luft.",
+            "why": "Prüft das Eis der Seite gegen die Gleichung einer Übersichtsarbeit. Von Hand: √(0.111² + 1.191) − 0.111 = 0.986 m.",
+            "step": "Die Quelle rechnet ab dem ersten Eis. Hier zählt der Frost darum erst ab Tag 5.14. Für den Übergang zur Luft stehen dieselben 20 W wie beim Wasser."
+          },
+          "solid": {
+            "title": "Wenn Eis sinkt: durchgefroren nach 105.5 Tagen",
+            "setting": "Derselbe See, dessen Eis sinkt.",
+            "reads": "Ein Kilogramm Eis entsteht, wenn 333.55 kJ Wärme abgeführt sind. Um ein Kilogramm Wasser ein Grad zu kühlen, sind es 4.184 kJ.",
+            "why": "Prüft den Tag, an dem der See voll Eis ist. Von Hand: 5.14 + 3.86 + 96.51 = 105.5 Tage.",
+            "step": "Keine Quelle rechnet diesen See. Hier wird die Wärme des tiefen Wassers und des Gefrierens durch das geteilt, was offenes Wasser von 0 °C am Tag verliert."
+          }
+        }
+      },
+      "symbols": {
+        "lakefreeze_T0": "Temperatur am Anfang, 10 °C",
+        "lakefreeze_Tm": "Temperatur, bei der Wasser am schwersten ist, 3.98 °C",
+        "lakefreeze_Ta": "Temperatur der Luft",
+        "lakefreeze_rhow": "Dichte des Wassers für die Wärmerechnung, 1000",
+        "lakefreeze_c": "Wärmekapazität des Wassers, 4184",
+        "lakefreeze_D": "Tiefe des Sees",
+        "lakefreeze_d": "Tiefe, bis zu der der Wind rührt",
+        "lakefreeze_gamma": "Wärmeverlust je Quadratmeter und Grad, 20",
+        "lakefreeze_tau": "Zeitkonstante: Nach dieser Zeit sind noch 37 % des Unterschieds zur Luft übrig",
+        "lakefreeze_t1": "Zeit bis zum ersten Eis",
+        "lakefreeze_L": "Schmelzwärme, 333 550",
+        "lakefreeze_rho": "Dichte des Wassers",
+        "lakefreeze_t": "Zeit",
+        "lakefreeze_h": "Dicke des Eises",
+        "lakefreeze_k": "Wärmeleitfähigkeit des Eises, 2.22",
+        "lakefreeze_theta": "Frostsumme: Grad unter null mal Zeit",
+        "lakefreeze_rhoi": "Dichte des Eises, 916.2",
+        "lakefreeze_t3": "Zeit, bis der See durchgefroren ist"
+      }
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "shockabsorber": {
+      "at": {
+        "car": "Egy autó áthajt egy bukkanón. Ön a negyedét látja: egy kereket, rajta a rugót és a karosszériának azt a darabját, amelyet hordoz. A rugó mellől eleinte hiányzik a lengéscsillapító.",
+        "you": "Nézze meg, meddig leng tovább a karosszéria. Azután tegyen be egy csillapítót: egy kopottat, egy jót, egy nagyon keményet. A jobb oldali sáv mutatja, mekkora erővel nyomja a gumi az utat.",
+        "real": "Az autónkat számoljuk. A tömege, a rugói és a csillapítói egy nagy limuzin jellemző értékei egy egyetemi jegyzetből. A számok semmit sem mondanak egy valódi autó állapotáról."
+      },
+      "view_scene": "Egy kerék az úton, fölötte rugó, csillapító és a karosszéria egy darabja, amint áthajt egy bukkanón. Jobbra sáv mutatja a gumi terhelését",
+      "view_body": "Mennyivel van a karosszéria a nyugalmi helyzete fölött és alatt, tíz másodpercen át",
+      "view_load": "Mekkora erővel nyomja a gumi az utat az első másfél másodpercben",
+      "view_trick": "Két görbe a csillapítási fok szerint: a rázás és a gumi terhelésének ingadozása, a legkisebb értékük más-más helyen",
+      "scene": {
+        "body": "karosszéria, 300 kg",
+        "time": "idő: {{s}} s",
+        "height": "karosszéria: {{cm}} cm",
+        "load": "a gumi terhelése",
+        "air": "a levegőben",
+        "ground": "a talajon"
+      },
+      "chart": {
+        "this": "ezzel a csillapítóval",
+        "without": "csillapító nélkül",
+        "axis_time": "másodperc a bukkanó aljától",
+        "body_caption": "A karosszéria centiméterben a nyugalmi helyzete fölött (+) és alatt (−).",
+        "load_caption": "A gumi terhelése; 100 % a terhelés álló helyzetben. 0 %-nál a kerék a levegőben van."
+      },
+      "trick": {
+        "shake": "rázás, legkisebb itt: {{z}}",
+        "load": "terhelésingadozás, legkisebb itt: {{z}}",
+        "usual": "szürke: szokásos, 0,2–0,4",
+        "axis": "csillapítási fok",
+        "caption": "Egyenetlen út, a kezdeti autó: mindkét görbe a saját legkisebb értékének többszöröse. Ami a képnél magasabb, felül le van vágva."
+      },
+      "play": {
+        "title": "Hajtson át a bukkanón",
+        "hint": "Nézze meg először csillapító nélkül, azután egy jóval. Majd: mi lesz rosszabb, ha a csillapító nagyon kemény?",
+        "caption": "A kerék, az út és a mozgások egy léptékben; a rugó és a csillapító vázlat. Szaggatva a karosszéria nyugalmi helyzete. A sáv 400 %-nál véget ér, az alatta lévő szám tovább fut.",
+        "damper_choice": "Lengéscsillapító",
+        "dampers": {
+          "none": "nincs",
+          "worn": "kopott",
+          "good": "jó",
+          "hard": "nagyon kemény"
+        },
+        "damper": "Csillapító",
+        "damper_hint": "Az erő, ha a kerék és a karosszéria között a sebesség egy méter másodpercenként. A jel, 1500, a jegyzet értéke. A „kopott” itt ennek a negyedét jelenti, ez a mi feltevésünk.",
+        "spring": "Rugó",
+        "spring_hint": "Erő méterenkénti összenyomásra. A jegyzet értéke 20 kN/m.",
+        "height": "A bukkanó magassága",
+        "height_hint": "A bukkanó mindig 1 m hosszú és lekerekített.",
+        "speed": "Sebesség",
+        "calm_tile": "Megnyugszik ennyi idő után (a bukkanó magasságának tizede alatt)",
+        "calm_none": "9 s alatt nem",
+        "push_tile": "A karosszéria legerősebb rándulása",
+        "least_tile": "A gumi legkisebb terhelése",
+        "heat_tile": "Hővé vált a csillapítóban",
+        "ratio_tile": "Csillapítási fok",
+        "body_tile": "A karosszéria üteme",
+        "wheel_tile": "A kerék üteme",
+        "shake_tile": "Egyenetlen út: rázás a lehető legkisebb fölött",
+        "load_tile": "Egyenetlen út: terhelésingadozás a lehető legkisebb fölött",
+        "endless": "csillapító nélkül vég nélkül nő",
+        "status": {
+          "none": "Csillapító nélkül a karosszéria 10 másodperc után is fel-le leng.",
+          "weak": "Ilyen kevés csillapítással a karosszériának több mint 9 másodperc kell, hogy megnyugodjon.",
+          "calm": "{{s}} s után a karosszéria nyugodt.",
+          "air": "Ebben a 10 másodpercben a kerék összesen {{s}} s-ig van a levegőben.",
+          "ground": "A kerék az úton marad."
+        }
+      },
+      "sweet": {
+        "trick": "A lengéscsillapító nem az ütést csillapítja, hanem az utána jövő lengést. Az ütést a rugó fogja fel: enged, és a karosszéria lassan követi. De a rugó csak tárolja az energiát, aztán visszaadja. A csillapító szűk nyílásokon préseli át az olajat, és hővé alakítja.",
+        "jolt": "Magát a rándulást a csillapító még keményebbé is teszi, hiszen összeköti a kereket és a karosszériát. A kezdeti bukkanón ebben a modellben csillapító nélkül 4,5 m/s², a jóval 9,1, a nagyon keménnyel 12,8. Cserébe a karosszéria a jóval 0,7 s, a kopottal 3,1 s után nyugodt, csillapító nélkül soha.",
+        "compromise": "Milyen erős legyen hát? Egyenetlen úton két válasz van. Hogy keveset rázzon, a csillapító csak gyenge lehet. Hogy a gumi egyenletesen nyomja az utat és jól tapadjon, erősebbnek kell lennie.",
+        "numbers": "Ennél az autónál a rázás 0,20-os csillapítási foknál a legkisebb, a gumi terhelése 0,42-nél a legegyenletesebb. A jó csillapító 0,32-vel a kettő között van: 6 %-kal több rázás és 2 %-kal több terhelésingadozás a szükségesnél. A kopottnál ez 19 és 63 %, a nagyon keménynél 69 és 22 %.",
+        "limit": "A jegyzet autókra 0,2 és 0,4 közötti csillapítási fokot ad meg. Hogy a mi két értékünk szinte pontosan oda esik, az ezen az egy autón és a feltételezett úton is múlik. Puhább vagy keményebb rugóval eltolódnak."
+      },
+      "model": {
+        "intro": "Két tömeg egymás fölött, közöttük rugók: a karosszéria a futómű rugóján áll, a kerék a gumiján, és az is rugó, csak sokkal merevebb.",
+        "beats": "A karosszéria üteme és a kerék üteme. A karosszéria számára a rugó és a gumi egymás után úgy hat, mint egyetlen, valamivel puhább rugó. A kerék a kettő között leng. A képletek felteszik, hogy a másik tömeg közben nem csinál semmit.",
+        "beat_numbers": "A kezdeti értékekkel a karosszéria másodpercenként 1,2-szer leng, egyszer 0,8 s alatt, a kerék 12,3-szor. Egy kétszer olyan merev rugó nem segít: a karosszéria akkor másodpercenként 1,6-szor leng, és 10 másodperc után még mindig 3,3 cm-t, a puhábbal 3,0 cm-t.",
+        "ratio": "A csillapítási fok a csillapítót ahhoz méri, amellyel a karosszéria éppen már nem lengene ide-oda. A nulla: nincs csillapító. Az egy: éppen már nincs lengés.",
+        "ratio_numbers": "A jó csillapítóé 0,32, a kopotté 0,08, a nagyon keményé 1,08.",
+        "energy": "Hová lesz a mozgás? A kezdeti bukkanón a jó csillapítóban 245 J válik hővé. Csillapító nélkül nulla: az energia ide-oda vándorol a rugók és a tömegek között. A kerék ebben a modellben akkor vég nélkül ugrál, és 10 másodpercből 4,3-at a levegőben van. Egy valódi gumi maga is csillapít egy kicsit, a kereke hamarabb megnyugodna.",
+        "rough_intro": "Az egyenetlen út nem egyetlen ütés, hanem hosszú és rövid hullámok állandó remegése. Ha feltesszük, hogy a lejtése teljesen véletlenül váltakozik, az átlagos rázás és a terhelés átlagos ingadozása közvetlenül kiszámítható.",
+        "rough": "J₁ a karosszéria átlagos gyorsulása, J₂ a gumi terhelésének átlagos ingadozása. Mindkettőben c egyszer alul, egyszer felül áll: túl kevés csillapításnál minden tovább leng, túl soknál minden egyenetlenség átjut. Az út egyenetlensége és a sebesség az elhagyott szorzóban van.",
+        "best": "A legkisebb rázást adó csillapító. A rugó merevségével nő: keményebb rugóhoz erősebb csillapító kell.",
+        "best_numbers": "A kezdeti autónál ez 908 N·s/m. A gumi legegyenletesebb terheléséhez 1924 N·s/m kell, valamivel több mint a kétszerese. Egyetlen rögzített csillapítóval a kettő együtt nem megy.",
+        "damper": "Egy egész tornyot másképp nyugtatnak meg, egy nehéz golyóval:",
+        "washboard": "Hogy egyes utak miért lesznek maguktól egyenetlenek, azt ez mutatja:"
+      },
+      "computed": {
+        "pair": "Felül a karosszéria, középen a kerék, alul a kettő közötti rugó és csillapító ereje, S. Az egyiket felfelé, a másikat ugyanakkora erővel lefelé nyomja. A kerékre a gumi is hat, amely az útnak feszül. Minden távolság a nyugalmi helyzettől számít.",
+        "air": "Ehhez jön egy feltétel: a gumi nyomhatja az utat, de nem húzhatja. Ahol a terhelése nulla lenne, ott a kerék elemelkedik.",
+        "steps": "Az oldal 10 másodpercet számol 1 ms-os lépésekben a Runge–Kutta-módszerrel, minden változtatásnál újra. A „nyugodt” azt jelenti: a karosszéria közelebb marad a nyugalmi helyzetéhez, mint a bukkanó magasságának tizede.",
+        "assumed": "A jegyzetből való a 300 kg karosszéria, a 30 kg kerék, a rugó 20 kN/m, a gumi 160 kN/m és a csillapító 1500 N·s/m értéke. Feltevés a bukkanó alakja, és hogy egy kopott csillapítónak még az erő negyede megvan.",
+        "left_out": "Kimaradt a másik három kerék, vagyis a bólintás és a dőlés, a súrlódás, a gumi csillapítása, a rugó ütközői és az ülés. A valódi csillapítók kirugózáskor többnyire erősebben fékeznek, mint berugózáskor. Az egyenetlen út értékei csak addig érvényesek, amíg a kerék nem emelkedik el."
+      },
+      "symbols": {
+        "fs": "a karosszéria üteme",
+        "fu": "a kerék üteme",
+        "K": "rugó és gumi egymás után",
+        "k": "a rugó merevsége",
+        "kt": "a gumi merevsége",
+        "ms": "a karosszéria tömege ezen a keréken",
+        "mu": "a kerék tömege",
+        "zeta": "csillapítási fok, mértékegység nélkül",
+        "c": "a csillapító erőssége",
+        "J1": "a karosszéria átlagos gyorsulása",
+        "J2": "a gumi terhelésének átlagos ingadozása",
+        "M": "a karosszéria és a kerék tömege",
+        "A": "rövidítés, nem függ a csillapítótól",
+        "c1": "a legkisebb rázást adó csillapító",
+        "xs": "a karosszéria magassága a nyugalmi helyzete fölött",
+        "xu": "a kerék magassága a nyugalmi helyzete fölött",
+        "y": "az út magassága a kerék alatt",
+        "S": "a rugó és a csillapító ereje"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shockabsorber": {
+          "body": {
+            "title": "A karosszéria 1,225 Hz-cel leng",
+            "setting": "A kezdeti autó a jó csillapítóval.",
+            "reads": "A jegyzet képlete sorba kötött rugóval és gumival; ott 7,70 rad/s.",
+            "why": "Azt az ütemet ellenőrzi, amelyben a karosszéria tovább leng."
+          },
+          "ratio": {
+            "title": "A jó csillapító: csillapítási fok 0,325",
+            "setting": "Csillapító 1500 N·s/m, rugó 20 kN/m.",
+            "reads": "A jegyzet képlete; ott 0,32-re kerekítve.",
+            "why": "A csillapítási fokot ellenőrzi, amelyen az összehasonlítás alapul."
+          },
+          "wheel": {
+            "title": "A kerék 12,33 Hz-cel leng",
+            "setting": "A kezdeti autó a jó csillapítóval.",
+            "reads": "A jegyzet képlete párhuzamos rugóval és gumival; 11–13 Hz-et vár.",
+            "why": "A kerék ütemét ellenőrzi. A jegyzet eredményként 6000 rad/s-ot ír; az a négyzete, a gyöke 77,5."
+          },
+          "comfort": {
+            "title": "A legkisebb rázás 908 N·s/m-nél",
+            "setting": "Rugó 20 kN/m, egyenetlen út; a csúszka 900-on áll.",
+            "reads": "Egy mesterszakos dolgozat képlete a legkisebb gyorsulást adó csillapítóra.",
+            "why": "A kompromisszum egyik felét ellenőrzi."
+          },
+          "grip": {
+            "title": "A legegyenletesebb terhelés 1924 N·s/m-nél",
+            "setting": "Rugó 20 kN/m, egyenetlen út; a csúszka 1925-ön áll.",
+            "reads": "Ugyanannak a dolgozatnak a képlete a gumi terhelésének ingadozására.",
+            "why": "A kompromisszum másik felét ellenőrzi.",
+            "step": "A dolgozat minden csillapítóra megadja J₂-t. J₂² alakja a/c + b·c, és ez ott a legkisebb, ahol c² = a/b."
+          },
+          "after": {
+            "title": "Fél másodperccel a bukkanó alja után: 9,19 mm",
+            "setting": "Jó csillapító, 5 cm-es bukkanó, 10 km/h; a karosszéria 0,5 s-mal a bukkanó alja után.",
+            "reads": "A dolgozat átviteli függvénye az úttól a karosszériáig.",
+            "why": "Az utat, amelyet az oldal lépésről lépésre számol, a zárt megoldáshoz méri. A kerék végig az úton marad.",
+            "step": "A bukkanó után a lengés négy része hal el, egy-egy a nevező minden p gyökére. Hogy melyik mekkora, azt a bukkanó e^(−pt)-vel vett integrálja adja; az összegük a karosszéria magassága."
+          }
+        }
+      },
+      "symbols": {
+        "shockabsorber_fs": "a karosszéria üteme",
+        "shockabsorber_K": "rugó és gumi egymás után",
+        "shockabsorber_ms": "a karosszéria tömege ezen a keréken",
+        "shockabsorber_k": "a rugó merevsége",
+        "shockabsorber_kt": "a gumi merevsége",
+        "shockabsorber_zeta": "csillapítási fok, mértékegység nélkül",
+        "shockabsorber_c": "a csillapító erőssége",
+        "shockabsorber_fu": "a kerék üteme",
+        "shockabsorber_mu": "a kerék tömege",
+        "shockabsorber_c1": "a legkisebb rázást adó csillapító",
+        "shockabsorber_c2": "a gumi legegyenletesebb terhelését adó csillapító",
+        "shockabsorber_M": "a karosszéria és a kerék tömege",
+        "shockabsorber_A": "rövidítés, nem függ a csillapítótól",
+        "shockabsorber_xs": "a karosszéria magassága a nyugalmi helyzete fölött",
+        "shockabsorber_t": "a bukkanó aljától eltelt idő",
+        "shockabsorber_p": "a D(p) = 0 megoldásai, kettő a karosszériáé, kettő a keréké",
+        "shockabsorber_D": "az átviteli függvény nevezője, D′ a deriváltja",
+        "shockabsorber_R": "a bukkanó része: az y·e^(−pt) integrálja"
+      }
+    }
+  }
+}

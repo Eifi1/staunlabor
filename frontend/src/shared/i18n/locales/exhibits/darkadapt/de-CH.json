@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "darkadapt": {
+      "at": {
+        "dark": "Das Licht geht aus, und Sie sehen fast nichts. Auf einer Mauer sitzen sechs Katzen, jede ein Zehntel so hell wie die vorige. Minute um Minute taucht eine weitere auf, die späteren nur noch grau.",
+        "lamp": "Dann schaltet jemand eine Lampe ein, nur für eine Minute. Danach fehlen wieder Katzen, und das Warten beginnt von neuem. Wie lange, hängt davon ab, wie hell die Lampe ist und welche Farbe sie hat."
+      },
+      "view_scene": "Sechs Katzen auf einer Mauer in der Nacht, und welche davon das Auge sieht",
+      "view_chart": "Wie viel Licht das Auge braucht, Minute für Minute",
+      "view_trick": "Der Farbstoff kehrt zurück, die Empfindlichkeit hinkt nach",
+      "play": {
+        "title": "Warten Sie auf die Katzen",
+        "hint": "Lassen Sie die Nacht laufen: Eine Sekunde zeigt zwei Minuten. Schalten Sie die Lampe ein, wann Sie wollen, und wechseln Sie ihre Farbe.",
+        "lamp": "Lampe",
+        "lamp_white": "Weiss",
+        "lamp_red": "Rot",
+        "lamp_none": "Keine",
+        "lamp_now": "Lampe jetzt",
+        "minute": "Minute der Nacht",
+        "minute_hint": "Minuten, seit das Licht ausging. Beim Ziehen hält die Nacht an.",
+        "luminance": "Wie hell die Lampe ist",
+        "luminance_hint": "Die Leuchtdichte der Fläche, die Sie anschauen, wie sie das helle Auge misst; rot und weiss sind damit für die Zapfen gleich hell. Das Licht fällt durch eine 3 mm weite Pupille.",
+        "seconds": "Wie lange sie leuchtet",
+        "seconds_hint": "So lange schauen Sie in die Lampe. Je länger, desto mehr Farbstoff bleicht aus.",
+        "lamp_min": "Wann sie angeht",
+        "lamp_min_hint": "Die Minute der Nacht, in der die Lampe angeht. Der Knopf mit der Lampe setzt sie auf die gezeigte Minute.",
+        "bleached": "Zu Beginn ausgebleicht",
+        "bleached_hint": "Wie viel vom Farbstoff der Stäbchen und Zapfen das Licht vor der Nacht ausgebleicht hat. 98 % ist fast alles, wie nach sehr hellem Licht in der Messung von Lamb und Pugh.",
+        "caption": "Zu sehen sind die Katzen, die das Auge im Modell gerade erkennt: farbig, wo die Zapfen reichen, grau, wo nur die Stäbchen sehen. Das Bild selbst ist nicht so dunkel wie die Katzen.",
+        "need": "Licht, das es braucht",
+        "need_note": "verglichen mit dem ganz angepassten Auge",
+        "need_lit": "die Lampe blendet",
+        "pigment": "Farbstoff der Stäbchen bereit",
+        "takeover": "Die Stäbchen übernehmen nach",
+        "all_cats": "Alle sechs Katzen nach",
+        "undisturbed": "ohne Lampe",
+        "white_back": "Weisse Lampe kostet",
+        "red_back": "Rote Lampe kostet",
+        "back": "bis alle sechs wieder da sind",
+        "rod_td": "Licht der Lampe für die Stäbchen",
+        "lost": "Farbstoff fehlt nach der Lampe",
+        "lost_note": "in den Stäbchen",
+        "status": {
+          "lit": "Minute {{min}}: Die Lampe leuchtet, und sie blendet. Von den Katzen ist nichts zu sehen.",
+          "cones": "Minute {{min}}: Noch sehen die Zapfen. Katzen zu sehen: {{seen}} von {{all}}, alle in Farbe.",
+          "rods": "Minute {{min}}: Jetzt sehen die Stäbchen mehr als die Zapfen. Katzen zu sehen: {{seen}} von {{all}}, davon in Farbe: {{coloured}}."
+        }
+      },
+      "scene": {
+        "minute": "Minute {{min}}",
+        "brightness": "Wie hell jede Katze ist, in cd/m²",
+        "lamp": "Die Lampe leuchtet",
+        "rods": "Es sehen die Stäbchen",
+        "cones": "Es sehen die Zapfen"
+      },
+      "chart": {
+        "caption": "Wie viel mal mehr Licht als an seinem besten Punkt das Auge braucht (dick, jede Linie das Zehnfache), was die Zapfen allein bräuchten (gestrichelt) und die Lampe (Band). Der Punkt ist die gezeigte Minute.",
+        "minutes": "Minuten im Dunkeln",
+        "light": "Licht, das es braucht (× das Beste)"
+      },
+      "trick": {
+        "caption": "Der Farbstoff der Stäbchen kommt zurück (ausgezogen, von nichts bis alles), und das Licht, das sie noch brauchen, sinkt (gestrichelt, in Zehnerschritten). An der Marke, nach 15.9 Minuten, fehlt noch ein Hundertstel des Farbstoffs.",
+        "pigment": "{{pct}} % sind zurück",
+        "light": "noch {{n}}× so viel Licht"
+      },
+      "model": {
+        "intro": "In der Netzhaut sitzen zwei Arten von Sehzellen: Zapfen für den Tag und die Farben, Stäbchen für die Nacht. Beide fangen das Licht mit einem Farbstoff, in den Stäbchen heisst er Rhodopsin oder Sehpurpur. Licht bleicht ihn aus: Übrig bleibt das Eiweiss Opsin, dem ein Teil fehlt, das 11-cis-Retinal. Erst wenn dieser Teil nachgeliefert ist, ist der Farbstoff wieder da.",
+        "pigment": "Wie sich der ausgebleichte Anteil O ändert: Die Lampe bleicht aus, was noch da ist, und die Lieferung stellt wieder her. Fehlt viel, so läuft sie mit fast gleichbleibendem Tempo; fehlt nur noch wenig, so wird sie im selben Verhältnis langsamer wie O.",
+        "rates": "Bei den Stäbchen ist v = 0.094 je Minute und K = 0.17 (Lamb und Pugh 2006), bei den Zapfen rund 0.5 je Minute und 0.2 (Mahroo und Lamb 2004): Sie erholen sich gut fünfmal so schnell. Q ist für die Stäbchen 10⁷ skotopische Trolandsekunden, für die Zapfen 1.4 Millionen.",
+        "threshold_intro": "Das Opsin ist nicht einfach nur fehlender Farbstoff. Es wirkt nach Lamb und Pugh wie ein schwaches Dauerlicht, das nur die Zelle selbst sieht: Gegen dieses Eigenlicht muss sich alles Dunkle abheben. T sagt, wie viel mal mehr Licht das Auge braucht als an seinem besten Punkt, bei etwa 10⁻⁵ cd/m².",
+        "rods": "Die Schwelle der Stäbchen. Der Faktor k ist so gewählt, dass ein Fünftel Opsin sie um 3.5 Zehnerpotenzen hebt, wie Lamb und Pugh es an einer Versuchsperson ablasen.",
+        "cones": "Die Schwelle der Zapfen. Sie kommen nie unter das 5000-Fache der besten Stäbchen. Dass sie mit ihrem Opsin im gleichen Verhältnis steigt, ist eine Annahme dieser Seite; nach völligem Ausbleichen steht sie beim 100 000-Fachen, wie gemessen.",
+        "takeover": "Es sieht, wer weniger Licht braucht. Nach einem fast völligen Ausbleichen sind das 7.5 Minuten lang die Zapfen, dann die Stäbchen. Oberhalb der tiefsten Zapfenschwelle hat hier niemand die Stäbchen gemessen; das Modell zählt sie dort nicht mit. Die beiden hellsten Katzen liegen über der Zapfenschwelle und bleiben farbig, die vier anderen findet nur das Stäbchen: nachts sind sie grau.",
+        "lamp_intro": "Warum die Farbe der Lampe zählt: Die Stäbchen sehen blaugrünes Licht am besten und tiefrotes fast nicht. Was sie kaum sehen, bleicht sie auch kaum aus.",
+        "lamp": "Das Licht der Lampe auf der Netzhaut, so gewichtet, wie die Stäbchen sehen: Leuchtdichte mal Pupillenfläche mal das Verhältnis R. Es ist für weisses Glühlampenlicht (w) 1.41 und für rotes Licht von 650 nm (r) 0.0157.",
+        "lamp_numbers": "Eine Minute vor einer weissen Fläche von 100 cd/m² bleicht 0.44 % des Rhodopsins aus. Das reicht, um die beiden dunkelsten Katzen für 6.6 Minuten zu verlieren. Gleich helles Rot gibt den Stäbchen 90-mal weniger Licht, und im Modell bleiben alle sechs zu sehen. Bei 10 000 cd/m² kostet das Weiss 17.3 Minuten, aber auch das Rot 6.8: Rot schont, es ist nicht wirkungslos.",
+        "doubt": "Wie genau ist das? Die Kurven sind an wenigen Menschen gemessen, und die Quellen sind sich nicht einig. Die Stäbchen übernehmen nach Webvision nach 5 bis 8 Minuten, bei der Versuchsperson von Lamb und Pugh nach ungefähr 10. Webvision schreibt, ein Prozent ausgebleichtes Rhodopsin hebe die Schwelle auf das Zehnfache; das Modell, das Lamb und Pugh folgt, kommt auf das 214-Fache.",
+        "to_pupil": "Auch die Pupille weitet sich im Dunkeln, doch das macht nur einen kleinen Teil aus:",
+        "to_afterimage": "Eine andere Spur, die Licht im Auge hinterlässt:"
+      },
+      "computed": {
+        "dark": "Im Dunkeln fällt der Lampenterm weg, und die Gleichung lässt sich nach der Zeit auflösen. So kommt jede Zeitangabe der Seite zustande: der Wechsel zu den Stäbchen, das Auftauchen jeder Katze, die Kosten einer Lampe.",
+        "time": "Wie lange es dauert, bis vom Anfangsanteil O₀ nur noch O übrig ist: ein gleichmässiger Teil und ein logarithmischer, der am Ende überwiegt.",
+        "solved": "Umgekehrt, von der Zeit zum Anteil, gehört dazu Lamberts W-Funktion; die Seite findet sie mit dem Newton-Verfahren. Solange die Lampe leuchtet, wird die Gleichung mit dem klassischen Runge-Kutta-Verfahren in Schritten von höchstens einer Sekunde gerechnet.",
+        "left_out": "Weggelassen: die Zeit nach jeder Lampe, in der man geblendet ist, auch wenn kaum Farbstoff ausbleicht; die Pupille, die sich weitet; die Zwischenstufen zwischen Rhodopsin und Opsin; der Schein des Nachthimmels, vor dem man in Wirklichkeit sieht; Ort, Grösse und Dauer des Gesehenen, denn in der Mitte des Blicks gibt es keine Stäbchen; Alter und Krankheiten. Alle Katzen sind so gefärbt, dass Zapfen und Stäbchen sie gleich hell finden."
+      },
+      "sweet": {
+        "trick": "Der Trick ist das Warten auf den letzten Rest. Nach 15.9 Minuten sind 99 % des Farbstoffs zurück, und doch brauchen die Stäbchen noch 214-mal so viel Licht wie an ihrem besten Punkt; bei 99.9 %, nach 19.5 Minuten, noch 27-mal so viel. Denn das bisschen übrige Opsin täuscht der Zelle Licht vor. Man sieht also nach einer Weile mehr, weil dieses falsche Licht verlöscht.",
+        "red": "Deshalb nehmen Leute, die ihre Nachtaugen behalten wollen, rotes Licht: Damit lesen die Zapfen, und die Stäbchen merken kaum etwas davon. Wilhelm Trendelenburg erfand 1916 rote Brillen dafür; Ärzte trugen sie, bevor sie im dunklen Raum Röntgenbilder am Leuchtschirm ansahen."
+      },
+      "symbols": {
+        "O": "ausgebleichter Anteil des Farbstoffs, als Opsin",
+        "t": "Zeit im Dunkeln",
+        "I": "Licht der Lampe auf der Netzhaut",
+        "Q": "Lichtmenge, die alles bis auf 37 % ausbleicht",
+        "v": "Tempo der Rückkehr, wenn alles ausgebleicht ist",
+        "K": "Opsinanteil, unterhalb dessen die Rückkehr deutlich langsamer wird",
+        "Ts": "Schwelle der Stäbchen, als Vielfaches der besten",
+        "Tz": "Schwelle der Zapfen, in derselben Einheit",
+        "R": "wie viel das Licht den Stäbchen gilt, verglichen mit den Zapfen",
+        "L": "Leuchtdichte der Lampe",
+        "d": "Weite der Pupille",
+        "k": "wie stark das Opsin als Licht zählt",
+        "Oz": "ausgebleichter Anteil in den Zapfen",
+        "O0": "ausgebleichter Anteil zu Beginn"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "darkadapt_O": "ausgebleichter Anteil des Farbstoffs, als Opsin",
+        "darkadapt_t": "Zeit im Dunkeln",
+        "darkadapt_I": "Licht der Lampe auf der Netzhaut",
+        "darkadapt_Q": "Lichtmenge, die alles bis auf 37 % ausbleicht",
+        "darkadapt_v": "Tempo der Rückkehr, wenn alles ausgebleicht ist",
+        "darkadapt_K": "Opsinanteil, unterhalb dessen die Rückkehr deutlich langsamer wird",
+        "darkadapt_Ts": "Schwelle der Stäbchen, als Vielfaches der besten",
+        "darkadapt_Tz": "Schwelle der Zapfen, in derselben Einheit",
+        "darkadapt_R": "wie viel das Licht den Stäbchen gilt, verglichen mit den Zapfen",
+        "darkadapt_L": "Leuchtdichte der Lampe",
+        "darkadapt_d": "Weite der Pupille",
+        "darkadapt_s": "Abfall der Schwelle, in Zehnerpotenzen je Minute",
+        "darkadapt_T": "Schwelle des Auges, als Vielfaches der besten",
+        "darkadapt_L6": "Helligkeit der dunkelsten Katze",
+        "darkadapt_L0": "das Dunkelste, was das Auge an seinem besten Punkt sieht",
+        "darkadapt_H": "Lichtmenge des Blitzes für die Stäbchen"
+      },
+      "cases": {
+        "darkadapt": {
+          "slope": {
+            "title": "Die Schwelle fällt um 0.24 Zehnerpotenzen je Minute",
+            "setting": "Die Nacht der Seite ohne Lampe, von Minute 14 bis Minute 20.",
+            "reads": "Die Geraden in Lamb und Pughs Bild fallen um 0.24 Zehnerpotenzen je Minute, bei gesunden jungen Erwachsenen offenbar allgemein.",
+            "why": "Prüft das Tempo der Stäbchen dort, wo die Kurve der Seite am geradesten ist: 0.2393 im Mittel, 0.3 % daneben."
+          },
+          "takeover": {
+            "title": "Die Stäbchen übernehmen nach 5 bis 8 Minuten",
+            "setting": "Die Nacht der Seite ohne Lampe, Minute 7.5.",
+            "reads": "Nach 5 bis 8 Minuten kommt ein zweiter Sehmechanismus ins Spiel, und die Schwelle fällt erneut rasch.",
+            "why": "Prüft den Wechsel: 7.5 Minuten, verglichen mit der Mitte 6.5 und zugelassen in der Spanne der Quelle. Lamb und Pughs Versuchsperson brauchte ungefähr 10 Minuten."
+          },
+          "all_six": {
+            "title": "Ganz angepasst nach 20 bis 30 Minuten",
+            "setting": "Die Nacht der Seite ohne Lampe, Minute 24.",
+            "reads": "Das Auge braucht ungefähr 20 bis 30 Minuten, um sich von hellem Sonnenlicht ganz an völlige Dunkelheit anzupassen.",
+            "why": "Prüft die Dauer. Als ganz angepasst zählt hier, wenn die sechste Katze auftaucht, beim Dreifachen der besten Schwelle: nach 23.9 Minuten, verglichen mit der Mitte 25."
+          },
+          "fifth": {
+            "title": "Ein Fünftel Opsin nach 9.76 Minuten",
+            "setting": "Zu Beginn alles ausgebleicht, keine Lampe, Minute 9.76.",
+            "reads": "Der übrige Opsinanteil folgt einer Lambert-W-Funktion von der Zeit, mit v = 0.094 je Minute und K = 0.17.",
+            "why": "Prüft, wie die Seite die W-Funktion löst: Zur von Hand gerechneten Zeit muss genau ein Fünftel übrig sein.",
+            "step": "Aus y = W(x) folgt y + ln y = ln x. Mit y = O/K und B = 1 wird daraus (1 − O) + K·ln(1/O) = (1 + K)·v·t, und für O = 0.2 ist t = 9.76 Minuten."
+          },
+          "flash": {
+            "title": "Ein Blitz bleicht 0.5 % aus",
+            "setting": "Nach 30 Minuten im Dunkeln fünf Sekunden weisses Licht von 1005.7 cd/m²: zusammen 10^4.7 skotopische Trolandsekunden.",
+            "reads": "Lichtmengen von 10^4.7 bis 10^7.6 skotopischen Trolandsekunden bleichten nach Schätzung 0.5 % bis 98 % des Rhodopsins aus.",
+            "why": "Prüft, wie viel die Lampe der Seite ausbleicht: 0.487 % statt 0.5 %, weil in den fünf Sekunden schon ein wenig zurückkommt. Q ist aus demselben Bild gewählt; geprüft wird also vor allem die Rechnung."
+          },
+          "red_lamp": {
+            "title": "Rot gibt den Stäbchen 11.1 Troland",
+            "setting": "Die rote Lampe der Seite, 100 cd/m² durch eine 3 mm weite Pupille.",
+            "reads": "Bei 650 nm gilt ein Watt Licht den Zapfen 73.081 Lumen und den Stäbchen 1.151. Troland sind Leuchtdichte mal Pupillenfläche.",
+            "why": "Prüft, wie die Seite die Farbe wertet. Von Hand: 100 · 7.07 mm² · 0.01575 = 11.13.",
+            "step": "Keine Quelle nennt die Zahl selbst. Dieselbe Lichtleistung gibt R = 1.151/73.081 skotopische Troland je photopisches; die Lampe gibt 100 · π · 3²/4 = 707 photopische."
+          }
+        }
+      }
+    }
+  }
+}

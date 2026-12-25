@@ -1,0 +1,196 @@
+{
+  "experiments": {
+    "foehn": {
+      "at": {
+        "mountain": "Ein Berg im Schnitt, davor stehende Luft: am Boden 15 °C, in 3000 m Höhe −3 °C. Der Wind drückt Luft über den Grat, und auf der anderen Seite sinkt sie ins Tal.",
+        "two": "Zwei Wege führen hinüber. Entweder steigt die Luft vom Talboden auf und regnet sich aus. Oder die Luft unten bleibt vor dem Berg stehen, und nur Luft aus der Höhe kommt hinüber, ohne einen Tropfen Regen.",
+        "look": "Lassen Sie beide ziehen und lesen Sie das Thermometer hinter dem Berg ab. Verrät es, welchen Weg die Luft genommen hat?"
+      },
+      "view_scene": "Ein Berg im Schnitt: Luft zieht aus der gewählten Höhe über den Grat ins Tal dahinter, mit ihrer Temperatur.",
+      "view_chart": "Wie viel wärmer die Luft hinter dem Berg ankommt, nach der Höhe, aus der sie stammt.",
+      "view_trick": "Temperatur nach der Höhe: Luft aus dem Tal und Luft aus der Höhe auf ihrem Weg über den Berg.",
+      "scene": {
+        "wind": "Wind →",
+        "stays": "bleibt stehen",
+        "before": "vor dem Berg",
+        "crest": "Grat",
+        "behind": "hinter dem Berg"
+      },
+      "chart": {
+        "drawn": "durch Absinken",
+        "rain": "durch Regen",
+        "axis": "Höhe, aus der die Luft stammt",
+        "caption": "Um so viel Kelvin wärmer als vor dem Berg kommt die Luft an: erste Farbe durch das Absinken, zweite durch den Regen. Der Strich steht bei Ihrer Höhe."
+      },
+      "trick": {
+        "from_valley": "aus dem Tal: {{t}} °C",
+        "from_aloft": "aus der Höhe: {{t}} °C",
+        "standing": "stehende Luft",
+        "axis": "Temperatur (°C)",
+        "caption": "Temperatur nach der Höhe, mit der Luft, die Sie eingestellt haben. Gestrichelt die stehende Luft vor dem Berg. Zweite Farbe: Luft vom Talboden, hinauf und wieder hinab. Erste Farbe: Luft aus der Höhe des Grats, die nur sinkt."
+      },
+      "play": {
+        "title": "Luft über den Berg",
+        "hint": "Wählen Sie, aus welcher Höhe die Luft stammt, und schicken Sie sie über den Berg. Was darunter liegt, bleibt davor stehen.",
+        "from_valley": "Aus dem Tal",
+        "from_aloft": "Aus der Höhe",
+        "caption": "Der Berg im Schnitt. Getönt die Luft, die vor dem Berg stehen bleibt, gestrichelt der Weg der Luft, die hinüberkommt, dazu ihre Wolke und ihr Regen. Die Höhen sind massstäblich, die Breite nicht.",
+        "source": "Höhe, aus der die Luft stammt",
+        "source_hint": "Der Strich: 1800 m. Beim gerechneten Verlauf eines Föhns ohne Regen im Schweizer Rheintal stammte die meiste Luft aus grösserer Höhe (Miltenberger u. a. 2016).",
+        "humidity": "Feuchte vor dem Berg",
+        "humidity_hint": "Die relative Feuchte der stehenden Luft; die Seite nimmt sie in jeder Höhe gleich an.",
+        "lapse": "Abkühlung mit der Höhe",
+        "lapse_hint": "Um wie viel die stehende Luft vor dem Berg je Kilometer Höhe kälter ist. Der Strich: 6 K, wie zwischen 15 °C am Boden und −3 °C in 3 km Höhe.",
+        "temp": "Temperatur vor dem Berg",
+        "crest": "Höhe des Grats",
+        "crest_hint": "Über den beiden Tälern, die hier auf Meereshöhe liegen.",
+        "lee_tile": "Hinter dem Berg",
+        "warmer_tile": "Wärmer als davor",
+        "drawn_tile": "davon durch Absinken",
+        "rain_k_tile": "davon durch Regen",
+        "rain_tile": "Ausgeregnet",
+        "lee_humidity_tile": "Feuchte danach",
+        "crest_tile": "Auf dem Grat",
+        "base_tile": "Wolkenuntergrenze",
+        "no_cloud": "keine Wolke",
+        "status": {
+          "ready": "In {{z}} m Höhe steht die Luft bereit, {{t}} °C. Schicken Sie sie über den Berg.",
+          "coming": "Die Luft kommt in {{z}} m Höhe auf den Berg zu, {{t}} °C.",
+          "rising": "Auf {{z}} m: {{t}} °C. Die Luft steigt, dehnt sich aus und kühlt ab.",
+          "cloud": "Auf {{z}} m: {{t}} °C, in der Wolke. Es regnet, und die Luft kühlt langsamer ab.",
+          "sinking": "Auf {{z}} m: {{t}} °C. Die Luft sinkt, wird zusammengedrückt und erwärmt sich.",
+          "rained": "Im Tal hinter dem Berg: {{t}} °C, {{warmer}} K wärmer als davor. Das ist die Wärme aus dem Regen.",
+          "drawn": "Im Tal hinter dem Berg: {{t}} °C, {{warmer}} K wärmer als davor, ganz ohne Regen. Es genügte, dass die Luft von oben kam.",
+          "both": "Im Tal hinter dem Berg: {{t}} °C, {{warmer}} K wärmer als davor: {{drawn}} K durch das Absinken aus der Höhe, {{rain}} K durch den Regen.",
+          "same": "Im Tal hinter dem Berg: {{t}} °C, so warm wie davor. Die Luft kam von unten und hat nichts verloren."
+        }
+      },
+      "model": {
+        "intro": "Das Modell folgt einer Luftmenge, die mit ihrer Umgebung keine Wärme tauscht. Sinkt sie, kommt sie unter höheren Druck, wird zusammengedrückt und erwärmt sich, je Kilometer um 9.8 K. Steigt sie, kühlt sie ebenso ab, solange keine Wolke entsteht.",
+        "drawn": "Auch die stehende Luft vor dem Berg ist unten wärmer als oben, aber weniger: hier um 6 K je Kilometer. Luft, die aus der Höhe ins Tal sinkt, gewinnt also je Kilometer den Unterschied. Darum ist sie wärmer als die Luft, die unten liegen geblieben ist.",
+        "drawn_numbers": "Je Kilometer sind das 3.8 K. Aus 3000 m und mit −3 °C kommt die Luft mit 26.3 °C an, 11.3 K wärmer als die 15 °C vor dem Berg. In der Forschung heisst das der österreichische Typ des Föhns.",
+        "rain_intro": "Kommt die Luft von weiter unten, steigt sie zuerst. Dabei nimmt sie ihren Wasserdampf mit, und wenn sie kalt genug ist, bildet sich eine Wolke.",
+        "base": "Kalte Luft fasst weniger Dampf als warme. Die Wolke beginnt dort, wo die Luft nur noch so viel Dampf fasst, wie sie mitgebracht hat (Formel von August, Roche und Magnus).",
+        "moist": "In der Wolke wird Dampf zu Wasser und gibt seine Wärme an die Luft ab. Sie kühlt darum langsamer ab als ohne Wolke.",
+        "sum": "Das Wasser regnet aus, und die Luft sinkt trocken. Hinab erwärmt sie sich schneller, als sie in der Wolke abgekühlt ist; was das ausmacht, bleibt ihr. Zusammen mit dem Absinken aus der Höhe ergibt das die ganze Erwärmung im Modell.",
+        "rain_numbers": "Vom Talboden, bei 80 % Feuchte, beginnt die Wolke auf 429 m. In ihr kühlt die Luft im Mittel nur um 5.6 K je Kilometer ab, auf dem Grat hat sie −3.6 °C, und je Kilogramm sind 4.3 g Wasser ausgeregnet. Im Tal kommt sie mit 25.7 °C an, 10.7 K wärmer als davor. Das ist der Schweizer Typ des Föhns.",
+        "dry": "Unten trägt die Luft nur noch den Dampf, der ihr auf dem Grat geblieben ist, könnte in der Wärme aber viel mehr tragen. Darum ist der Föhn trocken.",
+        "dry_numbers": "Im Modell hat die Luft aus dem Tal danach 21 % Feuchte, die Luft aus 3000 m 17 %. MeteoSchweiz nennt für den typischen Föhn meist 30 bis 40 %, für den Föhn ohne Regen 10 bis 20 %.",
+        "found": "Welcher Weg zählt in der Natur mehr? Meist wirken beide zusammen. Steinacker schreibt die Haupterwärmung in den Alpen dem Absinken zu. In einem nachgerechneten Föhn vom November 2016 war es in sechs Alpentälern für 57 % der Luftpakete das Wichtigste, für 35 % war es die Wärme aus den Wolken (Jansing und Sprenger). Es kommt auf das Wetter an.",
+        "earth": "Wo die Natur mehr ist als das Modell: Luft mischt sich über dem Berg auch mit wärmerer Luft darüber; in 3 von 15 Fällen an der Antarktischen Halbinsel war das der grösste Beitrag (Elvidge und Renfrew). Wie viel Luft vor dem Berg stehen bleibt, hängt vom Wind und von der Schichtung ab; hier stellen Sie es ein. Und warum die warme, leichte Luft überhaupt bis ins Tal hinabkommt und die kalte dort verdrängt, beantwortet das Modell nicht: Das war lange eine Hauptfrage der Föhnforschung.",
+        "link_mountain": "Warum steigende Luft abkühlt und wie die Wolke entsteht, zeigt genauer:",
+        "link_front": "Luft kann auch ohne Berg gehoben werden und sich ausregnen:"
+      },
+      "computed": {
+        "system": "Die Temperatur der Luft nach der Höhe folgt einer Differentialgleichung erster Ordnung. Ohne Wolke ist ihre Lösung eine Gerade; in der Wolke hängt die Abkühlung von Temperatur und Druck ab.",
+        "equation": "Hinauf (↑) kühlt die Luft bis zur Wolke gleichmässig ab, darüber langsamer; hinab (↓) erwärmt sie sich den ganzen Weg gleichmässig.",
+        "solved": "Die Wolkenuntergrenze findet die Seite durch 50 Halbierungen, den Weg durch die Wolke mit dem klassischen Runge-Kutta-Verfahren in Schritten von höchstens 25 m. Zehnmal feinere Schritte ändern die Temperatur auf dem Grat um weniger als ein Millionstel Kelvin. Der Druck ist der der Standardatmosphäre.",
+        "left_out": "Weggelassen: das Mischen mit anderer Luft, Sonne, Schnee und Eis, Regen, der über den Grat geweht wird und verdunstet, und der Wind selbst. Die sinkende Luft gilt als so warm wie ihre Umgebung; genauer gerechnet käme sie aus 3000 m um 0.7 K wärmer an."
+      },
+      "sweet": {
+        "trick": "Warm wird der Föhn, weil er herabkommt. Luft, die sinkt, erwärmt sich je Kilometer um fast 10 K, und das tut sie auf beiden Wegen. Es kommt nur darauf an, dass sie oben nicht zu kalt war. Entweder kam sie schon aus der Höhe, oder der Regen hat ihr beim Aufsteigen Wärme gelassen.",
+        "numbers": "Mit der Luft vom Anfang verrät das Thermometer den Weg kaum: 25.7 °C aus dem Tal, 26.3 °C aus der Höhe, dazwischen nie weniger als 24.7 °C. Denn die stehende Luft wird nach oben etwa so langsam kälter wie Luft, die in der Wolke steigt. Den Unterschied zeigt der Regen vor dem Berg. Stellen Sie 40 % Feuchte ein, und die Wege trennen sich: 19.1 °C aus dem Tal, aus der Höhe weiter 26.3 °C."
+      },
+      "symbols": {
+        "TB": "Temperatur der Luft dort, wo sie herkommt",
+        "T0": "Temperatur im Tal vor dem Berg",
+        "gamma": "Abkühlung der stehenden Luft mit der Höhe",
+        "zB": "Höhe, aus der die Luft stammt",
+        "dTd": "Erwärmung durch das Absinken aus der Höhe",
+        "Gd": "Abkühlung steigender und Erwärmung sinkender Luft ohne Wolke",
+        "g": "Fallbeschleunigung",
+        "cpd": "Wärmekapazität trockener Luft",
+        "es": "Sättigungsdampfdruck: der höchste Dampfdruck, den die Luft fasst",
+        "theta": "Temperatur in Grad Celsius",
+        "abc": "Konstanten der Formel: 610.94 Pa, 17.625 und 243.04 °C",
+        "rs": "Dampf in gesättigter Luft, je Kilogramm trockener Luft",
+        "eps": "Verhältnis der Gaskonstanten von trockener Luft und Dampf, 0.622",
+        "p": "Luftdruck in der jeweiligen Höhe",
+        "pB": "Luftdruck dort, wo die Luft herkommt",
+        "zW": "Höhe, in der die Wolke beginnt",
+        "phi": "relative Feuchte vor dem Berg",
+        "Gw": "Abkühlung der Luft, die in der Wolke steigt",
+        "Lv": "Verdampfungswärme des Wassers, 2501 kJ/kg",
+        "Rsd": "Gaskonstante trockener Luft, 287 J/(kg·K)",
+        "Rsw": "Gaskonstante des Wasserdampfs, 461.5 J/(kg·K)",
+        "T": "Temperatur der Luft",
+        "dT": "wie viel wärmer die Luft hinter dem Berg ankommt als davor",
+        "dTr": "Erwärmung durch den Regen",
+        "zK": "Höhe des Grats",
+        "phiL": "relative Feuchte im Tal hinter dem Berg",
+        "eL": "Dampfdruck im Tal hinter dem Berg",
+        "TL": "Temperatur im Tal hinter dem Berg",
+        "rK": "Dampf, der der Luft auf dem Grat bleibt, je Kilogramm trockener Luft",
+        "p0": "Luftdruck im Tal, 101 325 Pa",
+        "z": "Höhe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "foehn": {
+          "aloft": {
+            "title": "Aus 3 km Höhe: 12 K wärmer",
+            "setting": "15 °C am Boden, −3 °C auf dem Grat in 3000 m, die Luft kommt aus der Höhe des Grats.",
+            "reads": "Steinacker (promet 2006, bei MeteoSchweiz) zeichnet den Föhn ohne Regen mit Beispielwerten: 15 °C vor dem Berg, −3 °C in 3 km, 27 °C dahinter. Elvidge und Renfrew nennen die Herkunft aus grösserer Höhe als ersten der bekannten Gründe.",
+            "why": "Prüft das Absinken allein: Die Seite findet 11.3 K statt 12 K. Die Zeichnung rechnet mit runden 10 K je Kilometer, die Seite mit 9.77 K. Erlaubt sind 7 %."
+          },
+          "poisson": {
+            "title": "Dasselbe über den Druck gerechnet",
+            "setting": "Wie oben: Luft aus 3000 m mit −3 °C.",
+            "reads": "Wikipedia: Die potentielle Temperatur θ = T (P₀/P)^0.286 bleibt bei jeder Bewegung ohne Wärmeaustausch gleich. Der Druck folgt aus der barometrischen Höhenformel der Standardatmosphäre.",
+            "why": "Prüft die Rechnung mit festen 9.77 K je Kilometer an einer strengeren: Über den Druck kommen 12.0 K heraus, auf der Seite 11.3 K. Erlaubt sind 7 %, denn die Seite nimmt die sinkende Luft so warm an wie ihre Umgebung.",
+            "step": "So steht die Rechnung in keiner Quelle. In 3000 m ist der Druck der Standardatmosphäre 701.1 hPa. Auf 1013.25 hPa gebracht, werden aus 270.15 K nach der Formel 300.16 K, also 27.0 °C, 12.0 K mehr als 15 °C."
+          },
+          "kilometre": {
+            "title": "Ein Kilometer hinab: 3.8 K Gewinn",
+            "setting": "Ein Grat von 1000 m, die Luft kommt aus seiner Höhe; die stehende Luft ist dort 6 K kälter als im Tal.",
+            "reads": "Wikipedia: Luft ohne Wolke kühlt beim Steigen um 9.8 °C je Kilometer ab und erwärmt sich beim Sinken ebenso.",
+            "why": "Prüft den Gewinn je Kilometer: 9.8 K weniger die 6 K der stehenden Luft sind 3.8 K, die Seite findet 3.77 K. Der Unterschied ist die Rundung der Quelle."
+          },
+          "cloud": {
+            "title": "In der Wolke: etwa 6 K je Kilometer",
+            "setting": "Luft vom Talboden, 15 °C und 80 %, über 3000 m.",
+            "reads": "Die deutsche Wikipedia: In der Wolke kühlt sich steigende Luft nur noch um etwa 0.6 °C je 100 m ab.",
+            "why": "Prüft das langsamere Abkühlen: Zwischen der Wolkenuntergrenze und dem Grat sind es auf der Seite im Mittel 5.6 K je Kilometer. Die Quelle sagt «etwa»; erlaubt ist ein Zehntel."
+          },
+          "rain": {
+            "title": "Die Wärme aus 4.3 g Regen: 10.7 K",
+            "setting": "Luft vom Talboden, 15 °C und 80 %, über 3000 m.",
+            "reads": "Die deutsche Wikipedia: Der sinkenden Luft fehlt das ausgeregnete Wasser, sie behält aber die Wärme, die es beim Kondensieren abgegeben hat. Die Konstanten stehen in der englischen Wikipedia.",
+            "why": "Prüft den Anteil des Regens an der Energie: Von Hand gerechnet sind es 10.70 K, auf der Seite 10.68 K. Erlaubt sind 2 %, weil die Formel für die Wolke kleine Näherungen enthält.",
+            "step": "So steht die Rechnung in keiner Quelle. Wärme, Höhe und Dampf zusammen, c_pd·T + g·z + L·r, bleiben beim Aufstieg gleich. Auf dem Grat ist die Luft gesättigt; das legt ihre Temperatur fest und damit den Dampf, der ihr bleibt. Es fehlen 4.29 g je Kilogramm, und L·Δr/c_pd sind 10.70 K."
+          },
+          "humidity": {
+            "title": "Föhn ohne Regen: 10 bis 20 % Feuchte",
+            "setting": "Luft aus 3000 m mit 80 % Feuchte.",
+            "reads": "MeteoSchweiz: Beim typischen Föhn liegt die Feuchte meist bei 30 bis 40 %, beim Föhn ohne Regen (antizyklonal) kann sie auf 10 bis 20 % sinken, selten noch tiefer.",
+            "why": "Vergleicht die Trockenheit mit der Erfahrung: Die Seite findet 16.6 %. Erlaubt ist der ganze Bereich der Quelle, von der Mitte aus ein Drittel. Die 80 % in der Höhe sind eine Annahme der Seite."
+          }
+        }
+      },
+      "symbols": {
+        "foehn_T0": "Temperatur im Tal vor dem Berg",
+        "foehn_TL": "Temperatur im Tal hinter dem Berg",
+        "foehn_TK": "Temperatur auf dem Grat",
+        "foehn_dT": "wie viel wärmer die Luft hinter dem Berg ankommt als davor",
+        "foehn_p0": "Luftdruck im Tal, 101 325 Pa",
+        "foehn_pK": "Luftdruck auf dem Grat",
+        "foehn_Gd": "Abkühlung steigender und Erwärmung sinkender Luft ohne Wolke",
+        "foehn_gamma": "Abkühlung der stehenden Luft mit der Höhe",
+        "foehn_zB": "Höhe, aus der die Luft stammt",
+        "foehn_Gw": "mittlere Abkühlung in der Wolke",
+        "foehn_TW": "Temperatur, wo die Wolke beginnt",
+        "foehn_zK": "Höhe des Grats",
+        "foehn_zW": "Höhe, in der die Wolke beginnt",
+        "foehn_cpd": "Wärmekapazität trockener Luft",
+        "foehn_Lv": "Verdampfungswärme des Wassers, 2501 kJ/kg",
+        "foehn_r0": "Dampf der Luft im Tal, je Kilogramm trockener Luft",
+        "foehn_rK": "Dampf, der der Luft auf dem Grat bleibt, je Kilogramm trockener Luft",
+        "foehn_g": "Fallbeschleunigung",
+        "foehn_phiL": "relative Feuchte im Tal hinter dem Berg",
+        "foehn_eL": "Dampfdruck im Tal hinter dem Berg",
+        "foehn_es": "Sättigungsdampfdruck: der höchste Dampfdruck, den die Luft fasst"
+      }
+    }
+  }
+}

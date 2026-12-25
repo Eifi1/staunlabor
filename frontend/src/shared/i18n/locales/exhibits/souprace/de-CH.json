@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "souprace": {
+      "names": {
+        "ball": "Kugel",
+        "cylinder": "Zylinder",
+        "ring": "Ring",
+        "can": "Dose"
+      },
+      "view_race": "Vier Bahnen auf einer Rampe mit Kugel, Zylinder, Ring und Suppendose",
+      "view_energy": "Wie viel der Energie am Fuss im Vorankommen steckt, für jeden der vier",
+      "view_tie": "Zeit der Dose für verschieden zähe Suppen, verglichen mit Kugel, Zylinder und Ring",
+      "energy": {
+        "caption": "Farbig: der Teil der Energie, der am Fuss der Rampe im Vorankommen steckt. Der Rest steckt in der Drehung. Bei flüssiger Suppe ist ein Teil davon auch zu Wärme geworden, und der Balken allein sagt dann nicht, wer zuerst unten ist."
+      },
+      "tie": {
+        "up": "Zeit bis zum Fuss der Rampe, s",
+        "along": "Zähigkeit der Suppe, mm²/s",
+        "caption": "Tiefer ist schneller. Kurve: die Dose auf 2 m Rampe bei 10°, je nach Suppe. Kreise: Hier kommt sie gleichzeitig mit der Kugel oder dem Zylinder an."
+      },
+      "at": {
+        "ramp": "Oben an einer Rampe liegen eine Kugel, ein voller Zylinder, ein Ring und eine Dose Suppe. Alle vier werden im selben Augenblick losgelassen.",
+        "guess": "Raten Sie zuerst, wer gewinnt. Dann giessen Sie eine andere Suppe in die Dose und lassen noch einmal rollen."
+      },
+      "play": {
+        "title": "Alle vier loslassen",
+        "hint": "Raten Sie, wer zuerst unten ist, und starten Sie das Rennen. Danach ändern Sie, was in der Dose ist.",
+        "contents": "In der Dose",
+        "contents_liquid": "Flüssig",
+        "contents_solid": "Fest",
+        "contents_free": "Dreht nie mit",
+        "viscosity": "Zähigkeit der Suppe",
+        "viscosity_hint": "Wasser hat 1 mm²/s, Olivenöl rund 60, Honig über 1000. Klare Brühe ist hier wie Wasser gerechnet.",
+        "steel": "Stahl der Dose",
+        "steel_hint": "Der Stahl dreht sich immer mit. Eine echte Dose hat rund 50 g. Die Suppe wiegt 296 g.",
+        "angle": "Neigung der Rampe",
+        "length": "Länge der Rampe",
+        "size": "Radius von Kugel, Zylinder und Ring",
+        "size_hint": "Probieren Sie es aus: Die Zeiten der drei bleiben gleich. Auch ihr Gewicht spielt keine Rolle.",
+        "caption": "Die Dose ist von der Seite zu sehen, als wäre ihr Deckel aus Glas. Die Punkte schwimmen in der Suppe und zeigen, wie weit sie sich mitdreht. Körper und Bahnen sind nicht im gleichen Massstab gezeichnet, die Bahnen auch flacher. Der Keil unten zeigt die wahre Neigung.",
+        "start_tile": "Dose am Start: Beschleunigung gegenüber freiem Gleiten",
+        "foot_tile": "Dose am Fuss der Rampe",
+        "end_tile": "Dose, wenn der Inhalt ganz mitkommt",
+        "grip_tile": "So viel Haftung braucht die Rampe (Reibungszahl)",
+        "status": {
+          "guess": "Alle vier liegen bereit. Was meinen Sie: Wer ist zuerst unten?",
+          "rolling": "Sie rollen.",
+          "down": "Unten, der Reihe nach: {{places}}."
+        }
+      },
+      "sweet": {
+        "energy": "Die Rampe gibt jedem Körper pro Kilogramm gleich viel Energie. Wer rollt, muss sie teilen: Ein Teil treibt ihn voran, der andere steckt in der Drehung. Von den festen Körpern ist der am schnellsten, der am wenigsten für die Drehung abgibt.",
+        "shape": "Beim Ring sitzt alles am Rand und bewegt sich am schnellsten. Ihm bleibt nur die Hälfte der Energie zum Vorankommen. Dem Zylinder bleiben 67 %, der Kugel 71 %. Bei diesen dreien zählt nur, wie die Masse verteilt ist, nicht wie gross oder schwer sie sind.",
+        "soup": "Dünne Suppe macht etwas, das kein fester Körper kann: Sie bleibt beim Drehen einfach zurück. Die Dose rollt um sie herum, und fast nur der Stahl dreht sich. So stecken im Modell 84 % der Energie im Vorankommen, und die Dose schlägt sogar die Kugel.",
+        "thick": "Je zäher die Suppe, desto schneller nimmt die Wand sie mit. Die Dose startet also rasch und verliert ihren Vorsprung an Tempo erst unterwegs: Mit 50 mm²/s ist sie im Modell vor der Kugel unten, obwohl sie dort schon etwas langsamer rollt. Auf dieser Rampe fällt die Dose im Modell ab 79 mm²/s hinter die Kugel zurück und ab 316 mm²/s auch hinter den Zylinder. Den Ring schlägt sie immer, selbst mit gefrorener Suppe."
+      },
+      "model": {
+        "intro": "Beim Rollen gehören Fahrt und Drehung fest zusammen. Wer schneller werden will, muss auch schneller drehen. Darum wirkt ein rollender Körper träger, als er schwer ist.",
+        "roll": "So stark beschleunigt ein Körper, der rollt und nicht rutscht. β sagt, wie weit aussen seine Masse sitzt. Masse und Radius kürzen sich weg.",
+        "betas": "Für die volle Kugel ist β = 2/5, für den vollen Zylinder 1/2, für den dünnen Ring 1. Auf 2 m Rampe bei 10° braucht die Kugel 1.81 s, der Zylinder 1.88 s und der Ring 2.17 s.",
+        "grip": "Die Drehung kommt von der Reibung am Boden. So gross muss die Reibungszahl mindestens sein, sonst rutscht der Körper.",
+        "slide": "Mit einer Reibungszahl von 0.5 rutscht der Ring ab 45°, der Zylinder ab 56° und die Kugel ab 60°. Die Rampe hier endet bei 30°, und das Modell nimmt an, dass sie genug haftet.",
+        "can": "Die Dose stammt aus einem Unterrichtsversuch: 65 mm breit, Mantel 38.5 g, zwei Deckel zu je 6.25 g, 296 g Brühe. Der Mantel dreht sich wie ein Ring, die Deckel wie Scheiben.",
+        "ends": "Oben: Die Suppe dreht sich noch nicht, 89 % der Beschleunigung ohne jede Drehung bleiben. Unten: Der Inhalt hält Schritt, und es bleiben 64 %, wie bei einer Dose mit festem Inhalt.",
+        "liquid": "Dazwischen reibt die Wand an der Suppe. Die Bewegung dringt Schicht um Schicht nach innen, umso schneller, je zäher die Suppe ist. An der Wand bewegt sich die Suppe so schnell wie die Dose.",
+        "spread": "Das dauert ungefähr R²/ν: mit Wasser rund 18 Minuten, mit einem Öl von 100 mm²/s 11 s. Mit Wasser ist das Rennen im Modell nach 1.66 s längst vorbei.",
+        "real": "Eine echte Brühe strömt nicht so ordentlich. Nach einer Rechnung von Supekar und Panchagnula wird diese Strömung instabil, bei Wasser fast sofort. Wirbel dürften die Suppe dann früher mitnehmen als im Modell. Im Unterricht von Richard Bankhead an einem US-College gewann trotzdem die Dose mit Hühnerbrühe klar vor vier anderen Dosen. Eine Kugel rollte dort nicht mit.",
+        "ramp_link": "Wie eine rollende Kugel immer schneller wird, hört man hier:",
+        "maxwell_link": "Und hier steckt fast die ganze Energie in der Drehung:"
+      },
+      "computed": {
+        "closed": "Die Kraft bleibt gleich, darum genügen fertige Formeln, ohne Zeitschritte. Für die drei festen Körper ist der Weg a·t²/2. Für die Dose mit Flüssigkeit kommt eine Summe dazu.",
+        "sum": "Das Tempo der Dose, gefunden mit der Laplace-Transformation. Jeder Summand steht für ein Muster der Strömung, das mit der Zeit verschwindet. Welche Muster es gibt, sagt die zweite Zeile. Die Seite nimmt die ersten hundert.",
+        "parts": "So viel trägt jedes Muster bei. Am Anfang heben sich alle gerade auf, denn die Dose steht.",
+        "left_out": "Weggelassen sind: Wirbel in der Suppe, die Reibung der Suppe an den Deckeln, eine Luftblase in der Dose, der Rollwiderstand und die Luft. Rutschen kommt im Modell nicht vor."
+      },
+      "symbols": {
+        "a": "Beschleunigung",
+        "g": "Schwerebeschleunigung, 9.81",
+        "alpha": "Neigung der Rampe",
+        "I": "Trägheitsmoment: der Widerstand gegen schnelleres Drehen",
+        "m": "Masse des Körpers",
+        "r": "Radius des Körpers",
+        "M": "Masse der ganzen Dose",
+        "S": "Trägheit des Stahls: Mantel plus halbe Deckel",
+        "mf": "Masse der Suppe",
+        "t": "Zeit",
+        "nu": "Zähigkeit der Suppe (kinematische Viskosität)",
+        "R": "Radius der Dose",
+        "beta": "wie weit aussen die Masse sitzt",
+        "mu": "Reibungszahl zwischen Körper und Rampe",
+        "a0": "Beschleunigung der Dose am Start",
+        "aend": "Beschleunigung, wenn der Inhalt Schritt hält",
+        "u": "Tempo der Suppe rund um die Achse der Dose",
+        "rr": "Abstand von der Achse der Dose",
+        "v": "Tempo der Dose",
+        "C": "Vorsprung an Tempo, den die Dose am Schluss behält",
+        "Ak": "Beitrag eines Musters der Strömung",
+        "k": "Kennzahl eines Musters: je grösser, desto feiner",
+        "kappa": "Dose im Vergleich zur Suppe",
+        "J": "Bessel-Funktionen: die Schwingungsformen in einem Kreis"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "souprace_a": "Beschleunigung",
+        "souprace_g": "Schwerebeschleunigung, 9.81",
+        "souprace_alpha": "Neigung der Rampe",
+        "souprace_I": "Trägheitsmoment: der Widerstand gegen schnelleres Drehen",
+        "souprace_m": "Masse des Körpers",
+        "souprace_r": "Radius des Körpers",
+        "souprace_M": "Masse der ganzen Dose",
+        "souprace_S": "Trägheit des Stahls: Mantel plus halbe Deckel",
+        "souprace_mf": "Masse der Suppe",
+        "souprace_t": "Zeit",
+        "souprace_nu": "Zähigkeit der Suppe (kinematische Viskosität)",
+        "souprace_R": "Radius der Dose",
+        "souprace_v": "Tempo am Fuss der Rampe",
+        "souprace_L": "Länge der Rampe",
+        "souprace_h": "Höhe der Rampe",
+        "souprace_me": "Masse eines Deckels, 6.25 g",
+        "souprace_ms": "Masse des Mantels, 38.5 g",
+        "souprace_pim": "Masse des Stahls durch Masse der Flüssigkeit",
+        "souprace_x": "Weg der Dose, mit Dach seine Laplace-Transformierte",
+        "souprace_s": "Variable der Laplace-Transformation",
+        "souprace_lambda": "Nullstellen der Bessel-Funktion J₁"
+      },
+      "cases": {
+        "souprace": {
+          "ball": {
+            "title": "Die Kugel: 2.206 m/s",
+            "setting": "Die Rampe der Seite, 2 m bei 10°.",
+            "reads": "Rollt ein Körper ohne zu rutschen, ist seine Beschleunigung die Kraft geteilt durch m + I/r². Für eine volle Kugel ist I = 2/5 · m · r².",
+            "why": "Prüft das Tempo der Kugel am Fuss der Rampe. Von Hand: a = 1.216 m/s², v = √(2 · 1.216 · 2) = 2.206 m/s."
+          },
+          "ring": {
+            "title": "Der Ring: 1.845 m/s",
+            "setting": "Die Rampe der Seite, 2 m bei 10°.",
+            "reads": "Ein Dosenmantel ohne Boden und Deckel rollt wie ein Ring und ist unten √(g·h) schnell, egal wie schwer oder gross er ist.",
+            "why": "Prüft das Tempo des Rings. Die Rampe ist 0.347 m hoch, also √(9.807 · 0.347) = 1.845 m/s."
+          },
+          "broth": {
+            "title": "Brühe, die nie mitdreht: 1.331",
+            "setting": "Die Dose der Seite, ihr Inhalt dreht nie mit.",
+            "reads": "Die Brühe ist sehr dünnflüssig, darum wird angenommen, dass sie sich nicht dreht. Das Quadrat des Tempos ist dann 1.77 · g · h.",
+            "why": "Prüft die Dose der Seite gegen die Quelle, aus der sie stammt. Von Hand: (25 + 77 + 592)/(18.75 + 77 + 296) = 1.77, die Wurzel ist 1.331."
+          },
+          "tomato": {
+            "title": "Dicke Tomatensuppe: 1.134",
+            "setting": "Dieselbe Dose mit 303 g festem Inhalt.",
+            "reads": "Die eingedickte Tomatensuppe wird wie ein fester Zylinder behandelt, der sich mit der Dose dreht. Das Quadrat des Tempos ist 1.29 · g · h.",
+            "why": "Prüft die Dose mit festem Inhalt. Von Hand: (25 + 77 + 606)/(18.75 + 77 + 454.5) = 1.29, die Wurzel ist 1.134."
+          },
+          "settled": {
+            "title": "Ein sehr zäher Inhalt: 63.6 % der Beschleunigung",
+            "setting": "Eine Dose mit 51 g Stahl nur im Mantel, 296 g Flüssigkeit mit 100 000 mm²/s.",
+            "reads": "Eine mit Flüssigkeit gefüllte Röhre erreicht am Ende eine feste Beschleunigung. Sie hängt nicht von der Zähigkeit ab, nur vom Verhältnis der Massen.",
+            "why": "Prüft die Beschleunigung der Dose am Fuss der Rampe, wenn die Flüssigkeit Schritt hält. Von Hand: π_m = 51/296, also 2.345/3.689 = 0.636."
+          },
+          "oil": {
+            "title": "Öl in der Dose: 1.827 s",
+            "setting": "Die Dose der Seite mit einer Flüssigkeit von 100 mm²/s.",
+            "reads": "Die Laplace-Transformierte der Drehgeschwindigkeit, für einen Mantel ohne Deckel voller Flüssigkeit.",
+            "why": "Prüft die Summe, mit der die Seite rechnet, gegen einen ganz anderen Rechenweg.",
+            "step": "Die Quelle gibt nur die Transformierte an, keine Zeit. Hier kommen die beiden Deckel dazu, aus dem Tempo wird der Weg, und das Ganze wird numerisch zurückverwandelt. Die Zeit wird so lange eingegrenzt, bis der Weg 2 m ist."
+          }
+        }
+      }
+    }
+  }
+}

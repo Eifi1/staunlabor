@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "xraytube": {
+      "at": {
+        "tube": "Egy cső levegő nélkül. Balra egy izzó szál elektronokat ad le. Sok ezer voltos feszültség húzza őket jobbra, amíg egy fémdarabba, az anódba nem csapódnak.",
+        "picture": "Ahol becsapódnak, a fém felforrósodik. Az energia kis része röntgensugárként távozik. Lefelé előbb egy alumíniumlemez, aztán egy testrész és benne egy csont, végül egy film következik.",
+        "you": "Ön állítja be a feszültséget, és Ön választja a fémet. Nézze meg, milyen sugarak keletkeznek, és hogyan válik el a csont a hústól."
+      },
+      "view_scene": "Röntgencső oldalról: az elektronok az izzószáltól a ferde anódra repülnek, a sugarak a szűrőn és a testen át a filmre jutnak. Mellette a kép felülről",
+      "view_chart": "Színkép: a sugarak energiája az egyes sugár energiája szerint, ahogy a fémben keletkeznek, és a szűrő mögött",
+      "view_trick": "A volfrám színképei 60, 100 és 140 kV-on. A vége a feszültséggel vándorol, a vonalak a helyükön maradnak, és 60 kV-on hiányoznak",
+      "view": {
+        "wire": "Izzószál",
+        "anode": "Anód: {{metal}}",
+        "heat": "Hő: {{heat}} J az 1000 J-ból",
+        "rays": "Sugarak: {{rays}} J",
+        "filter": "{{mm}} mm alumínium",
+        "limb": "Test: {{cm}} cm",
+        "film": "Film",
+        "picture": "A kép",
+        "contrast": "Csont: {{share}} %-kal kevesebb"
+      },
+      "chart": {
+        "caption": "Körvonal: ami a fémben keletkezik. Kitöltve: amit a szűrő átenged. Minden lépcső 1 keV széles, a magassága a benne lévő energia. A felső szélt elérő csúcsok le vannak vágva.",
+        "end": "Vége: {{kev}} keV",
+        "line": "Vonal {{kev}} keV",
+        "axis": "Egy sugár energiája, keV"
+      },
+      "play": {
+        "title": "Állítson elő röntgensugarat",
+        "hint": "Vigye a feszültséget 60-ról 100 kV-ra. Mi vándorol a színképben, és mi jelenik meg újként?",
+        "caption": "Nem méretarányos, és elektrononként sokkal több sugár látszik, mint a valóságban. A számításból adódik, hogy hány végzi a szűrőben, a testben vagy a filmen. A kép megvilágítása mindig olyan, hogy a hús egyformán sötét.",
+        "metal": "Az anód féme",
+        "voltage": "Feszültség",
+        "voltage_hint": "Ennyi kiloelektronvolt (keV) energiája van minden elektronnak a becsapódáskor. Orvosi képekhez körülbelül 20–150 kV kell.",
+        "filter": "Alumínium a sugárban",
+        "filter_hint": "A lemez főleg a lágy, kis energiájú sugarakat tartja vissza.",
+        "limb": "A testrész vastagsága",
+        "limb_hint": "Ebből 1 cm csont. Az 5 és a 20 cm van megjelölve.",
+        "of_1000": "az 1000 J-ból",
+        "metals": {
+          "tungsten": "Volfrám",
+          "molybdenum": "Molibdén",
+          "copper": "Réz"
+        },
+        "status": {
+          "none": "{{metal}}: nincs sugár {{end}} keV fölött, és nincsenek vonalak a legbelső héjról. Ehhez az elektronoknak több mint {{edge}} keV-ot kellene hozniuk.",
+          "barely": "{{metal}}: nincs sugár {{end}} keV fölött, és alig vannak vonalak. Az elektronok csak kicsit hoznak többet a szükséges {{edge}} keV-nál.",
+          "lines": "{{metal}}: nincs sugár {{end}} keV fölött. Vannak viszont vonalak, a legerősebb {{line}} keV-nál, mert az elektronok több mint {{edge}} keV-ot hoznak.",
+          "rough": "{{metal}}: nincs sugár {{end}} keV fölött. Vannak viszont vonalak, a legerősebb {{line}} keV-nál. Ilyen messze a {{edge}} keV-os küszöb fölött az erősségük csak becslés."
+        },
+        "tiles": {
+          "heat": "Hő",
+          "brake": "Fékezési sugarak",
+          "line": "A vonalak sugarai",
+          "line_rays": "A vonalak sugarai egymillió elektronra",
+          "shortest": "Legrövidebb hullám",
+          "mean": "Egy sugár átlagos energiája a szűrő mögött",
+          "filter": "A testig eljut",
+          "flesh": "Ebből átjut a húson",
+          "contrast": "Kevesebb a csont mögött"
+        }
+      },
+      "model": {
+        "intro": "A fémben az elektronok eltérülnek és lefékeződnek, leginkább az atommagok közelében. Amit egy elektron itt elveszít, sugárként elrepülhet: ez a fékezési sugárzás.",
+        "end": "Egy elektron nem adhat le több energiát, mint amennyit hoz. A feszültség ezért éles véget szab. Minél több energiája van egy sugárnak, annál rövidebb a hulláma.",
+        "end_numbers": "100 kV-on minden elektronnak 100 keV energiája van, és egyetlen hullám sem rövidebb 12,4 pikométernél. Egy pikométer a méter billiomod része.",
+        "kramers": "Kramers törvénye: a fékezési sugarak energiája egyenes vonalban csökken a végéig. Összeadva ez olyan hányad, amely a feszültséggel és az atommag protonjainak számával nő.",
+        "kramers_numbers": "Volfrámmal, 100 kV-on 1000 J-ból ebben a modellben 7,4 J lesz fékezési sugárzás és 0,16 J vonal. Valamivel több mint 992 J hő. A szabály k értéke, a kilovoltonkénti egymilliomod, csak durván ismert: egy Los Alamos-i méréssorozat volfrámra 0,22–0,74 milliomodot talált.",
+        "knock": "Egy gyors elektron ki is lökhet egy másikat az atom legbelső héjáról. Amikor kintebbről egy másik a helyére lép, a különbség sugárként repül el. Ez fémenként más, de egy fémnél mindig ugyanaz: egy vonal.",
+        "moseley": "Moseley törvénye a legerősebb vonalra, amelynek neve Kα: az energiája az eggyel csökkentett rendszám négyzetével nő.",
+        "moseley_numbers": "Rézre ez 8,00 keV, a mért érték 8,05. Molibdénre 17,15 a 17,48 keV helyett, volfrámra 54,4 az 59,3 helyett. Nehéz atomokra a képlet túl egyszerű, ezért az oldal a mért értékekkel rajzol.",
+        "lines": "Átlagosan ennyi sugarat ad egy elektron a vonalakhoz. Az U_K küszöb alatt egyet sem.",
+        "lines_numbers": "Volfrámnál a küszöb 69,5 kV. 100 kV-on egymillió elektron 259 ilyen sugarat ad. A képletet volfrámra, a küszöb háromszorosáig ellenőrizték. Hogy az N₀ = 0,00103 a másik két fémre is érvényes, az feltevés.",
+        "through": "Minden centiméter ugyanakkora hányadot vesz ki az azonos energiájú sugarakból. A lágy sugarak sokkal többet veszítenek, mint a kemények.",
+        "filter_numbers": "100 kV-on, 2,5 mm alumíniummal, a sugarak energiájának még 42 %-a eljut a testig. A 30 keV alatti sugarak hányada eközben 45-ről 11 %-ra csökken. Ezek a lágy sugarak különben szinte mind a testben maradnának: terhelik, de a képhez nem adnak semmit.",
+        "contrast_numbers": "A csontban sok a kalcium, ezért többet nyel el, mint a hús, a lágy sugaraknál a legfeltűnőbben. 5 cm vastagságnál és 50 kV-on a csont mögé 72 %-kal kevesebb érkezik, 100 kV-on még 40 %-kal. Cserébe több jut át: 20 cm-nél és 100 kV-on a sugárzásból több mint hatszor annyi, mint 50 kV-on. Aki képet készít, a kettőt mérlegeli.",
+        "real": "A valóságban a kép fakóbb, mint itt. A sugarak egy része a testben csak eltérül, és mégis eléri a filmet, de rossz helyen. Ezt az oldal nem számolja, és dózist sem.",
+        "photoeffect": "Fordítva is megy: egy fényrészecske átadja az energiáját egy elektronnak:",
+        "bragg": "A réz vonala olvashatóvá teszi a kristályokat:",
+        "shielding": "Hogy mi állítja meg a sugárzást, azt egy másik oldal mutatja:"
+      },
+      "computed": {
+        "system": "Egyetlen differenciálegyenlet elég: az út minden darabján ugyanakkora hányad tűnik el. Megoldása minden energiára egy exponenciális függvény.",
+        "sum": "A sugarakat energiájuk szerint 1 keV széles rekeszekbe osztjuk. Minden rekesz külön halad át az alumíniumon, a húson és a csonton, aztán mindent összeadunk.",
+        "table": "Hogy az anyagok mennyire gyengítenek, az amerikai NIST intézet táblázataiban áll. Két energia között az oldal logaritmikus skálán olvas le. A számlálás 5 keV-nál kezdődik. A lágyabb sugarakat úgy vesszük, hogy a csőben maradtak.",
+        "left_out": "Kimaradnak azok a sugarak, amelyeket maga a fém nyel el, a második héj lágyabb vonalai, a feszültség ingadozása és a sugarak iránya. A film itt egyszerűen az energiát számolja."
+      },
+      "sweet": {
+        "trick": "Két dolog keletkezik egyszerre. A feszültség dönti el, hol ér véget a színkép. A fém dönti el, hol állnak a vonalak.",
+        "sixty": "60 kV-on a volfrám fékezési sugarai 60 keV-ig érnek, tehát túl az 59,3 keV-os vonalon. A vonal mégis hiányzik. Előbb ugyanis egy elektronnak teljesen ki kell kerülnie a legbelső héjról, és ez 69,5 keV-ba kerül."
+      },
+      "trick": {
+        "caption": "Volfrám szűrő nélkül három feszültségen, mind azonos léptékben, ugyanannyi elektronra. Szaggatva: a vége."
+      },
+      "symbols": {
+        "E": "egy sugár energiája",
+        "e": "az elektron töltése",
+        "U": "a cső feszültsége",
+        "lambda": "legrövidebb hullám",
+        "h": "Planck-állandó",
+        "c": "fénysebesség",
+        "w": "a fékezési sugarak energiája elektrononként, a színkép minden keV-jában",
+        "k": "tapasztalati érték, 0,000001 kilovoltonként",
+        "Z": "protonok száma a fém atommagjában",
+        "eta": "az elektronok energiájának hányada, amely fékezési sugárzás lesz",
+        "EK": "a legerősebb vonal energiája",
+        "ER": "az elektront a hidrogénben kötő energia, 0,0136 keV",
+        "N": "a vonalak sugarai elektrononként",
+        "N0": "sugarak elektrononként a küszöb kétszeresénél",
+        "UK": "küszöb: ettől a feszültségtől repül ki egy elektron a legbelső héjról",
+        "I": "ami a sugarakból megmarad",
+        "I0": "ami az elején megvan",
+        "mu": "gyengítés centiméterenként, anyagtól és energiától függően",
+        "x": "út az anyagban",
+        "W": "a hús mögé és a csont mögé érkező energia",
+        "Wi": "energia az i-edik rekeszben, ahogy a fémben keletkezik",
+        "mus": "gyengítés alumíniumban, húsban és csontban",
+        "a": "az alumínium vastagsága",
+        "d": "a testrész vastagsága",
+        "b": "a csont vastagsága, 1 cm",
+        "C": "ennyivel kevesebb érkezik a csont mögé"
+      }
+    },
+    "checks": {
+      "cases": {
+        "xraytube": {
+          "end": {
+            "title": "60 kV-on: nincs 21 pm alatti hullám",
+            "setting": "Volfrám 60 kV-on.",
+            "reads": "Duane és Hunt törvénye: a legrövidebb hullám csak a feszültségtől függ.",
+            "why": "A színkép éles végét ellenőrzi. A forrás 21 pm-re kerekít, a képlete 20,66-ot ad."
+          },
+          "share": {
+            "title": "1000 J-ból 7,4 J lesz fékezési sugárzás",
+            "setting": "Volfrám 100 kV-on.",
+            "reads": "Feszültség szorozva a protonok számával és egy milliomoddal.",
+            "why": "Azt ellenőrzi, milyen kevés lesz sugárzás. A forrás maga is közelítésnek nevezi a szabályt."
+          },
+          "nicholas": {
+            "title": "Mérve 40 kV-on: 3,9 J az 1000 J-ból",
+            "setting": "Volfrám 40 kV-on.",
+            "reads": "Az a hányad, amelyet Nicholas 1930-ban Rump méréseiből meghatározott.",
+            "why": "Az ökölszabályt egy méréssel veti össze. A szabály 2,96 J-t ad, nagyjából negyedével kevesebbet. A források számai a szorzójára nagyon eltérnek."
+          },
+          "moseley": {
+            "title": "A réz vonala Moseley szerint: 8,00 keV",
+            "setting": "Réz 40 kV-on, szűrő nélkül.",
+            "reads": "Moseley törvénye Z = 29-cel és a hidrogén kötési energiájával.",
+            "why": "Azt a képletet ellenőrzi, amellyel az elemeket a vonalaik alapján sorba lehetett rakni. A mért érték 8,05 keV."
+          },
+          "lines": {
+            "title": "A vonalak 259 sugara egymillió elektronra",
+            "setting": "Volfrám 100 kV-on.",
+            "reads": "Storm képlete minden irányban összeadva és elosztva az elektronok számával.",
+            "why": "A vonalak erősségét ellenőrzi a küszöb fölött.",
+            "step": "A forrás másodpercenként, milliamperenként és térszögenként számolja a sugarakat. A gömb 4π, egy milliamper pedig másodpercenként 6,2415 · 10¹⁵ elektron. Tehát 5,1 · 10¹¹ · 4π · (100/69,525 − 1)^1,67 / 6,2415 · 10¹⁵ = 0,000259 elektrononként."
+          },
+          "shadow": {
+            "title": "A csont a képen: 62,5 %-kal kevesebb",
+            "setting": "Volfrám 60 kV-on, 2,5 mm alumínium, 5 cm test.",
+            "reads": "Kramers egyenese, alumíniumban, húsban és csontban gyengítve, minden energiára összeadva.",
+            "why": "A filmen lévő képet ellenőrzi. Kézzel a lépések százszor finomabbak, mint az oldalon.",
+            "step": "Ezt az értéket egyik forrás sem adja meg. Kramers egyeneséből és a NIST táblázataiból következik: az alumínium mögött minden energia egyszer 5 cm húson, egyszer 4 cm húson és 1 cm csonton halad át. A 0,01 keV-os lépésekben vett összeg 62,48 %-kal kevesebbet ad."
+          }
+        }
+      },
+      "symbols": {
+        "xraytube_U": "a cső feszültsége",
+        "xraytube_Z": "protonok száma a fém atommagjában",
+        "xraytube_W": "a fékezési sugarak energiája",
+        "xraytube_eta": "az elektronok energiájának hányada, amely fékezési sugárzás lesz",
+        "xraytube_lambda": "legrövidebb hullám",
+        "xraytube_E": "a legerősebb vonal energiája",
+        "xraytube_N": "a vonalak sugarai egymillió elektronra",
+        "xraytube_C": "Storm állandója, 5,1 · 10¹¹ sugár másodpercenként, milliamperenként és térszögenként",
+        "xraytube_n": "elektronok, amelyeket egy milliamper másodpercenként hoz",
+        "xraytube_UK": "küszöb: ettől a feszültségtől repül ki egy elektron a legbelső héjról",
+        "xraytube_contrast": "ennyivel kevesebb érkezik a csont mögé",
+        "xraytube_s": "színkép az alumínium mögött",
+        "xraytube_ray": "egy sugár energiája",
+        "xraytube_mu": "gyengítés centiméterenként alumíniumban, húsban és csontban"
+      }
+    }
+  }
+}

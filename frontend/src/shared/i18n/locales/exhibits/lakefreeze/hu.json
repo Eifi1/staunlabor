@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "lakefreeze": {
+      "at": {
+        "lake": "Egy tó fekszik a hideg levegő alatt, és napról napra hűl. Kettévágva látja, a fenti és a lenti hőmérséklettel és a jéggel.",
+        "play": "Azután cserélje ki a vizet: egyszer olyanra, amely minden fok hideggel nehezebb lesz, egyszer olyanra, amelynek a jege elsüllyed."
+      },
+      "view": {
+        "lake": "Egy kettévágott tó a hőmérsékleteivel, a jéggel és három hallal",
+        "air": "Levegő {{temp}}",
+        "ice": "Jég {{m}} m",
+        "deep": "{{m}} m mély"
+      },
+      "chart": {
+        "view": "A jég vastagsága a tél napjai során, ha a jég úszik és ha elsüllyed",
+        "floats": "A jég úszik",
+        "sinks": "A jég elsüllyed",
+        "up": "A jég vastagsága, m",
+        "along": "Napok a hideg kezdete óta",
+        "caption": "Az úszó jég önmagát fékezi: minél vastagabb, annál lassabban nő. Az elsüllyedő jég egyenletesen nő tovább, amíg a tó meg nem telik."
+      },
+      "density": {
+        "view": "A víz sűrűsége 0 és 10 °C között, a csúccsal valamivel 4 °C alatt",
+        "up": "A víz sűrűsége, kg/m³",
+        "along": "Hőmérséklet, °C",
+        "stays": "A hidegebb fent marad",
+        "goes_down": "A hidegebb lesüllyed",
+        "caption": "A különbségek parányiak; a tengely nem nullánál kezdődik. A jég messze a kép alatt lenne, 916 kg/m³-nél."
+      },
+      "play": {
+        "title": "Hagyja befagyni a tavat",
+        "hint": "Hagyja múlni a napokat. Azután cserélje ki a vizet, és hasonlítsa össze ugyanazt a napot.",
+        "world": "Víz a tóban",
+        "worlds": {
+          "real": "Valódi víz",
+          "plain": "A 4 °C-os csúcs nélkül",
+          "sinks": "Süllyedő jég"
+        },
+        "speeds": {
+          "1": "1 nap/s",
+          "5": "5 nap/s"
+        },
+        "day": "Nap",
+        "day_unit": "d",
+        "air": "Levegő",
+        "depth": "A tó mélysége",
+        "stir": "Ilyen mélyre kever a szél",
+        "stir_hint": "4 °C alatt már csak az a réteg hűl tovább, amelyet a szél megkever. Ha a fenékig kever, az egész tó kihűl.",
+        "caption": "Minél sötétebb a víz, annál melegebb. A hurkok mutatják, hol keveredik. A halak és a jégdarabok nem méretarányosak, és csak ott látszanak, ahol elég nyílt víz van.",
+        "first_tile": "Első jég napja",
+        "solid_tile": "Teljes befagyás napja",
+        "deep_tile": "Víz a fenéken",
+        "frozen_tile": "A tó megfagyott része",
+        "status": {
+          "mixing": "Az egész tó keveredik és hűl: mindenütt {{top}} °C.",
+          "skin": "Fent a víz {{top}} °C-os és könnyebb. Lent {{deep}} °C marad.",
+          "stirred": "A szél a fenékig kever, az egész tó tovább hűl: {{top}} °C.",
+          "ice": "Fent {{ice}} cm jég van, a fenéken {{deep}} °C.",
+          "ice_cold": "Fent {{ice}} cm jég van, alatta a víz mindenütt 0 °C-os.",
+          "chilling": "A jég elsüllyed, lent elolvad, és így hűti a mély vizet: még {{deep}} °C.",
+          "filling": "A tó a fenéktől kezdve telik meg jéggel: {{share}} % fagyott meg.",
+          "solid": "A tó teljesen befagyott, mind a {{depth}} m."
+        }
+      },
+      "sweet": {
+        "peak": "A víz két különössége hat együtt. Az első: valamivel 4 °C alatt a legnehezebb. Amíg a tó ennél melegebb, a lehűlt víz lesüllyed, és minden keveredik. Ez alatt a hidegebb víz könnyebb, és fent marad. Már csak ennek a vékony rétegnek kell elérnie a 0 °C-ot, ezért ott kezdődik a jég.",
+        "floats": "A második: a jég úszik. Egy köbméter jég 84 kg-mal könnyebb egy köbméter víznél. A jég fedőként fekszik a tavon, és a hőnek rajta át kell távoznia. A modellben az oldal kezdő tava a 100. napon már csak a tizedét veszti annak, amit a nyílt víz vesztene.",
+        "both": "Gyakran mondják, hogy a 4 °C-os csúcs nélkül a tó a fenekétől fagyna be. A modellben ez nem elég: a jég akkor később jön, az 5,1. nap helyett a 8,4. napon, és alatta a víz 4 helyett 0 °C-os, de a fedő megmarad. Csak ha a jég elsüllyed, akkor fagy be a tó alulról, és 106 nap múlva teljesen befagyott. Fedővel a jég ekkor még csak körülbelül egy méter vastag."
+      },
+      "model": {
+        "intro": "A modellhez elég a tó egy négyzetmétere fentről a fenékig. A számok az oldal kezdő tavára érvényesek: 5 m mély, 10 °C-os, a levegő −10 °C-os, és a szél a legfelső métert keveri.",
+        "density": "Ilyen nehéz a víz 0 és 40 °C között minden hőmérsékleten. 3,98 °C-on a legnehezebb. 0 °C-on egy köbméter 132 g-mal könnyebb, és ez elég az úszáshoz.",
+        "cooling": "Minél nagyobb a különbség a levegőhöz képest, annál gyorsabban hűl a tó. Egy mélyebb tónak arányosan több idő kell.",
+        "mixing": "Majdnem 4 °C-ig minden víz lesüllyed, amely fent lehűl. Ezért az egész tó egyszerre hűl, és ez 4,3 napig tart.",
+        "skin": "Az első jég. Az első rész az egész tó ideje a csúcsig, a második a megkevert réteg ideje egyedül. Ez csak 0,8 nap.",
+        "plain": "Ha a hidegebb víz mindig nehezebb volna, az egész tónak el kellene érnie a 0 °C-ot, mielőtt a jég megmaradhatna. Ez 8,4 napig tart.",
+        "ice": "Ilyen vastag lesz az úszó jég. A hőnek a jégen át kell távoznia, ezért egyre lassabban nő. A 100. napon 99 cm.",
+        "ice_link": "Hogyan nő a tó jege napról napra, hó alatt is:",
+        "sinks": "Ha a jég elsüllyedne, fent a víz nyílt maradna, és minden nap ugyanannyi hőt vesztene. Először a jég lent elolvadna, és 3,9 nap alatt 0 °C-ra hűtené a mély vizet. Azután ott maradna, amíg a tó meg nem telik.",
+        "real": "Egy valódi tóban a hideg és a mély víz határa nem éles. Erős szélben vagy sekély tóban az egész víz 0 °C közelébe hűl, mielőtt a jég megjön. A szelet a csúszkával állíthatja be.",
+        "cellar_link": "A talaj is távol tartja a fagyot a mélytől:"
+      },
+      "computed": {
+        "closed": "A tél minden szakaszának zárt képlete van. Nem kellenek időlépések, csak azok a napok, amikor az egyik szakasz átmegy a következőbe.",
+        "newton": "A hűlés egyenlete: amennyi hőt a tó veszít, az hiányzik a hőmérsékletéből. A megkevert rétegnél d áll D helyén.",
+        "chosen": "A hőveszteség, négyzetméterenként és fokonként 20 W, dél-finnországi tavakra vonatkozó becslés. A modell a vízre és a jégre egyformának veszi. Feltevés a kezdeti 10 °C, az állandó levegő is, és hogy a süllyedő jég egyenletesen hűti a mély vizet, és hézag nélkül fekszik.",
+        "left_out": "Kimarad a nap, a hó, a befolyó víz, a tófenék melege és az a hő, amelyet a mély víz a jégnek ad. Ahol a jég 4 °C-os vízbe nő bele, 5 %-kal több hőveszteség kell. A modell nem mondja meg, hogy a jég elbír-e terhet."
+      },
+      "symbols": {
+        "T": "a víz hőmérséklete",
+        "T0": "kezdeti hőmérséklet, 10 °C",
+        "Ta": "a levegő hőmérséklete",
+        "Tm": "az a hőmérséklet, amelyen a víz a legnehezebb, 3,98 °C",
+        "t": "idő",
+        "tau": "időállandó: ennyi idő után a levegőhöz mért különbség 37 %-a marad",
+        "tice": "idő az első jégig",
+        "tcold": "idő, amíg az egész tó 0 °C-os lesz",
+        "tsolid": "idő, amíg a tó teljesen befagy",
+        "rho": "a víz sűrűsége",
+        "rhom": "legnagyobb sűrűség, 999,975",
+        "rhow": "a víz sűrűsége a hő számításához, 1000",
+        "rhoi": "a jég sűrűsége, 916,2",
+        "a": "a képlet számai: 301,797, 522528,9 és 69,34881",
+        "c": "a víz hőkapacitása, 4184",
+        "D": "a tó mélysége",
+        "d": "mélység, ameddig a szél kever",
+        "gamma": "hőveszteség négyzetméterenként és fokonként, 20",
+        "theta": "fagyösszeg: nulla alatti fokok szorozva az idővel",
+        "h": "a jég vastagsága",
+        "k": "a jég hővezető képessége, 2,22",
+        "L": "olvadáshő, 333 550"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lakefreeze": {
+          "light": {
+            "title": "Víz 0 °C-on: 999,843 kg/m³",
+            "setting": "Valódi víz, 30. nap, a víz közvetlenül a jég alatt.",
+            "reads": "A Wikipédia nyolc számjeggyel adja meg a víz sűrűségét 0 °C-on.",
+            "why": "Azt ellenőrzi, hogy az oldal képlete könnyebbé teszi-e a hideg vizet. 3,98 °C-on 999,975 kg/m³."
+          },
+          "peak": {
+            "title": "Az egész tó 3,98 °C-ig: 4,33 nap",
+            "setting": "Az oldal kezdő tava: 5 m mély, 10 °C-os, a levegő −10 °C.",
+            "reads": "Newton lehűlési törvénye, azzal a hőveszteséggel, amelyet Leppäranta dél-finnországi tavakra becsül.",
+            "why": "A hűlést ellenőrzi, amíg minden keveredik. Kézzel: 12,11 · ln(20/13,98) = 4,33 nap."
+          },
+          "plain": {
+            "title": "A csúcs nélkül: jég csak 8,39 nap után",
+            "setting": "Ugyanez a tó olyan vízzel, amely minden fok hideggel nehezebb lesz.",
+            "reads": "Ha a víz a fagyáspontján volna a legnehezebb, a tó addig keveredne. Newton törvénye megadja az időt 0 °C-ig.",
+            "why": "A tavat ellenőrzi a 4 °C-os csúcs nélkül. Kézzel: 12,11 · ln 2 = 8,39 nap."
+          },
+          "first": {
+            "title": "Az első jég: 5,14 nap után",
+            "setting": "Valódi víz, a szél a legfelső métert keveri.",
+            "reads": "Gyenge szélben csak vékony hideg réteg fekszik a 4 °C-os víz fölött, amikor a jég megjön.",
+            "why": "Azt ellenőrzi, mikor kezdődik a jég. Kézzel: 4,33 + 2,42 · ln(13,98/10) = 5,14 nap.",
+            "step": "A forrás nem ad időt. Itt először az egész tó hűl 3,98 °C-ig, azután csak a legfelső méter, mindkettő Newton törvénye szerint."
+          },
+          "floating": {
+            "title": "Úszó jég a 100. napon: 98,6 cm",
+            "setting": "Valódi víz, 100. nap.",
+            "reads": "A vízen úszó jég a fagyösszeg gyökével nő, a levegőhöz való átmenet fékezi.",
+            "why": "Az oldal jegét egy áttekintő cikk egyenletével ellenőrzi. Kézzel: √(0,111² + 1,191) − 0,111 = 0,986 m.",
+            "step": "A forrás az első jégtől számol. Ezért itt a fagy csak az 5,14. naptól számít. A levegőhöz való átmenet ugyanaz a 20 W, mint a víznél."
+          },
+          "solid": {
+            "title": "Ha a jég elsüllyed: 105,5 nap után teljesen befagy",
+            "setting": "Ugyanez a tó, amelynek a jege elsüllyed.",
+            "reads": "Egy kilogramm jég akkor keletkezik, ha 333,55 kJ hőt elvontak. Egy kilogramm víz egy fokos hűtéséhez 4,184 kJ kell.",
+            "why": "Azt a napot ellenőrzi, amikor a tó tele van jéggel. Kézzel: 5,14 + 3,86 + 96,51 = 105,5 nap.",
+            "step": "Egyetlen forrás sem számolja ki ezt a tavat. Itt a mély víz és a fagyás hőjét osztjuk el azzal, amit a 0 °C-os nyílt víz egy nap alatt veszít."
+          }
+        }
+      },
+      "symbols": {
+        "lakefreeze_T0": "kezdeti hőmérséklet, 10 °C",
+        "lakefreeze_Tm": "az a hőmérséklet, amelyen a víz a legnehezebb, 3,98 °C",
+        "lakefreeze_Ta": "a levegő hőmérséklete",
+        "lakefreeze_rhow": "a víz sűrűsége a hő számításához, 1000",
+        "lakefreeze_c": "a víz hőkapacitása, 4184",
+        "lakefreeze_D": "a tó mélysége",
+        "lakefreeze_d": "mélység, ameddig a szél kever",
+        "lakefreeze_gamma": "hőveszteség négyzetméterenként és fokonként, 20",
+        "lakefreeze_tau": "időállandó: ennyi idő után a levegőhöz mért különbség 37 %-a marad",
+        "lakefreeze_t1": "idő az első jégig",
+        "lakefreeze_L": "olvadáshő, 333 550",
+        "lakefreeze_rho": "a víz sűrűsége",
+        "lakefreeze_t": "idő",
+        "lakefreeze_h": "a jég vastagsága",
+        "lakefreeze_k": "a jég hővezető képessége, 2,22",
+        "lakefreeze_theta": "fagyösszeg: nulla alatti fokok szorozva az idővel",
+        "lakefreeze_rhoi": "a jég sűrűsége, 916,2",
+        "lakefreeze_t3": "idő, amíg a tó teljesen befagy"
+      }
+    }
+  }
+}

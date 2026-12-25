@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "ruin": {
+      "at": {
+        "purses": "Az asztalon két erszény zseton fekszik, tíz az Önében és harminc a másikban. Minden körben feldobnak egy érmét: fejnél Ön kap egy zsetont a másik erszényből, írásnál Ön ad egyet. A játék addig tart, amíg az egyik erszény ki nem ürül.",
+        "wheel": "Az érme helyett egy rulettkerék is dönthet. Ön a pirosra tesz, a 37 rekeszből 18-ra. Feketénél veszít, és a zöld nullánál is. Némelyik keréken két nulla van, akkor 38 a rekesz."
+      },
+      "view_game": "A két erszény és a zsetonok útja körről körre",
+      "view_chance": "Az összes zseton megszerzésének esélye a saját rész szerint",
+      "view_finer": "A pénz ugyanazon negyede egyre apróbb zsetonokban",
+      "scene": {
+        "mine": "Ön: {{n}}",
+        "other": "A másik: {{n}}",
+        "top": "A másik erszény üres: {{n}} ×",
+        "foot": "Az Ön erszénye üres: {{n}} ×",
+        "round": "{{n}}. kör",
+        "over": "Vége a(z) {{n}}. körben"
+      },
+      "play": {
+        "title": "Amíg az egyik erszény ki nem ürül",
+        "hint": "Töltse meg az erszényeket, válasszon érmét vagy kereket, és tétet. A „Mindent” az egész erszényt teszi fel, vagy csak annyit, amennyi még hiányzik. A „+100” egyszerre száz játszmát játszik le.",
+        "coin": "Érme vagy kerék",
+        "coins": {
+          "fair": "Szabályos érme",
+          "zero": "Piros, egy nulla",
+          "zeros": "Piros, két nulla"
+        },
+        "stake": "Tét körönként",
+        "stakes": {
+          "one": "Egy zseton",
+          "all": "Mindent"
+        },
+        "speed": "Kör másodpercenként",
+        "per_s": "{{n}}/s",
+        "mine": "Zsetonok az Ön erszényében",
+        "other": "Zsetonok a másik erszényben",
+        "chips": "zseton",
+        "more": "Még száz játszma",
+        "caption": "Felül az összes zseton, balra az Önéi, jobbra a másik erszényéi. Alatta az Ön erszényének zsetonjai, ennek a játszmának a körei szerint: alul az Ön erszénye üres, felül a másik, szaggatva a kezdet. A számok az ott végződött játszmákat számolják.",
+        "status": {
+          "fair": "{{coin}}: az összes zseton {{chance}} % valószínűséggel Önhöz kerül. Ez éppen az Ön része a zsetonokból.",
+          "unfair": "{{coin}}: az összes zseton {{chance}} % valószínűséggel Önhöz kerül, szabályos érmével ez {{fair}} % volna. A játszma végéig Ön átlagosan {{staked}} zsetont tesz fel, és átlagosan {{lost}} zsetont veszít."
+        },
+        "tally_none": "Még egy játszma sem ért véget.",
+        "tally": "Lejátszott játszmák: {{games}}. Ebből a másik erszény ürült ki előbb: {{won}}, ez {{share}} %. Körök játszmánként átlagosan: {{rounds}}.",
+        "chance": "Esély az összes zsetonra",
+        "share": "Az Ön része a zsetonokból",
+        "ceiling": "Legfeljebb, bármily teli az erszénye",
+        "rounds": "Kör átlagosan",
+        "staked": "Feltett zseton átlagosan",
+        "lost": "Veszteség átlagosan",
+        "kept": "A végén marad átlagosan"
+      },
+      "chart": {
+        "axis": "Zsetonok az Ön erszényében kezdetkor",
+        "caption": "Annak esélye, hogy a végén minden zseton Önnél legyen, aszerint, hogy kezdetben hány az Öné. A pont az Ön beállítása. A gyűrű azt mutatja, az eddig lejátszott játszmák mekkora részében ürült ki előbb a másik erszény."
+      },
+      "finer": {
+        "axis": "Zsetonok az Ön erszényében, a másikban háromszor annyi",
+        "all": "Mindent a pirosra, egy nulla",
+        "caption": "Az összes pénz negyede egyre apróbb zsetonokban, körönként egyet feltéve: annak esélye, hogy a végén minden az Öné. Összehasonlításul az, amikor minden körben minden a pirosra kerül."
+      },
+      "model": {
+        "intro": "A játszma egyetlen számban áll: az Ön erszényének zsetonjaiban. Minden körben feljebb vagy lejjebb lép, amíg nullára vagy az összes zsetonra nem ér. Ez egy véletlen bolyongás két vég között, ahol megáll.",
+        "step": "A k zsetonról induló esély az eggyel több és az eggyel kevesebb zsetonhoz tartozó esélyek átlaga, mindegyik annyira számítva, amennyire valószínű, hogy az következik. Üres erszénnyel nulla, az összes zsetonnal egy.",
+        "fair": "Szabályos érmével az esély egyenlő lépésekben nő nulláról egyre, tehát éppen az Ön része a zsetonokból. A játszma pedig átlagosan annyi körig tart, amennyi az Ön zsetonjainak és a másikéinak szorzata.",
+        "fair_numbers": "Tíz a harminc ellen: 25 % és átlagosan 300 kör. Ötven az ötven ellen: 50 % és 2500 kör.",
+        "unfair": "A pirosra téve egy nullával a lépések már nem egyenlők: mindegyik az előző 19/18-szorosa, két nullával 10/9-szerese. A másik erszény minden további zsetonjával ugyanilyen arányban csökken az a határ, amelyen a legtelibb saját erszény sem jut túl.",
+        "unfair_numbers": "Tíz a harminc ellen a pirosra: 9,3 % egy nullával, 2,8 % kettővel. Száz a száz ellen egy nullával: 0,45 %, és bármennyi saját zsetonnal sem lesz több 0,45 %-nál.",
+        "cost": "Ami a végén átlagosan hiányzik, az a rész, amelyet a nulla minden tétből elvesz, 1/37 vagy 2/38, szorozva az addig feltett összes zsetonnal. Szabályos érmével ez nulla: átlagosan megmarad, amit hozott.",
+        "cost_numbers": "Tíz a harminc ellen, egy nulla, körönként egy zseton: egy tízes erszényből átlagosan 232 zseton kerül fel tétként, mert ugyanazok a zsetonok újra meg újra átmennek az asztalon. Ennek harminchetede 6,3 zseton.",
+        "bold": "Aki minden körben mindent feltesz, vagy csak annyit, amennyi még hiányzik, hamarabb végez. Ekkor már csak az x részarány számít, a zsetonok száma nem. A fele alatt meg kell nyernie a kört, és kétszeres részaránnyal megy tovább. A felétől egyetlen nyerés elég, vesztés után pedig megmarad a maradék.",
+        "bold_numbers": "Tíz a harminc ellen egy nullával: 23,7 %, átlagosan 1,5 kör és 19,7 feltett zseton után. Matematikailag bizonyított, hogy egy ilyen keréken semmilyen tétrakás nem ad nagyobb esélyt. Ez az igazságos 25 % alatt marad, és átlagosan így is veszít az ember.",
+        "bank": "És a bank? Nem nyer meg minden játszmát. Átlagosan a nulla miatt nyer, és mivel jóval többje van, szinte soha nem neki kell abbahagynia. Egy soha ki nem ürülő bank egy valószínűséggel tönkreteszi azt, aki mindig tovább játszik, még szabályos érmével is. Egy nullával tíz zseton átlagosan 370 körig tart, körönként egy zsetonnal.",
+        "history": "A feladat régi: Christiaan Huygens 1657-ben tűzte ki a szerencsejátékokról írt könyvében, játékosonként tizenkét ponttal. A „játékos csődje” nevet csak jóval később kapta.",
+        "links": "Hogyan talál haza egy végek nélküli bolyongás, hogyan nyer két vesztes játék, milyen hosszúak lesznek a sorozatok, és hogyan található meg a jobb automata:"
+      },
+      "symbols": {
+        "unit": "zseton",
+        "rounds": "kör",
+        "Pk": "annak valószínűsége, hogy k zsetonról indulva mind az Öné lesz",
+        "k": "zsetonok az Ön erszényében most",
+        "N": "az összes zseton együtt",
+        "p": "egy kör megnyerésének valószínűsége: 1/2, 18/37 vagy 18/38",
+        "q": "egy kör elvesztésének valószínűsége, 1 − p",
+        "P": "annak valószínűsége, hogy a végén minden zseton az Öné",
+        "a": "zsetonok az Ön erszényében kezdetkor",
+        "b": "zsetonok a másik erszényben kezdetkor",
+        "R": "körök, amíg az egyik erszény kiürül, átlagosan",
+        "r": "vesztés a nyeréshez: 19/18 egy nullával, 10/9 kettővel",
+        "edge": "az a rész, amelyet a nulla átlagosan minden tétből elvesz: 0, 1/37 vagy 2/38",
+        "S": "az összes zseton, amelyet a végéig feltesz, átlagosan",
+        "F": "annak valószínűsége, hogy a végén minden az Öné, ha minden körben mindent feltesz",
+        "x": "az Ön része az összes zsetonból"
+      },
+      "computed": {
+        "system": "Az esélyek egyenlete három szomszédot köt össze: ez a másodrendű differenciálegyenlet lépésenkénti megfelelője. Két alapmegoldása van, az állandó 1 és r hatványai. Hogy melyikből mennyi kell, a két vég mondja meg. Szabályos érmével a kettő egybeesik, és a második helyére maga k lép, az egyenes.",
+        "rounds": "Körönként egy zsetonnal annyi a kör, ahány zsetont feltettek, így az átlagos veszteség a számukat is megadja. Szabályos érmével itt nulla per nulla állna; ott a két erszény szorzata érvényes.",
+        "bold": "A „Mindent” tétnél az oldal körről körre követi a szabályt, és számon tartja, mekkora valószínűséggel tart még a játszma, amíg ez 10⁻¹⁸ alá nem csökken.",
+        "games": "A mutatott játszmákat az oldal valóban lejátssza, körről körre, egy számítási eljárás (Mulberry32) véletlen számaival. Minden újraindítás másokat vesz. A kiszámított esély körül szóródnak, száz játszma gyakran néhány százalékponttal.",
+        "left_out": "Kimarad az asztal legkisebb és legnagyobb tétje, a rulett többi fogadása, azok a szabályok, amelyek nullánál a tét felét visszaadják, a vesztés utáni duplázás és a kettőnél több játékos. A zsetonok semmit sem jelentenek, a játék nem pénzre megy."
+      },
+      "sweet": {
+        "why": "Egy pechsorozat jóval előbb kiüríti a kis erszényt, mint a nagyot: tíz elveszített zseton, és az Öné üres; a másik harmincat is elvisel. Az igazságos csak annyit jelent, hogy átlagosan senki sem nyer. Száz tíz-a-harminc-ellen játszmából Ön átlagosan 75-ször elveszíti a tíz zsetonját, és 25-ször nyer harmincat, 75-ször 10 pedig ugyanannyi, mint 25-ször 30.",
+        "zero": "Nullával az is számít, milyen aprók a zsetonok. Váltsa a pénz ugyanazon negyedét kisebbekre, körönként egyet téve fel: a szabályos érme 25 %-nál marad. A pirosra egy nullával 23,0 % egy zseton három ellen, 9,3 % tíz a harminc ellen, és 1,3 % 25 a 75 ellen.",
+        "cost": "A nulla a maga harminchetedét nem egyszer veszi el az Ön erszényéből, hanem minden tétből. Az apróbb zsetonok több kört jelentenek, és minden zsetont sokszor feltesznek. Ezt semmilyen tétrakás nem szünteti meg: átlagosan mindig elveszíti mindannak a harminchetedét, amit feltett."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ruin": {
+          "pennies": {
+            "title": "Nyolc az öt ellen szabályos érmével: 5/13",
+            "setting": "8 zseton 5 ellen, szabályos érme, körönként egy zseton.",
+            "reads": "Két játékos érmét dob, a vesztes mindig ad egy pennyt a nyertesnek, amíg az egyiké nem lesz mind. A 8 pennys játékos egy 5 pennyssel szemben 5/13 valószínűséggel marad pénz nélkül.",
+            "why": "Azt ellenőrzi, mekkora valószínűséggel ürül ki előbb a saját erszény, a forrás törtjével szemben: 0,3846."
+          },
+          "long": {
+            "title": "Ötven az ötven ellen: 2500 kör",
+            "setting": "50 zseton 50 ellen, szabályos érme, körönként egy zseton.",
+            "reads": "Szabályos érmével átlagosan x-szer (a − x) kör kell, ha x zsetonnal kezd valaki, és a zsetont akar. 50-nel és 100-as céllal ez 2500, meglepően sok.",
+            "why": "A játszma átlagos hosszát ellenőrzi a forrás számával szemben."
+          },
+          "zero": {
+            "title": "Tíz a harminc ellen a pirosra: 9,3 %",
+            "setting": "10 zseton 30 ellen, piros egy nullával, körönként egy zseton.",
+            "reads": "A forrás annak valószínűségét adja, hogy valaki z zsetonnal tönkremegy, mielőtt M zsetonja lenne. Egy mínusz ez az összes zseton esélye. Egy egyszerű piros fogadás a 37 rekeszből 18-ban nyer.",
+            "why": "Az egy nullával adódó esélyt ellenőrzi, itt pontos törtekkel számolva: 0,0932 egy negyed helyett."
+          },
+          "finer": {
+            "title": "Minden zseton kettőre váltva: 2,6 %",
+            "setting": "20 zseton 60 ellen, piros egy nullával, körönként egy zseton.",
+            "reads": "A forrás megmondja, hogyan változik az esély, ha minden zsetonból kétszer annyi lesz, és körönként továbbra is egyet tesznek fel. Ha a fogadás nem igazságos, kisebb lesz.",
+            "why": "Az oldal trükkjét ellenőrzi: ugyanaz a pénz apróbb zsetonokban, és a 9,3 %-ból 2,6 % lesz."
+          },
+          "bold": {
+            "title": "Mindent feltéve, egy a hét ellen: háromszor piros",
+            "setting": "1 zseton 7 ellen, piros egy nullával, minden körben mindent.",
+            "reads": "Aki minden körben mindent feltesz, és a pénz nyolcada az övé, annak háromszor egymás után kell nyernie: 1, 2, 4, 8. A forrás erre p³-t ad.",
+            "why": "Azt a szabályt ellenőrzi, amelyet az oldal a „Mindent” tétnél követ, a forrás értékével szemben: 0,1151."
+          },
+          "drawn": {
+            "title": "Ezer lejátszott játszma, öt a tizenöt ellen",
+            "setting": "5 zseton 15 ellen, szabályos érme, körönként egy zseton.",
+            "reads": "A másik akkora valószínűséggel marad pénz nélkül, amekkora a saját rész az összes zsetonból: 5/20.",
+            "why": "Az oldal körről körre lejátszott játszmáit ellenőrzi a kiszámított eséllyel szemben: az első ezerből 263. A lejátszott játszmák szóródnak, ezért 17 % megengedett, valamivel több mint három standard hiba."
+          }
+        }
+      },
+      "symbols": {
+        "ruin_P1": "annak valószínűsége, hogy az első játékos pénz nélkül marad",
+        "ruin_P2": "annak valószínűsége, hogy a második játékos pénz nélkül marad",
+        "ruin_n12": "a két játékos zsetonjai kezdetkor",
+        "ruin_g": "körök a végéig, átlagosan",
+        "ruin_x": "saját zsetonok kezdetkor",
+        "ruin_a": "az összes zseton együtt, a cél",
+        "ruin_p": "egy kör megnyerésének valószínűsége",
+        "ruin_q": "egy kör elvesztésének valószínűsége",
+        "ruin_qz": "annak valószínűsége, hogy a cél előtt tönkremegy",
+        "ruin_f": "annak valószínűsége, hogy x zsetonról eléri az a célt, körönként egy zsetonnal",
+        "ruin_F": "annak valószínűsége, hogy mindent megnyer, ha minden körben mindent feltesz; zárójelben a saját rész"
+      }
+    }
+  }
+}

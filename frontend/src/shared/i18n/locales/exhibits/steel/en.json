@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "steel": {
+      "at": {
+        "blade": "A glowing blade of plain carbon steel, cut across: you look into the steel while it cools. Left to cool in the furnace it turns soft and bends. Plunged into water, the same steel turns hard enough for a cutting edge.",
+        "play": "Choose what the blade cools in and how thick it is, and let it cool. Watch the middle: in a thick piece the water comes too late for it."
+      },
+      "view_cut": "The blade cut across: structure, temperature and hardness from side to side",
+      "view_race": "How the middle and the outside cool, with the times in which pearlite forms",
+      "view_thick": "Hardness in the middle over the blade's thickness, for furnace, air, oil and water",
+      "media": {
+        "furnace": "Furnace",
+        "air": "Air",
+        "oil": "Oil",
+        "water": "Water"
+      },
+      "cut": {
+        "hardness": "Hardness, HRC",
+        "austenite": "Austenite",
+        "pearlite": "Pearlite",
+        "martensite": "Martensite",
+        "middle": "middle {{at}} °C",
+        "face": "outside {{at}} °C"
+      },
+      "play": {
+        "title": "Cool the blade",
+        "hint": "The film always takes eight seconds, and its clock runs faster and faster. In the cut, colours show the glow and patterns the structure.",
+        "cool": "Cool it",
+        "skip": "To the end",
+        "thin": "Thin blade",
+        "thick": "Thick bar",
+        "medium": "Cool in",
+        "thickness": "Thickness",
+        "thickness_hint": "From side to side. The marks: a blade of 4 mm and a bar of 25 mm.",
+        "face_tile": "Hardness outside",
+        "middle_tile": "Hardness in the middle",
+        "pearlite_tile": "Pearlite in the middle",
+        "rate_tile": "Cooling of the middle at 720 °C",
+        "critical_tile": "No pearlite from",
+        "half_tile": "Half pearlite at",
+        "caption": "A cut through the blade, always drawn equally wide. In each layer pearlite grows from below and martensite from above; between them is what is still austenite. Underneath, the hardness of the cold blade.",
+        "status": {
+          "cooling": "The blade is cooling.",
+          "hard": "Hard right through: {{face}} HRC outside, {{middle}} in the middle. But as it is now, such steel is also brittle.",
+          "skin": "Only a skin of {{mm}} mm on each side has turned hard, {{face}} HRC outside. The middle came too late: {{middle}} HRC.",
+          "soft": "Too slow: in the middle {{share}} % of the steel became pearlite. It has {{middle}} HRC; fully quenched steel has 64."
+        }
+      },
+      "race": {
+        "up": "Temperature in °C",
+        "along": "Time, each mark much longer",
+        "caption": "Thick line: the middle; dashed: the outside. In the grey zone, steel held at one temperature becomes pearlite: it begins at the left edge and is done at the right. Below the dashed level line, martensite forms."
+      },
+      "thick": {
+        "up": "Hardness in the middle, HRC",
+        "along": "Thickness in mm",
+        "caption": "The thicker the piece, the more slowly its middle cools and the softer it stays. In oil that happens to thinner blades than in water."
+      },
+      "model": {
+        "intro": "Above 727 °C this steel is austenite: the iron atoms form a lattice in which the carbon is dissolved. Below that there is no longer room for it. It gathers in fine layers of iron carbide, with almost pure, soft iron between them. This layered structure is called pearlite. But for that the carbon has to travel, and that takes time.",
+        "held": "This is how long steel held at the temperature T takes until the share X is pearlite. Just below 727 °C there is little to drive it; far below, the carbon hardly gets anywhere; in between it goes fastest.",
+        "nose": "In this model that is at 572 °C: the first per cent is there after 0.47 s, 99 % after 8.7 s. At 700 °C the first per cent takes 10 s, at 300 °C 53 s.",
+        "sum": "Steel that is cooling stops nowhere. So each moment counts only as much as things hurry at its temperature, and all of them together give the share X. Below one per cent the model reckons with naught.",
+        "critical": "Cooled evenly, the steel escapes the pearlite only from 392 K/s; at 40 K/s half of it becomes pearlite. These numbers belong to a steel with an assumed 0.6 % of manganese. With 0.75 %, about half the pace would do, 204 K/s.",
+        "snap": "What is still austenite at 199 °C snaps over: the lattice distorts with the carbon inside it, and no atom has to travel. That is martensite. How much there will be depends only on the temperature, not on the time.",
+        "left": "At 20 °C, 14 % of the austenite is left in the model. Wikipedia gives 6 to 10 % for such steel.",
+        "mix": "The hardness of a mixture, by share, from that of pearlite and that of martensite. It is reckoned in Vickers and shown in Rockwell C (HRC): the less deep a diamond cone sinks in, the higher the number.",
+        "scale": "The values come from a lecture at IIT Kharagpur for steel of this kind: 10 to 20 HRC in the furnace, 30 to 35 in air, 64 in water. The page takes 15 and 32.5 and draws a straight line between them over the logarithm of the pace: the faster pearlite forms, the finer and harder it is, here up to 400 HV at most.",
+        "temper": "Quenched steel is too brittle for most uses. So it is tempered: warmed once more, moderately, it gives up some hardness for toughness. Steel with a light straw tint was about 205 °C warm. This page reckons only as far as the quench.",
+        "glow": "Why the blade first glows red:",
+        "film": "Why there is a skin of steam between hot steel and water at first:"
+      },
+      "computed": {
+        "system": "The blade is a plate that gives off heat through its two sides only. For that the heat equation has a solution as a series: each term is a wave across the thickness that dies away exponentially by itself, the short ones first.",
+        "series": "The temperature at the distance x from the middle after the time t. The numbers μₙ come from the condition at the surface: what arrives from inside, the water has to take away.",
+        "numbers": "For still water h = 5000 W/(m²·K), from the ASM Handbook. For oil (1100) and air (70), h is chosen so that the middle cools about as fast as in the bars French and Klopsch measured in 1925. In the furnace the temperature falls by 1 K a minute, an assumption. The page reckons 13 layers from the middle outwards, each in 280 steps.",
+        "left_out": "Left out: the heat set free by the change itself; the skin of steam and the boiling in water; that h, k and the heat capacity change with temperature; edges and tip; stresses, warping and cracks; bainite, which forms at lower temperatures and counts as pearlite here. Grain size and manganese are assumed. This is no guide to hardening steel."
+      },
+      "sweet": {
+        "trick": "One plunges the blade into water so that the carbon can no longer get away. Cooled slowly, it arranges itself in layers, and the iron between them stays soft. Cooled fast, it is stuck, strains the lattice, and the steel turns hard. It is the same steel; only the time was different.",
+        "thick": "The middle can only lose its heat through the steel around it. In a bar of 25 mm, after nine seconds in water, the outside is at about 325 °C and the middle still at about 710 °C. In this model the middle turns at least half hard in water up to a thickness of 16.5 mm, in oil only up to 5.4 mm.",
+        "price": "The blade of 4 mm has 64 HRC after the water, 59 after the oil, 35 in air, and 15 after 14 hours in the furnace."
+      },
+      "symbols": {
+        "T": "temperature",
+        "Tb": "temperature of the bath, 20",
+        "X": "share of pearlite",
+        "S": "progress of the change: a number that grows with X",
+        "t": "time since the plunge",
+        "mu": "number of the series' n-th term",
+        "l": "half the blade's thickness",
+        "tau": "time to the share X at a fixed temperature",
+        "tau1": "time scale of the change at this temperature",
+        "F": "influence of the composition, 4.9 s·K³",
+        "G": "grain size number (ASTM), 6",
+        "T1": "temperature below which pearlite can form, 727",
+        "Q": "how strongly heat makes the carbon mobile, 13,840",
+        "Y": "share of martensite",
+        "Ms": "temperature below which martensite forms",
+        "c": "carbon, 0.76",
+        "m": "manganese, 0.6",
+        "H": "hardness of the mixture",
+        "HP": "hardness of the pearlite",
+        "HM": "hardness of the quenched steel, 799",
+        "T0": "temperature at the start, 875",
+        "Cn": "weight of the n-th term",
+        "x": "distance from the middle",
+        "a": "thermal diffusivity of hot steel, 5.35 · 10⁻⁶",
+        "h": "heat transfer at the surface",
+        "k": "thermal conductivity of hot steel, 27.3"
+      }
+    },
+    "checks": {
+      "cases": {
+        "steel": {
+          "critical": {
+            "title": "Fast enough for no pearlite: 430 K/s",
+            "setting": "Water, 2 mm thick.",
+            "reads": "Wikipedia, “Martensite”, after Marks' Standard Handbook: if thin steel of this kind cools from 750 to 450 °C in 0.7 s, no pearlite forms.",
+            "why": "Checks the pace from which the blade escapes the pearlite. The source names a pace that is enough; in the model 392 K/s is already enough. The number hangs strongly on the assumed manganese and the grain size."
+          },
+          "plate": {
+            "title": "A plate of 25.4 mm in water: 31 K/s in the middle",
+            "setting": "Water, 25.4 mm thick.",
+            "reads": "French and Klopsch, Bureau of Standards 1925: a steel plate of 1 · 4 · 4 inches, plunged into water at 875 °C, cools at its centre by 31 °C a second as it passes 720 °C.",
+            "why": "Checks the cooling against a measurement. The model comes to 27.6 K/s; the measured plate also gave off heat at its edges, the page's has none."
+          },
+          "bar": {
+            "title": "A bar of 19 mm in air: 2.37 K/s",
+            "setting": "Air, 8.4 mm thick.",
+            "reads": "French and Klopsch 1925: a round bar of ¾ · 3 inches cools in air by 2.37 °C a second at 720 °C. Shapes with equal surface per volume cool equally fast.",
+            "why": "Checks the cooling in air. The plate of 8.4 mm has as much surface per volume as the bar. The page's heat transfer is chosen after these bars, one for every thickness."
+          },
+          "half": {
+            "title": "Half pearlite, half martensite: 54 HRC",
+            "setting": "Oil, 5.4 mm thick.",
+            "reads": "R. N. Ghosh, NPTEL, IIT Kharagpur: 54 HRC is the hardness of a structure of 50 % martensite and 50 % pearlite.",
+            "why": "Checks the hardness of the mixture. The page mixes the hardnesses of the two pure structures by share and comes to 55.3."
+          },
+          "left": {
+            "title": "Austenite left over: 13.9 %",
+            "setting": "Water, 2 mm thick, outside.",
+            "reads": "Andrews 1965: martensite begins at 539 − 423 · C − 30.4 · Mn. Bhadeshia: of the austenite, the share e^(−0.011 · (Ms − T)) is left.",
+            "why": "Checks what is still austenite after the quench. Wikipedia gives 6 to 10 % for such steel: the model leaves a little too much.",
+            "step": "With 0.76 % carbon and 0.6 % manganese, Ms = 539 − 321.5 − 18.2 = 199.3 °C. At 20 °C, e^(−0.011 · 179.3) = 0.139 is left."
+          },
+          "held": {
+            "title": "Held at 550 °C: half pearlite after 4.78 s",
+            "setting": "Oil, 4 mm thick; what is checked is the zone in the chart.",
+            "reads": "Wijnen and others 2024, after Li and others 1998: the formula for the time to the share X and the integral S(X).",
+            "why": "Checks the grey zone in the chart. The integral is reckoned here in another way than on the page, which reads it from a table.",
+            "step": "F = e^1.585 = 4.88. At 550 °C, 2^1.92 · 177³ · e^(−13,840/823.15) = 1.05, so τ₁ = 4.66 s. With S(0.5) = 1.026 that gives 4.78 s."
+          }
+        }
+      },
+      "symbols": {
+        "steel_tau": "time to the share X at a fixed temperature",
+        "steel_X": "share of pearlite",
+        "steel_T": "temperature",
+        "steel_F": "influence of the composition, 4.9 s·K³",
+        "steel_S": "progress of the change: a number that grows with X",
+        "steel_G": "grain size number (ASTM), 6",
+        "steel_T1": "temperature below which pearlite can form, 727",
+        "steel_Q": "how strongly heat makes the carbon mobile, 13,840",
+        "steel_v": "cooling of the middle",
+        "steel_T0": "temperature at the start, 875",
+        "steel_Tb": "temperature of the bath, 20",
+        "steel_Cn": "weight of the n-th term",
+        "steel_mu": "number of the series' n-th term",
+        "steel_a": "thermal diffusivity of hot steel, 5.35 · 10⁻⁶",
+        "steel_l": "half the blade's thickness",
+        "steel_t": "time since the plunge",
+        "steel_h": "heat transfer at the surface",
+        "steel_k": "thermal conductivity of hot steel, 27.3",
+        "steel_vc": "even cooling at which just 1 % pearlite forms",
+        "steel_taup": "time to 1 % pearlite at a fixed temperature",
+        "steel_H": "hardness of the mixture",
+        "steel_HP": "hardness of the pearlite",
+        "steel_HM": "hardness of the quenched steel, 799",
+        "steel_A": "austenite left over",
+        "steel_Ms": "temperature below which martensite forms",
+        "steel_c": "carbon, 0.76",
+        "steel_m": "manganese, 0.6",
+        "steel_x": "share summed over"
+      }
+    }
+  }
+}

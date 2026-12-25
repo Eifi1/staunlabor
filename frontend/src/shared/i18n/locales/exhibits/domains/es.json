@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "domains": {
+      "at": {
+        "nail": "Un clavo de hierro está dentro de una bobina, dibujado cortado a lo largo. Cada cuadradito es un dominio en el que todos los imanes atómicos apuntan en la misma dirección. El color dice en cuál.",
+        "play": "Encienda y apague el campo de la bobina, golpee el clavo con el martillo, póngalo al rojo. Lo que se ve es un modelo con 1728 dominios; en el hierro real suelen ser microscópicos y mucho más numerosos."
+      },
+      "view_nail": "El clavo cortado dentro de la bobina, cada dominio del color de su dirección",
+      "view_loop": "La imanación del clavo según el campo de la bobina",
+      "view_jumps": "Los saltos del último recorrido: cuántos dominios giraron a la vez y con qué campo",
+      "view_trick": "Ocho dominios, antes unos contra otros y después todos en la misma dirección",
+      "view": {
+        "field": "Campo: {{field}}",
+        "left": "magnético hacia la izquierda",
+        "right": "magnético hacia la derecha"
+      },
+      "chart": {
+        "field": "Campo de la bobina",
+        "magnetisation": "Imanación",
+        "size": "Dominios a la vez",
+        "none": "todavía ningún salto",
+        "loop_caption": "La ida y la vuelta son dos caminos: el lazo pálido va de lleno a lleno y vuelve, la línea de color es el camino de su clavo.",
+        "jumps_caption": "Cada raya es un salto del último recorrido en una dirección. Con hierro real, una bobina con amplificador y altavoz hace audibles esos saltos como un crepitar, el ruido de Barkhausen."
+      },
+      "play": {
+        "title": "Un clavo en la bobina",
+        "hint": "Encienda el campo y vuelva a apagarlo. ¿Qué queda?",
+        "material": "Material",
+        "soft": "Hierro dulce",
+        "steel": "Acero",
+        "on": "Campo sí",
+        "off": "Campo no",
+        "blow": "Golpe",
+        "heat": "Calentar",
+        "field": "Campo de la bobina",
+        "field_hint": "En la unidad del modelo: 1 es lo que empuja al principio cada dominio vecino. Por encima de cero el campo apunta a la derecha, por debajo a la izquierda.",
+        "spread": "Defectos en el hierro",
+        "spread_hint": "Lo distinto que es el entorno de los dominios, por la suciedad y los defectos del cristal. Con pocos defectos casi todo gira de una vez; con muchos, a saltos pequeños.",
+        "coupling": "Empuje de los vecinos",
+        "coupling_hint": "Con qué fuerza empuja un dominio a sus vecinos hacia su propia dirección. Con cero, cada uno gira por su cuenta.",
+        "each_tile": "en cada dominio",
+        "mean_tile": "en todo el clavo, de media",
+        "stays_tile": "queda tras un campo pleno",
+        "against_tile": "campo contrario que gira la mitad",
+        "jumps_tile": "saltos de lleno a lleno",
+        "largest_tile": "salto mayor, en dominios",
+        "status": {
+          "new": "Un clavo nuevo: {{right}} de {{all}} dominios apuntan a la derecha, los demás a la izquierda. En conjunto, {{m}} % de imanación.",
+          "moving": "El campo cambia despacio. Un dominio que gira puede arrastrar a sus vecinos.",
+          "field": "{{m}} % de imanación en el campo. Saltos en el último recorrido: {{jumps}}. Dominios que giraron a la vez en el mayor: {{largest}}.",
+          "quiet": "{{m}} % de imanación en el campo. En el último recorrido no ha girado ningún dominio.",
+          "off": "El campo está apagado. El clavo tiene {{m}} % de imanación.",
+          "blow": "Tras el golpe, el clavo tiene {{m}} % de imanación.",
+          "heat": "Calentado y enfriado, cada dominio sorteado de nuevo: {{m}} % de imanación."
+        },
+        "caption": "El clavo cortado a lo largo, arriba y abajo las espiras de la bobina. El modelo solo conoce dos direcciones; el hierro real tiene más."
+      },
+      "trick": {
+        "before": "antes",
+        "after": "después",
+        "mean": "de media",
+        "caption": "Los mismos ocho dominios, cada uno igual de fuerte antes y después de imantar. Solo cambian las direcciones."
+      },
+      "sweet": {
+        "trick": "El campo no vuelve magnético el hierro, que ya lo es: cada dominio tiene sus 2,15 teslas completos, atraiga algo el clavo o no. Mientras los dominios apuntan unos contra otros, se anulan. Imantar es girarlos hasta que apunten en la misma dirección.",
+        "numbers": "En el modelo, el clavo nuevo de hierro dulce tiene −4 % de imanación, 100 % en el campo fuerte, 91 % al apagarlo y de nuevo 0 % tras cuatro golpes. El acero sujeta mejor sus dominios: queda el 99 %, y tras cuatro golpes todavía el 75 %. Cuánto sacude un golpe y con qué firmeza sujeta el acero son supuestos.",
+        "hammer": "Un golpe también puede hacer lo contrario. Un campo débil de 0,3 por sí solo lleva el clavo dulce nuevo al 5 % en el modelo. Tras seis golpes en el mismo campo es el 43 %: cada golpe suelta los dominios, y el campo dirige hacia dónde caen."
+      },
+      "model": {
+        "intro": "Pierre-Ernest Weiss propuso en 1906 que el hierro consta de tales dominios. El modelo de aquí es de Sethna, Dahmen y Myers: una cuadrícula de dominios, cada uno con el polo norte a la derecha (+1) o a la izquierda (−1). Tres cosas empujan sobre él.",
+        "push": "El empuje sobre un dominio: el campo de la bobina, cada uno de los cuatro vecinos con J hacia su dirección (en el borde son menos) y un campo propio que representa la suciedad y los defectos del lugar.",
+        "turn": "Un dominio solo gira cuando el empuje en su contra alcanza la sujeción K, a la derecha o a la izquierda. Entre medias se queda como está. Por eso el clavo recuerda un campo que ya no está.",
+        "avalanche": "Un dominio que gira empuja ahora a sus vecinos en la nueva dirección. Algunos giran también y arrastran a otros: una avalancha. De lleno a la izquierda a lleno a la derecha, el clavo dulce del principio necesita 313 saltos así; en el mayor giran 94 dominios.",
+        "dirt": "Los defectos deciden el tamaño de los saltos. Con hierro casi limpio (0,3), en el modelo los 1728 dominios giran en un solo salto. Con muchísimos defectos (4) hay 827 saltos, y ninguno arrastra más de 19 dominios.",
+        "grip": "La sujeción K es añadido nuestro y representa el acero duro, que retiene sus dominios. Desplaza cada salto exactamente en K y no cambia ninguno: con K = 1,5 hace falta un campo contrario de 2,53 en vez de 1,03 para girar la mitad.",
+        "mean": "La imanación de todo el clavo es la media de sus dominios. Cada uno tiene siempre la plena.",
+        "real": "El hierro real es más que este modelo. Allí se mueven las paredes entre los dominios, se enganchan en defectos y se sueltan de golpe. Y el propio campo del clavo empuja en contra. Por eso hay dominios, y por eso un clavo corto de hierro dulce conserva en realidad menos que aquí.",
+        "to_curie": "Por encima de la temperatura de Curie los dominios desaparecen; al enfriarse el hierro se forman de nuevo. Lo que el calor hace con el magnetismo lo muestra",
+        "to_compass": "Imanes que se orientan unos a otros y que se ven uno por uno:",
+        "to_transformer": "Hierro cuyos dominios gira sin cesar la corriente alterna lo hay en"
+      },
+      "computed": {
+        "system": "El campo no avanza a pasos fijos, sino directamente al valor en que cede el siguiente dominio.",
+        "next": "El campo del próximo salto camino de la derecha: el menor con el que gira uno de los dominios que apuntan a la izquierda. Después se prueban sus vecinos, luego los de estos, hasta que todo queda quieto.",
+        "order": "El orden en que se recorre una avalancha no importa. Y cuando el campo vuelve de un rodeo a su valor más alto hasta entonces, cada dominio apunta exactamente como antes.",
+        "shake": "Un golpe da a cada dominio por un instante un campo al azar con una dispersión de 2; después el clavo queda en reposo sin él. Al calentar se sortea cada dirección y luego el clavo queda en reposo en el campo de la bobina. Ambas cosas son supuestos.",
+        "full": "La imanación plena del hierro a temperatura ambiente: la medida de Crangle y Goodman (1971) por la densidad.",
+        "left_out": "Se dejan fuera el propio campo del clavo, más de dos direcciones, las paredes que se mueven, el temblor del calor y las corrientes parásitas. Los campos son números del modelo, no medidas."
+      },
+      "symbols": {
+        "F": "empuje sobre el dominio i",
+        "H": "campo de la bobina",
+        "J": "empuje de un vecino",
+        "Sj": "dirección del vecino j, +1 o −1",
+        "h": "campo propio del dominio i, al azar",
+        "Si": "dirección del dominio i, +1 o −1",
+        "K": "sujeción de un dominio",
+        "Bmean": "imanación del clavo, de media",
+        "Bs": "imanación plena de un dominio, 2,15",
+        "N": "número de dominios, 1728",
+        "Hnext": "campo con el que gira el siguiente dominio",
+        "mu0": "constante magnética",
+        "sigma": "momento magnético por kilogramo, 217,6",
+        "rho": "densidad del hierro, 7874"
+      }
+    },
+    "checks": {
+      "cases": {
+        "domains": {
+          "chain": {
+            "title": "Una cadena de dominios: 71 % girados",
+            "setting": "Una cadena de un dominio de ancho; defectos 1, vecinos 1, campo 1.",
+            "reads": "Dhar, Shukla y Sethna 1997: la solución exacta para dominios con z vecinos, aquí z = 2, cuando el campo viene de muy abajo.",
+            "why": "Comprueba la regla y las avalanchas con una solución exacta. Se cuenta el centro de 400 cadenas al azar; el botón de ajuste muestra la primera, que por sí sola se desvía más. La media coincide al 1 %."
+          },
+          "again": {
+            "title": "De vuelta al campo de antes: 100 % de los dominios como antes",
+            "setting": "El clavo dulce, campo 1.",
+            "reads": "Sethna y otros 1993: si el campo retrocede y vuelve, el clavo regresa exactamente al estado en que dejó el camino.",
+            "why": "Comprueba la memoria del modelo: el campo va de 1 a −0,5 y otra vez a 1. Por el camino giran dominios, y al final cada uno apunta como antes."
+          },
+          "corner": {
+            "title": "Hierro sin defectos: un salto en 3,5",
+            "setting": "Acero, sin defectos, vecinos 1, campo 3,5.",
+            "reads": "Sethna, Dahmen y Myers 2001: un dominio gira en cuanto cambia de dirección el empuje de campo, vecinos y campo propio.",
+            "why": "Comprueba dónde empieza una avalancha y que recorre todo el clavo.",
+            "step": "Sin defectos, el campo propio es cero. La que gira más fácilmente es una esquina, con solo dos vecinos en contra: H = 2 · 1 + 1,5 = 3,5. Junto a un dominio girado hay luego siempre otro que no tiene más en contra."
+          },
+          "grip": {
+            "title": "Acero frente a hierro dulce: 1,5 más de campo contrario",
+            "setting": "El clavo de acero, sin campo.",
+            "reads": "Wikipedia, «Magnetic domain»: las paredes de los dominios se enganchan en defectos del cristal, por eso los estados imantados pueden ser muy estables.",
+            "why": "Comprueba que la sujeción solo ensancha el lazo y no toca los saltos.",
+            "step": "De lleno a lleno, cada dominio gira en cuanto el empuje alcanza K en vez de cero. Así cada salto llega K más tarde, y la mitad del ancho del lazo crece en K = 1,5."
+          },
+          "full": {
+            "title": "Hierro lleno: 2,15 T",
+            "setting": "El clavo dulce en el campo más fuerte.",
+            "reads": "Crangle y Goodman 1971: 217,6 J/(T·kg) a temperatura ambiente. Densidad según Wikipedia: 7,874 g/cm³.",
+            "why": "Comprueba lo que hay en cada dominio y que el clavo lo alcanza cuando todos apuntan igual."
+          }
+        }
+      },
+      "symbols": {
+        "domains_H": "campo de la bobina",
+        "domains_J": "empuje de un vecino",
+        "domains_K": "sujeción de un dominio",
+        "domains_Hc": "campo que gira la mitad de los dominios",
+        "domains_q": "parte de los dominios girados",
+        "domains_P": "probabilidad de que un vecino gire antes que el propio dominio",
+        "domains_ps": "probabilidad de girar con s vecinos girados",
+        "domains_s": "número de vecinos girados, 0 a 2",
+        "domains_R": "dispersión de los campos propios",
+        "domains_Nsame": "dominios que vuelven a apuntar como antes",
+        "domains_N": "número de dominios",
+        "domains_Bs": "imanación plena de un dominio",
+        "domains_mu0": "constante magnética",
+        "domains_sigma": "momento magnético por kilogramo",
+        "domains_rho": "densidad del hierro"
+      }
+    }
+  }
+}

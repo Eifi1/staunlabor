@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "quantumdice": {
+      "at": {
+        "sources": "Eine Reihe aus Nullen und Einsen entsteht, Bit um Bit. Sie wählen, woher sie kommt: aus einer Rechenregel im Computer, von einzelnen Photonen an einem halbdurchlässigen Spiegel oder aus den Stellen von π.",
+        "machine": "Vor jedem Bit wettet eine Maschine, was kommt. Sie kennt die Rechenregel und weiss, wie viele Startwerte es gibt, mehr nicht. Nach jedem Bit streicht sie alle Startwerte, die nicht passen. Den geheimen Startwert stellen Sie ein.",
+        "stand_in": "In einem Computer fliegt kein Photon. Die Photonen dieser Seite spielt ein zweiter Rechner-Zufall mit den Chancen der Quantentheorie nach. Die Seite zeigt also, was die Theorie sagt, und beweist es nicht."
+      },
+      "view_scene": "Die Quelle der Bits, die noch passenden Startwerte, die letzten Bits und die Wetten der Maschine",
+      "view_bets": "Anteil gewonnener Wetten über der Zahl der Bits",
+      "view_pairs": "Bits in Paaren und was von jedem Paar bleibt",
+      "view_times": "Wie lange es dauert, alle Startwerte zu probieren",
+      "scene": {
+        "fitting": "Startwerte, die passen",
+        "only": "Startwert {{seed}}",
+        "none": "keiner passt",
+        "fell": "Gefallen",
+        "bit": "Bit {{n}}",
+        "bet": "Wette der Maschine",
+        "caption_computer": "Der Computer rechnet jede Zahl aus der vorigen und gibt 1 aus, wenn sie in der oberen Hälfte liegt. Gefüllt: Wette gewonnen. Gestrichelt: verloren. Der Balken wird mit jeder Halbierung gleich viel kürzer.",
+        "caption_photon": "Jedes Photon geht durch den Spiegel (1) oder wird zurückgeworfen (0). Gefüllt: Wette gewonnen. Gestrichelt: verloren. Der Balken wird mit jeder Halbierung gleich viel kürzer.",
+        "caption_pi": "Die Stellen von π im Zweiersystem, eine nach der anderen. Gefüllt: Wette gewonnen. Gestrichelt: verloren. Der Balken wird mit jeder Halbierung gleich viel kürzer."
+      },
+      "bets": {
+        "axis": "Bits",
+        "caption": "Anteil gewonnener Wetten seit dem ersten Bit. Blosses Raten bringt auf Dauer 50 %."
+      },
+      "times": {
+        "bits": "{{n}} Bit",
+        "years": "{{years}} Jahre"
+      },
+      "bent": {
+        "title": "Der schiefe Spiegel",
+        "hint": "{{n}} Photonen an einem Spiegel, der nicht genau die Hälfte durchlässt. John von Neumanns Trick macht aus ihren ungleichen Bits gleichmässige.",
+        "caption": "Die ersten 16 Paare. 01 und 10 kommen gleich oft: Von ihnen bleibt das erste Bit. 00 und 11 fallen weg.",
+        "through": "Der Spiegel lässt durch",
+        "raw": "Einsen vorher",
+        "clean": "Einsen nachher",
+        "kept": "Bits, die bleiben",
+        "passed": "Test auf gleich viele: bestanden (P ab {{level}})",
+        "failed": "Test auf gleich viele: durchgefallen (P unter {{level}})"
+      },
+      "play": {
+        "title": "Wetten auf das nächste Bit",
+        "hint": "Lassen Sie die Bits kommen und sehen Sie der Maschine beim Wetten zu. Tauschen Sie dann den Computer gegen das Photon.",
+        "source": "Woher die Bits kommen",
+        "sources": {
+          "computer": "Computer",
+          "photon": "Photon",
+          "pi": "π"
+        },
+        "other_photons": "Andere Photonen",
+        "seed": "Ihr geheimer Startwert",
+        "seed_hint": "Mit dieser Zahl beginnt der Computer zu rechnen. Derselbe Startwert gibt immer dieselbe Reihe.",
+        "seed_bits": "Länge des Startwerts",
+        "seed_bits_hint": "Mit k Bits gibt es 2^k Startwerte: bei 16 Bits 65 536. Die Maschine probiert sie alle. Die Marke bei 15: so viele Schlüssel liess ein Fehler in Debian übrig.",
+        "bits": "Bits bisher",
+        "one": "Ein Bit weiter",
+        "status": {
+          "start": "Die Maschine beginnt mit {{seeds}} möglichen Startwerten.",
+          "many": "Nach Bit {{n}} passen noch {{left}} Startwerte.",
+          "one": "Nach Bit {{n}} passt nur noch der Startwert {{seed}}. Auf ihn wettet die Maschine.",
+          "none": "Nach Bit {{n}} passt kein Startwert. Der Maschine bleibt nur das Raten.",
+          "won": "Ab Bit {{from}} gewann sie {{won}} von {{counted}} Wetten."
+        }
+      },
+      "figures": {
+        "won": "Gewonnene Wetten",
+        "usual": "Bits, bis beim Computer im Mittel ein Startwert bleibt",
+        "ones": "Einsen",
+        "frequency": "P-Wert: gleich viele?",
+        "runs": "P-Wert: oft genug gewechselt?",
+        "too_short": "erst ab {{n}} Bits",
+        "failed": "durchgefallen, unter {{level}}",
+        "passed": "bestanden, ab {{level}}",
+        "from": "gezählt ab Bit {{n}}"
+      },
+      "model": {
+        "answer": "Gibt es echten Zufall? Nach der üblichen Lesart der Quantentheorie: ja. Welchen Weg ein einzelnes Photon am halbdurchlässigen Spiegel nimmt, steht ihr zufolge vorher nirgends fest. Beweisen kann das keine Zahlenreihe. Der gewöhnliche Zufall eines Computers ist dagegen gerechnet: Wer die Regel und den Startwert kennt, kennt jedes Bit im Voraus.",
+        "generator": "Die Rechenregel von Park und Miller (1988): Jede Zahl ist die vorige mal 16 807, davon der Rest beim Teilen durch m. Das Bit ist 1, wenn die Zahl in der oberen Hälfte liegt. X₀ ist der Startwert; das erste Bit kommt aus X₂, weil X₁ bei kleinen Startwerten immer klein ist.",
+        "left": "Ein falscher Startwert übersteht jedes Bit etwa mit Chance ½. So viele Startwerte passen nach n Bits im Mittel noch. Beim Startwert 1905 sind es nach 8 Bits 273, nach 18 nur noch der richtige.",
+        "usual": "So viele Bits braucht es im Mittel, bis der richtige allein übrig ist: bei 16 Bits Länge 17.3. Nach spätestens 33 Bits ist jeder der 65 536 Startwerte gefunden, und die Maschine gewinnt jede weitere Wette.",
+        "photon": "Am halbdurchlässigen Spiegel gibt es keinen Startwert zu finden. Bei den ersten Photonen dieser Seite passt nach Bit 18 zufällig noch einer, nach Bit 21 keiner mehr. Danach gewinnt die Maschine 80 von 167 Wetten, rund die Hälfte. Das einzelne Photon ist nicht vorherzusagen, das Muster von vielen schon:",
+        "independent": "Die Aussage der Quantentheorie für einen Spiegel, der genau die Hälfte durchlässt: Jede Reihe von n Bits ist gleich wahrscheinlich. Was vorher fiel, sagt nichts über das nächste Bit. Darum hilft keine Wettregel.",
+        "bell": "Entschieden ist die Deutung nicht. In jener von de Broglie und Bohm liegt alles fest, und doch kommen dieselben Häufigkeiten heraus; vorhersagen lässt sich das Photon auch dort nicht, weil sein genauer Anfangsort unbekannt bleibt. Dass Teilchen ihre Antworten einfach fertig bei sich tragen, dagegen sprechen Versuche mit verschränkten Paaren:",
+        "tests": "Ob eine Reihe zufällig aussieht, prüfen Tests. Die Seite rechnet zwei der fünfzehn Tests der amerikanischen Behörde NIST. Ein P-Wert unter 0.01 heisst durchgefallen. Das passiert auch einer völlig zufälligen Reihe etwa einmal in hundert.",
+        "frequency": "Der erste Test: Sind es ungefähr gleich viele Einsen und Nullen? P₁ ist die Chance, dass eine zufällige Reihe mindestens so ungleich ausfällt.",
+        "runs": "Der zweite Test: Wechselt die Reihe ungefähr so oft, wie sie sollte? 0101… wechselt zu oft, 0000…1111 zu selten.",
+        "pi": "Die ersten hundert Stellen von π bestehen beide Tests, obwohl jede davon feststeht. Nach zweihundert Stellen fällt π beim ersten durch: Es sind nur 80 Einsen. Ein bestandener Test beweist also keinen Zufall, und ein verfehlter widerlegt ihn nicht. Reihen, die sich Menschen ausdenken, verraten sich leichter:"
+      },
+      "computed": {
+        "machine": "Die Maschine rechnet mit allen Startwerten zugleich, vergleicht jedes Bit und behält die passenden. Sie wettet, was die Mehrheit von ihnen sagt; passt keiner mehr, setzt sie auf das letzte Bit. Gezählt wird ab Bit 34.",
+        "photons": "Die Photonen spielt der Generator Mulberry32. Auch er hat einen Startwert. Die Maschine findet ihn nur nicht, weil sie nach einer anderen Rechenregel sucht.",
+        "pairs": "Am schiefen Spiegel sind 01 und 10 gleich wahrscheinlich, solange die Photonen unabhängig sind. Darum ist das erste Bit solcher Paare ausgewogen. Bei 70 % bleiben im Mittel 42 von 100 Paaren und so viele Bits. Am besten Spiegel, bei 50 %, ist es die Hälfte der Paare, ein Viertel der Bits.",
+        "left_out": "Nicht im Modell: verlorene Photonen, Klicks ohne Photon und die Pause eines Detektors nach jedem Klick. Sie machen die Bits echter Geräte ungleich oder abhängig voneinander. Auch die Generatoren, mit denen Computer Geheimnisse schützen, sind viel stärker als der hier."
+      },
+      "sweet": {
+        "trick": "Der gerechnete Zufall verrät sich nicht durch sein Aussehen. Es gibt nur so viele Reihen wie Startwerte, und jedes Bit streicht etwa die Hälfte. Doppelt so viele Startwerte kosten die Maschine darum nur ein Bit mehr. Was sie wirklich bremst, ist die Zeit zum Probieren.",
+        "caption": "Alle Startwerte einmal probiert, angenommen eine Milliarde in der Sekunde. Der Balken ist die Länge des Startwerts, daneben steht die Zeit. Das gilt nur, wenn der Generator keine Abkürzung zulässt.",
+        "debian": "Zu wenige Startwerte gab es wirklich: Eine Änderung am Programm OpenSSL in Debian Linux liess nur noch 32 768 verschiedene private Schlüssel zu, so viele wie 15 Bits. Sie stand in der Ausgabe vom September 2006."
+      },
+      "symbols": {
+        "X": "Zahl Nummer i des Generators, X₀ ist der Startwert",
+        "b": "Bit Nummer i, 0 oder 1",
+        "m": "Zahl, durch die geteilt wird, 2 147 483 647",
+        "R": "Startwerte, die nach n Bits im Mittel passen",
+        "k": "Länge des Startwerts in Bits",
+        "n": "Zahl der Bits",
+        "N": "Bits im Mittel, bis nur der richtige Startwert passt",
+        "P": "Chance für genau diese Reihe",
+        "PF": "P-Wert des ersten Tests",
+        "PV": "P-Wert des zweiten Tests",
+        "S": "Einsen weniger Nullen",
+        "V": "Abschnitte aus lauter gleichen Bits",
+        "h": "Anteil der Einsen",
+        "erfc": "Fläche unter beiden Enden der Glockenkurve (komplementäre Fehlerfunktion)",
+        "p": "Anteil, den der Spiegel durchlässt",
+        "q": "Anteil der Paare, die ein Bit geben"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quantumdice": {
+          "minstd": {
+            "title": "Die zehntausendste Zahl",
+            "setting": "Startwert 1, zehntausend Schritte der Rechenregel.",
+            "reads": "Der C++-Standard verlangt für diesen Generator die Zahl 1 043 618 065.",
+            "why": "Prüft die Rechenregel des Computers Schritt für Schritt."
+          },
+          "frequency": {
+            "title": "Gleich viele Einsen und Nullen in π",
+            "setting": "Die ersten 100 Binärstellen von π, wie im Beispiel von NIST.",
+            "reads": "NIST: 42 Einsen, S = −16, P-Wert 0.109599.",
+            "why": "Prüft den ersten Test am Rechenbeispiel der Behörde, die ihn vorschreibt."
+          },
+          "runs": {
+            "title": "Wechsel in den Stellen von π",
+            "setting": "Dieselben 100 Binärstellen von π.",
+            "reads": "NIST: 52 Abschnitte, P-Wert 0.500798.",
+            "why": "Prüft den zweiten Test am Rechenbeispiel der Behörde."
+          },
+          "alone": {
+            "title": "Wie schnell der Startwert gefunden ist",
+            "setting": "Startwerte von 12 Bits Länge, jeder sechzehnte von 4096 als Geheimnis.",
+            "reads": "Die Summe ergibt 13.33 Bits im Mittel.",
+            "why": "Prüft, dass jedes Bit etwa die Hälfte der Startwerte streicht.",
+            "step": "Jeder der 4095 falschen Startwerte übersteht ein Bit mit Chance ½. Nach n Bits ist also mit Chance (1 − 2⁻ⁿ) hoch 4095 keiner mehr da. Die Gegenchancen für n = 0, 1, 2 … zusammengezählt ergeben die mittlere Zahl der Bits."
+          },
+          "kept": {
+            "title": "Was der Trick übrig lässt",
+            "setting": "Ein Spiegel, der 70 % durchlässt, hundertmal 1000 Paare.",
+            "reads": "Wikipedia: Weg fällt der Anteil p² + (1 − p)² der Paare, hier 0.58. Es bleiben 0.42.",
+            "why": "Prüft die Ausbeute von John von Neumanns Trick."
+          },
+          "half": {
+            "title": "Wetten auf das Photon",
+            "setting": "Halbdurchlässiger Spiegel, hundert Reihen von je 200 Photonen.",
+            "reads": "Die Hälfte der Wetten wird gewonnen.",
+            "why": "Prüft, dass das Streichen der Startwerte beim Photon nichts nützt.",
+            "step": "Jedes Photon wählt unabhängig von allem Früheren mit Chance ½. Eine Wette auf 1 gewinnt also mit ½ und eine auf 0 auch, gleich wie oft auf was gewettet wird."
+          }
+        }
+      },
+      "symbols": {
+        "quantumdice_X": "Zahl Nummer i des Generators, X₀ ist der Startwert",
+        "quantumdice_P1": "P-Wert des ersten Tests",
+        "quantumdice_P2": "P-Wert des zweiten Tests",
+        "quantumdice_n": "Zahl der Bits",
+        "quantumdice_S": "Einsen weniger Nullen",
+        "quantumdice_erfc": "Fläche unter beiden Enden der Glockenkurve (komplementäre Fehlerfunktion)",
+        "quantumdice_V": "Abschnitte aus lauter gleichen Bits",
+        "quantumdice_h": "Anteil der Einsen",
+        "quantumdice_N": "Bits im Mittel, bis nur der richtige Startwert passt",
+        "quantumdice_p": "Anteil, den der Spiegel durchlässt",
+        "quantumdice_q": "Anteil der Paare, die ein Bit geben",
+        "quantumdice_w": "Anteil gewonnener Wetten",
+        "quantumdice_g": "Anteil der Wetten auf 1"
+      }
+    }
+  }
+}

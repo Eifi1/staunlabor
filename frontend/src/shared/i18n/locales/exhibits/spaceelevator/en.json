@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "spaceelevator": {
+      "at": {
+        "rope": "A rope stands upright on the equator and reaches 100,000 km out, a quarter of the way to the Moon. It turns with the Earth. Far out the turning flings it outwards, further down gravity pulls at it. So it stays taut. Nobody has built one yet.",
+        "you": "You choose what the rope is made of and ride the cabin up. You see how thick it has to be in the middle to carry itself."
+      },
+      "view_scene": "The rope from the Earth out to the counterweight, drawn as wide as its cross-section is large, with the cabin",
+      "view_chart": "The stress in an evenly thick rope over its height, greatest in the geostationary orbit",
+      "view_taper": "How many times thicker the rope must be in the middle, over the material’s breaking length: falling steeply from steel to nanotubes",
+      "scene": {
+        "earth": "Earth",
+        "orbit": "Geostationary orbit, {{km}} km",
+        "weight": "Counterweight",
+        "taper": "Middle : foot = {{times}}",
+        "falls": "At {{km}} km: {{pct}}% of the weight on the ground",
+        "floats": "At {{km}} km you float in the cabin",
+        "flung": "At {{km}} km: {{pct}}% of the weight, outwards"
+      },
+      "chart": {
+        "stress": "Stress in GPa",
+        "bears": "dashed: allowed {{gpa}} GPa",
+        "height": "Height in 1000 km",
+        "caption": "If the rope were equally thick everywhere, the stress would be greatest in the geostationary orbit. Where the curve is above the dashed line, it carries more than it should. Here it is 143,781 km long and holds itself with no counterweight."
+      },
+      "taper": {
+        "ratio": "Cross-section middle to foot",
+        "length": "Breaking length in km",
+        "caption": "The breaking length says how long an even rope could hang in the gravity at the ground before it tears under itself. The dots are for ropes loaded to their limit. With a safety factor of two, every value becomes its square."
+      },
+      "play": {
+        "title": "Build the rope",
+        "hint": "Choose steel. Then the nanotubes.",
+        "caption": "Length and Earth are to scale. The rope’s width shows its cross-section, greatly enlarged; at the dashed edges it is cut off, because there it would be much wider. Cabin and counterweight are not to scale. The arrow only shows which way the cabin is pulled.",
+        "steel": "Steel wire",
+        "kevlar": "Kevlar",
+        "bundle": "Nanotubes, measured",
+        "hoped": "Nanotubes, hoped for",
+        "strength": "Tensile strength",
+        "strength_hint": "The stress at which the material tears. 1 GPa is as if the weight of about 100 kg hung on every square millimetre.",
+        "density": "Density",
+        "density_hint": "How heavy the material is. Half as dense helps the rope as much as twice as strong.",
+        "margin": "Safety factor",
+        "margin_hint": "How many times more the rope could bear than it has to. At 1 it would be stretched to tearing.",
+        "place": "Height of the cabin",
+        "place_hint": "400 km is roughly the height of the space station ISS. At 35,786 km nothing pulls any more.",
+        "top": "End of the rope",
+        "top_hint": "The longer the rope, the lighter the counterweight may be.",
+        "load": "Load at the foot",
+        "load_hint": "The mass of the cabin. Twice the load needs twice the rope.",
+        "taper": "Cross-section middle to foot",
+        "foot": "Diameter at the foot",
+        "middle": "Diameter in the middle",
+        "rope": "Mass of the rope",
+        "counter": "Counterweight",
+        "even": "Evenly thick: greatest stress",
+        "even_note": "{{gpa}} GPa are allowed",
+        "hangs": "Evenly thick: hangs down from at most",
+        "hangs_all": "even from the geostationary orbit",
+        "status": {
+          "earth": "This will not do: the rope would be heavier than the whole Earth.",
+          "even": "This rope would carry itself even if it were equally thick everywhere. Built thicker in the middle, it weighs {{rope}} for a load of {{load}} t.",
+          "tapered": "It would carry itself if its cross-section in the middle is {{times}} times that at the foot. For a load of {{load}} t it then weighs {{rope}}."
+        }
+      },
+      "sweet": {
+        "hangs": "Nobody holds the rope from below, and above it hangs on nothing. At a height of 35,786 km a satellite circles the Earth in exactly one day. Whatever turns with the Earth further out is faster than a satellite there and wants to fly off. This outer part holds the inner part up. The rope is like a satellite that reaches down to the ground.",
+        "carries": "The only trouble is that every piece must carry all that hangs below it. So one makes the rope thicker towards the top. But the thicker piece is heavier, and the next must carry that as well. So the cross-section grows like money at compound interest. Loaded to its limit, a steel rope must have 1.7 · 10³³ times the cross-section in the middle that it has at the foot. For a load of one tonne it would be heavier than the Sun. For Kevlar it is still 258 million, for the measured nanotubes 4.3.",
+        "answer": "So could one climb it? Gravity is not what prevents it, the material is. In this model nanotubes would be strong enough, but so far bundles this strong are only centimetres long. One would need them without a flaw over 100,000 km. And patience: at 300 km/h the cabin takes 5 days to the geostationary orbit."
+      },
+      "model": {
+        "intro": "Whoever turns with the Earth feels two things: gravity downwards and the centrifugal force outwards. With height, gravity falls and the centrifugal force grows.",
+        "pull": "What pulls down on every kilogram of the rope. At the distance r_g from the Earth’s centre the two cancel: that is the geostationary orbit, 35,786 km above the equator. Further out the pull is outwards.",
+        "even": "If the rope is equally thick everywhere and loose at its foot, the stress at any height is the density times the work to lift a kilogram up to there. It is greatest in the geostationary orbit. It comes to the same as a rope hanging 4938 km down in the gravity at the ground.",
+        "thicker": "If the material cannot stand that, one makes the rope thicker where it has more to carry, in such a way that every square millimetre is under the same stress.",
+        "slice": "A short piece of rope in balance: what the cross-section gains towards the top carries just the weight of this piece. The thicker the rope already is, the faster it must get thicker.",
+        "ratio": "What follows is an exponential function. The exponent says how far the material is from the strength needed. That is why a material twice as strong helps so enormously: it takes the square root of the ratio.",
+        "materials": "For steel the page takes 5 GPa, for Kevlar 3.6 GPa and for the nanotubes hoped for 130 GPa, as the physicist P. K. Aravind did in his calculation of 2007. An evenly thick steel rope would have to stand 383 GPa, more than 75 times as much. Loaded to its limit, it could hang down from 65 km at most.",
+        "measured": "“Nanotubes, measured” is an experiment of 2018: bundles some centimetres long tore only at 43 GPa, if the hollows of the tubes are counted as cross-section. Their density was not given there; the page assumes 1300 kg/m³. With a safety factor of 2, a load of 1 t would need only a rope 0.76 mm thick at the foot and 3.3 mm in the middle. It would weigh 762 t. That it would be this strong over its whole length is an assumption: the longer a thread, the sooner it has a weak spot.",
+        "cabin": "One does not float in space by itself. At 400 km up one would still weigh 88% as much in the cabin as on the ground. In the space station at that height one floats only because it is falling around the Earth. On the rope one floats only in the geostationary orbit.",
+        "to_suspension": "Between two posts, too, a rope carries itself:",
+        "to_staging": "This is how one gets up there today:",
+        "to_geostation": "At 35,786 km one can also circle without a rope:"
+      },
+      "computed": {
+        "mass": "The foot is just thick enough to carry the load at the ground. The rope’s mass is the sum over its whole length, in 2000 strips after Simpson.",
+        "counter": "At the outer end the counterweight holds what the rope still pulls there. It is flung outwards more strongly than the Earth attracts it.",
+        "even": "From what height an evenly thick rope can hang down, the program finds by halving, in 60 steps.",
+        "left_out": "Not in the model: that the rope stretches and swings, wind, lightning, space debris, the Moon, the sideways push on the moving cabin, and how one would make and hang such a rope at all."
+      },
+      "symbols": {
+        "a": "downward pull per kilogram",
+        "GM": "gravitational constant times the Earth’s mass",
+        "r": "distance from the Earth’s centre",
+        "omega": "turning of the Earth, angle per second",
+        "rg": "distance of the geostationary orbit from the Earth’s centre",
+        "sigma": "stress in the evenly thick rope",
+        "rho": "density of the material",
+        "W": "work to lift a kilogram from the ground to there",
+        "R": "radius of the Earth at the equator",
+        "s": "distance summed over",
+        "T": "allowed stress: strength over safety factor",
+        "A": "cross-section of the rope",
+        "Ag": "cross-section in the geostationary orbit",
+        "A0": "cross-section at the foot",
+        "Wg": "work to lift a kilogram to the geostationary orbit",
+        "m": "load at the foot",
+        "M": "mass of the rope",
+        "re": "distance of the rope’s end from the Earth’s centre",
+        "mc": "mass of the counterweight"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "spaceelevator_rho": "density of the material",
+        "spaceelevator_T": "allowed stress: strength over safety factor",
+        "spaceelevator_GM": "gravitational constant times the Earth’s mass",
+        "spaceelevator_R": "radius of the Earth at the equator",
+        "spaceelevator_rg": "distance of the geostationary orbit from the Earth’s centre",
+        "spaceelevator_re": "distance of the rope’s end from the Earth’s centre",
+        "spaceelevator_omega": "turning of the Earth, angle per second",
+        "spaceelevator_A": "cross-section of the rope",
+        "spaceelevator_Ag": "cross-section in the geostationary orbit",
+        "spaceelevator_A0": "cross-section at the foot",
+        "spaceelevator_W": "work to lift a kilogram to the geostationary orbit",
+        "spaceelevator_sigma": "stress in the geostationary orbit, rope equally thick everywhere",
+        "spaceelevator_M": "mass of the rope",
+        "spaceelevator_mc": "mass of the counterweight",
+        "spaceelevator_h": "height above the ground",
+        "spaceelevator_a": "downward pull per kilogram"
+      },
+      "cases": {
+        "spaceelevator": {
+          "steel": {
+            "title": "Steel: 1.6 · 10³³ times thicker",
+            "setting": "A steel rope, loaded to its limit of 5 GPa.",
+            "reads": "The cross-section in the middle over that at the foot.",
+            "why": "Compares with the table of the physicist Aravind. He uses rounded figures for the Earth. Since they stand in the exponent, that makes 5% here."
+          },
+          "even": {
+            "title": "Evenly thick steel rope: 382 GPa",
+            "setting": "A steel rope, loaded to its limit of 5 GPa.",
+            "reads": "The greatest stress if the rope were equally thick everywhere.",
+            "why": "Compares with Aravind’s figure for a tower of steel."
+          },
+          "cable": {
+            "title": "A rope of 97.7 t for a load of 1 t",
+            "setting": "Nanotubes of 100 GPa and 1500 kg/m³, safety factor 2, end at a height of 93,630 km.",
+            "reads": "mass of the rope",
+            "why": "Compares the sum over the whole rope with Aravind’s example. The cross-section he gives with it does not fit his masses; the load of 1 t does."
+          },
+          "counter": {
+            "title": "Counterweight: 52.7 t",
+            "setting": "Nanotubes of 100 GPa and 1500 kg/m³, safety factor 2, end at a height of 93,630 km.",
+            "reads": "mass of the counterweight",
+            "why": "Compares with the same example. Aravind rounds the Earth’s turning, which makes 2%."
+          },
+          "hanging": {
+            "title": "Evenly thick it hangs from 2313 km",
+            "setting": "Measured nanotubes, safety factor 2, load of 1 t.",
+            "reads": "The greatest height from which an evenly thick rope without a load can hang down to the ground.",
+            "why": "Checks the halving with another method.",
+            "step": "Starting at the ground, add rope kilometre by kilometre and count 1300 kg/m³ · 1000 m · pull at that height each time. Stop at 21.5 GPa, half of 43 GPa: after 2313 km."
+          },
+          "cabin": {
+            "title": "At 400 km: 0.885 of the weight",
+            "setting": "The cabin at a height of 400 km.",
+            "reads": "The weight in the cabin over the weight on the ground.",
+            "why": "Checks that at the height of the space station one is still almost as heavy on the rope as on the ground.",
+            "step": "At the ground: GM/R² − ω²R = 9.798 − 0.034 = 9.764 m/s². At 400 km: 8.676 − 0.036 = 8.640 m/s². The ratio is 0.885."
+          }
+        }
+      }
+    }
+  }
+}

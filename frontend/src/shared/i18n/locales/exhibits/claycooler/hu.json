@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "claycooler": {
+      "at": {
+        "pots": "Egy kis agyagedény áll egy nagyban, köztük nedves homok. A kicsiben zöldség van, és mindkettőt nedves kendő takarja. Dugasz nincs sehol.",
+        "play": "Öntsön vizet a homokra, és várjon. Mennyire hűl le a zöldség? És mi történik, ha nedves a levegő?"
+      },
+      "view_scene": "Két egymásba állított agyagedény metszetben, köztük nedves homok, bennük zöldség; a falról és a kendőről pára száll fel",
+      "view_chart": "A levegő, az edény és a zöldség hőmérséklete 48 órán át, egyetlen adag vízzel",
+      "view_trick": "A nedves edény hőmérséklete a száraztól a nedves levegőig, gyenge és erős szélben",
+      "scene": {
+        "hour": "{{h}} óra után",
+        "air": "Levegő",
+        "humidity": "Páratartalom",
+        "wind": "Szél",
+        "pot": "Edény",
+        "food": "Zöldség",
+        "water": "Víz a homokban"
+      },
+      "chart": {
+        "up": "°C",
+        "hours": "óra",
+        "humidity": "páratartalom, %",
+        "air": "levegő",
+        "pot": "edény",
+        "food": "zöldség",
+        "wet": "nedves hőmérő",
+        "calm": "edény 0,2 m/s-os szélben",
+        "windy": "edény 5 m/s-os szélben",
+        "caption": "Egy adag víz, 48 óra. Amíg a homok nedves, az edény hűvös marad. Utána újra olyan meleg lesz, mint a levegő."
+      },
+      "play": {
+        "title": "Edény az edényben",
+        "hint": "Hagyja lefutni a két napot. Utána hasonlítsa össze a sivatagot a párás hőséggel.",
+        "caption": "Az edények metszetben. Minél sötétebb a homok, annál több vizet tart. A hullámvonalak párolgó vizet jelölnek: minél több van belőlük, annál több víz távozik.",
+        "desert": "Sivatag",
+        "damp": "Párás hőség",
+        "mild": "Nyári nap",
+        "hour": "Az öntözés óta eltelt idő",
+        "hour_hint": "Kezdetben az edény és a zöldség olyan meleg, mint a levegő.",
+        "air": "A levegő hőmérséklete",
+        "air_hint": "Az edény árnyékban áll, és körülötte a falak olyan melegek, mint a levegő. A modellben nincs nappal és éjszaka.",
+        "humidity": "Páratartalom",
+        "humidity_hint": "Mennyi vízgőz van a levegőben ahhoz képest, amennyit ezen a hőmérsékleten legfeljebb befogadhat.",
+        "wind": "Szél",
+        "wind_hint": "Milyen gyorsan halad el a levegő az edény mellett. Zárt térben ez gyakran 1 m/s-nál kevesebb; az 5 m/s a szabadban élénk szellő.",
+        "water": "Víz a homokra",
+        "water_hint": "Egyszer öntjük rá, az elején.",
+        "status": {
+          "dry": "A víz {{dry}} óra után elfogyott. Az edény újra olyan meleg lesz, mint a levegő; a zöldség most {{food}} °C-os.",
+          "damp": "A levegő túl nedves: kevés víz párolog el, és az edény legfeljebb {{drop}} °C-kal lesz hűvösebb nála.",
+          "cooling": "A víz párolog, és az edény hűl. A zöldség most {{food}} °C-os, és {{pot}} °C felé tart.",
+          "cold": "Hűvös: a zöldség {{food}} °C-os, {{less}} °C-kal hidegebb a levegőnél. Így is marad, amíg a homok nedves."
+        },
+        "pot_tile": "A nedves edény ennyire hűl",
+        "drop_tile": "Ennyivel hűvösebb a levegőnél",
+        "wet_tile": "Nedves hőmérő",
+        "litres_tile": "Víz egy nap alatt",
+        "dry_tile": "A homok ennyi idő után száraz",
+        "lasts": "A víz 48 óránál tovább tart",
+        "coldest_tile": "A leghűvösebb zöldség",
+        "from_air_tile": "Hő a levegőből",
+        "from_walls_tile": "A környezet hősugárzása"
+      },
+      "model": {
+        "intro": "A párolgáshoz a víznek hőre van szüksége. A nedves agyag adja, és közben lehűl. De minél hidegebb, annál több hő áramlik kívülről, és annál kevesebb víz párolog. Egy bizonyos hőmérsékleten a kettő egyenlő. Ott marad az edény.",
+        "balance": "Bal oldalon az a hő áll, amelyet a párolgó víz visz el. Jobb oldalon az, ami kívülről jön: az elhaladó levegő hője és a környezet sugárzása.",
+        "balance_numbers": "Az oldal sivatagában, 38 °C-on, 15 % páratartalomnál és 0,5 m/s-os szélben ez 27 W a levegőből és 31 W sugárzásból. A kettő együtt naponta 2,1 L vizet párologtat el. Az edény 23,1 °C-os marad.",
+        "loss": "Hogy mennyi párolog el, a vízgőzön múlik: közvetlenül a nedves agyag fölött a levegő tele van vele, távolabb kevesebb van benne. Minél nagyobb a különbség, annál gyorsabban távozik a víz. Nedves levegőben ez kicsi.",
+        "loss_numbers": "30 °C-on és 85 %-nál az edény csak 1,8 °C-kal lesz hűvösebb a levegőnél, 30 °C-on és 40 %-nál 8,0 °C-kal.",
+        "analogy": "Ugyanaz a levegő viszi a hőt az edényhez és a gőzt az edénytől. Ezért az egyikből következik a másik: kétszer annyi hő kétszer annyi gőzt is jelent.",
+        "wet": "A modellben az edény nem hűl a nedves hőmérő alá. Az oldal sivatagában az 19,0 °C-ot mutat. Ugyanez a határ érvényes az izzadó emberre is:",
+        "measured": "A valódi edények kevésbé hűtenek, mint ez a modell. Maliban 2017-ben kutatók az ilyen kettős edényekben napi átlagban 6,7 °C-kal mértek kevesebbet, mint a levegőben, 40 % alatti páratartalomnál és 29 és 37 °C közötti napi átlagoknál. A modell 33 °C-on és 25 %-nál 11,2 °C-ot adna. Néhány edény napon állt vagy huzat nélküli sarokban. A modell ráadásul mindenütt nedves, és nem ismer forró tetőket.",
+        "cloth": "A kendő is számít: ugyanannak a kutatócsoportnak a részletesebb számításában száraz kendővel a hűtés 72 %-a elvész.",
+        "milk": "Ez nem hűtőszekrény. Az MIT D-Lab azt írja, hogy az ilyen hűtők nem alkalmasak olyasmire, aminek tartósan 20 °C alatt kell maradnia, például gyógyszerekre, húsra és tejtermékekre. A paradicsom, a padlizsán és a leveles zöldség tovább eláll bennük, azért is, mert az edényben nedves a levegő.",
+        "history": "A vizüket hűtő, likacsos korsók nagyon régiek. A nedves homokkal bélelt edényt az edényben az 1990-es években Mohamed Bah Abba tette ismertté Nigéria északi részén. 2001-ben Rolex-díjat kapott érte."
+      },
+      "computed": {
+        "system": "Az időbeli lefutást a böngésző két testtel számolja: az edénnyel, a homokkal és a kendővel együtt, meg a benne lévő zöldséggel. Mindkettő mindenütt azonos hőmérsékletű.",
+        "pot": "Az edényt az melegíti, ami kívülről és a zöldségből jön, és az hűti, amit a víz elvisz. Ahhoz, hogy 1 °C-kal lehűljön, 86,5 kJ-nak kell távoznia. Ha már nincs víz, az utolsó rész kiesik.",
+        "food": "A 3 kg zöldség, amelyet vízként számolunk, csak az edénnyel cserél hőt. Hogy ez milyen könnyen megy, feltevés: 8 W négyzetméterenként és fokonként. Ezért a zöldség lemarad: az oldal sivatagában 6 óra után 28,1 °C-os, 12 óra után 24,2 °C-os.",
+        "share": "Így mérik egy ilyen hűtő jóságát: a levegő és a nedves hőmérő közötti út mekkora részét teszi meg? Az oldal sivatagában ez 78 %. A kutatók a saját edényeikre 1 m/s-nál kb. 64 %-ot számoltak, ez az egyszerűbb modell 85 %-ot.",
+        "solved": "A nyugalmi állapotot a böngésző úgy találja meg, hogy 60-szor megfelezi a tartományt, amelyben van. A lefutást egyperces lépésekben számolja. 19,1 óra után elfogyott a 2 L.",
+        "left_out": "Nincs a modellben: a nappal és az éjszaka, a nap, a homok, amely utolsó vizét lassabban adja le, a száraz foltok, a fedél nyitása és a levegő, amely szél nélkül is fel- vagy leszáll az edény mentén. Gyenge szélben ezért a legbizonytalanabb a számítás."
+      },
+      "sweet": {
+        "trick": "A forró szél hűti az edényt, nem melegíti. Több hőt hoz ugyan, de ugyanolyan mértékben több gőzt is visz el. Ha csak levegő volna és sugárzás nem, a szél egyáltalán nem számítana: az erőssége mindkét oldalon ott áll, és kiesik.",
+        "equation": "Sugárzás nélkül csak ennyi marad. Bal oldalon az, mennyivel hűvösebb az edény, jobb oldalon az, mennyi gőz hiányzik még a levegőből. A szél már nem szerepel benne.",
+        "numbers": "A meleg környezet sugárzása azonban nem nő a széllel. Minél erősebben fúj, annál kevesebbet számít. Az oldal sivatagában az edény 0,2 m/s-nál 25,1 °C-ig, 5 m/s-nál 19,7 °C-ig hűl. Ez vízbe kerül: naponta 1,5 L helyett 6,1 L-be.",
+        "caption": "38 °C-os levegő, balra száraz, jobbra nedves. Száraz levegőben az edény sokkal hűvösebb a levegőnél, nedvesben a rés bezárul. A pont az oldal sivataga.",
+        "chill": "A szél a száraz bőrtől is hőt vesz el, télen ezt érezni is:"
+      },
+      "symbols": {
+        "mdot": "egy másodperc alatt elpárolgó víz",
+        "L": "egy kilogramm víz elpárologtatásához kellő hő",
+        "h": "a szél által egy négyzetméterre fokonként hozott hő",
+        "A": "nedves felület, 0,43 m²",
+        "T": "a levegő hőmérséklete; a sugárzásnál kelvinben",
+        "Tp": "az edény hőmérséklete; a sugárzásnál kelvinben",
+        "eps": "milyen jól sugároz az agyag, 0,775 a legfeljebb 1-ből",
+        "sigma": "sugárzási állandó, 5,67 · 10⁻⁸",
+        "hm": "milyen gyorsan viszi el a levegő a gőzt",
+        "rhos": "gőz egy köbméter telített levegőben, a hőmérséklettől függően",
+        "phi": "páratartalom hányadként",
+        "rho": "a levegő sűrűsége, 1,2",
+        "cp": "egy kilogramm levegőt 1 °C-kal melegítő hő, 1007",
+        "Le": "Lewis-szám: hányszor gyorsabban terjed a levegőben a hő, mint a gőz, 0,82",
+        "C": "az edényeket és a homokot 1 °C-kal melegítő hő",
+        "Cf": "a zöldséget 1 °C-kal melegítő hő, 12,6 kJ",
+        "Tf": "a zöldség hőmérséklete",
+        "t": "idő",
+        "Q": "kívülről érkező hő",
+        "G": "hő a zöldség és az edény között fokonként, 1,4",
+        "eta": "az út megtett része",
+        "Tw": "a nedves hőmérő hőmérséklete"
+      }
+    },
+    "checks": {
+      "cases": {
+        "claycooler": {
+          "wet": {
+            "title": "Ennél hűvösebb nem lehet a nedves agyag",
+            "setting": "32 °C-os levegő 15 % páratartalommal.",
+            "reads": "Wikipédia: az ilyen levegő párolgással majdnem 16 °C-ig hűthető.",
+            "why": "A nedves hőmérőt, az edény határát ellenőrzi: 15,5 °C. A forrás kerekít; 3,5 % eltérés megengedett."
+          },
+          "kharkiv": {
+            "title": "Egy megmért edény",
+            "setting": "18 °C-os levegő 55 % páratartalommal, 1 m/s-os szél, 0,8 L víz.",
+            "reads": "Luniachek és munkatársai (Harkiv, 2017): öt óra után az edényük 13,5 °C-os volt, 4,5 °C-kal hidegebb a szobánál, és lassan tovább hűlt.",
+            "why": "A nyugalmi állapotot ellenőrzi egy méréssel: 4,5 °C. A közelség részben szerencse: a huzatot nem mérték, hanem 1 ± 0,7 m/s-ra becsülték. Ebben a tartományban a modell 3,8 és 4,8 °C közötti értéket ad, ezért 16 % eltérés megengedett."
+          },
+          "water": {
+            "title": "Egy napra való víz",
+            "setting": "31 °C-os levegő 30 % páratartalommal, 1 m/s-os szél.",
+            "reads": "Rehman és munkatársai (2020): kipróbált számításuk szerint egy kettős edény Maliban naponta 1,96 L vizet használ el.",
+            "why": "Azt ellenőrzi, mennyi párolog el: 1,77 L. A levegő annak a tartománynak a közepe, amelyet a forrás az egyik edényére megad; a szelet nem adja meg, az 1 m/s feltevés. 12 % eltérés megengedett."
+          },
+          "pot": {
+            "title": "Az edény a sivatagban",
+            "setting": "38 °C-os levegő 15 % páratartalommal, 0,5 m/s-os szél.",
+            "reads": "Rehman és munkatársai (2020), 4. és 5. egyenlet és 1. táblázat: mennyi párolog el, és milyen az edény. Churchill és Bernstein: mennyi hőt visz a szél egy hengerhez.",
+            "why": "Az oldal válaszát ellenőrzi: 23,1 °C.",
+            "step": "Azt a hőmérsékletet keressük, amelyen a párolgó víz hője egyenlő a levegő és a sugárzás hőjével. Egy négyzetméterre 23,1 °C-on mindkét oldalon 137 W jut."
+          },
+          "litres": {
+            "title": "Víz a sivatagban",
+            "setting": "38 °C-os levegő 15 % páratartalommal, 0,5 m/s-os szél.",
+            "reads": "Rehman és munkatársai (2020), 4. és 5. egyenlet: mennyi párolog el. 1. táblázat: az edény mérete.",
+            "why": "A hőmérséklettől a vízig vezető utat ellenőrzi: napi 2,06 L.",
+            "step": "23,1 °C-on egy négyzetméterről másodpercenként 0,0559 g párolog el. Szorozva 0,426 m²-rel és 86 400 másodperccel ez 2,06 kg, vagyis 2,06 L."
+          },
+          "store": {
+            "title": "Amit az agyag és a homok tárol",
+            "setting": "Az oldal edénye, zöldség nélkül.",
+            "reads": "Rehman és munkatársai (2020), 1. táblázat: minden réteg sugara, magassága, sűrűsége és hőkapacitása.",
+            "why": "Azt ellenőrzi, milyen lomha az edény: 86,5 kJ 1 °C-ra. Ettől függ, meddig tart a lehűlés.",
+            "step": "Minden réteg egy henger a beljebb lévő nélkül. Belső edény 6,2 kJ, homok 41,4 kJ, külső edény 39,0 kJ, együtt 86,5 kJ."
+          }
+        }
+      },
+      "symbols": {
+        "claycooler_mdot": "egy másodperc alatt elpárolgó víz",
+        "claycooler_L": "egy kilogramm víz elpárologtatásához kellő hő",
+        "claycooler_h": "a szél által egy négyzetméterre fokonként hozott hő",
+        "claycooler_A": "nedves felület, 0,43 m²",
+        "claycooler_T": "a levegő hőmérséklete; a sugárzásnál kelvinben",
+        "claycooler_Tp": "az edény hőmérséklete; a sugárzásnál kelvinben",
+        "claycooler_eps": "milyen jól sugároz az agyag, 0,775 a legfeljebb 1-ből",
+        "claycooler_sigma": "sugárzási állandó, 5,67 · 10⁻⁸",
+        "claycooler_hm": "milyen gyorsan viszi el a levegő a gőzt",
+        "claycooler_rhos": "gőz egy köbméter telített levegőben, a hőmérséklettől függően",
+        "claycooler_phi": "páratartalom hányadként",
+        "claycooler_Tw": "a nedves hőmérő hőmérséklete",
+        "claycooler_C": "az edényeket és a homokot 1 °C-kal melegítő hő",
+        "claycooler_r": "gőz egy kilogramm száraz levegőre",
+        "claycooler_psat": "a gőz legnagyobb lehetséges nyomása egy hőmérsékleten",
+        "claycooler_beta": "ennyi gőzzel nő r, ha a levegő 1 °C-kal hűl: 0,402",
+        "claycooler_rhoi": "egy réteg sűrűsége",
+        "claycooler_ci": "a réteg egy kilogrammját 1 °C-kal melegítő hő",
+        "claycooler_Vi": "a réteg térfogata"
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "darkadapt": {
+      "at": {
+        "dark": "La lumière s’éteint et vous ne voyez presque rien. Six chats sont assis sur un mur, chacun dix fois moins lumineux que le précédent. Au fil des minutes, un autre apparaît, les derniers seulement en gris.",
+        "lamp": "Puis quelqu’un allume une lampe, une minute seulement. Ensuite, des chats manquent de nouveau et l’attente recommence. Sa durée dépend de la luminosité de la lampe et de sa couleur."
+      },
+      "view_scene": "Six chats sur un mur la nuit, et ceux que l’œil voit",
+      "view_chart": "La lumière dont l’œil a besoin, minute par minute",
+      "view_trick": "Le pigment revient, la sensibilité est en retard",
+      "play": {
+        "title": "Attendez les chats",
+        "hint": "Laissez passer la nuit : une seconde montre deux minutes. Allumez la lampe quand vous voulez et changez sa couleur.",
+        "lamp": "Lampe",
+        "lamp_white": "Blanche",
+        "lamp_red": "Rouge",
+        "lamp_none": "Aucune",
+        "lamp_now": "Lampe maintenant",
+        "minute": "Minute de la nuit",
+        "minute_hint": "Minutes depuis que la lumière s’est éteinte. Quand vous tirez, la nuit s’arrête.",
+        "luminance": "Luminosité de la lampe",
+        "luminance_hint": "La luminance de la surface que vous regardez, telle que l’œil de jour l’évalue ; rouge et blanche sont donc aussi brillantes l’une que l’autre pour les cônes. La lumière entre par une pupille de 3 mm.",
+        "seconds": "Durée d’éclairage",
+        "seconds_hint": "Pendant ce temps, vous regardez la lampe. Plus c’est long, plus le pigment blanchit.",
+        "lamp_min": "Quand elle s’allume",
+        "lamp_min_hint": "La minute de la nuit où la lampe s’allume. Le bouton de la lampe la règle sur la minute affichée.",
+        "bleached": "Blanchi au départ",
+        "bleached_hint": "La part du pigment des bâtonnets et des cônes que la lumière d’avant la nuit a blanchie. 98 %, c’est presque tout, comme après une lumière très vive dans la mesure de Lamb et Pugh.",
+        "caption": "On voit les chats que l’œil du modèle distingue à cet instant : en couleur là où les cônes suffisent, en gris là où seuls les bâtonnets voient. L’image elle-même n’est pas aussi sombre que les chats.",
+        "need": "Lumière nécessaire",
+        "need_note": "par rapport à l’œil tout à fait adapté",
+        "need_lit": "la lampe éblouit",
+        "pigment": "Pigment des bâtonnets prêt",
+        "takeover": "Les bâtonnets prennent le relais après",
+        "all_cats": "Les six chats après",
+        "undisturbed": "sans lampe",
+        "white_back": "La lampe blanche coûte",
+        "red_back": "La lampe rouge coûte",
+        "back": "jusqu’au retour des six",
+        "rod_td": "Lumière de la lampe pour les bâtonnets",
+        "lost": "Pigment manquant après la lampe",
+        "lost_note": "dans les bâtonnets",
+        "status": {
+          "lit": "Minute {{min}} : la lampe est allumée et elle éblouit. On ne voit rien des chats.",
+          "cones": "Minute {{min}} : ce sont encore les cônes qui voient. Chats visibles : {{seen}} sur {{all}}, tous en couleur.",
+          "rods": "Minute {{min}} : les bâtonnets voient maintenant mieux que les cônes. Chats visibles : {{seen}} sur {{all}}, en couleur : {{coloured}}."
+        }
+      },
+      "scene": {
+        "minute": "Minute {{min}}",
+        "brightness": "Luminosité de chaque chat, en cd/m²",
+        "lamp": "La lampe est allumée",
+        "rods": "Les bâtonnets voient",
+        "cones": "Les cônes voient"
+      },
+      "chart": {
+        "caption": "Combien de fois plus de lumière qu’au mieux de sa forme il faut à l’œil (trait épais, chaque ligne vaut dix fois celle du dessous), ce qu’il faudrait aux cônes seuls (tirets) et la lampe (bande). Le point est la minute affichée.",
+        "minutes": "Minutes dans le noir",
+        "light": "Lumière nécessaire (× le minimum)"
+      },
+      "trick": {
+        "caption": "Le pigment des bâtonnets revient (trait plein, de rien à tout) et la lumière qu’il leur faut encore baisse (tirets, en puissances de dix). Au repère, après 15,9 minutes, il manque encore un centième du pigment.",
+        "pigment": "{{pct}} % est revenu",
+        "light": "encore {{n}}× la lumière"
+      },
+      "model": {
+        "intro": "La rétine contient deux sortes de cellules visuelles : les cônes pour le jour et les couleurs, les bâtonnets pour la nuit. Tous captent la lumière avec un pigment, appelé rhodopsine ou pourpre rétinien dans les bâtonnets. La lumière le blanchit : il reste une protéine, l’opsine, à laquelle manque une partie, le 11-cis-rétinal. Le pigment n’est de retour qu’une fois cette partie livrée à nouveau.",
+        "pigment": "Comment change la part blanchie O : la lampe blanchit ce qui reste, la livraison le rétablit. Tant qu’il manque beaucoup, elle avance à un rythme presque constant ; quand il manque peu, elle ralentit en proportion de O.",
+        "rates": "Pour les bâtonnets, v = 0,094 par minute et K = 0,17 (Lamb et Pugh 2006), pour les cônes environ 0,5 par minute et 0,2 (Mahroo et Lamb 2004) : ils se rétablissent un peu plus de cinq fois plus vite. Q vaut 10⁷ trolands-secondes scotopiques pour les bâtonnets et 1,4 million pour les cônes.",
+        "threshold_intro": "L’opsine n’est pas seulement du pigment qui manque. Selon Lamb et Pugh, elle agit comme une faible lumière permanente que seule la cellule voit : tout ce qui est sombre doit ressortir sur cette lumière intérieure. T dit combien de fois plus de lumière il faut à l’œil qu’au mieux de sa forme, vers 10⁻⁵ cd/m².",
+        "rods": "Le seuil des bâtonnets. Le facteur k est choisi pour qu’un cinquième d’opsine l’élève de 3,5 puissances de dix, comme Lamb et Pugh l’ont lu chez une personne.",
+        "cones": "Le seuil des cônes. Ils ne descendent jamais sous 5000 fois celui des meilleurs bâtonnets. Qu’il monte en proportion de leur opsine est une hypothèse de cette page ; après un blanchiment total il est à 100 000 fois, comme mesuré.",
+        "takeover": "C’est celui qui a besoin de moins de lumière qui voit. Après un blanchiment presque total, ce sont les cônes pendant 7,5 minutes, puis les bâtonnets. Au-dessus du seuil le plus bas des cônes, personne n’a mesuré ici les bâtonnets, et le modèle ne les compte pas. Les deux chats les plus clairs sont au-dessus du seuil des cônes et gardent leur couleur ; les quatre autres, seuls les bâtonnets les trouvent : la nuit, ils sont gris.",
+        "lamp_intro": "Pourquoi la couleur de la lampe compte : les bâtonnets voient le mieux la lumière bleu-vert et presque pas le rouge profond. Ce qu’ils voient à peine les blanchit aussi à peine.",
+        "lamp": "La lumière de la lampe sur la rétine, pondérée selon la vision des bâtonnets : luminance fois surface de la pupille fois le rapport R. Il vaut 1,41 pour la lumière blanche à incandescence (w) et 0,0157 pour la lumière rouge de 650 nm (r).",
+        "lamp_numbers": "Une minute devant une surface blanche de 100 cd/m² blanchit 0,44 % de la rhodopsine. Cela suffit pour perdre les deux chats les plus sombres pendant 6,6 minutes. Un rouge aussi brillant donne aux bâtonnets 90 fois moins de lumière, et dans le modèle les six restent visibles. À 10 000 cd/m², le blanc coûte 17,3 minutes, mais le rouge en coûte aussi 6,8 : le rouge ménage, il n’est pas sans effet.",
+        "doubt": "Quelle est la précision ? Les courbes ont été mesurées sur peu de personnes, et les sources ne s’accordent pas. Selon Webvision, les bâtonnets prennent le relais après 5 à 8 minutes ; chez le sujet de Lamb et Pugh, après environ 10. Webvision écrit que blanchir un pour cent de la rhodopsine élève le seuil dix fois ; le modèle, qui suit Lamb et Pugh, trouve 214 fois.",
+        "to_pupil": "La pupille s’élargit aussi dans le noir, mais ce n’est qu’une petite part :",
+        "to_afterimage": "Une autre trace que la lumière laisse dans l’œil :"
+      },
+      "computed": {
+        "dark": "Dans le noir, le terme de la lampe disparaît et l’équation se résout en fonction du temps. C’est de là que vient chaque durée de cette page : le passage aux bâtonnets, l’apparition de chaque chat, le coût d’une lampe.",
+        "time": "Le temps qu’il faut pour qu’il ne reste que O de la part initiale O₀ : une partie régulière et une partie logarithmique, qui l’emporte à la fin.",
+        "solved": "Dans l’autre sens, du temps à la part, il faut la fonction W de Lambert ; la page la trouve par la méthode de Newton. Tant que la lampe est allumée, l’équation est résolue par la méthode classique de Runge-Kutta, par pas d’une seconde au plus.",
+        "left_out": "Laissé de côté : le temps après toute lampe où l’on est ébloui, même si presque aucun pigment n’est blanchi ; la pupille qui s’élargit ; les étapes entre rhodopsine et opsine ; la lueur du ciel nocturne sur laquelle on voit en réalité ; le lieu, la taille et la durée de ce qu’on voit, car il n’y a pas de bâtonnets au centre du regard ; l’âge et les maladies. Tous les chats ont une couleur que cônes et bâtonnets trouvent aussi lumineuse."
+      },
+      "sweet": {
+        "trick": "L’astuce, c’est l’attente du dernier reste. Après 15,9 minutes, 99 % du pigment est revenu, et pourtant il faut encore aux bâtonnets 214 fois la lumière de leur meilleur moment ; à 99,9 %, après 19,5 minutes, encore 27 fois. Car le peu d’opsine qui reste fait croire à la cellule qu’il y a de la lumière. On voit donc mieux après un moment parce que cette fausse lumière s’éteint.",
+        "red": "C’est pourquoi ceux qui veulent garder leurs yeux de nuit prennent de la lumière rouge : les cônes lisent avec, et les bâtonnets s’en aperçoivent à peine. Wilhelm Trendelenburg inventa pour cela des lunettes rouges en 1916 ; des médecins les portaient avant de regarder des images radioscopiques sur un écran fluorescent, dans le noir."
+      },
+      "symbols": {
+        "O": "part blanchie du pigment, sous forme d’opsine",
+        "t": "temps passé dans le noir",
+        "I": "lumière de la lampe sur la rétine",
+        "Q": "quantité de lumière qui blanchit tout sauf 37 %",
+        "v": "rythme du retour quand tout est blanchi",
+        "K": "part d’opsine sous laquelle le retour ralentit nettement",
+        "Ts": "seuil des bâtonnets, en multiple du meilleur",
+        "Tz": "seuil des cônes, dans la même unité",
+        "R": "ce que la lumière vaut pour les bâtonnets, comparé aux cônes",
+        "L": "luminance de la lampe",
+        "d": "largeur de la pupille",
+        "k": "combien l’opsine compte comme lumière",
+        "Oz": "part blanchie dans les cônes",
+        "O0": "part blanchie au départ"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "darkadapt_O": "part blanchie du pigment, sous forme d’opsine",
+        "darkadapt_t": "temps passé dans le noir",
+        "darkadapt_I": "lumière de la lampe sur la rétine",
+        "darkadapt_Q": "quantité de lumière qui blanchit tout sauf 37 %",
+        "darkadapt_v": "rythme du retour quand tout est blanchi",
+        "darkadapt_K": "part d’opsine sous laquelle le retour ralentit nettement",
+        "darkadapt_Ts": "seuil des bâtonnets, en multiple du meilleur",
+        "darkadapt_Tz": "seuil des cônes, dans la même unité",
+        "darkadapt_R": "ce que la lumière vaut pour les bâtonnets, comparé aux cônes",
+        "darkadapt_L": "luminance de la lampe",
+        "darkadapt_d": "largeur de la pupille",
+        "darkadapt_s": "baisse du seuil, en puissances de dix par minute",
+        "darkadapt_T": "seuil de l’œil, en multiple du meilleur",
+        "darkadapt_L6": "luminosité du chat le plus sombre",
+        "darkadapt_L0": "le plus sombre que l’œil voie au mieux de sa forme",
+        "darkadapt_H": "quantité de lumière de l’éclair pour les bâtonnets"
+      },
+      "cases": {
+        "darkadapt": {
+          "slope": {
+            "title": "Le seuil baisse de 0,24 puissance de dix par minute",
+            "setting": "La nuit de la page sans lampe, de la minute 14 à la minute 20.",
+            "reads": "Les droites de la figure de Lamb et Pugh baissent de 0,24 puissance de dix par minute, valeur apparemment générale chez de jeunes adultes en bonne santé.",
+            "why": "Vérifie le rythme des bâtonnets là où la courbe de la page est la plus droite : 0,2393 en moyenne, à 0,3 % près."
+          },
+          "takeover": {
+            "title": "Les bâtonnets prennent le relais après 5 à 8 minutes",
+            "setting": "La nuit de la page sans lampe, minute 7,5.",
+            "reads": "Après 5 à 8 minutes, un second mécanisme de vision entre en jeu et le seuil baisse de nouveau rapidement.",
+            "why": "Vérifie le relais : 7,5 minutes, comparées au milieu, 6,5, et admises dans la fourchette de la source. Le sujet de Lamb et Pugh a mis environ 10 minutes."
+          },
+          "all_six": {
+            "title": "Tout à fait adapté après 20 à 30 minutes",
+            "setting": "La nuit de la page sans lampe, minute 24.",
+            "reads": "L’œil met environ 20 à 30 minutes à s’adapter tout à fait du plein soleil à l’obscurité complète.",
+            "why": "Vérifie la durée. Tout à fait adapté veut dire ici que le sixième chat apparaît, au triple du meilleur seuil : après 23,9 minutes, comparées au milieu, 25."
+          },
+          "fifth": {
+            "title": "Un cinquième d’opsine après 9,76 minutes",
+            "setting": "Tout blanchi au départ, pas de lampe, minute 9,76.",
+            "reads": "La part d’opsine restante suit une fonction W de Lambert du temps, avec v = 0,094 par minute et K = 0,17.",
+            "why": "Vérifie comment la page résout la fonction W : au temps calculé à la main, il doit rester exactement un cinquième.",
+            "step": "De y = W(x) suit y + ln y = ln x. Avec y = O/K et B = 1, cela devient (1 − O) + K·ln(1/O) = (1 + K)·v·t, et pour O = 0,2, t = 9,76 minutes."
+          },
+          "flash": {
+            "title": "Un éclair blanchit 0,5 %",
+            "setting": "Après 30 minutes dans le noir, cinq secondes de lumière blanche de 1005,7 cd/m² : en tout 10^4,7 trolands-secondes scotopiques.",
+            "reads": "Des expositions de 10^4,7 à 10^7,6 trolands-secondes scotopiques blanchissaient, selon l’estimation, de 0,5 % à 98 % de la rhodopsine.",
+            "why": "Vérifie combien la lampe de la page blanchit : 0,487 % au lieu de 0,5 %, car un peu revient déjà pendant les cinq secondes. Q a été choisi d’après la même figure ; c’est donc surtout le calcul qui est vérifié."
+          },
+          "red_lamp": {
+            "title": "Le rouge donne aux bâtonnets 11,1 trolands",
+            "setting": "La lampe rouge de la page, 100 cd/m² par une pupille de 3 mm.",
+            "reads": "À 650 nm, un watt de lumière vaut 73,081 lumens pour les cônes et 1,151 pour les bâtonnets. Les trolands sont la luminance fois la surface de la pupille.",
+            "why": "Vérifie comment la page évalue la couleur. À la main : 100 · 7,07 mm² · 0,01575 = 11,13.",
+            "step": "Aucune source ne donne le nombre lui-même. La même puissance lumineuse donne R = 1,151/73,081 troland scotopique par troland photopique ; la lampe en donne 100 · π · 3²/4 = 707 photopiques."
+          }
+        }
+      }
+    }
+  }
+}

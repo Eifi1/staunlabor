@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "popcorn": {
+      "at": {
+        "kernel": "Egyetlen pattogatni való kukoricaszem fekszik forró levegőben, felvágva ábrázolva. Keményítőjében van egy kis víz, körülötte pedig kemény, jól záró héj. Balra látszik, milyen forró a szem, jobbra, mekkora a nyomás benne.",
+        "play": "Melegítse a szemet, amíg a héj enged. Aztán vegyen szárazabb szemet, hűvösebb levegőt vagy repedt héjat."
+      },
+      "view_kernel": "A szem a forró levegőben, a hőmérsékletével és a belső nyomással; a pattanás után a kipattant pehely",
+      "view_pressure": "A gőz nyomása a hőmérséklet függvényében, a héj határával",
+      "view_growth": "Hány szemet töltene meg a már meglévő gőz, a pehely és az összes víz gőzként",
+      "view_moisture": "Milyen hőmérsékleten pattan ki a szem a víztartalma szerint, öt mért értékkel",
+      "view": {
+        "hull": "héj",
+        "kernel": "szem",
+        "inside": "belül"
+      },
+      "play": {
+        "title": "Amíg a héj enged",
+        "hint": "Egy másodperc itt tíz másodperc melegítést mutat. A szem vagy a levegő minden változtatása hideg szemmel indul.",
+        "skip": "A pattanásig",
+        "hull": "Héj",
+        "whole": "ép",
+        "cracked": "repedt",
+        "seconds": "Idő a hőben",
+        "moisture": "Víz a szemben",
+        "moisture_hint": "Gramm víz 100 g szemben. A pelyhek 12–14 % körül lesznek a legnagyobbak.",
+        "air": "Forró levegő",
+        "holds": "A héj kibír",
+        "holds_hint": "Ennyivel többet a külső légnyomásnál. Ebben a modellben a 8,8 bar mért szemekből következik. A rajzolt pehely ettől a csúszkától nem változik.",
+        "inside_tile": "Nyomás a szemben",
+        "free_tile": "Gőz szabad víz fölött",
+        "pops_tile": "Kipattan ennyinél",
+        "when_tile": "Kipattan ennyi után",
+        "never": "öt percen belül nem",
+        "water_tile": "Víz a szemben a pattanás előtt",
+        "bound_tile": "Gőznyomás a szabad vízéhez képest",
+        "caption": "Kék a víz és a nyomása. A jobb oldali oszlopon a vonás mutatja, hol enged a héj. A szem és a pehely azonos méretarányú; a pehely nagysága mért, nem számított.",
+        "status": {
+          "cold": "A szemben a gőz még nem nyom erősebben, mint kint a levegő.",
+          "holds": "Forróbb, mint a nyitott fazékban forró víz, mégsem forr: a héj nem engedi ki a gőzt, és a nyomás nő.",
+          "popped": "Kipattant, {{temp}} °C-on, {{seconds}} s után. A nyomás leesik, a víz egyszerre felforr, és felfújja a puha keményítőt. A mért pelyhek nagyjából {{times}}-szer akkorák, mint a szem.",
+          "popped_dry": "Kipattant, {{temp}} °C-on, {{seconds}} s után. Ilyen száraz szemeket nem mértek; a rajz a legszárazabb mért szem pelyhét mutatja, nagyjából {{times}}-szeres nagyságban.",
+          "shut": "Öt perc {{air}} °C-os levegőben, és a szem még zárva van: a gőz túl gyengén nyom ehhez a héjhoz.",
+          "cracked": "A héj megrepedt. Belül nem tud nyomás felépülni.",
+          "leaks": "A gőz a repedésen át elszökik. Belül nem nyom erősebben, mint kint, és ebben a modellben a szem sosem pattan ki."
+        }
+      },
+      "chart": {
+        "along": "Hőmérséklet, °C",
+        "up": "Nyomás, bar",
+        "hull": "Itt enged a héj",
+        "caption": "Minél forróbb, annál meredekebben nő a nyomás. Kék: ebben a szemben. Szaggatott: szabad víz fölött, zárt fazékban. A pont a szem most; pattanáskor a levegő nyomására esik."
+      },
+      "growth": {
+        "one": "A szem",
+        "steam": "A már meglévő gőz (legfeljebb)",
+        "flake": "A pehely, mérve",
+        "water": "A szem összes vize gőzként",
+        "caption": "Hány szemet töltene meg mindegyik, 13,5 % víznél. A meglévő gőz sosem elég a pehelyhez, a víz tizenkétszer is."
+      },
+      "moisture": {
+        "along": "Víz 100 g szemben, g",
+        "up": "Kipattan, °C",
+        "air": "200 °C-os levegő",
+        "caption": "Kék: a modell 8,8 bart kibíró héjjal. Pontok: mért szemek átlagai, a vonalak a szórásuk (Wu és Schwartzberg, 1992). Ahol a görbe a szaggatott vonal fölött van, a szem 200 °C-os levegőben zárva marad."
+      },
+      "model": {
+        "intro": "A víz akkor forr, ha a gőze olyan erősen nyom, mint ami ránehezedik. Nyitott fazékban ez a levegő, és 100 °C-on történik. A szemben a héj visszatartja a gőzt. Az pedig nyomja a vizet, amelyből származik, így az jóval 100 °C fölött sem forr.",
+        "free": "Ilyen erősen nyom a gőz a T hőmérsékletű szabad víz fölött: Wagner és Pruss mérésekhez illesztett képlete.",
+        "free_numbers": "100 °C-on 1,0 bar, 150 °C-on 4,8 bar, 180 °C-on már 10,0 bar, a légnyomás tízszerese.",
+        "bound": "A szemben a víz a keményítőhöz tapad, és valamivel gyengébben nyom. Az a hányad attól függ, mennyi víz, m jut 100 g száraz keményítőre.",
+        "bound_numbers": "A két számot itt öt, 180 °C-ra vonatkozó értékhez illesztettük, mindegyik legfeljebb 6,5 g vízzel. Ezen túl és más hőmérsékleten a képlet feltevés. A szem már a pattanás előtt veszít a vizéből, a mérések szerint átlagosan 19 %-ot; a modell ezt eleve levonja. A 13,5 % vizet tartalmazó szem így a szabad víz fölötti nyomás 91 %-át éri el.",
+        "pop": "A héj akkor enged, amikor a gőz Δp-vel erősebben nyom, mint kint a levegő. Ebből a feltételből adódik a hőmérséklet, amelyen a szem kipattan.",
+        "pop_numbers": "A 8,8 bar nem mért érték. Annak az átlaga, amit a modell öt különböző nedvességű szemcsoportra ad, amelyek pattanási hőmérsékletét Wu és Schwartzberg megmérte. Ez az egy szám mind az öt hőmérsékletet a szórás harmadán belül visszaadja. A két szerző maga kevesebbel számol, 6,6–7,2 barral, mert az a hányadot kisebbnek veszi.",
+        "growth_intro": "És honnan jön a hab? Fent: mennyire tágul a már meglévő gőz, amíg csak annyira nyom, mint a levegő, ha közben nem vesz fel hőt. Lent: mekkora hely kellene a szem összes vizének 100 °C-os gőzként.",
+        "growth": "Mindkettő a szem V₀ térfogatához viszonyítva. Quinn, Hong és Both a felső képletet az egész pehelyre alkalmazza; itt azt mutatja, hogy a gőz egymaga nem elég.",
+        "growth_numbers": "Ha az egész szem gőzzel volna tele, 5,7-szeresére nőne. A víz 286 szemre elég, a mért pehely 23-at tölt meg. Aki mindent a meglévő gőznek tulajdonít, egy hatvanszor nagyobb pehelyhez a légnyomás 200-szorosát kapja, sokkal többet, mint ami 180 °C-on lehetséges.",
+        "open": "A pelyhet tehát olyan víz fújja fel, amely csak a pattanás után lesz gőzzé. A nagyobb része elszökik. Forrás közben hűti a keményítőt, amely megszilárdul; Wu és Schwartzberg szerint eközben majdnem annyi hőt ad le, amennyi a víznek kell, és a szem csak mintegy 6 °C-ot hűl.",
+        "geyser": "Hol nem forr még a 100 °C fölötti víz, amíg a nyomás nem enged:"
+      },
+      "computed": {
+        "system": "A szem mindenütt egyforma hőmérsékletű, és annál lassabban közelít a levegőéhez, minél kisebb a még meglévő különbség.",
+        "heating": "Newton melegedési törvénye és a megoldása. A 44 s-os időállandót úgy választottuk, hogy a szem 200 °C-os levegőben 104 s után érje el a 183,5 °C-ot, ahogy 125 mért szem átlagosan.",
+        "solved": "A pattanás hőmérséklete a nyomás képletének kitevőjében áll, és nem fejezhető ki egyszerűen. Az oldal ezért hatvanszor felezi a 100 és 370 °C közti tartományt. A 13,5 % vizet tartalmazó szemre 183 °C adódik, 200 °C-os levegőben 103 s után.",
+        "left_out": "Kimaradt: hogy a keményítőnek előbb meg kell puhulnia, és a nagyon nedves héj gyengébb; hogy lassú melegítésnél a gőz a szem csúcsánál elszökik; a szemben lévő levegő; hogy minden szem kicsit más. Itt a repedés minden nyomást kienged. Valójában a bevágott szemeknek több mint a fele így is kipattant, de sokkal kisebb pehellyé. Hogy a pehely hogyan kapja az alakját, hogyan ugrik, és honnan jön a durranás, azt a modell nem mondja meg."
+      },
+      "sweet": {
+        "trick": "A szem azért pattan ki, mert a vize nem tud forrni, amíg a héj zár. Valamivel 180 °C fölött a héj már nem bírja a nyomást. Ekkor a vízre csak a levegő nehezedik, és a puha keményítőben mindenütt egyszerre forr fel. Nem a már meglévő gőz teszi olyan naggyá a pelyhet, hanem az, amelyik csak most keletkezik.",
+        "dry": "A száraz szemnek forróbbra kell melegednie, mert kevés vize erősebben tapad a keményítőhöz, és gyengébben nyom. 200 °C-os levegőben ebben a modellben zárva marad az, amelyikben nagyjából 6,7 %-nál kevesebb víz van. 5 %-nál 211 °C kellene."
+      },
+      "symbols": {
+        "ps": "a gőz nyomása szabad víz fölött",
+        "p0": "a külső levegő nyomása, 101 325",
+        "dp": "amit a héj a légnyomáson felül kibír",
+        "m": "víz a szemben a pattanás előtt, 100 g száraz keményítőre",
+        "T": "hőmérséklet",
+        "p": "a gőz nyomása a szemben",
+        "a": "a szabad víz fölötti nyomás hányada (vízaktivitás)",
+        "V": "a kitágult gőz térfogata",
+        "V0": "a szem térfogata",
+        "VW": "az összes víz térfogata gőzként",
+        "gamma": "a gőz hőkapacitásainak aránya, 1,3",
+        "R": "gázállandó, 8,314",
+        "M": "a víz moláris tömege, 0,018",
+        "v0": "a szem térfogata a száraz keményítő tömegére, 0,000752",
+        "pc": "nyomás a víz kritikus pontján, 22 064 000",
+        "Tc": "hőmérséklet a kritikus ponton, 647,096",
+        "ai": "hat illesztett szám és a kitevőik",
+        "Tk": "a szem hőmérséklete",
+        "TL": "a levegő hőmérséklete",
+        "T0": "kezdeti hőmérséklet, 25",
+        "t": "idő a hőben",
+        "tau": "időállandó, 44"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "popcorn_ps": "a gőz nyomása szabad víz fölött",
+        "popcorn_p0": "a külső levegő nyomása, 101 325",
+        "popcorn_dp": "amit a héj a légnyomáson felül kibír",
+        "popcorn_m": "víz a szemben a pattanás előtt, 100 g száraz keményítőre",
+        "popcorn_T": "hőmérséklet",
+        "popcorn_p": "a gőz nyomása a szemben",
+        "popcorn_a": "a szabad víz fölötti nyomás hányada (vízaktivitás)",
+        "popcorn_V": "a kitágult gőz térfogata",
+        "popcorn_V0": "a szem térfogata",
+        "popcorn_VW": "az összes víz térfogata gőzként",
+        "popcorn_gamma": "a gőz hőkapacitásainak aránya, 1,3",
+        "popcorn_R": "gázállandó, 8,314",
+        "popcorn_M": "a víz moláris tömege, 0,018",
+        "popcorn_v0": "a szem térfogata a száraz keményítő tömegére, 0,000752"
+      },
+      "cases": {
+        "popcorn": {
+          "free": {
+            "title": "Gőz 180 °C-on: 10 bar",
+            "setting": "180 °C-os levegő, öt perc után.",
+            "reads": "Wu és Schwartzberg, 1992: a víz gőznyomása 180 °C-on 1,0021 MPa.",
+            "why": "A szabad víz fölötti nyomást ellenőrzi. Öt perc után a szemnek még 0,17 °C hiányzik; ezért 9,99 áll itt 10,02 bar helyett."
+          },
+          "bound": {
+            "title": "Kötött víz: 3,6 bar 10 helyett",
+            "setting": "3,4 % víz, 180 °C-os levegő, öt perc után.",
+            "reads": "Wu és Schwartzberg, VI. táblázat: 100 g száraz keményítőre jutó 2,83 g víznél a vízaktivitás 0,36, a nyomás 0,3608 MPa.",
+            "why": "Azt ellenőrzi, hogy a kevés víz gyengébben nyom. Az érték egyike annak az ötnek, amelyhez a képletet illesztettük; az illesztést ellenőrzi, nem a mérést."
+          },
+          "middle": {
+            "title": "Közepesen nedves szem: 184 °C",
+            "setting": "12,9 % víz, vagyis 14,8 g 100 g szárazanyagra.",
+            "reads": "Wu és Schwartzberg, I. táblázat: 200 °C-os levegőben az ilyen szemek 184,3 ± 7,9 °C-on pattantak ki.",
+            "why": "A pattanás hőmérsékletét méréssel veti össze. A modell 183,8 °C-ot ad. A héj szilárdsága azonban öt ilyen mérés átlaga, és ez az egyikük."
+          },
+          "dry": {
+            "title": "Szárazabb szem: 189 °C",
+            "setting": "10,2 % víz, vagyis 11,4 g 100 g szárazanyagra.",
+            "reads": "Wu és Schwartzberg, I. táblázat: a mért szemek közül a legszárazabbak 188,8 ± 4,5 °C-on pattantak ki.",
+            "why": "Azt ellenőrzi, hogy azonos héjnál a szárazabb szemnek forróbbra kell melegednie. A modell 188,0 °C-ot ad."
+          },
+          "steam": {
+            "title": "Csak gőz: 5,7-szeres",
+            "setting": "8,8 bart kibíró héj; a trükk oszlopát ellenőrzi.",
+            "reads": "Quinn, Hong és Both, 3. egyenlet: a térfogat a nyomások arányának 1/γ-adik hatványával nő, vízgőznél γ = 1,3.",
+            "why": "Azt ellenőrzi, legfeljebb meddig elég a meglévő gőz. 9,685 az 1/1,3-adik hatványon 5,74; a mért pelyhek a szemnél 10–25-ször nagyobbak."
+          },
+          "water": {
+            "title": "Az összes víz gőzként: 287 szemnyi",
+            "setting": "13,5 % víz; a trükk legalsó oszlopát ellenőrzi.",
+            "reads": "A p · V = (m/M) · R · T gáztörvény a Wikipédia „Ideal gas law” cikkéből; a szem vize és térfogata Wu és Schwartzberg VI. táblázatából.",
+            "why": "Azt ellenőrzi, hogy a víz bőven elég gőzt adhat. Az oldal kerekített átlagokkal számol, és 286-ot kap.",
+            "step": "1 g száraz keményítőre 0,156 g víz jut, a pattanás előtt még 0,127 g. Egy gramm gőz 100 °C-on 1,70 L-t tölt ki, a szem száraz grammonként 0,752 mL-t. Ez nagyjából 287."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "defib": {
+      "at": {
+        "box": "Dans beaucoup de gares et de salles de sport est accroché un petit boîtier avec un cœur et un éclair : un défibrillateur. Il sert dans une urgence où le cœur ne pompe plus, mais frémit. Ses fibres musculaires se contractent alors en désordre, chacune de son côté.",
+        "page": "Vous voyez ici un morceau de tissu d’en haut. En rouge, ce qui est excité en ce moment, en bleu, ce qui récupère encore. Au début, les ondes se poursuivent. Donnez un choc et regardez ce qui vient après.",
+        "model": "Le tissu est un modèle calculé, pas un cœur. Il montre une idée et ne dit rien du courant qu’il faut à une personne."
+      },
+      "view_tissue": "Un morceau de tissu vu d’en haut, rouge là où il est excité, bleu là où il récupère",
+      "view_share": "La part de cellules excitées pendant les 60 dernières unités de temps",
+      "view_pulse": "Le courant à travers le thorax pendant le choc",
+      "view_trick": "La part de cellules excitées après un choc de 60 et un de 80 pour cent",
+      "scene": {
+        "rest": "prêt",
+        "hot": "excité",
+        "tired": "récupère",
+        "caption": "L’excitation saute aux voisins prêts, pas aux bleus. Le stimulateur se trouve au bord gauche."
+      },
+      "chart": {
+        "share": "Cellules excitées, en pour cent",
+        "ago": "il y a {{t}} unités de temps",
+        "now": "maintenant",
+        "share_caption": "La ligne en tirets est votre choc. Dans le chaos, il y a toujours quelque chose d’excité quelque part. En rythme, il y a des pauses où rien n’est excité.",
+        "current": "Courant à travers le thorax, en ampères",
+        "ms": "millisecondes",
+        "pulse_caption": "Le choc du boîtier. Après 6 millisecondes, l’appareil inverse le sens, après 12 il coupe."
+      },
+      "play": {
+        "title": "Arrêtez le chaos",
+        "hint": "Donnez un choc de 80 %, puis un de 30 %. Le bouton pour recommencer ramène le chaos. Essayez aussi d’éteindre le stimulateur. Une unité de temps dure ici un cinquième de seconde.",
+        "strike": "Choc",
+        "pacemaker": "Stimulateur au bord gauche",
+        "pacemaker_on": "marche",
+        "pacemaker_off": "arrêté",
+        "strength": "Force du choc dans le tissu",
+        "strength_hint": "Jusqu’où le choc élève chaque cellule sur le chemin de l’excitation complète. Les curseurs du dessous concernent le boîtier : ce modèle ne sait pas combien de joules donnent quelle force dans le tissu.",
+        "energy": "Énergie dans le condensateur",
+        "energy_hint": "Un condensateur est une réserve de charge électrique. Les appareils actuels utilisent des énergies différentes selon le fabricant. Les 150 J d’ici viennent d’un document de Philips.",
+        "capacitance": "Taille du condensateur",
+        "capacitance_hint": "Un condensateur plus petit a besoin de plus de tension pour la même énergie.",
+        "resistance": "Résistance du thorax",
+        "resistance_hint": "Différente d’une personne à l’autre : selon Philips, en général de 25 à 180 Ω. Les 1000 Ω au bout du curseur sont ceux d’un manuel.",
+        "share": "Excité en ce moment",
+        "reach": "Monte d’abord encore avec une pause jusqu’à",
+        "rest": "Seuil d’une cellule remise",
+        "voltage": "Tension au début",
+        "peak": "Courant au début",
+        "tau": "Temps jusqu’à 37 % de la tension",
+        "given": "Dont dans le thorax",
+        "left_v": "Tension à la coupure",
+        "status": {
+          "whirl": "Le chaos : les ondes se poursuivent. Le stimulateur ne s’impose pas.",
+          "jolt": "Choc de {{s}} % : toutes les cellules ont été élevées au même instant. Reste-t-il une onde quelque part ?",
+          "left": "Après le choc de {{s}} %, des ondes courent encore. Depuis, le tissu n’a jamais été tout à fait silencieux.",
+          "silent": "Silence : aucune cellule n’est excitée. La prochaine onde viendra du stimulateur.",
+          "flat": "Silence, et cela reste ainsi : sans stimulateur, aucune nouvelle onde ne commence. Un autre choc n’y change rien.",
+          "beat": "En rythme : depuis le bord gauche, une onde après l’autre traverse le tissu.",
+          "last": "Le stimulateur est arrêté. Cette onde finit encore sa course."
+        }
+      },
+      "model": {
+        "intro": "Chaque cellule du modèle connaît deux nombres : combien elle est excitée et ce qui lui reste de pause. Il n’en faut pas plus pour que des ondes courent, se brisent et s’enroulent. Le modèle est de Bär et Eiswirth (1993), fait pour des milieux excitables de toute sorte. Son temps et ses longueurs ne sont ni des secondes ni des centimètres.",
+        "voltage": "Si u dépasse le seuil entre parenthèses, il bondit à 1 ; sinon il retombe à 0. La dernière partie transmet l’excitation aux voisines.",
+        "recovery": "Une cellule excitée accumule de la pause, une cellule au repos l’écoule. L’accumulation ne commence qu’au tiers de l’excitation complète. C’est pourquoi les ondes se brisent sans cesse.",
+        "jolt": "Le choc élève toutes les cellules au même instant. Une cellule bien remise se déclenche dès 8,3 %. À 80 %, l’excitation continue de monter au premier instant même là où il reste jusqu’à 60 % de la pause, à 50 % seulement jusqu’à 35 %. Ensuite le seuil se déplace, car la pause change encore.",
+        "pacemaker": "Toutes les 20 unités de temps, le stimulateur excite une bande au bord gauche. Dans le chaos, cela ne se voit pas. Dans le silence, il en naît chaque fois une seule onde. Dans le cœur, c’est le nœud sinusal qui donne le rythme.",
+        "box": "D’où vient le choc ? D’un condensateur que l’appareil charge auparavant. Les deux électrodes collées sur la poitrine ferment le circuit.",
+        "charge": "150 J dans 100 µF sont sous 1732 volts. À travers 80 Ω, cela fait 21,7 ampères au début. Philips donne 21,0 pour son appareil.",
+        "discharge": "La tension baisse pendant que le courant passe. Après 12 millisecondes, l’appareil coupe. À 80 Ω, 95 % de l’énergie est alors dans le thorax, 142,5 J sur 150, et il reste 386 volts. À 160 Ω, ce serait 78 %. Les vrais appareils mesurent la résistance et adaptent le choc.",
+        "gap": "Entre les deux parties, il manque un pont. La force avec laquelle un choc de 150 J touche chaque cellule du cœur dépend de la place des électrodes, du corps et de la structure du cœur. Cette page ne le calcule pas."
+      },
+      "computed": {
+        "grid": "Le tissu compte 64 sur 48 cellules, soit 3072. À chaque pas, chaque cellule lit ses quatre voisines et fait avancer un peu ses deux nombres.",
+        "step": "La règle d’Euler : ancienne valeur plus pas de temps fois variation. Quarante de ces pas font une unité de temps.",
+        "start": "Au début, il y a une seule onde, coupée au milieu. Son bout libre s’enroule et, après 40 unités de temps, elle s’est brisée en beaucoup d’autres. C’est là que la page commence, avec 34 % de cellules excitées. Sur une si petite surface, le chaos peut aussi se taire sans choc : ici après 817 unités de temps.",
+        "left_out": "Absents du modèle : la forme du cœur, ses fibres et ses cavités, le sang. Ici, le choc touche chaque cellule de la même façon. Dans le cœur, il est plus fort près des électrodes, il élève certaines cellules et en abaisse d’autres. Pourquoi un choc ne suffit parfois pas fait encore l’objet de recherches."
+      },
+      "sweet": {
+        "answer": "Un défibrillateur ne met pas le cœur en marche. Il l’arrête, pour un instant. Si le choc saisit toutes les cellules à la fois, aucune onde ne trouve plus de voisines prêtes et le chaos se tait. Dans ce silence, le stimulateur naturel du cœur peut battre à nouveau.",
+        "rest": "Ce qui compte, c’est ce qui reste. Après un choc de 60 %, seules 1,2 % des cellules sont encore excitées au bout de 4 unités de temps. Mais de ce reste partent de nouvelles ondes et, après 15 unités, un cinquième du tissu est de nouveau excité. À 80 %, il ne reste rien.",
+        "flat": "C’est aussi pourquoi le choc n’aide que contre le chaos. Si le cœur est tout à fait immobile, la ligne plate des films, un défibrillateur ne peut pas le relancer. Éteignez le stimulateur et vous le verrez dans le modèle : le choc excite une fois toutes les cellules, puis le silence revient.",
+        "real": "Chez une personne, c’est moins net qu’ici. Le choc ne saisit pas chaque cellule de la même façon, le chaos peut revenir, et la cause n’est pas réglée pour autant.",
+        "help": "En cas d’urgence vaut ce qu’écrit la Fondation Suisse de Cardiologie : appeler à l’aide, alerter tout de suite le 144 (à l’étranger, le numéro local), faire chercher un défibrillateur, commencer le massage cardiaque, allumer le défibrillateur et suivre ses instructions. Les consignes complètes :",
+        "help_link": "Réagir en cas d’urgence",
+        "nerve": "Comment court une seule excitation et pourquoi elle fait ensuite une pause :",
+        "heart": "Ce qui arrive dans les artères quand le cœur pompe à nouveau :",
+        "zebra": "Un autre motif fait par des cellules qui ne connaissent que leurs voisines :"
+      },
+      "trick": {
+        "jolt": "choc de {{s}} %",
+        "left": "choc",
+        "right": "{{t}} unités de temps après",
+        "caption": "Les deux chocs frappent le même chaos. Au début, tout se ressemble, puis le petit reste décide."
+      },
+      "symbols": {
+        "u": "excitation d’une cellule, 0 au repos, 1 complète",
+        "v": "ce qui reste de pause à une cellule, 0 bien remise",
+        "t": "temps",
+        "eps": "lenteur de la récupération face au déclenchement, 0,08",
+        "ab": "fixent le seuil, 0,84 et 0,07",
+        "lap": "de combien les voisines sont plus excitées en moyenne",
+        "f": "vers quoi tend la pause, selon l’excitation",
+        "s": "force du choc : part du chemin vers l’excitation complète",
+        "E": "énergie dans le condensateur",
+        "C": "capacité du condensateur, sa taille",
+        "V0": "tension au début",
+        "I0": "courant au début",
+        "R": "résistance du thorax",
+        "V": "tension du condensateur après le temps t",
+        "E1": "énergie reçue par le thorax pendant le choc",
+        "T": "durée du choc, 12 millisecondes",
+        "tau": "temps où la tension tombe à 37 %",
+        "uk": "excitation de la cellule k, avec prime un pas plus tard",
+        "dt": "pas de temps, 0,025 unité",
+        "g": "la variation due à la cellule elle-même, première partie de la première équation",
+        "uN": "excitation des quatre voisines",
+        "h": "distance entre deux cellules, une demi-unité de longueur"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "defib_v": "ce qui reste de pause à une cellule, 0 bien remise",
+        "defib_t": "temps",
+        "defib_eps": "lenteur de la récupération face au déclenchement, 0,08",
+        "defib_ab": "fixent le seuil, 0,84 et 0,07",
+        "defib_s": "force du choc : part du chemin vers l’excitation complète",
+        "defib_E": "énergie dans le condensateur",
+        "defib_C": "capacité du condensateur, sa taille",
+        "defib_V0": "tension au début",
+        "defib_I0": "courant au début",
+        "defib_R": "résistance du thorax",
+        "defib_V": "tension du condensateur après le temps t",
+        "defib_E1": "énergie reçue par le thorax pendant le choc",
+        "defib_T": "durée du choc, 12 millisecondes",
+        "defib_lambda": "vitesse à laquelle une petite perturbation disparaît, par unité de temps"
+      },
+      "cases": {
+        "defib": {
+          "stored": {
+            "title": "400 J dans 8 µF : 10 000 volts",
+            "setting": "Le boîtier d’un manuel : 400 J, 8 µF, 1000 Ω.",
+            "reads": "L’énergie d’un condensateur, résolue pour la tension.",
+            "why": "Vérifie la tension au début. La source calcule dans l’autre sens, de la tension à la capacité."
+          },
+          "falls": {
+            "title": "Après 8 ms, encore 3680 volts",
+            "setting": "Le même boîtier : 400 J, 8 µF, 1000 Ω.",
+            "reads": "Après le temps résistance fois capacité, la tension est tombée à 36,8 %.",
+            "why": "Vérifie la vitesse à laquelle le choc décroît. La page calcule 3679 volts, la source arrondit en route."
+          },
+          "current": {
+            "title": "150 J de 100 µF : 21 ampères",
+            "setting": "Le boîtier du début : 150 J, 100 µF, 80 Ω.",
+            "reads": "Tension divisée par la résistance, au premier instant.",
+            "why": "Vérifie le courant sur un vrai appareil. La page arrive à 21,65 ampères, car rien ne se perd dans l’appareil lui-même."
+          },
+          "delivered": {
+            "title": "Après 12 ms, 95 % de l’énergie est livrée",
+            "setting": "Le boîtier du début : 150 J, 100 µF, 80 Ω.",
+            "reads": "L’énergie restante baisse deux fois plus vite que la tension.",
+            "why": "Vérifie ce qui reste dans le boîtier à la coupure.",
+            "step": "L’énergie va comme le carré de la tension, E = ½CV². Si V baisse comme e^(−t/8 ms), E baisse comme e^(−2t/8 ms). Après 12 ms, il reste e^(−3), soit 5 %."
+          },
+          "rest": {
+            "title": "Le tissu au repos absorbe les petites perturbations",
+            "setting": "Un tissu dont toutes les cellules sont au repos, élevées d’un millionième. Le bouton montre le boîtier du début.",
+            "reads": "Vitesse à laquelle une petite excitation retombe si toutes les cellules sont élevées de même.",
+            "why": "Vérifie un pas du tissu avec le calcul de Sugimura et Kori. Sans ce calme, il n’y aurait pas de silence après le choc."
+          },
+          "reach": {
+            "title": "À 80 %, une cellule à 60 % de pause monte encore",
+            "setting": "Un choc de 80 %.",
+            "reads": "Le seuil d’une cellule, résolu pour la pause qui peut lui rester.",
+            "why": "Vérifie dans quelles cellules l’excitation continue de monter d’elle-même juste après le choc. Dans les autres, elle baisse aussitôt.",
+            "step": "Barkley appelle (v + b)/a le seuil. Le choc élève une cellule de u = 0 à u = s. Son excitation continue de monter si s dépasse le seuil. De 0,8 = (v + 0,07)/0,84 suit v = 0,602."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "smokealarm": {
+      "at": {
+        "two": "An der Decke hängt ein Rauchmelder. Innen steckt eine von zwei Ideen. Im Ionenmelder macht eine schwache radioaktive Quelle, meist Americium-241, die Luft leitend, und zwischen zwei Platten fliesst ein kaum messbarer Strom. Im Lichtmelder läuft ein Lichtstrahl an einem Auge vorbei, das ihn nicht sieht.",
+        "you": "Hier stecken beide im gleichen Rauch. Sie bestimmen, wie gross seine Tröpfchen sind, und lassen ihn dichter werden. Welcher schlägt zuerst an?"
+      },
+      "view_scene": "Links die Kammer des Ionenmelders mit wandernden Ionen, rechts die des Lichtmelders mit Strahl und Auge, beide im gleichen Rauch",
+      "view_chart": "Wie viel Rauch jeder der beiden Melder braucht, je nach Grösse der Tröpfchen",
+      "names": {
+        "ion": "Ionenmelder",
+        "light": "Lichtmelder"
+      },
+      "scene": {
+        "alarm": "Alarm",
+        "current": "Strom: {{share}} %",
+        "light": "Licht: {{share}} %"
+      },
+      "chart": {
+        "up": "mg Rauch pro m³",
+        "along": "Grösse der Tröpfchen in µm",
+        "flames": "Flammen",
+        "embers": "Glut",
+        "caption": "Beide Achsen gehen in Zehnerpotenzen. Der Punkt ist Ihr Rauch: Liegt er über einer Linie, schlägt dieser Melder an. Grau: wo die Rauchmasse in Versuchen mit Flammen und mit Schwelendem lag."
+      },
+      "share": {
+        "view": "Ein Tröpfchen von 1 µm und daneben dieselbe Masse als 125 Tröpfchen von 0.2 µm",
+        "coarse": "Ein Tröpfchen von 1 µm",
+        "fine": "125 von 0.2 µm",
+        "ions": "Ionen gefangen: {{times}}-fach",
+        "light": "Licht im Auge: {{times}}-fach",
+        "caption": "Links und rechts gleich viel Rauch, aus der Rechnung für dünnen Rauch. Der kleinere Wert ist jeweils 1."
+      },
+      "play": {
+        "title": "Rauch einlassen",
+        "hint": "Wählen Sie Flammen oder Glut und lassen Sie die Zeit laufen: Der Rauch wird in 3 Sekunden zehnmal so dicht. Merken Sie sich, welcher Melder zuerst anschlägt, und nehmen Sie dann den anderen Rauch.",
+        "caption": "Unter jeder Kammer steht, was der Melder misst; der Strich zeigt, wo er anschlägt. Beim Strom muss der Balken unter den Strich fallen, beim Licht darüber steigen; dort endet er beim Doppelten. Tröpfchen und Ionen sind stark vergrössert, ihre Zahl ist nur angedeutet. Der Strahl ist in Wirklichkeit infrarot, also unsichtbar.",
+        "size": "Grösse der Tröpfchen",
+        "size_hint": "Durchmesser. 1 µm ist ein Tausendstel Millimeter. Flammen machen eher feinen Rauch, Glut eher groben.",
+        "mass": "Rauch in der Luft",
+        "mass_hint": "Masse aller Tröpfchen in einem Kubikmeter Luft.",
+        "drop": "Ionenmelder: Alarm bei",
+        "drop_hint": "So weit muss der Strom fallen, bis dieser Melder anschlägt. Je kleiner der Wert, desto empfindlicher ist er.",
+        "ion_alarm": "Ionenmelder braucht",
+        "light_alarm": "Lichtmelder braucht",
+        "even": "Beide gleich schnell bei",
+        "number": "Tröpfchen pro cm³",
+        "millions": "Mio.",
+        "lost": "Lichtverlust auf 1 m",
+        "preset": {
+          "flames": "Flammen",
+          "embers": "Glut"
+        },
+        "status": {
+          "none": "Noch ist es still: Vom Strom sind {{left}} % übrig, und ins Auge fällt {{share}} % des Lichts, das für einen Alarm nötig ist.",
+          "ion_only": "Der Ionenmelder schlägt an: Vom Strom sind noch {{left}} % übrig. Der Lichtmelder schweigt, bis es {{light}} mg/m³ sind.",
+          "light_only": "Der Lichtmelder schlägt an. Der Ionenmelder schweigt, bis es {{ion}} mg/m³ sind: Vom Strom sind noch {{left}} % übrig.",
+          "both_ion": "Beide schlagen an. Dem Ionenmelder genügten {{ion}} mg/m³, der Lichtmelder brauchte {{light}}.",
+          "both_light": "Beide schlagen an. Dem Lichtmelder genügten {{light}} mg/m³, der Ionenmelder brauchte {{ion}}.",
+          "both_even": "Beide schlagen an, und das fast beim gleichen Rauch: der Ionenmelder ab {{ion}} mg/m³, der Lichtmelder ab {{light}}."
+        }
+      },
+      "model": {
+        "intro": "Rauch besteht aus winzigen Tröpfchen und Russteilchen. Das Modell nimmt lauter gleich grosse Tröpfchen einer öligen Flüssigkeit, mit der solche Melder 1980 vermessen wurden. Gleich viel Rauch heisst hier: gleich viele Milligramm in einem Kubikmeter Luft.",
+        "number": "So viele Tröpfchen stecken in einem Kubikzentimeter. Ein halb so grosses Tröpfchen wiegt ein Achtel; bei gleicher Masse sind es achtmal so viele.",
+        "balance": "Im Ionenmelder schlagen Alphateilchen Elektronen aus den Luftmolekülen. So entstehen ständig Paare aus positiven und negativen Ionen. Sie verschwinden auf zwei Wegen: Zwei treffen sich und heben einander auf, oder eines bleibt an einem Tröpfchen hängen. Im Gleichgewicht verschwinden so viele, wie entstehen. η fasst die Kammer in einer Zahl zusammen.",
+        "current": "Löst man das nach der Zahl der Ionen auf und setzt den Strom proportional zu ihr, folgt die Formel von Hosemann. Es zählt die Anzahl der Tröpfchen mal ihr Durchmesser. Ein Tröpfchen, das ein Ion gefangen hat, hilft dem Strom kaum: Für das schwache elektrische Feld ist es viel zu träge.",
+        "current_numbers": "Der Strom liegt in der Grössenordnung von Pikoampere. Ein Pikoampere sind rund 6 Millionen Elementarladungen pro Sekunde. Für η nennt die Quelle keinen Wert, diese Seite wählt 50 pro cm². Dann nehmen 2.5 Millionen Tröpfchen von 0.2 µm in jedem cm³ dem Strom 38 %.",
+        "to_geiger": "Dass Strahlung ein Gas leitend macht, nutzt auch der Geigerzähler:",
+        "light": "Im Lichtmelder bleibt das Auge in sauberer Luft dunkel. Tröpfchen lenken Licht zur Seite, manche davon ins Auge. Sind sie viel kleiner als die Wellenlänge, geht das mit der sechsten Potenz ihres Durchmessers: halb so gross, 64-mal weniger Licht von jedem.",
+        "light_numbers": "Bei gleicher Masse sind es zwar achtmal so viele, doch es bleibt nur ein Achtel des Lichts. Der Strahl hat hier 0.94 µm Wellenlänge, und die Regel gilt bis etwa 0.1 µm. Für grössere Tröpfchen rechnet die Seite genauer, siehe unten.",
+        "to_sky": "Dieselbe Streuung an sehr kleinen Teilchen färbt den Himmel:",
+        "measured": "Mulholland und Liu haben 1980 drei Melder jeder Sorte in solchem Nebel gemessen. Bei den zwei Ionenmeldern, die sie auswerten konnten, wuchs das Signal mit der Potenz 1.1 und 0.81 des Durchmessers; das Modell sagt 1. Die Lichtmelder merkten von Tröpfchen bis 0.1 µm nichts. Darüber stieg ihr Signal bis 0.5 µm mit der vierten bis fünften Potenz, im Modell mit gut der sechsten. Der Unterschied ist hier also grösser als gemessen: Bei 0.58 µm brauchte ein Ionenmelder viermal so viele Tröpfchen wie ein Lichtmelder, im Modell sind es 31-mal so viele.",
+        "fires": "Dieselbe Arbeit nennt Versuche mit Douglasienholz, PVC und Hartschaum: Brannten sie mit Flammen, lag die Rauchmasse vor allem bei Teilchen von 0.1 bis 0.3 µm, schwelten sie, bei 0.5 bis 1.5 µm. In Brandversuchen des US-Instituts NIST in Wohnhäusern schlugen Lichtmelder bei Schwelbränden im Mittel 30 Minuten früher an als Ionenmelder; bei Flammen waren die Ionenmelder etwas schneller."
+      },
+      "computed": {
+        "closed": "Es wird keine Bewegung gerechnet: Zu jeder Dichte des Rauchs rechnet die Seite Strom und Licht neu. Wie schnell der Rauch dichter wird, ist unsere Wahl.",
+        "mie": "Ist ein Tröpfchen etwa so gross wie die Wellenlänge, überlagern sich Wellen aus allen seinen Teilen. Gustav Mie schrieb das für eine Kugel als Summe; die Seite rechnet so viele Glieder, bis weitere nichts mehr ausmachen. Grosse Tröpfchen streuen vor allem nach vorn. Darum schaut das Auge schräg gegen den Strahl, 21° neben seiner Richtung, wie bei einem der Melder von 1980.",
+        "chosen": "Drei Dinge sind gewählt. Erstens η. Zweitens der Rauch, bei dem der Lichtmelder anschlägt: 0.3 µm grosse Tröpfchen, die einen Lichtstrahl auf einem Meter um 6.5 % schwächen. Die Schwächung ist der Massstab der Quelle, 2 % pro Fuss, die Grösse ist unsere. Drittens fällt der Strom bis zum Alarm um 23 %; das können Sie ändern. So sind beide bei 0.30 µm gleich schnell, etwa dort, wo auch die Quelle beide Sorten gleich stark fand. Bei 5 % läge es bei 0.41 µm, bei 50 % bei 0.25 µm.",
+        "left_out": "Weggelassen sind: Rauch aus verschieden grossen Teilchen; Russflocken, die Licht verschlucken statt streuen; Teilchen, die zusammenstossen und wachsen; der Weg des Rauchs ins Gehäuse; und die zweite, rauchfreie Kammer, mit der manche Ionenmelder das Wetter ausgleichen."
+      },
+      "sweet": {
+        "trick": "Beide Melder warten auf Teilchen, nicht auf Hitze. Im einen fehlt plötzlich Strom, weil Ionen an den Tröpfchen hängen bleiben. Im anderen ist plötzlich Licht, wo keines sein dürfte. Aber sie sehen nicht denselben Rauch gleich gut: Teilt man ein Tröpfchen von 1 µm in 125 kleine, fangen diese im Modell zusammen 25-mal so viele Ionen und werfen 79-mal weniger Licht ins Auge.",
+        "which": "Darum schlägt im Modell bei feinem Rauch, wie Flammen ihn machen, der Ionenmelder zuerst an: Bei 0.2 µm genügen ihm 5.5 mg/m³, der Lichtmelder braucht 47. Bei grobem Rauch aus Glut ist es umgekehrt: Bei 1 µm genügen dem Lichtmelder 0.6 mg/m³, der Ionenmelder braucht 137.",
+        "swiss": "In der Schweiz wurden Ionenmelder laut Bundesamt für Gesundheit bis Anfang 2000 in Brandmeldeanlagen eingebaut. Ausgediente gelten als radioaktiver Abfall. Ausbauen und entsorgen dürfen sie nur Fachleute der Firma, welche die Anlage installiert hat, oder Firmen, die sie damit beauftragt.",
+        "to_shielding": "Warum die Alphateilchen im Melder bleiben:"
+      },
+      "symbols": {
+        "N": "Tröpfchen pro Kubikzentimeter",
+        "m": "Masse des Rauchs in der Luft",
+        "rho": "Dichte der Tröpfchen, 0.99 g/cm³",
+        "D": "Durchmesser der Tröpfchen",
+        "q": "Ionenpaare, die pro Kubikzentimeter und Sekunde entstehen",
+        "alpha": "wie leicht zwei Ionen einander aufheben",
+        "n": "Ionen einer Sorte pro Kubikzentimeter",
+        "C": "wie leicht ein Ion an einem Tröpfchen hängen bleibt, 0.3 cm²/s",
+        "eta": "Konstante der Kammer, hier 50 pro cm²",
+        "I": "Strom im Rauch",
+        "I0": "Strom in sauberer Luft",
+        "S": "Licht, das ins Auge fällt",
+        "lambda": "Wellenlänge des Strahls, 0.94 µm",
+        "S12": "Streuamplituden für die zwei Schwingungsrichtungen des Lichts",
+        "ab": "Anteile der einzelnen Kugelwellen, aus Grösse und Brechzahl",
+        "pitau": "wie jede Kugelwelle vom Winkel abhängt",
+        "order": "Nummer der Kugelwelle, 1, 2, 3 …"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smokealarm": {
+          "current": {
+            "title": "Der Strom nach Hosemann: 38.2 % weniger",
+            "setting": "0.2 µm, 10.37 mg/m³: Anzahl mal Durchmesser ist so gross wie die Kammerkonstante η.",
+            "reads": "Mulholland und Liu drucken Hosemanns Formel für den Verlust an Strom, mit N·D und η.",
+            "why": "Prüft den Strom der Seite. Von Hand: ½ + 1 − √(¼ + 1) = 0.382."
+          },
+          "size": {
+            "title": "Der Strom und die Grösse: ungefähr proportional",
+            "setting": "1.3 µm, 11.4 mg/m³, das sind 10 000 Tröpfchen pro cm³. Verglichen wird mit gleich vielen von 0.05 µm.",
+            "reads": "Gemessen an zwei Ionenmeldern: Das Signal wächst mit der Potenz 1.1 und 0.81 des Durchmessers, innerhalb von ±20 % um Hosemanns 1.",
+            "why": "Prüft das Modell gegen eine Messung. Das Mittel der zwei ist 0.955, die Seite gibt 0.998; erlaubt sind die 20 % der Quelle."
+          },
+          "sample": {
+            "title": "Streulicht einer Kugel: das Beispiel von Bohren und Huffman",
+            "setting": "Eine Kugel mit Brechzahl 1.55, deren Umfang 5.213 Wellenlängen misst, unter 18°. Eingestellt wird ein ähnlich grosses Tröpfchen, 1.3 µm.",
+            "reads": "Das Handbuch des Programms miepython druckt das Beispiel aus dem Lehrbuch von Bohren und Huffman nach: 0.35688492 des Lichts geradeaus.",
+            "why": "Prüft die Summe von Mie auf sieben Stellen, mit einem fremden Programm."
+          },
+          "blind": {
+            "title": "Tröpfchen, die der Lichtmelder nicht sieht",
+            "setting": "0.1 µm, 1.56 mg/m³, das sind 3 Millionen Tröpfchen pro cm³.",
+            "reads": "Die Lichtmelder im Versuch sprachen auf Tröpfchen von 0.1 µm und weniger bis zu 3 Millionen pro cm³ nicht an.",
+            "why": "Prüft, dass der Lichtmelder hier fast blind ist: Er bekommt 0.4 % des Lichts, das er für einen Alarm braucht; bis 1 % gilt als nichts."
+          },
+          "sixth": {
+            "title": "Halb so gross, achtmal so viel Rauch",
+            "setting": "0.1 µm, 433 mg/m³: Hier schlägt der Lichtmelder gerade an. Verglichen wird mit 0.05 µm.",
+            "reads": "Rayleighs Formel: Das gestreute Licht wächst mit der sechsten Potenz des Durchmessers, solange er unter einem Zehntel der Wellenlänge liegt.",
+            "why": "Prüft den Lichtmelder bei feinem Rauch: 8.33 gegen 8. Bei 0.1 µm gilt die Regel nicht mehr ganz; erlaubt sind 5 %.",
+            "step": "Halb so grosse Tröpfchen streuen je 2⁶ = 64-mal weniger, bei gleicher Masse sind es 2³ = 8-mal so viele. Für gleich viel Licht braucht es 64/8 = 8-mal so viel Masse."
+          },
+          "foot": {
+            "title": "Der Massstab für den Alarm: 2 % pro Fuss",
+            "setting": "0.3 µm, 12.3 mg/m³: der Rauch, bei dem der Lichtmelder anschlägt.",
+            "reads": "Mulholland und Liu: Der Alarm entspricht einem Rauch mit einer optischen Dichte von 0.029 pro Meter, das sind 2 % Schwächung pro Fuss.",
+            "why": "Prüft die Zahl der Tröpfchen und ihren Schatten. Genau gerechnet sind es 2.01 %, die Quelle rundet."
+          }
+        }
+      },
+      "symbols": {
+        "smokealarm_N": "Tröpfchen pro Kubikzentimeter",
+        "smokealarm_D": "Durchmesser der Tröpfchen",
+        "smokealarm_I": "Strom im Rauch",
+        "smokealarm_I0": "Strom in sauberer Luft",
+        "smokealarm_eta": "Konstante der Kammer",
+        "smokealarm_R": "Signal des Melders, geteilt durch die Zahl der Tröpfchen",
+        "smokealarm_k": "gemessene Potenzen der zwei Ionenmelder",
+        "smokealarm_S11": "gestreutes Licht unter einem Winkel",
+        "smokealarm_n": "Brechzahl der Kugel",
+        "smokealarm_lambda": "Wellenlänge des Lichts",
+        "smokealarm_S": "Licht, das ins Auge fällt",
+        "smokealarm_SA": "Licht, bei dem der Melder anschlägt",
+        "smokealarm_m": "Masse des Rauchs in der Luft",
+        "smokealarm_L": "ein Fuss"
+      }
+    }
+  }
+}

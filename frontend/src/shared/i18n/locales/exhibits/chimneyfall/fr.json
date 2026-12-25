@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "chimneyfall": {
+      "at": {
+        "chimney": "Quand on abat une haute cheminée par le pied, elle bascule comme un arbre. Mais elle arrive rarement en bas d’un seul morceau : en route, elle se brise en deux, et la partie du haut reste en arrière alors que rien ne la retient.",
+        "you": "Ici, vous lâchez une cheminée de briques qui penche déjà un peu. Au même instant, une pierre tombe à côté de son sommet. Vous choisissez la hauteur, l’élancement et la résistance de la cheminée."
+      },
+      "view_scene": "Une cheminée penchée vue de côté, son bord avant coloré là où il est tiré et là où il est comprimé ; à côté tombe une pierre",
+      "view_chart": "Traction et compression le long de la face avant, du pied au sommet, avec la résistance en pointillé",
+      "view_trick": "En haut : ce que la pesanteur donne à chaque morceau et ce que la rotation demande. En bas : la flexion, la plus forte à un tiers",
+      "scene": {
+        "pulled": "avant tiré",
+        "pressed": "avant comprimé",
+        "time": "{{t}} s",
+        "broken": "brisée à {{m}} m",
+        "height": "hauteur {{m}} m"
+      },
+      "chart": {
+        "height": "hauteur, m",
+        "strength": "tient {{n}} kPa",
+        "pressed": "← comprimé",
+        "pulled": "tiré, kPa →",
+        "caption": "La face avant, du pied au sommet. Quand le point atteint la ligne pointillée, la cheminée se brise là. Ensuite, l’image de la rupture reste affichée."
+      },
+      "trick": {
+        "gravity": "la pesanteur seule",
+        "turn": "la rotation demande",
+        "bending": "flexion",
+        "foot": "pied",
+        "top": "sommet",
+        "caption": "En travers du fût, du pied au sommet. Jusqu’aux deux tiers, la pesanteur donne plus qu’il ne faut, au-dessus trop peu. La flexion porte la différence."
+      },
+      "play": {
+        "title": "Lâchez la cheminée",
+        "hint": "Lancez la chute et observez le bord avant. Donnez ensuite 2 m de haut à la cheminée : se brise-t-elle encore ?",
+        "caption": "L’avant est le côté vers lequel elle tombe. La cheminée est toujours dessinée à la même taille ; la pierre n’est pas à l’échelle.",
+        "real": "En temps réel.",
+        "slowed": "Ralenti {{n}} fois.",
+        "hurried": "Accéléré {{n}} fois.",
+        "chimney": "Cheminée",
+        "blocks": "Cubes non collés",
+        "stick": "Tige et bille",
+        "time": "Temps",
+        "time_hint": "Arrête la chute et la déplace à la main.",
+        "height": "Hauteur",
+        "height_hint": "À forme et matériau égaux.",
+        "strength": "Résistance",
+        "strength_hint": "La traction à laquelle la maçonnerie se déchire. À 0, les briques sont simplement posées les unes sur les autres.",
+        "slender": "Hauteur sur largeur",
+        "slender_hint": "10 veut dire : dix fois plus haute que large.",
+        "tilt": "Inclinaison au lâcher",
+        "tilt_hint": "Mesurée depuis la verticale. Elle est lâchée au repos.",
+        "pull": "Plus forte traction à l’avant",
+        "pull_broken": "Traction à la rupture",
+        "pull_note": "à {{m}} m du pied",
+        "pressed_note": "avant comprimé partout",
+        "top": "Le sommet accélère",
+        "top_note": "vers le bas ; la pierre avec 1 g",
+        "top_broken": "seulement tant qu’elle est entière",
+        "lean": "Inclinaison au pied",
+        "break": "Brisée à",
+        "break_note": "{{pct}} % de la hauteur",
+        "speed": "Vitesse du sommet",
+        "speed_note": "quand le premier morceau touche le sol",
+        "status": {
+          "ready": "La cheminée penche de {{tilt}}°. Lâchez-la.",
+          "pressed": "Encore entière. La face avant est comprimée partout.",
+          "pulled": "Encore entière, mais la face avant est déjà tirée.",
+          "broken": "Brisée à {{m}} m, soit {{pct}} % de sa hauteur : après {{s}} s, inclinée de {{lean}}°.",
+          "at_once": "Brisée dès le lâcher, à {{m}} m, soit {{pct}} % de sa hauteur.",
+          "landed_broken": "Au sol : la pierre après {{stone}} s, le premier morceau de la cheminée après {{column}} s. Elle s’était brisée à {{m}} m, soit {{pct}} % de sa hauteur.",
+          "landed_whole": "Restée entière : la traction n’a jamais atteint {{strength}} kPa. Au sol : la pierre après {{stone}} s, la colonne après {{column}} s."
+        }
+      },
+      "sweet": {
+        "trick": "Si la cheminée tombe d’un seul morceau, toutes ses parties tournent aussi vite. Plus une partie est haute, plus elle doit accélérer en travers du fût. Or la pesanteur donne autant à chacune. Jusqu’aux deux tiers de la hauteur, c’est plus qu’il ne faut ; au-dessus, trop peu : le tiers supérieur ne suivrait pas tout seul.",
+        "bend": "La partie du bas doit donc entraîner celle du haut, et le fût plie. Du côté vers lequel il tombe, il est tiré. Dès que la traction dépasse la résistance, il s’ouvre là et la partie du haut reste en arrière. La flexion est la plus forte au tiers de la hauteur. Mais le poids du dessus comprime le fût, en bas plus qu’en haut. C’est pourquoi la rupture se trouve le plus souvent un peu plus haut, entre un tiers et la moitié.",
+        "size": "La taille compte aussi : la traction croît avec la hauteur, la résistance non. La cheminée de cette page se brise dès 16,6° d’inclinaison si elle mesure 100 m, à 19,0° si elle mesure 50 m, et à 2 m elle arrive entière en bas."
+      },
+      "model": {
+        "intro": "Le modèle prend la cheminée comme une colonne uniforme, pleine et carrée, qui tourne autour de son pied comme une tige sur une charnière.",
+        "turn": "La pesanteur fait tourner la cheminée, d’autant plus qu’elle penche. Une haute cheminée met plus de temps à atteindre le sol qu’une courte, bien que son sommet soit plus rapide à la fin.",
+        "demand": "Ce que la rotation demande à la partie située à la hauteur x, en travers du fût. La pesanteur donne g·sin θ. À x = ⅔, les deux sont égales.",
+        "top": "À quel point le sommet gagne de la vitesse vers le bas, tant que la cheminée est entière. Tombant presque de la verticale, il dépasse la pierre à partir de 36° d’inclinaison. Lâchée au repos, une tige la dépasse aussitôt si elle est au plus à 35° au-dessus du sol : c’est l’expérience de la tige et de la bille.",
+        "inside": "Dans le fût, deux choses agissent ensemble : la flexion et le poids des briques du dessus.",
+        "bending": "Le moment de flexion par lequel la partie du bas entraîne celle du haut. Il est nul au pied et au sommet, et le plus grand à x = ⅓.",
+        "along": "La force le long du fût. C’est d’abord une compression, car le poids du dessus appuie. La rotation en fait une traction.",
+        "edge": "Traction et compression au bord avant. Le matériau a partout la même masse volumique ; on suppose 2000 kg/m³. La cheminée se brise là où σ atteint la résistance, et dès cet instant.",
+        "where": "Si les briques sont simplement posées, une colonne élancée qui part presque de la verticale se brise presque exactement au milieu. Plus elle est résistante, plus elle se brise tard et bas : la cheminée de cette page se brise à 44 % de sa hauteur avec 200 kPa, à 37 % avec 1000 kPa, et avec 3500 kPa elle reste entière.",
+        "size": "Les vraies cheminées sont creuses et se rétrécissent vers le haut. Dans ce modèle, un fût à paroi mince plie comme un fût plein deux fois moins élancé. Sur des photos, des cheminées de briques se sont brisées à 47 % de leur hauteur ; à la même inclinaison, le modèle dit 42 %. Certaines se brisent aussi près du pied. C’est l’effet de l’effort tranchant, qui manque ici.",
+        "to_sweetspot": "Le point aux deux tiers d’une tige revient ailleurs :",
+        "to_scaling": "Pourquoi la taille seule peut briser une chose :"
+      },
+      "computed": {
+        "whole": "Jusqu’à la rupture, il n’y a qu’un angle à calculer, celui de la première équation ci-dessus. Après chaque pas, on cherche la plus forte traction au bord avant. Elle se trouve là où la dérivée de σ par rapport à x est nulle, donc à la solution d’une équation du second degré.",
+        "pieces": "Après la rupture, il y a deux tiges, celle du haut articulée librement au bout de celle du bas. Chacune tourne sous son propre poids et sous ce que l’autre tire à la charnière. La masse par mètre se simplifie.",
+        "solved": "Les deux se calculent par la méthode de Runge-Kutta d’ordre quatre, avec 200 pas dans le temps √(H/g). Les instants de la rupture et de l’arrivée au sol se trouvent en coupant le dernier pas en deux, encore et encore.",
+        "left_out": "Absents du modèle : l’effort tranchant, l’écrasement à l’arrière, un fût creux ou qui se rétrécit, un pied qui glisse ou se soulève, le temps que prend une fissure, une seconde rupture et l’air."
+      },
+      "symbols": {
+        "theta": "inclinaison depuis la verticale",
+        "thetadd": "accélération angulaire",
+        "g": "accélération de la chute libre",
+        "H": "hauteur de la cheminée",
+        "a": "accélération demandée, en travers du fût",
+        "x": "endroit du fût en part de la hauteur, 0 au pied, 1 au sommet",
+        "adown": "accélération du sommet vers le bas",
+        "theta0": "inclinaison au lâcher",
+        "M": "moment de flexion à la hauteur x",
+        "m": "masse de la cheminée",
+        "N": "force le long du fût, positive en traction",
+        "sigma": "contrainte au bord avant, positive en traction",
+        "rho": "masse volumique de la maçonnerie",
+        "n": "hauteur sur largeur",
+        "theta12": "inclinaison du morceau du bas et de celui du haut",
+        "delta": "différence des deux, θ₁ − θ₂",
+        "ab": "longueur du morceau du bas et de celui du haut"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chimneyfall": {
+          "third": {
+            "title": "Plus forte flexion : un 27e",
+            "setting": "La cheminée est horizontale, elle arrive au sol.",
+            "reads": "Le moment de flexion au tiers de la hauteur, en part du poids fois la hauteur.",
+            "why": "Vérifie la courbe de la flexion à son point le plus haut, que la source place exactement au tiers."
+          },
+          "stick": {
+            "title": "Aussi vite que la pierre : 35,3°",
+            "setting": "Une tige de 1 m, lâchée à 35,3° au-dessus de l’horizontale, soit à 54,7° de la verticale.",
+            "reads": "L’accélération du sommet vers le bas, divisée par celle de la pierre.",
+            "why": "Vérifie la limite en dessous de laquelle le bout de la tige dépasse la pierre dès le lâcher."
+          },
+          "speed": {
+            "title": "Vitesse du sommet au sol : 38,3 m/s",
+            "setting": "Une cheminée de 50 m, assez résistante pour rester entière, lâchée à 5° d’inclinaison.",
+            "reads": "La vitesse du sommet d’après la hauteur qu’a perdue son centre de masse.",
+            "why": "Vérifie les pas de temps par une formule qui s’en passe.",
+            "step": "La source lâche la cheminée depuis la verticale. Si elle part de θ₀, il y a cos θ₀ au lieu de 1 dans la parenthèse. Au sol, cos θ = 0, et le sommet va à H·θ̇."
+          },
+          "blocks": {
+            "title": "Tour de 24 cubes de bois : se brise au milieu",
+            "setting": "0,76 m de haut, 24 fois plus haute que large, les cubes simplement posés.",
+            "reads": "L’endroit de la rupture en part de la hauteur, lu sur la photo.",
+            "why": "Compare le modèle à une vraie tour. Un cube fait 4 % de la hauteur, et la photo n’en montre pas plus ; on admet donc 8 % de la valeur."
+          },
+          "blocks_lean": {
+            "title": "La même tour : se brise à 6,3°",
+            "setting": "0,76 m de haut, 24 fois plus haute que large, les cubes simplement posés.",
+            "reads": "L’inclinaison à laquelle la face avant est tirée pour la première fois.",
+            "why": "Vérifie l’instant de la rupture. La source lit sur la photo environ 10° au plus.",
+            "step": "Sans le petit terme dû à la rotation, σ = 0 là où 1,5·n·sin θ·x·(1 − x) = cos θ. Cela arrive d’abord à x = ½, donc à tan θ = 8/(3n). Le terme omis fait un peu plus d’un centième ; on en admet deux."
+          },
+          "photo": {
+            "title": "Cheminées photographiées : rupture à 47 %",
+            "setting": "Une cheminée de 50 m, 10 fois plus haute que large, avec 350 kPa : elle se brise à 22° d’inclinaison.",
+            "reads": "L’endroit de la rupture en part de la hauteur, lu sur des photos, à des inclinaisons de 20° à 25°.",
+            "why": "Compare le modèle à des cheminées de briques. La résistance est choisie pour que l’inclinaison convienne. Le modèle se brise 11 % plus bas, on admet 15 % : les vraies cheminées sont creuses et se rétrécissent."
+          }
+        }
+      },
+      "symbols": {
+        "chimneyfall_M": "moment de flexion",
+        "chimneyfall_mgH": "poids fois hauteur",
+        "chimneyfall_x": "endroit du fût en part de la hauteur",
+        "chimneyfall_theta": "inclinaison depuis la verticale",
+        "chimneyfall_a": "accélération du sommet vers le bas",
+        "chimneyfall_g": "accélération de la chute libre",
+        "chimneyfall_phi": "angle au-dessus de l’horizontale",
+        "chimneyfall_v": "vitesse du sommet",
+        "chimneyfall_H": "hauteur",
+        "chimneyfall_theta0": "inclinaison au lâcher",
+        "chimneyfall_r": "hauteur de la rupture",
+        "chimneyfall_width": "largeur",
+        "chimneyfall_n": "hauteur sur largeur"
+      }
+    }
+  }
+}

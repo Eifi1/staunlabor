@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "boatwalk": {
+      "at": {
+        "jetty": "Una barca pequeña está con la proa a poca distancia del muelle, sin amarrar. Usted está atrás y camina hacia delante para bajar. Al llegar a la proa, el muelle está más lejos de la barca que antes.",
+        "page": "Aquí ve la barca de lado. Usted decide cuánto pesan la persona y la barca, qué distancia y a qué velocidad se camina y cómo frena el agua. Y ve qué hace la barca después del último paso."
+      },
+      "view_scene": "Una barca vista de lado con una persona que camina hacia el muelle; a trazos, dónde estaba la barca al principio; bajo el agua, el centro de masas común",
+      "view_place": "La posición de la proa a lo largo del tiempo: arriba el muelle, a trazos el inicio, un punto para el momento mostrado",
+      "view_trick": "La posición de la proa durante 70 s con tres maneras de frenar del agua: en una la barca se queda lejos, en otra se acerca al inicio, en otra lo rebasa hasta el muelle",
+      "scene": {
+        "jetty": "muelle",
+        "centre": "centro de masas común",
+        "behind": "Barca: {{cm}} cm más lejos",
+        "ahead": "Barca: {{cm}} cm más cerca del muelle",
+        "start": "Barca: en el inicio"
+      },
+      "chart": {
+        "axis": "Posición de la proa en m, 0 = inicio",
+        "none": "sin frenado",
+        "linear": "proporcional a la velocidad",
+        "towed": "como un casco remolcado",
+        "caption_place": "La proa a lo largo del tiempo, hasta {{minutes}} minutos después de caminar o hasta tocar el muelle. A trazos: el inicio.",
+        "caption_trick": "Los mismos tres pasos, 70 kg en una barca de 80 kg, calculados tres veces. En los dos casos con frenado, la resistencia es de 2 N a 0,5 m/s."
+      },
+      "play": {
+        "title": "Camine hacia delante",
+        "hint": "Primero deje caminar a la persona con agua que no frena. Active después el frenado y espere tras el último paso: ¿qué hace la barca?",
+        "walker": "Masa de la persona",
+        "boat": "Masa de la barca",
+        "way": "Recorrido en la barca",
+        "way_hint": "2,1 m son tres pasos de 70 cm.",
+        "pace": "Velocidad en la barca, media",
+        "drag": "Resistencia a 0,5 m/s",
+        "drag_hint": "Cuánto frena el agua cuando la barca va a medio metro por segundo. Un modelo de barco remolcado de 4,5 m de largo tuvo unos 2 N.",
+        "water": "El agua frena",
+        "slip": "Barca alejada tras caminar",
+        "ground": "Recorrido de la persona respecto al suelo",
+        "gap": "De la proa al muelle tras caminar",
+        "centre": "Centro de masas desplazado tras caminar",
+        "push": "Cantidad de movimiento hacia el muelle tras caminar",
+        "last": "Barca {{s}} s después de caminar",
+        "farther": "más lejos que al inicio",
+        "nearer": "más cerca del muelle que al inicio",
+        "caption": "Vista de lado, a escala. A trazos: la barca al inicio. El triángulo bajo el agua señala el centro de masas común de la persona y la barca.",
+        "waters": {
+          "none": "nada",
+          "linear": "en proporción a la velocidad",
+          "towed": "como a un casco remolcado"
+        },
+        "status": {
+          "slid": "Tras {{way}} m en la barca, esta queda {{cm}} cm más lejos del muelle.",
+          "none": "Allí se queda, porque nada la empuja de vuelta.",
+          "linear": "Después el agua la empuja despacio de vuelta. Dos minutos más tarde aún faltan {{rest}} cm, y en este modelo se acerca al inicio tanto como se quiera, pero nunca lo rebasa.",
+          "linear_there": "Después el agua la empuja de vuelta. Dos minutos más tarde está otra vez en el inicio, con precisión de un centímetro.",
+          "coming": "Después el agua la empuja despacio de vuelta. Dos minutos más tarde aún le faltan {{rest}} cm para llegar al inicio.",
+          "touched": "Después vuelve: {{back}} s después de caminar está otra vez en el inicio, y a los {{seconds}} s toca el muelle.",
+          "past": "Después vuelve: {{back}} s después de caminar está otra vez en el inicio, y a los dos minutos queda {{rest}} cm más cerca del muelle que antes."
+        }
+      },
+      "sweet": {
+        "answer": "¿Por qué se aleja la barca? Quien camina hacia delante empuja con los pies hacia atrás. En tierra se empuja la Tierra, demasiado pesada para que se note. En la barca se empuja la barca. Aquí pesa poco más que la persona, así que le toca casi la mitad del recorrido: de tres pasos, 2,1 m en total, retrocede 98 cm, y la persona se acerca al muelle solo 1,12 m. Sin frenado, da igual ir despacio o deprisa.",
+        "water": "Si el agua frena, la cosa se vuelve extraña. Mientras la barca se aleja, el agua se le opone y así empuja a ambas un poco hacia el muelle. Por eso, en el último paso la barca no está quieta: se desliza de vuelta. Si la resistencia crece en proporción a la velocidad, en este modelo vuelve exactamente hasta el inicio. Cuánto frene el agua solo cambia cuánto tarda.",
+        "past": "Un casco real se frena de otra manera: el doble de velocidad significa casi cuatro veces más resistencia. Mientras la barca se aleja deprisa, el agua le da un buen empujón; mientras vuelve despacio, apenas la frena. Por eso, en este modelo la barca rebasa el inicio: a los 40 s está otra vez allí, a los 63 s en el muelle.",
+        "open": "No conviene fiarse. La resistencia solo se midió en un modelo de barco y solo a partir de 0,56 m/s; aquí la barca vuelve a 2,4 cm/s como mucho. Y en un lago también empujan el viento y las olas."
+      },
+      "model": {
+        "intro": "Al principio, la persona y la barca están quietas. Mientras nada empuje desde fuera, su centro de masas común se queda donde está. Si la persona camina hacia delante, la barca tiene que ir hacia atrás.",
+        "shift": "La posición de la barca tras caminar, sin agua que frene. La fracción es la parte de la persona en la masa total. Con una barca de 500 kg serían solo 26 cm en vez de 98.",
+        "rope_link": "Que las fuerzas entre dos no desplazan su centro de masas común lo muestra también",
+        "push": "La cantidad de movimiento de la barca y la persona juntas. Solo la cambia la resistencia del agua, porque solo ella viene de fuera. Mientras la barca se aleja del muelle, V es negativa y el agua empuja hacia el muelle. Tras tres pasos se han reunido así de 3,6 a 3,8 kg m/s, según la ley de resistencia.",
+        "linear": "Si el agua frena en proporción a la velocidad, a cada metro de recorrido le corresponde la misma cantidad de movimiento. La suma de la cantidad de movimiento y de b por la posición sigue siendo cero. Cuando al final todo está quieto, la cantidad de movimiento es cero, y también la posición: la barca ha vuelto al inicio.",
+        "stool": "Chang y Jeon lo llaman autorrecuperación inducida por el amortiguamiento y en 2013 lo demuestran para toda una clase de máquinas. Su ejemplo es un taburete giratorio cuyo cojinete frena. Quien, sentado en él, hace girar una rueda y la vuelve a parar, gira después hacia atrás el mismo número de vueltas. En experimentos, el taburete incluso rebasó el inicio."
+      },
+      "computed": {
+        "steps": "La cantidad de movimiento y la posición de la barca se calculan paso a paso con el método de Runge y Kutta, hasta dos minutos después de caminar o hasta que la proa toca el muelle.",
+        "law": "La resistencia del agua, siempre contra el movimiento de la barca. Con n = 1 crece en proporción a la velocidad, con n = 1,9 como en un casco remolcado.",
+        "tank": "El número 1,9 procede de una serie de medidas en un canal de remolque: un modelo de barco de 4,46 m de largo necesitó 2,5 N a 0,555 m/s y 12,3 N a 1,277 m/s. Convertido a 0,5 m/s, son los 2 N del inicio. Por debajo, el modelo simplemente prolonga la misma ley.",
+        "assumed": "Se suponen los 4 m de largo de la barca, el medio metro hasta el muelle y los pasos de 70 cm. La persona arranca con suavidad y se para con suavidad; la velocidad es una media.",
+        "left_out": "Se omiten el agua que una barca arrastra al ponerse en marcha, las olas, el viento, la corriente y las amarras, el balanceo, el tirón de cada paso y el propio desembarco."
+      },
+      "symbols": {
+        "X": "posición de la barca, positiva hacia el muelle, cero en el inicio",
+        "m": "masa de la persona",
+        "M": "masa de la barca",
+        "L": "recorrido de la persona en la barca",
+        "P": "cantidad de movimiento de barca y persona",
+        "V": "velocidad de la barca respecto al suelo",
+        "u": "velocidad de la persona en la barca",
+        "F": "resistencia del agua",
+        "t": "tiempo",
+        "b": "resistencia por velocidad",
+        "F0": "resistencia a 0,5 m/s",
+        "n": "exponente: 1 o 1,9"
+      }
+    },
+    "checks": {
+      "cases": {
+        "boatwalk": {
+          "canoe": {
+            "title": "Canoa, 55 kg contra 65 kg: 1,15 m",
+            "setting": "Persona 55 kg, barca 65 kg, 2,5 m de recorrido, el agua no frena.",
+            "reads": "Cuánto se desliza la canoa bajo quien camina.",
+            "why": "Un ejercicio resuelto: si la página coincide, la parte de la persona es correcta."
+          },
+          "twice": {
+            "title": "Barca el doble de pesada: la mitad de recorrido",
+            "setting": "Persona 70 kg, barca 140 kg, el agua no frena.",
+            "reads": "Cuántas veces más avanza la persona que la barca respecto al suelo.",
+            "why": "Sin una fuerza exterior, ambas se reparten el recorrido en proporción inversa a sus masas."
+          },
+          "centre": {
+            "title": "El centro de masas común no se mueve",
+            "setting": "El inicio: el agua no frena.",
+            "reads": "Cuánto se desplaza el centro de masas común al caminar.",
+            "why": "Es la ley de la que se deduce todo lo demás. El cálculo no la conoce: solo suma fuerzas."
+          },
+          "closed": {
+            "title": "Con frenado: 94,2 cm al terminar de caminar",
+            "setting": "El inicio, con el agua frenando en proporción a la velocidad.",
+            "reads": "Cuánto se ha alejado la barca en el último paso.",
+            "why": "Contrasta el cálculo en pasos pequeños con una fórmula.",
+            "step": "De dP/dt = −b V se sigue (m + M) dX/dt + b X = −m u. Con u = ū (1 − cos ωt) se puede resolver a mano. Con τ = 150 kg / (4 kg/s) = 37,5 s y T = 3 s resultan 0,942 m."
+          },
+          "back": {
+            "title": "Exactamente de vuelta al inicio",
+            "setting": "Resistencia de 20 N a 0,5 m/s, en proporción a la velocidad.",
+            "reads": "Dónde está la barca dos minutos después de caminar.",
+            "why": "Chang y Jeon demuestran que siempre vuelve a donde empezó. Con tanta resistencia, dos minutos bastan."
+          },
+          "towed": {
+            "title": "2,3 veces más rápido, 4,9 veces más resistencia",
+            "setting": "El inicio, con el agua frenando como a un casco remolcado.",
+            "reads": "La relación entre las resistencias a 1,277 y a 0,555 m/s.",
+            "why": "Dos filas de la tabla de un canal de remolque. La ley de la página acierta la relación con un error de alrededor del 1 %."
+          }
+        }
+      },
+      "symbols": {
+        "boatwalk_X": "posición de la barca, positiva hacia el muelle, cero en el inicio",
+        "boatwalk_L": "recorrido de la persona en la barca",
+        "boatwalk_m": "masa de la persona",
+        "boatwalk_M": "masa de la barca",
+        "boatwalk_u": "velocidad media de la persona en la barca",
+        "boatwalk_tau": "tiempo en que la barca, sin que nadie camine, baja a un tercio de su velocidad, más o menos",
+        "boatwalk_T": "duración de la caminata",
+        "boatwalk_omega": "frecuencia angular del arranque y la parada suaves",
+        "boatwalk_b": "resistencia por velocidad",
+        "boatwalk_F": "resistencia del agua",
+        "boatwalk_V": "dos velocidades de la barca"
+      }
+    }
+  }
+}

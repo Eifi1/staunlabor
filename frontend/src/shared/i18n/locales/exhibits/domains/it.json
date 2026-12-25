@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "domains": {
+      "at": {
+        "nail": "Un chiodo di ferro sta in una bobina, disegnato tagliato per il lungo. Ogni quadratino è un dominio in cui tutti i magneti atomici puntano nella stessa direzione. Il colore dice quale.",
+        "play": "Accenda e spenga il campo della bobina, colpisca il chiodo con il martello, lo arroventi. Quello che si vede è un modello con 1728 domini; nel ferro vero sono per lo più microscopici e molto più numerosi."
+      },
+      "view_nail": "Il chiodo tagliato nella bobina, ogni dominio nel colore della sua direzione",
+      "view_loop": "La magnetizzazione del chiodo secondo il campo della bobina",
+      "view_jumps": "Gli scatti dell’ultima corsa: quanti domini si sono girati insieme e a quale campo",
+      "view_trick": "Otto domini, prima l’uno contro l’altro e poi tutti nella stessa direzione",
+      "view": {
+        "field": "Campo: {{field}}",
+        "left": "magnetico verso sinistra",
+        "right": "magnetico verso destra"
+      },
+      "chart": {
+        "field": "Campo della bobina",
+        "magnetisation": "Magnetizzazione",
+        "size": "Domini insieme",
+        "none": "ancora nessuno scatto",
+        "loop_caption": "Andata e ritorno sono due strade: il ciclo pallido va da pieno a pieno e torna, la linea colorata è la strada del Suo chiodo.",
+        "jumps_caption": "Ogni tratto è uno scatto dell’ultima corsa in una direzione. Con il ferro vero, una bobina con amplificatore e altoparlante rende udibili questi scatti come un crepitio, il rumore di Barkhausen."
+      },
+      "play": {
+        "title": "Un chiodo nella bobina",
+        "hint": "Accenda il campo, poi lo spenga. Che cosa resta?",
+        "material": "Materiale",
+        "soft": "Ferro dolce",
+        "steel": "Acciaio",
+        "on": "Campo sì",
+        "off": "Campo no",
+        "blow": "Colpo",
+        "heat": "Scaldare",
+        "field": "Campo della bobina",
+        "field_hint": "Nell’unità del modello: 1 è la spinta di ogni dominio vicino all’inizio. Sopra lo zero il campo punta a destra, sotto a sinistra.",
+        "spread": "Difetti nel ferro",
+        "spread_hint": "Quanto è diverso ciò che circonda i domini, per sporco e difetti del cristallo. Con pochi difetti quasi tutto si gira in una volta, con molti a piccoli scatti.",
+        "coupling": "Spinta dei vicini",
+        "coupling_hint": "Con quanta forza un dominio spinge i vicini nella propria direzione. A zero ognuno si gira per conto suo.",
+        "each_tile": "in ogni dominio",
+        "mean_tile": "in tutto il chiodo, in media",
+        "stays_tile": "resta dopo un campo pieno",
+        "against_tile": "campo contrario che ne gira metà",
+        "jumps_tile": "scatti da pieno a pieno",
+        "largest_tile": "scatto più grande, in domini",
+        "status": {
+          "new": "Un chiodo nuovo: {{right}} domini su {{all}} puntano a destra, gli altri a sinistra. Insieme {{m}} % di magnetizzazione.",
+          "moving": "Il campo cambia lentamente. Un dominio che si gira può trascinare i vicini.",
+          "field": "{{m}} % di magnetizzazione nel campo. Scatti dell’ultima corsa: {{jumps}}. Domini girati insieme nel più grande: {{largest}}.",
+          "quiet": "{{m}} % di magnetizzazione nel campo. Nell’ultima corsa non si è girato nessun dominio.",
+          "off": "Il campo è spento. Il chiodo ha {{m}} % di magnetizzazione.",
+          "blow": "Dopo il colpo il chiodo ha {{m}} % di magnetizzazione.",
+          "heat": "Scaldato e raffreddato, ogni dominio sorteggiato di nuovo: {{m}} % di magnetizzazione."
+        },
+        "caption": "Il chiodo tagliato per il lungo, sopra e sotto le spire della bobina. Il modello conosce solo due direzioni; il ferro vero ne ha di più."
+      },
+      "trick": {
+        "before": "prima",
+        "after": "dopo",
+        "mean": "in media",
+        "caption": "Gli stessi otto domini, ognuno forte uguale prima e dopo la magnetizzazione. Cambiano solo le direzioni."
+      },
+      "sweet": {
+        "trick": "Il campo non rende magnetico il ferro, che lo è già: ogni dominio ha i suoi 2,15 tesla interi, che il chiodo attiri qualcosa o no. Finché i domini puntano l’uno contro l’altro, si annullano. Magnetizzare vuol dire girarli finché puntano nella stessa direzione.",
+        "numbers": "Nel modello il chiodo nuovo di ferro dolce ha −4 % di magnetizzazione, 100 % nel campo forte, 91 % a campo spento e di nuovo 0 % dopo quattro colpi. L’acciaio tiene più saldi i suoi domini: ne resta il 99 %, e dopo quattro colpi ancora il 75 %. Quanto scuote un colpo e quanto saldamente tiene l’acciaio sono supposizioni.",
+        "hammer": "Un colpo può anche fare il contrario. Un campo debole di 0,3 da solo porta il chiodo dolce nuovo al 5 % nel modello. Dopo sei colpi nello stesso campo è il 43 %: ogni colpo smuove i domini, e il campo guida da che parte cadono."
+      },
+      "model": {
+        "intro": "Pierre-Ernest Weiss propose nel 1906 che il ferro sia fatto di tali domini. Il modello qui è di Sethna, Dahmen e Myers: una griglia di domini, ognuno con il polo nord a destra (+1) o a sinistra (−1). Tre cose spingono su di esso.",
+        "push": "La spinta su un dominio: il campo della bobina, ognuno dei quattro vicini con J nella propria direzione (al bordo sono di meno) e un campo proprio che sta per lo sporco e i difetti del posto.",
+        "turn": "Un dominio si gira solo quando la spinta contro di esso raggiunge la tenuta K, verso destra o verso sinistra. In mezzo resta com’è. Per questo il chiodo ricorda un campo che non c’è più.",
+        "avalanche": "Un dominio che si gira spinge ora i vicini nella nuova direzione. Alcuni si girano anch’essi e ne trascinano altri: una valanga. Da pieno a sinistra a pieno a destra il chiodo dolce dell’inizio ha bisogno di 313 scatti così; nel più grande si girano 94 domini.",
+        "dirt": "Sono i difetti a decidere quanto sono grandi gli scatti. Con ferro quasi pulito (0,3) nel modello tutti i 1728 domini si girano in un solo scatto. Con moltissimi difetti (4) ci sono 827 scatti, e nessuno trascina più di 19 domini.",
+        "grip": "La tenuta K è una nostra aggiunta e sta per l’acciaio duro, che trattiene i suoi domini. Sposta ogni scatto esattamente di K e non ne cambia nessuno: con K = 1,5 serve un campo contrario di 2,53 invece di 1,03 per girarne metà.",
+        "mean": "La magnetizzazione di tutto il chiodo è la media sui suoi domini. Ognuno ha sempre quella piena.",
+        "real": "Il ferro vero è più di questo modello. Là si muovono le pareti tra i domini, restano impigliate nei difetti e si strappano via. E il campo proprio del chiodo spinge in senso contrario. Per questo esistono i domini, e per questo un chiodo corto di ferro dolce trattiene in realtà meno che qui.",
+        "to_curie": "Sopra la temperatura di Curie i domini spariscono; si riformano quando il ferro si raffredda. Che cosa fa il calore al magnetismo lo mostra",
+        "to_compass": "Magneti che si orientano a vicenda e che si vedono uno per uno:",
+        "to_transformer": "Ferro i cui domini una corrente alternata gira di continuo:"
+      },
+      "computed": {
+        "system": "Il campo non avanza a passi fissi, ma va dritto al valore a cui cede il prossimo dominio.",
+        "next": "Il campo del prossimo scatto andando verso destra: il più piccolo a cui si gira uno dei domini che puntano a sinistra. Poi si provano i suoi vicini, poi i vicini di questi, finché tutto è quieto.",
+        "order": "L’ordine in cui si percorre una valanga non conta. E quando il campo torna da una deviazione al suo valore più alto fino ad allora, ogni dominio punta esattamente come prima.",
+        "shake": "Un colpo dà per un istante a ogni dominio un campo a caso con dispersione 2; poi il chiodo si assesta senza di esso. Scaldando, ogni direzione è sorteggiata, poi il chiodo si assesta nel campo della bobina. Entrambe le cose sono supposizioni.",
+        "full": "La magnetizzazione piena del ferro a temperatura ambiente: la misura di Crangle e Goodman (1971) per la densità.",
+        "left_out": "Sono tralasciati il campo proprio del chiodo, più di due direzioni, le pareti che si muovono, il tremolio del calore e le correnti parassite. I campi sono numeri del modello, non misure."
+      },
+      "symbols": {
+        "F": "spinta sul dominio i",
+        "H": "campo della bobina",
+        "J": "spinta di un vicino",
+        "Sj": "direzione del vicino j, +1 o −1",
+        "h": "campo proprio del dominio i, a caso",
+        "Si": "direzione del dominio i, +1 o −1",
+        "K": "tenuta di un dominio",
+        "Bmean": "magnetizzazione del chiodo, in media",
+        "Bs": "magnetizzazione piena di un dominio, 2,15",
+        "N": "numero dei domini, 1728",
+        "Hnext": "campo a cui si gira il prossimo dominio",
+        "mu0": "costante magnetica",
+        "sigma": "momento magnetico per chilogrammo, 217,6",
+        "rho": "densità del ferro, 7874"
+      }
+    },
+    "checks": {
+      "cases": {
+        "domains": {
+          "chain": {
+            "title": "Una catena di domini: 71 % girati",
+            "setting": "Una catena larga un dominio; difetti 1, vicini 1, campo 1.",
+            "reads": "Dhar, Shukla e Sethna 1997: la soluzione esatta per domini con z vicini, qui z = 2, quando il campo viene da molto in basso.",
+            "why": "Verifica la regola e le valanghe con una soluzione esatta. Si conta il mezzo di 400 catene a caso; il pulsante di impostazione mostra la prima, che da sola si scosta di più. La media torna all’1 %."
+          },
+          "again": {
+            "title": "Di nuovo al campo di prima: 100 % dei domini come prima",
+            "setting": "Il chiodo dolce, campo 1.",
+            "reads": "Sethna e altri 1993: se il campo torna indietro e poi ritorna, il chiodo ritrova esattamente lo stato in cui ha lasciato la strada.",
+            "why": "Verifica la memoria del modello: il campo va da 1 a −0,5 e di nuovo a 1. Per strada si girano dei domini, alla fine ognuno punta come prima."
+          },
+          "corner": {
+            "title": "Ferro senza difetti: uno scatto a 3,5",
+            "setting": "Acciaio, nessun difetto, vicini 1, campo 3,5.",
+            "reads": "Sethna, Dahmen e Myers 2001: un dominio si gira appena la spinta di campo, vicini e campo proprio cambia direzione.",
+            "why": "Verifica dove comincia una valanga e che percorre tutto il chiodo.",
+            "step": "Senza difetti il campo proprio è zero. Il più facile a girarsi è un angolo, che ha solo due vicini contro: H = 2 · 1 + 1,5 = 3,5. Accanto a un dominio girato ce n’è poi sempre un altro che non ne ha di più contro."
+          },
+          "grip": {
+            "title": "Acciaio contro ferro dolce: 1,5 di campo contrario in più",
+            "setting": "Il chiodo d’acciaio, senza campo.",
+            "reads": "Wikipedia, «Magnetic domain»: le pareti dei domini restano impigliate nei difetti del cristallo, perciò gli stati magnetizzati possono essere molto stabili.",
+            "why": "Verifica che la tenuta allarga soltanto il ciclo e lascia stare gli scatti.",
+            "step": "Da pieno a pieno ogni dominio si gira appena la spinta raggiunge K invece di zero. Così ogni scatto arriva K più tardi, e metà della larghezza del ciclo cresce di K = 1,5."
+          },
+          "full": {
+            "title": "Ferro pieno: 2,15 T",
+            "setting": "Il chiodo dolce nel campo più forte.",
+            "reads": "Crangle e Goodman 1971: 217,6 J/(T·kg) a temperatura ambiente. Densità secondo Wikipedia: 7,874 g/cm³.",
+            "why": "Verifica che cosa c’è in ogni dominio, e che il chiodo lo raggiunge quando tutti puntano uguale."
+          }
+        }
+      },
+      "symbols": {
+        "domains_H": "campo della bobina",
+        "domains_J": "spinta di un vicino",
+        "domains_K": "tenuta di un dominio",
+        "domains_Hc": "campo che gira metà dei domini",
+        "domains_q": "quota dei domini girati",
+        "domains_P": "probabilità che un vicino si giri prima del dominio stesso",
+        "domains_ps": "probabilità di girarsi con s vicini girati",
+        "domains_s": "numero dei vicini girati, da 0 a 2",
+        "domains_R": "dispersione dei campi propri",
+        "domains_Nsame": "domini che puntano di nuovo come prima",
+        "domains_N": "numero dei domini",
+        "domains_Bs": "magnetizzazione piena di un dominio",
+        "domains_mu0": "costante magnetica",
+        "domains_sigma": "momento magnetico per chilogrammo",
+        "domains_rho": "densità del ferro"
+      }
+    }
+  }
+}

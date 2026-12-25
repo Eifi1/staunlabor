@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "silo": {
+      "at": {
+        "silos": "Zwei gleich grosse Silos stehen nebeneinander. In das eine kommt Weizen, in das andere Wasser, beides gleich hoch. Farbige Flächen zeigen, wie stark der Inhalt auf Wand und Boden drückt.",
+        "play": "Lassen Sie beide volllaufen, machen Sie das Silo breiter oder die Wand glatter, und vergleichen Sie, was unten ankommt."
+      },
+      "view_scene": "Ein Silo mit Weizen und eines mit Wasser im Schnitt, mit dem Druck auf Wand und Boden",
+      "view_chart": "Druck auf den Boden, je nach Füllhöhe",
+      "view_layers": "Drei Schichten Weizen und was die Wand von ihnen hält",
+      "view_box": "Janssens Messungen von 1895: Last auf dem Boden, je nach eingefülltem Weizen",
+      "scene": {
+        "wheat": "Weizen, {{height}} m",
+        "water": "Wasser, {{height}} m",
+        "floor": "Druck am Boden: {{kpa}} kPa",
+        "side": "Unten an der Wand: {{kpa}} kPa",
+        "carry": "Boden {{floor}} t, Wand {{wall}} t"
+      },
+      "play": {
+        "title": "Weizen neben Wasser",
+        "hint": "Füllen Sie zuerst beide Silos. Ändern Sie danach die Höhe: Unten am Weizen tut sich kaum etwas.",
+        "fill": "Füllen",
+        "skip": "Zum Ende",
+        "smooth": "Ohne Reibung",
+        "cell": "Janssens Kiste",
+        "large": "Grosses Silo",
+        "caption": "Farbige Flächen: wie stark der Inhalt nach aussen auf die Wand und nach unten auf den Boden drückt, bei beiden im selben Massstab. Die Breite der Silos ist nicht im Massstab der Höhe gezeichnet.",
+        "height": "Füllhöhe",
+        "height_hint": "Wie hoch Weizen und Wasser stehen. 25 m erreichten die grössten Silozellen um 1895.",
+        "diameter": "Breite des Silos",
+        "diameter_hint": "Im breiten Silo ist im Verhältnis zum Korn weniger Wand da, die tragen hilft.",
+        "friction": "Reibung an der Wand",
+        "friction_hint": "0.3: Die Wand kann den Weizen mit 30 % der Kraft halten, mit der er auf sie drückt. Auf einem Holzbrett mass Janssen 0.302 bis 0.346.",
+        "side": "Druck zur Seite",
+        "side_hint": "Welcher Teil des Drucks nach unten auch zur Seite wirkt. Bei Wasser ist es der ganze, 1; beim Weizen rechnete Janssen mit rund 0.7.",
+        "share_tile": "Weizen, den der Boden trägt",
+        "ninety_tile": "90 % des grössten Drucks am Boden ab",
+        "never": "der Druck wächst immer weiter",
+        "rim_tile": "Last auf jedem Meter Wandumfang",
+        "burst_tile": "Stahlwand gegen Platzen",
+        "buckle_tile": "Stahlwand gegen Beulen",
+        "water_tile": "Gegen Platzen, mit Wasser gefüllt",
+        "status": {
+          "filling": "Weizen und Wasser laufen ein.",
+          "empty": "Beide Silos sind leer.",
+          "smooth": "Ohne Reibung hält die Wand nichts. Alle {{grain}} t Weizen lasten auf dem Boden.",
+          "holds": "Von {{grain}} t Weizen trägt der Boden {{floor}} t, also {{share}} %. Den Rest hält die Wand. Gleich hohes Wasser drückt unten {{times}}-mal so stark auf die Wand."
+        }
+      },
+      "chart": {
+        "up": "Druck auf den Boden (kPa)",
+        "along": "Füllhöhe (m)",
+        "water": "Wasser",
+        "wheat": "Weizen",
+        "caption": "Beim Wasser wächst der Druck immer weiter, auch über den Rand des Bildes hinaus. Beim Weizen nähert er sich der gestrichelten Grenze. Punkt: Ihr Silo."
+      },
+      "layers": {
+        "wall": "gefüllt: hält die Wand",
+        "down": "leer: geht nach unten",
+        "depth": "In {{depth}} m Tiefe",
+        "caption": "Drei gleich schwere Schichten Weizen im Silo vom Anfang, 4 m breit. Der Balken ist das Gewicht der Schicht, gefüllt der Teil, den die Wand hält."
+      },
+      "box": {
+        "up": "Last auf dem Boden (kg)",
+        "along": "Eingefüllter Weizen (kg)",
+        "liquid": "wie bei einer Flüssigkeit",
+        "wheat": "Janssens Formel",
+        "caption": "Punkte: Janssens vierter Versuch in einer Holzkiste, 40 cm mal 40 cm. Die Konstante der Kurve hat er aus der letzten Messung dieses Versuchs bestimmt."
+      },
+      "sweet": {
+        "trick": "Denken Sie sich den Weizen in dünnen Schichten. Jede Schicht wiegt gleich viel. Oben liegt sie fast ganz auf der nächsten auf. Weiter unten presst das Korn stärker gegen die Wand, also hält die Reibung dort mehr. In 5 m Tiefe trägt die Wand schon 63 % jeder neuen Schicht, in 25 m Tiefe 99 %. Was die Wand ganz trägt, spürt der Boden nicht mehr. Darum drückt der Weizen am Fuss kaum stärker nach aussen als auf halber Höhe, 26 statt 24 kPa. Wasser haftet nicht an der Wand: Dort sind es 245 kPa.",
+        "price": "Verschwunden ist das Gewicht nicht. Von den 251 t Weizen hängen 202 t an der Wand und stauchen sie der Länge nach. Eine dünne Blechwand ist dafür anfälliger als für den Druck von innen: Nach der Rechnung unten, mit einer Reibung von 0.3, reichen 0.22 mm Stahl gegen das Platzen, gegen das Beulen braucht es 1.6 mm. Dieses Silo würde aus Stahl also eher zusammengestaucht als gesprengt.",
+        "smooth": "Die Reibung macht den Unterschied. Mit einer Wand ohne Reibung lasten alle 251 t auf dem Boden, und unten drückt der Weizen gut fünfmal so stark auf die Wand."
+      },
+      "model": {
+        "intro": "Der Bremer Ingenieur H. A. Janssen hat das 1895 mit Weizen in Holzkisten gemessen und in eine Formel gefasst. Er betrachtet eine dünne Schicht im Silo. Der Druck p ist die Last auf jedem Quadratmeter: 10 kPa entsprechen etwa einer Tonne.",
+        "layer": "Mit jedem Meter Tiefe x kommt das Gewicht des Korns dazu, und die Reibung an der Wand nimmt einen Teil weg. Dieser Teil ist umso grösser, je stärker es dort schon drückt.",
+        "solved": "So viel drückt in der Tiefe x. Die Länge λ sagt, wie viele Meter Korn der Boden höchstens spürt: Tiefer wächst der Druck nur noch gegen ρgλ.",
+        "numbers": "Das Silo vom Anfang ist 4 m breit und 25 m hoch mit Weizen gefüllt. Mit einer Reibung von 0.3 und einem Druck zur Seite von 0.67 ist λ rund 5 m. Der Boden trägt 49.7 von 251 t, also ein Fünftel. Ab 11.5 m Höhe herrschen unten schon 90 % des grössten Drucks von 39 kPa.",
+        "wide": "Es kommt auf die Breite an, nicht auf die Höhe. In einem doppelt so breiten Silo ist auch der grösste Druck doppelt so hoch, und bei 25 m trägt der Boden 37 %.",
+        "janssen": "In Janssens Kiste lasteten von 192 kg Weizen 60 kg auf dem Boden. Mit doppelt so viel, 384 kg, waren es 63 kg. Seine Formel liegt bei jeder dieser Messungen höchstens 4 % daneben.",
+        "wall_intro": "Was der Boden nicht trägt, hängt an der Wand. Unten muss sie alles tragen, was sich weiter oben an ihr festhält.",
+        "hangs": "So viel Last trägt jeder Meter des Wandumfangs am Fuss: das Gewicht des Korns ohne den Teil, der auf dem Boden liegt. Beim Silo vom Anfang sind es 157 kN, so viel, wie 16 t wiegen.",
+        "steel": "Oben: wie dick eine Stahlwand sein muss, damit der Druck von innen sie nicht dauerhaft dehnt. Unten: wie dick, damit die Last sie nicht einbeult.",
+        "steel_numbers": "Mit Baustahl kommt man auf 0.22 mm gegen das Platzen und 1.6 mm gegen das Beulen. Stünde Wasser im Silo, wären es 2.1 mm gegen das Platzen. Gerechnet ist mit der Reibung 0.3, etwa wie Janssen sie auf Holz mass. Auf Stahl kann sie anders sein, und mit ihr beide Dicken für den Weizen.",
+        "real": "Das gilt für eine vollkommen runde Wand. Wirkliche Wände sind es nie, und kleine Dellen lassen sie schon viel früher einbeulen. Die Rechnung vergleicht nur die beiden Gefahren und taugt nicht, um ein Silo zu planen.",
+        "flowing": "Alles hier gilt für ruhendes Korn. Läuft das Silo unten aus, drückt das fliessende Korn deutlich stärker auf die Wand; das ergaben schon frühe Messungen. Metallsilos beulen oft gerade beim Entleeren ein.",
+        "heap": "Reibung hält auch einen Haufen ohne Wand zusammen:",
+        "runs": "Was die Waage zeigt, während Sand rinnt:",
+        "water": "Beim Wasser zählt nur die Tiefe:"
+      },
+      "computed": {
+        "system": "Die Formeln sind geschlossen lösbar. Die Seite wertet sie bei jeder Einstellung und in jedem Augenblick des Füllens neu aus. Das Füllen ist ein Film ohne Zeitangabe: Jedes Bild zeigt ein ruhendes, teilweise gefülltes Silo.",
+        "box": "Janssens Kisten waren quadratisch. Für den Druck zählt nur, wie viel Wand auf jeden Quadratmeter Boden kommt; das ist beim Quadrat mit der Seite s gleich viel wie beim Kreis mit dem Durchmesser s. So gilt dieselbe Formel, hier für Massen statt Drücke.",
+        "left_out": "Weggelassen sind: Reibung, die nach dem Füllen nicht überall voll wirkt (Janssen hob seine Kisten an, damit sie es tat), Korn, das unten dichter liegt, ein seitlicher Auslauf, der Kegel oben, der Trichter unten, Feuchte, Wärme, Wind und das Gewicht der Wand. Die Dichte ist 800 kg/m³ für Weizen, wie bei Janssen, und 1000 kg/m³ für Wasser."
+      },
+      "symbols": {
+        "p": "Druck in der Schicht, nach unten",
+        "x": "Tiefe unter der Oberfläche des Korns",
+        "rho": "Dichte des Weizens, 800",
+        "g": "Fallbeschleunigung, 9.80665",
+        "f": "Reibung des Korns an der Wand",
+        "k": "Druck zur Seite, geteilt durch den Druck nach unten",
+        "D": "Breite (Durchmesser) des Silos",
+        "lambda": "so viele Meter Korn spürt der Boden höchstens",
+        "h": "Füllhöhe",
+        "N": "Last auf jedem Meter des Wandumfangs, am Fuss",
+        "R": "Radius des Silos, D/2",
+        "tb": "Dicke gegen das Platzen",
+        "tk": "Dicke gegen das Beulen",
+        "ps": "Druck des Korns auf die Wand, am Fuss",
+        "sigma": "Spannung, ab der Baustahl gedehnt bleibt, 235 MPa",
+        "nu": "Querdehnung des Stahls, 0.3: wie viel er schmaler wird, wenn man ihn dehnt",
+        "E": "Steifigkeit des Stahls (Elastizitätsmodul), 200 GPa",
+        "P": "Last auf dem Boden der Kiste",
+        "m": "eingefüllter Weizen",
+        "M": "grösste Last, die der Boden je trägt",
+        "s": "Seite der quadratischen Kiste",
+        "K": "Janssens Konstante, das Produkt f · k"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "silo_P": "Last auf dem Boden der Kiste",
+        "silo_m": "eingefüllter Weizen",
+        "silo_M": "grösste Last, die der Boden je trägt",
+        "silo_rho": "Dichte des Weizens, 800",
+        "silo_s": "Seite der quadratischen Kiste",
+        "silo_K": "Janssens Konstante, das Produkt f · k",
+        "silo_x": "Tiefe unter der Oberfläche des Korns",
+        "silo_ps": "Druck des Korns auf die Wand, am Fuss",
+        "silo_g": "Fallbeschleunigung, 9.80665",
+        "silo_h": "Füllhöhe",
+        "silo_N": "Last auf jedem Meter des Wandumfangs, am Fuss",
+        "silo_E": "Steifigkeit des Stahls (Elastizitätsmodul), 200 GPa",
+        "silo_nu": "Querdehnung des Stahls, 0.3: wie viel er schmaler wird, wenn man ihn dehnt",
+        "silo_R": "Radius des Silos, D/2",
+        "silo_f": "Reibung des Korns an der Wand",
+        "silo_k": "Druck zur Seite, geteilt durch den Druck nach unten",
+        "silo_p": "Druck auf den Boden",
+        "silo_pg": "Druck in der Schicht, nach unten",
+        "silo_pw": "Druck des Wassers",
+        "silo_rhow": "Dichte des Wassers, 1000",
+        "silo_t": "Dicke der Stahlwand"
+      },
+      "cases": {
+        "silo": {
+          "midway": {
+            "title": "Janssens Kiste von 40 cm: 47 % auf dem Boden",
+            "setting": "Breite 0.4 m, 0.83 m Weizen, Reibung 0.302, Druck zur Seite 0.67.",
+            "reads": "Janssen 1895, vierter Versuch: Von 106.8 kg Weizen lasten 50 kg auf dem Boden.",
+            "why": "Prüft die Form der Kurve mitten im Versuch. Die Konstante 0.203 stammt aus der letzten Messung desselben Versuchs."
+          },
+          "bigger": {
+            "title": "Die grössere Kiste von 60 cm: 21 % auf dem Boden",
+            "setting": "Breite 0.6 m, 3.09 m Weizen, Reibung 0.302, Druck zur Seite 0.67.",
+            "reads": "Janssen 1895, sechster Versuch: Von 890 kg Weizen lasten 190 kg auf dem Boden.",
+            "why": "Prüft, ob die Konstante der kleinen Kiste auch für eine grössere taugt. Das Modell liegt 10 % zu hoch; Janssens eigene Konstanten schwanken von Versuch zu Versuch zwischen 0.203 und 0.235."
+          },
+          "four": {
+            "title": "Zelle von 4 m, 10 m Weizen: 3.44 t auf jedem Quadratmeter Boden",
+            "setting": "Breite 4 m, 10 m Weizen, Reibung 0.3, Druck zur Seite 0.67.",
+            "reads": "Janssen 1895, Beispiel 1 (Tabelle 5): bei 10 m Füllhöhe p = 3.44.",
+            "why": "Prüft den Druck auf den Boden an Janssens eigenem Rechenbeispiel. Er las es von einer Kurve ab; die Formel ergibt 3.46."
+          },
+          "three": {
+            "title": "Zelle von 3 m, 12 m Weizen: 2.16 t auf jedem Quadratmeter Wand",
+            "setting": "Breite 3 m, 12 m Weizen, Reibung 0.27, Druck zur Seite 0.75.",
+            "reads": "Janssen 1895, Beispiel 2 (Tabelle 6): bei 12 m Füllhöhe 2.16 t/m² Seitendruck.",
+            "why": "Prüft den Druck auf die Wand, um den es in der Frage der Seite geht."
+          },
+          "water": {
+            "title": "25 m Wasser: 245 kPa am Fuss",
+            "setting": "Das Silo vom Anfang: 4 m breit, 25 m hoch gefüllt.",
+            "reads": "Wikipedia: Der Druck einer Flüssigkeit gleicher Dichte ist p = ρgh.",
+            "why": "Prüft das zweite Silo, mit dem der Weizen verglichen wird."
+          },
+          "buckles": {
+            "title": "Beulen unter der Last des Weizens: 1.61 mm Stahl",
+            "setting": "Das Silo vom Anfang: 4 m breit, 25 m hoch gefüllt, Reibung 0.3, Druck zur Seite 0.67.",
+            "reads": "Gutiérrez und andere 2014: Eine vollkommene dünne Röhre beult ein, wenn die Spannung längs der Wand E · t/(√(3(1 − ν²)) · R) übersteigt.",
+            "why": "Prüft die Wanddicke, die im Silo vom Anfang bei dieser Reibung siebenmal so gross ist wie die gegen das Platzen.",
+            "step": "Die Reibung f · k · p an 20'000 schmalen Ringen der Wand wird zusammengezählt: 157 kN auf jedem Meter Umfang. Durch die Dicke t geteilt ist das die Spannung längs der Wand. Mit der Formel der Quelle gleichgesetzt und nach t aufgelöst ergibt es 1.61 mm."
+          }
+        }
+      }
+    }
+  }
+}

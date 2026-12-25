@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "quantumdice": {
+      "at": {
+        "sources": "Nasce una fila di zeri e di uno, bit dopo bit. Lei sceglie da dove viene: da una regola calcolata in un computer, da singoli fotoni su uno specchio semiriflettente o dalle cifre di π.",
+        "machine": "Prima di ogni bit una macchina scommette su ciò che verrà. Conosce la regola e sa quanti semi ci sono, nient’altro. Dopo ogni bit cancella tutti i semi che non vanno bene. Il seme segreto lo imposta Lei.",
+        "stand_in": "In un computer non vola nessun fotone. I fotoni di questa pagina li imita un secondo generatore calcolato, con le probabilità della teoria quantistica. La pagina mostra dunque che cosa dice la teoria, e non lo dimostra."
+      },
+      "view_scene": "Da dove vengono i bit, i semi che vanno ancora bene, gli ultimi bit e le scommesse della macchina",
+      "view_bets": "Quota di scommesse vinte secondo il numero di bit",
+      "view_pairs": "Bit a coppie e che cosa resta di ogni coppia",
+      "view_times": "Quanto ci vuole per provare tutti i semi",
+      "scene": {
+        "fitting": "Semi che vanno bene",
+        "only": "seme {{seed}}",
+        "none": "nessuno va bene",
+        "fell": "Uscito",
+        "bit": "Bit {{n}}",
+        "bet": "Scommessa della macchina",
+        "caption_computer": "Il computer calcola ogni numero dal precedente e dà 1 se cade nella metà superiore. Pieno: scommessa vinta. Tratteggiato: persa. La barra si accorcia sempre dello stesso tratto a ogni dimezzamento.",
+        "caption_photon": "Ogni fotone attraversa lo specchio (1) o viene rimandato indietro (0). Pieno: scommessa vinta. Tratteggiato: persa. La barra si accorcia sempre dello stesso tratto a ogni dimezzamento.",
+        "caption_pi": "Le cifre di π in base due, una dopo l’altra. Pieno: scommessa vinta. Tratteggiato: persa. La barra si accorcia sempre dello stesso tratto a ogni dimezzamento."
+      },
+      "bets": {
+        "axis": "Bit",
+        "caption": "Quota di scommesse vinte dal primo bit. Tirare a indovinare dà a lungo andare il 50 %."
+      },
+      "times": {
+        "bits": "{{n}} bit",
+        "years": "{{years}} anni"
+      },
+      "bent": {
+        "title": "Lo specchio diseguale",
+        "hint": "{{n}} fotoni su uno specchio che non lascia passare esattamente la metà. Il trucco di John von Neumann rende equilibrati i loro bit diseguali.",
+        "caption": "Le prime 16 coppie. 01 e 10 escono con la stessa frequenza: resta il loro primo bit. 00 e 11 si scartano.",
+        "through": "Lo specchio lascia passare",
+        "raw": "Uno prima",
+        "clean": "Uno dopo",
+        "kept": "Bit che restano",
+        "passed": "Test di parità: superato (P da {{level}} in su)",
+        "failed": "Test di parità: non superato (P sotto {{level}})"
+      },
+      "play": {
+        "title": "Scommettere sul prossimo bit",
+        "hint": "Lasci uscire i bit e guardi la macchina scommettere. Poi scambi il computer con il fotone.",
+        "source": "Da dove vengono i bit",
+        "sources": {
+          "computer": "Computer",
+          "photon": "Fotone",
+          "pi": "π"
+        },
+        "other_photons": "Altri fotoni",
+        "seed": "Il Suo seme segreto",
+        "seed_hint": "Da questo numero il computer comincia a calcolare. Lo stesso seme dà sempre la stessa fila.",
+        "seed_bits": "Lunghezza del seme",
+        "seed_bits_hint": "Con k bit ci sono 2^k semi: 65 536 con 16 bit. La macchina li prova tutti. Il segno a 15: tante chiavi quante ne lasciò un errore in Debian.",
+        "bits": "Bit finora",
+        "one": "Un bit in più",
+        "status": {
+          "start": "La macchina comincia con {{seeds}} semi possibili.",
+          "many": "Dopo il bit {{n}} vanno ancora bene {{left}} semi.",
+          "one": "Dopo il bit {{n}} va bene solo il seme {{seed}}. La macchina scommette su di lui.",
+          "none": "Dopo il bit {{n}} non va bene nessun seme. Alla macchina resta solo da indovinare.",
+          "won": "Dal bit {{from}} ha vinto {{won}} scommesse su {{counted}}."
+        }
+      },
+      "figures": {
+        "won": "Scommesse vinte",
+        "usual": "Bit finché resta un seme, con il computer, in media",
+        "ones": "Quota di uno",
+        "frequency": "Valore P: tanti quanti?",
+        "runs": "Valore P: abbastanza cambi?",
+        "too_short": "solo da {{n}} bit",
+        "failed": "non superato, sotto {{level}}",
+        "passed": "superato, da {{level}} in su",
+        "from": "si conta dal bit {{n}}"
+      },
+      "model": {
+        "answer": "Esiste il vero caso? Secondo la lettura abituale della teoria quantistica, sì. Quale strada prenda un singolo fotone su uno specchio semiriflettente non è, secondo questa, stabilito prima da nessuna parte. Nessuna fila di numeri può dimostrarlo. Il caso ordinario di un computer invece è calcolato: chi conosce la regola e il seme conosce ogni bit in anticipo.",
+        "generator": "La regola di Park e Miller (1988): ogni numero è il precedente per 16 807, e di questo il resto della divisione per m. Il bit è 1 se il numero cade nella metà superiore. X₀ è il seme; il primo bit viene da X₂, perché con semi piccoli X₁ è sempre piccolo.",
+        "left": "Un seme sbagliato sopravvive a ogni bit con probabilità di circa ½. Tanti semi vanno ancora bene in media dopo n bit. Con il seme 1905 sono 273 dopo 8 bit, e dopo 18 solo quello giusto.",
+        "usual": "Tanti bit servono in media finché resta solo quello giusto: 17,3 con una lunghezza di 16 bit. Dopo 33 bit al più tardi ognuno dei 65 536 semi è trovato, e la macchina vince ogni scommessa successiva.",
+        "photon": "Allo specchio semiriflettente non c’è nessun seme da trovare. Con i primi fotoni di questa pagina ne va bene ancora uno per caso dopo il bit 18, e nessuno dopo il bit 21. Dal bit 34 la macchina vince 80 scommesse su 167, circa la metà. Il singolo fotone non si può predire, il disegno di molti sì:",
+        "independent": "Che cosa dice la teoria quantistica di uno specchio che lascia passare esattamente la metà: ogni fila di n bit è ugualmente probabile. Ciò che è uscito prima non dice nulla del bit seguente. Per questo nessun modo di scommettere aiuta.",
+        "bell": "L’interpretazione non è decisa. In quella di de Broglie e Bohm tutto è fissato, eppure ne escono le stesse frequenze; neanche lì il fotone si può predire, perché il suo punto di partenza esatto resta ignoto. Che le particelle portino semplicemente con sé risposte già pronte è ciò contro cui parlano gli esperimenti con coppie entangled:",
+        "tests": "Se una fila sembra casuale lo esaminano i test. La pagina ne calcola due dei quindici del NIST, un ente statunitense. Un valore P sotto 0,01 significa non superato. Capita anche a una fila del tutto casuale, circa una volta su cento.",
+        "frequency": "Il primo test: ci sono all’incirca tanti uno quanti zeri? P₁ è la probabilità che una fila casuale risulti almeno altrettanto diseguale.",
+        "runs": "Il secondo test: la fila cambia all’incirca quanto dovrebbe? 0101… cambia troppo spesso, 0000…1111 troppo di rado.",
+        "pi": "Le prime cento cifre di π superano entrambi i test, benché ognuna sia fissata. Dopo duecento cifre π non supera il primo: gli uno sono solo 80. Un test superato dunque non dimostra il caso, e uno non superato non lo smentisce. Le file inventate dalle persone si tradiscono più facilmente:"
+      },
+      "computed": {
+        "machine": "La macchina calcola con tutti i semi insieme, confronta ogni bit e tiene quelli che vanno bene. Scommette ciò che dice la maggioranza; se non ne va bene più nessuno, punta di nuovo sull’ultimo bit. Si conta dal bit 34.",
+        "photons": "I fotoni li imita il generatore Mulberry32. Anche lui ha un seme. La macchina non lo trova solo perché cerca con un’altra regola.",
+        "pairs": "Allo specchio diseguale 01 e 10 sono ugualmente probabili finché i fotoni sono indipendenti. Per questo il primo bit di tali coppie è equilibrato. Al 70 % restano in media 42 coppie su 100, e altrettanti bit. Con lo specchio migliore, al 50 %, è la metà delle coppie, un quarto dei bit.",
+        "left_out": "Fuori dal modello: fotoni persi, scatti senza fotone e la pausa di un rivelatore dopo ogni scatto. Rendono i bit degli apparecchi veri diseguali o dipendenti l’uno dall’altro. Anche i generatori con cui i computer proteggono i segreti sono molto più robusti di quello di qui."
+      },
+      "sweet": {
+        "trick": "Il caso calcolato non si tradisce per il suo aspetto. Ci sono solo tante file quanti semi, e ogni bit ne cancella circa la metà. Perciò il doppio dei semi costa alla macchina soltanto un bit in più. A frenarla davvero è il tempo per provarli.",
+        "caption": "Tutti i semi provati una volta, supponendo un miliardo al secondo. La barra è la lunghezza del seme, accanto c’è il tempo. Vale solo se il generatore non permette scorciatoie.",
+        "debian": "Troppo pochi semi ci sono stati davvero: una modifica al programma OpenSSL in Debian Linux lasciò solo 32 768 chiavi private diverse, quante ne danno 15 bit. Era nella versione del settembre 2006."
+      },
+      "symbols": {
+        "X": "numero i del generatore; X₀ è il seme",
+        "b": "bit numero i, 0 o 1",
+        "m": "numero per cui si divide, 2 147 483 647",
+        "R": "semi che vanno bene dopo n bit, in media",
+        "k": "lunghezza del seme in bit",
+        "n": "numero di bit",
+        "N": "bit finché va bene solo il seme giusto, in media",
+        "P": "probabilità di proprio questa fila",
+        "PF": "valore P del primo test",
+        "PV": "valore P del secondo test",
+        "S": "numero di uno meno numero di zeri",
+        "V": "tratti di bit uguali",
+        "h": "quota di uno",
+        "erfc": "area sotto le due code della curva a campana (funzione degli errori complementare)",
+        "p": "quota che lo specchio lascia passare",
+        "q": "quota di coppie che danno un bit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quantumdice": {
+          "minstd": {
+            "title": "Il decimillesimo numero",
+            "setting": "Seme 1, diecimila passi della regola.",
+            "reads": "Lo standard C++ esige da questo generatore il numero 1 043 618 065.",
+            "why": "Verifica passo per passo la regola del computer."
+          },
+          "frequency": {
+            "title": "Uno e zeri in π",
+            "setting": "Le prime 100 cifre binarie di π, come nell’esempio del NIST.",
+            "reads": "NIST: 42 uno, S = −16, valore P 0,109599.",
+            "why": "Verifica il primo test sull’esempio svolto dell’ente che lo stabilisce."
+          },
+          "runs": {
+            "title": "Cambi nelle cifre di π",
+            "setting": "Le stesse 100 cifre binarie di π.",
+            "reads": "NIST: 52 tratti, valore P 0,500798.",
+            "why": "Verifica il secondo test sull’esempio svolto dell’ente."
+          },
+          "alone": {
+            "title": "Quando si trova il seme",
+            "setting": "Semi di 12 bit; dei 4096, uno ogni sedici come segreto.",
+            "reads": "La somma dà 13,33 bit in media.",
+            "why": "Verifica che ogni bit cancelli circa la metà dei semi.",
+            "step": "Ognuno dei 4095 semi sbagliati sopravvive a un bit con probabilità ½. Dopo n bit quindi non ne resta nessuno con probabilità (1 − 2⁻ⁿ) alla 4095. Le probabilità contrarie per n = 0, 1, 2 … sommate danno il numero medio di bit."
+          },
+          "kept": {
+            "title": "Che cosa lascia il trucco",
+            "setting": "Uno specchio che lascia passare il 70 %, cento volte 1000 coppie.",
+            "reads": "Wikipedia: si scarta la quota p² + (1 − p)² delle coppie, qui 0,58. Resta 0,42.",
+            "why": "Verifica la resa del trucco di John von Neumann."
+          },
+          "half": {
+            "title": "Scommesse sul fotone",
+            "setting": "Specchio semiriflettente, cento file di 200 fotoni.",
+            "reads": "Si vince metà delle scommesse.",
+            "why": "Verifica che cancellare semi non serva a nulla con il fotone.",
+            "step": "Ogni fotone sceglie con probabilità ½, indipendentemente da tutto ciò che precede. Una scommessa sull’1 vince dunque con ½, e una sullo 0 anche, comunque siano ripartite."
+          }
+        }
+      },
+      "symbols": {
+        "quantumdice_X": "numero i del generatore; X₀ è il seme",
+        "quantumdice_P1": "valore P del primo test",
+        "quantumdice_P2": "valore P del secondo test",
+        "quantumdice_n": "numero di bit",
+        "quantumdice_S": "numero di uno meno numero di zeri",
+        "quantumdice_erfc": "area sotto le due code della curva a campana (funzione degli errori complementare)",
+        "quantumdice_V": "tratti di bit uguali",
+        "quantumdice_h": "quota di uno",
+        "quantumdice_N": "bit finché va bene solo il seme giusto, in media",
+        "quantumdice_p": "quota che lo specchio lascia passare",
+        "quantumdice_q": "quota di coppie che danno un bit",
+        "quantumdice_w": "quota di scommesse vinte",
+        "quantumdice_g": "quota di scommesse sull’1"
+      }
+    }
+  }
+}

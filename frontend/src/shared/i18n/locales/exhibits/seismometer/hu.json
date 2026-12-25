@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "seismometer": {
+      "at": {
+        "instrument": "Egy keretben lágy rugón függ egy súly. A súlyon toll van, a kereten papír. Ha a padló reng, a keret vele reng, és a toll vonalat húz a papírra. A szeizmográfok ma is ezen az elven működnek, csak többnyire papír nélkül.",
+        "page": "Itt a padló először másodpercenként kétszer mozog fel és le. Figyelje a súlyt és a szaggatott vonalat. Aztán lassítsa a padlót, vagy mozgassa saját kezűleg."
+      },
+      "view_scene": "Keret a lengő padlón, benne rugón függő súly tollal és papír a vonalával",
+      "view_strip": "A padló útja és a toll vonala az utolsó 12 másodpercben",
+      "view_chart": "Mennyi jut a padló útjából a papírra, és mennyire megy vele a tömeg, a padló ütemétől függően",
+      "view_trick": "Gyors padlónál a papír az utat adja vissza, lassúnál a gyorsulást",
+      "scene": {
+        "mass": "Tömeg: {{mm}} mm",
+        "floor": "Padló: {{mm}} mm",
+        "caption": "A szaggatott vonal nem mozog, a nyugvó tömeg magasságát mutatja. Ha a padló emelkedik, a papír vele emelkedik, és a toll lefelé rajzol. 18 mm-nél tovább nem jut, ott véget ér a papír."
+      },
+      "strip": {
+        "floor": "A padló útja",
+        "written": "A toll vonala, megfordítva",
+        "ago": "{{s}} s-mal ezelőtt",
+        "now": "most",
+        "caption": "A vastag vonal a padló, a vékony a papír vonala, fent és lent felcserélve. Ahol a kettő egymáson fekszik, a műszer jól mért."
+      },
+      "chart": {
+        "title": "A padló útjához képest, beállás után",
+        "paper": "a papíron",
+        "mass": "a tömeg mozgása",
+        "push": "gyorsulásként olvasva",
+        "own": "saját ütem",
+        "foot": "A padló üteme, másodpercben",
+        "foot_trick": "A padló üteme osztva a saját ütemmel",
+        "caption": "Balra gyorsan leng a padló, jobbra lassan. 1-nél a papír pontos. A tömeg saját ütemétől jobbra egyre kevesebb jut rá, mert a tömeg együtt mozog a padlóval."
+      },
+      "play": {
+        "title": "Rengesse meg a padlót",
+        "hint": "Állítsa a padló ütemét 10 s-ra, és figyelje, mit tesz a tömeg. Vagy húzza a rajzon a padlót saját kezűleg fel és le. A „Rántás” hirtelen megemeli.",
+        "jerk": "Rántás",
+        "shake": "Ki mozgatja a padlót?",
+        "wave": "magától leng",
+        "hand": "az Ön keze",
+        "ground": "A padló üteme",
+        "ground_hint": "Ennyi ideig tart a padló egy fel-le mozgása.",
+        "amplitude": "A padló útja",
+        "amplitude_hint": "Ennyire tér ki a padló középről felfelé és lefelé.",
+        "height": "A padló magassága",
+        "height_hint": "Ahová a keze a padlót teszi. Legfeljebb 100 mm/s sebességgel követi.",
+        "own": "A tömeg saját üteme",
+        "own_hint": "Ennyi ideig tart a meglökött tömeg egy lengése a rugón. Hosszabb: lágyabb rugó vagy nagyobb tömeg.",
+        "damping": "Csillapítás",
+        "damping_hint": "Milyen erősen fékez a tömeg alatti csillapító. 100 %-tól a tömeg lökés után már nem leng ide-oda.",
+        "written": "Papír, beállás után",
+        "mass": "Tömeg, beállás után",
+        "accel": "A padló legnagyobb gyorsulása",
+        "next": "Lökés után: a következő kilengés",
+        "string": "Azonos ütemű fonálinga",
+        "status": {
+          "true": "Beállás után a toll legfeljebb 5 % hibával írja le a padló útját: ±{{written}} mm a ±{{floor}} mm-re. Maga a tömeg ±{{mass}} mm-t mozog.",
+          "more": "A toll túl sokat ír: beállás után ±{{written}} mm-t a ±{{floor}} mm-re. Ilyen kevés csillapításnál ez az ütem belengeti a tömeget, amely ±{{mass}} mm-t mozog.",
+          "less": "A toll túl keveset ír: beállás után ±{{written}} mm-t a ±{{floor}} mm-re. A tömeg együtt mozog a padlóval, ±{{mass}} mm-t.",
+          "off": "A toll a papír széléhez ütközik. Beállás után ±{{written}} mm-t kellene írnia a padló ±{{floor}} mm-ére: a tömeg belendül, ±{{mass}} mm-t mozog.",
+          "hand": "Most az Ön keze mozgatja a padlót. A gyors mozgásokat a toll leírja. Ha a padlót új magasságban nyugton tartja, a toll idővel visszatér a nullavonalára, mintha mi sem történt volna."
+        }
+      },
+      "model": {
+        "intro": "A keret a padlón áll, tehát vele mozog. A tömeg rugón függ, és tehetetlensége miatt ott maradna, ahol van. A toll csak azt tudja leírni, mennyire távolodik el a kettő egymástól. Az itteni számok a kezdeti műszerre érvényesek, 5 s-mal és 70 % csillapítással.",
+        "motion": "z megmondja, mennyivel van a padló magasabban a tömegnél a nyugalmi helyzethez képest. Ez a vonal a papíron. A padló gyorsulása hajtja, a rugó és a csillapító húzza vissza.",
+        "settled": "Ekkora lesz a vonal, ha a padló egyenletesen leng. Másodpercenként kétszer: ez tízszer gyorsabb, mint a tömeg magától. Ekkor 5 mm a papíron is 5,0 mm. 10 s-nál már csak 1,2 mm.",
+        "mass": "A tömeg sem áll egészen nyugton. Másodpercenként két lengésnél még 0,7 mm-t mozog, a padló útjának 14 %-át. Ezért főleg a csillapító felel, amely magával húzza. 10 s-nál ez 5,9 mm, több, mint a padlóé.",
+        "slow": "Ha a padló sokkal lassabban leng a tömegnél, az egyenlet egyszerűsödik. A papír ekkor már nem a padló útját mutatja, hanem a gyorsulását. Minél merevebb a rugó, annál kisebb a vonal.",
+        "damping": "Miért kell egyáltalán fékezni a tömeget? Csak 5 % csillapítással gyors padlónál nyugodtabban állna, 0,07 mm-t mozogna. De a saját ütemében tízszer akkorát lengene, mint a padló, és minden lökés után sokáig lengene tovább.",
+        "swings": "Lökés után ekkora minden kilengés az előző, túloldali kilengéshez képest. 70 % csillapításnál 4,6 % marad, 5 %-nál még 85 %. 100 %-tól a tömeg már nem leng ide-oda.",
+        "real": "A modern szeizmométerekben nincs se papír, se toll. Sok közülük elektromos erővel szinte mozdulatlanul tartja a tömeget a házban, és azt méri, mekkora erő kell ehhez. Többnyire három van együtt: fel-le, észak–dél és kelet–nyugat irányban."
+      },
+      "computed": {
+        "lines": "A padló útját 0,002 s-onként rögzítjük, közben egyenes mentén halad. Egyenes mentén a padló nem gyorsul, ezért a tömeg szabadon leng a kerethez képest. Erre van pontos megoldás.",
+        "step": "Egy lépés: a kezdeti távolságból és sebességből lesz a végső. 100 % csillapítás fölött a cos és sin helyébe cosh és sinh lép.",
+        "exact": "Az egyenesek sarkainál csak a padló sebessége ugrik, a tömegé soha. Így bármilyen mozgás kiszámolható, az Ön kezéé is. Egy 5 mm-es rántás után a kezdeti műszer tolla 4,8 mm-t rajzol, 1,05 mm-t kileng a másik oldalra, és 4,2 s után 0,05 mm-en belül visszatért.",
+        "left_out": "Nincs a modellben: a toll súrlódása, a rugó súlya és a megdőlő padló. A vízszintes szeizmográf alig tudja megkülönböztetni a dőlést a gyorsulástól. A papír szélén a toll a rajzon megáll, a számítás folytatódik."
+      },
+      "sweet": {
+        "answer": "Hogyan mérhető a rengő padló, ha minden vele együtt reng? Felfüggesztünk valamit olyan lazán, hogy alig megy vele. Ehhez a tömeghez képest látszik, hogyan mozog a padló.",
+        "limit": "A tömeg azonban csak a saját üteménél gyorsabb mozgásokhoz elég laza. A lassú padlót követi, és a papírra kevés jut. Azt a padlót, amely felemelkedik és fent marad, a toll teljesen elfelejti.",
+        "two": "Cserébe ugyanaz a műszer kétféle dologra jó, itt 70 % csillapítással. Ha a padló ötször gyorsabb a tömegnél, a papíron az út helyes. Ha ötször lassabb, az útnak csak 4 %-a marad, de a vonal most a gyorsulást mutatja, mégpedig helyesen.",
+        "gate": "Hogy a lassú földrengéshullámok is a papírra kerüljenek, a tömegnek még lassabbnak kell lennie. Egy fonálinga 5 s-hoz már 6,2 m, 20 s-hoz mintegy 100 m hosszú volna. Sok szeizmográf ezért kerti kapuként, majdnem függőleges tengelyre akasztja a tömeget. 30 cm hosszan és 0,2 fokkal megdöntve olyan lassan leng, mint a 100 m-es inga.",
+        "quake": "Mi olvasható ki több szeizmográf vonalaiból:",
+        "house": "Egy egész ház, amely olyan lazán áll, mint ez a tömeg:"
+      },
+      "trick": {
+        "caption": "70 % csillapítással. Balra a padló gyorsabb a tömegnél, ott az út helyes. Jobbra lassabb, ott a gyorsulás helyes. A két görbe egymás tükörképe."
+      },
+      "symbols": {
+        "z": "a vonal a papíron: padló mínusz tömeg",
+        "xdd": "a padló gyorsulása",
+        "omega0": "a rugón függő tömeg körfrekvenciája",
+        "T0": "a tömeg saját üteme",
+        "T": "a padló üteme",
+        "h": "csillapítás, 1 jelent 100 %-ot",
+        "Z": "legnagyobb kilengés a papíron",
+        "X": "a padló legnagyobb kitérése",
+        "Y": "a tömeg legnagyobb kitérése",
+        "r": "hányszor gyorsabban leng a padló, mint a tömeg magától",
+        "q": "egy kilengés osztva az előző, túloldalival",
+        "z01": "a vonal a papíron a lépés elején és végén",
+        "w01": "a padló sebessége a tömeghez képest az elején és a végén",
+        "tau": "egy lépés hossza, 0,002 s",
+        "E": "ami egy lépés csillapítása után marad",
+        "C": "a koszinusz rövidítése",
+        "S": "a szinusz és a körfrekvencia hányadosának rövidítése",
+        "omegad": "a csillapított tömeg körfrekvenciája"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "seismometer_xdd": "a padló gyorsulása",
+        "seismometer_omega0": "a rugón függő tömeg körfrekvenciája",
+        "seismometer_T0": "a tömeg saját üteme",
+        "seismometer_T": "a padló üteme",
+        "seismometer_h": "csillapítás, 1 jelent 100 %-ot",
+        "seismometer_Z": "legnagyobb kilengés a papíron",
+        "seismometer_X": "a padló legnagyobb kitérése",
+        "seismometer_Y": "a tömeg legnagyobb kitérése",
+        "seismometer_q": "egy kilengés osztva az előző, túloldalival",
+        "seismometer_omega": "a padló körfrekvenciája",
+        "seismometer_j": "képzetes egység, j² = −1",
+        "seismometer_M": "a tollat hordozó tömeg",
+        "seismometer_D": "a csillapító ereje sebességegységenként",
+        "seismometer_dz": "kilengés a papíron",
+        "seismometer_l": "az inga fonalának hossza",
+        "seismometer_g": "a szabadesés gyorsulása"
+      },
+      "cases": {
+        "seismometer": {
+          "fast": {
+            "title": "Gyors padló: 5 mm-re 5,0 mm",
+            "setting": "A padló másodpercenként kétszer 5 mm-t leng, a tömeg magától 5 s alatt, 70 % csillapítással.",
+            "reads": "A legnagyobb kilengés a papíron.",
+            "why": "A kézikönyv képletével ellenőrzi, hogy a papír helyesen mutatja a gyors padlót. A forrás komplex számokkal számol, az oldal nélkülük."
+          },
+          "mass": {
+            "title": "A tömeg 0,70 mm-t mozog",
+            "setting": "A padló másodpercenként kétszer 5 mm-t leng, a tömeg magától 5 s alatt, 70 % csillapítással.",
+            "reads": "A tömeg legnagyobb kitérése a szobából nézve.",
+            "why": "Azt ellenőrzi, mennyire áll valóban nyugton a tömeg. Ez a padló útjának 14 %-a.",
+            "step": "A kézikönyv a tömeg talajhoz viszonyított mozgását adja meg. A padló útját hozzáadva a tömeg szobabeli útját kapjuk: Y = X + Z, komplex számként összeadva."
+          },
+          "corner": {
+            "title": "A saját ütemben: tízszer túl sok",
+            "setting": "A padló és a tömeg üteme egyaránt 5 s, a padló 1 mm-t tér ki, a csillapítás 5 %.",
+            "reads": "A papíron lévő kilengés osztva a padló útjával.",
+            "why": "Azt ellenőrzi, mi történik erős csillapítás nélkül. A saját ütemben már csak a csillapító számít."
+          },
+          "slow": {
+            "title": "Lassú padló: a papír a gyorsulást mutatja",
+            "setting": "A padló 10 s alatt egyszer megy fel és le 10 mm-t, a tömeg magától 0,5 s alatt leng, 70 % csillapítással.",
+            "reads": "A papíron lévő kilengés, a képlettel a padló gyorsulására átszámítva.",
+            "why": "A papír második olvasatát ellenőrzi. A képlet csak lassú mozgásokra érvényes, ezért egy tízezrednyi eltérés megengedett."
+          },
+          "halfwave": {
+            "title": "Rántás után: minden kilengés az előző 4,3 %-a",
+            "setting": "A padló egy rántással 5 mm-t emelkedik, és fent marad. A csillapítás 71 %, pontosan 1 osztva gyök 2-vel.",
+            "reads": "A toll harmadik fordulópontja osztva a másodikkal.",
+            "why": "A lépésenkénti számítást ellenőrzi, amellyel az oldal az Ön kezét is követi. A leolvasás 0,002 s-onként történik, innen a kis eltérés."
+          },
+          "string": {
+            "title": "2 s-hoz 1 m fonál kell",
+            "setting": "A tömeg saját üteme 2 s.",
+            "reads": "Az azonos ütemű fonálinga hossza.",
+            "why": "Azt ellenőrzi, miért nem egyszerű ingák a lassú szeizmográfok. A forrás 1 m-hez „majdnem 2 másodpercet” ír, ezért 1 % megengedett."
+          }
+        }
+      }
+    }
+  }
+}

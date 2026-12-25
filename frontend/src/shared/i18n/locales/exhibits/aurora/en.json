@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "aurora": {
+      "at": {
+        "look": "On the left stands an aurora by height, from 90 to 400 km. Electrons fall into the air from above and set it glowing. Below, the curtain is green, above it is red. Both colours come from the same substance: single atoms of oxygen.",
+        "why": "An excited oxygen atom does not shine at once. For the green light it waits three quarters of a second on average, for the red more than two minutes. If another particle strikes it first, the energy is lost without light. Low down the air is so dense that hardly an atom has two minutes’ peace. So only the green remains there.",
+        "stop": "Move the height and look on the right how many atoms in a hundred get to shine. Then stop the electrons: which colour goes out first?"
+      },
+      "view_scene": "An aurora by height, green below and red above, beside it a hundred excited oxygen atoms for each colour, filled those that shine",
+      "view_chart": "Of a hundred excited atoms so many shine, by height: for green nearly all almost everywhere, for red only far up",
+      "scene": {
+        "height": "Height {{km}} km",
+        "green": "shine green: {{n}} of 100",
+        "red": "shine red: {{n}} of 100"
+      },
+      "chart": {
+        "green": "green",
+        "red": "red, half of them from {{km}} km",
+        "axis_share": "of 100 excited atoms shine",
+        "axis_height": "Height in km",
+        "caption": "Drawn through the green, dashed the red. The dot stands where half the red atoms shine before they are struck."
+      },
+      "sweet": {
+        "trick": "The colour tells how much peace an atom had. At 110 km a particle that takes the green state’s energy strikes after 30 s on average. By then the atom has long shone. The red state loses it to a hit after only 16 thousandths of a second: of ten thousand atoms about one shines. At 300 km that takes 167 s, and more than half shine red.",
+        "height": "So only the height counts for the colour. In this model red outweighs green from 218 km on, whatever electrons come. That number hangs on an assumption named in the background. The electrons decide at which height it glows: fast ones get deep and make the light green, slow ones stay high and make it red."
+      },
+      "model": {
+        "intro": "An excited atom has two ways out: it shines, or a collision takes its energy. Whichever happens more often wins.",
+        "share": "The share P of the atoms that shine is the rate of shining divided by the sum of both rates. For green A is 1.34 a second, for red 0.0075.",
+        "loss": "The losses are, for each gas, the number of its particles times a measured or computed number k. Red loses its energy mostly to nitrogen molecules. They hardly harm the green; it loses its energy to oxygen atoms and molecules, and even to them seldom.",
+        "numbers": "By NIST’s rates the red state waits 134 s, some 180 times as long as the green one. Other sources give 100 or 107 s for red.",
+        "energy": "How deep the electrons get is told by an approximation by Fang and others (2010): from the energy E and the mass of air above a height follows how many ion pairs form there in each kilometre. The more energy, the deeper. Electrons of 1 keV make the green brightest at 156 km here, those of 5 keV at 114 km and those of 20 keV at 99 km.",
+        "light": "Red comes from oxygen that an electron excited itself. The green takes a detour: an electron excites a nitrogen molecule, which hands the energy on to an oxygen atom. W is the share for which that succeeds.",
+        "assumed": "Two assumptions have no source: nitrogen and oxygen take up the energy by their share of the air’s mass, and each ion pair comes with one excited particle. So the heights of the colours are more reliable than their brightness against each other. That electrons of 0.2 keV make nine times as many red photons as green ones here holds only with these assumptions.",
+        "edge": "Why does the green end below? An article of the U.S. National Park Service names the collisions, which allow no green below about 95 km. In this model 70 atoms in 100 still shine at 90 km. What is lacking there above all is the oxygen atoms that take the energy from the nitrogen: at 90 km that succeeds for only 9 in 100, at 110 km for 62. Wikipedia gives this reason too.",
+        "to_terrella": "Why the aurora stands in rings round the poles is shown by",
+        "to_balmer": "Why each element has only its own colours is shown by"
+      },
+      "computed": {
+        "system": "When the electrons stop, two stores run empty: the energy in the nitrogen and that in the green oxygen atoms. The first fills the second.",
+        "balance": "N falls at the rate a. Z gets what N loses, and itself loses at the rate g.",
+        "solved": "So much green is left after the time t if everything was in balance before. The red has only one store and simply falls exponentially. At 114 km less than a hundredth of the green is left after 5 s. At 285 km 38 % of the red still remains after a minute.",
+        "sources": "The air is the U.S. Standard Atmosphere of 1976, at 21 heights from its table, joined in between by straight lines in the logarithm. The rates of shining come from NIST, the losses from an article by Chiang and others (2018) and from the computer model GLOW. We could not read Fang’s article; its numbers stand in the software package eppaurora. The numbers for the detour by way of nitrogen are given by Whiter and others (2022) and Llewellyn and others (1999).",
+        "left_out": "Left out are the blue and red light of nitrogen, which gives strong auroras a violet hem below, and further sources of the green that count mostly low down. Also, every green flash leaves an atom in the red state; that is not counted. Real electrons have many energies at once, and the air over the poles is not always the Standard Atmosphere."
+      },
+      "symbols": {
+        "P": "share of the excited atoms that shine",
+        "A": "rate of shining",
+        "L": "rate of the losses by collisions",
+        "k": "loss coefficient for gas i",
+        "n": "particles of gas i in a cubic centimetre",
+        "q": "ion pairs in a kilometre of height, for each keV from above",
+        "R": "red photons in a kilometre",
+        "G": "green photons in a kilometre",
+        "mO": "the oxygen atoms’ share of the air’s mass",
+        "mN": "nitrogen’s share of the air’s mass",
+        "W": "share for which nitrogen hands its energy to an oxygen atom that can then glow green",
+        "b": "share of the visible green in this state’s light, 0.94",
+        "E": "energy of an electron",
+        "y": "mass of air above the height, measured by the electron’s range (no unit)",
+        "f": "share of the energy that stays at this depth, as a curve",
+        "rho": "density of the air",
+        "H": "scale height: so far up the pressure has fallen to a good third",
+        "eps": "energy for an ion pair, 0.035 keV",
+        "N": "excited nitrogen molecules whose energy will still become a green atom",
+        "Z": "oxygen atoms in the green state",
+        "a": "rate at which nitrogen loses its energy",
+        "g": "rate at which the green state ends, by light or by a hit",
+        "t": "time since the electrons stopped"
+      },
+      "play": {
+        "title": "An aurora to switch off",
+        "hint": "Move the height from 110 to 300 km. Then stop the electrons and wait.",
+        "stop": "Stop the electrons",
+        "again": "Electrons back on",
+        "beam": "Which electrons come",
+        "beams": {
+          "slow": "slow ones",
+          "both": "both",
+          "fast": "fast ones"
+        },
+        "height": "Height",
+        "height_hint": "Here you look how often an atom is struck. The marks stand at 110 and 300 km.",
+        "fast": "Energy of the fast ones",
+        "fast_hint": "More energy gets deeper. The slow electrons always have 0.2 keV. With “both” each kind brings half the energy.",
+        "off": "Time since the stop",
+        "off_hint": "At 0 s the electrons still come. After that the time runs as fast as a clock, up to 120 s.",
+        "green_peak": "Green brightest at",
+        "red_peak": "Red brightest at",
+        "green_wait": "Wait for the green light",
+        "red_wait": "Wait for the red light",
+        "warm": "Temperature of the air there",
+        "pairs": "Ion pairs per keV",
+        "caption": "The colours are as bright as the model makes them there; what is faint is raised so that the red can be seen. On the right each circle is an excited atom.",
+        "status": {
+          "wait": "At {{km}} km an atom in the green state is struck after {{green}}, one in the red state after {{red}}. So {{green_share}} of the green ones and {{red_share}} of the red ones get to shine.",
+          "off": "{{s}} s after the stop, what is left here of the green light: {{green}}, of the red: {{red}}."
+        }
+      }
+    },
+    "checks": {
+      "cases": {
+        "aurora": {
+          "green_wait": {
+            "title": "Waiting for green: 0.75 s",
+            "setting": "400 km up, where hardly anything disturbs.",
+            "reads": "The state that makes the green lasts 0.7 s on average.",
+            "why": "Checks the page’s waiting time against an expert. The source gives a single digit, hence 7 % of leeway."
+          },
+          "red_wait": {
+            "title": "Waiting for red: 134 s",
+            "setting": "400 km up, where hardly anything disturbs.",
+            "reads": "Five transitions lead out of the red state; NIST gives the rate of each.",
+            "why": "Checks the second waiting time. The National Park Service gives around 100 s; the sources do not agree here.",
+            "step": "The rates added up give 0.007475 a second. One divided by the sum is the mean waiting time, 133.8 s."
+          },
+          "green_hit": {
+            "title": "At 100 km: a hit after 9.03 s",
+            "setting": "100 km up, a row of the Standard Atmosphere.",
+            "reads": "The number of particles from the table, the loss coefficients from the GLOW model.",
+            "why": "Checks why green is possible low down: it waits less long than the next hit takes.",
+            "step": "At 195.08 K it is 4.298·10¹¹ · 2·10⁻¹⁴ = 0.0086 a second by atoms and 2.151·10¹² · 4.75·10⁻¹⁴ = 0.1021 by molecules. One over the sum is 9.03 s."
+          },
+          "red_hit": {
+            "title": "At 250 km: a hit after 47.6 s",
+            "setting": "250 km up, a row of the Standard Atmosphere.",
+            "reads": "The number of particles from the table, the loss coefficients from an article of 2018.",
+            "why": "Checks why red needs height: even here the hit often comes before the light.",
+            "step": "At 941.3 K it is 0.01082 a second by nitrogen, 0.00077 by oxygen molecules and 0.00941 by oxygen atoms. One over the sum is 47.6 s."
+          },
+          "warm": {
+            "title": "At 200 km: 854.56 K",
+            "setting": "200 km up.",
+            "reads": "The temperature that Table I of the Standard Atmosphere prints for 200 km.",
+            "why": "The losses and the depth of the electrons hang on the temperature."
+          },
+          "pairs": {
+            "title": "28.6 ion pairs per keV",
+            "setting": "Fast electrons only, 5 keV.",
+            "reads": "An electron gives off 35 eV for each ion pair, so 1000/35 for each keV.",
+            "why": "Checks whether the page spreads all the energy in the air. The curve is an approximation and comes within half a percent."
+          }
+        }
+      },
+      "symbols": {
+        "aurora_tau": "mean wait until the light",
+        "aurora_A": "rate of shining, all lines together",
+        "aurora_t": "time until the hit, on average",
+        "aurora_k": "loss coefficient for the gas in question",
+        "aurora_n": "particles in a cubic centimetre",
+        "aurora_T": "temperature of the air",
+        "aurora_Tinf": "temperature at the very top, 1000 K",
+        "aurora_T10": "temperature at 120 km, 360 K",
+        "aurora_lambda": "steepness of the rise, 0.01875",
+        "aurora_xi": "height above 120 km, corrected for the weakening gravity",
+        "aurora_Z": "height",
+        "aurora_r0": "Earth radius of the Standard Atmosphere, 6356.766 km",
+        "aurora_N": "ion pairs per keV",
+        "aurora_E": "energy from above",
+        "aurora_eps": "energy for an ion pair"
+      }
+    }
+  }
+}

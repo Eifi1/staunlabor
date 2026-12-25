@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "moonlanding": {
+      "at": {
+        "moon": "Un modulo scende verso la Luna. Qui un paracadute non serve, perché non c’è aria. Può frenare solo il motore sotto il modulo, e solo finché nel serbatoio resta qualcosa.",
+        "page": "Lei decide a quale altezza si accende il motore, oppure pilota di persona. Il modulo pesa all’incirca come quello dell’Apollo 11 e parte da 150 m di altezza, scendendo a 5 m/s. I 400 kg nel serbatoio li abbiamo scelti noi."
+      },
+      "view_scene": "Il modulo sopra il suolo lunare, accanto il serbatoio e la velocità",
+      "view_chart": "Grafico: altezza in funzione della velocità, con il limite oltre il quale frenare non basta più",
+      "view_cost": "Grafico: carburante bruciato in funzione dell’altezza di accensione",
+      "scene": {
+        "lit": "Accensione a {{at}} m",
+        "tank": "Serbatoio",
+        "speed": "Velocità",
+        "faster": "Accelerato {{rate}}×"
+      },
+      "play": {
+        "title": "Faccia atterrare il modulo",
+        "hint": "A quale altezza bisogna accendere il motore per bruciare il meno possibile? Poi piloti a mano.",
+        "caption": "Il segno sulla velocità sta a 3 m/s: per tanto erano costruite le gambe del modulo Apollo. Se il modulo sale, la velocità diventa negativa. Se va più veloce di quanto arrivi la barra, lo mostra solo il numero.",
+        "pilot": "Chi pilota?",
+        "plan": "Secondo un piano",
+        "hand": "A mano",
+        "at_once": "Accendere subito",
+        "last_moment": "All’ultimo momento",
+        "second_late": "Un secondo di ritardo",
+        "engine_on": "Motore acceso",
+        "engine_off": "Motore spento",
+        "ignition": "Altezza di accensione",
+        "ignition_hint": "Fin qui il modulo cade liberamente. Poi frena a piena spinta fino a 1 m/s e continua a scendere così fino al suolo.",
+        "height": "Altezza iniziale",
+        "height_hint": "Per l’Apollo 11 l’ultima fase dell’allunaggio cominciava a circa 150 m di altezza.",
+        "start_speed": "Velocità iniziale",
+        "start_speed_hint": "Dritto verso il basso.",
+        "thrust": "Spinta massima",
+        "thrust_hint": "43,6 kN era il massimo che il motore dell’Apollo dava in servizio. Il modulo pieno di questa pagina pesa 12 kN sulla Luna.",
+        "fuel": "Carburante nel serbatoio",
+        "fuel_hint": "Combustibile e ossidante insieme. Averne di più rende anche il modulo più pesante.",
+        "height_tile": "Altezza",
+        "speed_tile": "Velocità di discesa",
+        "time_tile": "Tempo di volo",
+        "used_tile": "Bruciato",
+        "paid_tile": "Fornito dal motore",
+        "second_tile": "Un secondo sospesi",
+        "least_tile": "Piano più parsimonioso",
+        "status": {
+          "fall": "Caduta libera. Il motore si accende a {{at}} m di altezza.",
+          "never": "Caduta libera. Il motore resta spento.",
+          "off": "Il motore è spento. La Luna tira il modulo verso il basso.",
+          "full": "Spinta massima.",
+          "hold": "Il modulo scende a 1 m/s. Ogni secondo costa circa {{kg}} kg.",
+          "dry": "Il serbatoio è vuoto, più niente frena.",
+          "landed": "Atterrato a {{v}} m/s dopo {{t}} s. Bruciato: {{kg}} kg.",
+          "spared": "Acceso all’ultimo momento, sarebbero solo {{kg}} kg.",
+          "sparing": "In questo modello non si può fare con molto meno.",
+          "crash_unlit": "Il motore è rimasto spento: impatto a {{v}} m/s.",
+          "crash_dry": "Il serbatoio era vuoto prima dell’arrivo: impatto a {{v}} m/s.",
+          "crash_late": "Non restava abbastanza spazio per frenare: impatto a {{v}} m/s.",
+          "crash_hand": "Impatto a {{v}} m/s. Le gambe sono fatte per 3 m/s.",
+          "hopeless": "Da qui non è possibile: in qualunque momento si accenda il motore, il modulo arriva più veloce di quanto reggano le gambe.",
+          "try": "Scelga un’altezza di accensione.",
+          "gentlest": "Eppure è possibile: acceso a {{at}} m di quota, il motore posa il modulo a {{v}} m/s, e le gambe reggono."
+        }
+      },
+      "chart": {
+        "axis_height": "Altezza, m",
+        "axis_speed": "Velocità di discesa, m/s",
+        "too_late": "troppo tardi",
+        "caption": "Il volo parte in alto a sinistra. Nell’area colorata nemmeno la spinta massima basta più per arrivare a 1 m/s in tempo, calcolando con il serbatoio pieno."
+      },
+      "trick": {
+        "axis_fuel": "Bruciato, kg",
+        "axis_height": "Altezza di accensione, m",
+        "late": "tardi",
+        "lands": "atterrato",
+        "dry": "a secco",
+        "caption": "Quanto brucia il modulo di questa pagina, con 400 kg nel serbatoio, a seconda dell’altezza a cui si accende il motore. Nelle aree colorate si schianta."
+      },
+      "sweet": {
+        "time": "Sulla Luna il motore ha due compiti: togliere la velocità con cui arriva il modulo e tutto ciò che la Luna aggiunge per strada. La Luna aggiunge 1,6 m/s ogni secondo, che il modulo cada, freni o resti sospeso. Per questo modulo ogni secondo costa quindi circa 4 kg. Risparmiare vuol dire essere giù in fretta.",
+        "moment": "Il modo più parsimonioso è quindi cadere e frenare a fondo all’ultimo momento. Da 150 m il motore si accende allora a 43,4 m di altezza e brucia 62 kg. Acceso già a 100 m ne brucia 350 kg, e da circa 112 m in su i 400 kg non bastano più. Ma l’ultimo momento non perdona: un secondo dopo il modulo si schianta a 15 m/s, cioè a 56 km/h.",
+        "apollo": "L’Apollo 11 non volò così al limite. L’equipaggio impiegò 148 secondi per gli ultimi 150 m, cercando un posto senza crateri né rocce. In questo modello solo quel tempo costa circa 610 kg, una decina di volte l’allunaggio più parsimonioso. Secondo il rapporto della NASA, al contatto il carburante sarebbe bastato per altri 40-50 secondi."
+      },
+      "model": {
+        "intro": "Un motore scaglia gas verso il basso e vi si spinge contro. Quanta velocità può togliere al modulo dipende solo da quanto è veloce il gas e da quale parte della massa brucia.",
+        "rocket": "L’equazione del razzo. Il gas di questo motore esce a circa 2990 m/s.",
+        "law": "Ciò che fornisce il motore deve coprire due cose: la velocità che alla fine manca e quella che la Luna aggiunge durante tutto il volo. Inizio e fine sono dati, quindi conta solo il tempo. Vale per ogni volo, anche per quello a mano.",
+        "second": "Questo brucia ogni secondo un modulo che mantiene la sua velocità. Con il serbatoio pieno qui sono 4,0 kg.",
+        "meaning": "L’allunaggio è più breve se il modulo prima cade liberamente e poi frena a piena spinta fino al suolo. Che così si bruci anche il meno possibile lo dimostrò J. S. Meditch nel 1964 per l’allunaggio.",
+        "latest": "L’ultimo momento, se si tiene fissa la massa: lungo lo spazio di frenata la spinta deve assorbire l’energia dell’altezza e quella del moto. A mano risultano 43,5 m. Tenendo conto del carburante bruciato, sono 43,4 m.",
+        "weak": "Un motore più debole impiega di più e deve accendersi prima: con 20 kN sono 95 m di altezza e 82 kg.",
+        "to_staging": "Che cosa chiede l’equazione del razzo al lancio lo mostra",
+        "to_parachute": "Come si fa dove l’aria frena lo mostra"
+      },
+      "computed": {
+        "system": "Ecco come cambiano velocità, spazio e massa a piena spinta. Tutte e tre si scrivono in forma chiusa; non servono piccoli passi di tempo.",
+        "legs": "Il volo pianificato ha al massimo quattro tratti: caduta libera, spinta massima, discesa a 1 m/s e, se il serbatoio è vuoto, di nuovo caduta libera. Dove finisce ciascuno si cerca per dimezzamento. A mano la pagina calcola immagine per immagine con le stesse formule.",
+        "chosen": "Dai rapporti della NASA vengono la spinta, la velocità del gas, i 3 m/s per le gambe e le 7 tonnellate che l’Apollo 11 pesava al contatto senza il resto nei serbatoi. Altezza e velocità iniziali sono arrotondate: il piano prevedeva 4,9 m/s verso il basso a 152 m di altezza.",
+        "left_out": "È tralasciato il moto laterale: a questa altezza l’Apollo avanzava ancora a circa 17 m/s e volava quindi inclinato. Il motore vero si poteva regolare solo tra il 10 e il 60 per cento o a fondo; al minimo bruciava un po’ di più. Mancano anche il tempo di accensione, la polvere e la forma del suolo."
+      },
+      "symbols": {
+        "dv": "variazione di velocità fornita dal motore",
+        "ve": "velocità del gas, circa 2990 m/s",
+        "m0": "massa iniziale",
+        "m": "massa del modulo in quel momento",
+        "v0": "velocità di discesa iniziale",
+        "v": "velocità di discesa",
+        "g": "accelerazione di gravità sulla Luna, 1,625 m/s²",
+        "h0": "altezza iniziale",
+        "v1": "velocità dopo la frenata, 1 m/s",
+        "F": "spinta massima",
+        "hz": "ultima altezza di accensione possibile",
+        "t": "tempo dall’inizio",
+        "mdot": "massa bruciata al secondo",
+        "va": "velocità all’accensione",
+        "ma": "massa all’accensione",
+        "tb": "tempo dall’accensione",
+        "s": "spazio percorso in giù dall’accensione",
+        "q": "massa bruciata al secondo a piena spinta"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "moonlanding_dv": "variazione di velocità fornita dal motore",
+        "moonlanding_ve": "velocità del gas, circa 2990 m/s",
+        "moonlanding_m0": "massa iniziale",
+        "moonlanding_g": "accelerazione di gravità sulla Luna, 1,625 m/s²",
+        "moonlanding_v0": "velocità di discesa iniziale",
+        "moonlanding_h0": "altezza iniziale",
+        "moonlanding_v1": "velocità dopo la frenata, 1 m/s",
+        "moonlanding_F": "spinta massima",
+        "moonlanding_hz": "ultima altezza di accensione possibile",
+        "moonlanding_t": "durata",
+        "moonlanding_mb": "carburante bruciato",
+        "moonlanding_m1": "massa con il serbatoio vuoto",
+        "moonlanding_v": "velocità al suolo",
+        "moonlanding_hd": "altezza a cui il serbatoio è vuoto",
+        "moonlanding_ts": "tempo a 1 m/s finché il serbatoio è vuoto",
+        "moonlanding_tb": "durata della frenata",
+        "moonlanding_sb": "spazio durante la frenata"
+      },
+      "cases": {
+        "moonlanding": {
+          "seconds": {
+            "title": "16 secondi in più: 26 m/s",
+            "setting": "Il modulo scende da 16 m a 1 m/s, cioè per 16 s.",
+            "reads": "Ciò che fornisce il motore; confrontato con il supplemento nel piano dell’Apollo 11 per 120 invece di 104 secondi.",
+            "why": "Verifica che ogni secondo di volo costi 1,6 m/s. La NASA contava in piedi al secondo interi, perciò è ammesso mezzo punto percentuale."
+          },
+          "margin": {
+            "title": "32 secondi di riserva: 137 kg",
+            "setting": "Il modulo scende da 32 m a 1 m/s, cioè per 32 s.",
+            "reads": "Il carburante bruciato; confrontato con la riserva nel piano dell’Apollo 11, 301 libbre per 32 secondi.",
+            "why": "Verifica insieme massa e velocità del gas su un numero della NASA. Il motore vero al minimo bruciava un po’ più del modello, perciò è ammesso il 10 %."
+          },
+          "rocket": {
+            "title": "100 secondi di discesa: 392 kg",
+            "setting": "Il modulo scende da 100 m a 1 m/s fino al suolo.",
+            "reads": "Il carburante bruciato secondo l’equazione del razzo.",
+            "why": "Verifica che il modulo si alleggerisca per strada e consumi quindi sempre meno."
+          },
+          "fall": {
+            "title": "Senza motore: 22,6 m/s",
+            "setting": "Il modulo parte da 150 m di altezza a 5 m/s. Il motore resta spento.",
+            "reads": "La velocità all’impatto secondo la legge della caduta libera.",
+            "why": "Verifica la caduta libera con la gravità della Luna."
+          },
+          "latest": {
+            "title": "L’ultimo momento: 43,4 m",
+            "setting": "Il modulo parte da 150 m di altezza a 5 m/s, la spinta è di 43,6 kN, il serbatoio pieno.",
+            "reads": "L’altezza di accensione più bassa da cui il modulo arriva ancora al suolo a 1 m/s.",
+            "why": "Verifica la frenata con l’energia, senza il tempo. A mano la massa resta uguale; in realtà cala di poco meno dell’1 % durante la frenata; perciò è ammesso mezzo punto percentuale.",
+            "step": "La spinta compie lavoro lungo l’altezza di accensione, la gravità lungo tutta l’altezza. Insieme cambiano l’energia cinetica: F · h_z = m · g · h₀ + ½ · m · (v₀² − v₁²). Ricavando h_z si ottiene la formula."
+          },
+          "empty": {
+            "title": "Acceso subito: 12,6 m/s",
+            "setting": "Il motore si accende già a 150 m di altezza, nel serbatoio ci sono 400 kg.",
+            "reads": "La velocità all’impatto, dopo che il serbatoio si è svuotato.",
+            "why": "Verifica insieme la frenata, la discesa e la caduta. A mano la massa resta uguale nel secondo di frenata, perciò è ammesso un millesimo.",
+            "step": "I 400 kg valgono 165,8 m/s. Di questi, 4 m/s servono a frenare da 5 a 1 m/s, il resto tiene testa alla gravità: durante la frenata e poi durante la discesa a 1 m/s. Restano così 48,6 m, che il modulo cade liberamente partendo da 1 m/s."
+          }
+        }
+      }
+    }
+  }
+}

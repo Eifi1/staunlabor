@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "editdistance": {
+      "at": {
+        "words": "Type two words. The question is how many letters must at least be changed, dropped or added to get from one to the other.",
+        "table": "A table works it out, box by box. In the second card you make a typing slip, and the same reckoning looks for the nearest word.",
+        "private": "Your words stay on this page: nothing is stored, nothing is sent."
+      },
+      "view_table": "Table of the two words, below it the words letter under letter",
+      "view_guess": "Distance of every word in the list from the one typed",
+      "view_ways": "Boxes and ways, by the length of the words",
+      "chart": {
+        "ways": "possible ways",
+        "boxes": "boxes of the table",
+        "letters": "letters in each of the two words"
+      },
+      "play": {
+        "title": "From word to word",
+        "hint": "Let the table fill, or press a box: you see the three neighbours its number comes from. The last box, bottom right, is the distance.",
+        "pair_a": "HOUSE",
+        "pair_b": "MOUSE",
+        "example": "Example",
+        "own": "Your own words",
+        "from": "From",
+        "to": "To",
+        "words_hint": "The first {{most}} letters count. Capital or small makes no difference. É and E are two different letters.",
+        "keys": "A change costs (for both cards)",
+        "alike": "always 1",
+        "empty_again": "Empty",
+        "step": "Fill one box",
+        "built": "Boxes filled",
+        "caption": "At the end the way back through the table is coloured. Below, the words stand under one another: | same, × changed, − dropped, + added.",
+        "status": {
+          "empty": "Type two words.",
+          "same": "The same word twice: there is nothing to change.",
+          "start": "Only the edge is there: what it costs to drop or add every letter so far.",
+          "box": "Box {{n}} of {{all}}: slanting {{slant}} + {{cost}}, from above {{up}} + 1, from the left {{left}} + 1. The least is {{least}}.",
+          "whole": "Distance {{d}}. Changed: {{change}}, dropped: {{drop}}, added: {{add}}."
+        },
+        "distance_tile": "Distance",
+        "place_tile": "Compared place by place",
+        "place_note": "letters that differ, nothing shifted",
+        "boxes_tile": "Boxes to fill",
+        "ways_tile": "Possible ways",
+        "ways_note": "shortest among them: {{n}}"
+      },
+      "guess": {
+        "title": "Which word was meant?",
+        "hint": "Mistype one of the twelve words. Then choose your keyboard: GOTEL is equally near to two words at first, and then no longer.",
+        "typed": "Typed",
+        "caption": "The shorter the bar, the nearer the word. Coloured: the nearest. Only these twelve words are compared.",
+        "half": "With a keyboard, a change to a key that touches costs only half. That half is our choice; it is not measured.",
+        "status": {
+          "empty": "Type a word.",
+          "known": "{{words}} is in the list as it is.",
+          "one": "{{words}} is nearest, at a distance of {{d}}.",
+          "several": "Equally near are {{words}}, at a distance of {{d}}. The distance alone does not decide here."
+        }
+      },
+      "model": {
+        "intro": "Every box answers a small question: how far is the beginning of one word, up to here, from the beginning of the other? In the last box both words are whole.",
+        "least": "The last two letters are kept or changed (slanting), or one is dropped (from above) or added (from the left). The cheapest counts.",
+        "least_numbers": "An example from KITTEN to SITTING, the box for KITT and SIT: slanting before it stands 2, and T stays T, so 2. From above it is 1 + 1, from the left 3 + 1. The least is 2.",
+        "cost": "What it costs to change one letter into another: nothing if it is the same, a half if the keys touch, else 1.",
+        "half": "Whoever mistypes often hits the key beside it. So such a slip may cost less. That it is exactly a half is what we settled on.",
+        "nearest": "The nearest word is not always the one meant. ADRES is nearer to “acres” than to “address”. Peter Norvig’s simple program takes the commonest among the nearest English words. Of 400 misspellings it put 68 % right.",
+        "swapped": "Swapped neighbours, as in TEH for THE, cost 2 here. Frederick Damerau counted them as a single error in 1964. Of the misspellings he looked at, over 80 % had just one: a wrong, missing or extra letter, or a swapped pair.",
+        "genes": "The same table lines up pieces of genes. In the example with A, C, G and T three letters are missing, as in the commonest change in the gene CFTR that leads to cystic fibrosis. Compared place by place, seven differ; lined up, it is three. Six ways are equally short: which three exactly they were, the table does not say.",
+        "codon_link": "What a missing letter does in a gene:",
+        "hamming_link": "If only changed characters count, the distance is named after Hamming. More on that:"
+      },
+      "computed": {
+        "edge": "First comes the edge: from the empty word every letter must be added, to the empty word every one dropped. Then the table fills row by row, since every box needs only three that are there already.",
+        "edge_reads": "First column and first row: as many steps as letters.",
+        "back": "Which changes they were is shown by the way back: from the last box always to a neighbour the number came from. If there are several, the page takes the slanting one first, then the one above.",
+        "keys": "Which keys touch follows from how the rows lie on a computer keyboard: the second is a quarter of a key to the right, the third three quarters. Letters without a key of their own in our rows always cost 1.",
+        "left_out": "A phone goes by more than this page does: how common a word is and which words stand before it. And with genes one mostly reckons more finely: there one long gap is likelier than several short ones."
+      },
+      "sweet": {
+        "small": "The trick is to break the big question into small ones and to write every answer down. Whoever knows the shortest way to the three neighbours knows it to the next box too, and need not work out anything twice.",
+        "table": "From KITTEN to SITTING there are 19,825 ways; the table needs 42 boxes. For two words of 15 letters each it is some 45 billion ways and 225 boxes.",
+        "caption": "Two words of the same length. Each line up stands for a thousand times more.",
+        "ways": "The ways themselves can be counted so too: one reaches the last box by three neighbours, and their ways add up.",
+        "phone": "That is how a spelling program guesses as well: it looks for words only a few changes away from the one typed. If several are equally near, the neighbouring keys help, and the question which word is commoner."
+      },
+      "symbols": {
+        "Dij": "distance of the first i letters of one word from the first j of the other",
+        "i": "letters of the first word so far",
+        "j": "letters of the second word so far",
+        "w": "cost of changing the last letter; 0 if it is the same",
+        "xy": "the two letters",
+        "touch": "their keys touch on the chosen keyboard",
+        "Di0": "distance of the first i letters from the empty word",
+        "D0j": "distance of the empty word from the first j letters",
+        "W": "number of possible ways for words of these lengths",
+        "mn": "number of letters of the two words"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "editdistance_D": "distance of the two words",
+        "editdistance_nc": "letters changed",
+        "editdistance_nd": "letters dropped",
+        "editdistance_na": "letters added",
+        "editdistance_W": "number of possible ways for words of these lengths",
+        "editdistance_w": "cost of changing the first letter into the second"
+      },
+      "cases": {
+        "editdistance": {
+          "kitten": {
+            "title": "From KITTEN to SITTING: 3",
+            "setting": "KITTEN and SITTING, every change costs 1.",
+            "reads": "K becomes S, E becomes I, and G is added at the end.",
+            "why": "Checks the distance on the best-known example. By hand: 2 changed and 1 added make 3."
+          },
+          "flaw": {
+            "title": "From FLAW to LAWN: 2",
+            "setting": "FLAW and LAWN, every change costs 1.",
+            "reads": "F is dropped in front, N added at the end. Compared place by place, all four letters would differ.",
+            "why": "Checks that dropping and adding together can be cheaper than changing. By hand: 1 + 1 = 2."
+          },
+          "execution": {
+            "title": "From INTENTION to EXECUTION: 5",
+            "setting": "INTENTION and EXECUTION, every change costs 1.",
+            "reads": "The textbook drops an I, changes three letters and adds one. There are other ways with five steps too.",
+            "why": "Checks the distance on a longer pair in which all three kinds occur. By hand: 3 + 1 + 1 = 5."
+          },
+          "gene": {
+            "title": "Three letters missing in the gene: 3",
+            "setting": "Fifteen letters from the gene CFTR, and the same place without CTT.",
+            "reads": "Lined up, three letters are missing and all others fit. The sequence is the NCBI’s reference.",
+            "why": "Checks that the table finds a gap. By hand: 15 − 12 = 3 letters fewer, and none is changed."
+          },
+          "ways": {
+            "title": "Ways from 6 to 7 letters: 19,825",
+            "setting": "KITTEN has six letters, SITTING seven.",
+            "reads": "In so many ways the two words can be written under one another with gaps.",
+            "why": "Checks the number of ways against the table of Delannoy numbers. By hand: 3653 + 7183 + 8989 = 19,825."
+          },
+          "neighbour": {
+            "title": "The key beside it: 0.5",
+            "setting": "GOTEL and HOTEL, keyboard QWERTY.",
+            "reads": "G and H lie side by side, so this change costs only half.",
+            "why": "Checks the cost for neighbouring keys. By hand: one change at half, all the rest fits.",
+            "step": "The sources say that neighbouring keys are mixed up more often and that every change may have a price of its own. The number ½ is not there; it is our choice."
+          }
+        }
+      }
+    }
+  }
+}

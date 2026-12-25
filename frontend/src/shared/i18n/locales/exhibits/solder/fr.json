@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "solder": {
+      "at": {
+        "crucible": "Dans le creuset, 100 grammes de plomb et d’étain fondus, à 350 °C. Ils refroidissent. Le plomb seul commence à se solidifier à 327 °C, l’étain seul à 232 °C.",
+        "halt": "Mélangez-les et cela arrive plus tard : avec 62 % d’étain, dans ce modèle, tout reste liquide jusqu’à 182 °C. Les tables donnent en général 183 °C. Là, le thermomètre s’arrête jusqu’à ce que le dernier reste soit solide.",
+        "computed": "Le creuset est calculé. Les températures découlent des énergies des deux métaux. La vitesse de refroidissement est supposée."
+      },
+      "view_scene": "Un creuset avec cent grammes de liquide et de cristaux, à côté le diagramme de phases du plomb et de l’étain",
+      "view_curve": "La température dans le creuset au fil du temps",
+      "view_ideal": "Où commence la solidification selon la part d’étain : calculé, et par l’estimation la plus simple",
+      "view_melting": "Quatre points de fusion comparés",
+      "scene": {
+        "melt": "Liquide",
+        "lead": "Cristaux de plomb",
+        "tin": "Cristaux d’étain",
+        "fine": "Mélange fin"
+      },
+      "chart": {
+        "melt": "liquide",
+        "paste": "pâte",
+        "solid": "solide",
+        "lead": "plomb seul",
+        "tin": "étain seul"
+      },
+      "curve": {
+        "axis": "minutes depuis la coulée",
+        "halt": "palier : {{n}} min",
+        "caption": "Le refroidissement de 350 à 100 °C. En trait épais : le palier pendant lequel le reste se solidifie. Le point est l’instant dans le creuset."
+      },
+      "ideal_view": {
+        "axis": "étain, % en poids",
+        "computed": "calcul de la page",
+        "estimate": "estimation la plus simple",
+        "caption": "Où le liquide commence à se solidifier. En tirets : l’estimation qui ne connaît que les points et les chaleurs de fusion des métaux."
+      },
+      "melting_view": {
+        "lead": "Plomb",
+        "tin": "Étain",
+        "lead_free": "Étain avec un peu d’argent et de cuivre",
+        "both": "Étain et plomb, 62 % d’étain",
+        "caption": "Où le liquide finit de se solidifier. Plomb, étain et les deux ensemble d’après le modèle ; la soudure sans plomb d’après une mesure de l’institut américain des normes, le NIST."
+      },
+      "play": {
+        "title": "Le creuset refroidit",
+        "hint": "Choisissez la part d’étain et lancez le refroidissement. Quand viennent les cristaux, et où le thermomètre s’arrête-t-il ?",
+        "tin": "Étain dans l’alliage",
+        "tin_hint": "Part du poids ; le reste est du plomb.",
+        "minutes": "Temps depuis la coulée",
+        "minutes_hint": "L’animation la montre 30 fois plus vite.",
+        "caption": "À gauche le creuset, un carré par gramme ; les vrais cristaux ne se placent pas ainsi. À droite le diagramme de phases : en tirets la part d’étain, le gros point la température. Dans la pâte, la barre épaisse va du mélange des cristaux à celui du liquide.",
+        "begins_tile": "Début de solidification",
+        "ends_tile": "Tout solide dès",
+        "melt_tile": "Encore liquide",
+        "halt_tile": "Durée du palier",
+        "melt_tin_tile": "Étain dans le liquide",
+        "crystal_tin_tile": "Étain dans les cristaux",
+        "preset": {
+          "lead": "Plomb",
+          "forty": "40 % d’étain",
+          "lowest": "62,1 % d’étain",
+          "tin": "Étain"
+        },
+        "status": {
+          "melt": "{{t}} °C : tout est liquide. La solidification commence à {{begins}} °C.",
+          "paste_lead": "{{t}} °C : une pâte de {{crystals}} g de cristaux riches en plomb et de {{melt}} g de liquide.",
+          "paste_tin": "{{t}} °C : une pâte de {{crystals}} g de cristaux riches en étain et de {{melt}} g de liquide.",
+          "halt": "{{t}} °C, et le thermomètre ne bouge plus jusqu’à ce que tout soit solide. Encore {{melt}} g de liquide.",
+          "solid": "{{t}} °C : tout est solide. Le dernier reste s’est solidifié à {{ends}} °C."
+        }
+      },
+      "model": {
+        "intro": "Quand le liquide refroidit, une partie seulement se solidifie d’abord. S’il contient beaucoup de plomb, il se forme des cristaux surtout faits de plomb. Le liquide garde l’étain et s’en enrichit ; il faut donc qu’il fasse toujours plus froid pour que d’autres cristaux viennent. S’il contient beaucoup d’étain, il se passe la même chose, les rôles inversés. Cela donne une pâte. À la fin, tout reste a le même mélange, avec 62 % d’étain : l’eutectique. Il se solidifie à 182 °C, à une seule température. Ici, cela vaut de 19 à 96,5 % d’étain ; plus près des métaux purs, tout est solide avant.",
+        "lever": "La règle du levier : tout l’étain est soit dans le liquide, soit dans les cristaux. On en déduit quelle part du poids est encore liquide. Plus l’alliage est proche du mélange du liquide, plus elle est grande.",
+        "lever_numbers": "Avec 40 % d’étain, la solidification commence à 235 °C. Quand la pâte arrive à 182 °C, le liquide contient 62,1 % d’étain et les cristaux 18,9 %. Sur 100 g, 48,8 g sont alors encore liquides.",
+        "halt": "Voici combien dure le palier : en se solidifiant, le reste cède de la chaleur, exactement autant que le creuset en perd vers la pièce. La température ne bouge donc pas.",
+        "halt_numbers": "Dans le modèle, le reste eutectique cède 44,2 J par gramme. Nous supposons que le creuset perd 0,1 W pour chaque degré qu’il a de plus que la pièce. Le thermomètre s’arrête alors 4,7 minutes avec 62,1 % d’étain, et 2,3 seulement avec 40 %. À l’inverse, la longueur du palier dit combien de liquide il restait ; on lit aussi ainsi les courbes de refroidissement mesurées.",
+        "ideal": "L’estimation la plus simple montre pourquoi un ajout abaisse le point de fusion. x est la part des atomes du liquide qui appartiennent au métal qui se solidifie. Si elle est inférieure à 1, T est inférieure au point de fusion.",
+        "ideal_numbers": "Calculées pour le plomb et pour l’étain, les deux lignes se croisent à 35 % d’étain et 80 °C. L’alliage ne descend pas si bas. L’estimation fait se solidifier les deux métaux à l’état pur et les laisse se mélanger dans le liquide sans préférence. Or, d’après les données avec lesquelles cette page calcule, les cristaux de plomb acceptent jusqu’à 19 % d’étain, et dans le liquide les deux se mélangent à contrecœur. L’estimation montre donc pourquoi le point de fusion baisse, pas de combien."
+      },
+      "computed": {
+        "system": "Le diagramme n’est pas recopié mais calculé. Le liquide, les cristaux riches en plomb et ceux riches en étain ont chacun une énergie qui dépend de la température et du mélange. Les nombres viennent de la base de données des soudures de l’institut américain des normes, le NIST.",
+        "balance": "Liquide et cristaux coexistent quand aucun atome ne gagne à changer de côté. Cela doit valoir pour le plomb et pour l’étain.",
+        "gibbs": "L’énergie d’un mélange : celle des deux métaux, le gain dû au désordre, et ce que les deux se coûtent l’un à l’autre.",
+        "solved": "Pour chaque température, la méthode de Newton trouve les deux mélanges qui coexistent. Le point où se rejoignent les lignes des deux côtés, l’ordinateur le cherche en divisant par deux. Il trouve 182,2 °C avec 62,13 % d’étain dans le liquide, 18,91 % et 96,59 % dans les cristaux, les quatre mêmes nombres que le NIST.",
+        "cooling": "Le refroidissement : le creuset perd sa chaleur d’autant plus vite qu’il est plus chaud que la pièce.",
+        "steps": "La chaleur H du liquide et des cristaux découle des mêmes énergies. L’ordinateur descend degré par degré et demande combien de temps il faut au creuset pour perdre la différence. K = 0,1 W/K et une pièce à 25 °C sont supposés : toutes les minutes de cette page en dépendent, pas les températures ni les grammes au palier.",
+        "left_out": "Laissé de côté : un vrai liquide refroidit souvent un peu au-dessous de son point de solidification avant que des cristaux viennent. Ici, les cristaux gardent toujours leur mélange en équilibre avec le liquide ; pour cela, des atomes devraient se déplacer dans le solide, et une coulée n’en laisse pas le temps. En réalité, il reste donc plutôt davantage d’eutectique à la fin. Ce qui change encore dans le métal solide manque aussi."
+      },
+      "sweet": {
+        "trick": "Parce que chacun des deux métaux dilue l’autre. Dans l’étain pur, à 232 °C, autant d’atomes quittent les cristaux qu’il s’en fixe de nouveaux. S’il y a du plomb dans le liquide, moins d’atomes d’étain atteignent les cristaux d’étain, mais il en part tout autant : les cristaux fondent. Ils ne tiennent de nouveau que s’il fait plus froid. Pour les cristaux de plomb, c’est l’étain qui gêne.",
+        "both": "Plus de plomb abaisse donc le point où viennent les cristaux d’étain, et plus d’étain celui des cristaux de plomb. À 62 % d’étain les deux lignes se rejoignent, à 182 °C dans le modèle. Avec ces deux métaux, on ne descend pas plus bas. Et c’est seulement là que l’alliage se solidifie à une seule température, comme un métal pur.",
+        "paste": "Tout autre mélange devient pâte entre les deux : avec 60 % d’étain seulement entre 188 et 182 °C, avec 40 % entre 235 et 182 °C. En électronique, c’est gênant : si le joint bouge pendant qu’il est pâteux, il risque de mal conduire ensuite. Pour assembler des tuyaux, c’était voulu : on pouvait modeler la pâte autour du joint.",
+        "lead_free": "Dans l’UE, le plomb est restreint dans la plupart des nouveaux appareils électroniques grand public depuis juillet 2006. L’étain avec un peu d’argent et de cuivre l’a souvent remplacé. Là aussi, l’ajout abaisse le point de fusion, mais seulement à 217 °C : 15 degrés sous l’étain pur, 35 degrés au-dessus de la soudure au plomb.",
+        "salt": "Le sel fait de même avec la glace :"
+      },
+      "symbols": {
+        "s": "part liquide du poids",
+        "c": "étain dans l’alliage",
+        "cS": "étain dans le liquide",
+        "cK": "étain dans les cristaux",
+        "x": "part des atomes d’un métal ; dans l’énergie G, celle de l’étain",
+        "dH": "chaleur de fusion du métal pur : plomb 4774, étain 7029",
+        "R": "constante des gaz, 8,314",
+        "T": "température",
+        "Tm": "point de fusion du métal pur : plomb 600,6, étain 505,1",
+        "dt": "durée du palier",
+        "m": "poids de l’alliage, 100 g",
+        "h": "chaleur cédée par un gramme du reste en se solidifiant",
+        "K": "chaleur perdue par degré au-dessus de la pièce, supposée 0,1",
+        "TE": "température du palier, 182,2",
+        "TR": "température de la pièce, 25",
+        "mu": "potentiel chimique : énergie par mole de i dans le liquide (S) et les cristaux (K)",
+        "i": "le métal : plomb (Pb) ou étain (Sn)",
+        "G": "énergie de Gibbs par mole du mélange",
+        "Gi": "la même pour les métaux purs sous la même forme",
+        "L": "ce que coûte le mélange, selon la température",
+        "H": "chaleur dans le creuset",
+        "t": "temps depuis la coulée"
+      }
+    },
+    "checks": {
+      "cases": {
+        "solder": {
+          "lowest": {
+            "title": "Le point de fusion le plus bas",
+            "setting": "62,1 % d’étain, l’instant où le thermomètre s’arrête.",
+            "reads": "Wikipédia : 63/37, la soudure eutectique, a le point de fusion le plus bas de tous les alliages étain-plomb, 183 °C.",
+            "why": "Vérifie la température calculée par rapport à l’usuelle. La page trouve 182,2 °C, comme le calcul du NIST ; c’est 0,8 degré de moins."
+          },
+          "crystals": {
+            "title": "L’étain dans les cristaux de plomb",
+            "setting": "40 % d’étain, l’instant où commence le palier.",
+            "reads": "NIST, système Pb-Sn : à 182,2 °C, les cristaux riches en plomb contiennent 18,91 % d’étain.",
+            "why": "Vérifie que la page résout bien les équilibres. Les deux calculent avec la même description des métaux."
+          },
+          "sixty": {
+            "title": "Soudure à 60 % d’étain",
+            "setting": "60 % d’étain, juste après la coulée.",
+            "reads": "Wikipédia : la soudure 60/40 fond à 188 °C.",
+            "why": "Vérifie la ligne où commence la solidification, à côté du point le plus bas. En dessous, la soudure est encore une pâte, jusqu’à 182 °C."
+          },
+          "lever": {
+            "title": "Ce qui est encore liquide au palier",
+            "setting": "40 % d’étain, l’instant où commence le palier.",
+            "reads": "Wikipédia : la règle du levier. NIST : 62,13 % d’étain dans le liquide, 18,91 % dans les cristaux.",
+            "why": "Vérifie à la main les grammes dans le creuset.",
+            "step": "Des cristaux à l’alliage, il y a 40 − 18,91 = 21,09 points de pourcentage, des cristaux au liquide 62,13 − 18,91 = 43,22. La part liquide est 21,09/43,22 ; sur 100 g, cela fait 48,8 g."
+          },
+          "halt": {
+            "title": "Le palier de l’étain pur",
+            "setting": "Étain pur, l’instant où commence le palier.",
+            "reads": "Wikipédia : l’étain fond à 231,93 °C et il lui faut pour cela 7,03 kJ/mol ; un corps perd de la chaleur en proportion de l’écart de température ; au changement de phase, la température reste constante.",
+            "why": "Vérifie le temps au thermomètre, pour les 0,1 W par degré supposés.",
+            "step": "7030 J/mol divisés par 118,71 g/mol font 59,2 J/g, donc 5922 J pour 100 g. Le creuset a 206,93 degrés de plus que la pièce et perd 20,7 W. 5922 J divisés par 20,7 W donnent 286 s."
+          },
+          "ideal": {
+            "title": "Où se croisent les estimations",
+            "setting": "35,3 % d’étain, juste après la coulée. L’estimation est dans la figure sous l’expérience, pas dans le creuset.",
+            "reads": "Wikipédia : la formule de la solution idéale ; étain 505,08 K et 7,03 kJ/mol, plomb 600,61 K et 4,77 kJ/mol.",
+            "why": "Vérifie l’estimation la plus simple avec les chaleurs de fusion d’une autre source. L’alliage lui-même ne reste liquide que jusqu’à 182 °C, pas jusqu’à 80.",
+            "step": "Au croisement, les deux métaux se solidifient à partir du même liquide. Leurs parts d’atomes doivent alors faire 1 en tout. À 353,4 K, elles valent 0,487 pour l’étain et 0,513 pour le plomb ; cela fait 80 °C."
+          }
+        }
+      },
+      "symbols": {
+        "solder_TE": "point de fusion le plus bas",
+        "solder_cK": "étain dans les cristaux",
+        "solder_cS": "étain dans le liquide",
+        "solder_c": "étain dans l’alliage",
+        "solder_dt": "durée du palier",
+        "solder_m": "poids de l’alliage, 100 g",
+        "solder_h": "chaleur cédée par un gramme du reste en se solidifiant",
+        "solder_K": "chaleur perdue par degré au-dessus de la pièce, supposée 0,1",
+        "solder_TR": "température de la pièce, 25",
+        "solder_T": "température",
+        "solder_R": "constante des gaz, 8,314",
+        "solder_TS": "où commence la solidification",
+        "solder_mS": "liquide dans le creuset",
+        "solder_Tm": "point de fusion de l’étain",
+        "solder_xi": "part du métal i dans les atomes du liquide",
+        "solder_dHi": "chaleur de fusion du métal i",
+        "solder_Ti": "point de fusion du métal i"
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "treewind": {
+      "at": {
+        "storm": "A tree stands in a storm. The wind pushes on the crown, and the trunk works as a lever 20 m long that wrenches at the roots. But look closely and the crown does not stay as it was: twigs and needles bend back and lie against one another.",
+        "page": "Here the same tree stands twice in the same wind. On the left the crown stays stiff, on the right it folds. Let the wind rise: how much longer does the tree on the right hold?"
+      },
+      "view_scene": "Two equal trees side by side in a wind from the left: the left one’s crown stays wide, the right one’s narrows; a tree past its limit lies on the ground",
+      "view_chart": "Load against wind: the stiff tree’s curve rises more steeply and crosses the limit at 85 km/h, the yielding tree’s only at 120 km/h",
+      "scene": {
+        "wind": "Wind {{kmh}} km/h",
+        "stiff": "Stiff crown",
+        "gives": "Crown gives way",
+        "stands": "stands, {{percent}}% of its limit",
+        "snapped": "trunk snapped",
+        "uprooted": "uprooted"
+      },
+      "chart": {
+        "axis": "Load at the foot in kN m",
+        "foot": "Wind in km/h",
+        "limit": "what the tree can hold",
+        "stiff": "stiff",
+        "gives": "gives way",
+        "caption": "The pine of the start, 25 m tall and 30 cm thick. Where a curve crosses the dashed line, the tree goes down."
+      },
+      "play": {
+        "title": "Let the storm come",
+        "hint": "The start button lets the wind rise, the slider stops it. Lower the wind and both trees stand again.",
+        "caption": "The two trees are the same, only the crowns differ. The one on the right is drawn narrower by as much as its drag coefficient has fallen. Trunks too thick, lean only hinted at.",
+        "species": "Tree",
+        "pine": "Scots pine",
+        "spruce": "Norway spruce",
+        "roots": "Roots",
+        "shallow": "shallow",
+        "deep": "deep",
+        "wind": "Wind at the crown",
+        "wind_hint": "A steady wind, without gusts. Nothing is measured above 90 km/h: there the crown folds no further in the model.",
+        "height": "Height",
+        "diameter": "Trunk diameter",
+        "diameter_hint": "Taken at breast height, 1.3 m above the ground. Not every mixture grows in a forest: 35 m of height on 15 cm fall here in a light wind.",
+        "stands": "Yielding tree stands up to",
+        "stiff_stands": "Stiff tree stands up to",
+        "load": "Load at the foot, yielding",
+        "stiff_load": "Load at the foot, stiff",
+        "snap": "The trunk holds",
+        "uproot": "The roots hold",
+        "push": "Push on the crown, yielding",
+        "drag": "Drag coefficient, yielding",
+        "area": "Crown area at rest",
+        "stem": "Mass of the stem",
+        "status": {
+          "calm": "No wind: nothing pushes on the crowns.",
+          "same": "Up to 36 km/h no crown folds in this model. Both trees carry the same.",
+          "both_stand": "Both trees stand. The yielding one carries {{percent}}% of the stiff one’s load.",
+          "one_down": "The stiff tree is down, the yielding one stands: it carries only {{percent}}% of the load.",
+          "both_down": "Both are down. The stiff tree stood up to {{stiff}} km/h, the yielding one up to {{gives}} km/h.",
+          "thin": "Both are down: this trunk is so thin that it snaps at {{gives}} km/h, before the crown folds."
+        }
+      },
+      "sweet": {
+        "answer": "Because their crown gives way. It folds up in the wind, offers it less area and lets it past more easily. So the push grows more slowly than on a stiff thing. In this model a pine 25 m tall with a stiff crown would be down at 85 km/h. With a crown that gives way, it stands up to 120 km/h in the model.",
+        "gain": "At 90 km/h the wind pushes on the folded crown as hard as a good 210 kg weigh, on the stiff one as a good 420 kg: half the load. That gives the pine about 40% more wind before it goes down. The spruce folds less. As tall and as thick, it stands up to 85 instead of 68 km/h.",
+        "real": "The yielding tree can fall too. For the storm Klaus, which hit south-western France in 2009, no damage is noted below 72 km/h, and above 151 km/h more than half of the trees broke. These are gusts of one second. The model reckons with a steady wind at the crown instead. Gusts and swaying load a tree further."
+      },
+      "model": {
+        "intro": "The wind pushes on the crown, the trunk hands the push on to the ground. If the tree falls, either the trunk gives way or the roots do.",
+        "push": "The push of the wind on the crown. The area is that of the crown at rest, reckoned as a rhombus. If C stayed the same, twice the wind would bring four times the push.",
+        "folds": "The crown gives way: the stronger the wind, the smaller the drag coefficient. For the pine n = 0.75, for the spruce 0.51. Twice the wind, 86 instead of 43 km/h, so brings the pine only 2.4 times the push.",
+        "measured": "These values come from wind-tunnel tests and hold from 36 to 90 km/h. Below and above, C stays put in the model. For the Norway spruce, the forestry model ForestGALES takes the same values as for the Sitka spruce, another species. Biology calls −n the Vogel exponent. In another test the crowns of young conifers showed the wind 36 to 54% less area at 72 km/h (Rudnicki, Mitchell and Novak, 2004).",
+        "load": "The load at the foot is the push times the height of the crown’s middle. Another 13.6% come on top, because the weight of the leaning tree pulls along.",
+        "limits": "What the tree can hold. The trunk snaps when the stress in its outer skin reaches the strength of the green wood. Lower down it is just so much thicker that the stress is the same everywhere. What the roots hold is known from tests in which trees were pulled over with a winch: it grows with the mass of the stem.",
+        "which": "The strength of the trunk grows with the cube of its thickness, the hold of the roots more slowly. So in the model thin trees snap and thick ones are uprooted. At 25 m of height with shallow roots, the border lies at about 25 cm for the pine and about 28 cm for the spruce."
+      },
+      "computed": {
+        "direct": "No steps in time are needed here: the wind is steady, and the load follows it at once. What we look for is the wind at which the load is just as large as what the tree can hold.",
+        "wind": "The first line is for the stiff tree: its load grows with the square of the wind. The second turns this into the yielding tree’s, whose load grows only as u to the power 2 − n. The third takes its place if more than 90 km/h comes out. Up to 36 km/h the two are equal.",
+        "numbers": "All the numbers for crown, wood and roots come from ForestGALES, the wind-risk model of British forest research. By it the pine of the start has a crown 4.3 m wide and 9.2 m deep, so 20 m² of area, and a stem of 612 kg. Its roots hold 86 kN m, the trunk 111 kN m. So it would be uprooted.",
+        "left_out": "Not reckoned are gusts and swaying, neighbouring trees that give shelter, rot, wet or frozen ground, and snow. That trees in windy places root more firmly is missing too. This page does not say whether a particular tree stands safely."
+      },
+      "symbols": {
+        "F": "push of the wind on the crown",
+        "rho": "density of the air",
+        "C": "drag coefficient of the crown",
+        "A": "area of the crown at rest",
+        "u": "wind at the crown",
+        "c": "coefficient of the species, referred to 1 m/s",
+        "n": "how strongly the crown gives way",
+        "M": "load at the foot of the trunk",
+        "w": "allowance for the weight of the leaning tree, 1.136",
+        "a": "height of the crown’s middle",
+        "MT": "what the trunk holds, at the foot",
+        "k": "what branches and knots leave of the strength",
+        "sigma": "strength of the green wood",
+        "d": "trunk diameter at breast height",
+        "MW": "what the roots hold",
+        "K": "hold of the roots per kilogram of stem",
+        "m": "mass of the stem",
+        "us": "wind up to which the stiff tree stands",
+        "umax": "wind up to which the yielding tree stands",
+        "u0": "wind from which the crown folds, 10 m/s",
+        "u1": "wind up to which it was measured, 25 m/s",
+        "Mmax": "the smaller of the values for trunk and roots",
+        "M0": "load at 10 m/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "treewind": {
+          "vogel": {
+            "title": "Pine in the wind tunnel: exponent −0.72",
+            "setting": "Scots pine, 25 m, 30 cm, wind 65 km/h.",
+            "reads": "By how much more slowly than the square the push grows with the wind.",
+            "why": "Checks the folding of the crown. The value stands in a review of 2019, the page’s number in ForestGALES. Both go back to measurements by Mayhead (1973) and lie 4% apart."
+          },
+          "half": {
+            "title": "At 90 km/h half the load",
+            "setting": "Scots pine, 25 m, 30 cm, wind 90 km/h.",
+            "reads": "The load of the yielding crown divided by that of the stiff one.",
+            "why": "This is the whole gain: folding brings the pine no more than this in the model.",
+            "step": "The two loads differ only in the drag coefficient. It falls as u to the power −0.75, from its value at 10 m/s. At 25 m/s, 2.5 to the power −0.75 = 0.503 is left."
+          },
+          "snap": {
+            "title": "The trunk holds 111 kN m",
+            "setting": "Scots pine, 25 m, 30 cm.",
+            "reads": "The load at the foot at which the trunk snaps.",
+            "why": "Checks wood and thickness. The thickness counts cubed: a mistake there would show at once.",
+            "step": "π/32 · 0.85 · 46 MPa · (0.3 m)³ = 103.6 kN m at breast height. There the lever is 1.3 m shorter than at the ground. Referred to the foot: 103.6 · 20.38/19.08 = 110.7 kN m."
+          },
+          "uproot": {
+            "title": "The roots hold 86 kN m",
+            "setting": "Scots pine, 25 m, 30 cm, shallow roots.",
+            "reads": "The load at the foot at which the roots give way.",
+            "why": "The smaller of the two values decides: this pine is uprooted before its trunk snaps.",
+            "step": "The volume of the stem is 8.6·10⁻⁵ · 30^1.634 · 25^1.080 = 0.720 m³. Times 850 kg/m³ that is 612 kg, times 140.1 N m/kg it is 85.8 kN m."
+          },
+          "stiff": {
+            "title": "Stiff spruce: up to 68 km/h",
+            "setting": "Norway spruce, 25 m, 30 cm, shallow roots, wind 68 km/h.",
+            "reads": "The wind up to which the spruce stands with a stiff crown.",
+            "why": "Checks push, lever and limit together. ForestGALES has the crown's drag for the Sitka spruce and takes the same for the Norway spruce.",
+            "step": "The roots hold 85.8 kN m. At 1 m/s the load is 0.5 · 1.136 · 1.2226 · 0.726 · 24.4 m² · 19.33 m = 238 N m, and it grows with the square. √(85,804/238) = 19.0 m/s, or 68 km/h."
+          },
+          "gives": {
+            "title": "Yielding spruce: up to 85 km/h",
+            "setting": "Norway spruce, 25 m, 30 cm, shallow roots, wind 83 km/h.",
+            "reads": "The wind up to which the spruce stands with a yielding crown.",
+            "why": "The answer of the page, for the tree whose folding works to the last. The folding too (n = 0.51) is the Sitka spruce's.",
+            "step": "From 10 m/s on the load grows as u to the power 1.49 instead of u². So 19.0 m/s become 10 · 1.90 to the power 2/1.49 = 23.7 m/s, or 85 km/h."
+          }
+        }
+      },
+      "symbols": {
+        "treewind_F": "push of the wind on the crown",
+        "treewind_u": "wind at the crown",
+        "treewind_V": "Vogel exponent",
+        "treewind_M": "load at the foot of the trunk",
+        "treewind_Ms": "load at the foot of the stiff tree",
+        "treewind_u0": "wind from which the crown folds, 10 m/s",
+        "treewind_n": "how strongly the crown gives way",
+        "treewind_MT": "what the trunk holds, at the foot",
+        "treewind_k": "what branches and knots leave of the strength",
+        "treewind_sigma": "strength of the green wood",
+        "treewind_d": "trunk diameter at breast height",
+        "treewind_a": "height of the crown’s middle",
+        "treewind_MW": "what the roots hold",
+        "treewind_K": "hold of the roots per kilogram of stem",
+        "treewind_rhoH": "density of the green wood",
+        "treewind_VH": "volume of the stem",
+        "treewind_us": "wind up to which the stiff tree stands",
+        "treewind_w": "allowance for the weight of the leaning tree, 1.136",
+        "treewind_rho": "density of the air",
+        "treewind_C0": "drag coefficient of the stiff crown",
+        "treewind_A": "area of the crown at rest",
+        "treewind_umax": "wind up to which the yielding tree stands"
+      }
+    }
+  }
+}

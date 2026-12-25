@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "coffeespill": {
+      "at": {
+        "corridor": "Porta una tazza piena di caffè lungo il corridoio, con tutta calma. Dopo pochi passi trabocca lo stesso. Che cosa ha sbagliato?",
+        "page": "Qui porta una tazza in un modello, mostrato così lentamente che si vede l’onda. Cambi il passo, la tazza e la mano e veda quando il caffè raggiunge il bordo."
+      },
+      "view_scene": "La tazza in sezione, va avanti e indietro, il caffè è più alto contro una parete",
+      "view_wave": "Altezza del caffè alla parete anteriore nel tempo, con il bordo",
+      "view_pace": "Altezza dell’onda secondo i passi al secondo, con e senza il secondo ritmo della mano, con il bordo",
+      "view_trick": "Tre linee lungo tre passi: il ritmo dei passi, il secondo ritmo, veloce il doppio, e il caffè, che oscilla quasi con questo",
+      "play": {
+        "title": "Porti la tazza",
+        "hint": "Ogni pulsante cambia una sola cosa dell’inizio: una tazza stretta, una ciotola larga, della schiuma o una mano senza secondo ritmo. «Tazza» riporta all’inizio.",
+        "set_mug": "Tazza",
+        "set_narrow": "Tazza stretta",
+        "set_bowl": "Ciotola larga",
+        "set_foam": "Con schiuma",
+        "set_smooth": "Senza secondo ritmo",
+        "caption": "Nel disegno la tazza va avanti e indietro quanto nel modello, misurato con il centimetro in basso a sinistra. Tratteggiato: il caffè a riposo. A destra: quanto manca al bordo.",
+        "pace_label": "{{f}} passi al secondo",
+        "step_label": "Passo {{step}}",
+        "way_label": "Si cammina di qua →",
+        "pace": "Passi al secondo",
+        "pace_hint": "La tacca indica l’andatura in cui il secondo ritmo è proprio quello del caffè.",
+        "across": "Larghezza della tazza",
+        "across_hint": "All’interno, da parete a parete. Qui tutti i recipienti sono alti 9,5 cm.",
+        "depth": "Profondità del caffè",
+        "depth_hint": "Meno caffè cambia appena il ritmo, ma il bordo è più in alto.",
+        "sway": "Spostamento con i passi",
+        "sway_hint": "Quanto la tazza va avanti e indietro a ogni passo. Ipotizzato, non misurato.",
+        "second": "Spostamento nel secondo ritmo",
+        "second_hint": "Quanto si muove in più nel ritmo veloce il doppio. Ipotizzato, non misurato.",
+        "dying": "Rapidità di smorzamento",
+        "dying_hint": "Grande significa che un’onda si calma presto. Le tacche: 0,67 misurato in una tazza di caffè, 2,93 in un recipiente piatto sotto 1 cm di schiuma.",
+        "status": {
+          "spills": "Al passo {{step}}, dopo {{s}} s, il caffè supera il bordo.",
+          "second": "È soprattutto il secondo ritmo della mano: {{beat}} volte al secondo, e il caffè da solo oscilla {{own}} volte.",
+          "steps": "Sono soprattutto i passi stessi: {{beat}} al secondo, e il caffè da solo oscilla {{own}} volte.",
+          "start": "È solo la partenza improvvisa: poi l’onda resterebbe a {{most}} mm, sotto il bordo.",
+          "dry": "In 30 s non trabocca nulla. A regime l’onda è alta {{most}} mm, e il bordo è {{rim}} mm sopra il caffè a riposo.",
+          "late": "In 30 s non trabocca nulla, ma l’onda cresce ancora fino a {{most}} mm, e il bordo è {{rim}} mm sopra il caffè a riposo."
+        },
+        "own": "Ritmo proprio del caffè",
+        "beat": "Secondo ritmo della mano",
+        "swings": "Oscillazioni del caffè per passo",
+        "worst": "Andatura peggiore",
+        "wave_steps": "Onda dei passi",
+        "wave_second": "Onda del secondo ritmo",
+        "most": "Onda a regime",
+        "rim": "Fino al bordo"
+      },
+      "chart": {
+        "axis_front": "Altezza alla parete anteriore, mm",
+        "axis_time": "Tempo, s",
+        "axis_most": "Onda a regime, mm",
+        "axis_pace": "Passi al secondo",
+        "rim": "Bordo",
+        "both": "Mano con entrambi i ritmi",
+        "alone": "Solo con i passi",
+        "caption_wave": "Dal primo passo. Quando il caffè è basso davanti, è alto dietro; per questo la curva ha un bordo sopra e uno sotto.",
+        "caption_pace": "Il punto è Lei. Ciò che sarebbe più alto del disegno corre lungo il suo margine superiore."
+      },
+      "trick": {
+        "steps": "Passi: {{n}} oscillazione per passo",
+        "second": "Secondo ritmo della mano: {{n}} per passo",
+        "coffee": "Il caffè da solo: {{n}} per passo",
+        "step": "Passo {{step}}",
+        "caption": "Tutte e tre disegnate alla stessa altezza: qui conta solo il ritmo."
+      },
+      "sweet": {
+        "trick": "Il trucco sta nel ritmo, non nella forza. Il caffè oscilla da solo nella tazza, quasi due volte per passo. La mano non segue soltanto i passi: trema anche un poco, veloce il doppio. Questo piccolo tremolio spinge il caffè sempre al momento giusto, e l’onda cresce.",
+        "numbers": "Nel modello la tazza va avanti e indietro di 5 mm con i passi, e ne viene un’onda di soli 2,7 mm. Nel secondo ritmo sono appena 0,7 mm, e ne vengono 15 mm. Entrambi gli spostamenti sono ipotizzati. Insieme superano il bordo al quinto passo.",
+        "ways": "Aiuta tutto ciò che manca il ritmo o frena l’onda. Con 1,4 passi al secondo l’onda del modello è alta 4 mm, con 2,0 passi 8 mm. In una tazza stretta sono 3 mm, sotto la schiuma 6 mm. La ciotola larga, invece, è colpita dai passi stessi: lì il caffè oscilla una volta per passo."
+      },
+      "model": {
+        "intro": "Se si spinge una tazza, il caffè sale contro una parete e scende contro l’altra, poi viceversa. Quante volte al secondo lo decide la tazza, non la spinta.",
+        "own": "Più larga è la tazza, più lento oscilla il caffè. La profondità conta solo se il caffè è basso: altrimenti la tangente iperbolica (tanh) è quasi 1.",
+        "own_numbers": "In una tazza larga 8,2 cm si hanno 3,3 oscillazioni al secondo, che il caffè sia profondo 8 cm o 6 cm. Con 5 cm di larghezza sono 4,3; in una ciotola di 25 cm solo 1,7.",
+        "push_intro": "E come si muove la tazza? Nel 2016 J. Han fissò un telefono a una tazza come strumento di misura e camminò con essa. Nella direzione di marcia trovò non solo il ritmo dei passi, ma anche i suoi multipli. Il secondo, veloce il doppio, cadeva sul ritmo del caffè.",
+        "push": "Nel modello lo spostamento della tazza ha perciò due parti: una al ritmo dei passi e una veloce il doppio.",
+        "push_assumed": "Quanti millimetri siano, Han non lo dice. 5 mm e 0,7 mm sono ipotesi di questa pagina; può cambiarle entrambe.",
+        "wave": "Ogni ritmo mantiene una propria onda. Sotto sta quanto è lontano dal ritmo del caffè. Se lo centra, lì resta solo lo smorzamento, e l’onda diventa alta.",
+        "wave_numbers": "Con 1,7 passi al secondo l’onda del secondo ritmo è 21 volte più alta del suo spostamento. I due ritmi insieme arrivano a 17 mm, e al bordo mancano 15 mm.",
+        "out": "A rigore il modello vale solo per onde piccole; una che trabocca è già grande. Tralascia anche che il caffè può girare in tondo, che si cammina in modo irregolare e che la mano inclina la tazza. Il numero del passo è quindi un esempio, non una previsione.",
+        "to_resonance": "Un tavolo che spinge un’asta al ritmo giusto:",
+        "to_footbridge": "Passi che fanno oscillare un ponte:"
+      },
+      "computed": {
+        "equation": "L’altezza a del caffè alla parete oscilla come un peso appeso a una molla. A spingerla è l’accelerazione della tazza.",
+        "solved": "L’equazione è risolta in forma chiusa, partendo dal riposo: alle due onde a regime si aggiunge un’onda libera che si smorza. Poi la pagina cerca, per 30 s, il primo istante in cui l’onda raggiunge il bordo davanti o dietro. Si conta solo la forma più lenta dell’onda; con una spinta lenta porta l’84 % dell’inclinazione.",
+        "sources": "Le formule sono in F. Dodge, che scrisse sullo sciabordio nei serbatoi per il volo spaziale, e in M. Reclari e altri, che fecero ruotare dei recipienti. Lo smorzamento di 0,67 fu misurato da Han in una tazza di caffè, 2,93 in un recipiente piatto sotto 1 cm di schiuma. Con la tazza presa dall’alto, e camminando all’indietro, trovò più deboli i ritmi veloci.",
+        "differs": "Non tutto concorda. Nel 2012 H. Mayer e R. Krechetnikov videro la causa nel ritmo dei passi stessi, Han nel secondo. Per una tazza larga 8,2 cm Han indica 3,95 Hz; la sua formula dà 3,3 Hz, e 3,95 Hz solo a 5,9 cm. Nella vita quotidiana si fanno circa due passi al secondo: allora, nel modello, la più colpita è una tazza larga 5,7 cm."
+      },
+      "symbols": {
+        "omega": "ritmo proprio del caffè, 2π per le oscillazioni al secondo",
+        "g": "gravità, 9,81 m/s²",
+        "k": "numero fisso per recipienti rotondi, 1,841",
+        "R": "metà della larghezza della tazza",
+        "h": "profondità del caffè",
+        "x": "spostamento della tazza nella direzione di marcia",
+        "X1": "spostamento al ritmo dei passi",
+        "X2": "spostamento nel secondo ritmo",
+        "Omega": "ritmo dei passi, 2π per i passi al secondo",
+        "t": "tempo",
+        "f": "passi al secondo",
+        "A": "altezza dell’onda alla parete, a regime",
+        "Gamma": "quanto lo spostamento della tazza spinge l’onda; 1,54 per caffè profondo",
+        "X": "spostamento della tazza in questo ritmo, X₁ o X₂",
+        "Omegan": "questo ritmo, Ω o 2Ω",
+        "gamma": "smorzamento: quanto presto si spegne un’onda",
+        "a": "altezza del caffè alla parete sopra il riposo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "coffeespill": {
+          "mug": {
+            "title": "Caffè nella tazza: 3,34 Hz",
+            "setting": "Una tazza larga 8,2 cm con 8 cm di caffè.",
+            "reads": "Il ritmo proprio del caffè.",
+            "why": "Verifica la formula per recipienti rotondi come la scrivono Reclari e altri."
+          },
+          "bowl": {
+            "title": "Caffè in una ciotola poco piena: 1,69 Hz",
+            "setting": "Una ciotola larga 20 cm con 4 cm di caffè.",
+            "reads": "Il ritmo proprio del caffè.",
+            "why": "Verifica lo stesso ritmo dove conta la profondità, con la formula di Dodge."
+          },
+          "steps": {
+            "title": "Onda dei passi: 2,69 mm",
+            "setting": "La tazza dell’inizio a 1,7 passi al secondo.",
+            "reads": "L’onda a regime dovuta ai soli passi.",
+            "why": "Verifica l’onda lontano dal ritmo proprio.",
+            "step": "Reclari dà l’onda senza smorzamento, per un recipiente mosso in cerchio; per un va e vieni l’altezza alla parete è la stessa. Lo smorzamento si aggiunge come descrive Dodge. A mano, senza: 1,54 · 5 · 114/(440 − 114) = 2,7 mm."
+          },
+          "fits": {
+            "title": "Secondo ritmo centrato: 16,9 mm",
+            "setting": "La tazza dell’inizio a 1,669 passi al secondo: il secondo ritmo è proprio quello del caffè.",
+            "reads": "L’onda a regime del secondo ritmo.",
+            "why": "Verifica il punto più alto, dove solo lo smorzamento limita l’onda.",
+            "step": "Al ritmo proprio la differenza tra i ritmi scompare. A mano: 1,54 · 0,7 · 21/(2 · 0,67) = 16,9 mm."
+          },
+          "moment": {
+            "title": "Un secondo dopo il primo passo: 5,67 mm",
+            "setting": "La tazza dell’inizio, 1 s dopo la partenza.",
+            "reads": "L’altezza del caffè alla parete anteriore.",
+            "why": "Verifica la crescita dal riposo, non solo l’onda a regime.",
+            "step": "Ogni spinta precedente ha avviato un’onda che oscilla libera e si smorza. Tutte sommate, in 4000 parti, danno l’altezza."
+          }
+        }
+      },
+      "symbols": {
+        "coffeespill_omega": "ritmo proprio del caffè, 2π per f₀",
+        "coffeespill_f0": "oscillazioni del caffè al secondo",
+        "coffeespill_g": "gravità, 9,81 m/s²",
+        "coffeespill_k": "numero fisso per recipienti rotondi, 1,841",
+        "coffeespill_R": "metà della larghezza del recipiente",
+        "coffeespill_h": "profondità del caffè",
+        "coffeespill_Gamma": "quanto lo spostamento della tazza spinge l’onda, 1,54",
+        "coffeespill_gamma": "smorzamento, 0,67 al secondo",
+        "coffeespill_A": "altezza dell’onda, a regime",
+        "coffeespill_Omega": "ritmo dei passi, 2π · 1,7 al secondo",
+        "coffeespill_X1": "spostamento al ritmo dei passi, 5 mm",
+        "coffeespill_X2": "spostamento nel secondo ritmo, 0,7 mm",
+        "coffeespill_a": "altezza del caffè alla parete anteriore",
+        "coffeespill_x": "spostamento della tazza",
+        "coffeespill_t": "tempo dal primo passo, 1 s",
+        "coffeespill_s": "istante di una spinta precedente",
+        "coffeespill_omega1": "ritmo dell’onda libera che si smorza"
+      }
+    }
+  }
+}

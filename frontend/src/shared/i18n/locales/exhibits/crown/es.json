@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "crown": {
+      "at": {
+        "story": "Un rey entrega oro para una corona. Esta pesa exactamente lo mismo que el oro entregado. Aun así, se dice que el orfebre le mezcló plata. Arquímedes debe averiguarlo sin dañar la corona. Así lo cuenta el romano Vitruvio.",
+        "you": "Aquí la corona cuelga de una balanza y, al otro lado, un trozo de oro puro del mismo peso. Suba el recipiente con agua hasta que ambos queden sumergidos. Después decida usted qué contiene la corona."
+      },
+      "view_scene": "Una balanza con una corona a la izquierda y un cubo de oro a la derecha; debajo, un recipiente con agua",
+      "view_level": "Cuánto sube el agua en un recipiente, con el oro y con la corona",
+      "view_trick": "Dos líneas según la proporción de plata: el extremo del brazo sube muchos milímetros; el nivel del agua, apenas",
+      "scene": {
+        "crown": "Corona",
+        "gold": "Oro"
+      },
+      "metals": {
+        "silver": "Plata",
+        "copper": "Cobre",
+        "both": "Ambos",
+        "tungsten": "Wolframio"
+      },
+      "level": {
+        "title": "Cuánto sube el agua, ampliado, en mm",
+        "caption": "El método del relato: la corona y el oro se meten uno tras otro en el mismo recipiente. Se compara cuánta agua desplazan."
+      },
+      "trick": {
+        "balance": "Extremo del brazo",
+        "water": "Nivel del agua",
+        "share": "Proporción de plata",
+        "caption": "Cuánto sube cada uno con una corona de 1000 g, a la misma escala. Los puntos marcan un 30 % de plata."
+      },
+      "play": {
+        "title": "Sumerja la corona",
+        "hint": "Suba el recipiente. Luego mezcle wolframio en vez de plata: ¿lo nota todavía la balanza?",
+        "caption": "Arriba se lee lo que pesa cada lado en este momento. El brazo no se dibuja más inclinado que 15°; las cifras sí continúan. La corona no está a escala.",
+        "metal": "¿Qué se ha mezclado?",
+        "in": "Sumergir",
+        "out": "Sacar",
+        "share": "Proporción del peso",
+        "share_hint": "Con 0 %, la corona es de oro puro.",
+        "air": "Aire en la corona",
+        "air_hint": "Burbujas que se quedan pegadas o un hueco. También ocupan sitio.",
+        "mass": "Peso de la corona",
+        "mass_hint": "El trozo de oro pesa siempre lo mismo.",
+        "opening": "Abertura del recipiente",
+        "opening_hint": "Solo para el método del relato, en la imagen de abajo. La corona tiene que caber.",
+        "lighter": "Más ligera bajo el agua en",
+        "end": "El extremo del brazo sube",
+        "level": "Nivel del agua más alto en",
+        "density": "Densidad de la corona",
+        "density_note": "oro puro: {{gold}}",
+        "silver": "Parece",
+        "silver_note": "de plata, si es plata",
+        "silver_more": "más sitio que la plata pura",
+        "least_balance": "El brazo lo muestra desde",
+        "least_level": "El nivel del agua lo muestra desde",
+        "never": "con este metal, nunca",
+        "without_air": "1 mm de diferencia, sin aire",
+        "status": {
+          "dry": "En el aire, el brazo está horizontal: los dos lados pesan {{mass}} g.",
+          "moving": "El recipiente se mueve.",
+          "same": "También bajo el agua el brazo está horizontal: la corona y el trozo ocupan el mismo sitio.",
+          "rises": "La corona sube: su extremo del brazo se eleva {{mm}} mm. Ocupa más sitio que el oro y pesa {{g}} g menos en el agua.",
+          "rises_air": "La corona es de oro puro y aun así sube {{mm}} mm: el aire que lleva también ocupa sitio. Parece plata.",
+          "hidden": "El brazo se mueve menos de 1 mm, apenas se ve. Y, sin embargo, la corona no es solo de oro.",
+          "hidden_air": "El brazo se mueve menos de 1 mm. Tan poco aire no se nota."
+        }
+      },
+      "sweet": {
+        "trick": "Se cuelgan de una balanza la corona y la misma cantidad de oro puro, y se sumergen ambas. El agua empuja hacia arriba lo que hay en ella, y más cuanto más sitio ocupa. A igual peso, la plata ocupa casi el doble que el oro. Por eso sube una corona que contiene plata.",
+        "same": "En el relato, Arquímedes compara cuánta agua se derrama. Se trata de los mismos 13 cm³. En un recipiente con una abertura de 20 cm suben el agua solo 0,41 mm. En la balanza de esta página suben el extremo del brazo 63 mm. No se sabe cómo lo hizo Arquímedes en realidad; ya Galileo creía más probable la balanza.",
+        "limits": "Pero la balanza solo mide el sitio que ocupa, no el metal. Si la corona sube, no es oro puro macizo, o lleva aire pegado: 5 cm³ de aire en 1000 g de oro parecen un 11,5 % de plata. Si el brazo sigue horizontal, aún puede haber wolframio dentro. Es casi tan denso como el oro, y hay falsificadores que lo han escondido en lingotes."
+      },
+      "model": {
+        "intro": "El modelo calcula cuánto sitio ocupa la corona, cuánto más ligera se vuelve en el agua y cuánto se inclina el brazo. La corona es la de un ejemplo de Chris Rorres: 1000 g, de ellos 300 g de plata. No se sabe cuánto pesaba la del relato.",
+        "room": "El sitio que ocupa la corona: el oro, el metal mezclado y el aire pegado a ella.",
+        "mixing": "Se supone que los volúmenes de los dos metales simplemente se suman. Para el oro de joyería con un octavo de plata y otro de cobre resulta 15,44 g/cm³; la asociación del mercado del oro de Londres (LBMA) indica 15,4.",
+        "lift": "En el agua, cada lado se aligera en el peso del agua que desplaza: el principio de Arquímedes. Δ es la diferencia entre la corona y el oro, aquí 13,0 g.",
+        "beam_intro": "El centro de gravedad del brazo está un poco por debajo de su punto de giro. Cuando el brazo se inclina, su propio peso tira de él hacia atrás. Se detiene donde ambos efectos se equilibran.",
+        "beam": "El brazo más ligero sube un ángulo φ y su extremo, una distancia x. Cuanto más cerca está el centro de gravedad del punto de giro, más sensible es la balanza.",
+        "beam_numbers": "La balanza en sí es una suposición: brazos de 25 cm, un astil de 500 g y el centro de gravedad 25 mm por debajo del punto de giro. Los 13,0 g lo inclinan 14,6° y suben su extremo 63 mm. Si se distingue 1 mm, esta balanza delata la plata a partir de un 0,5 %.",
+        "level": "Cuánto más alta queda el agua con la corona que con el oro al meterlos en un recipiente. El volumen adicional se reparte por toda la abertura.",
+        "level_numbers": "Con una abertura de 20 cm son 0,41 mm. Recoger el agua derramada tampoco ayuda mucho: si el agua sobresale solo 1 mm del borde, ya son 31 cm³, más del doble de los 13 cm³ en cuestión. El nivel sube 1 mm más solo cuando más del 72 % de la corona es plata.",
+        "to_diver": "Donde el empuje cambia al hundirse:"
+      },
+      "computed": {
+        "closed": "Aquí nada evoluciona con el tiempo: cada cifra sale de una fórmula. La subida del recipiente es solo un dibujo. Leídas al revés, las fórmulas convierten dos pesadas en la densidad:",
+        "density": "El peso en el aire, dividido por lo que se pierde de él en el agua.",
+        "silver": "Esta sería la proporción de plata si solo se ha mezclado plata y no hay aire pegado.",
+        "left_out": "No está en el modelo: el empuje del aire, algo más de una milésima del del agua; que el agua es un poco más o menos densa según su temperatura; que las aleaciones se contraen o dilatan algo; los hilos; y la oscilación del brazo hasta que se detiene."
+      },
+      "symbols": {
+        "V": "volumen que ocupa la corona",
+        "m": "peso en el aire, como masa",
+        "s": "proporción en peso del metal mezclado",
+        "rhoG": "densidad del oro, 19,3",
+        "rhoM": "densidad del metal mezclado",
+        "VL": "aire en la corona o dentro de ella",
+        "mw": "peso en el agua, como masa",
+        "rhoW": "densidad del agua, 1",
+        "delta": "diferencia bajo el agua",
+        "phi": "inclinación del brazo",
+        "L": "longitud de un brazo",
+        "M": "masa del astil",
+        "h": "distancia del centro de gravedad al punto de giro",
+        "x": "subida del extremo del brazo",
+        "dH": "diferencia de los niveles del agua",
+        "A": "área de la abertura",
+        "rho": "densidad de la corona",
+        "sS": "proporción de plata que aparenta",
+        "rhoS": "densidad de la plata, 10,5"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "crown_delta": "diferencia bajo el agua",
+        "crown_rhoW": "densidad del agua, 1",
+        "crown_V": "volumen que ocupa la corona",
+        "crown_VG": "volumen de la misma cantidad de oro",
+        "crown_dH": "diferencia de los niveles del agua",
+        "crown_A": "área de la abertura",
+        "crown_rho": "densidad de la corona",
+        "crown_m": "peso en el aire, como masa",
+        "crown_mw": "peso en el agua, como masa",
+        "crown_rhoM": "densidad del metal mezclado",
+        "crown_rhoG": "densidad del oro, 19,3",
+        "crown_sS": "proporción de plata que aparenta",
+        "crown_VL": "aire en la corona o dentro de ella",
+        "crown_rhoS": "densidad de la plata, 10,5",
+        "crown_L": "longitud de un brazo",
+        "crown_phi": "inclinación del brazo",
+        "crown_M": "masa del astil",
+        "crown_h": "distancia del centro de gravedad al punto de giro"
+      },
+      "cases": {
+        "crown": {
+          "balance": {
+            "title": "300 g de plata: 13,0 g más ligera",
+            "setting": "Una corona de 1000 g con 300 g de plata, bajo el agua.",
+            "reads": "Cuánto más ligera es la corona en el agua que la misma cantidad de oro.",
+            "why": "Comprueba el ejemplo del que parte la página. La fuente redondea ambos pesos a 0,1 g; por eso se admite un 0,8 %."
+          },
+          "level": {
+            "title": "El nivel del agua: solo 0,41 mm",
+            "setting": "La misma corona en un recipiente con una abertura de 20 cm.",
+            "reads": "Cuánto más alta queda el agua con la corona que con el oro.",
+            "why": "Comprueba por qué el método del relato es tan difícil. La fuente redondea ambas alturas a 0,01 mm; por eso se admite un 2,5 %."
+          },
+          "jewellery": {
+            "title": "Oro de joyería: 15,4 g/cm³",
+            "setting": "Una corona de 1000 g con tres cuartas partes de oro, un octavo de plata y un octavo de cobre.",
+            "reads": "La densidad de la corona a partir de su peso en el aire y en el agua.",
+            "why": "Compara la suposición de que los volúmenes de los metales se suman con una aleación real. El modelo da 15,44; la fuente solo indica un decimal."
+          },
+          "tungsten": {
+            "title": "Una corona de wolframio: 0,13 g",
+            "setting": "1000 g, toda de wolframio, bajo el agua.",
+            "reads": "Cuánto más ligera es en el agua que la misma cantidad de oro.",
+            "why": "Muestra lo que la balanza no puede hacer. El extremo del brazo sube 0,7 mm aunque la corona no tiene nada de oro.",
+            "step": "1000 g divididos por 19,25 y por 19,3 dan 51,95 y 51,81 cm³. La diferencia, pesada en agua, son 0,13 g."
+          },
+          "air": {
+            "title": "Aire en oro puro: como un 11,5 % de plata",
+            "setting": "1000 g de oro puro con 5 cm³ de aire.",
+            "reads": "Cuánta plata ocuparía el mismo sitio.",
+            "why": "Muestra cómo las burbujas hacen sospechosa a una corona honrada.",
+            "step": "1000 g de plata ocupan 95,2 cm³ y 1000 g de oro, 51,8 cm³: 43,4 cm³ de diferencia. 5 cm³ son el 11,5 % de eso."
+          },
+          "tilt": {
+            "title": "El brazo se inclina 14,6°",
+            "setting": "Una corona de 1000 g con 300 g de plata, bajo el agua.",
+            "reads": "La inclinación con la que el brazo se detiene.",
+            "why": "Comprueba la fórmula del brazo igualando paso a paso las dos fuerzas de giro.",
+            "step": "La corona tira de su brazo con 13,0 g menos. En contra gira el peso del astil, cuyo centro de gravedad se ha desplazado a un lado. Ambos se igualan a 14,6°."
+          }
+        }
+      }
+    }
+  }
+}

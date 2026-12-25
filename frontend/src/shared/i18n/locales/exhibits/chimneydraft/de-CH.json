@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "chimneydraft": {
+      "at": {
+        "scene": "Im Haus brennt ein Feuer, darüber steht ein Kamin von acht Metern. Niemand pumpt, nichts dreht sich, und doch strömt unten ständig frische Luft ins Feuer und oben der Rauch hinaus.",
+        "page": "Hier stellen Sie zwei gleich hohe Luftsäulen nebeneinander: links die Luft von draussen, rechts die im Kamin. Die leichtere steigt. Sie wählen Höhe, Weite und Temperaturen und sehen, wie stark es zieht und wie viel Luft durchkommt."
+      },
+      "view_scene": "Links gestrichelt eine Säule der Aussenluft, rechts ein gleich hoher Kamin mit warmer Luft; dazwischen ein Pfeil in die Richtung, in die die Luft drückt",
+      "view_chart": "Zug und Luftmenge über der Höhe des Kamins: Der Zug steigt gerade an, die Luftmenge immer langsamer",
+      "view_heat": "Zug und Luftmenge über der Temperatur im Kamin: Der Zug steigt immer weiter, die Luftmenge hat ein Maximum",
+      "play": {
+        "title": "Lassen Sie den Kamin ziehen",
+        "hint": "«Winter» ist ein Hauskamin mit Feuer, «Sommer» derselbe ohne Feuer an einem heissen Tag. «Turm» hat die Masse des Solarturms von Manzanares in Spanien.",
+        "winter": "Winter",
+        "summer": "Sommer",
+        "tower": "Turm",
+        "wall": "Wand des Kamins",
+        "soot": "Verrusst",
+        "sheet": "Glattes Blech",
+        "caption": "Mehr Punkte heissen dichtere Luft. Höhe und Weite sind nicht im gleichen Massstab gezeichnet, und schnelle Luft fliesst im Bild langsamer als wirklich. Die Säule links steht nur zum Vergleich da.",
+        "height": "Höhe",
+        "height_hint": "Vom Feuer bis zur Mündung. Die Marken: Hauskamin 8 m, Solarturm 194.6 m.",
+        "width": "Weite",
+        "width_hint": "Innen gemessen, rund. Die Marken: 20 cm und 10.16 m.",
+        "inside": "Temperatur innen",
+        "inside_hint": "Der Mittelwert über die ganze Höhe. Die Marken: 20 °C ohne Feuer, 150 °C mit Feuer.",
+        "outside": "Temperatur aussen",
+        "outside_hint": "Die Marken: 5 °C und 30 °C.",
+        "losses": "Widerstand im Weg",
+        "losses_hint": "Alles ausser der Wand. 1 heisst: ganz freier Weg, nur der Schwung der ausströmenden Luft geht verloren. 13 gilt mit einem Kohlenfeuer auf dem Rost.",
+        "status": {
+          "still": "Innen und aussen gleich warm: Beide Säulen sind gleich schwer, und nichts zieht.",
+          "up": "Es zieht: Die Aussenluft drückt unten mit {{pa}} Pa mehr. Die Luft steigt mit {{v}} m/s, {{kg}} kg pro Minute.",
+          "down": "Es zieht verkehrt: Innen ist es kälter, die Säule im Kamin ist schwerer. Die Luft sinkt mit {{v}} m/s, {{kg}} kg pro Minute.",
+          "best": "Am meisten ginge bei {{best}} °C durch; jetzt sind es {{share}} % davon."
+        },
+        "pull": "Zug",
+        "speed": "Tempo der Luft",
+        "flow": "Luft durch den Kamin",
+        "best": "Beste Temperatur innen",
+        "limit": "Höchstens, bei beliebiger Höhe",
+        "wall_share": "Widerstand der Wand",
+        "weight": "{{kg}} kg pro m²",
+        "outside_label": "Aussen {{c}} °C",
+        "inside_label": "Innen {{c}} °C"
+      },
+      "chart": {
+        "pull": "Zug",
+        "flow": "Luft durch den Kamin",
+        "axis_share": "in % des höchsten Werts",
+        "axis_height": "Höhe des Kamins, m",
+        "caption": "Ihr Kamin in jeder Höhe, 100 % bei 200 m; die Punkte sind Ihre Höhe. Doppelt so hoch zieht doppelt so stark, lässt aber weniger als doppelt so viel Luft durch."
+      },
+      "heat": {
+        "pull": "Zug",
+        "flow": "Luft durch den Kamin",
+        "axis_share": "in % des höchsten Werts",
+        "axis_heat": "Temperatur innen, °C",
+        "caption": "Für den Kamin, den Sie oben eingestellt haben. Gepunktet die beste Temperatur: Darüber zieht es zwar stärker, aber es kommt weniger Luft durch. Unter null sinkt die Luft."
+      },
+      "sweet": {
+        "trick": "Der Trick: Oben saugt nichts. Die kalte Luft draussen drückt unten hinein, weil ihre Säule mehr wiegt. Acht Meter Luft von 5 °C wiegen 10.2 kg auf jedem Quadratmeter, acht Meter von 150 °C nur 6.7 kg.",
+        "numbers": "Auf die Öffnung dieses Kamins gerechnet sind das 109 Gramm Unterschied. Das genügt, um jede Minute 3.7 kg Luft durchs Feuer zu schieben. Jeder Meter Höhe bringt gleich viel dazu: Darum zieht ein hoher Kamin stärker.",
+        "heat": "Heisser ist aber nicht immer besser. Heisse Luft steigt schneller, doch sie ist auch dünner. Bei 5 °C draussen kommt am meisten Luft durch, wenn es im Kamin 283 °C hat. Bei 800 °C sind es nur noch 88 % davon."
+      },
+      "model": {
+        "intro": "Zwei gleich hohe Luftsäulen stehen auf demselben Boden, eine draussen, eine im Kamin. Warme Luft ist dünner, also wiegt ihre Säule weniger. Unten, wo beide zusammenkommen, drückt die schwerere stärker.",
+        "pull": "Der Zug ist der Unterschied der beiden Gewichte auf einem Quadratmeter. Er wächst gleichmässig mit der Höhe.",
+        "pull_numbers": "Beim Hauskamin sind es 34 Pa, das Gewicht von 3.5 kg auf einem Quadratmeter. Mit 16 m Höhe wären es 68 Pa.",
+        "way_intro": "Damit die Luft fliesst, muss der Zug überwinden, was im Weg steht: das Feuer, die Wand des Kamins und die Trägheit der Luft selbst.",
+        "way": "Doppelt so schnell braucht viermal so viel Zug. ζ fasst zusammen, was am Feuer und beim Ausströmen verloren geht. Der zweite Teil ist die Reibung an der Wand: Er wächst mit der Höhe und ist in weiten Kaminen klein.",
+        "way_numbers": "Beim Hauskamin macht die Wand 13 % des Widerstands aus. Doppelt so weit, 40 cm, lässt er viermal so viel Luft durch: 15.2 kg pro Minute.",
+        "speed": "Beide Gleichungen zusammen geben das Tempo. In einem sehr hohen Kamin bremst nur noch die Wand, und die ist genauso lang wie der Kamin hoch. Darum fällt die Höhe heraus, und es bleibt ein Höchsttempo.",
+        "speed_numbers": "Der Hauskamin kommt auf 2.3 m/s. Mit 16 m zöge er doppelt so stark, aber es käme nur ein Drittel mehr Luft durch. Achtmal so hoch, mit 64 m, wäre es gut doppelt so viel. Über 6.5 m/s käme er in diesem Modell nie hinaus.",
+        "best_intro": "Für das Feuer zählt nicht das Tempo, sondern wie viele Kilogramm Luft ankommen.",
+        "best": "Die Masse ist Dichte mal Tempo mal Fläche. Sie ist am grössten, wenn die Luft innen halb so dicht ist wie aussen. Bei reiner Luft heisst das: doppelt so warm, in Kelvin gezählt.",
+        "best_numbers": "Bei 5 °C draussen sind das 283 °C. Das Maximum ist flach: Schon bei 150 °C kommen 95 % davon durch, der Rest wäre verheizt. Der Ingenieur William Rankine rechnete im 19. Jahrhundert mit Rauchgas, das etwas schwerer ist als Luft, und kam bei 10 °C draussen auf 318 °C. Seine Regel: heiss genug, dass Blei beinahe schmilzt.",
+        "summer": "Ist es draussen wärmer als im Kamin, kehrt sich alles um. An einem Sommertag mit 30 °C ist die Luft im 20 °C kühlen Kamin die schwerere. Es zieht mit 3.1 Pa nach unten, die Luft sinkt mit 0.59 m/s.",
+        "tower": "Wer hoch genug baut, dem genügt wenig Wärme. In Manzanares in Spanien wärmte die Sonne unter einem grossen Dach Luft um bis zu 17 °C. Ein Turm von 194.6 m zog sie mit bis zu 12 m/s durch eine Turbine. Das Modell gibt 12.7 m/s, wenn sonst nichts im Weg steht.",
+        "to_balloon": "Dieselbe leichte Luft trägt auch einen Korb mit Menschen:",
+        "to_rijke": "Und hier bringt der eigene Zug ein Rohr zum Klingen:"
+      },
+      "computed": {
+        "order": "Die Seite rechnet der Reihe nach: aus den Temperaturen die Dichten, daraus den Zug, dann das Tempo und die Luftmenge. Alles sind geschlossene Formeln, nichts wird schrittweise gerechnet.",
+        "density": "Die Dichte trockener Luft auf Meereshöhe, innen wie aussen. Doppelte Temperatur in Kelvin gibt halbe Dichte.",
+        "assumed": "Die Zahlen für den Widerstand stammen von Messungen Péclets an Kohlenfeuern, wie Rankine sie wiedergibt: 13 für Rost und Ausströmen, λ = 0.048 für verrusste Wände. Für glattes Blech gilt λ = 0.019. Ein Holzfeuer oder ein Ofen mit Klappe hat andere Werte, darum der Regler. Höhe, Weite und 150 °C des Hauskamins sind angenommen.",
+        "left_out": "Nicht im Modell: Rauch kühlt auf dem Weg nach oben ab. Ein sehr hoher Kamin über einem kleinen Feuer zieht darum schlechter als hier. Auch der Wind über der Mündung fehlt, ebenso der verbrannte Brennstoff im Rauch und ein Haus, das so dicht ist, dass kaum Luft nachkommt."
+      },
+      "symbols": {
+        "dp": "Zug: der Unterschied der beiden Drücke unten",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "H": "Höhe des Kamins",
+        "rhoo": "Dichte der Luft aussen",
+        "rhoi": "Dichte der Luft innen",
+        "v": "Tempo der Luft im Kamin",
+        "zeta": "Widerstand von Feuer und Ausströmen",
+        "lambda": "Reibung der Wand: verrusst 0.048, glattes Blech 0.019",
+        "D": "Weite des Kamins innen",
+        "Ti": "Temperatur innen, vom absoluten Nullpunkt gezählt",
+        "To": "Temperatur aussen, vom absoluten Nullpunkt gezählt",
+        "p": "Luftdruck auf Meereshöhe, 101 325 Pa",
+        "vmax": "Tempo, das keine Höhe übertrifft",
+        "m": "Masse der Luft pro Sekunde",
+        "A": "Fläche der Öffnung",
+        "rho": "Dichte der Luft",
+        "M": "Masse eines Mols Luft, 0.02896 kg/mol",
+        "R": "Gaskonstante, 8.314 J/(mol·K)",
+        "T": "Temperatur, vom absoluten Nullpunkt gezählt"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "chimneydraft_dp": "Zug: der Unterschied der beiden Drücke unten",
+        "chimneydraft_g": "Fallbeschleunigung, 9.81 m/s²",
+        "chimneydraft_H": "Höhe des Kamins",
+        "chimneydraft_rhoo": "Dichte der Luft aussen",
+        "chimneydraft_rhoi": "Dichte der Luft innen",
+        "chimneydraft_v": "Tempo der Luft im Kamin",
+        "chimneydraft_zeta": "Widerstand von Feuer und Ausströmen",
+        "chimneydraft_lambda": "Reibung der Wand: verrusst 0.048, glattes Blech 0.019",
+        "chimneydraft_D": "Weite des Kamins innen",
+        "chimneydraft_Ti": "Temperatur innen, vom absoluten Nullpunkt gezählt",
+        "chimneydraft_To": "Temperatur aussen, vom absoluten Nullpunkt gezählt",
+        "chimneydraft_p": "Luftdruck auf Meereshöhe, 101 325 Pa",
+        "chimneydraft_C": "Fallbeschleunigung mal Molmasse der Luft durch Gaskonstante, 0.0342 K/m"
+      },
+      "cases": {
+        "chimneydraft": {
+          "inches": {
+            "title": "Ein Fabrikkamin von 100 Fuss: 0.67 Zoll Wasser",
+            "setting": "30.48 m hoch, innen 260 °C, aussen 15.6 °C. Die Weite von 1.5 m spielt für den Zug keine Rolle.",
+            "reads": "Den Zug.",
+            "why": "Prüft den Zug gegen das Rechenbeispiel im Handbuch eines Kesselbauers. Sein Ergebnis sind umgerechnet 166.9 Pa, auf zwei Stellen gerundet; die Seite gibt 167.6 Pa."
+          },
+          "peclet": {
+            "title": "Hauskamin nach Péclet: 2.34 m/s",
+            "setting": "8 m hoch, 20 cm weit, verrusst, innen 150 °C, aussen 5 °C, ein Kohlenfeuer auf dem Rost.",
+            "reads": "Das Tempo der Luft.",
+            "why": "Prüft das Tempo gegen Péclets Formel mit seinen eigenen Zahlen, so wie Rankine sie druckt. Dort sind es Fuss und ein Viertel der Weite, hier Meter und die ganze Weite."
+          },
+          "tower": {
+            "title": "Solarturm Manzanares: 12 m/s gemessen",
+            "setting": "194.6 m hoch, 10.16 m weit, glattes Blech, innen 17 °C wärmer als aussen, sonst nichts im Weg.",
+            "reads": "Das Tempo der Luft.",
+            "why": "Prüft das Tempo gegen eine Messung. Die Quelle nennt «bis zu» 17 °C und «bis zu» 12 m/s, nicht unbedingt zur selben Zeit. Die Seite gibt 12.7 m/s; Dach und Turbine, die auch bremsen, kennt sie nicht. Dass beides so nahe liegt, ist auch Glück."
+          },
+          "summer": {
+            "title": "Sommer ohne Feuer: 3.1 Pa abwärts",
+            "setting": "Der Hauskamin, innen 20 °C, aussen 30 °C.",
+            "reads": "Den Zug, mit seinem Vorzeichen.",
+            "why": "Prüft, dass der Zug sich umkehrt. Die Quelle rundet ihre Konstante auf 0.0342 K/m, daher die kleine Abweichung."
+          },
+          "best": {
+            "title": "Beste Temperatur bei 10 °C draussen: 293 °C",
+            "setting": "Der Hauskamin bei 10 °C draussen, innen gleich auf 293 °C gestellt.",
+            "reads": "Die beste Temperatur innen.",
+            "why": "Prüft, wo am meisten Luft durchkommt. Rankine nennt für Rauchgas 318 °C, weil es bei ihm vier Hundertstel schwerer ist als Luft.",
+            "step": "Bei Rankine ist das Gas dann halb so dicht wie die Aussenluft. Luft wird halb so dicht, wenn ihre Temperatur in Kelvin sich verdoppelt: 2 · 283.15 K = 566.3 K, also 293 °C."
+          },
+          "duct": {
+            "title": "Lüftungsrohr im Winter: 3.19 m/s",
+            "setting": "8 m hoch, 20 cm weit, glattes Blech, innen 20 °C, aussen −10 °C, sonst nichts im Weg.",
+            "reads": "Das Tempo der Luft.",
+            "why": "Prüft das Tempo ohne Feuer, nur mit Zimmerwärme. Die Quelle rechnet ein Rohr von nur 3.5 m im selben Haus und kommt auf 3.7 m/s.",
+            "step": "Die Formel der Quelle, das Rohr so lang wie die Säule hoch ist: √(2 · 9.81 · 0.114 · 8 / (0.019 · 8 / 0.2 + 1)) = 3.19 m/s."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "geostation": {
+      "at": {
+        "roofs": "On the roofs of a street the satellite dishes mostly point the same way, in Switzerland to the south and slanting upwards. They are screwed tight. Yet the satellite they listen to flies round the Earth at 3.07 km/s.",
+        "turn": "The Earth turns as well, and the house turns with it. If the satellite needs as long for a lap above the equator as the Earth for a turn, it stands still as seen from the roof.",
+        "you": "Here you send the satellite higher or lower and tilt its orbit. The dish is aimed at it at the start and then stays as it is. How long does it hear it?"
+      },
+      "view_orbit": "On the left the Earth seen from the north, with the house, the satellite's orbit and the dish's direction. On the right the sky over the house as a disc, with the satellite and the dish's aim",
+      "view_chart": "Curve of the time for a lap over the height. It always rises and meets the turn of the Earth only once, at 35,786 km",
+      "view": {
+        "space": "Earth from the north, to scale",
+        "sky": "Sky over the house",
+        "north": "N",
+        "south": "S",
+        "east": "E",
+        "west": "W",
+        "clock": "after {{hours}} h",
+        "heard": "Signal: yes",
+        "unheard": "Signal: no"
+      },
+      "chart": {
+        "turn": "one turn of the Earth",
+        "axis_lap": "Time for a lap, h",
+        "axis_height": "Height, km",
+        "caption": "Both axes are logarithmic: equal steps mean equal multiples."
+      },
+      "play": {
+        "title": "Send the satellite into its orbit",
+        "hint": "Drag the slider for the height and watch where the satellite wanders. Can you find a second height at which it stands still?",
+        "caption": "On the left the Earth turns, and the line from the house shows where the dish points. On the right the sky: the middle is straight above the house, the rim the horizon, the directions are as on a map. Dashed: the ring of all satellites that stand still. The ring round the aim is drawn larger than the dish's beam. Low satellites are shown in slow motion.",
+        "height": "Height above the ground",
+        "height_hint": "Marked are 550 km, the height of the first Starlink satellites, and the height at which a lap takes as long as one turn of the Earth.",
+        "tilt": "Tilt of the orbit against the equator",
+        "tilt_hint": "At 0° the satellite always flies above the equator, at 90° over the poles. At the start it stands where its orbit comes closest to the latitude of the house.",
+        "lat": "Latitude of the house",
+        "lat_hint": "North is positive, south negative. Marked are the equator and 47.4°, a house in Zurich.",
+        "east": "Satellite east of the house",
+        "east_hint": "This many degrees of longitude further east the satellite stands at the start, negative in the west. From Zurich to the Astra satellites at 19.2° East it is 10.7°.",
+        "eastward": "to the east",
+        "westward": "to the west",
+        "compass": "90° is east, 180° south",
+        "presets": {
+          "tv": "TV satellite",
+          "low": "1000 km too low",
+          "tilted": "Orbit tilted by 10°",
+          "swarm": "Swarm at 550 km"
+        },
+        "tiles": {
+          "lap": "One lap",
+          "drift": "Shift over the ground per day, on average",
+          "up": "Above the horizon at the start",
+          "round": "Compass direction at the start",
+          "distance": "Way from the house to the satellite",
+          "delay": "Signal up and back",
+          "share": "Part of the Earth that sees it",
+          "edge": "Visible this far from the point beneath it",
+          "speed": "Speed on the orbit"
+        },
+        "status": {
+          "still": "It stands still, {{up}}° above the horizon in the direction {{round}}°. The dish needs no motor.",
+          "still_overhead": "It stands still, almost straight above the house. The dish needs no motor.",
+          "stays": "After one turn of the Earth it is still in the dish's beam. But it does not stand still.",
+          "leaves": "After {{time}} the dish no longer hears it. It would have to follow.",
+          "below": "At the start it stands below the horizon. The dish has nothing to aim at."
+        }
+      },
+      "model": {
+        "intro": "Two motions run side by side: the satellite circles the Earth, and the Earth turns on its axis.",
+        "lap": "Kepler's third law: the larger the circle, the longer a lap takes. The way is longer, and further out the satellite also flies more slowly.",
+        "lap_numbers": "At a height of 550 km a lap takes 96 minutes; at 20,200 km, where the GPS satellites fly, 12.0 hours.",
+        "height": "Solved for the height: to each lap time belongs exactly one height. Here it is the time for one turn of the Earth.",
+        "height_numbers": "That gives 35,786 km. One turn against the stars takes 23 hours 56 minutes. Until the Sun stands in the same place again, four minutes more go by on average, because the Earth meanwhile moves on along its orbit round the Sun.",
+        "drift": "The satellite covers a different angle per second from the ground beneath it. The difference is its wandering: positive to the east, negative to the west.",
+        "drift_numbers": "100 km too high, and it slips 1.3° to the west every day. 1000 km too low, and it runs 13.2° to the east. In this model a fixed dish in Zurich then hears it for only 2.4 hours.",
+        "tilt": "The plane has to be right as well. Every circular orbit has the centre of the Earth in its middle, so no satellite can circle above Zurich alone. If the orbit is tilted against the equator, the satellite swings to the north and south once a day and draws a narrow figure of eight over the ground. With a tilt of 10° it stands 45° above the horizon in Zurich at one time and 24° at another.",
+        "look": "Where the dish must point, for a satellite above the equator. The angle γ lies at the centre of the Earth between the house and the satellite. In the northern hemisphere α counts from south towards east.",
+        "look_numbers": "In Zurich that is 34.5° above the horizon and 14° east of south. Further north the same satellite stands lower: at 60° latitude, when it is due south, it is only 21.9°. Beyond 81.3° latitude none of these satellites rises.",
+        "delay": "The radio signal runs up and back down at the speed of light.",
+        "delay_numbers": "From Zurich up and back to Zurich it takes 255 milliseconds, a quarter of a second. If someone asks via the satellite and the answer comes the same way, half a second goes by. What the electronics need comes on top.",
+        "swarm": "At a height of 550 km it is only 4.5 milliseconds for a satellite almost above the house. But it sees 4.0 % of the Earth instead of 42 %, and in the example of the swarm it is above the horizon for only 13 minutes. So it takes many satellites, and the antenna on the ground has to follow them.",
+        "real": "A real satellite does not stay in place by itself. The Moon, the Sun and the flattening of the Earth tilt its orbit, according to Wikipedia by about 0.85° a year at first. Small thrusters hold it in place as long as the propellant lasts.",
+        "orbit": "Why a satellite does not fall down at all is shown by",
+        "gps": "What can be done with satellites that do not stand still is shown by"
+      },
+      "computed": {
+        "system": "In this model the satellite and the Earth turn evenly. So the satellite's place can be worked out directly for any moment, without going step by step.",
+        "place": "First the angle on the orbit, then the latitude and longitude of the point beneath the satellite. From the longitude goes off how far the Earth has turned in the meantime.",
+        "dish": "The places of satellite and house give the direction. The dish hears the satellite as long as it stands no more than 1.46° beside its aim. That is half the beam of a dish of 60 cm at 12 GHz, both assumed. In reality reception fades gradually towards the edge.",
+        "left_out": "Left out are the Moon and the Sun, the flattening of the Earth, orbits that are not circles, the atmosphere and everything that stands in the way at the horizon. The Earth is a ball. For a satellite due south this changes the angle above the horizon by 0.033° at most."
+      },
+      "sweet": {
+        "trick": "With every kilometre of height a lap takes longer. So it meets the turn of the Earth exactly once, at 35,786 km. Lower down the satellite overtakes the Earth, higher up it falls behind.",
+        "ring": "And it can stand still only above the equator. So all satellites that stand still sit on a single ring. From the northern hemisphere it lies in the southern half of the sky, from the southern hemisphere in the northern half. Those in a street who listen to the same satellite aim their dishes alike: it is so far away that a few houses make no difference."
+      },
+      "symbols": {
+        "T": "time for one lap",
+        "r": "distance of the satellite from the centre of the Earth",
+        "mu": "pull of the Earth (gravitational constant times the Earth's mass), 398,600.4418 km³/s²",
+        "R": "radius of the Earth at the equator, 6378.137 km",
+        "h": "height above the ground",
+        "TE": "time for one turn of the Earth against the stars, 86,164.09 s",
+        "delta": "wandering over the ground, positive to the east",
+        "phi": "latitude of the house",
+        "dlambda": "how many degrees of longitude the satellite stands east of the house",
+        "gamma": "angle at the centre of the Earth between house and satellite",
+        "epsilon": "angle of the dish above the horizon",
+        "alpha": "direction of the dish, in the northern hemisphere counted from south towards east",
+        "tau": "time for the way up and back",
+        "d": "way from the house to the satellite",
+        "c": "speed of light, 299,792.458 km/s",
+        "u": "angle on the orbit, counted from the equator",
+        "u0": "this angle at the start",
+        "t": "time since the start",
+        "i": "tilt of the orbit against the equator",
+        "beta": "latitude of the point beneath the satellite",
+        "lambda": "longitude of this point, counted from the house",
+        "lambda0": "longitude at which the orbit crosses the equator northwards at the start"
+      }
+    },
+    "checks": {
+      "cases": {
+        "geostation": {
+          "height": {
+            "title": "The height of standing still: 35,786 km",
+            "setting": "The page's satellite: a lap takes as long as one turn of the Earth.",
+            "reads": "Kepler's third law, solved for the height.",
+            "why": "Checks the number the page is about. The source rounds to the kilometre, the page works out 35,786.03 km."
+          },
+          "elevation": {
+            "title": "House at 45° north: 38.2° above the horizon",
+            "setting": "The house at 45° latitude, the satellite due south.",
+            "reads": "The angle above the horizon from the triangle of the Earth's centre, the house and the satellite.",
+            "why": "Checks how steeply the dish must stand. The table uses rounder numbers for the Earth and the orbit (6371 and 42,200 km), which makes 0.02°."
+          },
+          "azimuth": {
+            "title": "Satellite 30° further east: direction 140.8°",
+            "setting": "The house at 45° latitude, the satellite 30° east of it.",
+            "reads": "The compass direction in which the dish points. It depends neither on the size of the Earth nor on the height of the satellite.",
+            "why": "Checks that the page keeps east and west apart and meets the direction to all four decimals of the table."
+          },
+          "delay": {
+            "title": "Up and back: about 240 ms",
+            "setting": "The house on the equator, the satellite straight above it.",
+            "reads": "Twice the height, divided by the speed of light.",
+            "why": "Checks the time the signal takes. The source gives about 240 ms, the page works out 238.7 ms."
+          },
+          "edge": {
+            "title": "Beyond 81.3° it no longer rises",
+            "setting": "A house at 81° latitude. The satellite stands just above the horizon.",
+            "reads": "Where the line of sight to the satellite just grazes the globe.",
+            "why": "Checks how far away one still sees a satellite that stands still. Again the source uses rounder numbers, which makes 0.03°."
+          },
+          "slip": {
+            "title": "100 km too high: 1.28° a day to the west",
+            "setting": "The page's satellite, but 100 km higher.",
+            "reads": "The angle the satellite covers in 24 hours, less the angle the Earth covers.",
+            "why": "Checks that only one height really fits. Even a small error makes the satellite wander.",
+            "step": "None of the sources gives this wandering. It follows from Kepler's third law: at r = 42,264.17 km a lap takes 86,470.80 s, 306.7 s longer than one turn of the Earth. In 24 hours the satellite so falls behind by 360° · 86,400 · (1/86,470.80 − 1/86,164.09) = −1.28°."
+          }
+        }
+      },
+      "symbols": {
+        "geostation_T": "time for one lap",
+        "geostation_r": "distance of the satellite from the centre of the Earth",
+        "geostation_mu": "pull of the Earth (gravitational constant times the Earth's mass), 398,600.4418 km³/s²",
+        "geostation_R": "radius of the Earth at the equator, 6378.137 km",
+        "geostation_h": "height above the ground",
+        "geostation_TE": "time for one turn of the Earth against the stars, 86,164.09 s",
+        "geostation_delta": "wandering over the ground, positive to the east",
+        "geostation_phi": "latitude of the house",
+        "geostation_dlambda": "how many degrees of longitude the satellite stands east of the house",
+        "geostation_epsilon": "angle of the dish above the horizon",
+        "geostation_tau": "time for the way up and back",
+        "geostation_c": "speed of light, 299,792.458 km/s",
+        "geostation_A": "compass direction of the dish, counted from north through east",
+        "geostation_phimax": "highest latitude at which a satellite due south still stands on the horizon"
+      }
+    }
+  }
+}

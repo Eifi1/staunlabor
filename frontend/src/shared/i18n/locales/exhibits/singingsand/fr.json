@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "singingsand": {
+      "at": {
+        "slope": "Dans certains déserts, du sable sec glisse sur la face raide d’une dune, et toute la pente bourdonne, grave et forte comme un orgue, parfois pendant des minutes. Ce n’est pas le vent : cela sonne tant que le sable glisse.",
+        "page": "Ici glisse une telle avalanche, très ralentie, et une loupe montre six couches de ses grains. Prenez des grains plus gros, une avalanche plus mince ou un sable inégal : quand la pente chante-t-elle, et sur quel ton ?"
+      },
+      "view_scene": "À gauche, une dune dont le sable glisse sur la face raide et qui émet des ondes sonores quand elle chante ; à droite, sous la loupe, six couches de grains glissant l’une sur l’autre ; en bas, la hauteur de la surface au cours du temps",
+      "view_chart": "Son mesuré selon le son calculé : d’après la taille des grains, six dunes sont proches de la diagonale ; d’après la couche sèche, douze mesures se dispersent en travers",
+      "scene": {
+        "sings": "Chante : {{hz}} Hz",
+        "rumble": "Gronde : de {{low}} à {{high}} Hz",
+        "rustle": "Bruisse, sans note",
+        "layers": "Six couches, {{slower}} fois plus lent",
+        "surface": "Hauteur de la surface pendant les 40 dernières millisecondes"
+      },
+      "chart": {
+        "grain": "d’après la taille des grains : six dunes",
+        "layer": "d’après la couche sèche : une dune, douze mesures",
+        "axis": "Son mesuré en Hz",
+        "foot": "Son calculé en Hz",
+        "caption": "Sur la ligne en tirets, calcul et mesure concordent. Les barres horizontales sont l’erreur du calcul ; celle de la mesure, de 4 à 10 Hz, n’est pas dessinée. Les cercles vides viennent de la grande dune de Dumont, en Californie."
+      },
+      "play": {
+        "title": "Faites chanter la pente",
+        "hint": "Changez les grains et la couche. Le son est coupé jusqu’à ce que vous l’activiez.",
+        "caption": "Six couches sont toujours dessinées, quelle que soit l’épaisseur de l’avalanche. Un grain sur huit est coloré plus fortement pour que l’œil puisse le suivre.",
+        "sand": "Sable",
+        "even": "grains égaux",
+        "mixed": "mélangé",
+        "sound_hint": "On n’entend un son que si la pente chante ou gronde. Les harmoniques sont plus forts que dans le modèle, pour que même de petits haut-parleurs rendent le son grave.",
+        "grain": "Taille des grains",
+        "flow": "Épaisseur de la couche qui glisse",
+        "flow_hint": "Plus la couche est épaisse, plus sa surface va vite.",
+        "dry": "Profondeur du sable sec",
+        "dry_hint": "Ne compte que pour l’autre explication, plus bas. L’image et le son n’en changent pas.",
+        "tone": "Cadence des grains",
+        "layer_tone": "Son selon l’autre explication",
+        "speed": "Vitesse de la surface",
+        "least": "En cadence dès une épaisseur de",
+        "grains": "Grains l’un sur l’autre",
+        "status": {
+          "even": "Les couches tombent en cadence, {{hz}} fois par seconde : la pente chante à {{hz}} Hz.",
+          "mixed": "Assez rapide, mais inégal : la couche la plus lente tombe {{low}} fois par seconde, la plus rapide {{high}} fois. Elles se décalent, et le son devient un grondement.",
+          "thin": "À {{speed}} m/s, la surface est trop lente : les couches tombent en décalage et s’annulent. Au lieu d’une note, il reste un bruissement."
+        }
+      },
+      "sweet": {
+        "answer": "Parce que beaucoup des grains qui glissent tombent les uns par-dessus les autres à la même cadence. Chaque grain grimpe sur son voisin et tombe derrière lui, dans le creux suivant. Avec des grains de 0,16 mm, cela arrive 99 fois par seconde. S’ils tombent tous ensemble, la pente entière monte et descend comme la membrane d’un haut-parleur. On entend alors à peu près le sol de la deuxième corde la plus grave du violoncelle.",
+        "sand": "C’est pourquoi toutes les dunes ne chantent pas. Le sable doit être sec, pour glisser librement, et les grains presque de même taille, sinon chacun a sa propre cadence. Leur surface compte aussi : des grains chanteurs frottés longtemps se taisent.",
+        "dispute": "Ce qui fixe la hauteur du son est contesté. L’une des explications, celle que suit cette page, compte avec la taille des grains. Elle tombe juste à 8 % près pour six dunes, choisies par ses propres partisans. L’autre compte avec la profondeur du sable sec. Elle concorde avec neuf mesures sur douze sur une dune, mais seulement si l’on additionne les deux erreurs : 18 à 42 Hz pour le calcul, 4 à 10 Hz pour la mesure. Le calcul donne de 60 à 136 Hz, la mesure de 81 à 92 Hz. Ses partisans, Vriend et d’autres, n’ont trouvé en 2007, sur plusieurs dunes, aucun lien entre la taille des grains et le son.",
+        "open": "En faveur de la couche sèche, la même dune chantait en septembre et non en décembre, quand les couches distinctes manquaient. Contre elle parle une expérience de 2012 : du sable chanteur a aussi sonné en glissant en laboratoire sur une plaque dure, sans aucune dune. Reste ouvert comment les grains en viennent à tomber en cadence."
+      },
+      "model": {
+        "intro": "L’avalanche est ici un empilement de couches. Chacune glisse sur celle du dessous et doit grimper par-dessus ses grains.",
+        "beat": "C’est le nombre de fois par seconde où un grain tombe par-dessus le suivant. De la dune, seule la taille des grains intervient : un grain quatre fois plus large divise la fréquence par deux. Le 0,4 vient d’expériences et de la théorie des grains qui glissent.",
+        "speed": "À chaque temps, une couche avance d’un grain de plus que celle du dessous ; la surface va donc à la vitesse U. Sur une dune près de Tarfaya, au Maroc, le sable s’est tu en dessous de 0,23 m/s. Le modèle prend cette valeur pour toutes les tailles de grain ; en réalité, elle varie d’un lieu à l’autre. Pour le sable du début, 2,3 mm suffisent alors, soit 14 à 15 grains l’un sur l’autre.",
+        "step": "En cadence, tout monte à la fois. Avec six couches, la surface oscille de 0,8 diamètre de grain, soit 0,13 mm, et pousse l’air. Si les couches tombent en décalage, l’une monte pendant que l’autre descend : il en reste environ un trente-troisième, six fois plus rapide. Ce qui met les grains en cadence est contesté. On a proposé une résonance dans la couche qui glisse et des ondes qui courent sur le sable.",
+        "layer": "L’autre explication (Vriend et d’autres, 2007) se passe des grains. Le son va et vient dans le sable sec, entre l’air au-dessus et le sable du dessous, où il est plus rapide. La profondeur de la couche fixe le son. Avec 230 et 300 m/s, mesurés un jour de septembre, 1,7 m de profondeur donne 105 Hz ; deux fois plus profond, la fréquence serait deux fois plus basse.",
+        "heap": "Jusqu’où un tas de sable devient raide avant de glisser :"
+      },
+      "computed": {
+        "direct": "Aucun pas de temps n’est nécessaire. Le nombre de grains qu’une couche a franchis est sa cadence fois le temps, et l’on en tire sa position.",
+        "surface": "Voilà la hauteur de la surface. Entre deux creux, un grain monte jusqu’à se tenir juste au sommet de celui du dessous : il y est plus haut que dans le creux de 13 % d’un diamètre. C’est la simple géométrie de billes en rangées. Additionnée sur les six couches, elle donne la courbe sous la loupe.",
+        "mixed": "Dans le sable mélangé, le plus gros grain est deux fois plus large que le plus petit. Chaque couche dessinée a sa taille et donc sa cadence ; avec 0,16 mm au milieu, cela fait de 83 à 118 Hz, une demi-octave. Elles partent ensemble, mais après un peu plus de 14 millisecondes la plus rapide a une demi-cadence d’avance sur la plus lente. Dans le vrai sable, les tailles sont pêle-mêle.",
+        "left_out": "Ne sont pas calculés l’humidité, la surface des grains ni le volume du son. De plus, dans les avalanches épaisses, un bloc qui ne se déforme pas est porté par une bande mince où les grains tombent les uns par-dessus les autres. Le modèle ne décrit alors que cette bande."
+      },
+      "symbols": {
+        "f": "cadence des grains et son de la dune",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "d": "diamètre d’un grain",
+        "U": "vitesse de la surface",
+        "h": "épaisseur de la couche qui glisse",
+        "fS": "son selon l’explication de la couche sèche",
+        "c1": "vitesse du son dans le sable sec, 230 m/s",
+        "c2": "vitesse du son dans le sable du dessous, 300 m/s",
+        "H": "profondeur du sable sec",
+        "z": "hauteur de la surface au-dessus de sa position la plus basse, en diamètres de grain",
+        "k": "numéro de la couche, depuis le bas",
+        "a": "distance au grain du dessous le plus proche, mesurée le long de la rangée, en diamètres de grain",
+        "phi": "part du chemin d’un creux au suivant, de 0 à 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "singingsand": {
+          "tarfaya": {
+            "title": "Tarfaya, Maroc : 105 Hz",
+            "setting": "Grains de 0,16 mm, couche de 5 mm.",
+            "reads": "Le son de la dune d’après la taille de ses grains.",
+            "why": "Vérifie la loi sur une vraie dune. On a mesuré 105 Hz avec une erreur de 10 Hz."
+          },
+          "copiapo": {
+            "title": "Copiapó, Chili : 87 Hz calculés",
+            "setting": "Grains de 0,21 mm, couche de 5 mm.",
+            "reads": "Le son que les chercheurs ont eux-mêmes calculé pour cette dune.",
+            "why": "Vérifie que la page calcule comme l’article d’où vient la loi. On y a mesuré 90 Hz avec une erreur de 10 Hz."
+          },
+          "nevada": {
+            "title": "Sand Mountain, Nevada : 63 Hz",
+            "setting": "Grains de 0,34 mm, couche de 5 mm.",
+            "reads": "Le son de la dune aux grains les plus gros.",
+            "why": "C’est là que l’accord est le moins bon : le calcul reste tout juste dans l’erreur de mesure de 5 Hz."
+          },
+          "least": {
+            "title": "En cadence dès 2,3 mm",
+            "setting": "Grains de 0,16 mm, couche de 2,4 mm.",
+            "reads": "L’épaisseur minimale à laquelle la surface atteint 0,23 m/s.",
+            "why": "Vérifie ensemble la vitesse et la cadence.",
+            "step": "La surface va à la cadence fois l’épaisseur. 0,23 m/s divisé par 99,05 par seconde font 2,32 mm."
+          },
+          "mixed": {
+            "title": "Mélangé : une demi-octave",
+            "setting": "Sable mélangé, grain moyen de 0,16 mm.",
+            "reads": "L’écart entre les sons du plus gros et du plus petit grain.",
+            "why": "Vérifie le sable mélangé. L’écart ne dépend pas de la taille du grain moyen.",
+            "step": "Le plus gros grain est deux fois plus large que le plus petit. La cadence suit la racine, un facteur 1,414 les sépare donc. Une octave est un facteur 2 et compte 12 demi-tons : cela fait 6."
+          },
+          "layer": {
+            "title": "Couche sèche de 1,7 m : 105 Hz",
+            "setting": "Sable sec profond de 1,7 m.",
+            "reads": "Le son selon l’autre explication.",
+            "why": "Vérifie la formule du guide d’ondes sur la valeur de l’article lui-même. Il lui donne une erreur de 42 Hz ; on a mesuré 83 Hz."
+          }
+        }
+      },
+      "symbols": {
+        "singingsand_f": "cadence des grains et son de la dune",
+        "singingsand_g": "accélération de la pesanteur, 9,81 m/s²",
+        "singingsand_d": "diamètre d’un grain",
+        "singingsand_fS": "son selon l’explication de la couche sèche",
+        "singingsand_c1": "vitesse du son dans le sable sec, 230 m/s",
+        "singingsand_c2": "vitesse du son dans le sable du dessous, 300 m/s",
+        "singingsand_H": "profondeur du sable sec",
+        "singingsand_hmin": "épaisseur minimale qui tombe en cadence",
+        "singingsand_Umin": "vitesse en dessous de laquelle le sable se tait, 0,23 m/s",
+        "singingsand_n": "écart entre le son le plus grave et le plus aigu en demi-tons",
+        "singingsand_dmax": "plus gros grain",
+        "singingsand_dmin": "plus petit grain"
+      }
+    }
+  }
+}

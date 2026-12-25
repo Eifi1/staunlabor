@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "knots": {
+      "at": {
+        "ropes": "Deux cordelettes réunies par un nœud plat. On tire sur deux bouts, les deux autres sont libres. Il n’y a ni crochet ni colle, et pourtant le nœud peut tenir.",
+        "turn": "Nouez la moitié supérieure dans l’autre sens. Le nœud a presque le même aspect et s’appelle maintenant nœud de vache. Lequel des deux tient ?",
+        "computed": "Les forces sont calculées, non mesurées. Le nœud est dessiné lâche pour qu’on voie les croisements. En dessous se trouve une autre cordelette, dont les bouts sont réunis."
+      },
+      "view_knot": {
+        "reef": "Un nœud plat lâche fait de deux cordelettes : en haut les bouts libres, en bas les bouts tirés",
+        "granny": "Un nœud de vache lâche fait de deux cordelettes : en haut les bouts libres, en bas les bouts tirés"
+      },
+      "view_chart": "La part de la traction qui arrive au bout libre selon le coefficient de frottement, pour les deux nœuds",
+      "view_twists": "Nœud plat et nœud de vache côte à côte, avec un plus ou un moins à chaque croisement selon le sens de rotation",
+      "view_closed": {
+        "trefoil": "Une cordelette fermée à trois croisements, le nœud de trèfle, en trois morceaux numérotés",
+        "ring": "La même cordelette fermée, un croisement inversé, en trois morceaux numérotés"
+      },
+      "scene": {
+        "free": "libre"
+      },
+      "play": {
+        "title": "Tient-il ou glisse-t-il ?",
+        "hint": "Choisissez le nœud et tirez. Rendez ensuite la cordelette plus lisse ou plus rugueuse.",
+        "knot": "Nœud",
+        "knots": {
+          "reef": "Nœud plat",
+          "granny": "Nœud de vache"
+        },
+        "caption": "On tire en bas, les bouts libres sont en haut. Un vrai nœud est serré. La vitesse à laquelle il glisse n’est pas calculée.",
+        "friction": "Coefficient de frottement μ",
+        "friction_hint": "Cordelette sur cordelette. Le nylon a environ 0,22, le Dyneema, très lisse, 0,05 à 0,08.",
+        "tight": "Serrage du nœud",
+        "tight_hint": "0 %, c’est lâche, 100 %, très serré. Plus il est serré, plus les cordelettes se courbent l’une autour de l’autre.",
+        "pull": "Traction sur chaque cordelette",
+        "pull_hint": "100 N, c’est à peu près la force qu’il faut pour porter 10 kg.",
+        "held": "Retenue du bout libre",
+        "held_hint": "La force avec laquelle une main retient chacun des deux bouts libres.",
+        "needed": "Nécessaire au bout libre",
+        "share": "En part de la traction",
+        "threshold": "Tient seul dès μ",
+        "wrap": "Courbure de la cordelette en tours",
+        "status": {
+          "locks": "Il tient : avec μ = {{mu}}, ce nœud se bloque tout seul dans le modèle. Aucun bout libre n’a besoin d’être retenu.",
+          "held": "Il ne tient que grâce à la main : chaque bout libre demande au moins {{need}} N.",
+          "slips": "Il glisse : pour le retenir, il faudrait {{need}} N à chaque bout libre. Dans le modèle, il tiendrait seul dès μ = {{threshold}}.",
+          "undone": "Défait : les bouts libres ont glissé à travers le nœud. {{need}} N sur chacun l’auraient empêché."
+        }
+      },
+      "chart": {
+        "up": "Traction au bout libre",
+        "along": "coefficient de frottement μ",
+        "caption": "La part de la traction qui arrive encore au bout libre. Là où une ligne atteint zéro, le nœud tient tout seul. Le point est votre réglage."
+      },
+      "colours": {
+        "title": "Un nœud sans frottement",
+        "hint": "Ici, les bouts sont réunis. Coloriez les trois morceaux avec au moins deux couleurs. À chaque croisement ne peuvent se rencontrer que des couleurs identiques ou toutes différentes.",
+        "rope": "Cordelette fermée",
+        "trefoil": "Nœud de trèfle",
+        "ring": "Un croisement inversé",
+        "caption": "Un morceau va d’un passage par-dessous au suivant. Un cercle en tirets signale que la règle n’y est pas respectée.",
+        "piece": "{{n}} : {{colour}}",
+        "names": {
+          "blue": "bleu",
+          "orange": "orange",
+          "green": "vert"
+        },
+        "status": {
+          "one": "Partout la même couleur : la règle est respectée, mais cela marche avec n’importe quelle cordelette. Ajoutez une deuxième couleur.",
+          "broken": "À un croisement au moins se rencontrent exactement deux couleurs. Ce n’est pas permis.",
+          "proven": "Réussi : avec un simple anneau, cela ne marche jamais. Cette cordelette est donc vraiment nouée."
+        },
+        "allowed": "Coloriages permis sur 27",
+        "plain": "Dont avec une seule couleur"
+      },
+      "model": {
+        "friction": "Qu’est-ce qui tient le nœud ? Le frottement, et celui-là même que la traction produit. Le coefficient de frottement μ (mu) dit quelle force s’oppose au glissement, comparée à celle qui presse les deux cordelettes l’une contre l’autre. Pour du nylon sur du nylon, Ben Crowell a mesuré 0,22, avec une erreur de 0,05.",
+        "wrap": "Une cordelette qui se courbe autour de quelque chose cède de la force en chemin. De la traction F₀, il reste F au bout : d’autant moins que μ est grand et que l’angle Φ (phi) dont la cordelette se courbe en tout est grand.",
+        "wrap_numbers": "Dans un nœud plat lâche, chaque cordelette se courbe d’environ 1,3 tour. Avec μ = 0,22, il resterait ainsi 17 N sur 100 N. C’est peu, mais jamais zéro : avec la seule courbure, tout nœud aurait besoin d’une main au bout libre.",
+        "to_capstan": "La même formule sur un poteau :",
+        "squeeze": "Dans le nœud, quelque chose s’ajoute. Chaque cordelette est pincée par l’autre à deux endroits, une fois à l’aller et une fois au retour. La force M qui pince là est la tension au milieu de la boucle.",
+        "both_ends": "Au bout tiré (F₀), le frottement de l’endroit pincé s’ajoute à la traction ; au bout libre (F₄), il s’en retranche. Il compte double, car la cordelette pincée frotte des deux côtés.",
+        "scale": "M croît avec la traction : qui tire deux fois plus fort pince deux fois plus fort. Dans le modèle, ce n’est donc pas la traction qui décide si le nœud tient, mais seulement μ et Φ.",
+        "hold": "Si le membre de gauche vaut au moins 1, plus aucune force n’arrive au bout libre. Le nœud se tient tout seul.",
+        "hold_numbers": "Lâche, le nœud plat tient dans le modèle dès μ = 0,21, le nœud de vache seulement dès 0,26. La valeur 0,22 se trouve entre les deux : pour une traction de 100 N, il faudrait retenir chaque bout libre du nœud de vache avec 6,2 N. Très serrés, les seuils descendent à 0,20 et 0,24.",
+        "measured": "Et en réalité ? Crowell a essayé quatre matériaux. En satin de rayonne, le nœud plat a tenu, le nœud de vache non. En nylon, les deux ont tenu, mais le nœud de vache seulement s’il était soigneusement disposé et serré. En Dyneema et en téflon, très lisses, les deux ont glissé.",
+        "spill": "Le modèle ne connaît que le glissement. Un nœud plat peut aussi se renverser quand on tire un bout libre de côté. Wikipédia le dit peu sûr et impropre à porter une charge. Pour réunir deux cordes, on emploie d’autres nœuds.",
+        "closed": "En mathématiques, un nœud est autre chose : une cordelette fermée. Le frottement n’y joue aucun rôle. On la dit nouée si l’on ne peut jamais en faire un simple anneau sans la couper. En réunissant les bouts d’un demi-nœud plat fait dans une seule cordelette, on obtient le nœud de trèfle.",
+        "proof": "La preuve se contente de trois couleurs. Quelle que soit la façon dont on déplace la cordelette, le nombre de coloriages permis reste le même. Un anneau n’a que les trois d’une seule couleur, le nœud de trèfle en a neuf. Il ne devient donc jamais un anneau. Si l’on inverse un croisement, il n’en reste que trois : cette cordelette-là se démêle en anneau.",
+        "to_mobius": "Comment une bande de papier devient un nœud de trèfle :"
+      },
+      "computed": {
+        "halving": "L’inégalité ne se résout pas simplement en μ. L’ordinateur cherche le seuil entre 0 et 0,5 en divisant 60 fois par deux l’intervalle où il se trouve.",
+        "angles": "Les formules et les angles viennent d’un article d’Ulrich Leuthäusser (2023), publié sur un site web. Les angles y sont estimés : 1,3 à 1,5 tour pour le nœud plat, 0,8 à 1 pour le nœud de vache. Que le curseur passe régulièrement d’une valeur à l’autre est notre hypothèse.",
+        "colours": "L’ordinateur appelle les trois couleurs 0, 1 et 2. Si les couleurs a, b et c se rencontrent à un croisement, elles sont toutes égales ou toutes différentes exactement quand leur somme est divisible par trois. Il vérifie ainsi les 27 coloriages.",
+        "left_out": "On a laissé de côté la raideur de la cordelette, les à-coups et le renversement du nœud. Le modèle ignore aussi que le frottement ne croît pas exactement en proportion de la force."
+      },
+      "sweet": {
+        "bent": "Pourquoi une moitié nouée dans l’autre sens change-t-elle tant ? Selon Leuthäusser, parce que les cordelettes se courbent alors moins l’une autour de l’autre. Dans le nœud plat, les boucles serpentent dans l’espace ; dans le nœud de vache, elles sont presque à plat : 1,3 tour contre 0,8, tous deux lâches.",
+        "twist": "Une seconde explication vient de Vishal Patil et de ses collègues du MIT (2020). Là où deux cordelettes qui glissent se croisent, chacune cherche à faire rouler l’autre, dans un sens (+) ou dans l’autre (−). Des rotations opposées se bloquent, des rotations égales laissent rouler les cordelettes.",
+        "caption": "Dans le nœud plat, trois plus s’opposent à trois moins ; dans le nœud de vache, les six croisements tournent dans le même sens.",
+        "tau": "La mesure de Patil. Chaque croisement compte +1 ou −1. S’ils se compensent, τ (tau) vaut 1, comme dans le nœud plat ; s’ils tournent tous dans le même sens, τ vaut 0, comme dans le nœud de vache. τ compare des nœuds, ce n’est pas une force.",
+        "measured": "Ses expériences avec de fines fibres de Dyneema ont confirmé l’ordre : en moyenne, le nœud plat a supporté davantage que le nœud de vache. Les mesures isolées étaient toutefois très dispersées."
+      },
+      "symbols": {
+        "mu": "coefficient de frottement, cordelette sur cordelette",
+        "Phi": "angle total dont la cordelette se courbe dans le nœud",
+        "F": "force qui reste après la courbure",
+        "F0": "traction au bout tiré",
+        "F4": "force avec laquelle il faut retenir le bout libre",
+        "M": "tension au milieu de la boucle",
+        "tau": "mesure de Patil disant à quel point les rotations se compensent, de 0 à 1",
+        "q": "sens de rotation à chaque croisement, +1 ou −1",
+        "abc": "couleurs des trois morceaux à un croisement, chacune 0, 1 ou 2",
+        "k": "un nombre entier"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "knots_mu": "coefficient de frottement, cordelette sur cordelette",
+        "knots_Phi": "angle total dont la cordelette se courbe dans le nœud",
+        "knots_F0": "traction au bout tiré",
+        "knots_F4": "force avec laquelle il faut retenir le bout libre",
+        "knots_M": "tension au milieu de la boucle",
+        "knots_tau": "mesure de Patil disant à quel point les rotations se compensent, de 0 à 1",
+        "knots_x": "la moitié de l’angle fois le coefficient de frottement",
+        "knots_n": "nombre de coloriages permis"
+      },
+      "cases": {
+        "knots": {
+          "turn": {
+            "title": "À partir de quand tient un nœud d’un tour",
+            "setting": "Nœud de vache, très serré, μ = 0,24.",
+            "reads": "Wikipédia, « Reef knot » : un nœud tient si 2μ·e^(μπ) vaut au moins 1, donc dès 0,24 environ.",
+            "why": "Vérifie le seuil. L’ancien calcul suppose exactement un tour pour le nœud plat. Ici, c’est le nœud de vache très serré qui se courbe autant."
+          },
+          "granny": {
+            "title": "À partir de quand tient le nœud de vache",
+            "setting": "Nœud de vache, lâche, μ = 0,26.",
+            "reads": "Leuthäusser, tableau 1 : seuil de 0,24 à 0,26 pour des angles de 2π à 1,6π.",
+            "why": "Vérifie le seuil avec moins de courbure. La valeur exacte est juste au-dessus de 0,26 : à ce réglage, le nœud glisse donc encore tout juste."
+          },
+          "tight": {
+            "title": "Combien retient un nœud plat serré",
+            "setting": "Nœud plat, très serré, μ = 0,08.",
+            "reads": "Leuthäusser, tableau 1 : la traction vaut 3,08 fois la force au bout libre.",
+            "why": "Vérifie les forces d’un nœud qui glisse. L’article suppose 0,08 pour le Dyneema."
+          },
+          "free_end": {
+            "title": "La force au bout libre",
+            "setting": "Nœud de vache, lâche, μ = 0,22, traction de 100 N.",
+            "reads": "Leuthäusser, section 4 : la force de pincement est égale à la tension au milieu de la boucle.",
+            "why": "Suit la cordelette morceau par morceau au lieu de prendre la formule finale.",
+            "step": "Supposons 1 N au milieu de la boucle. Vers le bout tiré, la force croît jusqu’à e^0,553 = 1,738, plus 0,44 dû au pincement : 2,178 N. Vers le bout libre, elle tombe à 0,575, moins 0,44 : 0,135 N. 0,135 divisé par 2,178, fois 100 N, donne 6,2 N."
+          },
+          "twists": {
+            "title": "Trois contre trois dans le nœud plat",
+            "setting": "Nœud plat.",
+            "reads": "Patil et al., Science 2020, figure 3D : le nœud plat a six croisements et τ = 1,0.",
+            "why": "Vérifie que les croisements sont bien dessinés. Les sens de rotation sont calculés à partir du dessin."
+          },
+          "nine": {
+            "title": "Neuf coloriages du nœud de trèfle",
+            "setting": "Nœud de trèfle, dans la seconde carte.",
+            "reads": "Wikipédia, « Fox n-coloring » : le nœud de trèfle a neuf coloriages distincts, en comptant les trois d’une seule couleur.",
+            "why": "Vérifie la règle et le comptage. Trois d’une seule couleur, plus chaque ordre de trois couleurs : 3 · 2 · 1 = 6."
+          }
+        }
+      }
+    }
+  }
+}

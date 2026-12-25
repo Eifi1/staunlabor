@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "cueball": {
+      "at": {
+        "table": "Sur une table de billard reposent deux billes de même poids. La queue envoie la blanche droit sur l’autre, mais la frappe sous le centre. Elle avance, heurte l’autre, reste presque immobile un instant, puis revient. Les joueurs appellent cela un rétro.",
+        "page": "Ici, vous choisissez à quelle hauteur et à quelle vitesse la bille est frappée et à quelle distance se trouve l’autre. Le choc est toujours plein ; « Coriolis à la table de billard » montre ce qui arrive quand il est de côté."
+      },
+      "view_scene": "En haut, la bille blanche agrandie, sa vitesse et son effet en flèches ; en bas, la table de côté avec les deux billes",
+      "view_chart": "Vitesse et effet de la bille blanche au cours du temps",
+      "view_trick": "Trois instants : la bille arrive avec un effet arrière, cède sa vitesse au choc, et le tapis la repousse",
+      "play": {
+        "title": "À vous de tirer",
+        "hint": "Choisissez où la queue frappe, et tirez. Essayez ensuite le même coup bas, moins vite ou de plus loin.",
+        "shoot": "Tirer",
+        "caption": "Vitesse et effet sont dessinés de même : si les deux flèches vont aussi loin dans le même sens, la bille roule. Tant qu’elle glisse, le temps passe cinq fois plus lentement. À la bande, le calcul d’une bille s’arrête ; l’autre bille y disparaît.",
+        "stroke": "Où la queue frappe",
+        "low": "Bas",
+        "middle": "Centre",
+        "high": "Haut",
+        "height": "Hauteur au-dessus du centre",
+        "height_hint": "En rayons R de la bille ; le signe moins veut dire en dessous. Au-delà de 0,5 R, le procédé dérape facilement.",
+        "speed": "Vitesse après le coup",
+        "speed_hint": "À quelle vitesse la bille blanche quitte la queue.",
+        "way": "Chemin jusqu’à l’autre bille",
+        "way_hint": "La distance que parcourt la bille blanche avant de toucher l’autre.",
+        "friction": "Frottement de glissement sur le tapis, μ",
+        "friction_hint": "Entre bille et tapis, de 0,15 à 0,4, typiquement 0,2.",
+        "restitution": "Coefficient de restitution, e",
+        "restitution_hint": "La vitesse à laquelle les billes se séparent, rapportée à celle du choc. Pour des billes de billard, de 0,92 à 0,98 ; 1 serait parfaitement élastique.",
+        "status": {
+          "ready": "Prête : {{cm}} cm jusqu’à l’autre bille.",
+          "coming": "La bille blanche est en route.",
+          "after": "Touchée : l’autre bille s’en va.",
+          "back": "Elle est revenue : elle repose {{cm}} cm derrière l’endroit du choc.",
+          "back_cushion": "Elle est revenue de {{cm}} cm, jusqu’à la bande.",
+          "ahead": "Elle n’est pas revenue : elle repose {{cm}} cm au-delà de l’endroit du choc.",
+          "ahead_cushion": "Elle n’est pas revenue : elle a continué sur {{cm}} cm jusqu’à la bande.",
+          "stop": "Elle repose presque exactement là où elle a touché.",
+          "short": "Coup trop faible : elle s’arrête à {{cm}} cm de l’autre bille."
+        },
+        "spin_tile": "Effet après le coup, au bord",
+        "hit_speed": "Vitesse au choc",
+        "hit_spin": "Effet au choc, au bord",
+        "after_speed": "Vitesse juste après",
+        "target_speed": "Vitesse de l’autre bille",
+        "roll_speed": "Roule ensuite à",
+        "rest": "S’arrête enfin à",
+        "at_cushion": "à la bande",
+        "not_yet": "après le coup",
+        "turn": "Fait demi-tour jusqu’à un chemin de",
+        "never": "quel que soit le chemin",
+        "roll_from": "Sans choc, roule dès",
+        "still": "à l’arrêt",
+        "slides": "glisse · 5× plus lent",
+        "rolls": "roule · temps réel",
+        "magnified": "la bille blanche, agrandie",
+        "speed_now": "Vitesse",
+        "spin_now": "Effet, au bord",
+        "meet": "Choc"
+      },
+      "chart": {
+        "speed": "Vitesse de la bille",
+        "spin": "Effet, au bord",
+        "caption": "Sous zéro veut dire en arrière. Au choc (en tirets), la vitesse tombe presque à zéro, l’effet reste. Là où les deux lignes se rejoignent, la bille roule."
+      },
+      "trick": {
+        "arrives": "arrive",
+        "hit": "touche",
+        "back": "revient",
+        "caption": "Flèche droite en haut : la vitesse. Flèche dans la bille : son effet. Flèche sous le tapis : la poussée du tapis sur la bille."
+      },
+      "sweet": {
+        "trick": "Le choc prend à la bille sa vitesse, mais pas son effet. Deux billes lisses de même poids ne font que se pousser tout droit : celle qui est au repos reprend presque toute la vitesse, et cette poussée ne peut en faire tourner aucune. La bille blanche reste donc presque immobile un instant et continue de tourner en arrière, comme une roue qui patine. Son bord glisse sur le tapis, et le frottement la repousse.",
+        "numbers": "Encore faut-il que l’effet soit toujours là. En chemin, la bille glisse, et le même frottement ronge l’effet : avec le coup de cette page, 3 m/s à 60 cm, 35 % de l’effet ont disparu au moment du choc, mais 14 % seulement de la vitesse. Avec la résistance au roulement de 0,01 supposée ici, le reste suffit dans ce modèle pour revenir de 139 cm, plus loin que le point de départ. Avec 0,015, le haut de l’intervalle habituel, ce serait 95 cm.",
+        "square": "Deux fois moins vite, frappée aussi bas et d’aussi loin, la bille roule depuis longtemps quand elle arrive et, avec la même résistance au roulement, continue de 19 cm vers l’avant. À 3 m/s, elle peut faire demi-tour après 143 cm de chemin au plus, à 1,5 m/s après 36 cm : moitié moins de vitesse, un quart du chemin. Un rétro de loin doit donc être frappé non seulement bas, mais vite."
+      },
+      "model": {
+        "intro": "La page calcule le coup en trois morceaux : le chemin jusqu’à l’autre bille, le choc et le chemin d’après. Deux grandeurs suffisent, la vitesse v de la bille et la vitesse w à laquelle son effet fait avancer le bord. Si elles sont égales, elle roule ; sinon, elle glisse sur le tapis.",
+        "cue_intro": "La queue donne les deux à la bille d’un seul coup. Plus elle frappe loin du centre, plus il y a d’effet : en dessous vers l’arrière, au-dessus vers l’avant.",
+        "cue": "La vitesse du bord vaut cinq demis fois la hauteur au-dessus du centre, en rayons, fois la vitesse de la bille. Pour b = 2/5, les deux sont égales : frappée deux cinquièmes du rayon au-dessus du centre, sept cinquièmes au-dessus du tapis, la bille roule dès le départ.",
+        "cloth_intro": "Tant que le point de contact glisse, le frottement s’oppose au glissement. Après un coup bas, il freine la bille et la fait en même temps tourner vers l’avant : l’effet arrière diminue donc.",
+        "cloth": "La vitesse baisse régulièrement, celle du bord monte deux fois et demie plus vite. Si le bord tourne vers l’avant plus vite que la bille n’avance, c’est l’inverse : le frottement la pousse.",
+        "rolls": "Cela s’arrête quand les deux sont égales : la bille roule alors, avec cinq septièmes de sa vitesse et deux septièmes de celle de son bord. Que le tapis soit plus ou moins lisse n’y change rien.",
+        "hit_intro": "Le choc est si bref que le tapis n’y fait rien. Comme dans « Le pendule de Newton », la vitesse passe presque entièrement à l’autre bille.",
+        "hit": "De sa vitesse, la bille blanche ne garde que le petit reste qui manque au choc pour être parfaitement élastique. Son effet, elle le garde entier, car des billes lisses ne peuvent se faire tourner l’une l’autre.",
+        "numbers": "Avec le coup de cette page, la bille blanche arrive à 2,58 m/s, son bord tournant en arrière à 1,95 m/s. Après le choc, il lui reste 0,06 m/s, et l’autre bille a 2,51 m/s. Sur le tapis, l’effet devient un roulement de 0,51 m/s en arrière.",
+        "out": "Une bille qui roule n’est freinée que par la faible résistance au roulement. Voilà jusqu’où elle roule avant de s’arrêter."
+      },
+      "computed": {
+        "solved": "Tous les freinages sont constants, chaque morceau a donc sa formule ; rien n’est calculé par petits pas. Même le plus long chemin après lequel la bille fait encore demi-tour s’écrit : l’effet au choc y suffit tout juste à compenser le reste de vitesse.",
+        "farthest": "Le plus long chemin croît comme le carré de la vitesse et raccourcit sur un tapis plus rugueux. Cette formule ne figure dans aucune des sources lues ; elle est déduite des précédentes. Pour e = 1, c’est la distance d’Alciatore jusqu’à une bille sans effet. Elle vaut pour les coups sous le centre avec |b| > k.",
+        "values": "Bille : 57 mm de diamètre. Frottement de glissement 0,2, valeur typique selon David Alciatore. On suppose une résistance au roulement de 0,01 et un coefficient de restitution de 0,95, chacun pris au milieu de l’intervalle qu’il indique. La table mesure 2,54 m entre les bandes ; la place de l’autre bille est le choix de cette page.",
+        "left_out": "Laissés de côté : le frottement entre les deux billes, qui coûte un peu d’effet au choc, environ 8 % ici selon la formule d’Alciatore, si bien que la bille reviendrait de moins loin ; le fait qu’une bille frappée bas quitte la même queue moins vite (on règle la vitesse de la bille) ; une queue inclinée et le saut qu’elle provoque ; l’effet latéral et le rebond sur les bandes."
+      },
+      "symbols": {
+        "w0": "vitesse du bord due à l’effet, juste après le coup ; positive vers l’avant",
+        "R": "rayon de la bille",
+        "omega0": "rotation de la bille juste après le coup",
+        "b": "hauteur de la queue au-dessus du centre, en rayons ; négative en dessous",
+        "v0": "vitesse de la bille juste après le coup",
+        "v": "vitesse de la bille tant qu’elle glisse",
+        "w": "vitesse de son bord due à l’effet",
+        "mu": "frottement de glissement entre bille et tapis",
+        "g": "accélération de la pesanteur",
+        "t": "temps depuis le coup",
+        "vr": "vitesse dès que la bille roule",
+        "vw": "vitesse de la bille et de son bord au début du glissement",
+        "vw_hit": "vitesse de la bille blanche et de son bord au choc",
+        "vw_after": "les mêmes juste après le choc",
+        "e": "coefficient de restitution : vitesse à laquelle les billes se séparent, divisée par celle à laquelle elles se rencontrent",
+        "s": "distance jusqu’à l’arrêt de la bille qui roule",
+        "mur": "résistance au roulement sur le tapis",
+        "dmax": "plus long chemin jusqu’au choc après lequel la bille fait encore demi-tour",
+        "tau": "part de sa vitesse que la bille a perdue jusque-là",
+        "k": "part de sa vitesse que la bille blanche garde au choc"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cueball": {
+          "top": {
+            "title": "Frappée haut : bord 2,000 m/s",
+            "setting": "Frappée 0,4 rayon au-dessus du centre, 2 m/s.",
+            "reads": "L’effet après le coup est ω = (5/2)·v·b/R² ; ω < 0 veut dire effet arrière, ω > 0 effet avant.",
+            "why": "Vérifie ce que la queue donne à la bille. À la main : R·ω = 2,5 · 2 m/s · 0,4 = 2 m/s, aussi vite que la bille elle-même : elle roule aussitôt."
+          },
+          "arrives": {
+            "title": "Effet après 60 cm : −1,945 m/s",
+            "setting": "Le coup par lequel la page commence : 0,4 rayon sous le centre, 3 m/s, 60 cm.",
+            "reads": "Sur le chemin x jusqu’à l’autre bille, la vitesse tombe à √(v² − 2·μ·g·x), et l’effet change de 5/(2R) fois la vitesse perdue.",
+            "why": "Vérifie combien d’effet arrive. À la main : √(9 − 2 · 0,2 · 9,80665 · 0,6) = 2,578 m/s ; −3 + 2,5 · (3 − 2,578) = −1,945 m/s."
+          },
+          "keeps": {
+            "title": "Ce que laisse le choc : 0,103 m/s",
+            "setting": "Le même coup avec un coefficient de restitution de 0,92, le bas de l’intervalle pour des billes de billard.",
+            "reads": "Comme les billes ne sont pas parfaitement élastiques, la blanche garde après le choc v″ = (1 − e)/2 · v′.",
+            "why": "Vérifie le choc lui-même. À la main : (1 − 0,92)/2 = 0,04 ; 0,04 · 2,578 m/s = 0,103 m/s, vers l’avant."
+          },
+          "skid": {
+            "title": "Jusqu’à ce qu’elle roule : 1,873 m",
+            "setting": "Le coup par lequel la page commence, comme si aucune autre bille n’était sur le chemin.",
+            "reads": "La distance totale jusqu’à la fin du glissement et au début du roulement est d = 2/(49·μ·g) · (6v² − 5v·Rω − (Rω)²), tant que le bord ne tourne pas vers l’avant plus vite que la bille n’avance.",
+            "why": "Vérifie combien de temps le frottement agit. À la main, avec Rω = −3 m/s : 2 · (54 + 45 − 9)/(49 · 0,2 · 9,80665) = 180/96,105 = 1,873 m."
+          },
+          "stun": {
+            "title": "Chemin jusqu’à la perte de l’effet : 1,468 m",
+            "setting": "Le même coup avec des billes parfaitement élastiques, e = 1.",
+            "reads": "Une bille à effet arrière n’a plus d’effet après la distance d = 2R·(−ω)/(5·μ·g) · (v − (−ω)·R/5).",
+            "why": "Vérifie le plus long chemin après lequel la bille fait encore demi-tour : avec e = 1, elle ne garde aucune vitesse au choc, et le moindre reste d’effet suffit. À la main : 6/(5 · 0,2 · 9,80665) · (3 − 0,6) = 1,468 m."
+          },
+          "draw": {
+            "title": "En arrière avec des billes parfaitement élastiques : 1,654 m",
+            "setting": "Le coup par lequel la page commence, avec e = 1 ; le signe moins veut dire derrière l’endroit du choc.",
+            "reads": "Le recul est la distance que la bille glisse après le choc, plus celle qu’elle roule ensuite, v²/(2·μᵣ·g), avec v = 2/7 · Rω′.",
+            "why": "Vérifie tout le coup d’un seul tenant. À la main, avec Rω′ = −1,945 m/s : 2 · 1,945²/96,105 = 0,079 m en glissant et 0,5558²/0,19613 = 1,575 m en roulant, 1,654 m en tout."
+          }
+        }
+      },
+      "symbols": {
+        "cueball_rim": "vitesse du bord due à l’effet, après le coup",
+        "cueball_v": "vitesse de la bille après le coup",
+        "cueball_mus": "frottement de glissement entre bille et tapis",
+        "cueball_g": "accélération de la pesanteur",
+        "cueball_omega": "effet après le coup",
+        "cueball_b": "hauteur de la queue au-dessus du centre",
+        "cueball_R": "rayon de la bille",
+        "cueball_rimdrag": "vitesse du bord au choc",
+        "cueball_x": "chemin jusqu’à l’autre bille",
+        "cueball_v2": "vitesse de la bille blanche après le choc",
+        "cueball_v1": "vitesse de la bille blanche au choc",
+        "cueball_eb": "coefficient de restitution des deux billes",
+        "cueball_d": "distance jusqu’à ce que la bille roule",
+        "cueball_ds": "distance jusqu’à ce que la bille n’ait plus d’effet",
+        "cueball_ddraw": "recul, ici sans signe",
+        "cueball_rimhit": "vitesse du bord au choc",
+        "cueball_mur": "résistance au roulement sur le tapis"
+      }
+    }
+  }
+}

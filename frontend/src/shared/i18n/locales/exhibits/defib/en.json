@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "defib": {
+      "at": {
+        "box": "In many stations and sports halls hangs a small box with a heart and a lightning bolt: a defibrillator. It is there for an emergency in which the heart no longer pumps but quivers. Its muscle fibres then twitch in disorder, each on its own.",
+        "page": "Here you see a piece of tissue from above. Red is what is excited just now, blue what is still recovering. At first the waves chase one another. Give a jolt and watch what comes after it.",
+        "model": "The tissue is a computed model and no heart. It shows an idea and says nothing about how much current a person needs."
+      },
+      "view_tissue": "A piece of tissue from above, red where it is excited, blue where it recovers",
+      "view_share": "The share of excited cells over the last 60 time units",
+      "view_pulse": "The current through the chest during the jolt",
+      "view_trick": "The share of excited cells after a jolt of 60 and one of 80 per cent",
+      "scene": {
+        "rest": "ready",
+        "hot": "excited",
+        "tired": "recovering",
+        "caption": "Excitation jumps to neighbours that are ready, not to blue ones. The pacemaker sits at the left edge."
+      },
+      "chart": {
+        "share": "Excited cells, in per cent",
+        "ago": "{{t}} time units ago",
+        "now": "now",
+        "share_caption": "The dashed line is your jolt. In the whirl something is always excited somewhere. In the beat there are pauses in which nothing is excited at all.",
+        "current": "Current through the chest, in amperes",
+        "ms": "milliseconds",
+        "pulse_caption": "The jolt from the box. After 6 milliseconds the device turns the direction round, after 12 it switches off."
+      },
+      "play": {
+        "title": "Stop the chaos",
+        "hint": "Give a jolt of 80%, then one of 30%. The button for starting again brings the chaos back. Try switching off the pacemaker, too. A time unit takes a fifth of a second here.",
+        "strike": "Jolt",
+        "pacemaker": "Pacemaker at the left edge",
+        "pacemaker_on": "works",
+        "pacemaker_off": "stands still",
+        "strength": "Strength of the jolt in the tissue",
+        "strength_hint": "How far the jolt lifts every cell on its way to full excitation. The sliders below belong to the box: this model does not know how many joules make which strength in the tissue.",
+        "energy": "Energy in the capacitor",
+        "energy_hint": "A capacitor is a store of electric charge. Today's devices use different energies, depending on the maker. The 150 J here are from a paper by Philips.",
+        "capacitance": "Size of the capacitor",
+        "capacitance_hint": "A smaller capacitor needs more voltage for the same energy.",
+        "resistance": "Resistance of the chest",
+        "resistance_hint": "Different from person to person: according to Philips mostly 25 to 180 Ω. The 1000 Ω at the slider's end are a textbook's.",
+        "share": "Excited just now",
+        "reach": "Rises on at first with rest left up to",
+        "rest": "Threshold of a recovered cell",
+        "voltage": "Voltage at the start",
+        "peak": "Current at the start",
+        "tau": "Time to 37% of the voltage",
+        "given": "Of it in the chest",
+        "left_v": "Voltage at switch-off",
+        "status": {
+          "whirl": "The chaos: waves chase one another. The pacemaker does not get through.",
+          "jolt": "Jolt of {{s}}%: every cell was lifted at the same moment. Is a wave left anywhere?",
+          "left": "After the jolt of {{s}}% waves are still running. The tissue has never been quite silent since.",
+          "silent": "Silence: no cell is excited. The next wave will come from the pacemaker.",
+          "flat": "Silence, and so it stays: without a pacemaker no new wave begins. Another jolt does not change that.",
+          "beat": "In the beat: one wave after another runs through the tissue from the left edge.",
+          "last": "The pacemaker has stopped. This wave still runs to its end."
+        }
+      },
+      "model": {
+        "intro": "Every cell of the model knows two numbers: how excited it is and how much of its rest is still to come. No more is needed for waves to run, break and curl up. The model is by Bär and Eiswirth (1993) and was built for excitable matter of any kind. Its time and length are not seconds and centimetres.",
+        "voltage": "If u lies above the threshold in the bracket, it shoots up to 1; if not, it sinks back to 0. The last part hands excitation on to the neighbours.",
+        "recovery": "An excited cell gathers rest to come, a quiet one works it off. The gathering begins only at a third of full excitation. That is why the waves keep breaking.",
+        "jolt": "The jolt lifts all cells at the same moment. A fully recovered cell fires at as little as 8.3%. At 80% the excitation goes on rising in the first moment even where up to 60% of the rest is left, at 50% only up to 35%. After that the threshold shifts, for the rest keeps changing.",
+        "pacemaker": "Every 20 time units the pacemaker excites a strip at the left edge. In the chaos nobody notices. When it is silent, each time a single wave comes of it. In the heart the sinus node sets the beat.",
+        "box": "Where does the jolt come from? From a capacitor that the device charges beforehand. The two pads on the chest close the circuit.",
+        "charge": "150 J in 100 µF stand at 1732 volts. Through 80 Ω that drives 21.7 amperes at the start. Philips gives 21.0 for its device.",
+        "discharge": "The voltage falls while the current flows. After 12 milliseconds the device switches off. At 80 Ω, 95% of the energy is in the chest by then, 142.5 of 150 J, and 386 volts are left. At 160 Ω it would be 78%. Real devices measure the resistance and fit the jolt to it.",
+        "gap": "There is no bridge between the two parts. How hard a jolt of 150 J hits each single heart cell depends on where the pads sit, on the body and on how the heart is built. This page does not work that out."
+      },
+      "computed": {
+        "grid": "The tissue is made of 64 by 48 cells, 3072 in all. In every step each cell reads its four neighbours and works its two numbers on by a little.",
+        "step": "Euler's rule: old value plus time step times change. Forty such steps are one time unit.",
+        "start": "At the beginning there is a single wave, cut off in the middle. Its free end curls up, and after 40 time units it has broken into many. There the page begins, with 34% of the cells excited. On so small an area the chaos can also fall silent without a jolt some day: here after 817 time units.",
+        "left_out": "Not in the model: the heart's shape, its fibres and chambers, the blood. The jolt here hits every cell alike. In the heart it is stronger near the pads, and it lifts some cells and lowers others. Why a jolt sometimes is not enough is still being studied."
+      },
+      "sweet": {
+        "answer": "A defibrillator does not get the heart going. It stops it, for a moment. If the jolt catches all the cells at once, no wave finds ready neighbours any more and the chaos falls silent. Into this silence the heart's own pacemaker can beat again.",
+        "rest": "What counts is what is left. After a jolt of 60%, only 1.2% of the cells are still excited after 4 time units. Yet new waves set out from this remainder, and after 15 time units a fifth of the tissue is excited again. At 80% nothing is left.",
+        "flat": "That is also why the jolt only helps against the chaos. If the heart stands quite still, the flat line of the films, a defibrillator cannot start it again. Switch off the pacemaker and you see it in the model: the jolt excites all cells once, then there is silence again.",
+        "real": "In a person it is less tidy than here. The jolt does not catch every cell alike, the chaos can come back, and the cause is not cured by it.",
+        "help": "In an emergency, what the Swiss Heart Foundation writes holds: call for help, alert the emergency number 144 at once (abroad the local number), have a defibrillator fetched, begin chest compressions, switch the defibrillator on and follow its instructions. The full guidance, in German:",
+        "help_link": "Verhalten im Notfall",
+        "nerve": "How a single excitation runs and why it rests afterwards:",
+        "heart": "What arrives in the arteries when the heart pumps again:",
+        "zebra": "Another pattern made by cells that know only their neighbours:"
+      },
+      "trick": {
+        "jolt": "jolt of {{s}}%",
+        "left": "jolt",
+        "right": "{{t}} time units later",
+        "caption": "Both jolts hit the same chaos. At first it looks alike, then the small remainder decides."
+      },
+      "symbols": {
+        "u": "a cell's excitation, 0 at rest, 1 fully excited",
+        "v": "what is left of a cell's rest, 0 fully recovered",
+        "t": "time",
+        "eps": "how slow recovery is against firing, 0.08",
+        "ab": "set the threshold, 0.84 and 0.07",
+        "lap": "how much more excited the neighbours are on average",
+        "f": "where the rest is heading, depending on the excitation",
+        "s": "strength of the jolt: share of the way to full excitation",
+        "E": "energy in the capacitor",
+        "C": "capacitance of the capacitor, its size",
+        "V0": "voltage at the start",
+        "I0": "current at the start",
+        "R": "resistance of the chest",
+        "V": "voltage of the capacitor after the time t",
+        "E1": "energy the chest gets in the jolt",
+        "T": "length of the jolt, 12 milliseconds",
+        "tau": "time in which the voltage falls to 37%",
+        "uk": "excitation of cell k, with the dash one step later",
+        "dt": "time step, 0.025 time units",
+        "g": "the change made by the cell itself, the first part of the first equation",
+        "uN": "excitation of the four neighbours",
+        "h": "distance between two cells, half a length unit"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "defib_v": "what is left of a cell's rest, 0 fully recovered",
+        "defib_t": "time",
+        "defib_eps": "how slow recovery is against firing, 0.08",
+        "defib_ab": "set the threshold, 0.84 and 0.07",
+        "defib_s": "strength of the jolt: share of the way to full excitation",
+        "defib_E": "energy in the capacitor",
+        "defib_C": "capacitance of the capacitor, its size",
+        "defib_V0": "voltage at the start",
+        "defib_I0": "current at the start",
+        "defib_R": "resistance of the chest",
+        "defib_V": "voltage of the capacitor after the time t",
+        "defib_E1": "energy the chest gets in the jolt",
+        "defib_T": "length of the jolt, 12 milliseconds",
+        "defib_lambda": "how fast a small disturbance vanishes, per time unit"
+      },
+      "cases": {
+        "defib": {
+          "stored": {
+            "title": "400 J in 8 µF: 10,000 volts",
+            "setting": "A textbook's box: 400 J, 8 µF, 1000 Ω.",
+            "reads": "A capacitor's energy, solved for the voltage.",
+            "why": "Tests the voltage at the start. The source works the other way, from the voltage to the capacitance."
+          },
+          "falls": {
+            "title": "After 8 ms, 3680 volts are left",
+            "setting": "The same box: 400 J, 8 µF, 1000 Ω.",
+            "reads": "After the time of resistance times capacitance, the voltage has fallen to 36.8%.",
+            "why": "Tests how fast the jolt dies away. The page works out 3679 volts, the source rounds on the way."
+          },
+          "current": {
+            "title": "150 J from 100 µF: 21 amperes",
+            "setting": "The box from the start: 150 J, 100 µF, 80 Ω.",
+            "reads": "Voltage divided by resistance, in the first moment.",
+            "why": "Tests the current against a real device. The page comes to 21.65 amperes, because nothing is lost in the device itself."
+          },
+          "delivered": {
+            "title": "After 12 ms, 95% of the energy is handed over",
+            "setting": "The box from the start: 150 J, 100 µF, 80 Ω.",
+            "reads": "What is left of the energy falls twice as fast as the voltage.",
+            "why": "Tests what stays in the box at switch-off.",
+            "step": "Energy goes with the square of the voltage, E = ½CV². If V falls as e^(−t/8 ms), E falls as e^(−2t/8 ms). After 12 ms e^(−3) is left, that is 5%."
+          },
+          "rest": {
+            "title": "Tissue at rest swallows small disturbances",
+            "setting": "A tissue with all cells at rest, lifted by a millionth. The button shows the box from the start.",
+            "reads": "How fast a small excitation sinks back if all cells are lifted alike.",
+            "why": "Tests one step of the tissue against Sugimura and Kori's reckoning. Without this calm there would be no silence after the jolt."
+          },
+          "reach": {
+            "title": "At 80% a cell with 60% of its rest to come rises",
+            "setting": "A jolt of 80%.",
+            "reads": "A cell's threshold, solved for how much rest it may still have to come.",
+            "why": "Tests in which cells the excitation goes on rising by itself right after the jolt. In the others it sinks at once.",
+            "step": "Barkley calls (v + b)/a the threshold. The jolt lifts a cell with u = 0 to u = s. Its excitation goes on rising if s is above the threshold. From 0.8 = (v + 0.07)/0.84 follows v = 0.602."
+          }
+        }
+      }
+    }
+  }
+}

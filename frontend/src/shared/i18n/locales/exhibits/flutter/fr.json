@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "flutter": {
+      "at": {
+        "deck": "Vous voyez en coupe le tablier de l’ancien pont de Tacoma Narrows, large de 11,9 m, à ses suspentes. Un vent régulier souffle de la gauche. Le tablier a reçu une petite impulsion et tourne d’un côté à l’autre autour de son milieu.",
+        "wind": "Par vent faible, il se calme. Au-delà d’une certaine force, chaque oscillation est un peu plus grande que la précédente, bien que le vent ne souffle ni en rafales ni en cadence.",
+        "real": "Le 7 novembre 1940, dans l’État de Washington aux États-Unis, le pont s’est tordu d’un côté à l’autre pendant près d’une heure par un vent de 68 km/h, puis sa partie centrale s’est arrachée. Il n’avait que quatre mois. Personne n’a perdu la vie, sauf un chien resté dans une voiture sur le pont."
+      },
+      "view_scene": "Le tablier du pont en coupe entre deux suspentes, incliné d’un côté ; le vent venant de la gauche, en flèches, et des tourbillons sur le tablier",
+      "view_trace": "L’inclinaison du tablier sur les quatre dernières minutes, avec les limites de la page à 40° de chaque côté",
+      "view_trick": "Ce que l’air apporte à la torsion selon le vent : d’abord sous zéro, puis en hausse ; la courbe de l’ancien pont coupe l’amortissement à 30 km/h, celle d’un tablier quatre fois plus rigide à 60 km/h",
+      "scene": {
+        "wind": "Vent {{kmh}} km/h",
+        "twist": "Amplitude {{deg}}°"
+      },
+      "trace": {
+        "axis_time": "minutes",
+        "caption": "L’inclinaison du tablier. En tirets : à 40°, la page arrête la croissance."
+      },
+      "trick": {
+        "axis_share": "pour cent de l’amortissement critique",
+        "axis_wind": "vent (km/h)",
+        "kmh": "{{n}} km/h",
+        "old": "l’air apporte : ancien pont",
+        "stiff": "l’air apporte : quatre fois plus rigide",
+        "own": "le tablier retire : son amortissement",
+        "caption": "Au-dessus de la ligne pointillée, l’air apporte plus que le tablier ne retire, et la torsion croît. En tirets : au-delà de la mesure, prolongé avec la dernière valeur."
+      },
+      "play": {
+        "title": "Du vent sur le tablier",
+        "hint": "Au départ souffle le vent de ce matin-là. Réduisez-le jusqu’à ce que le tablier se calme. Où est la limite ? Et que change un tablier plus rigide ?",
+        "caption": "Le tablier et son inclinaison sont à l’échelle ; le temps passe cinq fois plus vite. Les tourbillons sont une esquisse et n’entrent pas dans le calcul. À 40°, la page arrête la croissance, et elle ne laisse jamais l’amplitude descendre sous un demi-degré.",
+        "ahead": "+1 minute",
+        "to_critical": "Vent à la limite",
+        "to_start": "7 novembre 1940",
+        "wind": "Vent",
+        "wind_hint": "Régulier, en travers du pont. Repères : la limite de l’ancien pont et le vent du 7 novembre 1940.",
+        "stiffness": "Rigidité en torsion",
+        "stiffness_hint": "Par rapport à l’ancien pont. Un tablier quatre fois plus rigide oscille deux fois plus vite.",
+        "damping": "Amortissement propre",
+        "damping_hint": "En pour cent de l’amortissement pour lequel le tablier n’oscillerait plus du tout. Pour l’ancien pont, 0,5 % est jugé probable ; il n’a pas été mesuré.",
+        "critical_tile": "Limite : à partir d’ici, la torsion croît",
+        "fed_tile": "Amortissement que l’air enlève (sous zéro : ajoute)",
+        "net_tile": "Amortissement qui reste",
+        "reach_tile": "De 2° à 40° en",
+        "reach_none": "ne croît pas",
+        "beat_tile": "Cadence de la torsion",
+        "shed_tile": "Cadence des tourbillons derrière le tablier au repos",
+        "in_time_tile": "Vent pour lequel les deux cadences seraient égales",
+        "status": {
+          "seconds": "{{n}} s",
+          "minutes": "{{n}} minutes",
+          "steady": "Juste à la limite : l’air apporte autant que le tablier retire. L’amplitude reste ce qu’elle est.",
+          "grows": "L’air apporte plus que le tablier ne retire : l’amplitude double en {{time}}.",
+          "full": "Les 40° sont atteints, à peu près la torsion du vrai pont. Ici, la page arrête la croissance ; l’équation ne connaît pas de fin.",
+          "dies": "Le tablier retire plus que l’air n’apporte : l’amplitude diminue de moitié en {{time}}.",
+          "brakes": "L’air n’apporte rien, il aide même à freiner : l’amplitude diminue de moitié en {{time}}.",
+          "calm": "La torsion s’est éteinte, au demi-degré près que la page laisse.",
+          "beyond": "Un vent aussi fort est au-delà de la mesure ; la page prend la dernière valeur mesurée."
+        }
+      },
+      "sweet": {
+        "trick": "Pourquoi donc s’est-il effondré ? Parce que le vent ne freinait plus la torsion, il l’entretenait. Tout tablier retire par frottement quelque chose à ses oscillations, et un vent faible l’y aide. Au-delà de la limite, c’est l’inverse : l’air pousse dans le sens du mouvement et, comme c’est la torsion elle-même qui décide quand il pousse, le moment est toujours le bon. Chaque oscillation grandit et reçoit davantage la fois suivante. Cela s’appelle le flottement.",
+        "swirls": "Comment l’air s’y prend-il ? Selon une image du chercheur A. Larsen, un tourbillon naît au bord avant chaque fois que le tablier passe par l’horizontale : dessus quand le bord monte, dessous quand il descend. Un tourbillon aspire. Il tire donc le bord là où il va déjà, puis traverse le tablier. S’il le traverse en moins d’une oscillation, il donne à la torsion plus qu’il ne lui prend.",
+        "myth": "On dit souvent que le vent a poussé le pont à sa propre cadence, en résonance. Mais les tourbillons qui se détachent derrière un tablier au repos seraient venus ce matin-là environ 0,85 fois par seconde, à peu près quatre fois plus souvent que la torsion. Ils auraient été en cadence à 16 km/h, et par ce vent, d’après la courbe mesurée, l’air freine même un peu la torsion.",
+        "cure": "Que faire ? Un tablier plus rigide oscille plus vite, et la limite monte avec lui : quatre fois plus rigide, 60 au lieu de 30 km/h. Pour le vent de ce matin-là, il faudrait dans ce modèle un peu plus de cinq fois. Deux fois plus d’amortissement ne donne que 37 km/h. Le successeur de 1950 a reçu un treillis ouvert haut de 10 m au lieu des poutres pleines de 2,4 m, et des bandes de caillebotis dans la chaussée qui laissent passer l’air. Certains ponts plus récents ont pour cela une fente au milieu.",
+        "open": "Pourquoi la torsion a-t-elle commencé si soudainement ? Jusque vers 10 heures, le pont n’oscillait que de haut en bas, et le vent n’a guère changé ensuite. Le rapport sur l’effondrement cite un collier du câble porteur qui a glissé. Ce modèle n’en dit rien."
+      },
+      "model": {
+        "intro": "La page suit K. Yusuf Billah et Robert Scanlan, qui ont montré en 1991 ce que bien des manuels expliquent mal dans cet effondrement. Le tablier ne peut que tourner autour de son milieu. Aucune force ne dépend de l’horloge : l’air agit comme un second amortissement, et celui-ci peut changer de signe.",
+        "growth": "Voici l’amplitude après le temps t. Si le tablier retire plus que l’air n’apporte, l’exposant est négatif et la torsion s’éteint. Si ζ_L est plus grand que ζ, elle croît, sans aucune cadence venue du dehors.",
+        "growth_numbers": "L’ancien pont faisait un aller-retour en 5 s. À 68 km/h, l’air apporte dans ce modèle 2,0 %, environ quatre fois ce que retire l’amortissement supposé de 0,5 % ; c’est calculé avec la dernière valeur mesurée de la courbe. Chaque oscillation est 10 % plus grande que la précédente, l’amplitude double en 37 s et passe de 2° à 40° en 2,6 minutes. Les bords montent et descendent alors de 3,8 m.",
+        "air": "Ce que l’air apporte dépend du nombre de largeurs de tablier que le vent parcourt en une oscillation ; c’est v. La courbe A₂* a été mesurée en soufflerie sur un tronçon de l’ancien tablier. Sous zéro, l’air freine ; au-dessus, il entretient.",
+        "curve": "Jusqu’à v = 2,1, l’air freine, puis la courbe monte fortement. Elle s’arrête à v = 5,75, soit 49 km/h pour l’ancien pont. Pour un vent plus fort, la page garde la dernière valeur. C’est une hypothèse ; une mesure plus ancienne monte encore.",
+        "critical": "À la limite, l’air apporte exactement ce que retire l’amortissement. Le v_c correspondant est fixé par l’amortissement. Un tablier plus rigide, donc un κ plus grand, oscille plus vite, et le vent doit être plus fort pour aller aussi loin en une oscillation.",
+        "critical_numbers": "Pour l’ancien pont, cela donne 30 km/h. Une maquette du pont entier s’est mise à flotter en soufflerie à l’équivalent de 26 km/h, et l’image de Larsen donne 31 à 34 km/h.",
+        "vortex_intro": "Et les tourbillons que l’on accuse souvent ? Derrière un tablier au repos, ils se détachent tour à tour dessus et dessous, à cette fréquence :",
+        "vortex": "Leur cadence croît avec le vent et dépend de la hauteur du tablier, non de sa torsion. Pour ce pont, S = 0,11 et D = 2,4 m.",
+        "vortex_numbers": "À 68 km/h, ce serait 0,85 par seconde ; à 16 km/h, tout juste 0,2, aussi souvent que la torsion. De tels tourbillons ont bien remué le pont, mais par vent plus faible et seulement de haut en bas, et ces ondulations cessaient d’elles-mêmes de croître. Il leur doit son surnom « Galloping Gertie », Gertie la galopante.",
+        "street": "Comment des tourbillons se détachent derrière un obstacle, c’est ce que montre",
+        "footbridge": "Sur une passerelle aussi, l’amortissement s’est changé en moteur, là par des gens au lieu du vent :"
+      },
+      "computed": {
+        "motion": "À gauche, l’inertie, l’amortissement et le rappel du tablier ; à droite, le moment de l’air, le tout par mètre de pont. À droite ne figure que la vitesse de rotation du tablier : au repos, l’air ne le met pas en marche. Le membre de droite peut donc être compté avec l’amortissement, et la solution est la formule de l’amplitude, sans étapes intermédiaires.",
+        "source": "L’inertie, la largeur, la cadence, la densité de l’air et la courbe viennent de l’article de Billah et Scanlan. Cinq points de la courbe y figurent dans un tableau ; les cinq au-dessous de v = 3,2 sont lus sur un dessin, à 0,005 près environ. Entre eux, la page trace des droites. Un second coefficient, qui ne fait que décaler un peu la cadence, est laissé de côté.",
+        "kept": "Le curseur de rigidité garde l’inertie, la part d’amortissement et la forme du tablier. Un tablier vraiment plus rigide aurait une autre forme, donc une autre courbe.",
+        "limits": "Dans l’équation, la torsion croît sans fin. La page s’arrête à 40° parce que le vrai pont s’est tordu à peu près jusque-là. Sur la maquette du pont entier, entre environ 26 et 56 km/h, la torsion ne croissait que jusqu’à une taille fixe, selon le vent. Ce calcul ne le montre pas. La page laisse toujours un demi-degré, pour qu’un vent plus fort trouve ensuite de quoi agir.",
+        "left_out": "Sont laissés de côté les mouvements du tablier de haut en bas, les câbles, les suspentes et les pylônes, les rafales et ce qui a fini par casser. Les curseurs ne disent rien d’un pont d’aujourd’hui."
+      },
+      "symbols": {
+        "size": "amplitude de chaque côté",
+        "size0": "amplitude au départ",
+        "zeta": "amortissement du tablier, en part du critique",
+        "zetaL": "ce que l’air apporte, en part de l’amortissement critique",
+        "omega": "pulsation de la torsion, 2π·n",
+        "t": "temps",
+        "rho": "masse volumique de l’air",
+        "B": "largeur du tablier",
+        "I": "moment d’inertie du tablier par mètre de pont",
+        "A2": "coefficient mesuré de l’air pour l’amortissement",
+        "v": "largeurs de tablier parcourues par le vent en une oscillation",
+        "U": "vitesse du vent",
+        "n": "fréquence de la torsion",
+        "Uc": "vent à la limite",
+        "vc": "valeur de v à la limite",
+        "kappa": "rigidité en torsion du tablier par mètre de pont",
+        "fs": "fréquence des tourbillons derrière le tablier au repos",
+        "S": "nombre de Strouhal du tablier",
+        "D": "hauteur du tablier",
+        "alpha": "inclinaison du tablier"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flutter": {
+          "critical": {
+            "title": "L’ancien pont flotte à partir de 29,9 km/h",
+            "setting": "Amortissement 0,5 %, rigidité de l’ancien pont.",
+            "reads": "Pour 0,5 %, le tableau de l’article donne un vent critique de 18,6 milles à l’heure.",
+            "why": "Vérifie le chemin de l’amortissement à la limite en passant par la courbe mesurée. Le tableau est arrondi à trois chiffres, d’où les 0,4 % admis."
+          },
+          "damped": {
+            "title": "Quatre fois plus d’amortissement : 49,2 km/h",
+            "setting": "Amortissement 2 %, rigidité de l’ancien pont.",
+            "reads": "Le tableau de l’article donne pour cela 30,6 milles à l’heure.",
+            "why": "Vérifie l’extrémité haute de la courbe mesurée. Là encore, 0,4 % sont admis pour l’arrondi."
+          },
+          "tunnel": {
+            "title": "En soufflerie, la maquette a flotté dès 25,6 km/h",
+            "setting": "Amortissement 0,5 %, jugé probable pour l’ancien pont.",
+            "reads": "Une maquette du pont entier au 1:50 s’est mise à flotter à 3,3 pieds par seconde. Pour le pont, cela fait 15,91 milles à l’heure.",
+            "why": "Compare la page à une mesure indépendante. Elle est 17 % au-dessus ; 20 % sont admis, car l’amortissement n’est qu’estimé et l’autre maquette était celle du pont entier."
+          },
+          "vortices": {
+            "title": "Les tourbillons viendraient environ une fois par seconde",
+            "setting": "Vent de 68 km/h, le tablier au repos.",
+            "reads": "Par un vent de 42 milles à l’heure, la cadence des tourbillons est d’environ 1 Hz, loin des 0,2 Hz du pont.",
+            "why": "Vérifie que les tourbillons ne suivent pas la cadence de la torsion. La source arrondit, la page trouve 0,85 Hz ; 20 % sont admis."
+          },
+          "grown": {
+            "title": "Après 100 secondes, le tablier est à 13,26°",
+            "setting": "Vent de 68 km/h, ancien pont, amplitude de 2° au départ.",
+            "reads": "L’équation du mouvement de l’article, calculée à petits pas.",
+            "why": "Vérifie la formule par laquelle la page fait avancer le temps, face à un calcul d’une autre main.",
+            "step": "L’équation est parcourue avec les nombres de l’article et A₂* = 0,290 en 20 000 pas de 5 ms. Après 100 s, vingt oscillations, les 2° sont devenus 6,6 fois plus grands : 13,26°."
+          },
+          "stiffer": {
+            "title": "Quatre fois plus rigide : 60,0 km/h",
+            "setting": "Amortissement 0,5 %, quatre fois la rigidité.",
+            "reads": "La fréquence d’une oscillation de torsion croît comme la racine de la rigidité ; la condition du flottement dépend du rapport entre vent et fréquence.",
+            "why": "Vérifie comment la limite monte avec la rigidité.",
+            "step": "Quatre fois la rigidité donne deux fois la fréquence, 0,4 Hz. La condition A₂* = 2Iζ/(ρB⁴) = 0,0723 mène, entre deux lignes du tableau, à v = 3,503. D’où U = 3,503 · 0,4 · 11,89 m = 16,66 m/s, soit 60,0 km/h."
+          }
+        }
+      },
+      "symbols": {
+        "flutter_Um": "vent dans la soufflerie",
+        "flutter_Uc": "vent à la limite",
+        "flutter_v": "largeurs de tablier parcourues par le vent en une oscillation",
+        "flutter_n": "fréquence de la torsion",
+        "flutter_B": "largeur du tablier",
+        "flutter_A2": "coefficient mesuré de l’air pour l’amortissement",
+        "flutter_I": "moment d’inertie du tablier par mètre de pont",
+        "flutter_zeta": "amortissement du tablier, en part du critique",
+        "flutter_rho": "masse volumique de l’air",
+        "flutter_fs": "fréquence des tourbillons derrière le tablier au repos",
+        "flutter_S": "nombre de Strouhal du tablier",
+        "flutter_U": "vitesse du vent",
+        "flutter_D": "hauteur du tablier",
+        "flutter_alpha": "inclinaison du tablier",
+        "flutter_omega": "pulsation de la torsion, 2π·n",
+        "flutter_kappa": "rigidité en torsion du tablier par mètre de pont"
+      }
+    }
+  }
+}

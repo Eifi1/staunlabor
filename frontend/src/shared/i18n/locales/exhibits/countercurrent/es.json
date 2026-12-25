@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "countercurrent": {
+      "at": {
+        "duck": "Un pato está de pie en el hielo. Su cuerpo está a 40 °C y sus pies van desnudos. Aun así necesitan sangre, y esta llega caliente del cuerpo.",
+        "vein": "Aquí ve usted el interior de su pata: una arteria baja la sangre y una vena la devuelve. Ponga las dos una junto a otra y observe cuánto calor cuestan todavía los pies."
+      },
+      "view_leg": "La pata del pato con la arteria y la vena, coloreadas según la temperatura de la sangre",
+      "view_chart": "La temperatura de la sangre en la arteria y la vena, del cuerpo al pie",
+      "view_loss": "La pérdida de calor según el contacto entre los vasos, para las tres disposiciones",
+      "scene": {
+        "body": "Cuerpo {{c}} °C",
+        "arrives": "hacia el pie",
+        "leaves": "desde el pie",
+        "returns": "de vuelta al cuerpo",
+        "ground": "Suelo {{c}} °C",
+        "loss": "{{watts}} W pasan al suelo"
+      },
+      "play": {
+        "title": "Cambie la vena de sitio",
+        "hint": "Elija cómo están la arteria y la vena en la pata. Fíjese en los vatios que pasan al suelo.",
+        "arrangement": "Arteria y vena",
+        "arrangements": {
+          "apart": "separadas",
+          "same": "mismo sentido",
+          "opposite": "sentido contrario"
+        },
+        "caption": "El azul es sangre fría y el rojo, caliente; la pata está dibujada demasiado ancha. Las flechitas muestran hacia dónde va la sangre, no a qué velocidad. Para ir en el mismo sentido, la vena tiene que subir primero, bajar junto a la arteria y volver a subir.",
+        "contact": "Contacto entre los vasos",
+        "contact_hint": "Cuánto calor pasa de un vaso a otro por cada grado de diferencia. Solo actúa cuando están juntos.",
+        "flow": "Sangre hacia los pies",
+        "flow_hint": "Para los dos pies juntos. Un pato puede estrechar sus vasos.",
+        "ground": "Suelo",
+        "ground_hint": "0 °C es hielo que se derrite.",
+        "loss": "Los pies cuestan",
+        "saved": "Ahorrado",
+        "exchanged": "Cedido en la pata",
+        "arrives": "Sangre hacia el pie",
+        "leaves": "Sangre desde el pie",
+        "returns": "Sangre de vuelta al cuerpo",
+        "status": {
+          "frost": "La sangre sale del pie a {{leaves}} °C: en este modelo se congelaría. Más sangre lo mantiene caliente, pero cuesta más calor.",
+          "apart": "Separadas, la sangre llega al pie a 40 °C. Son pies calientes, y cuestan {{loss}} W.",
+          "none": "Sin contacto no pasa nada de un vaso a otro: {{loss}} W, como separadas.",
+          "same": "Mismo sentido: {{loss}} W en vez de {{apart}} W. Por el camino las dos corrientes llegan como mucho a igualarse, y ahí se acaba.",
+          "opposite": "Sentido contrario: {{loss}} W en vez de {{apart}} W. La sangre llega al pie a {{arrives}} °C y vuelve al cuerpo a {{returns}} °C."
+        }
+      },
+      "chart": {
+        "up": "Temperatura de la sangre, °C",
+        "body": "Cuerpo",
+        "foot": "Pie",
+        "artery": "en la arteria",
+        "vein": "en la vena",
+        "caption": "Así de caliente está la sangre a lo largo de los dos vasos. La distancia sombreada empuja el calor al otro lado cuando se tocan. Los triángulos muestran hacia dónde fluye."
+      },
+      "loss": {
+        "up": "Pérdida en W",
+        "along": "Contacto entre los vasos en W/K",
+        "apart": "separadas",
+        "same": "mismo sentido",
+        "opposite": "sentido contrario",
+        "measured": "medido en ánades reales: {{watts}} W",
+        "caption": "5 ml de sangre por minuto, suelo a 0 °C. En el mismo sentido, más contacto pronto deja de ayudar; en sentido contrario sigue ayudando."
+      },
+      "model": {
+        "intro": "Dos corrientes de sangre iguales van una junto a otra, una caliente y otra fría. Cuánto calor pasa depende de lo bien que se toquen, de cuánta sangre fluya y en qué sentido.",
+        "stream": "A la izquierda está el calor que la sangre lleva consigo por cada grado. N dice cómo es de grande el contacto entre los vasos en comparación.",
+        "same": "Si las dos fluyen en el mismo sentido, pasa esta parte, medida por la diferencia a la entrada. Es la mitad como mucho: entonces las dos están igual de calientes.",
+        "opposite": "Si fluyen una contra otra, es esta parte. Con bastante contacto llega a ser casi todo.",
+        "loss": "En el pie, la sangre cede la parte φ de lo que está más caliente que el suelo. Lo que pasa al suelo depende de ambas cosas: del pie y de lo que ya se cedió en la pata.",
+        "numbers": "Con 5 ml de sangre por minuto y hielo bajo los pies, los vasos separados cuestan 9,0 W, en el mismo sentido 5,2 W y en sentido contrario 1,1 W. Menos sangre ahorra aún más: con 2 ml por minuto, en sentido contrario, quedan solo 0,2 W.",
+        "measured": "En ánades reales se midió en 1975: entre 0 y 20 °C, los pies perdían unos 0,49 W. Eso es el 5 % de todo su calor, escribe Ducks Unlimited Canada; el pato entero cedería entonces unos 10 W. Con sus valores supuestos, nuestro modelo parte de algo más del doble. Acertaría la medida con más contacto, 7,4 W/K, o con menos sangre, 3,2 ml por minuto.",
+        "frost": "Tampoco debe ahorrar demasiado. Sobre un suelo a −10 °C, la sangre en sentido contrario saldría del pie a −8 °C y este se congelaría. En el modelo, 12 ml por minuto lo mantienen justo por encima de cero y cuestan 5,8 W en vez de 1,4 W. Según Ducks Unlimited, también las aves acuáticas vuelven a dejar pasar más sangre a los pies bajo cero.",
+        "links": "Cómo ahorran calor otros animales, y un tubo que debe conducirlo lo mejor posible:"
+      },
+      "computed": {
+        "system": "Se calcula un equilibrio: en cada lugar de la pata la temperatura no cambia con el tiempo, solo cambia de un lugar a otro.",
+        "balance": "Lo que la arteria pierde en un tramo lo gana la vena. El más vale para el mismo sentido, el menos para el contrario.",
+        "solved": "Las dos ecuaciones tienen una solución exacta; nada se aproxima por pasos. Después se cierra el círculo: lo fría que sale la sangre del pie decide lo fría que llega allí la siguiente.",
+        "assumed": "Se suponen 5 ml de sangre por minuto para los dos pies, 3 W/K entre los vasos y 0,4 W/K entre los pies y el suelo. No encontramos ninguna medida de ello para un pato.",
+        "left_out": "No están en el modelo: lo que la pata pierde en el aire por el camino, las venas bajo la piel que esquivan el intercambio y las oleadas de sangre caliente en los pies fríos. Un ánade real tampoco tiene dos vasos, sino toda una red."
+      },
+      "sweet": {
+        "trick": "El truco es el sentido. Si las dos corrientes van igual, primero se encuentran la sangre más caliente y la más fría. La diferencia se derrite, y en la mitad se acaba.",
+        "against": "En sentido contrario, la sangre caliente encuentra otra que ya está casi caliente, y la enfriada, otra muy fría. Así queda en todas partes una pequeña diferencia, aquí de 3,6 °C, y el calor pasa durante todo el camino. La sangre llega al pie a 5,0 °C y vuelve a 36 °C. Los pies fríos no son, pues, el daño, sino la protección: lo que ya está frío apenas pierde más calor.",
+        "gill": "Las branquias usan lo mismo para el oxígeno: la sangre va contra el agua y, según Wikipedia, saca más del 80 %. En el mismo sentido, con dos corrientes iguales, pasaría como mucho la mitad."
+      },
+      "symbols": {
+        "C": "calor que la sangre lleva por cada grado",
+        "rho": "densidad de la sangre, 1,06",
+        "c": "capacidad calorífica de la sangre, 3,5",
+        "V": "sangre por segundo",
+        "k": "contacto entre los vasos",
+        "N": "contacto comparado con la corriente de sangre",
+        "eps_same": "parte cedida, mismo sentido",
+        "eps_opposite": "parte cedida, sentido contrario",
+        "phi": "parte que la sangre cede en el pie",
+        "G": "calor de los pies al suelo, 0,4",
+        "Q": "pérdida de calor de los pies",
+        "Tb": "temperatura del cuerpo, 40",
+        "Tg": "temperatura del suelo",
+        "eps": "parte cedida en la pata",
+        "Ta": "temperatura en la arteria",
+        "Tv": "temperatura en la vena",
+        "x": "lugar en la pata: 0 en el cuerpo, 1 en el pie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "countercurrent": {
+          "half": {
+            "title": "Mismo sentido: nunca más de la mitad",
+            "setting": "Mismo sentido, contacto 10 W/K, 1 ml de sangre por minuto.",
+            "reads": "Wikipedia: con corrientes iguales solo pasa la mitad, por largo que sea el intercambiador.",
+            "why": "Comprueba el límite con mucho contacto: 50 %."
+          },
+          "same": {
+            "title": "Mismo sentido con poco contacto",
+            "setting": "Mismo sentido, contacto 0,3 W/K, 5 ml de sangre por minuto.",
+            "reads": "Wikipedia: ε = (1 − e^(−N(1+C_r)))/(1 + C_r). Para corrientes iguales, C_r = 1.",
+            "why": "Comprueba la parte cedida antes de llegar a la mitad: 42,8 %."
+          },
+          "opposite": {
+            "title": "Sentido contrario: más de nueve décimas",
+            "setting": "Sentido contrario, contacto 3 W/K, 5 ml de sangre por minuto.",
+            "reads": "Wikipedia: para corrientes iguales una contra otra, ε = N/(1 + N).",
+            "why": "Comprueba la parte cedida en sentido contrario: 90,7 %."
+          },
+          "apart": {
+            "title": "Vasos separados: 8,98 W",
+            "setting": "Separadas, 5 ml de sangre por minuto, suelo a 0 °C.",
+            "reads": "Wikipedia: frente a una temperatura fija, una corriente cede la parte 1 − e^(−N). Los 104 °F del cuerpo, es decir 40 °C, son de Ehrlich y otros.",
+            "why": "Comprueba lo que cuestan los pies sin intercambio.",
+            "step": "5 ml por minuto llevan 1,06 · 3,5 · 5/60 = 0,309 W/K. De ello el pie toma 1 − e^(−0,4/0,309) = 72,6 %. Por una diferencia de 40 °C son 8,98 W."
+          },
+          "loop": {
+            "title": "Sentido contrario: 1,12 W, vuelta a vuelta",
+            "setting": "Sentido contrario, contacto 3 W/K, 5 ml de sangre por minuto, suelo a 0 °C.",
+            "reads": "Wikipedia: las partes para corrientes contrarias y para una corriente frente a una temperatura fija.",
+            "why": "Comprueba el circuito cerrado de pata y pie.",
+            "step": "Empiece con 0 °C en la vena. La sangre hacia el pie está entonces a 40 − 0,907 · 40 = 3,7 °C, y tras el pie queda el 27,4 % de eso. Vuelva a empezar con ese valor hasta que nada cambie: 4,97 °C de ida, 1,36 °C de vuelta, por 0,309 W/K son 1,12 W."
+          }
+        }
+      },
+      "symbols": {
+        "countercurrent_N": "contacto comparado con la corriente de sangre",
+        "countercurrent_k": "contacto entre los vasos",
+        "countercurrent_C": "calor que la sangre lleva por cada grado",
+        "countercurrent_Q": "pérdida de calor de los pies",
+        "countercurrent_G": "calor de los pies al suelo, 0,4",
+        "countercurrent_Tb": "temperatura del cuerpo, 40",
+        "countercurrent_Tg": "temperatura del suelo",
+        "countercurrent_phi": "parte que la sangre cede en el pie",
+        "countercurrent_Ta": "temperatura en la arteria",
+        "countercurrent_Tv": "temperatura en la vena",
+        "countercurrent_epsilon": "parte cedida en la pata"
+      }
+    }
+  }
+}

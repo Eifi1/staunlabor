@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "neckercube": {
+      "at": {
+        "lines": "Egy kocka tizenkét egyforma vonalból. Elöl a bal alsó négyzet van, vagyis a kocka Ön alatt áll. Vagy elöl a jobb felső négyzet van, és akkor alulról látja. Aki tovább nézi, annak a kép többnyire átugrik az egyikből a másikba, pedig a rajzon semmi sem változik.",
+        "do": "Nézze egy percig, és nyomjon gombot, valahányszor a kocka átfordul. Alatta egy modell nézi ugyanezt a rajzot. Azon átállíthatja, ami a fejben rejtve marad.",
+        "private": "A gombnyomásai ezen az oldalon maradnak: semmit sem tárolunk, semmit sem küldünk el. Az átfordulások száma emberenként nagyon különböző, és ez az oldal semmilyen következtetést nem von le belőle Önről."
+      },
+      "view_cube": "Kocka tizenkét egyforma vonalból, semmi sem jelzi, melyik négyzet van elöl",
+      "view_model": "Melyik kockát látja éppen a modell, és két olvasatának utolsó fél perce",
+      "view_waits": "Milyen gyakran mennyit várt a modell a következő átfordulásig",
+      "view_yours": "Milyen gyakran mennyit várt Ön a következő átfordulásig",
+      "view_causes": "A modell tíz perce csíkokban: csak fáradás, csak lökések, mindkettő",
+      "model_view": {
+        "above": "felülről",
+        "below": "alulról",
+        "active": "a két olvasat aktivitása",
+        "tired": "a fáradtságuk",
+        "ago": "{{s}} s-mal ezelőtt",
+        "now": "most"
+      },
+      "waits": {
+        "count": "darabszám, összesen {{n}} várakozás",
+        "axis": "másodperc a következő átfordulásig"
+      },
+      "causes": {
+        "fatigue": "csak fáradás",
+        "jolts": "csak véletlen lökések",
+        "both": "mindkettő",
+        "flips": "átfordulás: {{n}}",
+        "axis": "tíz perc",
+        "caption": "A modell három futása az oldal kezdőértékeivel és ugyanazokkal a véletlen számokkal. A szín mutatja, melyik kockát látja. Az első két sorban a két ok egyike ki van kapcsolva."
+      },
+      "run": {
+        "title": "Egy perc nézés",
+        "hint": "Minden átfordulásnál nyomja meg a nagy gombot, a szóközt vagy az Entert. A várakozásokat az első nyomástól számoljuk.",
+        "start": "Indítás",
+        "stop": "Leállítás",
+        "pad": "Átfordult!",
+        "task": "Feladat",
+        "task_look": "csak nézni",
+        "task_hold": "megtartani",
+        "task_hurry": "gyorsan fordítani",
+        "left": "még {{s}} s",
+        "caption": "A rajz az egész perc alatt ugyanaz. Ami átfordul, az Ön fejében fordul át.",
+        "waits_caption": "Oszlopok: az Ön várakozásai nyomástól nyomásig. Vonal: az azonos átlagú és szórású gamma-eloszlás. Ennyi várakozás az alakját csak nagyjából rögzíti.",
+        "status": {
+          "idle": "Kész. Válasszon feladatot, és nyomja meg az „Indítás” gombot.",
+          "on_look": "Nézze nyugodtan, erőltetés nélkül, és nyomjon minden átfordulásnál.",
+          "on_hold": "Próbálja megtartani az egyik kockát, és nyomjon, ha mégis átfordul.",
+          "on_hurry": "Próbálja a kockát minél többször átfordítani, és nyomjon minden alkalommal.",
+          "none": "Ebben a percben nem volt nyomás. Van, akinek a kocka ritkán fordul át. Segít, ha előbb az egyik, majd a másik négyzetet képzeli előre?",
+          "few": "Átfordulás ebben a percben: {{n}}. Tizenkét ember ugyanezzel a feladattal átlagosan {{people}} alkalommal nyomott. A várakozások eloszlásához legalább {{needed}} nyomás kell.",
+          "found": "{{n}} átfordulás, átlagosan {{mean}} másodpercenként. Tizenkét ember ugyanezzel a feladattal egy perc alatt átlagosan {{people}} alkalommal nyomott."
+        }
+      },
+      "play": {
+        "title": "Egy modell is nézi",
+        "hint": "Két olvasat elnyomja egymást. A látható elfárad, és véletlen lökések rázzák mindkettőt. Állítsa az egyiket vagy a másikat nullára.",
+        "again": "Új véletlen",
+        "caption": "Fent: a kocka, amelyet a modell éppen lát. Alatta, hogy az elmúlt fél percben mennyire volt aktív és fáradt a két olvasat. A csík mutatja, melyik volt érvényben.",
+        "waits_caption": "Oszlopok: a modell várakozásai tíz perc alatt, az első perc nélkül. Vonal: az azonos átlagú és szórású gamma-eloszlás. Szórás nélkül nincs vonal.",
+        "fatigue": "Fáradás φ",
+        "fatigue_hint": "Mennyire gyengíti a fáradás az olvasatot.",
+        "noise": "Véletlen lökések σ",
+        "noise_hint": "Milyen erősen rázza a véletlen a két olvasatot.",
+        "grip": "Kölcsönös elnyomás β",
+        "grip_hint": "Minél erősebb, annál nehezebben tör fel a másik olvasat.",
+        "recover_s": "Elfáradás ideje τₐ",
+        "recover_s_hint": "Milyen lassan fárad el és pihen meg egy olvasat.",
+        "mean_tile": "átlagos várakozás",
+        "scatter_tile": "szórás",
+        "shape_tile": "alak α",
+        "shape_note": "1: tiszta véletlen, nagyon nagy: óra",
+        "likely_tile": "leggyakoribb várakozás a vonal szerint",
+        "often_tile": "átfordulás percenként",
+        "own_tile": "várakozás lökések nélkül",
+        "own_never": "lökések nélkül nem fordul át",
+        "status": {
+          "still": "A számolt kilenc percben a modell egyszer sem fordul át: megmarad egy kockánál.",
+          "seldom": "A modell olyan ritkán fordul át, hogy a várakozásairól semmit sem lehet mondani.",
+          "clock": "A modell óraként fordul át, {{mean}} másodpercenként: a fáradás egymaga ledönt minden olvasatot, és véletlen nem zavarja.",
+          "needs": "A modell átlagosan {{mean}} másodpercenként fordul át, szabálytalanul, {{shape}} alakkal. A véletlen lökések nélkül megmaradna egy kockánál.",
+          "both": "A modell átlagosan {{mean}} másodpercenként fordul át, {{shape}} alakkal. Lökések nélkül is átfordulna, de akkor szabályosan, {{own}} másodpercenként."
+        }
+      },
+      "model": {
+        "intro": "A rajz lapos. Nincs benne, milyen mélyen van egy sarok. Ezért ugyanahhoz a tizenkét vonalhoz egy második kocka is illik, amelynél az eleje és a hátulja felcserélődik, és a másik oldalról látszik.",
+        "picture": "A kocka Z mélységű pontja a képen c·Z-vel jobbra és d·Z-vel feljebb jelenik meg. A második kocka ugyanoda esik 1 − Z mélységgel és ellentétes eltolással.",
+        "rivals": "Hogy melyik érvényes, azt az agy dönti el. Az oldal modellje, amelyet Pastukhov és társai 2013-ban Laing és Chow nyomán egyszerűsítettek, minden olvasatnak aktivitást és fáradtságot ad.",
+        "active": "Az olvasat aktivitása azt követi, ami eléri: magát a rajzot, levonva a másik olvasat nyomását és a saját fáradtságát, hozzá egy véletlen lökés. A másodikra ugyanez érvényes felcserélt 1-es és 2-es számmal.",
+        "soft": "Az F függvény ebből 0 és 1 közötti számot csinál: messze nulla alatt szinte semmit, messze fölötte majdnem 1-et, közte lágy átmenettel.",
+        "tired": "A fáradtság lassan követi az aktivitást: nő, amíg az olvasat érvényben van, és csökken, amíg el van nyomva.",
+        "numbers": "A φ = 0,25, β = 1,75, I₀ = 0,5 és σ = 0,15 kezdőérték ebből a munkából való; a 3 s-os elfáradási időt itt választottuk. Ezekkel a modell átlagosan 4,8 másodpercenként fordul át, a várakozások szórása 2,5 s, alakjuk 3,7. Más véletlen számokkal nyolc futásban az alak 2,8 és 4,4 közé esett.",
+        "waits": "Hogy mikor jön a következő átfordulás, nem jósolható meg, de sok várakozás eloszlása igen. Gyakran gamma-eloszlással írják le.",
+        "gamma": "Ilyen sűrűn vannak a várakozások a t időtartam körül. A kinézetet az α alak dönti el: 1-nél a rövid várakozás a leggyakoribb, nagy értékeknél mind az átlag körül tolong.",
+        "shape": "Az alak és a lépték a várakozások átlagából és szórásából adódik. Az oldal így olvassa az Ön várakozásait és a modellét.",
+        "measured": "Laboratóriumban 20 ember átlagosan 3,96 s-ig látta egy-egy kockát, egy másik vizsgálatban öt megfigyelő 6,6 s-ig, emberenként nagy különbségekkel. Az alakra ez a második vizsgálat három különböző átforduló képen 3,7 ± 0,7-et kapott. A gamma-eloszlás azonban csak leírás: a 20 emberből 18-nál egy másik görbe, a lognormális eloszlás jobban illett.",
+        "limits": "A modell egyformán bánik a két kockával. Az emberek nem: a legtöbben tovább látják azt a kockát, amelyik alattuk áll. Hogy hová nézünk, mire figyelünk és mit akarunk, az nem szerepel a modellben, két aktivitása pedig egész ideghálózatokat képvisel."
+      },
+      "computed": {
+        "system": "Két aktivitás és két fáradtság négy csatolt egyenletet ad. A böngésző Euler módszerével, 2 ms-os lépésekben számolja őket, ami a modell leggyorsabb idejének ötöde. A véletlen lökések 100 ms alatt feledődnek; minden lépésben pontosan követjük őket.",
+        "jolt": "Egy lépés után minden lökésből a q rész marad, és friss véletlen adódik hozzá, éppen annyi, hogy a szórás σ maradjon.",
+        "flip": "A modell akkor számít átfordultnak, amikor az addig elnyomott olvasat aktivitása negyedével meghaladja a másikét. Tíz percet számolunk, az elsőt nem vesszük figyelembe, mert ott még érződik a kezdet.",
+        "yours": "Az oldal ugyanígy olvassa az Ön várakozásait, nyomástól nyomásig. Ami az első előtt és az utolsó után van, az csonka, nem számít. Egy perc nem rögzíti az alakot: ha a modell futását 14 várakozásos darabokra vágjuk, az alak az egyikben 3 alatt, egy másikban 6 fölött van.",
+        "left_out": "Nem számoltunk azzal, hogy egy várakozás kissé függ az előzőktől, hogy az átfordulások az első percekben gyakran lassulnak, és hogy az átfordulás és a nyomás között idő telik el."
+      },
+      "sweet": {
+        "trick": "Mivel a rajzból hiányzik a mélység, két kocka egyformán jól illik rá, és a szem nem kap jelzést, melyik érvényes. A modellben a két olvasat elnyomja egymást. Az egyik felülkerekedik, elfárad, és így könnyebb ledönteni. Ekkor elég egy véletlen lökés, és a másik veszi át a helyét. A kezdőértékekkel egyik ok sem jut messzire egymagában: tíz perc alatt a modell csak fáradással egyszer sem fordul át, csak lökésekkel 5 alkalommal, mindkettővel 127 alkalommal.",
+        "why": "Ez nem bizonyítja, hogy a fejben is így történik. Az együttes hatás mellett a várakozások szólnak: ha minden tiszta véletlen volna, a legrövidebbek lennének a leggyakoribbak. Ha egy erős fáradás egymaga hajtaná, óraként fordulna át. A mért értékek a kettő közé esnek. De a modell szerzői maguk is figyelmeztetnek, hogy egészen különböző keverékek ugyanazt az alakot adják.",
+        "will": "Az akaratnak van beleszólása, de nem övé az utolsó szó. Egy vizsgálatban tizenkét ember egy perc alatt átlagosan 14,75 alkalommal nyomott, amikor csak nézte, és 23,67 alkalommal, amikor minél gyorsabban kellett átfordítania. Amikor egy kockát kellett megtartaniuk, azt hosszabban látták egyhuzamban, mediánban 6,04 s-ig 4,12 helyett, de még így is 13,83 alkalommal nyomtak.",
+        "impossible": "Egy rajz, amelyhez elsőre semmilyen testet sem találunk:",
+        "decay": "Várakozás a tiszta véletlenre, ahol semmi sem fárad el:"
+      },
+      "symbols": {
+        "xy": "a pont helye a képen, élhosszban",
+        "XYZ": "a pont helye a kockán, Z hátrafelé, élhosszban",
+        "cd": "mennyivel jobbra és feljebb rajzoljuk a hátsó négyzetet, élhosszban",
+        "r1": "a két olvasat aktivitása, 0 és 1 között",
+        "a1": "a két olvasat fáradtsága, 0 és 1 között",
+        "n1": "a két olvasatot érő véletlen lökések",
+        "I0": "amit a rajz ad mindkét olvasatnak, 0,5",
+        "beta": "milyen erősen nyomják el egymást az olvasatok",
+        "phi": "mennyire gyengít a fáradás",
+        "F": "lágy kapcsoló 0-ról 1-re",
+        "k": "a lágy átmenet szélessége, 0,1",
+        "tr": "milyen gyorsan követ az aktivitás, 0,01 s",
+        "ta": "az elfáradás és a pihenés ideje",
+        "tn": "meddig hat egy lökés, 0,1 s",
+        "t": "idő",
+        "sigma": "a lökések szórása",
+        "p": "a várakozások sűrűsége",
+        "alpha": "a gamma-eloszlás alakja",
+        "theta": "a gamma-eloszlás léptéke",
+        "Gamma": "gammafüggvény, a faktoriális tetszőleges számra: Γ(n) = (n − 1)!",
+        "m": "a várakozások átlaga",
+        "s": "a várakozások szórása",
+        "n": "a lökés most és egy lépéssel később",
+        "q": "egy lépés után megmaradó rész",
+        "dt": "lépésköz, 0,002 s",
+        "xi": "friss véletlen szám az 1 szórású haranggörbéből"
+      }
+    },
+    "checks": {
+      "cases": {
+        "neckercube": {
+          "still": {
+            "title": "Lökések nélkül: egyszer sem fordul át",
+            "setting": "A kezdőértékek, de a lökések nullán.",
+            "reads": "Hányszor fordul át a modell tíz perc alatt.",
+            "why": "Azt ellenőrzi, hogy a modell ott van, ahová a forrás rajzolja: abban a tartományban, ahol véletlen nélkül egy olvasatnál marad."
+          },
+          "shape": {
+            "title": "A mért alak: 3,7",
+            "setting": "Az oldal kezdőértékei, az első véletlennel.",
+            "reads": "A várakozások α alakja.",
+            "why": "A futást azzal veti össze, amit három átforduló képen mértek. A megengedett eltérés 19 %, a forrás ± 0,7-e. Hogy ilyen pontosan egyezik, szerencse: más véletlen számokkal az alak 2,8 és 4,4 közé esett."
+          },
+          "mean": {
+            "title": "A mért várakozás: 6,6 s",
+            "setting": "Az oldal kezdőértékei, az első véletlennel.",
+            "reads": "A várakozások átlaga.",
+            "why": "Csak a nagyságrendet ellenőrzi. Az öt megfigyelő 5 s-mal tért el egymástól, ezért az átlaguk csak 34 %-ra ismert. Az elfáradás idejét pedig ez az oldal választotta."
+          },
+          "chance": {
+            "title": "Csak véletlen: a szórás egyenlő az átlaggal",
+            "setting": "A fáradás nullán, a lökések 0,2-n.",
+            "reads": "A várakozások szórása osztva az átlagukkal.",
+            "why": "Ahol semmi sem fárad el, minden pillanat majdnem egyformán jó az átfordulásra, és a várakozások nagyjából exponenciális eloszlást követnek. Mintegy 75 várakozásnál az arány 12 %-ra ismert."
+          },
+          "peak": {
+            "title": "A vonal csúcsa: 3,50 s",
+            "setting": "Az oldal kezdőértékei, az első véletlennel.",
+            "reads": "Hol a legmagasabb a gamma-eloszlás.",
+            "why": "Az alakot és a léptéket a forrás képletével veti össze: az átlagból levonjuk a szórás négyzetének és az átlagnak a hányadosát. A leggyakoribb várakozás rövidebb az átlagosnál."
+          },
+          "twice": {
+            "title": "Kétszer lassabb fáradás: kétszeres idő",
+            "setting": "A fáradás 1-en, lökések nélkül, 8 s elfáradási idő, összevetve 4 s-mal.",
+            "reads": "A 8 s-hoz tartozó várakozás osztva a 4 s-hoz tartozóval.",
+            "why": "Azt ellenőrzi, hogy véletlen nélkül a fáradás adja az ütemet. 2 % hiányzik, mert maga az átfordulás is időbe telik, ami nem nő a többivel. A megengedett eltérés 3 %.",
+            "step": "A fáradás egyenletében az idő csak a τₐ törtrészeként szerepel, az aktivitások pedig szinte azonnal követik. Ha τₐ kétszeres, ugyanaz a folyamat fele olyan gyorsan zajlik, és minden várakozás kétszer olyan hosszú."
+          }
+        }
+      },
+      "symbols": {
+        "neckercube_N": "az átfordulások száma tíz perc alatt",
+        "neckercube_sigma": "a lökések szórása",
+        "neckercube_beta": "milyen erősen nyomják el egymást az olvasatok",
+        "neckercube_phi": "mennyire gyengít a fáradás",
+        "neckercube_alpha": "a gamma-eloszlás alakja",
+        "neckercube_m": "a várakozások átlaga",
+        "neckercube_s": "a várakozások szórása",
+        "neckercube_theta": "a gamma-eloszlás léptéke",
+        "neckercube_ta": "az elfáradás és a pihenés ideje",
+        "neckercube_waits": "a várakozások száma",
+        "neckercube_T": "egy-egy várakozás átfordulástól átfordulásig",
+        "neckercube_tmax": "leggyakoribb várakozás a gamma-eloszlás szerint",
+        "neckercube_own": "várakozás lökések nélkül"
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "rcd": {
+      "at": {
+        "box": "Im Sicherungskasten sitzt neben den Leitungsschutzschaltern oft ein breiterer Schalter mit einer Prüftaste. Darin steckt ein Eisenring, durch den beide Drähte des Stromkreises laufen: der hin zum Gerät und der zurück.",
+        "you": "Hier öffnet sich ein Nebenweg für den Strom, etwa durch einen Menschen in die Erde. Sie bestimmen, wie viel Widerstand er hat. Merkt es der Schalter, und wie schnell muss er sein?"
+      },
+      "view_scene": "Zwei Drähte laufen vom Netz durch einen Schalter und einen Eisenring zum Gerät; dahinter zweigt ein Nebenweg ab",
+      "view_wave": "Oben die Ströme hin und zurück im Ring, unten was von beiden übrig bleibt, im Lauf der Zeit",
+      "view_zones": "Wie lange welcher Strom fliessen darf: die Kurve c1, die Stufen des Schalters und der Strom im Nebenweg",
+      "scene": {
+        "ring": "Eisenring",
+        "out": "hin {{amps}} A",
+        "back": "zurück {{amps}} A",
+        "load": "Gerät",
+        "trip": "Auslöser",
+        "mains": "230 V",
+        "time": "{{ms}} ms",
+        "astray": "{{ma}} mA",
+        "ground": "in die Erde",
+        "wires": "von Draht zu Draht"
+      },
+      "wave": {
+        "above": "Im Ring hin und zurück, in A",
+        "below": "Was übrig bleibt, in mA",
+        "caption": "Unten steht die Zeit in Millisekunden; bei 0 öffnet sich der Nebenweg. Der Rückstrom zählt umgekehrt, weil er andersherum durch den Ring läuft. Der Rest hat unten einen viel feineren Massstab, der sich anpasst; gestrichelt ist der Bemessungsstrom des Schalters."
+      },
+      "zones": {
+        "c1": "Kurve c1: darunter ist Kammerflimmern unwahrscheinlich",
+        "steps": "So lange darf der {{ma}}-mA-Schalter höchstens brauchen",
+        "along": "Strom im Nebenweg, in mA",
+        "caption": "Nach oben die Dauer, beide Achsen in Zehnerpotenzen. Der dicke Strich ist Ihr Strom, solange er höchstens fliesst; ein Pfeil heisst: Der Schalter muss nicht abschalten. Die Kurve gilt für Wechselstrom von der linken Hand zu den Füssen."
+      },
+      "compare": {
+        "view": "Zwei Balken: wie viel von dem, worauf er eingestellt ist, jeder der beiden Schalter bekommt",
+        "breaker": "Leitungsschutzschalter für 16 A",
+        "breaker_says": "{{amps}} A fliessen; {{holds}} A muss er eine Stunde lang tragen",
+        "ring": "FI-Schalter mit 30 mA",
+        "ring_says": "{{ma}} mA fehlen; ab {{rated}} mA muss er abschalten",
+        "caption": "Derselbe Augenblick für zwei Schalter: 10 A im Gerät, 230 mA in die Erde. Der Strich ist für jeden seine eigene Marke, 18.1 A oder 30 mA; die Balken sind Vielfache davon."
+      },
+      "play": {
+        "title": "Einen Nebenweg öffnen",
+        "hint": "Lassen Sie die Zeit laufen: Nach zwei Schwingungen öffnet sich der Nebenweg. Ändern Sie dann seinen Widerstand, den Schalter oder das Ziel des Nebenwegs, und lassen Sie die Zeit noch einmal laufen.",
+        "caption": "40-mal langsamer als in Wirklichkeit. Die Pfeile zeigen den Strom in diesem Augenblick, die Zahlen seinen Effektivwert. Fehlt Strom, leuchtet der Ring; wie hell, ist nur angedeutet. Der Schalter nimmt sich hier die längste erlaubte Zeit.",
+        "path": "Der Nebenweg führt",
+        "path_ground": "in die Erde",
+        "path_wires": "zum anderen Draht",
+        "rated": "Bemessungsstrom des Schalters",
+        "load": "Strom im Gerät",
+        "load_hint": "Was das Gerät braucht, als Effektivwert. Ein Wasserkocher mit 2300 W nimmt 10 A.",
+        "path_kohm": "Widerstand des Nebenwegs",
+        "path_kohm_hint": "Alles zusammen, was auf dem Nebenweg liegt. Je mehr, desto weniger Strom nimmt ihn.",
+        "out": "Hin",
+        "back": "Zurück",
+        "missing": "Es fehlen",
+        "share": "Fehlender Anteil",
+        "limit": "Schalter aus nach höchstens",
+        "curve": "Ohne Abschalten an c1 nach",
+        "status": {
+          "must_high": "Es fehlen {{missing}} mA. Der Schalter muss nach höchstens {{limit}} ms aus sein. Ohne ihn erreichte der Strom nach {{curve}} ms die Kurve c1.",
+          "must_low": "Es fehlen {{missing}} mA. Der Schalter muss nach höchstens {{limit}} ms aus sein. Die Kurve c1 erreichte dieser Strom auch ohne ihn nicht.",
+          "may_high": "Es fehlen {{missing}} mA, mehr als die Hälfte von {{rated}} mA, aber weniger als das Ganze: Der Schalter darf abschalten, muss aber nicht. Bleibt er an, ist nach {{curve}} ms die Kurve c1 erreicht.",
+          "may_low": "Es fehlen {{missing}} mA, mehr als die Hälfte von {{rated}} mA, aber weniger als das Ganze: Der Schalter darf abschalten, muss aber nicht. Die Kurve c1 erreicht dieser Strom nicht.",
+          "not_high": "Es fehlen {{missing}} mA, höchstens die Hälfte von {{rated}} mA: Der Schalter muss an bleiben. Nach {{curve}} ms ist die Kurve c1 erreicht.",
+          "not_low": "Es fehlen {{missing}} mA, höchstens die Hälfte von {{rated}} mA: Der Schalter muss an bleiben. Die Kurve c1 erreicht dieser Strom nicht.",
+          "blind_high": "Hin und zurück fliesst gleich viel, dem Ring fehlt nichts: Der Schalter bleibt an, obwohl {{astray}} mA den Nebenweg nehmen. Nach {{curve}} ms ist die Kurve c1 erreicht.",
+          "blind_low": "Hin und zurück fliesst gleich viel, dem Ring fehlt nichts: Der Schalter bleibt an, obwohl {{astray}} mA den Nebenweg nehmen. Die Kurve c1 erreicht dieser Strom nicht."
+        }
+      },
+      "model": {
+        "intro": "Im Kreislauf geht kein Strom verloren: So viel, wie durch den einen Draht zum Gerät fliesst, fliesst durch den anderen zurück. Der Schalter führt beide durch denselben Eisenring. Weil sie in entgegengesetzter Richtung hindurchlaufen, heben sich ihre Magnetfelder im Eisen auf.",
+        "ring": "Rund um den Ring zählt nur die Summe der Ströme, die durch sein Loch gehen: hin minus zurück, in jedem Augenblick.",
+        "any_load": "Fliessen 10 A durchs Gerät und 230 mA über den Nebenweg in die Erde, gehen 10.23 A durch den Ring hin und 10 A zurück: 2.2 % fehlen. Ohne Nebenweg bleibt im Modell nichts übrig, bei 16 A so wenig wie bei 1 A. Darum kann der Schalter auf so kleine Ströme achten.",
+        "to_transformer": "Der Rest magnetisiert das Eisen im Takt des Netzes. Eine Wicklung um den Ring macht daraus den Strom, der den Schalter auslöst. Das ist ein Transformator:",
+        "astray": "Über den Nebenweg fliesst, was die Netzspannung durch seinen Widerstand treibt. Führt er in die Erde, fehlt genau das im Ring.",
+        "resistance": "Der Regler beginnt bei 1000 Ω. So viel rechnet der Fachverband BEAMA für das Innere des Körpers; die Haut kann mehrere Tausend Ohm dazugeben, dazu kommen Schuhe und Boden. Ein Bericht der IEC von 1984 nennt für 220 V von Hand zu Hand oder Hand zu Fuss: Bei 5 % der Menschen sind es höchstens 1000 Ω, bei der Hälfte höchstens 1350 Ω.",
+        "times": "So lange darf ein Schalter ohne eingebaute Verzögerung nach der Norm EN 61008-1 höchstens brauchen. Bis zur Hälfte seines Bemessungsstroms muss er an bleiben, zwischen halbem und ganzem darf er abschalten. Zwischen zwei Stufen nimmt die Seite die längere Zeit.",
+        "curve": "Wie gefährlich ein Strom ist, hängt auch von seiner Dauer ab. Beim Kammerflimmern zucken die Fasern des Herzmuskels ungeordnet, und das Herz pumpt nicht mehr. Der Bericht der IEC zieht eine Kurve, c1, unter der das unwahrscheinlich ist: 500 mA für 10 ms, 50 mA für 1 s, 40 mA ab 3 s. Sie beruht vor allem auf Tierversuchen. 230 mA erreichen sie in dieser Rechnung nach rund 0.3 s; ein 30-mA-Schalter muss nach 0.04 s aus sein."
+      },
+      "computed": {
+        "closed": "Nichts wird Schritt für Schritt gerechnet: Die Ströme sind Sinuskurven mit 50 Hz bei 230 V, die Zeiten folgen aus den Formeln. Ausser bei den Pfeilen und Wellen stehen überall Effektivwerte; der Scheitel einer Welle liegt 1.41-mal so hoch.",
+        "between": "Zwischen zwei bekannten Punkten verläuft die Kurve c1 hier gerade, wenn beide Achsen in Zehnerpotenzen gehen. So folgt, wann ein Strom sie erreicht.",
+        "chosen": "Der Bericht nennt 500 mA bei 10 ms, 400 mA bei 100 ms, 50 mA bei 1 s und 40 mA ab 3 s. Dazwischen spricht er nur von einer glatten Kurve. 365 mA bei 200 ms, 200 mA bei 350 ms und 100 mA bei 500 ms haben wir aus seiner Abbildung abgelesen, auf etwa ein Zehntel genau.",
+        "left_out": "Weggelassen sind: die Haut, deren Widerstand sinkt, während Strom fliesst; der Augenblick im Herzschlag, in den der Schlag fällt; kleine Ströme, die in jeder Anlage zur Erde entweichen; Gleichstrom, den ein solcher Ring nicht bemerkt; und der Lichtbogen zwischen den Kontakten.",
+        "to_mains": "Warum der Netzstrom fünfzig Mal pro Sekunde hin und her schwingt:"
+      },
+      "sweet": {
+        "trick": "Der Schalter merkt nicht, dass jemand den Draht berührt. Er merkt, dass Strom fehlt. Ein gewöhnlicher Leitungsschutzschalter sieht nur, was hinfliesst: 10.23 A statt 10 A. Einer für 16 A muss 18.1 A eine Stunde lang tragen, ohne auszulösen. Er ist hier nicht zu langsam, er bekommt gar nichts zu bemerken; er schützt die Leitung vor zu viel Strom. Im Ring dagegen bleiben 230 mA übrig, mehr als siebenmal so viel wie die 30 mA, ab denen der Schalter abschalten muss.",
+        "thirty": "Warum gerade 30 mA? Unter seinem Bemessungsstrom muss ein Schalter nie abschalten, auch nach Stunden nicht. Bei 30 mA bleibt das unter den 40 mA, bei denen die Kurve c1 endet. Bei einem 100-mA-Schalter dürften fast 100 mA fliessen, und die erreichen c1 in dieser Rechnung nach einer halben Sekunde. Schalter ab 100 mA schützen laut BEAMA vor Bränden, Menschen aber nicht vollständig.",
+        "limits": "Den Schlag verhindert der Schalter nicht: Bis er aus ist, fliesst der ganze Strom. Unter der Kurve ist Kammerflimmern unwahrscheinlich, nicht ausgeschlossen. Und führt der Nebenweg vom einen Draht zum anderen, kommt aller Strom durch den Ring zurück. Dann ist auch ein Mensch für den Schalter nur ein Gerät wie jedes andere."
+      },
+      "symbols": {
+        "H": "Magnetfeld im Eisen",
+        "s": "kleines Stück Weg rund um den Ring",
+        "i_out": "Strom durch den Ring zum Gerät, in diesem Augenblick",
+        "i_back": "Strom durch den Ring zurück, in diesem Augenblick",
+        "t": "Zeit",
+        "missing": "fehlender Strom, Effektivwert",
+        "U": "Netzspannung, 230 V",
+        "R": "Widerstand des ganzen Nebenwegs",
+        "t_off": "Zeit, bis der Schalter aus ist",
+        "rated": "Bemessungsstrom des Schalters, etwa 30 mA",
+        "t_curve": "Zeit, nach der der Strom die Kurve c1 erreicht",
+        "I": "Strom im Nebenweg",
+        "first": "der bekannte Punkt davor: Zeit und Strom",
+        "second": "der bekannte Punkt danach: Zeit und Strom",
+        "k": "wie weit zwischen den beiden Punkten, 0 bis 1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rcd_i_out": "Strom durch den Ring zum Gerät, in diesem Augenblick",
+        "rcd_i_back": "Strom durch den Ring zurück, in diesem Augenblick",
+        "rcd_missing": "fehlender Strom, Effektivwert",
+        "rcd_U": "Netzspannung, 230 V",
+        "rcd_R": "Widerstand des ganzen Nebenwegs",
+        "rcd_t_off": "Zeit, bis der Schalter aus ist",
+        "rcd_rated": "Bemessungsstrom des Schalters, etwa 30 mA",
+        "rcd_I_c1": "Strom, bei dem die Kurve c1 zu einer Dauer liegt"
+      },
+      "cases": {
+        "rcd": {
+          "body": {
+            "title": "Der Strom durch 1000 Ω: 230 mA",
+            "setting": "Nebenweg in die Erde mit 1.0 kΩ.",
+            "reads": "BEAMA: Berührt jemand Netzspannung und Erde, fliessen in der Grössenordnung 230 mA; der Körper hat innen rund 1000 Ω.",
+            "why": "Prüft den Strom im Nebenweg. Von Hand: 230 V durch 1000 Ω."
+          },
+          "fast": {
+            "title": "Fünfmal so viel wie nötig: 40 ms",
+            "setting": "30-mA-Schalter, Nebenweg 1.5 kΩ: Es fehlen 153 mA.",
+            "reads": "BEAMA: Schalter für 30 mA schalten bei 150 mA innert 40 ms ab.",
+            "why": "Prüft die kürzeste der drei Stufen."
+          },
+          "half": {
+            "title": "Bis 15 mA bleibt er an",
+            "setting": "30-mA-Schalter, Nebenweg 15.4 kΩ: Es fehlen 14.9 mA, knapp unter der Grenze.",
+            "reads": "Ein Schalter darf erst oberhalb des halben Bemessungsstroms auslösen.",
+            "why": "Sucht den grössten fehlenden Strom, bei dem er an bleiben muss."
+          },
+          "second": {
+            "title": "Die Kurve c1 bei 50 mA: eine Sekunde",
+            "setting": "Nebenweg 4.6 kΩ: 50 mA.",
+            "reads": "Der Bericht IEC 479-1 von 1984 legt die Kurve bei 1 s auf 50 mA.",
+            "why": "Prüft, wann ein Strom die Kurve erreicht."
+          },
+          "wires": {
+            "title": "Von Draht zu Draht: Es fehlt nichts",
+            "setting": "Nebenweg 1.0 kΩ, vom einen Draht zum anderen.",
+            "reads": "Ein solcher Schalter kann den Strom durch einen Menschen nicht vom Strom durch ein Gerät unterscheiden.",
+            "why": "Prüft die Grenze des Schalters: fehlender Strom 0."
+          },
+          "sum": {
+            "title": "Was im Ring übrig bleibt",
+            "setting": "10 A im Gerät, Nebenweg 1.0 kΩ in die Erde.",
+            "reads": "Der Schalter misst den Unterschied der Ströme in beiden Leitern; ergeben sie nicht null, fliesst Strom anderswohin.",
+            "why": "Prüft die Wellen der Zeichnung: der Effektivwert ihrer Differenz aus 400 Augenblicken einer Schwingung.",
+            "step": "Hin fliessen 10 A + 230 V/1000 Ω = 10.23 A, zurück 10 A. Es bleiben 0.23 A = 230 mA."
+          }
+        }
+      }
+    }
+  }
+}

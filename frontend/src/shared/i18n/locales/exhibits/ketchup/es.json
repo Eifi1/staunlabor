@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "ketchup": {
+      "at": {
+        "tube": "Un tubo transparente, abierto por arriba, con 12 cm de kétchup. Lo sostiene con la boca hacia abajo y la abre: no sale nada. Le da una sacudida al tubo y ahora el kétchup sale, incluso mucho después de la sacudida.",
+        "bottle": "Es el mismo kétchup en el mismo tubo y con el mismo peso, una vez sólido y otra líquido. Una botella de verdad es más que este tubo: por cada porción que sale tiene que entrar también aire."
+      },
+      "view_scene": "El tubo con el kétchup sobre un plato y, al lado, el tirón en la pared",
+      "view_chart": "A qué velocidad fluye el kétchup en tubos de cada anchura",
+      "view_push": "Kétchup y jarabe cuando se empuja más",
+      "scene": {
+        "heading": "Tirón en la pared",
+        "start": "arranca con",
+        "keep": "sigue desde",
+        "weight": "peso",
+        "jolted": "con sacudida"
+      },
+      "play": {
+        "title": "Abrir, esperar, sacudir",
+        "hint": "Abra la boca, déle una sacudida al tubo o cambie el tubo y el kétchup. Cada cambio vuelve a llenar el tubo.",
+        "open": "Abrir",
+        "refill": "Rellenar",
+        "jolt": "Sacudida",
+        "caption": "A la izquierda, el tubo en corte; la flecha es la sacudida; en claro, el núcleo, que se desliza de una pieza. Bajo el plato, el tiempo y, entre paréntesis, cuántas veces más rápido se muestra. A la derecha, el tirón en la pared: relleno, el peso; a trazos, con la sacudida. Lo que se mueve durante la propia sacudida no está dibujado.",
+        "after": "tras {{time}}",
+        "diameter": "Anchura del tubo",
+        "diameter_hint": "El diámetro interior. Cuanto más ancho el tubo, más peso recae en cada trozo de pared. En 28 mm termina el intervalo en que se midió el kétchup.",
+        "tilt": "Inclinación",
+        "tilt_hint": "0° es un tubo tumbado, 90° la boca directamente hacia abajo.",
+        "jolt_size": "Fuerza de la sacudida",
+        "jolt_size_hint": "En múltiplos de la gravedad terrestre g: 1 g empuja el kétchup tanto como su propio peso, a lo largo del tubo.",
+        "wait": "Reposo desde que se agitó",
+        "wait_hint": "Cuánto tiempo estuvo quieto el kétchup antes de darle la vuelta. La rapidez con que vuelve a endurecerse es un supuesto: una constante de tiempo de 1 minuto.",
+        "rest": "Firmeza en reposo",
+        "rest_hint": "Qué tirón aguanta el kétchup del todo reposado. 20 marcas compradas dieron entre 25 y 65 Pa, 45 Pa de media.",
+        "weight": "Tirón del peso",
+        "needs": "Necesario para arrancar",
+        "least": "Sacudida mínima que lo suelta",
+        "speed": "Velocidad cuando fluye",
+        "wall": "Velocidad de corte en la pared",
+        "core": "Núcleo de una pieza",
+        "widest": "Tubo más ancho que retiene",
+        "steepest": "Aguanta hasta una inclinación de",
+        "lasts": "Sale solo después de agitar",
+        "every_width": "todos retienen",
+        "every_tilt": "en cualquier inclinación",
+        "always": "siempre",
+        "status": {
+          "closed": "La boca está cerrada. El peso tira de la pared con {{weight}} Pa; para que el kétchup arranque hacen falta {{start}} Pa.",
+          "holds": "Abierto y no sale nada: el peso tira con {{weight}} Pa, harían falta {{start}} Pa.",
+          "weak": "La sacudida solo lleva el tirón a {{jolted}} Pa, harían falta {{start}} Pa: el kétchup se queda.",
+          "stops": "La sacudida suelta el kétchup, pero el peso solo, {{weight}} Pa, no lo mantiene fluyendo: al acabar la sacudida, se acabó.",
+          "loose": "La sacudida, {{jolted}} Pa, ha soltado el kétchup, y ahora basta su peso.",
+          "comes": "El kétchup sale solo: su peso tira con {{weight}} Pa, hacen falta {{start}} Pa.",
+          "speed": "Corre a {{speed}} mm/s, y tras {{time}} el tubo está vacío.",
+          "creeps": "Pero solo se arrastra: ni siquiera tras un día estaría vacío el tubo."
+        }
+      },
+      "chart": {
+        "caption": "A qué velocidad fluye el kétchup con su inclinación, según la anchura del tubo: a trazos, solo si está suelto; continua, por sí solo. En el límite punteado salta del reposo a esa velocidad. El punto es su tubo.",
+        "up": "mm/s, cada paso diez veces más",
+        "along": "anchura del tubo en mm"
+      },
+      "push": {
+        "caption": "El mismo tubo, de 14 mm, con el kétchup ya suelto: con un solo peso, el kétchup y el jarabe imaginario fluyen igual de rápido. Con el doble de empuje, el jarabe va el doble de rápido y el kétchup 52 veces.",
+        "up": "mm/s",
+        "along": "empuje en múltiplos del peso",
+        "ketchup": "Kétchup",
+        "syrup": "Jarabe"
+      },
+      "model": {
+        "intro": "El kétchup es una pasta de finas partículas de tomate que se tocan y forman un armazón suelto. Si se tira poco, el armazón aguanta como un sólido. Si se tira lo bastante, cede y el kétchup fluye. En el tubo todo su peso cuelga de la pared; allí el tirón es mayor y allí cede primero.",
+        "wall": "El tirón en la pared: peso y sacudida, repartidos sobre la pared. Crece con la anchura del tubo; la longitud del kétchup no influye.",
+        "numbers": "En el tubo de 14 mm el peso tira con 39,5 Pa. El kétchup reposado aguanta aquí 45 Pa, así que se queda. Con una sacudida de 1 g son 79,0 Pa.",
+        "law": "La ley de flujo de Herschel y Bulkley para el kétchup que ya fluye. Por debajo de τ₀ está quieto. Por encima, la resistencia crece mucho más despacio que la velocidad, pues n es pequeño: cuanto más rápido se corta, más fluido es.",
+        "measured": "En 1988, Ha y Choi midieron un kétchup liofilizado y vuelto a mezclar con agua, con un 33 % de sólidos a 30 °C: τ₀ = 8,544 Pa, K = 22,5047 Pa·sⁿ, n = 0,2131, hasta una velocidad de corte de 210 por segundo. La página calcula con estos valores en cuanto el kétchup fluye. En el tubo de 14 mm bastan entonces sus 39,5 Pa: corre a 3,4 mm/s.",
+        "two": "Hace falta, pues, más para arrancar que para seguir fluyendo. En Praga, 20 kétchups comprados aguantaron en reposo entre 25 y 65 Pa antes de ceder. El armazón se rompe al fluir y vuelve a crecer en reposo; allí, tras unos minutos, estaba como antes. Este comportamiento se llama tixotropía.",
+        "back": "Cuánto tirón hace falta cuando el kétchup lleva t minutos quieto. Que la firmeza vuelva así y que T sea un minuto es un supuesto de la página; medido está solo «tras unos minutos». Con ello, en el tubo de 14 mm el kétchup agitado sigue saliendo solo durante 1,9 minutos.",
+        "others": "También la pasta de dientes y la pintura son sólidos blandos así: se quedan en el cepillo y en la pared hasta que se aprietan o se extienden.",
+        "links": "Otras cosas que parecen sólidas y luego ceden, o al revés:"
+      },
+      "computed": {
+        "system": "Mientras el kétchup reposa, la página compara dos números: el tirón en la pared y el que aguanta tras su tiempo de reposo. Si el tirón basta, aunque sea solo durante la sacudida, desde entonces rige la ley de flujo. De ella sale la velocidad a cada distancia del centro y, de ahí, la media.",
+        "speed": "La velocidad media en el tubo. Dentro, donde el tirón está por debajo de τ₀, un núcleo se desliza de una pieza; su parte del radio es φ, un 22 % en el tubo de 14 mm.",
+        "assembled": "El kétchup de la página está compuesto: el reposo y el flujo se midieron en kétchups distintos y la densidad, 1150 kg/m³, es la de la categoría estadounidense «Fancy». Un kétchup concreto puede comportarse de otro modo.",
+        "left_out": "Se deja fuera: la botella con su cuello estrecho y el aire que debe entrar y que retiene aún más una llena; que el kétchup puede resbalar en paredes lisas; la película que queda en la pared; el tirón de lo que ya cuelga fuera y la tensión superficial; el breve arranque hasta la velocidad plena. Cuánto sale durante la propia sacudida, la página no lo dice."
+      },
+      "sweet": {
+        "trick": "Hay dos umbrales y el peso está entre ambos. No basta para arrancar, pero sí para seguir. La sacudida solo tiene que llevar el kétchup una vez por encima del superior; el resto lo hace el peso: por eso primero no sale nada y luego todo.",
+        "numbers": "Y hay algo más. Si se empuja el doble al kétchup que ya fluye en el tubo de 14 mm, en el modelo va 52 veces más rápido, a 177 en lugar de 3,4 mm/s. Un jarabe cuya viscosidad fuera siempre igual iría solo el doble de rápido.",
+        "why": "Por eso cuesta tanto dosificar el kétchup: justo por debajo del umbral no sale nada, y quien por impaciencia golpea más fuerte no obtiene un poco más, sino mucho más."
+      },
+      "symbols": {
+        "tauw": "tirón en la pared (tensión de corte)",
+        "rho": "densidad del kétchup",
+        "g": "aceleración de la gravedad",
+        "alpha": "inclinación del tubo respecto a la horizontal",
+        "a": "sacudida en múltiplos de g",
+        "D": "diámetro interior del tubo",
+        "tau0": "límite de fluencia del kétchup que ya fluye",
+        "K": "consistencia, una medida de la viscosidad",
+        "shear": "velocidad de corte: lo rápido que se deslizan entre sí las capas vecinas",
+        "n": "índice de flujo; por debajo de 1, el kétchup se vuelve más fluido al cortarlo",
+        "taus": "tirón que aguanta el kétchup del todo reposado",
+        "phi": "parte del radio que ocupa el núcleo",
+        "U": "velocidad media en el tubo",
+        "tau": "tirón entre dos capas (tensión de corte)",
+        "start": "tirón necesario para arrancar tras el reposo t",
+        "t": "tiempo de reposo desde que se agitó o fluyó",
+        "T": "constante de tiempo, supuesta: 1 minuto",
+        "S": "aporte del anillo y del núcleo, promediado en la sección"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ketchup_tauw": "tirón en la pared (tensión de corte)",
+        "ketchup_rho": "densidad del kétchup",
+        "ketchup_g": "aceleración de la gravedad",
+        "ketchup_alpha": "inclinación del tubo respecto a la horizontal",
+        "ketchup_a": "sacudida en múltiplos de g",
+        "ketchup_D": "diámetro interior del tubo",
+        "ketchup_tau0": "límite de fluencia del kétchup que ya fluye",
+        "ketchup_K": "consistencia, una medida de la viscosidad",
+        "ketchup_shear": "velocidad de corte: lo rápido que se deslizan entre sí las capas vecinas",
+        "ketchup_n": "índice de flujo; por debajo de 1, el kétchup se vuelve más fluido al cortarlo",
+        "ketchup_taus": "tirón que aguanta el kétchup del todo reposado",
+        "ketchup_phi": "parte del radio que ocupa el núcleo",
+        "ketchup_U": "velocidad media en el tubo",
+        "ketchup_Rp": "radio del núcleo",
+        "ketchup_R": "radio interior del tubo",
+        "ketchup_J": "aporte del anillo y del núcleo, como lo escribe la fuente"
+      },
+      "cases": {
+        "ketchup": {
+          "curve": {
+            "title": "Al final de la medición: 210 por segundo",
+            "setting": "Un tubo de 27,97 mm, con la boca hacia abajo; en su pared el peso tira con 78,87 Pa.",
+            "reads": "Para un kétchup al 33 % a 30 °C, hasta 210 por segundo, se midieron un índice de flujo de 0,2131, una consistencia de 22,5047 Pa·sⁿ y un límite de fluencia de 8,544 Pa.",
+            "why": "Comprueba la ley de flujo de la página en la pared del tubo. A mano: 8,544 Pa + 22,5047 Pa · 210^0,2131 = 78,87 Pa; ese tirón debe dar 210 por segundo."
+          },
+          "core": {
+            "title": "El núcleo en el tubo de 20 mm: 15,15 % del radio",
+            "setting": "Un tubo de 20 mm, con la boca hacia abajo; el kétchup sale solo.",
+            "reads": "El tirón crece de forma uniforme del centro a la pared, τ_w = −(∂P/∂z)·R/2; por eso el límite de fluencia es al tirón en la pared como el radio del núcleo al del tubo.",
+            "why": "Comprueba el grosor con que se dibuja el núcleo. A mano: 1150 · 9,81 · 0,010/2 = 56,41 Pa en la pared, 8,544/56,41 = 0,1515."
+          },
+          "speed": {
+            "title": "La velocidad en el tubo de 20 mm: 39,83 mm/s",
+            "setting": "El mismo tubo de 20 mm, con la boca hacia abajo.",
+            "reads": "La ley de flujo, sumada sobre la sección del tubo, da la velocidad media como n·D/2 · (τ_w/K)^(1/n) · J con φ = τ₀/τ_w.",
+            "why": "Comprueba la velocidad a la que corre el kétchup de la página. A mano: 0,2131 · 10 mm · 74,59 por segundo · 0,2506 = 39,83 mm/s."
+          },
+          "widest": {
+            "title": "El tubo más ancho que aguantan 45 Pa: 15,96 mm",
+            "setting": "Kétchup de firmeza media, reposado una hora, con la boca hacia abajo.",
+            "reads": "20 kétchups comprados cedieron en reposo a 45 Pa de media, el más blando a 25 y el más firme a 65 Pa.",
+            "why": "Comprueba a partir de qué anchura sale solo el kétchup de la página. A mano: 4 · 45/(1150 · 9,81) = 0,01596 m.",
+            "step": "Ninguna fuente da la anchura. El peso por longitud, ρ·g·π·D²/4, cuelga del contorno π·D; su cociente es el tirón ρ·g·D/4. Alcanza τ_s en D = 4·τ_s/(ρ·g)."
+          },
+          "jolt": {
+            "title": "El kétchup más firme en el tubo de 10 mm: una sacudida de 1,305 g",
+            "setting": "Un tubo estrecho de 10 mm con kétchup que aguanta 65 Pa; la sacudida está en 1 g y no basta.",
+            "reads": "El más firme de 20 kétchups comprados cedió en reposo solo a 65 Pa.",
+            "why": "Comprueba la sacudida mínima que lo suelta. A mano: el peso da 1150 · 9,81 · 0,010/4 = 28,20 Pa; 65/28,20 = 2,305 pesos, uno de ellos el propio.",
+            "step": "Ninguna fuente calcula la sacudida. A lo largo del tubo actúa como un peso adicional de a veces el propio: ρ·g·(1 + a)·D/4 = τ_s, despejando a."
+          },
+          "tilt": {
+            "title": "El tubo de 20 mm suelta a 52,9°",
+            "setting": "Un tubo de 20 mm con kétchup de firmeza media, reposado una hora.",
+            "reads": "El consejo de un reólogo: abrir la botella, inclinarla y aumentar el ángulo hasta que la salsa empiece a fluir.",
+            "why": "Comprueba a qué inclinación arranca el kétchup de la página. A mano: sen α = 45/56,41 = 0,798, así que α = 52,9°.",
+            "step": "La fuente no da ningún ángulo. A lo largo del tubo inclinado solo tira la parte sen α del peso: ρ·g·sen α·D/4 = τ_s."
+          }
+        }
+      }
+    }
+  }
+}

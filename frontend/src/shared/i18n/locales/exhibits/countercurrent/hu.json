@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "countercurrent": {
+      "at": {
+        "duck": "Egy kacsa áll a jégen. A teste 40 °C-os, a lábfeje csupasz. Mégis kell bele vér, és az melegen érkezik a testből.",
+        "vein": "Itt a lábába lát bele: egy artéria leviszi a vért, egy véna visszahozza. Fektesse a kettőt egymás mellé, és nézze meg, mennyi hőbe kerülnek még a lábfejek."
+      },
+      "view_leg": "A kacsa lába az artériával és a vénával, a vér hőmérséklete szerint színezve",
+      "view_chart": "A vér hőmérséklete az artériában és a vénában a testtől a lábfejig",
+      "view_loss": "A hőveszteség az erek érintkezésének függvényében, mindhárom elrendezésre",
+      "scene": {
+        "body": "Test {{c}} °C",
+        "arrives": "a lábfejbe",
+        "leaves": "a lábfejből",
+        "returns": "vissza a testbe",
+        "ground": "Talaj {{c}} °C",
+        "loss": "{{watts}} W megy a talajba"
+      },
+      "play": {
+        "title": "Helyezze át a vénát",
+        "hint": "Válassza ki, hogyan fekszik a lábban az artéria és a véna. Figyelje, hány watt megy a talajba.",
+        "arrangement": "Artéria és véna",
+        "arrangements": {
+          "apart": "külön",
+          "same": "azonos irány",
+          "opposite": "ellenirány"
+        },
+        "caption": "A kék hideg, a piros meleg vér; a láb a valóságosnál jóval szélesebbre van rajzolva. A kis nyilak azt mutatják, merre folyik a vér, nem azt, milyen gyorsan. Azonos irányhoz a vénának előbb fel kell mennie, aztán az artéria mellett le, majd újra fel.",
+        "contact": "Az erek érintkezése",
+        "contact_hint": "Mennyi hő megy át egyik érből a másikba fokonkénti különbségnél. Csak akkor hat, ha egymás mellett fekszenek.",
+        "flow": "Vér a lábfejekbe",
+        "flow_hint": "A két lábfejre együtt. A kacsa szűkebbre tudja húzni az ereit.",
+        "ground": "Talaj",
+        "ground_hint": "0 °C az olvadó jég.",
+        "loss": "A lábfejek ára",
+        "saved": "Megtakarítva",
+        "exchanged": "Átadva a lábszárban",
+        "arrives": "Vér a lábfejbe",
+        "leaves": "Vér a lábfejből",
+        "returns": "Vér vissza a testbe",
+        "status": {
+          "frost": "A vér {{leaves}} °C-osan hagyja el a lábfejet: ebben a modellben megfagyna. Több vér melegen tartja, de több hőbe kerül.",
+          "apart": "Külön futó erekben a vér 40 °C-osan ér a lábfejbe. Meleg lábfejek, és {{loss}} W-ba kerülnek.",
+          "none": "Érintkezés nélkül semmi sem megy át egyik érből a másikba: {{loss}} W, mintha külön futnának.",
+          "same": "Azonos irány: {{loss}} W a {{apart}} W helyett. Útközben a két áram legfeljebb egyforma meleg lesz, és ott vége.",
+          "opposite": "Ellenirány: {{loss}} W a {{apart}} W helyett. A vér {{arrives}} °C-osan ér a lábfejbe, és {{returns}} °C-osan tér vissza a testbe."
+        }
+      },
+      "chart": {
+        "up": "A vér hőmérséklete, °C",
+        "body": "Test",
+        "foot": "Lábfej",
+        "artery": "az artériában",
+        "vein": "a vénában",
+        "caption": "Ennyire meleg a vér a két ér mentén. A színezett távolság hajtja át a hőt, ha az erek összeérnek. A háromszögek mutatják, merre folyik."
+      },
+      "loss": {
+        "up": "Veszteség, W",
+        "along": "Az erek érintkezése, W/K",
+        "apart": "külön",
+        "same": "azonos irány",
+        "opposite": "ellenirány",
+        "measured": "tőkés récéken mérve: {{watts}} W",
+        "caption": "Percenként 5 ml vér, a talaj 0 °C-os. Azonos irányban a több érintkezés hamar nem segít tovább, ellenirányban mindig segít."
+      },
+      "model": {
+        "intro": "Két egyforma véráram halad egymás mellett, az egyik meleg, a másik hideg. Hogy mennyi hő megy át, az azon múlik, mennyire jól érintkeznek, mennyi vér folyik és merre.",
+        "stream": "Balra áll, mennyi hőt visz magával a vér fokonként. N megmondja, mekkora ehhez képest az erek érintkezése.",
+        "same": "Ha mindkettő azonos irányba folyik, ekkora rész megy át a belépéskori különbségből. Legfeljebb a fele: akkor már egyforma melegek.",
+        "opposite": "Ha egymással szemben folynak, ekkora rész. Elég érintkezéssel majdnem az egész.",
+        "loss": "A lábfejben a vér a φ részét adja le annak, amennyivel melegebb a talajnál. Ami a talajba megy, mindkettőn múlik: a lábfejen és azon, mennyi hő ment már át a lábszárban.",
+        "numbers": "Percenként 5 ml vérrel és jéggel a lábfej alatt a külön futó erek 9,0 W-ba, az azonos irány 5,2 W-ba, az ellenirány 1,1 W-ba kerül. A kevesebb vér még többet takarít meg: percenként 2 ml-rel ellenirányban már csak 0,2 W marad.",
+        "measured": "Tőkés récéken 1975-ben megmérték: 0 és 20 °C között a lábfejek körülbelül 0,49 W-ot vesztettek. Ez az összes hőjük 5 %-a, írja a Ducks Unlimited Canada; az egész kacsa eszerint mintegy 10 W-ot adna le. Modellünk a feltételezett értékekkel ennek jó kétszereséről indul. A mérést több érintkezéssel, 7,4 W/K-nel, vagy kevesebb vérrel, percenként 3,2 ml-rel találná el.",
+        "frost": "Túl takarékosnak sem szabad lennie. −10 °C-os talajon a vér ellenirányban −8 °C-osan jönne ki a lábfejből, és az megfagyna. A modellben percenként 12 ml épp nulla fölött tartja, és 5,8 W-ba kerül 1,4 W helyett. A Ducks Unlimited szerint a vízimadarak is újra több vért engednek a lábukba fagypont alatt.",
+        "links": "Hogyan takarékoskodnak a hővel más állatok, és egy cső, amelynek a lehető legjobban kell vezetnie:"
+      },
+      "computed": {
+        "system": "Egyensúlyt számolunk: a lábban a hőmérséklet időben mindenütt állandó, csak helyről helyre változik.",
+        "balance": "Amit az artéria egy útszakaszon elveszít, azt a véna megnyeri. A plusz az azonos irányra, a mínusz az ellenirányra érvényes.",
+        "solved": "Mindkét egyenletnek pontos megoldása van, semmit sem közelítünk lépésenként. Aztán bezárul a kör: hogy milyen hidegen jön ki a vér a lábfejből, az dönti el, milyen hidegen ér oda a következő.",
+        "assumed": "Feltételeztük: percenként 5 ml vér a két lábfejbe, 3 W/K az erek között és 0,4 W/K a lábfejek és a talaj között. Kacsára nem találtunk ezekről mérést.",
+        "left_out": "Nincs a modellben: amit a láb útközben a levegőnek ad le, a bőr alatti vénák, amelyek kikerülik a cserét, és a meleg vér hullámai a hideg lábfejben. Egy igazi tőkés récének nem is két ere van itt, hanem egész érhálózata."
+      },
+      "sweet": {
+        "trick": "A trükk az irány. Ha a két áram egyfelé folyik, először a legmelegebb vér találkozik a leghidegebbel. A különbség elolvad, és a felénél vége.",
+        "against": "Ellenirányban a meleg vér már majdnem meleg vérrel találkozik, a lehűlt pedig egészen hideggel. Így mindenütt marad egy kis különbség, itt 3,6 °C, és a hő az egész úton megy át. A vér 5,0 °C-osan ér a lábfejbe, és 36 °C-osan tér vissza. A hideg láb tehát nem a kár, hanem a védelem: ami már hideg, alig veszít több hőt.",
+        "gill": "A kopoltyú ugyanezt teszi az oxigénnel: a vér a vízzel szemben folyik, és a Wikipédia szerint több mint 80 %-át kiveszi. Azonos irányban, két egyforma áramnál, legfeljebb a fele menne át."
+      },
+      "symbols": {
+        "C": "hő, amelyet a vér fokonként magával visz",
+        "rho": "a vér sűrűsége, 1,06",
+        "c": "a vér hőkapacitása, 3,5",
+        "V": "vér másodpercenként",
+        "k": "az erek érintkezése",
+        "N": "az érintkezés a véráramhoz képest",
+        "eps_same": "átadott rész, azonos irány",
+        "eps_opposite": "átadott rész, ellenirány",
+        "phi": "rész, amelyet a vér a lábfejben lead",
+        "G": "hő a lábfejekből a talajba, 0,4",
+        "Q": "a lábfejek hővesztesége",
+        "Tb": "a test hőmérséklete, 40",
+        "Tg": "a talaj hőmérséklete",
+        "eps": "a lábszárban átadott rész",
+        "Ta": "hőmérséklet az artériában",
+        "Tv": "hőmérséklet a vénában",
+        "x": "hely a lábban: 0 a testnél, 1 a lábfejnél"
+      }
+    },
+    "checks": {
+      "cases": {
+        "countercurrent": {
+          "half": {
+            "title": "Azonos irány: sosem több a felénél",
+            "setting": "Azonos irány, érintkezés 10 W/K, percenként 1 ml vér.",
+            "reads": "Wikipedia: egyforma áramoknál csak a fele megy át, bármilyen hosszú a hőcserélő.",
+            "why": "A határt ellenőrzi sok érintkezésnél: 50 %."
+          },
+          "same": {
+            "title": "Azonos irány kevés érintkezéssel",
+            "setting": "Azonos irány, érintkezés 0,3 W/K, percenként 5 ml vér.",
+            "reads": "Wikipedia: ε = (1 − e^(−N(1+C_r)))/(1 + C_r). Egyforma áramoknál C_r = 1.",
+            "why": "Az átadott részt ellenőrzi, mielőtt elérné a felét: 42,8 %."
+          },
+          "opposite": {
+            "title": "Ellenirány: több mint kilenctized",
+            "setting": "Ellenirány, érintkezés 3 W/K, percenként 5 ml vér.",
+            "reads": "Wikipedia: egymással szemben folyó egyforma áramokra ε = N/(1 + N).",
+            "why": "Az ellenirányban átadott részt ellenőrzi: 90,7 %."
+          },
+          "apart": {
+            "title": "Külön futó erek: 8,98 W",
+            "setting": "Külön, percenként 5 ml vér, a talaj 0 °C-os.",
+            "reads": "Wikipedia: állandó hőmérséklettel szemben egy áram 1 − e^(−N) részt ad le. A test 104 °F-ja, azaz 40 °C, Ehrlichtől és társaitól való.",
+            "why": "Azt ellenőrzi, mibe kerülnek a lábfejek csere nélkül.",
+            "step": "Percenként 5 ml 1,06 · 3,5 · 5/60 = 0,309 W/K-t visz. Ebből a lábfej 1 − e^(−0,4/0,309) = 72,6 %-ot vesz el. Szorozva 40 °C különbséggel ez 8,98 W."
+          },
+          "loop": {
+            "title": "Ellenirány: 1,12 W, körről körre",
+            "setting": "Ellenirány, érintkezés 3 W/K, percenként 5 ml vér, a talaj 0 °C-os.",
+            "reads": "Wikipedia: az ellenirányú áramok és az állandó hőmérséklettel szembeni áram része.",
+            "why": "A lábszár és a lábfej zárt körét ellenőrzi.",
+            "step": "Kezdje 0 °C-kal a vénában. A lábfejbe tartó vér ekkor 40 − 0,907 · 40 = 3,7 °C-os, a lábfej után ennek 27,4 %-a marad. Kezdje vele elölről, amíg semmi sem változik: 4,97 °C oda, 1,36 °C vissza, szorozva 0,309 W/K-nel ez 1,12 W."
+          }
+        }
+      },
+      "symbols": {
+        "countercurrent_N": "az érintkezés a véráramhoz képest",
+        "countercurrent_k": "az erek érintkezése",
+        "countercurrent_C": "hő, amelyet a vér fokonként magával visz",
+        "countercurrent_Q": "a lábfejek hővesztesége",
+        "countercurrent_G": "hő a lábfejekből a talajba, 0,4",
+        "countercurrent_Tb": "a test hőmérséklete, 40",
+        "countercurrent_Tg": "a talaj hőmérséklete",
+        "countercurrent_phi": "rész, amelyet a vér a lábfejben lead",
+        "countercurrent_Ta": "hőmérséklet az artériában",
+        "countercurrent_Tv": "hőmérséklet a vénában",
+        "countercurrent_epsilon": "a lábszárban átadott rész"
+      }
+    }
+  }
+}

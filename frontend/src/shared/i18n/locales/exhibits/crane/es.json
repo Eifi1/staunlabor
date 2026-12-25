@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "crane": {
+      "at": {
+        "site": "En una obra hay una grúa torre: delante, un brazo de 50 m; detrás, uno corto con bloques de hormigón. Ahora no cuelga nada del gancho. ¿Por qué no se cae la grúa hacia atrás? ¿Y por qué no se cae hacia delante cuando una carga cuelga muy lejos?",
+        "page": "Aquí usted cuelga cargas, las lleva hacia fuera y cambia el contrapeso. Una flecha muestra dónde aprieta todo el peso de la grúa sobre su base. Si cae fuera de la base, la grúa vuelca."
+      },
+      "view_scene": "La grúa de lado con contrapeso, carro y carga, y junto a ella su base ampliada con todo el peso como flecha",
+      "view_chart": "Carga según el alcance: lo que permite la curva de cargas, con qué carga nada tira de la torre y con cuál vuelca la grúa",
+      "view_trick": "Tres barras: el momento en la torre desde la grúa vacía hasta la llena, sin contrapeso, con uno solo para el brazo y con el de la ficha técnica",
+      "play": {
+        "title": "Cargue la grúa",
+        "hint": "«Vacía», «Torre a cero» y «Llena» cuelgan nada, la carga que equilibra o la mayor carga permitida para el alcance elegido.",
+        "hang_none": "Vacía",
+        "hang_even": "Torre a cero",
+        "hang_full": "Llena",
+        "base": "Ancho de la base",
+        "caption": "La torre está dibujada más corta para que se vea la base. Una grúa que vuelca se dibuja al comienzo de su caída. A más de 3,4 m del centro, la flecha se queda en el borde.",
+        "load": "Carga",
+        "load_hint": "Lo que cuelga del gancho. La marca indica lo que permite la curva de cargas con este alcance.",
+        "reach": "Alcance",
+        "reach_hint": "A qué distancia de la torre está el carro con la carga.",
+        "counter": "Contrapeso",
+        "counter_hint": "Los bloques de hormigón de atrás. Las marcas: 7,3 t equilibran solo el brazo; 11,2 t lleva la grúa de la ficha técnica.",
+        "ballast": "Lastre en la base",
+        "ballast_hint": "Peso abajo, en el centro. No cambia lo que tira de la torre, pero hace más difícil el vuelco.",
+        "status": {
+          "back": "La grúa recibe un tirón hacia atrás de {{tm}} t·m. Su peso actúa {{x}} m detrás del centro: se mantiene en pie.",
+          "front": "La grúa recibe un tirón hacia delante de {{tm}} t·m. Su peso actúa {{x}} m delante del centro: se mantiene en pie.",
+          "even": "Carga y contrapeso se equilibran: nada tira de la torre y el peso actúa justo en el centro.",
+          "falls_back": "La grúa vuelca hacia atrás: su peso actúa {{x}} m detrás del centro, fuera de la base.",
+          "falls_front": "La grúa vuelca hacia delante: su peso actúa {{x}} m delante del centro, fuera de la base.",
+          "over": "La carga supera la curva de cargas: aquí se permiten {{allowed}} t."
+        },
+        "moment": "Momento en la torre",
+        "to_back": "hacia atrás",
+        "to_front": "hacia delante",
+        "reserve": "Falta para el vuelco",
+        "fallen": "vuelca",
+        "allowed": "Permitido con este alcance",
+        "tips": "Vuelca hacia delante desde",
+        "tips_bare": "vuelca incluso vacía",
+        "tips_far": "más de 8 t",
+        "even": "Torre a cero con",
+        "even_none": "ya vacía tira hacia delante",
+        "even_far": "más de lo permitido",
+        "weight": "Peso total",
+        "least": "Contrapeso mínimo",
+        "most": "Contrapeso máximo",
+        "inset": "La base, 5 veces mayor",
+        "rear": "atrás",
+        "front": "delante",
+        "off_middle": "a {{x}} m del centro",
+        "counter_label": "Contrapeso {{t}} t",
+        "load_label": "Carga {{t}} t, a {{m}} m"
+      },
+      "chart": {
+        "tips": "La grúa vuelca hacia delante",
+        "allowed": "Permitido; círculos: ficha técnica",
+        "even": "Nada tira de la torre",
+        "axis_load": "Carga, t",
+        "axis_reach": "Alcance, m",
+        "caption": "El punto es su carga. Cuanto más lejos cuelga, menos puede pesar. Falta una curva donde pasaría de 8 t o bajaría de cero."
+      },
+      "trick": {
+        "none": "Sin contrapeso",
+        "jib": "{{t}} t: equilibra solo el brazo",
+        "half": "{{t}} t: equilibra también media carga",
+        "caption": "Momento en la torre en t·m, a la izquierda hacia atrás, a la derecha hacia delante. Cada barra va de la grúa vacía, con el carro junto a la torre, a la llena."
+      },
+      "sweet": {
+        "trick": "El truco: el contrapeso pesa demasiado a propósito. No solo equilibra el brazo, sino también la mitad de lo máximo que cuelga de él, contando carro y gancho. Por eso la grúa vacía tira hacia atrás y la llena hacia delante, las dos más o menos con la misma fuerza.",
+        "numbers": "De vacía a llena, el momento en la torre cambia siempre 84 t·m; ningún contrapeso puede cambiar eso. Solo puede desplazar el intervalo. Con 7,3 t va de 1 a 85 t·m hacia delante; con 11,2 t, de 42 hacia atrás a 43 hacia delante. Así, el mayor tirón en la torre es solo la mitad.",
+        "real": "Por eso no se vuelca la grúa: vacía o llena, su peso actúa como mucho a algo más de un metro del centro, y la base llega hasta 1,9 m. En este modelo, sin viento y sin lastre en la base, sin contrapeso caería hacia delante incluso vacía, y con 7,3 t, al levantar la carga completa."
+      },
+      "model": {
+        "intro": "Un peso hace girar con más fuerza cuanto más lejos cuelga. Este momento es masa por distancia. Aquí se da en toneladas por metro: 1 t·m equivale a 9,81 kN·m.",
+        "moment": "En la torre, el brazo y la carga tiran hacia delante, y el contrapeso, hacia atrás. Un signo menos significa hacia atrás.",
+        "numbers": "Vacía y con el carro junto a la torre son 42 t·m hacia atrás; con la carga completa, 43 t·m hacia delante. Si el carro vacío sale, el tirón hacia atrás disminuye: a 30 m es de 30 t·m.",
+        "curve_intro": "La ficha técnica de una grúa dice cuánto puede levantar con cada alcance: aquí 5 t hasta 15,8 m, pero solo 1,3 t a 50 m.",
+        "curve": "Detrás de la tabla hay una regla sencilla: carga, carro y gancho juntos no pueden pasar de un momento determinado.",
+        "curve_numbers": "Con C = 85,5 t·m y 0,41 t para carro y gancho, esta regla acierta los 14 valores de la tabla con un error de menos de 15 kg. Los dos números se calculan con los dos extremos de la curva; no figuran en la ficha técnica.",
+        "edge_intro": "Que la grúa se mantenga en pie se decide abajo. Se imagina todo su peso en un solo punto: allí donde se anulan todos los momentos.",
+        "edge": "Ese punto está a una distancia x del centro. Mientras esté sobre la base, la grúa se mantiene. Cuando llega a un borde, empieza a volcar sobre él.",
+        "edge_numbers": "Vacía son como mucho 1,03 m hacia atrás; llena, como mucho 1,02 m hacia delante; el borde está a 1,9 m. Con 50 m de alcance, la grúa del modelo vuelca desde 2,07 t; se permiten 1,30 t. Se mantiene en pie vacía y llena con un contrapeso de 8,3 a 15,1 t.",
+        "out": "No están en el modelo el viento, una carga que se balancea, da tirones o se suelta, el suelo que cede ni la torre que se dobla. Lo que aquí falta para el vuelco no dice nada, por tanto, sobre la seguridad de una grúa real."
+      },
+      "computed": {
+        "source": "Las cargas, los alcances, el contrapeso y el ancho de la base son de la ficha técnica de una grúa de Liebherr (85 EC-B 5 FR.tronic) con brazo de 50 m. No dice con qué fuerza tira hacia delante el propio brazo.",
+        "half": "La página lo fija con una regla de la Wikipedia alemana: con media carga en el brazo no debe haber momento en la torre. Resultan 80,5 t·m.",
+        "tips_intro": "Para el vuelco se suman los momentos respecto al borde delantero: a la izquierda lo que gira hacia delante, a la derecha lo que lo impide.",
+        "tips": "Despejando m se obtiene la carga con la que vuelca la grúa. Con el borde trasero se hace igual.",
+        "assumed": "Se suponen tres cosas: el contrapeso actúa 11 m detrás de la torre, más o menos donde la ficha dibuja los bloques. Sin contrapeso, lastre ni gancho, la grúa pesa 29 t, aproximadamente la suma de la lista de piezas para una torre de 43,5 m. Y el brazo apunta perpendicular a un lado de la base, donde el borde está más cerca."
+      },
+      "symbols": {
+        "M": "momento en la torre, positivo hacia delante",
+        "M0": "momento con que la propia grúa tira hacia delante",
+        "m": "carga en el gancho",
+        "mT": "carro y gancho, 0,41 t",
+        "r": "alcance de la carga",
+        "G": "contrapeso",
+        "a": "brazo de palanca del contrapeso, 11 m",
+        "C": "mayor momento de carga permitido, 85,5 t·m",
+        "x": "distancia del peso total al centro, positiva hacia delante",
+        "W": "peso total de la grúa con la carga, como masa",
+        "b": "ancho de la base",
+        "G0": "contrapeso de la ficha técnica, 11,2 t",
+        "m_tips": "carga con la que la grúa vuelca hacia delante",
+        "mK": "la grúa sin contrapeso, lastre ni gancho, 29 t",
+        "B": "lastre en la base"
+      }
+    },
+    "checks": {
+      "cases": {
+        "crane": {
+          "thirty": {
+            "title": "Carga permitida a 30 m: 2,43 t",
+            "setting": "La grúa con 2,43 t en el gancho, a 30 m.",
+            "reads": "La carga permitida con un alcance de 30 m.",
+            "why": "Comprueba la curva de cargas con la tabla del fabricante. A mano: 85,47/30 − 0,41 = 2,44 t, 10 kg más que en la tabla."
+          },
+          "twenty": {
+            "title": "Carga permitida a 20 m: 3,85 t",
+            "setting": "La grúa con 3,85 t en el gancho, a 20 m.",
+            "reads": "La carga permitida con un alcance de 20 m.",
+            "why": "Comprueba la curva en un segundo punto. A mano: 85,47/20 − 0,41 = 3,86 t, 14 kg más que en la tabla."
+          },
+          "half": {
+            "title": "Torre a cero a 50 m: 0,45 t",
+            "setting": "La grúa con 0,45 t en el extremo del brazo.",
+            "reads": "La carga con la que no hay momento en la torre.",
+            "why": "Comprueba la regla de la media carga. A 50 m el brazo lleva como mucho 1,30 t y 0,41 t de carro y gancho; la mitad son 0,85 t, y sin carro ni gancho, 0,45 t."
+          },
+          "full": {
+            "title": "Con carga completa: 42,7 t·m hacia delante",
+            "setting": "1,30 t en el extremo del brazo, a 50 m.",
+            "reads": "El momento en la torre.",
+            "why": "Comprueba el momento de la grúa llena. Debe ser la mitad del momento de carga, porque el contrapeso soporta la otra mitad.",
+            "step": "Con la mitad del momento de carga, el momento en la torre es cero. De la mitad al total se añade otra vez la mitad: 85,47/2 = 42,7 t·m."
+          },
+          "forwards": {
+            "title": "Vuelca hacia delante desde 2,07 t",
+            "setting": "2,07 t en el extremo del brazo: el peso actúa justo sobre el borde delantero.",
+            "reads": "La carga a partir de la cual la grúa vuelca hacia delante.",
+            "why": "Comprueba el borde delantero con los momentos respecto a él. Los 11 m y las 29 t son supuestos de la página.",
+            "step": "Hacia atrás sujetan 29 · 1,9 + 11,2 · 12,9 = 199,6 t·m. El brazo necesita 80,5 de ellas. El resto, dividido entre 48,1 m, son 2,48 t; sin carro ni gancho, 2,07 t."
+          },
+          "backwards": {
+            "title": "Vacía vuelca hacia atrás desde 15,1 t de contrapeso",
+            "setting": "La grúa vacía, el carro junto a la torre, 15,1 t de contrapeso: el peso actúa justo sobre el borde trasero.",
+            "reads": "El mayor contrapeso con el que la grúa vacía se mantiene en pie.",
+            "why": "Comprueba el borde trasero. También aquí los 11 m y las 29 t son supuestos de la página.",
+            "step": "Hacia delante sujetan 29 · 1,9 + 80,5 + 0,41 · 4,3 = 137,3 t·m. El contrapeso cuelga 9,1 m detrás del borde: 137,3/9,1 = 15,1 t."
+          }
+        }
+      },
+      "symbols": {
+        "crane_m": "carga permitida",
+        "crane_mT": "carro y gancho, 0,41 t",
+        "crane_C": "mayor momento de carga permitido, 85,5 t·m",
+        "crane_r": "alcance",
+        "crane_even": "carga con la que nada tira de la torre",
+        "crane_M": "momento en la torre, positivo hacia delante",
+        "crane_M0": "momento con que la propia grúa tira hacia delante, 80,5 t·m",
+        "crane_G": "contrapeso, 11,2 t",
+        "crane_a": "brazo de palanca del contrapeso, 11 m",
+        "crane_tips": "carga con la que vuelca la grúa",
+        "crane_mK": "la grúa sin contrapeso ni gancho, 29 t",
+        "crane_h": "mitad del ancho de la base, 1,9 m",
+        "crane_Gmost": "contrapeso con el que vuelca la grúa vacía"
+      }
+    }
+  }
+}

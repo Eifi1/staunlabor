@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "domains": {
+      "at": {
+        "nail": "An iron nail lies in a coil, drawn cut open along its length. Each little square is a domain in which all the atoms' magnets point the same way. The colour says which.",
+        "play": "Switch the coil's field on and off again, hit the nail with the hammer, heat it red hot. What you see is a model of 1728 domains; in real iron they are mostly microscopic and far more numerous."
+      },
+      "view_nail": "The nail cut open in the coil, each domain in the colour of its direction",
+      "view_loop": "The nail's magnetisation against the coil's field",
+      "view_jumps": "The jumps of the last ride: how many domains turned at once at which field",
+      "view_trick": "Eight domains, first against one another and then all turned the same way",
+      "view": {
+        "field": "Coil's field: {{field}}",
+        "left": "magnetic to the left",
+        "right": "magnetic to the right"
+      },
+      "chart": {
+        "field": "Coil's field",
+        "magnetisation": "Magnetisation",
+        "size": "Domains at once",
+        "none": "no jump yet",
+        "loop_caption": "There and back are two ways: the pale loop runs from full to full and back again, the coloured line is the way your nail has gone.",
+        "jumps_caption": "Each line is a jump on the last ride in one direction. With real iron, a coil with an amplifier and a loudspeaker makes such jumps audible as a crackle, the Barkhausen noise."
+      },
+      "play": {
+        "title": "A nail in the coil",
+        "hint": "Switch the field on, then off again. What stays behind?",
+        "material": "Material",
+        "soft": "Soft iron",
+        "steel": "Steel",
+        "on": "Field on",
+        "off": "Field off",
+        "blow": "Hit",
+        "heat": "Heat",
+        "field": "Coil's field",
+        "field_hint": "In the model's unit: 1 is how hard each neighbouring domain presses at the start. Above nought the field points right, below it left.",
+        "spread": "Flaws in the iron",
+        "spread_hint": "How different the domains' surroundings are, through dirt and flaws in the crystal. With few flaws almost everything turns at once, with many it goes in small jumps.",
+        "coupling": "Push of the neighbours",
+        "coupling_hint": "How hard a domain pushes its neighbours into its own direction. At nought each turns on its own.",
+        "each_tile": "in every domain",
+        "mean_tile": "in the whole nail, averaged",
+        "stays_tile": "stays after a full field",
+        "against_tile": "opposing field that turns half",
+        "jumps_tile": "jumps from full to full",
+        "largest_tile": "largest jump, in domains",
+        "status": {
+          "new": "A new nail: {{right}} of {{all}} domains point right, the others left. Together {{m}}% magnetisation.",
+          "moving": "The field is changing slowly. A domain that turns can take its neighbours along.",
+          "field": "{{m}}% magnetisation in the field. Jumps on the last ride: {{jumps}}. Domains that turned at once in the largest: {{largest}}.",
+          "quiet": "{{m}}% magnetisation in the field. No domain turned on the last ride.",
+          "off": "The field is off. The nail has {{m}}% magnetisation.",
+          "blow": "After the blow the nail has {{m}}% magnetisation.",
+          "heat": "Heated and cooled, every domain thrown anew like a die: {{m}}% magnetisation."
+        },
+        "caption": "The nail cut open along its length, the coil's turns above and below. The model knows only two directions; real iron has more."
+      },
+      "trick": {
+        "before": "before",
+        "after": "after",
+        "mean": "averaged",
+        "caption": "The same eight domains, each as strong before magnetising as after. Only the directions differ."
+      },
+      "sweet": {
+        "trick": "The field does not make the iron magnetic, it is so already: every domain has its full 2.15 tesla whether the nail attracts anything or not. As long as the domains point against one another, they cancel. To magnetise is to turn them round until they point the same way.",
+        "numbers": "In the model the new nail of soft iron has −4% magnetisation, 100% in the strong field, 91% after switching off and 0% again after four blows. Steel holds its domains more firmly: 99% stay, and after four blows it is still 75%. How hard a blow shakes and how firmly steel holds are assumed.",
+        "hammer": "A blow can also do the opposite. A weak field of 0.3 alone brings the new soft nail to 5% in the model. After six blows in the same field it is 43%: each blow shakes the domains loose, and the field steers which way they fall."
+      },
+      "model": {
+        "intro": "Pierre-Ernest Weiss suggested in 1906 that iron consists of such domains. The model here is by Sethna, Dahmen and Myers: a grid of domains, each with its north pole to the right (+1) or to the left (−1). Three things press on it.",
+        "push": "The push on a domain: the coil's field, each of the four neighbours with J in its own direction (fewer at the edge), and a field of its own that stands for the dirt and the flaws at its place.",
+        "turn": "A domain turns only when the push against it reaches the grip K, to the right or to the left. In between it stays as it is. That is why the nail remembers a field that is already gone.",
+        "avalanche": "A domain that turns now pushes its neighbours the new way. Some turn too and take others along: an avalanche. From full left to full right the soft nail of the start needs 313 such jumps; in the largest 94 domains turn.",
+        "dirt": "The flaws decide how large the jumps are. With almost clean iron (0.3) all 1728 domains turn in a single jump in the model. With very many flaws (4) there are 827 jumps, and none takes more than 19 domains along.",
+        "grip": "The grip K is our addition and stands for hard steel, which holds its domains fast. It shifts every jump by exactly K and changes none: with K = 1.5 it takes an opposing field of 2.53 instead of 1.03 to turn half of them.",
+        "mean": "The magnetisation of the whole nail is the mean over its domains. Each single one always has the full amount.",
+        "real": "Real iron is more than this model. There the walls between the domains move, catch on flaws and tear loose. And the nail's own field pushes back. That is why there are domains at all, and why a short nail of soft iron in reality keeps less than here.",
+        "to_curie": "Heated above the Curie temperature, the domains vanish; they form anew as the iron cools. What heat does to magnetism is shown by",
+        "to_compass": "Magnets that line one another up and that can be seen one by one:",
+        "to_transformer": "Iron whose domains an alternating current keeps turning over is in"
+      },
+      "computed": {
+        "system": "The field does not go on in fixed steps but straight to the value at which the next domain gives way.",
+        "next": "The field for the next jump on the way to the right: the least at which one of the domains pointing left turns. Then its neighbours are tried, then theirs, until all is quiet.",
+        "order": "The order in which an avalanche is worked through does not matter. And when the field returns from a detour to its highest value so far, every domain points exactly as before.",
+        "shake": "A blow gives every domain a random field with a spread of 2 for a moment; then the nail comes to rest without it. In heating, every direction is thrown like a die, then the nail comes to rest in the coil's field. Both are assumed.",
+        "full": "The full magnetisation of iron at room temperature: the measurement by Crangle and Goodman (1971) times the density.",
+        "left_out": "Left out are the nail's own field, more than two directions, moving walls, the trembling of heat, and eddy currents. The fields are numbers of the model, not measurements."
+      },
+      "symbols": {
+        "F": "push on domain i",
+        "H": "coil's field",
+        "J": "push of a neighbour",
+        "Sj": "direction of neighbour j, +1 or −1",
+        "h": "own field of domain i, random",
+        "Si": "direction of domain i, +1 or −1",
+        "K": "grip of a domain",
+        "Bmean": "magnetisation of the nail, averaged",
+        "Bs": "full magnetisation of a domain, 2.15",
+        "N": "number of domains, 1728",
+        "Hnext": "field at which the next domain turns",
+        "mu0": "magnetic constant",
+        "sigma": "magnetic moment per kilogram, 217.6",
+        "rho": "density of iron, 7874"
+      }
+    },
+    "checks": {
+      "cases": {
+        "domains": {
+          "chain": {
+            "title": "A chain of domains: 71% turned",
+            "setting": "A chain, one domain wide; flaws 1, neighbours 1, field 1.",
+            "reads": "Dhar, Shukla and Sethna 1997: the exact solution for domains with z neighbours, here z = 2, when the field comes from far below.",
+            "why": "Tests the rule and the avalanches against an exact solution. Counted are the middles of 400 random chains; “Set it up” shows the first, which by itself strays further. The mean agrees to 1%."
+          },
+          "again": {
+            "title": "Back at the old field: 100% of the domains as before",
+            "setting": "The soft nail, field 1.",
+            "reads": "Sethna and others 1993: when the field goes back and returns, the nail comes back to exactly the state in which it left the way.",
+            "why": "Tests the model's memory: the field goes from 1 to −0.5 and to 1 again. Domains turn on the way, and in the end every single one points as before."
+          },
+          "corner": {
+            "title": "Iron without flaws: one jump at 3.5",
+            "setting": "Steel, no flaws, neighbours 1, field 3.5.",
+            "reads": "Sethna, Dahmen and Myers 2001: a domain turns as soon as the push of field, neighbours and own field changes direction.",
+            "why": "Tests where an avalanche begins and that it runs through the whole nail.",
+            "step": "Without flaws the own field is nought. A corner turns most easily, it has only two neighbours against it: H = 2 · 1 + 1.5 = 3.5. Beside a turned domain there is then always a next one with no more than that against it."
+          },
+          "grip": {
+            "title": "Steel against soft iron: 1.5 more opposing field",
+            "setting": "The steel nail, without a field.",
+            "reads": "Wikipedia, “Magnetic domain”: the walls of the domains catch on flaws in the crystal, so magnetised states can be very stable.",
+            "why": "Tests that the grip only widens the loop and leaves the jumps alone.",
+            "step": "On the way from full to full each domain turns as soon as the push reaches K instead of nought. So every jump comes later by K, and half the loop's width grows by K = 1.5."
+          },
+          "full": {
+            "title": "Full iron: 2.15 T",
+            "setting": "The soft nail in the strongest field.",
+            "reads": "Crangle and Goodman 1971: 217.6 J/(T·kg) at room temperature. Density after Wikipedia: 7.874 g/cm³.",
+            "why": "Tests what is in every domain, and that the nail reaches it when all point the same way."
+          }
+        }
+      },
+      "symbols": {
+        "domains_H": "coil's field",
+        "domains_J": "push of a neighbour",
+        "domains_K": "grip of a domain",
+        "domains_Hc": "field that turns half of the domains",
+        "domains_q": "share of domains turned",
+        "domains_P": "probability that a neighbour turns before the domain itself",
+        "domains_ps": "probability of turning with s neighbours turned",
+        "domains_s": "number of neighbours turned, 0 to 2",
+        "domains_R": "spread of the own fields",
+        "domains_Nsame": "domains that point as before again",
+        "domains_N": "number of domains",
+        "domains_Bs": "full magnetisation of a domain",
+        "domains_mu0": "magnetic constant",
+        "domains_sigma": "magnetic moment per kilogram",
+        "domains_rho": "density of iron"
+      }
+    }
+  }
+}

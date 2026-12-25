@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "popcorn": {
+      "at": {
+        "kernel": "Un seul grain de maïs à pop-corn se trouve dans l’air chaud, dessiné en coupe. Son amidon contient un peu d’eau, et une enveloppe dure et étanche l’entoure. À gauche, on voit la température du grain ; à droite, la pression qui règne dedans.",
+        "play": "Chauffez le grain jusqu’à ce que l’enveloppe cède. Prenez ensuite un grain plus sec, de l’air moins chaud ou une enveloppe fendue."
+      },
+      "view_kernel": "Le grain dans l’air chaud, avec sa température et la pression à l’intérieur ; après l’éclatement, le flocon",
+      "view_pressure": "La pression de la vapeur selon la température, avec la limite de l’enveloppe",
+      "view_growth": "Combien de grains rempliraient la vapeur déjà présente, le flocon et toute l’eau en vapeur",
+      "view_moisture": "La température à laquelle un grain éclate selon son eau, avec cinq valeurs mesurées",
+      "view": {
+        "hull": "enveloppe",
+        "kernel": "grain",
+        "inside": "dedans"
+      },
+      "play": {
+        "title": "Jusqu’à ce que l’enveloppe cède",
+        "hint": "Une seconde ici montre dix secondes de chauffe. Tout changement du grain ou de l’air repart d’un grain froid.",
+        "skip": "Jusqu’au pop",
+        "hull": "Enveloppe",
+        "whole": "intacte",
+        "cracked": "fendue",
+        "seconds": "Temps de chauffe",
+        "moisture": "Eau dans le grain",
+        "moisture_hint": "Grammes d’eau dans 100 g de grains. Les flocons sont les plus gros vers 12 à 14 %.",
+        "air": "Air chaud",
+        "holds": "L’enveloppe tient",
+        "holds_hint": "Autant de plus que la pression de l’air dehors. Dans ce modèle, les 8,8 bar se déduisent de grains mesurés. Le flocon dessiné ne change pas avec ce curseur.",
+        "inside_tile": "Pression dans le grain",
+        "free_tile": "Vapeur sur l’eau libre",
+        "pops_tile": "Éclate à",
+        "when_tile": "Éclate après",
+        "never": "pas en cinq minutes",
+        "water_tile": "Eau dans le grain avant l’éclatement",
+        "bound_tile": "Pression de vapeur par rapport à l’eau libre",
+        "caption": "En bleu, l’eau et sa pression. Le trait sur la colonne de droite montre où l’enveloppe cède. Grain et flocon sont à la même échelle ; la taille du flocon est mesurée, non calculée.",
+        "status": {
+          "cold": "La vapeur dans le grain ne presse pas encore plus fort que l’air dehors.",
+          "holds": "Plus chaud que l’eau qui bout dans une casserole ouverte, et pourtant elle ne bout pas : l’enveloppe retient la vapeur, et la pression monte.",
+          "popped": "Éclaté, à {{temp}} °C après {{seconds}} s. La pression chute, l’eau bout d’un coup et gonfle l’amidon ramolli. On a mesuré des flocons environ {{times}} fois plus gros que le grain.",
+          "popped_dry": "Éclaté, à {{temp}} °C après {{seconds}} s. Des grains aussi secs n’ont pas été mesurés ; on dessine le flocon du plus sec qui l’a été, environ {{times}} fois plus gros.",
+          "shut": "Cinq minutes dans l’air à {{air}} °C, et le grain est toujours fermé : la vapeur presse trop peu pour cette enveloppe.",
+          "cracked": "L’enveloppe est fendue. Aucune pression ne peut s’établir à l’intérieur.",
+          "leaks": "La vapeur s’échappe par la fente. Dedans, elle ne presse pas plus que dehors, et dans ce modèle le grain n’éclate jamais."
+        }
+      },
+      "chart": {
+        "along": "Température en °C",
+        "up": "Pression en bar",
+        "hull": "Ici, l’enveloppe cède",
+        "caption": "Plus il fait chaud, plus la pression monte vite. En bleu : dans ce grain. En tirets : au-dessus d’eau libre dans une marmite fermée. Le point, c’est le grain maintenant ; quand il éclate, il tombe à la pression de l’air."
+      },
+      "growth": {
+        "one": "Le grain",
+        "steam": "Vapeur déjà présente (au plus)",
+        "flake": "Le flocon, mesuré",
+        "water": "Toute l’eau du grain en vapeur",
+        "caption": "Combien de grains chacun remplirait, avec 13,5 % d’eau. La vapeur présente ne suffit jamais au flocon ; l’eau y suffirait douze fois."
+      },
+      "moisture": {
+        "along": "Eau dans 100 g de grains, g",
+        "up": "Éclate à °C",
+        "air": "Air à 200 °C",
+        "caption": "En bleu : le modèle, avec une enveloppe pour 8,8 bar. Points : moyennes de grains mesurés, les barres leur dispersion (Wu et Schwartzberg, 1992). Là où la courbe passe au-dessus de la ligne en tirets, le grain reste fermé dans l’air à 200 °C."
+      },
+      "model": {
+        "intro": "L’eau bout quand sa vapeur presse aussi fort que ce qui pèse sur elle. Dans une casserole ouverte, c’est l’air, et cela arrive à 100 °C. Dans le grain, l’enveloppe retient la vapeur. Celle-ci presse sur l’eau dont elle sort, et l’eau ne bout donc pas, même bien au-dessus de 100 °C.",
+        "free": "Voici la pression de la vapeur au-dessus d’eau libre à la température T : une formule de Wagner et Pruss, ajustée à des mesures.",
+        "free_numbers": "À 100 °C, c’est 1,0 bar, à 150 °C 4,8 bar et à 180 °C déjà 10,0 bar, dix fois la pression de l’air.",
+        "bound": "Dans le grain, l’eau adhère à l’amidon et presse un peu moins. La part a dépend de la quantité d’eau m pour 100 g d’amidon sec.",
+        "bound_numbers": "Les deux nombres sont ajustés ici à cinq valeurs pour 180 °C, toutes avec au plus 6,5 g d’eau. Au-delà et à d’autres températures, la formule est une hypothèse. Un grain perd un peu de son eau avant d’éclater, 19 % en moyenne d’après les mesures ; le modèle les retire dès le début. Le grain à 13,5 % d’eau atteint ainsi 91 % de la pression au-dessus d’eau libre.",
+        "pop": "L’enveloppe cède dès que la vapeur presse de Δp plus fort que l’air dehors. De cette condition découle la température à laquelle le grain éclate.",
+        "pop_numbers": "Les 8,8 bar ne sont pas mesurés. C’est la moyenne de ce que donne le modèle pour cinq lots de grains d’humidité différente dont Wu et Schwartzberg ont mesuré la température d’éclatement. Ce seul nombre redonne les cinq températures à un tiers de leur dispersion près. Les deux auteurs comptent moins, 6,6 à 7,2 bar, car ils prennent une part a plus faible.",
+        "growth_intro": "Et d’où vient la mousse ? En haut : jusqu’où se détend la vapeur déjà présente, pour ne plus presser que comme l’air, si elle ne reçoit pas de chaleur. En bas : la place qu’il faudrait à toute l’eau du grain en vapeur à 100 °C.",
+        "growth": "Les deux sont comparés au volume V₀ du grain. Quinn, Hong et Both appliquent la formule du haut à tout le flocon ; ici, elle montre que la vapeur seule ne suffit pas.",
+        "growth_numbers": "Si tout le grain était plein de vapeur, il grossirait 5,7 fois. L’eau suffit pour 286 grains, et le flocon mesuré en remplit 23. Si l’on attribue tout à la vapeur déjà présente, on arrive, pour un flocon soixante fois plus gros, à 200 fois la pression de l’air, bien plus que ce qui est possible à 180 °C.",
+        "open": "C’est donc une eau qui ne devient vapeur qu’après l’éclatement qui gonfle le flocon. La plus grande partie s’échappe. En bouillant, elle refroidit l’amidon, qui se fige ; selon Wu et Schwartzberg, celui-ci cède presque autant de chaleur qu’il en faut à l’eau, et le grain ne refroidit que d’environ 6 °C.",
+        "geyser": "Où encore l’eau à plus de 100 °C ne bout pas tant que la pression ne baisse pas :"
+      },
+      "computed": {
+        "system": "Le grain a partout la même température et se rapproche de celle de l’air d’autant plus lentement que l’écart restant est petit.",
+        "heating": "La loi de Newton pour le réchauffement et sa solution. La constante de temps de 44 s est choisie pour qu’un grain dans l’air à 200 °C atteigne 183,5 °C après 104 s, comme 125 grains mesurés en moyenne.",
+        "solved": "La température d’éclatement se trouve dans l’exposant de la formule de la pression et ne se calcule pas directement. La page divise donc soixante fois par deux l’intervalle de 100 à 370 °C. Pour le grain à 13,5 % d’eau, on obtient 183 °C, dans l’air à 200 °C après 103 s.",
+        "left_out": "Laissé de côté : que l’amidon doit d’abord ramollir et que les enveloppes très humides sont plus faibles ; que la vapeur s’échappe par la pointe du grain quand on chauffe lentement ; l’air dans le grain ; que chaque grain est un peu différent. Ici, une fente laisse sortir toute la pression. En réalité, plus de la moitié des grains entaillés ont encore éclaté, mais en flocons bien plus petits. Comment le flocon prend sa forme, comment il saute et d’où vient le bruit, le modèle ne le dit pas."
+      },
+      "sweet": {
+        "trick": "Le grain éclate parce que son eau ne peut pas bouillir tant que l’enveloppe est étanche. Un peu au-dessus de 180 °C, celle-ci ne supporte plus la pression. Seul l’air pèse alors sur l’eau, qui bout partout à la fois dans l’amidon ramolli. Ce n’est pas la vapeur déjà présente qui rend le flocon si gros, mais celle qui se forme à ce moment-là.",
+        "dry": "Un grain sec doit chauffer davantage, car le peu d’eau qu’il a adhère plus fort à l’amidon et presse moins. Dans l’air à 200 °C, dans ce modèle, un grain qui a moins de 6,7 % d’eau environ reste fermé. Avec 5 %, il faudrait 211 °C."
+      },
+      "symbols": {
+        "ps": "pression de la vapeur sur l’eau libre",
+        "p0": "pression de l’air dehors, 101 325",
+        "dp": "ce que tient l’enveloppe au-delà de la pression de l’air",
+        "m": "eau dans le grain avant l’éclatement, pour 100 g d’amidon sec",
+        "T": "température",
+        "p": "pression de la vapeur dans le grain",
+        "a": "part de la pression sur l’eau libre (activité de l’eau)",
+        "V": "volume de la vapeur détendue",
+        "V0": "volume du grain",
+        "VW": "volume de toute l’eau en vapeur",
+        "gamma": "rapport des capacités thermiques de la vapeur, 1,3",
+        "R": "constante des gaz, 8,314",
+        "M": "masse molaire de l’eau, 0,018",
+        "v0": "volume du grain par masse d’amidon sec, 0,000752",
+        "pc": "pression au point critique de l’eau, 22 064 000",
+        "Tc": "température au point critique, 647,096",
+        "ai": "six nombres ajustés et leurs exposants",
+        "Tk": "température du grain",
+        "TL": "température de l’air",
+        "T0": "température au début, 25",
+        "t": "temps de chauffe",
+        "tau": "constante de temps, 44"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "popcorn_ps": "pression de la vapeur sur l’eau libre",
+        "popcorn_p0": "pression de l’air dehors, 101 325",
+        "popcorn_dp": "ce que tient l’enveloppe au-delà de la pression de l’air",
+        "popcorn_m": "eau dans le grain avant l’éclatement, pour 100 g d’amidon sec",
+        "popcorn_T": "température",
+        "popcorn_p": "pression de la vapeur dans le grain",
+        "popcorn_a": "part de la pression sur l’eau libre (activité de l’eau)",
+        "popcorn_V": "volume de la vapeur détendue",
+        "popcorn_V0": "volume du grain",
+        "popcorn_VW": "volume de toute l’eau en vapeur",
+        "popcorn_gamma": "rapport des capacités thermiques de la vapeur, 1,3",
+        "popcorn_R": "constante des gaz, 8,314",
+        "popcorn_M": "masse molaire de l’eau, 0,018",
+        "popcorn_v0": "volume du grain par masse d’amidon sec, 0,000752"
+      },
+      "cases": {
+        "popcorn": {
+          "free": {
+            "title": "Vapeur à 180 °C : 10 bar",
+            "setting": "Air à 180 °C, après cinq minutes.",
+            "reads": "Wu et Schwartzberg, 1992 : la pression de vapeur de l’eau à 180 °C est de 1,0021 MPa.",
+            "why": "Vérifie la pression au-dessus d’eau libre. Après cinq minutes, il manque encore 0,17 °C au grain ; d’où 9,99 au lieu de 10,02 bar."
+          },
+          "bound": {
+            "title": "Eau liée : 3,6 bar au lieu de 10",
+            "setting": "3,4 % d’eau, air à 180 °C, après cinq minutes.",
+            "reads": "Wu et Schwartzberg, tableau VI : avec 2,83 g d’eau pour 100 g d’amidon sec, l’activité de l’eau est de 0,36 et la pression de 0,3608 MPa.",
+            "why": "Vérifie que peu d’eau presse moins. La valeur est l’une des cinq auxquelles la formule a été ajustée ; on vérifie l’ajustement, pas la mesure."
+          },
+          "middle": {
+            "title": "Un grain assez humide : 184 °C",
+            "setting": "12,9 % d’eau, soit 14,8 g pour 100 g à sec.",
+            "reads": "Wu et Schwartzberg, tableau I : dans l’air à 200 °C, de tels grains ont éclaté à 184,3 ± 7,9 °C.",
+            "why": "Vérifie la température d’éclatement avec une mesure. Le modèle donne 183,8 °C. Mais la résistance de l’enveloppe est la moyenne de cinq mesures de ce genre, dont celle-ci."
+          },
+          "dry": {
+            "title": "Un grain plus sec : 189 °C",
+            "setting": "10,2 % d’eau, soit 11,4 g pour 100 g à sec.",
+            "reads": "Wu et Schwartzberg, tableau I : les plus secs des grains mesurés ont éclaté à 188,8 ± 4,5 °C.",
+            "why": "Vérifie qu’un grain plus sec doit chauffer davantage avec la même enveloppe. Le modèle donne 188,0 °C."
+          },
+          "steam": {
+            "title": "La vapeur seule : 5,7 fois plus gros",
+            "setting": "Une enveloppe pour 8,8 bar ; on vérifie la barre de l’astuce.",
+            "reads": "Quinn, Hong et Both, équation 3 : le volume croît comme le rapport des pressions à la puissance 1/γ, avec γ = 1,3 pour la vapeur d’eau.",
+            "why": "Vérifie jusqu’où va au plus la vapeur déjà présente. 9,685 à la puissance 1/1,3 fait 5,74 ; les flocons mesurés sont 10 à 25 fois plus gros que le grain."
+          },
+          "water": {
+            "title": "Toute l’eau en vapeur : 287 grains pleins",
+            "setting": "13,5 % d’eau ; on vérifie la barre du bas de l’astuce.",
+            "reads": "La loi des gaz p · V = (m/M) · R · T de Wikipédia, « Ideal gas law » ; l’eau et le volume du grain viennent du tableau VI de Wu et Schwartzberg.",
+            "why": "Vérifie que l’eau peut fournir plus de vapeur qu’il n’en faut. La page calcule avec des moyennes arrondies et arrive à 286.",
+            "step": "Pour 1 g d’amidon sec, il y a 0,156 g d’eau, dont il reste 0,127 g avant l’éclatement. Un gramme de vapeur occupe 1,70 L à 100 °C, le grain 0,752 mL par gramme sec. Cela donne environ 287."
+          }
+        }
+      }
+    }
+  }
+}

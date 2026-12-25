@@ -1,0 +1,196 @@
+{
+  "experiments": {
+    "foehn": {
+      "at": {
+        "mountain": "Une montagne en coupe et, devant elle, de l’air au repos : 15 °C au sol, −3 °C à 3000 m. Le vent pousse de l’air par-dessus la crête, et de l’autre côté il descend dans la vallée.",
+        "two": "Il y a deux chemins pour passer. Ou bien l’air monte du fond de la vallée et perd son eau en pluie. Ou bien l’air du bas reste devant la montagne, et seul passe de l’air venu d’en haut, sans une goutte de pluie.",
+        "look": "Faites passer les deux et lisez le thermomètre derrière la montagne. Révèle-t-il quel chemin l’air a pris ?"
+      },
+      "view_scene": "Une montagne en coupe : l’air passe de la hauteur choisie par-dessus la crête dans la vallée derrière, avec sa température.",
+      "view_chart": "De combien l’air arrive plus chaud derrière la montagne, selon la hauteur d’où il vient.",
+      "view_trick": "Température selon l’altitude : l’air de la vallée et l’air d’en haut sur leur chemin par-dessus la montagne.",
+      "scene": {
+        "wind": "Vent →",
+        "stays": "reste sur place",
+        "before": "devant la montagne",
+        "crest": "Crête",
+        "behind": "derrière la montagne"
+      },
+      "chart": {
+        "drawn": "par la descente",
+        "rain": "par la pluie",
+        "axis": "Hauteur d’où vient l’air",
+        "caption": "De combien de kelvins l’air arrive plus chaud que devant la montagne : première couleur par la descente, deuxième par la pluie. Le trait est à votre hauteur."
+      },
+      "trick": {
+        "from_valley": "de la vallée : {{t}} °C",
+        "from_aloft": "d’en haut : {{t}} °C",
+        "standing": "air au repos",
+        "axis": "Température (°C)",
+        "caption": "Température selon l’altitude, avec l’air que vous avez réglé. En tirets, l’air au repos devant la montagne. Deuxième couleur : l’air du fond de la vallée, qui monte et redescend. Première couleur : l’air de la hauteur de la crête, qui ne fait que descendre."
+      },
+      "play": {
+        "title": "De l’air par-dessus la montagne",
+        "hint": "Choisissez la hauteur d’où vient l’air et faites-le passer par-dessus la montagne. Ce qui se trouve plus bas reste devant.",
+        "from_valley": "De la vallée",
+        "from_aloft": "D’en haut",
+        "caption": "La montagne en coupe. Teinté, l’air qui reste devant la montagne ; en tirets, le chemin de l’air qui passe, avec son nuage et sa pluie. Les hauteurs sont à l’échelle, la largeur non.",
+        "source": "Hauteur d’où vient l’air",
+        "source_hint": "Le repère : 1800 m. Dans le déroulement calculé d’un fœhn sans pluie dans la vallée suisse du Rhin, la plus grande partie de l’air venait de plus haut (Miltenberger et al. 2016).",
+        "humidity": "Humidité devant la montagne",
+        "humidity_hint": "L’humidité relative de l’air au repos ; la page la suppose la même à toute hauteur.",
+        "lapse": "Refroidissement avec l’altitude",
+        "lapse_hint": "De combien l’air au repos devant la montagne est plus froid à chaque kilomètre. Le repère : 6 K, comme entre 15 °C au sol et −3 °C à 3 km.",
+        "temp": "Température devant la montagne",
+        "crest": "Hauteur de la crête",
+        "crest_hint": "Au-dessus des deux vallées, qui sont ici au niveau de la mer.",
+        "lee_tile": "Derrière la montagne",
+        "warmer_tile": "Plus chaud que devant",
+        "drawn_tile": "dont par la descente",
+        "rain_k_tile": "dont par la pluie",
+        "rain_tile": "Tombé en pluie",
+        "lee_humidity_tile": "Humidité ensuite",
+        "crest_tile": "Sur la crête",
+        "base_tile": "Base du nuage",
+        "no_cloud": "pas de nuage",
+        "status": {
+          "ready": "L’air est prêt à {{z}} m, à {{t}} °C. Faites-le passer par-dessus la montagne.",
+          "coming": "L’air s’approche de la montagne à {{z}} m, à {{t}} °C.",
+          "rising": "À {{z}} m : {{t}} °C. L’air monte, se dilate et se refroidit.",
+          "cloud": "À {{z}} m : {{t}} °C, dans le nuage. Il pleut, et l’air se refroidit plus lentement.",
+          "sinking": "À {{z}} m : {{t}} °C. L’air descend, est comprimé et se réchauffe.",
+          "rained": "Dans la vallée derrière la montagne : {{t}} °C, {{warmer}} K de plus que devant. C’est la chaleur de la pluie.",
+          "drawn": "Dans la vallée derrière la montagne : {{t}} °C, {{warmer}} K de plus que devant, sans la moindre pluie. Il a suffi que l’air vienne d’en haut.",
+          "both": "Dans la vallée derrière la montagne : {{t}} °C, {{warmer}} K de plus que devant : {{drawn}} K par la descente, {{rain}} K par la pluie.",
+          "same": "Dans la vallée derrière la montagne : {{t}} °C, autant que devant. L’air venait d’en bas et n’a rien perdu."
+        }
+      },
+      "model": {
+        "intro": "Le modèle suit une portion d’air qui n’échange pas de chaleur avec ce qui l’entoure. Quand elle descend, elle passe sous une pression plus forte, est comprimée et se réchauffe de 9,8 K par kilomètre. Quand elle monte, elle se refroidit tout autant, tant qu’aucun nuage ne se forme.",
+        "drawn": "L’air au repos devant la montagne est lui aussi plus chaud en bas qu’en haut, mais moins : ici de 6 K par kilomètre. L’air qui descend d’en haut dans la vallée gagne donc la différence à chaque kilomètre. C’est pourquoi il est plus chaud que l’air resté en bas.",
+        "drawn_numbers": "Cela fait 3,8 K par kilomètre. Parti de 3000 m à −3 °C, l’air arrive à 26,3 °C, soit 11,3 K de plus que les 15 °C devant la montagne. Les chercheurs appellent cela le type autrichien du fœhn.",
+        "rain_intro": "Si l’air vient de plus bas, il monte d’abord. Il emporte sa vapeur d’eau, et quand il est assez froid, un nuage se forme.",
+        "base": "L’air froid contient moins de vapeur que l’air chaud. Le nuage commence là où l’air ne peut plus contenir que la vapeur qu’il a apportée (formule d’August, Roche et Magnus).",
+        "moist": "Dans le nuage, la vapeur devient de l’eau et cède sa chaleur à l’air. Celui-ci se refroidit donc plus lentement que sans nuage.",
+        "sum": "L’eau tombe en pluie, et l’air descend sec. En descendant, il se réchauffe plus vite qu’il ne s’est refroidi dans le nuage, et cette différence lui reste. Avec la descente depuis le haut, c’est tout le réchauffement du modèle.",
+        "rain_numbers": "Du fond de la vallée, à 80 % d’humidité, le nuage commence à 429 m. L’air ne s’y refroidit en moyenne que de 5,6 K par kilomètre ; sur la crête il est à −3,6 °C, et chaque kilogramme a perdu 4,3 g d’eau en pluie. Il arrive dans la vallée à 25,7 °C, 10,7 K de plus que devant. C’est le type suisse du fœhn.",
+        "dry": "En bas, l’air ne porte plus que la vapeur qui lui est restée sur la crête, mais chaud il pourrait en porter bien davantage. C’est pourquoi le fœhn est sec.",
+        "dry_numbers": "Dans le modèle, l’air de la vallée finit à 21 % d’humidité, l’air de 3000 m à 17 %. MétéoSuisse donne le plus souvent 30 à 40 % pour le fœhn typique, et 10 à 20 % pour le fœhn sans pluie.",
+        "found": "Quel chemin compte le plus dans la nature ? Le plus souvent, les deux agissent ensemble. Steinacker attribue à la descente l’essentiel du réchauffement dans les Alpes. Lors d’un fœhn de novembre 2016, calculé après coup pour six vallées alpines, elle a compté le plus pour 57 % des portions d’air, et la chaleur des nuages pour 35 % (Jansing et Sprenger). Cela dépend du temps qu’il fait.",
+        "earth": "Là où la nature est plus que le modèle : au-dessus de la montagne, l’air se mélange aussi à l’air plus chaud d’au-dessus ; dans 3 cas sur 15 à la péninsule Antarctique, c’était la plus grande part (Elvidge et Renfrew). Combien d’air reste devant la montagne dépend du vent et de la stratification ; ici, c’est vous qui le réglez. Et pourquoi l’air chaud et léger descend jusque dans la vallée et en chasse l’air froid, le modèle n’y répond pas : ce fut longtemps une question centrale de la recherche sur le fœhn.",
+        "link_mountain": "Pourquoi l’air qui monte se refroidit et comment naît le nuage, voici de plus près :",
+        "link_front": "L’air peut aussi être soulevé et perdre sa pluie sans montagne :"
+      },
+      "computed": {
+        "system": "La température de l’air selon l’altitude suit une équation différentielle du premier ordre. Sans nuage, sa solution est une droite ; dans le nuage, le refroidissement dépend de la température et de la pression.",
+        "equation": "À la montée (↑), l’air se refroidit régulièrement jusqu’au nuage et plus lentement au-dessus ; à la descente (↓), il se réchauffe régulièrement tout du long.",
+        "solved": "La page trouve la base du nuage par 50 dichotomies, et le chemin dans le nuage par la méthode classique de Runge-Kutta, en pas de 25 m au plus. Des pas dix fois plus fins changent la température sur la crête de moins d’un millionième de kelvin. La pression est celle de l’atmosphère standard.",
+        "left_out": "Laissés de côté : le mélange avec d’autre air, le soleil, la neige et la glace, la pluie poussée par-dessus la crête et qui s’évapore, et le vent lui-même. L’air qui descend est supposé aussi chaud que ce qui l’entoure ; calculé plus exactement, il arriverait de 3000 m plus chaud de 0,7 K."
+      },
+      "sweet": {
+        "trick": "Le fœhn est chaud parce qu’il descend. L’air qui descend se réchauffe de presque 10 K par kilomètre, et cela sur les deux chemins. Une seule chose compte : qu’il n’ait pas été trop froid là-haut. Ou bien il venait déjà d’en haut, ou bien la pluie lui a laissé de la chaleur pendant la montée.",
+        "numbers": "Avec l’air du début, le thermomètre ne révèle guère le chemin : 25,7 °C depuis la vallée, 26,3 °C depuis le haut, et entre les deux jamais moins de 24,7 °C. C’est que l’air au repos se refroidit avec l’altitude à peu près aussi lentement que l’air qui monte dans le nuage. Ce qui montre la différence, c’est la pluie devant la montagne. Réglez l’humidité sur 40 %, et les chemins se séparent : 19,1 °C depuis la vallée, toujours 26,3 °C depuis le haut."
+      },
+      "symbols": {
+        "TB": "température de l’air là d’où il vient",
+        "T0": "température dans la vallée devant la montagne",
+        "gamma": "refroidissement de l’air au repos avec l’altitude",
+        "zB": "hauteur d’où vient l’air",
+        "dTd": "réchauffement par la descente depuis le haut",
+        "Gd": "refroidissement de l’air qui monte et réchauffement de l’air qui descend, sans nuage",
+        "g": "accélération de la pesanteur",
+        "cpd": "capacité thermique de l’air sec",
+        "es": "pression de vapeur saturante : la plus forte que l’air puisse contenir",
+        "theta": "température en degrés Celsius",
+        "abc": "constantes de la formule : 610,94 Pa, 17,625 et 243,04 °C",
+        "rs": "vapeur dans l’air saturé, par kilogramme d’air sec",
+        "eps": "rapport des constantes de gaz de l’air sec et de la vapeur, 0,622",
+        "p": "pression de l’air à la hauteur considérée",
+        "pB": "pression de l’air là d’où il vient",
+        "zW": "hauteur où commence le nuage",
+        "phi": "humidité relative devant la montagne",
+        "Gw": "refroidissement de l’air qui monte dans le nuage",
+        "Lv": "chaleur de vaporisation de l’eau, 2501 kJ/kg",
+        "Rsd": "constante de gaz de l’air sec, 287 J/(kg·K)",
+        "Rsw": "constante de gaz de la vapeur d’eau, 461,5 J/(kg·K)",
+        "T": "température de l’air",
+        "dT": "de combien l’air arrive plus chaud derrière la montagne que devant",
+        "dTr": "réchauffement par la pluie",
+        "zK": "hauteur de la crête",
+        "phiL": "humidité relative dans la vallée derrière la montagne",
+        "eL": "pression de vapeur dans la vallée derrière la montagne",
+        "TL": "température dans la vallée derrière la montagne",
+        "rK": "vapeur qui reste à l’air sur la crête, par kilogramme d’air sec",
+        "p0": "pression de l’air dans la vallée, 101 325 Pa",
+        "z": "hauteur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "foehn": {
+          "aloft": {
+            "title": "De 3 km de haut : 12 K de plus",
+            "setting": "15 °C au sol, −3 °C sur la crête à 3000 m ; l’air vient de la hauteur de la crête.",
+            "reads": "Steinacker (promet 2006, sur le site de MétéoSuisse) dessine le fœhn sans pluie avec des valeurs d’exemple : 15 °C devant la montagne, −3 °C à 3 km, 27 °C derrière. Elvidge et Renfrew citent l’origine à plus grande hauteur comme première des causes connues.",
+            "why": "Vérifie la descente seule : la page trouve 11,3 K au lieu de 12 K. Le dessin compte 10 K tout ronds par kilomètre, la page 9,77 K. On admet 7 %."
+          },
+          "poisson": {
+            "title": "La même chose, calculée par la pression",
+            "setting": "Comme ci-dessus : de l’air de 3000 m à −3 °C.",
+            "reads": "Wikipédia : la température potentielle θ = T (P₀/P)^0,286 ne change dans aucun mouvement sans échange de chaleur. La pression découle de la formule barométrique de l’atmosphère standard.",
+            "why": "Vérifie le calcul avec 9,77 K fixes par kilomètre par un autre plus strict : par la pression on trouve 12,0 K, sur la page 11,3 K. On admet 7 %, car la page suppose l’air qui descend aussi chaud que ce qui l’entoure.",
+            "step": "Aucune source n’écrit le calcul ainsi. À 3000 m, la pression de l’atmosphère standard est de 701,1 hPa. Ramenés à 1013,25 hPa, 270,15 K deviennent selon la formule 300,16 K, soit 27,0 °C, 12,0 K de plus que 15 °C."
+          },
+          "kilometre": {
+            "title": "Un kilomètre plus bas : 3,8 K gagnés",
+            "setting": "Une crête de 1000 m, l’air vient de sa hauteur ; l’air au repos y est plus froid de 6 K que dans la vallée.",
+            "reads": "Wikipédia : sans nuage, l’air se refroidit de 9,8 °C par kilomètre en montant et se réchauffe d’autant en descendant.",
+            "why": "Vérifie le gain par kilomètre : 9,8 K moins les 6 K de l’air au repos font 3,8 K, la page trouve 3,77 K. La différence est l’arrondi de la source."
+          },
+          "cloud": {
+            "title": "Dans le nuage : environ 6 K par kilomètre",
+            "setting": "De l’air du fond de la vallée, 15 °C et 80 %, par-dessus 3000 m.",
+            "reads": "Wikipédia en allemand : dans le nuage, l’air qui monte ne se refroidit plus que d’environ 0,6 °C par 100 m.",
+            "why": "Vérifie le refroidissement plus lent : entre la base du nuage et la crête, il est sur la page de 5,6 K par kilomètre en moyenne. La source dit « environ » ; on admet un dixième."
+          },
+          "rain": {
+            "title": "La chaleur de 4,3 g de pluie : 10,7 K",
+            "setting": "De l’air du fond de la vallée, 15 °C et 80 %, par-dessus 3000 m.",
+            "reads": "Wikipédia en allemand : à l’air qui descend, il manque l’eau tombée en pluie, mais il garde la chaleur qu’elle a cédée en se condensant. Les constantes sont dans Wikipédia en anglais.",
+            "why": "Vérifie la part de la pluie par l’énergie : à la main on trouve 10,70 K, sur la page 10,68 K. On admet 2 %, car la formule du nuage contient de petites approximations.",
+            "step": "Aucune source n’écrit le calcul ainsi. Chaleur, hauteur et vapeur ensemble, c_pd·T + g·z + L·r, ne changent pas pendant la montée. Sur la crête l’air est saturé ; cela fixe sa température et donc la vapeur qui lui reste. Il manque 4,29 g par kilogramme, et L·Δr/c_pd fait 10,70 K."
+          },
+          "humidity": {
+            "title": "Fœhn sans pluie : 10 à 20 % d’humidité",
+            "setting": "De l’air de 3000 m à 80 % d’humidité.",
+            "reads": "MétéoSuisse : par fœhn typique, l’humidité est le plus souvent de 30 à 40 % ; par fœhn sans pluie (anticyclonique), elle peut tomber à 10 à 20 %, rarement plus bas.",
+            "why": "Compare la sécheresse à l’expérience : la page trouve 16,6 %. On admet tout l’intervalle de la source, un tiers de part et d’autre du milieu. Les 80 % en altitude sont une hypothèse de la page."
+          }
+        }
+      },
+      "symbols": {
+        "foehn_T0": "température dans la vallée devant la montagne",
+        "foehn_TL": "température dans la vallée derrière la montagne",
+        "foehn_TK": "température sur la crête",
+        "foehn_dT": "de combien l’air arrive plus chaud derrière la montagne que devant",
+        "foehn_p0": "pression de l’air dans la vallée, 101 325 Pa",
+        "foehn_pK": "pression de l’air sur la crête",
+        "foehn_Gd": "refroidissement de l’air qui monte et réchauffement de l’air qui descend, sans nuage",
+        "foehn_gamma": "refroidissement de l’air au repos avec l’altitude",
+        "foehn_zB": "hauteur d’où vient l’air",
+        "foehn_Gw": "refroidissement moyen dans le nuage",
+        "foehn_TW": "température là où commence le nuage",
+        "foehn_zK": "hauteur de la crête",
+        "foehn_zW": "hauteur où commence le nuage",
+        "foehn_cpd": "capacité thermique de l’air sec",
+        "foehn_Lv": "chaleur de vaporisation de l’eau, 2501 kJ/kg",
+        "foehn_r0": "vapeur de l’air dans la vallée, par kilogramme d’air sec",
+        "foehn_rK": "vapeur qui reste à l’air sur la crête, par kilogramme d’air sec",
+        "foehn_g": "accélération de la pesanteur",
+        "foehn_phiL": "humidité relative dans la vallée derrière la montagne",
+        "foehn_eL": "pression de vapeur dans la vallée derrière la montagne",
+        "foehn_es": "pression de vapeur saturante : la plus forte que l’air puisse contenir"
+      }
+    }
+  }
+}

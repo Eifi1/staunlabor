@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "steel": {
+      "at": {
+        "blade": "Una hoja al rojo de acero al carbono corriente, cortada de través: se ve el interior del acero mientras se enfría. Si se deja enfriar en el horno, queda blando y se dobla. Metido en agua, el mismo acero se vuelve lo bastante duro para un filo.",
+        "play": "Elija en qué se enfría la hoja y qué grosor tiene, y déjela enfriar. Fíjese en el centro: en una pieza gruesa, el agua llega tarde para él."
+      },
+      "view_cut": "La hoja cortada: estructura, temperatura y dureza de lado a lado",
+      "view_race": "Enfriamiento del centro y del exterior, con los tiempos en que se forma perlita",
+      "view_thick": "Dureza en el centro según el grosor de la hoja, en horno, aire, aceite y agua",
+      "media": {
+        "furnace": "Horno",
+        "air": "Aire",
+        "oil": "Aceite",
+        "water": "Agua"
+      },
+      "cut": {
+        "hardness": "Dureza, HRC",
+        "austenite": "Austenita",
+        "pearlite": "Perlita",
+        "martensite": "Martensita",
+        "middle": "centro {{at}} °C",
+        "face": "exterior {{at}} °C"
+      },
+      "play": {
+        "title": "Enfriar la hoja",
+        "hint": "La película dura siempre ocho segundos y su reloj corre cada vez más. En el corte, los colores muestran el brillo y los dibujos la estructura.",
+        "cool": "Enfriar",
+        "skip": "Al final",
+        "thin": "Hoja fina",
+        "thick": "Barra gruesa",
+        "medium": "Enfriar en",
+        "thickness": "Grosor",
+        "thickness_hint": "De lado a lado. Las marcas: una hoja de 4 mm y una barra de 25 mm.",
+        "face_tile": "Dureza exterior",
+        "middle_tile": "Dureza en el centro",
+        "pearlite_tile": "Perlita en el centro",
+        "rate_tile": "Enfriamiento del centro a 720 °C",
+        "critical_tile": "Sin perlita desde",
+        "half_tile": "Mitad perlita a",
+        "caption": "Corte de la hoja, dibujado siempre con el mismo ancho. En cada capa la perlita crece desde abajo y la martensita desde arriba; entre ellas está lo que aún es austenita. Debajo, la dureza de la hoja fría.",
+        "status": {
+          "cooling": "La hoja se está enfriando.",
+          "hard": "Dura de parte a parte: {{face}} HRC en el exterior, {{middle}} en el centro. Pero, tal como está ahora, este acero también es frágil.",
+          "skin": "Solo se ha endurecido una piel de {{mm}} mm en cada lado, con {{face}} HRC en el exterior. El centro llegó tarde: {{middle}} HRC.",
+          "soft": "Demasiado despacio: en el centro, el {{share}} % del acero se hizo perlita. Tiene {{middle}} HRC; el acero bien templado tiene 64."
+        }
+      },
+      "race": {
+        "up": "Temperatura en °C",
+        "along": "Tiempo, cada marca mucho más largo",
+        "caption": "Línea gruesa: el centro; a trazos: el exterior. En la zona gris, el acero mantenido a una temperatura se hace perlita: empieza en el borde izquierdo y acaba en el derecho. Bajo la horizontal a trazos se forma martensita."
+      },
+      "thick": {
+        "up": "Dureza en el centro, HRC",
+        "along": "Grosor en mm",
+        "caption": "Cuanto más gruesa es la pieza, más despacio se enfría su centro y más blando queda. En aceite eso les pasa a hojas más finas que en agua."
+      },
+      "model": {
+        "intro": "Por encima de 727 °C este acero es austenita: los átomos de hierro forman una red en la que está disuelto el carbono. Por debajo ya no cabe en ella. Se reúne en capas finas de carburo de hierro, con hierro casi puro y blando entre ellas. Esa estructura en capas se llama perlita. Pero para eso el carbono tiene que desplazarse, y eso lleva tiempo.",
+        "held": "Esto tarda el acero mantenido a la temperatura T en tener una parte X de perlita. Justo por debajo de 727 °C apenas hay impulso; muy por debajo, el carbono apenas avanza; entre medias va más deprisa.",
+        "nose": "En este modelo eso ocurre a 572 °C: el primer uno por ciento está tras 0,47 s y el 99 % tras 8,7 s. A 700 °C el primer uno por ciento tarda 10 s; a 300 °C, 53 s.",
+        "sum": "Al enfriarse, el acero no se detiene en ninguna temperatura. Por eso cada instante cuenta solo según la prisa que haya a su temperatura, y todos juntos dan la parte X. Por debajo del uno por ciento, el modelo cuenta cero.",
+        "critical": "Enfriado de manera uniforme, el acero solo escapa a la perlita desde 392 K/s; a 40 K/s la mitad se hace perlita. Estos números son de un acero con un 0,6 % de manganeso, valor supuesto. Con un 0,75 % bastaría más o menos la mitad del ritmo, 204 K/s.",
+        "snap": "Lo que a 199 °C aún es austenita cambia de golpe: la red se deforma con el carbono dentro, sin que ningún átomo tenga que desplazarse. Eso es martensita. Cuánta se forma depende solo de la temperatura, no del tiempo.",
+        "left": "A 20 °C queda en el modelo un 14 % de la austenita. Wikipedia da entre un 6 y un 10 % para este acero.",
+        "mix": "La dureza de una mezcla, por partes, a partir de la de la perlita y la de la martensita. Se calcula en Vickers y se muestra en Rockwell C (HRC): cuanto menos se hunde un cono de diamante, mayor es el número.",
+        "scale": "Los valores vienen de una clase del IIT Kharagpur para un acero de este tipo: de 10 a 20 HRC en el horno, de 30 a 35 al aire, 64 en agua. La página toma 15 y 32,5 y traza entre ellos una recta sobre el logaritmo del ritmo: cuanto más deprisa se forma la perlita, más fina y dura es, aquí hasta 400 HV como mucho.",
+        "temper": "El acero recién templado es demasiado frágil para la mayoría de los usos. Por eso se reviene: calentado otra vez, con moderación, cede algo de dureza y gana tenacidad. El acero que toma un color paja claro ha estado a unos 205 °C. Esta página solo calcula hasta el temple.",
+        "glow": "Por qué la hoja brilla primero en rojo:",
+        "film": "Por qué al principio hay una piel de vapor entre el acero caliente y el agua:"
+      },
+      "computed": {
+        "system": "La hoja es una placa que solo cede calor por sus dos caras. Para ella, la ecuación del calor tiene una solución en forma de serie: cada término es una onda a través del grosor que se apaga por sí sola de forma exponencial, primero las cortas.",
+        "series": "La temperatura a la distancia x del centro tras el tiempo t. Los números μₙ salen de la condición en la superficie: lo que llega de dentro se lo tiene que llevar el agua.",
+        "numbers": "Para agua en reposo, h = 5000 W/(m²·K), del ASM Handbook. Para aceite (1100) y aire (70), h está elegido para que el centro se enfríe más o menos como en las barras que midieron French y Klopsch en 1925. En el horno la temperatura baja 1 K por minuto, un supuesto. La página calcula 13 capas del centro hacia fuera, cada una en 280 pasos.",
+        "left_out": "No se tiene en cuenta: el calor que libera la propia transformación; la piel de vapor y la ebullición en el agua; que h, k y la capacidad calorífica cambian con la temperatura; bordes y punta; tensiones, deformación y grietas; la bainita, que se forma a temperaturas más bajas y aquí cuenta como perlita. El tamaño de grano y el manganeso son supuestos. Esto no es una guía para templar acero."
+      },
+      "sweet": {
+        "trick": "La hoja se mete en agua para que el carbono ya no pueda irse. Enfriado despacio, se ordena en capas, y el hierro entre ellas queda blando. Enfriado deprisa, queda atrapado, tensa la red y el acero se vuelve duro. Es el mismo acero; solo el tiempo fue distinto.",
+        "thick": "El centro solo puede perder su calor a través del acero que lo rodea. En una barra de 25 mm, tras nueve segundos en agua, el exterior está a unos 325 °C y el centro todavía a unos 710 °C. En este modelo, el centro se endurece al menos a medias en agua hasta un grosor de 16,5 mm; en aceite, solo hasta 5,4 mm.",
+        "price": "La hoja de 4 mm tiene 64 HRC después del agua, 59 después del aceite, 35 al aire y 15 tras 14 horas en el horno."
+      },
+      "symbols": {
+        "T": "temperatura",
+        "Tb": "temperatura del baño, 20",
+        "X": "parte de perlita",
+        "S": "avance de la transformación: un número que crece con X",
+        "t": "tiempo desde la inmersión",
+        "mu": "número del término n de la serie",
+        "l": "mitad del grosor de la hoja",
+        "tau": "tiempo hasta la parte X a temperatura fija",
+        "tau1": "escala de tiempo de la transformación a esa temperatura",
+        "F": "influencia de la composición, 4,9 s·K³",
+        "G": "número del tamaño de grano (ASTM), 6",
+        "T1": "temperatura por debajo de la cual puede formarse perlita, 727",
+        "Q": "cuánta movilidad da el calor al carbono, 13 840",
+        "Y": "parte de martensita",
+        "Ms": "temperatura por debajo de la cual se forma martensita",
+        "c": "carbono, 0,76",
+        "m": "manganeso, 0,6",
+        "H": "dureza de la mezcla",
+        "HP": "dureza de la perlita",
+        "HM": "dureza del acero templado, 799",
+        "T0": "temperatura al principio, 875",
+        "Cn": "peso del término n",
+        "x": "distancia al centro",
+        "a": "difusividad térmica del acero caliente, 5,35 · 10⁻⁶",
+        "h": "transmisión de calor en la superficie",
+        "k": "conductividad térmica del acero caliente, 27,3"
+      }
+    },
+    "checks": {
+      "cases": {
+        "steel": {
+          "critical": {
+            "title": "Tan deprisa que no hay perlita: 430 K/s",
+            "setting": "Agua, 2 mm de grosor.",
+            "reads": "Wikipedia, «Martensite», según Marks’ Standard Handbook: si un acero fino de este tipo se enfría de 750 a 450 °C en 0,7 s, no se forma perlita.",
+            "why": "Comprueba el ritmo desde el que la hoja escapa a la perlita. La fuente da un ritmo que basta; en el modelo ya bastan 392 K/s. El número depende mucho del manganeso supuesto y del tamaño de grano."
+          },
+          "plate": {
+            "title": "Placa de 25,4 mm en agua: 31 K/s en el centro",
+            "setting": "Agua, 25,4 mm de grosor.",
+            "reads": "French y Klopsch, Bureau of Standards 1925: una placa de acero de 1 · 4 · 4 pulgadas, metida en agua a 875 °C, se enfría en el centro 31 °C por segundo al pasar por 720 °C.",
+            "why": "Comprueba el enfriamiento con una medición. El modelo da 27,6 K/s; la placa medida también cedía calor por los bordes, y la de la página no los tiene."
+          },
+          "bar": {
+            "title": "Barra de 19 mm al aire: 2,37 K/s",
+            "setting": "Aire, 8,4 mm de grosor.",
+            "reads": "French y Klopsch 1925: una barra redonda de ¾ · 3 pulgadas se enfría al aire 2,37 °C por segundo a 720 °C. Las formas con igual superficie por volumen se enfrían igual de deprisa.",
+            "why": "Comprueba el enfriamiento al aire. La placa de 8,4 mm tiene tanta superficie por volumen como la barra. La transmisión de calor de la página está elegida según estas barras, una para todos los grosores."
+          },
+          "half": {
+            "title": "Mitad perlita, mitad martensita: 54 HRC",
+            "setting": "Aceite, 5,4 mm de grosor.",
+            "reads": "R. N. Ghosh, NPTEL, IIT Kharagpur: 54 HRC es la dureza de una estructura con un 50 % de martensita y un 50 % de perlita.",
+            "why": "Comprueba la dureza de la mezcla. La página mezcla por partes las durezas de las dos estructuras puras y llega a 55,3."
+          },
+          "left": {
+            "title": "Austenita que queda: 13,9 %",
+            "setting": "Agua, 2 mm de grosor, exterior.",
+            "reads": "Andrews 1965: la martensita empieza a 539 − 423 · C − 30,4 · Mn. Bhadeshia: de la austenita queda la parte e^(−0,011 · (Ms − T)).",
+            "why": "Comprueba lo que aún es austenita tras el temple. Wikipedia da entre un 6 y un 10 % para este acero: el modelo deja algo de más.",
+            "step": "Con un 0,76 % de carbono y un 0,6 % de manganeso, Ms = 539 − 321,5 − 18,2 = 199,3 °C. A 20 °C queda e^(−0,011 · 179,3) = 0,139."
+          },
+          "held": {
+            "title": "Mantenido a 550 °C: mitad perlita tras 4,78 s",
+            "setting": "Aceite, 4 mm de grosor; se comprueba la zona del diagrama.",
+            "reads": "Wijnen y otros 2024, según Li y otros 1998: la fórmula del tiempo hasta la parte X y la integral S(X).",
+            "why": "Comprueba la zona gris del diagrama. La integral se calcula aquí por otro camino que en la página, que la lee de una tabla.",
+            "step": "F = e^1,585 = 4,88. A 550 °C, 2^1,92 · 177³ · e^(−13 840/823,15) = 1,05, así que τ₁ = 4,66 s. Con S(0,5) = 1,026 salen 4,78 s."
+          }
+        }
+      },
+      "symbols": {
+        "steel_tau": "tiempo hasta la parte X a temperatura fija",
+        "steel_X": "parte de perlita",
+        "steel_T": "temperatura",
+        "steel_F": "influencia de la composición, 4,9 s·K³",
+        "steel_S": "avance de la transformación: un número que crece con X",
+        "steel_G": "número del tamaño de grano (ASTM), 6",
+        "steel_T1": "temperatura por debajo de la cual puede formarse perlita, 727",
+        "steel_Q": "cuánta movilidad da el calor al carbono, 13 840",
+        "steel_v": "enfriamiento del centro",
+        "steel_T0": "temperatura al principio, 875",
+        "steel_Tb": "temperatura del baño, 20",
+        "steel_Cn": "peso del término n",
+        "steel_mu": "número del término n de la serie",
+        "steel_a": "difusividad térmica del acero caliente, 5,35 · 10⁻⁶",
+        "steel_l": "mitad del grosor de la hoja",
+        "steel_t": "tiempo desde la inmersión",
+        "steel_h": "transmisión de calor en la superficie",
+        "steel_k": "conductividad térmica del acero caliente, 27,3",
+        "steel_vc": "enfriamiento uniforme con el que se forma justo un 1 % de perlita",
+        "steel_taup": "tiempo hasta un 1 % de perlita a temperatura fija",
+        "steel_H": "dureza de la mezcla",
+        "steel_HP": "dureza de la perlita",
+        "steel_HM": "dureza del acero templado, 799",
+        "steel_A": "austenita que queda",
+        "steel_Ms": "temperatura por debajo de la cual se forma martensita",
+        "steel_c": "carbono, 0,76",
+        "steel_m": "manganeso, 0,6",
+        "steel_x": "parte sobre la que se suma"
+      }
+    }
+  }
+}

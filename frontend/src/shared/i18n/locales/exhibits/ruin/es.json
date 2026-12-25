@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "ruin": {
+      "at": {
+        "purses": "Sobre la mesa hay dos bolsas con fichas, diez en la suya y treinta en la otra. En cada ronda se lanza una moneda: con cara recibe usted una ficha de la otra bolsa, con cruz entrega una. Se juega hasta que una bolsa queda vacía.",
+        "wheel": "En lugar de la moneda puede decidir una ruleta. Usted apuesta al rojo, 18 de las 37 casillas. Con el negro pierde, y con el cero verde también. Algunas ruletas tienen dos ceros; entonces son 38 casillas."
+      },
+      "view_game": "Las dos bolsas y el camino de las fichas de ronda en ronda",
+      "view_chance": "La probabilidad de quedarse con todas las fichas según la parte propia",
+      "view_finer": "La misma cuarta parte del dinero en fichas cada vez más pequeñas",
+      "scene": {
+        "mine": "Usted: {{n}}",
+        "other": "La otra: {{n}}",
+        "top": "La otra bolsa está vacía: {{n}} ×",
+        "foot": "Su bolsa está vacía: {{n}} ×",
+        "round": "Ronda {{n}}",
+        "over": "Fin tras la ronda {{n}}"
+      },
+      "play": {
+        "title": "Hasta que una bolsa quede vacía",
+        "hint": "Llene las bolsas, elija la moneda o la ruleta y la apuesta. «Todo» apuesta la bolsa entera, o solo lo que todavía falta. «+100» juega cien partidas de una vez.",
+        "coin": "Moneda o ruleta",
+        "coins": {
+          "fair": "Moneda justa",
+          "zero": "Rojo, un cero",
+          "zeros": "Rojo, dos ceros"
+        },
+        "stake": "Apuesta por ronda",
+        "stakes": {
+          "one": "Una ficha",
+          "all": "Todo"
+        },
+        "speed": "Rondas por segundo",
+        "per_s": "{{n}}/s",
+        "mine": "Fichas en su bolsa",
+        "other": "Fichas en la otra bolsa",
+        "chips": "fichas",
+        "more": "Cien partidas más",
+        "caption": "Arriba, todas las fichas: a la izquierda las suyas, a la derecha las de la otra bolsa. Debajo, las fichas de su bolsa, ronda a ronda de esta partida: abajo su bolsa está vacía, arriba la otra; la línea discontinua es el comienzo. Los números cuentan las partidas que acabaron allí.",
+        "status": {
+          "fair": "{{coin}}: todas las fichas acaban en su poder con una probabilidad del {{chance}} %. Es justamente su parte de las fichas.",
+          "unfair": "{{coin}}: todas las fichas acaban en su poder con una probabilidad del {{chance}} %; con la moneda justa sería del {{fair}} %. Hasta el final apuesta de media {{staked}} fichas y pierde de media {{lost}}."
+        },
+        "tally_none": "Todavía no ha terminado ninguna partida.",
+        "tally": "Partidas jugadas: {{games}}. La otra bolsa quedó vacía antes en {{won}}, es decir, el {{share}} %. Rondas por partida de media: {{rounds}}.",
+        "chance": "Probabilidad de todas las fichas",
+        "share": "Su parte de las fichas",
+        "ceiling": "Como máximo, por llena que esté su bolsa",
+        "rounds": "Rondas de media",
+        "staked": "Fichas apostadas de media",
+        "lost": "Perdidas de media",
+        "kept": "Al final quedan de media"
+      },
+      "chart": {
+        "axis": "Fichas en su bolsa al comienzo",
+        "caption": "La probabilidad de tener al final todas las fichas, según cuántas sean suyas al comienzo. El punto es su ajuste. El anillo muestra en qué parte de las partidas jugadas hasta ahora se vació antes la otra bolsa."
+      },
+      "finer": {
+        "axis": "Fichas en su bolsa, el triple en la otra",
+        "all": "Todo al rojo, un cero",
+        "caption": "Una cuarta parte de todo el dinero en fichas cada vez más pequeñas, una de ellas apostada por ronda: la probabilidad de tenerlo todo al final. En comparación, todo apostado al rojo en cada ronda."
+      },
+      "model": {
+        "intro": "La partida se resume en un solo número: las fichas de su bolsa. En cada ronda sube o baja, hasta que llega a cero o a todas las fichas. Es un paseo aleatorio entre dos extremos en los que se detiene.",
+        "step": "La probabilidad a partir de k fichas es la media de las probabilidades con una ficha más y con una menos, cada una contada según lo probable que sea que venga a continuación. Con la bolsa vacía es cero; con todas las fichas, uno.",
+        "fair": "Con la moneda justa la probabilidad sube en pasos iguales de cero a uno, así que es su parte de las fichas. Y la partida dura de media tantas rondas como sus fichas por las de la otra bolsa.",
+        "fair_numbers": "Diez contra treinta: 25 % y 300 rondas de media. Cincuenta contra cincuenta: 50 % y 2500 rondas.",
+        "unfair": "Al rojo con un cero los pasos ya no son iguales: cada uno es 19/18 veces el anterior; con dos ceros, 10/9 veces. Con cada ficha más en la otra bolsa, el límite se reduce por el mismo factor, y ni la bolsa propia más llena lo supera.",
+        "unfair_numbers": "Diez contra treinta al rojo: 9,3 % con un cero, 2,8 % con dos. Cien contra cien con un cero: 0,45 %, y no pasa del 0,45 % por muchas fichas propias que traiga.",
+        "cost": "Lo que le falta al final de media es la parte que el cero toma de cada apuesta, 1/37 o 2/38, por todas las fichas que ha apostado hasta entonces. Con la moneda justa es cero: de media conserva lo que trajo.",
+        "cost_numbers": "Diez contra treinta, un cero, una ficha por ronda: de una bolsa de diez se apuestan de media 232 fichas, porque las mismas fichas cruzan la mesa una y otra vez. Una treintaisieteava parte de eso son 6,3 fichas.",
+        "bold": "Quien apuesta todo en cada ronda, o solo lo que todavía falta, acaba antes. Entonces solo cuenta la parte x, ya no el número de fichas. Por debajo de la mitad hay que ganar la ronda y seguir con el doble de parte. Desde la mitad basta una victoria, y tras una derrota queda el resto.",
+        "bold_numbers": "Diez contra treinta con un cero: 23,7 %, de media tras 1,5 rondas y 19,7 fichas apostadas. Está demostrado matemáticamente que en una ruleta así ninguna forma de apostar da una probabilidad mayor. Queda por debajo del 25 % justo, y de media también así se pierde.",
+        "bank": "¿Y la banca? No gana todas las partidas. De media gana gracias al cero, y como tiene mucho más, casi nunca es ella la que debe parar. Una banca que nunca se vacía arruina con probabilidad uno a quien sigue jugando siempre, incluso con la moneda justa. Con un cero, diez fichas duran de media 370 rondas, a una ficha por ronda.",
+        "history": "El problema es antiguo: Christiaan Huygens lo planteó en 1657 en su libro sobre los juegos de azar, con doce puntos para cada jugador. El nombre de «ruina del jugador» llegó mucho después.",
+        "links": "Cómo un camino sin extremos vuelve a casa, cómo dos juegos perdedores ganan, cuánto duran las rachas y cómo se encuentra la mejor máquina:"
+      },
+      "symbols": {
+        "unit": "fichas",
+        "rounds": "rondas",
+        "Pk": "probabilidad de conseguir todas las fichas partiendo de k",
+        "k": "fichas en su bolsa ahora",
+        "N": "todas las fichas juntas",
+        "p": "probabilidad de ganar una ronda: 1/2, 18/37 o 18/38",
+        "q": "probabilidad de perder una ronda, 1 − p",
+        "P": "probabilidad de tener al final todas las fichas",
+        "a": "fichas en su bolsa al comienzo",
+        "b": "fichas en la otra bolsa al comienzo",
+        "R": "rondas hasta que una bolsa queda vacía, de media",
+        "r": "perder entre ganar: 19/18 con un cero, 10/9 con dos",
+        "edge": "parte que el cero toma de media de cada apuesta: 0, 1/37 o 2/38",
+        "S": "todas las fichas que apuesta hasta el final, de media",
+        "F": "probabilidad de tenerlo todo al final apostando todo en cada ronda",
+        "x": "su parte de todas las fichas"
+      },
+      "computed": {
+        "system": "La ecuación de las probabilidades une a tres vecinos; es el equivalente por pasos de una ecuación diferencial de segundo orden. Tiene dos soluciones básicas, la constante 1 y las potencias de r. Cuánto hace falta de cada una lo dicen los dos extremos. Con la moneda justa ambas coinciden, y en lugar de la segunda entra la propia k, la recta.",
+        "rounds": "Con una ficha por ronda hay tantas rondas como fichas apostadas, así que la pérdida media da también su número. Con la moneda justa quedaría cero entre cero; allí vale el producto de las dos bolsas.",
+        "bold": "Con la apuesta «Todo», la página sigue la regla de ronda en ronda y lleva la cuenta de lo probable que es que la partida continúe, hasta que baja de 10⁻¹⁸.",
+        "games": "Las partidas mostradas se juegan de verdad, ronda a ronda, con números aleatorios de un procedimiento de cálculo (Mulberry32). Cada reinicio toma otros. Se dispersan en torno a la probabilidad calculada; cien partidas, a menudo en unos puntos porcentuales.",
+        "left_out": "Se dejan fuera la apuesta mínima y la máxima de una mesa, las demás apuestas de la ruleta, las reglas que devuelven media apuesta con el cero, doblar tras una pérdida y más de dos jugadores. Las fichas no representan nada; no se juega dinero."
+      },
+      "sweet": {
+        "why": "Una mala racha vacía la bolsa pequeña mucho antes que la grande: diez fichas perdidas y la suya queda vacía; la otra soporta treinta. Justo solo significa que de media nadie gana. De cien partidas de diez contra treinta, de media pierde 75 veces sus diez fichas y gana 25 veces treinta, y 75 por 10 es tanto como 25 por 30.",
+        "zero": "Con un cero también importa lo pequeñas que sean las fichas. Cambie la misma cuarta parte del dinero por otras menores, una por ronda: la moneda justa se queda en el 25 %. Al rojo con un cero es el 23,0 % con una ficha contra tres, el 9,3 % con diez contra treinta y el 1,3 % con 25 contra 75.",
+        "cost": "El cero no toma su treintaisieteava parte una sola vez de su bolsa, sino de cada apuesta. Fichas más pequeñas significan más rondas, y cada ficha se apuesta muchas veces. Ninguna forma de apostar lo anula: de media siempre pierde una treintaisieteava parte de todo lo que ha apostado."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ruin": {
+          "pennies": {
+            "title": "Ocho contra cinco con la moneda justa: 5/13",
+            "setting": "8 fichas contra 5, moneda justa, una ficha por ronda.",
+            "reads": "Dos jugadores lanzan una moneda y cada vez el que pierde da un penique al que gana, hasta que uno los tiene todos. El jugador con 8 peniques se queda sin nada frente a uno con 5 con probabilidad 5/13.",
+            "why": "Comprueba la probabilidad de que la bolsa propia se vacíe antes con la fracción de la fuente: 0,3846."
+          },
+          "long": {
+            "title": "Cincuenta contra cincuenta: 2500 rondas",
+            "setting": "50 fichas contra 50, moneda justa, una ficha por ronda.",
+            "reads": "Con la moneda justa hacen falta de media x por (a − x) rondas si se empieza con x fichas y se quieren a. Con 50 y el objetivo 100 son 2500, sorprendentemente muchas.",
+            "why": "Comprueba la duración media de una partida con el número de la fuente."
+          },
+          "zero": {
+            "title": "Diez contra treinta al rojo: 9,3 %",
+            "setting": "10 fichas contra 30, rojo con un cero, una ficha por ronda.",
+            "reads": "La fuente da la probabilidad de arruinarse con z fichas antes de tener M. Uno menos esa es la probabilidad de todas las fichas. Una apuesta simple al rojo gana en 18 de 37 casillas.",
+            "why": "Comprueba la probabilidad con un cero, calculada aquí con fracciones exactas: 0,0932 en lugar de un cuarto."
+          },
+          "finer": {
+            "title": "Cada ficha cambiada por dos: 2,6 %",
+            "setting": "20 fichas contra 60, rojo con un cero, una ficha por ronda.",
+            "reads": "La fuente dice cómo cambia la probabilidad cuando todas las fichas pasan a ser el doble y se sigue apostando una por ronda. Si la apuesta no es justa, disminuye.",
+            "why": "Comprueba el truco de la página: el mismo dinero en fichas más pequeñas, y el 9,3 % pasa a ser el 2,6 %."
+          },
+          "bold": {
+            "title": "Todo apostado, una contra siete: tres veces rojo",
+            "setting": "1 ficha contra 7, rojo con un cero, todo en cada ronda.",
+            "reads": "Quien apuesta todo en cada ronda y tiene un octavo del dinero debe ganar tres veces seguidas: 1, 2, 4, 8. La fuente da p³.",
+            "why": "Comprueba la regla que sigue la página con la apuesta «Todo» con el valor de la fuente: 0,1151."
+          },
+          "drawn": {
+            "title": "Mil partidas jugadas, cinco contra quince",
+            "setting": "5 fichas contra 15, moneda justa, una ficha por ronda.",
+            "reads": "La otra parte se queda sin nada con la probabilidad que es la parte propia de todas las fichas: 5/20.",
+            "why": "Comprueba las partidas de la página, jugadas ronda a ronda, con la probabilidad calculada: 263 de las primeras mil. Las partidas jugadas se dispersan, por eso se admite un 17 %, algo más de tres errores estándar."
+          }
+        }
+      },
+      "symbols": {
+        "ruin_P1": "probabilidad de que el jugador uno se quede sin nada",
+        "ruin_P2": "probabilidad de que el jugador dos se quede sin nada",
+        "ruin_n12": "fichas de los dos jugadores al comienzo",
+        "ruin_g": "rondas hasta el final, de media",
+        "ruin_x": "fichas propias al comienzo",
+        "ruin_a": "todas las fichas juntas, el objetivo",
+        "ruin_p": "probabilidad de ganar una ronda",
+        "ruin_q": "probabilidad de perder una ronda",
+        "ruin_qz": "probabilidad de arruinarse antes del objetivo",
+        "ruin_f": "probabilidad de llegar a a desde x fichas, una ficha por ronda",
+        "ruin_F": "probabilidad de ganarlo todo apostando todo en cada ronda; entre paréntesis, la parte propia"
+      }
+    }
+  }
+}

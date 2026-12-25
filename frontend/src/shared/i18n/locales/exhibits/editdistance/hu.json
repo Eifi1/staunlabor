@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "editdistance": {
+      "at": {
+        "words": "Írjon be két szót. A kérdés, legalább hány betűt kell kicserélni, elhagyni vagy hozzáadni, hogy az egyikből a másik legyen.",
+        "table": "Egy táblázat számolja ki, mezőről mezőre. A második kártyán Ön elgépel egy szót, és ugyanez a számítás megkeresi a legközelebbit.",
+        "private": "A szavai ezen az oldalon maradnak: semmit sem tárolunk, semmit sem küldünk el."
+      },
+      "view_table": "A két szó táblázata, alatta a szavak betű betű alatt",
+      "view_guess": "A lista minden szavának távolsága a beírt szótól",
+      "view_ways": "Mezők és utak a szavak hossza szerint",
+      "chart": {
+        "ways": "lehetséges utak",
+        "boxes": "a táblázat mezői",
+        "letters": "betűk mindkét szóban"
+      },
+      "play": {
+        "title": "Szótól szóig",
+        "hint": "Hagyja, hogy a táblázat megteljen, vagy koppintson egy mezőre: látja, melyik három szomszédból jön a száma. A jobb alsó, utolsó mező a távolság.",
+        "pair_a": "HÁZ",
+        "pair_b": "GÁZ",
+        "example": "Példa",
+        "own": "Saját szavak",
+        "from": "Ettől",
+        "to": "Eddig",
+        "words_hint": "Az első {{most}} betű számít. A kis- és nagybetű egyre megy. Az É és az E két különböző betű.",
+        "keys": "A csere ára (mindkét kártyán)",
+        "alike": "mindig 1",
+        "empty_again": "Kiürítés",
+        "step": "Egy mező kitöltése",
+        "built": "Kitöltött mezők",
+        "caption": "A végén a táblázaton visszavezető út színes. Alul a szavak egymás alatt: | azonos, × cserélt, − elhagyott, + hozzáadott.",
+        "status": {
+          "empty": "Írjon be két szót.",
+          "same": "Kétszer ugyanaz a szó: nincs mit változtatni.",
+          "start": "Csak a perem van meg: ennyibe kerül az odáig tartó összes betűt elhagyni vagy hozzáadni.",
+          "box": "{{n}}. mező, összesen {{all}}: átlósan {{slant}} + {{cost}}, felülről {{up}} + 1, balról {{left}} + 1. A legkisebb: {{least}}.",
+          "whole": "Távolság: {{d}}. Kicserélve: {{change}}, elhagyva: {{drop}}, hozzáadva: {{add}}."
+        },
+        "distance_tile": "Távolság",
+        "place_tile": "Helyről helyre összevetve",
+        "place_note": "eltérő betűk, eltolás nélkül",
+        "boxes_tile": "Kitöltendő mezők",
+        "ways_tile": "Lehetséges utak",
+        "ways_note": "ebből a legrövidebb: {{n}}"
+      },
+      "guess": {
+        "title": "Melyik szóra gondolt?",
+        "hint": "Gépelje el a tizenkét szó egyikét. Utána válasszon billentyűzetet: a GOTEL előbb két szóhoz van egyformán közel, aztán már nem.",
+        "typed": "Beírva",
+        "caption": "Minél rövidebb a sáv, annál közelebb a szó. Színes: a legközelebbi. Csak ezzel a tizenkét szóval vetjük össze.",
+        "half": "Billentyűzettel az érintkező szomszédos billentyűre cserélés csak a felébe kerül. Ezt a felet mi választottuk, nem mért érték.",
+        "status": {
+          "empty": "Írjon be egy szót.",
+          "known": "Ez a szó így szerepel a listában: {{words}}.",
+          "one": "A legközelebbi: {{words}}, távolsága {{d}}.",
+          "several": "Egyformán közel van: {{words}}, távolságuk {{d}}. Itt a távolság egymaga nem dönt."
+        }
+      },
+      "model": {
+        "intro": "Minden mező egy kis kérdésre felel: milyen messze van az egyik szó eleje, idáig, a másik szó elejétől? Az utolsó mezőben mindkét szó teljes.",
+        "least": "Az utolsó két betű megmarad vagy cserélődik (átlósan), vagy egy elmarad (felülről), illetve hozzájön (balról). A legolcsóbb számít.",
+        "least_numbers": "Példa KITTEN és SITTING között, a KITT és SIT mezője: átlósan előtte 2 áll, és a T marad T, tehát 2. Felülről 1 + 1, balról 3 + 1. A legkisebb: 2.",
+        "cost": "Ennyibe kerül egy betűt másikra cserélni: semmibe, ha ugyanaz, a felébe, ha a billentyűk érintkeznek, különben 1.",
+        "half": "Aki félreüt, gyakran a szomszéd billentyűt találja el. Ezért az ilyen hiba kerülhet kevesebbe. Hogy éppen a felébe, azt mi szabtuk meg.",
+        "nearest": "Nem mindig a legközelebbi szóra gondoltak. Az ADRES közelebb van az „acres”, mint az „address” szóhoz. Peter Norvig egyszerű programja a legközelebbi angol szavak közül a leggyakoribbat veszi. 400 elírásból 68 %-ot javított ki jól.",
+        "swapped": "A felcserélt szomszédok, mint a TEH a THE helyett, itt 2-be kerülnek. Frederick Damerau 1964-ben egyetlen hibának számolta őket. Az általa vizsgált elírások több mint 80 %-ában csak egy hiba volt: egy rossz, hiányzó vagy fölös betű, vagy egy felcserélt pár.",
+        "genes": "Ugyanez a táblázat géndarabokat is egymás alá rendez. Az A, C, G és T betűs példában három betű hiányzik, mint a CFTR gén leggyakoribb, cisztás fibrózishoz vezető változásában. Helyről helyre hét betű tér el, egymás alá rendezve három. Hat út egyformán rövid: hogy pontosan melyik három volt az, azt a táblázat nem mondja meg.",
+        "codon_link": "Mit okoz egy hiányzó betű a génben:",
+        "hamming_link": "Ha csak a kicserélt jelek számítanak, a távolságot Hammingról nevezik el. Bővebben:"
+      },
+      "computed": {
+        "edge": "Először a perem jön: az üres szóból kiindulva minden betűt hozzá kell adni, az üres szó felé mindet el kell hagyni. Aztán a táblázat sorról sorra telik, mert minden mezőnek csak három olyan kell, amely már megvan.",
+        "edge_reads": "Első oszlop és első sor: annyi lépés, ahány betű.",
+        "back": "Hogy mely változtatások voltak, a visszaút mutatja meg: az utolsó mezőtől mindig egy olyan szomszédhoz, amelyből a szám származott. Ha több van, az oldal előbb az átlósat, aztán a felsőt választja.",
+        "keys": "Hogy mely billentyűk érintkeznek, a számítógép-billentyűzet sorainak helyzetéből adódik: a második negyed, a harmadik háromnegyed billentyűvel van jobbra. Amelyik betűnek nincs billentyűje a sorainkban, mindig 1-be kerül.",
+        "left_out": "Egy telefon többet vesz figyelembe, mint ez az oldal: milyen gyakori egy szó, és milyen szavak állnak előtte. A géneknél pedig többnyire finomabban számolnak: ott egy hosszú hézag valószínűbb, mint több rövid."
+      },
+      "sweet": {
+        "small": "A trükk: a nagy kérdést kicsikre bontjuk, és minden választ felírunk. Aki ismeri a legrövidebb utat a három szomszédhoz, a következő mezőhöz is ismeri, és semmit sem kell kétszer kiszámolnia.",
+        "table": "KITTEN és SITTING között 19 825 út van; a táblázatnak 42 mező kell. Két, egyenként 15 betűs szónál mintegy 45 milliárd út és 225 mező.",
+        "caption": "Két egyforma hosszú szó. Felfelé minden vonal ezerszer annyit jelent.",
+        "ways": "Magukat az utakat is így lehet megszámolni: az utolsó mezőhöz három szomszédon át jutunk, és az útjaik összeadódnak.",
+        "phone": "Így találgat a helyesírás-ellenőrző is: olyan szavakat keres, amelyek csak néhány változtatásra vannak a beírttól. Ha több egyformán közeli van, segítenek a szomszédos billentyűk, és az, hogy melyik szó gyakoribb."
+      },
+      "symbols": {
+        "Dij": "az egyik szó első i betűjének távolsága a másik első j betűjétől",
+        "i": "az első szó betűinek száma idáig",
+        "j": "a második szó betűinek száma idáig",
+        "w": "az utolsó betű cseréjének ára; 0, ha ugyanaz",
+        "xy": "a két betű",
+        "touch": "billentyűik érintkeznek a választott billentyűzeten",
+        "Di0": "az első i betű távolsága az üres szótól",
+        "D0j": "az üres szó távolsága az első j betűtől",
+        "W": "a lehetséges utak száma ilyen hosszú szavaknál",
+        "mn": "a két szó betűinek száma"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "editdistance_D": "a két szó távolsága",
+        "editdistance_nc": "kicserélt betűk",
+        "editdistance_nd": "elhagyott betűk",
+        "editdistance_na": "hozzáadott betűk",
+        "editdistance_W": "a lehetséges utak száma ilyen hosszú szavaknál",
+        "editdistance_w": "az első betű másodikra cserélésének ára"
+      },
+      "cases": {
+        "editdistance": {
+          "kitten": {
+            "title": "KITTEN és SITTING: 3",
+            "setting": "KITTEN és SITTING, minden csere 1-be kerül.",
+            "reads": "K-ból S lesz, E-ből I, és a végére G kerül.",
+            "why": "A távolságot a legismertebb példán ellenőrzi. Kézzel: 2 csere és 1 hozzáadás összesen 3."
+          },
+          "flaw": {
+            "title": "FLAW és LAWN: 2",
+            "setting": "FLAW és LAWN, minden csere 1-be kerül.",
+            "reads": "Elöl elmarad az F, hátul hozzájön az N. Helyről helyre mind a négy betű eltérne.",
+            "why": "Azt ellenőrzi, hogy az elhagyás és a hozzáadás együtt olcsóbb lehet a cserénél. Kézzel: 1 + 1 = 2."
+          },
+          "execution": {
+            "title": "INTENTION és EXECUTION: 5",
+            "setting": "INTENTION és EXECUTION, minden csere 1-be kerül.",
+            "reads": "A tankönyv elhagy egy I-t, kicserél három betűt és hozzáad egyet. Más ötlépéses utak is vannak.",
+            "why": "A távolságot egy hosszabb páron ellenőrzi, amelyben mindhárom fajta előfordul. Kézzel: 3 + 1 + 1 = 5."
+          },
+          "gene": {
+            "title": "Három betű hiányzik a génből: 3",
+            "setting": "Tizenöt betű a CFTR génből és ugyanaz a hely CTT nélkül.",
+            "reads": "Egymás alá rendezve három betű hiányzik, a többi mind egyezik. A betűsor az NCBI referenciája.",
+            "why": "Azt ellenőrzi, hogy a táblázat megtalálja a hézagot. Kézzel: 15 − 12 = 3 betűvel kevesebb, és egyik sem cserélődött."
+          },
+          "ways": {
+            "title": "Utak 6 betűtől 7-ig: 19 825",
+            "setting": "A KITTEN hat, a SITTING hét betűs.",
+            "reads": "Ennyiféleképpen írható a két szó hézagokkal egymás alá.",
+            "why": "Az utak számát a Delannoy-számok táblázatán ellenőrzi. Kézzel: 3653 + 7183 + 8989 = 19 825."
+          },
+          "neighbour": {
+            "title": "A szomszéd billentyű: 0,5",
+            "setting": "GOTEL és HOTEL, QWERTY billentyűzet.",
+            "reads": "A G és a H egymás mellett van, ezért ez a csere csak a felébe kerül.",
+            "why": "A szomszédos billentyűk árát ellenőrzi. Kézzel: egy csere félárban, minden más egyezik.",
+            "step": "A források szerint a szomszédos billentyűket gyakrabban tévesztik össze, és minden változtatásnak lehet saját ára. A ½ nem szerepel bennük, azt mi választottuk."
+          }
+        }
+      }
+    }
+  }
+}

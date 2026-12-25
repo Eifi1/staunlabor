@@ -1,0 +1,151 @@
+[
+ {
+  "key": "minstd",
+  "unit": "",
+  "expected": 1043618065.0,
+  "measured": 1043618065.0,
+  "deviation": 0.0,
+  "tolerance": 1e-12,
+  "derived": false,
+  "setting": {
+   "source": "computer",
+   "seed_bits": 16,
+   "seed": 1,
+   "photon_seed": 1900,
+   "bits": 20,
+   "through": 0.7
+  },
+  "sources": [
+   {
+    "cite": "Working Draft, Programming Languages — C++, [rand.predef]",
+    "url": "https://eel.is/c++draft/rand.predef",
+    "quote": "using minstd_rand0 = linear_congruential_engine<uint_fast32_t, 16'807, 0, 2'147'483'647>; Required behavior: The 10000th consecutive invocation of a default-constructed object of type minstd_rand0 produces the value 1043618065."
+   },
+   {
+    "cite": "Wikipedia, “Lehmer random number generator”",
+    "url": "https://en.wikipedia.org/wiki/Lehmer_random_number_generator",
+    "quote": "In 1988, Park and Miller suggested a Lehmer RNG with particular parameters m = 2^31 − 1 = 2,147,483,647 (a Mersenne prime M31) and a = 7^5 = 16,807 (a primitive root modulo M31), now known as MINSTD."
+   }
+  ]
+ },
+ {
+  "key": "frequency",
+  "unit": "",
+  "expected": 0.109599,
+  "measured": 0.109598583399,
+  "deviation": 3.8011376381e-06,
+  "tolerance": 5e-06,
+  "derived": false,
+  "setting": {
+   "source": "pi",
+   "seed_bits": 16,
+   "seed": 1905,
+   "photon_seed": 1900,
+   "bits": 100,
+   "through": 0.7
+  },
+  "sources": [
+   {
+    "cite": "A. Rukhin et al., “A Statistical Test Suite for Random and Pseudorandom Number Generators for Cryptographic Applications”, NIST Special Publication 800-22 Revision 1a (2010), 2.1.4 and 2.1.8",
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-22r1a.pdf",
+    "quote": "Compute P-value = erfc(s_obs/√2), where erfc is the complementary error function […] (input) ε = 11001001000011111101101010100010001000010110100011 00001000110100110001001100011001100010100010111000 (input) n = 100 (processing) S100 = -16 (processing) sobs = 1.6 (output) P-value = 0.109599"
+   }
+  ]
+ },
+ {
+  "key": "runs",
+  "unit": "",
+  "expected": 0.500798,
+  "measured": 0.500797917887,
+  "deviation": 1.63964134627e-07,
+  "tolerance": 1e-06,
+  "derived": false,
+  "setting": {
+   "source": "pi",
+   "seed_bits": 16,
+   "seed": 1905,
+   "photon_seed": 1900,
+   "bits": 100,
+   "through": 0.7
+  },
+  "sources": [
+   {
+    "cite": "A. Rukhin et al., “A Statistical Test Suite for Random and Pseudorandom Number Generators for Cryptographic Applications”, NIST Special Publication 800-22 Revision 1a (2010), 2.3.8",
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-22r1a.pdf",
+    "quote": "(input) ε = 11001001000011111101101010100010001000010110100011 00001000110100110001001100011001100010100010111000 (input) n = 100 (input) τ = 0.02 (processing) π = 0.42 (processing) Vn(obs) = 52 (output) P-value = 0.500798"
+   }
+  ]
+ },
+ {
+  "key": "alone",
+  "unit": "bit",
+  "expected": 13.3325712751,
+  "measured": 13.29296875,
+  "deviation": 0.00297035915363,
+  "tolerance": 0.027,
+  "derived": true,
+  "setting": {
+   "source": "computer",
+   "seed_bits": 12,
+   "seed": 1905,
+   "photon_seed": 1900,
+   "bits": 20,
+   "through": 0.7
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Lehmer random number generator”",
+    "url": "https://en.wikipedia.org/wiki/Lehmer_random_number_generator",
+    "quote": "In 1988, Park and Miller suggested a Lehmer RNG with particular parameters m = 2^31 − 1 = 2,147,483,647 (a Mersenne prime M31) and a = 7^5 = 16,807 (a primitive root modulo M31), now known as MINSTD."
+   }
+  ]
+ },
+ {
+  "key": "kept",
+  "unit": "",
+  "expected": 0.42,
+  "measured": 0.42089,
+  "deviation": 0.00211904761905,
+  "tolerance": 0.0111,
+  "derived": false,
+  "setting": {
+   "source": "photon",
+   "seed_bits": 16,
+   "seed": 1905,
+   "photon_seed": 1900,
+   "bits": 200,
+   "through": 0.7
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Bernoulli process”, Basic von Neumann extractor",
+    "url": "https://en.wikipedia.org/wiki/Bernoulli_process",
+    "quote": "if the bits are equal, discard; if the bits are not equal, output the first bit. […] On average the computation discards proportion p² + (1 − p)² of the input pairs (00 and 11)"
+   }
+  ]
+ },
+ {
+  "key": "half",
+  "unit": "",
+  "expected": 0.5,
+  "measured": 0.500958083832,
+  "deviation": 0.00191616766467,
+  "tolerance": 0.0233,
+  "derived": true,
+  "setting": {
+   "source": "photon",
+   "seed_bits": 16,
+   "seed": 1905,
+   "photon_seed": 1900,
+   "bits": 200,
+   "through": 0.7
+  },
+  "sources": [
+   {
+    "cite": "T. Jennewein, U. Achleitner, G. Weihs, H. Weinfurter and A. Zeilinger, “A Fast and Compact Quantum Random Number Generator”, Review of Scientific Instruments 71, 1675 (2000), section II",
+    "url": "https://arxiv.org/abs/quant-ph/9912118",
+    "quote": "For the case of the 50 : 50 beam splitter (BS), each individual photon coming from the light source and traveling through the beam splitter has, for itself, equal probability to be found in either output of the beam splitter. […] quantum theory predicts for both cases that the individual “decisions” are truly random and independent of each other."
+   }
+  ]
+ }
+]

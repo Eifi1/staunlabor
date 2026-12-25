@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "shockabsorber": {
+      "at": {
+        "car": "Ein Auto fährt über eine Schwelle. Sie sehen ein Viertel davon: ein Rad, die Feder darauf und das Stück Aufbau, das sie trägt. Der Stossdämpfer daneben fehlt am Anfang.",
+        "you": "Schauen Sie, wie lange der Aufbau nachschwingt. Setzen Sie dann einen Dämpfer ein: einen abgenutzten, einen guten, einen sehr harten. Am Balken rechts lesen Sie ab, wie fest der Reifen auf die Strasse drückt.",
+        "real": "Unser Auto ist gerechnet. Seine Masse, Federn und Dämpfer sind typische Werte für eine grosse Limousine aus einem Vorlesungsskript. Über den Zustand eines echten Autos sagen die Zahlen nichts."
+      },
+      "view_scene": "Ein Rad auf der Strasse, darüber Feder und Dämpfer und ein Stück Aufbau, das über eine Schwelle fährt. Rechts ein Balken für die Last am Reifen",
+      "view_body": "Wie weit der Aufbau über und unter seiner Ruhelage ist, zehn Sekunden lang",
+      "view_load": "Wie fest der Reifen auf die Strasse drückt, die ersten anderthalb Sekunden",
+      "view_trick": "Zwei Kurven über dem Dämpfungsgrad: das Schütteln und die Schwankung der Last am Reifen, mit ihren kleinsten Werten an verschiedenen Stellen",
+      "scene": {
+        "body": "Aufbau, 300 kg",
+        "time": "Zeit: {{s}} s",
+        "height": "Aufbau: {{cm}} cm",
+        "load": "Last am Reifen",
+        "air": "in der Luft",
+        "ground": "am Boden"
+      },
+      "chart": {
+        "this": "mit diesem Dämpfer",
+        "without": "ohne Dämpfer",
+        "axis_time": "Sekunden seit dem Fuss der Schwelle",
+        "body_caption": "Der Aufbau in Zentimetern über (+) und unter (−) seiner Ruhelage.",
+        "load_caption": "Die Last am Reifen; 100 % ist die Last im Stand. Bei 0 % ist das Rad in der Luft."
+      },
+      "trick": {
+        "shake": "Schütteln, am kleinsten bei {{z}}",
+        "load": "Lastschwankung, am kleinsten bei {{z}}",
+        "usual": "grau: üblich, 0.2 bis 0.4",
+        "axis": "Dämpfungsgrad",
+        "caption": "Rauhe Strasse, Auto vom Anfang: jede Kurve als Vielfaches ihres kleinsten Werts. Was höher liegt als das Bild, ist oben abgeschnitten."
+      },
+      "play": {
+        "title": "Fahren Sie über die Schwelle",
+        "hint": "Schauen Sie zuerst ohne Dämpfer zu, dann mit einem guten. Danach: Was wird schlechter, wenn der Dämpfer sehr hart ist?",
+        "caption": "Rad, Strasse und Bewegungen im gleichen Massstab; Feder und Dämpfer sind eine Skizze. Gestrichelt die Ruhelage des Aufbaus. Der Balken endet bei 400 %, die Zahl darunter läuft weiter.",
+        "damper_choice": "Stossdämpfer",
+        "dampers": {
+          "none": "keiner",
+          "worn": "abgenutzt",
+          "good": "gut",
+          "hard": "sehr hart"
+        },
+        "damper": "Dämpfer",
+        "damper_hint": "Kraft bei einem Meter pro Sekunde zwischen Rad und Aufbau. Die Marke, 1500, ist der Wert aus dem Skript. «Abgenutzt» heisst hier: ein Viertel davon, unsere Annahme.",
+        "spring": "Feder",
+        "spring_hint": "Kraft je Meter Zusammendrücken. 20 kN/m ist der Wert aus dem Skript.",
+        "height": "Höhe der Schwelle",
+        "height_hint": "Die Schwelle ist immer 1 m lang und rund.",
+        "speed": "Tempo",
+        "calm_tile": "Ruhig nach (unter einem Zehntel der Schwellenhöhe)",
+        "calm_none": "nicht in 9 s",
+        "push_tile": "Stärkster Ruck am Aufbau",
+        "least_tile": "Kleinste Last am Reifen",
+        "heat_tile": "Im Dämpfer zu Wärme geworden",
+        "ratio_tile": "Dämpfungsgrad",
+        "body_tile": "Takt des Aufbaus",
+        "wheel_tile": "Takt des Rads",
+        "shake_tile": "Rauhe Strasse: Schütteln über dem kleinstmöglichen",
+        "load_tile": "Rauhe Strasse: Lastschwankung über der kleinstmöglichen",
+        "endless": "ohne Dämpfer wächst es ohne Ende",
+        "status": {
+          "none": "Ohne Dämpfer schwingt der Aufbau auch nach 10 Sekunden noch auf und ab.",
+          "weak": "Mit so wenig Dämpfung braucht der Aufbau mehr als 9 Sekunden, bis er ruhig ist.",
+          "calm": "Nach {{s}} s ist der Aufbau ruhig.",
+          "air": "Das Rad ist in diesen 10 Sekunden insgesamt {{s}} s in der Luft.",
+          "ground": "Das Rad bleibt am Boden."
+        }
+      },
+      "sweet": {
+        "trick": "Ein Stossdämpfer dämpft nicht den Stoss, sondern das Schwingen danach. Den Stoss fängt die Feder auf: Sie gibt nach, und der Aufbau folgt langsam. Aber sie speichert die Energie nur und gibt sie wieder zurück. Der Dämpfer presst Öl durch enge Öffnungen und macht daraus Wärme.",
+        "jolt": "Den einzelnen Ruck macht der Dämpfer sogar härter, denn er hält Rad und Aufbau zusammen. Über die Schwelle vom Anfang sind es in diesem Modell ohne Dämpfer 4.5 m/s², mit dem guten 9.1 und mit dem sehr harten 12.8. Dafür ist der Aufbau mit dem guten nach 0.7 s ruhig, mit dem abgenutzten nach 3.1 s und ohne Dämpfer gar nicht.",
+        "compromise": "Wie stark soll er also sein? Auf einer rauhen Strasse gibt es zwei Antworten. Damit es wenig schüttelt, darf der Dämpfer nur schwach sein. Damit der Reifen gleichmässig auf die Strasse drückt und gut haftet, muss er stärker sein.",
+        "numbers": "Für dieses Auto liegt das kleinste Schütteln bei einem Dämpfungsgrad von 0.20, die ruhigste Last am Reifen bei 0.42. Der gute Dämpfer liegt mit 0.32 dazwischen: 6 % mehr Schütteln und 2 % mehr Lastschwankung als nötig. Beim abgenutzten sind es 19 und 63 %, beim sehr harten 69 und 22 %.",
+        "limit": "Das Skript nennt für Autos Dämpfungsgrade von 0.2 bis 0.4. Dass unsere beiden Werte fast genau dort liegen, hängt auch an diesem einen Auto und an der angenommenen Strasse. Mit einer weicheren oder härteren Feder verschieben sie sich."
+      },
+      "model": {
+        "intro": "Zwei Massen übereinander, dazwischen Federn: Der Aufbau steht auf der Fahrwerksfeder, das Rad auf seinem Reifen, und auch der ist eine Feder, eine viel steifere.",
+        "beats": "Der Takt des Aufbaus und der Takt des Rads. Für den Aufbau wirken Feder und Reifen hintereinander wie eine einzige, etwas weichere Feder. Das Rad schwingt zwischen beiden. Die Formeln nehmen an, dass die andere Masse dabei nichts tut.",
+        "beat_numbers": "Mit den Werten vom Anfang schwingt der Aufbau 1.2-mal pro Sekunde, einmal in 0.8 s, das Rad 12.3-mal. Eine doppelt so steife Feder hilft nicht: Der Aufbau schwingt dann 1.6-mal pro Sekunde und nach 10 Sekunden noch immer 3.3 cm weit, mit der weicheren 3.0 cm.",
+        "ratio": "Der Dämpfungsgrad vergleicht den Dämpfer mit jenem, bei dem der Aufbau gerade nicht mehr hin und her schwingen würde. Null heisst: kein Dämpfer. Eins heisst: gerade kein Schwingen mehr.",
+        "ratio_numbers": "Der gute Dämpfer hat 0.32, der abgenutzte 0.08, der sehr harte 1.08.",
+        "energy": "Wohin geht der Schwung? Über die Schwelle vom Anfang werden im guten Dämpfer 245 J zu Wärme. Ohne Dämpfer ist es null: Die Energie wandert zwischen Federn und Massen hin und her. Das Rad hüpft in diesem Modell dann immer weiter und ist in 10 Sekunden 4.3 s in der Luft. Ein echter Reifen dämpft selbst ein wenig, sein Rad käme eher zur Ruhe.",
+        "rough_intro": "Eine rauhe Strasse ist kein einzelner Stoss, sondern ein ständiges Zittern mit langen und kurzen Wellen. Nimmt man an, dass ihre Steigung ganz zufällig wechselt, so lassen sich das mittlere Schütteln und die mittlere Schwankung der Last direkt ausrechnen.",
+        "rough": "J₁ ist die mittlere Beschleunigung des Aufbaus, J₂ die mittlere Schwankung der Last am Reifen. In beiden steht c einmal unten und einmal oben: Zu wenig Dämpfung lässt alles nachschwingen, zu viel reicht jede Unebenheit weiter. Rauheit und Tempo stecken im weggelassenen Faktor.",
+        "best": "Der Dämpfer mit dem kleinsten Schütteln. Er wächst mit der Steifigkeit der Feder: Zu einer härteren Feder gehört ein stärkerer Dämpfer.",
+        "best_numbers": "Für das Auto vom Anfang sind das 908 N·s/m. Für die ruhigste Last am Reifen braucht es 1924 N·s/m, gut das Doppelte. Beides zugleich gibt es mit einem festen Dämpfer nicht.",
+        "damper": "Einen ganzen Turm beruhigt man anders, mit einer schweren Kugel:",
+        "washboard": "Warum manche Strassen von selbst rauh werden, zeigt"
+      },
+      "computed": {
+        "pair": "Oben der Aufbau, in der Mitte das Rad, unten die Kraft S von Feder und Dämpfer zwischen beiden. Sie drückt das eine nach oben und das andere gleich stark nach unten. Auf das Rad wirkt dazu der Reifen, der gegen die Strasse drückt. Alle Wege zählen von der Ruhelage aus.",
+        "air": "Eine Bedingung kommt dazu: Der Reifen kann auf die Strasse drücken, aber nicht an ihr ziehen. Wo seine Last null würde, hebt das Rad ab.",
+        "steps": "Die Seite rechnet 10 Sekunden in Schritten von 1 ms mit dem Runge-Kutta-Verfahren, bei jeder Änderung neu. «Ruhig» heisst: Der Aufbau bleibt näher an seiner Ruhelage als ein Zehntel der Schwellenhöhe.",
+        "assumed": "Aus dem Skript stammen 300 kg Aufbau, 30 kg Rad, 20 kN/m für die Feder, 160 kN/m für den Reifen und 1500 N·s/m für den Dämpfer. Angenommen sind die Form der Schwelle und dass ein abgenutzter Dämpfer noch ein Viertel der Kraft hat.",
+        "left_out": "Weggelassen sind die drei anderen Räder, also Nicken und Wanken, die Reibung, die Dämpfung im Reifen, die Anschläge der Feder und der Sitz. Echte Dämpfer bremsen beim Ausfedern meist stärker als beim Einfedern. Die Werte für die rauhe Strasse gelten nur, solange das Rad nicht abhebt."
+      },
+      "symbols": {
+        "fs": "Takt des Aufbaus",
+        "fu": "Takt des Rads",
+        "K": "Feder und Reifen hintereinander",
+        "k": "Steifigkeit der Feder",
+        "kt": "Steifigkeit des Reifens",
+        "ms": "Masse des Aufbaus auf diesem Rad",
+        "mu": "Masse des Rads",
+        "zeta": "Dämpfungsgrad, ohne Einheit",
+        "c": "Stärke des Dämpfers",
+        "J1": "mittlere Beschleunigung des Aufbaus",
+        "J2": "mittlere Schwankung der Last am Reifen",
+        "M": "Masse von Aufbau und Rad",
+        "A": "Abkürzung, hängt nicht vom Dämpfer ab",
+        "c1": "Dämpfer mit dem kleinsten Schütteln",
+        "xs": "Höhe des Aufbaus über seiner Ruhelage",
+        "xu": "Höhe des Rads über seiner Ruhelage",
+        "y": "Höhe der Strasse unter dem Rad",
+        "S": "Kraft von Feder und Dämpfer"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shockabsorber": {
+          "body": {
+            "title": "Der Aufbau schwingt mit 1.225 Hz",
+            "setting": "Das Auto vom Anfang mit dem guten Dämpfer.",
+            "reads": "Die Formel des Skripts mit Feder und Reifen hintereinander; dort 7.70 rad/s.",
+            "why": "Prüft den Takt, in dem der Aufbau nachschwingt."
+          },
+          "ratio": {
+            "title": "Der gute Dämpfer: Dämpfungsgrad 0.325",
+            "setting": "Dämpfer 1500 N·s/m, Feder 20 kN/m.",
+            "reads": "Die Formel des Skripts; dort gerundet 0.32.",
+            "why": "Prüft den Dämpfungsgrad, auf dem der Vergleich der Dämpfer beruht."
+          },
+          "wheel": {
+            "title": "Das Rad schwingt mit 12.33 Hz",
+            "setting": "Das Auto vom Anfang mit dem guten Dämpfer.",
+            "reads": "Die Formel des Skripts mit Feder und Reifen nebeneinander; es erwartet 11 bis 13 Hz.",
+            "why": "Prüft den Takt des Rads. Das Skript schreibt als Ergebnis 6000 rad/s; das ist das Quadrat, die Wurzel ist 77.5."
+          },
+          "comfort": {
+            "title": "Am wenigsten Schütteln bei 908 N·s/m",
+            "setting": "Feder 20 kN/m, rauhe Strasse; der Regler steht auf 900.",
+            "reads": "Die Formel einer Masterarbeit für den Dämpfer mit der kleinsten Beschleunigung.",
+            "why": "Prüft die eine Hälfte des Kompromisses."
+          },
+          "grip": {
+            "title": "Die ruhigste Last bei 1924 N·s/m",
+            "setting": "Feder 20 kN/m, rauhe Strasse; der Regler steht auf 1925.",
+            "reads": "Die Formel derselben Arbeit für die Schwankung der Last am Reifen.",
+            "why": "Prüft die andere Hälfte des Kompromisses.",
+            "step": "Die Arbeit gibt J₂ für jeden Dämpfer an. J₂² hat die Form a/c + b·c, und das ist am kleinsten, wo c² = a/b ist."
+          },
+          "after": {
+            "title": "Eine halbe Sekunde nach dem Fuss der Schwelle: 9.19 mm",
+            "setting": "Guter Dämpfer, Schwelle 5 cm, 10 km/h; der Aufbau 0.5 s nach dem Fuss der Schwelle.",
+            "reads": "Die Übertragungsfunktion der Arbeit von der Strasse zum Aufbau.",
+            "why": "Prüft die Fahrt, die die Seite Schritt für Schritt rechnet, an der geschlossenen Lösung. Das Rad bleibt dabei am Boden.",
+            "step": "Nach der Schwelle klingen vier Schwingungsanteile ab, einer für jede Nullstelle p des Nenners. Wie gross jeder ist, sagt das Integral der Schwelle mit e^(−pt); ihre Summe ist die Höhe des Aufbaus."
+          }
+        }
+      },
+      "symbols": {
+        "shockabsorber_fs": "Takt des Aufbaus",
+        "shockabsorber_K": "Feder und Reifen hintereinander",
+        "shockabsorber_ms": "Masse des Aufbaus auf diesem Rad",
+        "shockabsorber_k": "Steifigkeit der Feder",
+        "shockabsorber_kt": "Steifigkeit des Reifens",
+        "shockabsorber_zeta": "Dämpfungsgrad, ohne Einheit",
+        "shockabsorber_c": "Stärke des Dämpfers",
+        "shockabsorber_fu": "Takt des Rads",
+        "shockabsorber_mu": "Masse des Rads",
+        "shockabsorber_c1": "Dämpfer mit dem kleinsten Schütteln",
+        "shockabsorber_c2": "Dämpfer mit der ruhigsten Last am Reifen",
+        "shockabsorber_M": "Masse von Aufbau und Rad",
+        "shockabsorber_A": "Abkürzung, hängt nicht vom Dämpfer ab",
+        "shockabsorber_xs": "Höhe des Aufbaus über seiner Ruhelage",
+        "shockabsorber_t": "Zeit seit dem Fuss der Schwelle",
+        "shockabsorber_p": "Lösungen von D(p) = 0, je zwei für Aufbau und Rad",
+        "shockabsorber_D": "Nenner der Übertragungsfunktion, D′ seine Ableitung",
+        "shockabsorber_R": "Anteil der Schwelle: Integral von y·e^(−pt)"
+      }
+    }
+  }
+}

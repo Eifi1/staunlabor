@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "coffeespill": {
+      "at": {
+        "corridor": "You carry a full cup of coffee down the corridor, quite calmly. After a few steps it slops over the rim all the same. What did you do wrong?",
+        "page": "Here you carry a cup in a model, shown slowly enough to see the wave. You change the step, the cup and the hand and see when the coffee reaches the rim."
+      },
+      "view_scene": "The cup cut open, going to and fro, the coffee standing higher at one wall",
+      "view_wave": "Height of the coffee at the front wall over time, with the rim",
+      "view_pace": "Height of the wave over the steps per second, with and without the hand’s second beat, with the rim",
+      "view_trick": "Three lines over three steps: the beat of the steps, the second beat twice as fast, and the coffee, which nearly swings with that one",
+      "play": {
+        "title": "Carry the cup",
+        "hint": "Each button changes one thing about the start: a narrow cup, a wide bowl, foam on top or a hand without its second beat. “Mug” brings the start back.",
+        "set_mug": "Mug",
+        "set_narrow": "Narrow cup",
+        "set_bowl": "Wide bowl",
+        "set_foam": "With foam",
+        "set_smooth": "No second beat",
+        "caption": "In the picture the cup goes to and fro as far as in the model, measured by the centimetre at the bottom left. Dashed: the coffee at rest. On the right: how much is missing to the rim.",
+        "pace_label": "{{f}} steps per second",
+        "step_label": "Step {{step}}",
+        "way_label": "Walking this way →",
+        "pace": "Steps per second",
+        "pace_hint": "The tick shows the pace at which the second beat is exactly the coffee’s.",
+        "across": "Width of the cup",
+        "across_hint": "Inside, from wall to wall. All vessels here are 9.5 cm tall.",
+        "depth": "Depth of the coffee",
+        "depth_hint": "Less coffee hardly changes the beat, but the rim is higher above it.",
+        "sway": "Way with the steps",
+        "sway_hint": "How far the cup goes forwards and backwards with each step. Assumed, not measured.",
+        "second": "Way in the second beat",
+        "second_hint": "How far it goes on top of that in the beat twice as fast. Assumed, not measured.",
+        "dying": "How fast a wave dies away",
+        "dying_hint": "Large means a wave settles quickly. The ticks: 0.67 measured in a cup of coffee, 2.93 in a flat vessel under 1 cm of foam.",
+        "status": {
+          "spills": "At step {{step}}, after {{s}} s, the coffee goes over the rim.",
+          "second": "The hand’s second beat does most of it: {{beat}} times a second, and the coffee by itself swings {{own}} times.",
+          "steps": "The steps themselves do most of it: {{beat}} a second, and the coffee by itself swings {{own}} times.",
+          "start": "Only the sudden start does that: later the wave would stay at {{most}} mm, below the rim.",
+          "dry": "Nothing spills in 30 s. Once settled the wave is {{most}} mm high, and the rim is {{rim}} mm above the coffee at rest.",
+          "late": "Nothing spills in 30 s, but the wave is still growing to {{most}} mm, and the rim is {{rim}} mm above the coffee at rest."
+        },
+        "own": "The coffee’s own beat",
+        "beat": "The hand’s second beat",
+        "swings": "Coffee swings per step",
+        "worst": "Worst pace",
+        "wave_steps": "Wave from the steps",
+        "wave_second": "Wave from the second beat",
+        "most": "Wave once settled",
+        "rim": "Up to the rim"
+      },
+      "chart": {
+        "axis_front": "Height at the front wall, mm",
+        "axis_time": "Time, s",
+        "axis_most": "Wave once settled, mm",
+        "axis_pace": "Steps per second",
+        "rim": "Rim",
+        "both": "Hand with both beats",
+        "alone": "With the steps alone",
+        "caption_wave": "From the first step on. When the coffee is low at the front it is high at the back; that is why the curve has a rim above and below.",
+        "caption_pace": "The dot is you. Whatever would be higher than the picture runs along its top edge."
+      },
+      "trick": {
+        "steps": "Steps: {{n}} swing per step",
+        "second": "The hand’s second beat: {{n}} per step",
+        "coffee": "Coffee by itself: {{n}} per step",
+        "step": "Step {{step}}",
+        "caption": "All three drawn equally high: only the beat matters here."
+      },
+      "sweet": {
+        "trick": "The trick is in the beat, not in the force. The coffee swings to and fro in the cup by itself, nearly twice per step. The hand does not only go along with the steps, it also trembles a little, twice as fast. This small tremble always meets the coffee at the right moment, and the wave grows.",
+        "numbers": "In the model the cup goes 5 mm to and fro with the steps, and that makes a wave of only 2.7 mm. In the second beat it is a mere 0.7 mm, and that makes 15 mm. Both ways are assumed. Together they reach over the rim at the fifth step.",
+        "ways": "Whatever misses the beat or brakes the wave helps. At 1.4 steps per second the wave in the model is 4 mm high, at 2.0 steps 8 mm. In a narrow cup it is 3 mm, under foam 6 mm. The wide bowl, though, is hit by the steps themselves: in it the coffee swings once per step."
+      },
+      "model": {
+        "intro": "Push a cup, and the coffee rises at one wall and sinks at the other, then the other way round. How often per second is set by the cup, not by the push.",
+        "own": "The wider the cup, the slower the coffee swings. The depth counts only when the coffee is shallow: otherwise the hyperbolic tangent (tanh) is almost 1.",
+        "own_numbers": "In a cup 8.2 cm wide this gives 3.3 swings per second, whether the coffee is 8 cm or 6 cm deep. At a width of 5 cm it is 4.3, in a bowl of 25 cm only 1.7.",
+        "push_intro": "And how does the cup move? In 2016 J. Han fixed a phone to a cup as a measuring device and walked with it. Along the walking direction he found not only the beat of the steps but multiples of it too. The second, twice as fast, lay at the coffee’s beat.",
+        "push": "In the model the cup’s way therefore has two parts: one in the beat of the steps and one twice as fast.",
+        "push_assumed": "How many millimetres they are Han does not say. 5 mm and 0.7 mm are this page’s assumptions; you can change both.",
+        "wave": "Each beat keeps up a wave of its own. Below the line stands how far it is from the coffee’s beat. If it meets that beat, only the damping is left there, and the wave gets high.",
+        "wave_numbers": "At 1.7 steps per second the wave from the second beat is 21 times as high as its way. Both beats together come to 17 mm, and it is 15 mm to the rim.",
+        "out": "Strictly the model holds only for small waves; one that spills is already large. It also leaves out that coffee can swirl round, that people walk unevenly and that the hand tilts the cup. So the number of the step is an example, not a prediction.",
+        "to_resonance": "A table that pushes a rod in the right beat:",
+        "to_footbridge": "Steps that set a bridge swaying:"
+      },
+      "computed": {
+        "equation": "The height a of the coffee at the wall swings like a weight on a spring. What drives it is how strongly the cup accelerates.",
+        "solved": "The equation is solved in closed form, starting from rest: to the two steady waves comes a free one that dies away. Then the page looks for the first moment at which the wave reaches the rim at the front or the back, for 30 s. Only the slowest form of the wave is counted; under a slow push it carries 84% of the tilt.",
+        "sources": "The formulas are in F. Dodge, who wrote about sloshing tanks for space flight, and in M. Reclari and others, who swirled vessels round. The damping of 0.67 is Han’s, measured in a cup of coffee, 2.93 in a flat vessel under 1 cm of foam. With the cup held from above, and walking backwards, he found the fast beats weaker.",
+        "differs": "Not everything agrees. In 2012 H. Mayer and R. Krechetnikov saw the cause in the beat of the steps itself, Han in the second one. For a cup 8.2 cm wide Han states 3.95 Hz; his formula gives 3.3 Hz, and 3.95 Hz only at 5.9 cm. In everyday life people take about two steps per second: then, in the model, a cup 5.7 cm wide is hit best."
+      },
+      "symbols": {
+        "omega": "the coffee’s own beat, 2π times swings per second",
+        "g": "gravity, 9.81 m/s²",
+        "k": "fixed number for round vessels, 1.841",
+        "R": "half the width of the cup",
+        "h": "depth of the coffee",
+        "x": "way of the cup along the walking direction",
+        "X1": "way in the beat of the steps",
+        "X2": "way in the second beat",
+        "Omega": "beat of the steps, 2π times steps per second",
+        "t": "time",
+        "f": "steps per second",
+        "A": "height of the wave at the wall, once settled",
+        "Gamma": "how strongly the cup’s way pushes the wave; 1.54 for deep coffee",
+        "X": "way of the cup in this beat, X₁ or X₂",
+        "Omegan": "this beat, Ω or 2Ω",
+        "gamma": "damping: how fast a wave dies away",
+        "a": "height of the coffee at the wall above its rest"
+      }
+    },
+    "checks": {
+      "cases": {
+        "coffeespill": {
+          "mug": {
+            "title": "Coffee in the mug: 3.34 Hz",
+            "setting": "A cup 8.2 cm wide with 8 cm of coffee.",
+            "reads": "The coffee’s own beat.",
+            "why": "Checks the formula for round vessels as Reclari and others write it."
+          },
+          "bowl": {
+            "title": "Coffee in a flat bowl: 1.69 Hz",
+            "setting": "A bowl 20 cm wide with 4 cm of coffee.",
+            "reads": "The coffee’s own beat.",
+            "why": "Checks the same beat where the depth counts, by Dodge’s formula."
+          },
+          "steps": {
+            "title": "Wave from the steps: 2.69 mm",
+            "setting": "The cup of the start at 1.7 steps per second.",
+            "reads": "The settled wave from the steps alone.",
+            "why": "Checks the wave far from the coffee’s own beat.",
+            "step": "Reclari gives the wave without damping, for a vessel swirled round; for a way to and fro the height at the wall is the same. The damping is put in as Dodge describes. By hand, without it: 1.54 · 5 · 114/(440 − 114) = 2.7 mm."
+          },
+          "fits": {
+            "title": "Second beat exactly met: 16.9 mm",
+            "setting": "The cup of the start at 1.669 steps per second: the second beat is exactly the coffee’s.",
+            "reads": "The settled wave from the second beat.",
+            "why": "Checks the highest point, where only the damping limits the wave.",
+            "step": "At the coffee’s own beat the difference between the beats drops out. By hand: 1.54 · 0.7 · 21/(2 · 0.67) = 16.9 mm."
+          },
+          "moment": {
+            "title": "One second after the first step: 5.67 mm",
+            "setting": "The cup of the start, 1 s after setting off.",
+            "reads": "The height of the coffee at the front wall.",
+            "why": "Checks the building up from rest, not only the finished wave.",
+            "step": "Every push before set off a wave that swings on freely and dies away. All of them added up, in 4000 parts, give the height."
+          }
+        }
+      },
+      "symbols": {
+        "coffeespill_omega": "the coffee’s own beat, 2π times f₀",
+        "coffeespill_f0": "swings of the coffee per second",
+        "coffeespill_g": "gravity, 9.81 m/s²",
+        "coffeespill_k": "fixed number for round vessels, 1.841",
+        "coffeespill_R": "half the width of the vessel",
+        "coffeespill_h": "depth of the coffee",
+        "coffeespill_Gamma": "how strongly the cup’s way pushes the wave, 1.54",
+        "coffeespill_gamma": "damping, 0.67 per second",
+        "coffeespill_A": "height of the wave, once settled",
+        "coffeespill_Omega": "beat of the steps, 2π · 1.7 per second",
+        "coffeespill_X1": "way in the beat of the steps, 5 mm",
+        "coffeespill_X2": "way in the second beat, 0.7 mm",
+        "coffeespill_a": "height of the coffee at the front wall",
+        "coffeespill_x": "way of the cup",
+        "coffeespill_t": "time since the first step, 1 s",
+        "coffeespill_s": "moment of an earlier push",
+        "coffeespill_omega1": "beat of the free wave that dies away"
+      }
+    }
+  }
+}

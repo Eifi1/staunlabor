@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "fogmirror": {
+      "at": {
+        "glasses": "Un paio di occhiali passa dal freddo a una stanza a 21 °C. Un attimo fa erano limpidi, ora non si vede più nulla. Dopo qualche minuto tornano limpidi da soli.",
+        "air": "L’acqua viene dall’aria della stanza. Lì è invisibile e nulla si bagna. Solo vicino al vetro freddo non trova più posto nell’aria.",
+        "computed": "Il vetro e l’aria sono calcolati. La densità con cui è disegnato l’appannamento è solo un’illustrazione."
+      },
+      "view_scene": "A sinistra il vetro con il suo appannamento, a destra quanta acqua può contenere l’aria a ogni temperatura, con la stanza, il vetro e l’aria esterna",
+      "view_course": "La temperatura del vetro nel tempo, con il punto di rugiada",
+      "view_life": "Per quanto tempo un paio di occhiali resta appannato, secondo l’umidità della stanza",
+      "scene": {
+        "film": "{{n}} g d’acqua per m²",
+        "room": "stanza",
+        "outside": "fuori",
+        "glass": "vetro",
+        "axis": "temperatura",
+        "wet": "troppa acqua"
+      },
+      "course": {
+        "axis": "minuti",
+        "dew": "punto di rugiada",
+        "caption": "Come si scalda il vetro. Spesso e colorato: finché c’è acqua sopra. Tratteggiato: il punto di rugiada della stanza."
+      },
+      "life": {
+        "axis": "umidità nella stanza, %",
+        "minutes": "min",
+        "caption": "Per quanto tempo occhiali a 0 °C restano appannati in una stanza a 21 °C, secondo il modello. Il punto: 50 % di umidità."
+      },
+      "play": {
+        "title": "Il vetro entra nella stanza",
+        "hint": "Avviate lo svolgimento e osservate il punto di rugiada. Poi arieggiate la stanza e riprovate.",
+        "preset": {
+          "cold": "Occhiali dal freddo",
+          "shower": "Specchio dopo la doccia",
+          "air": "Arieggiare"
+        },
+        "humidity": "Umidità nella stanza",
+        "humidity_hint": "Quota della massima quantità d’acqua che l’aria della stanza può contenere.",
+        "surface": "Vetro all’inizio",
+        "surface_hint": "Quanto sono freddi gli occhiali o lo specchio quando comincia lo svolgimento.",
+        "room": "Aria nella stanza",
+        "minutes": "Tempo dall’inizio",
+        "minutes_hint": "Ogni svolgimento è compresso in 20 secondi.",
+        "outside": "Aria esterna",
+        "outside_pct": "Umidità esterna",
+        "outside_hint": "Conta solo per arieggiare.",
+        "caption": "A destra, sotto la curva l’aria porta la sua acqua, sopra ce n’è troppa. Dalla stanza la linea va verso sinistra fino all’anello sulla curva: è il punto di rugiada. Se il vetro è ancora più freddo, il tratto spesso mostra ciò che lì l’aria non può contenere. Tratteggiata: l’aria esterna portata alla temperatura della stanza.",
+        "dew_tile": "Punto di rugiada nella stanza",
+        "at_glass_tile": "La stessa aria, fredda come il vetro",
+        "film_tile": "Acqua sul vetro",
+        "peak_tile": "Massimo d’acqua",
+        "clear_tile": "Di nuovo limpido dopo",
+        "never_wet": "non si appanna",
+        "not_yet": "non entro la fine dello svolgimento",
+        "water_tile": "Acqua nell’aria della stanza",
+        "outside_tile": "Acqua nell’aria esterna",
+        "aired_tile": "Umidità dopo aver arieggiato",
+        "over": "più di quanta ne può contenere",
+        "status": {
+          "fogging": "{{t}} °C: il vetro è più freddo del punto di rugiada, {{dew}} °C. Si appanna, finora con {{film}} g d’acqua per metro quadrato.",
+          "drying": "{{t}} °C: il vetro ha raggiunto il punto di rugiada, {{dew}} °C, e si asciuga. Restano {{film}} g d’acqua per metro quadrato.",
+          "dry": "{{t}} °C: il vetro è di nuovo limpido; l’appannamento è sparito dopo {{clear}} minuti.",
+          "clear": "{{t}} °C: il vetro resta limpido. Il punto di rugiada è {{dew}} °C, e il vetro non è mai più freddo."
+        },
+        "airing": {
+          "dries": "Arieggiare asciuga: portata a {{room}} °C, l’aria esterna ha un’umidità del {{aired}} %.",
+          "same": "Arieggiare non cambia nulla: portata a {{room}} °C, anche l’aria esterna ha un’umidità del {{aired}} %.",
+          "wets": "Arieggiare rende la stanza più umida: portata a {{room}} °C, l’aria esterna ha un’umidità del {{aired}} %.",
+          "drips": "Arieggiare bagna la stanza: l’aria esterna porta più acqua di quanta ne può contenere l’aria a {{room}} °C."
+        }
+      },
+      "model": {
+        "intro": "Più l’aria è calda, più vapore acqueo può contenere. Se si raffredda l’aria di una stanza, la sua acqua resta la stessa, ma lo spazio diminuisce. Al punto di rugiada è esaurito: 100 % di umidità. Su tutto ciò che è ancora più freddo si deposita acqua.",
+        "holds": "Ecco la massima quantità d’acqua che contiene un chilogrammo di aria secca. I numeri sono quelli della formula di Magnus, un’approssimazione di valori misurati.",
+        "holds_numbers": "A 0 °C sono 3,8 g, a 21 °C 15,6 g, quattro volte tanto. Con il 50 % di umidità, l’aria della stanza ne porta 7,7 g. Vicino a un vetro a 0 °C la stessa aria avrebbe un’umidità del 203 %.",
+        "dew": "Il punto di rugiada: la temperatura alla quale l’aria può contenere esattamente l’acqua che ha già.",
+        "dew_numbers": "Per 21 °C e 50 % risultano 10,2 °C. Al 70 % sono già 15,3 °C, al 30 % solo 2,8 °C. Perciò in una stanza si appanna per prima la cosa più fredda.",
+        "settles": "Con quale rapidità si deposita l’acqua. Conta quanta acqua in più c’è nell’aria della stanza rispetto a quella che l’aria vicino al vetro potrebbe contenere. Se ce n’è di meno, j diventa negativa e l’appannamento si asciuga.",
+        "warms": "Come si scalda il vetro: grazie all’aria, alla radiazione termica della stanza e all’acqua, che depositandosi cede calore.",
+        "warms_numbers": "Con gli occhiali a 0 °C, all’inizio l’acqua fornisce quasi un quinto del calore. Nel modello il punto di rugiada è raggiunto dopo 114 secondi. In quel momento sul vetro c’è il massimo d’acqua, 1,1 g per metro quadrato: come pellicola liscia, un millesimo di millimetro di spessore. Sulle due facce di due lenti di 5 cm di diametro sono in tutto 9 milligrammi.",
+        "airing": "Scaldandosi, l’aria esterna conserva la sua acqua. La sua umidità cala quindi nella stessa misura in cui cresce lo spazio per l’acqua.",
+        "airing_numbers": "L’aria invernale a 0 °C e 80 % ha solo il 20 % di umidità in una stanza a 21 °C. Il suo punto di rugiada è allora sotto gli 0 °C, e gli occhiali che arrivano da fuori restano limpidi. Senza arieggiare, nel modello si appannano a partire dal 25 % di umidità."
+      },
+      "computed": {
+        "system": "Il computer avanza secondo per secondo, per lo specchio a passi di 10 secondi, con il metodo di Runge-Kutta. Segue temperatura e acqua finché il vetro è asciutto, al massimo un’ora per gli occhiali e quattro per lo specchio.",
+        "plate": "Quanto bene l’aria ferma porta calore a una lastra verticale lo dice una formula che riassume delle misure. Ai vetri piccoli arriva più facilmente che a quelli grandi.",
+        "plate_numbers": "Per una lente sono 5,3 W per metro quadrato e grado, per uno specchio 2,7, entrambi calcolati per una differenza di 10 gradi e poi tenuti fissi. La radiazione termica aggiunge 5,4. Supponiamo una lente di vetro alta 5 cm e spessa 2 mm e uno specchio alto 60 cm e spesso 4 mm che dietro non perde calore.",
+        "dry": "Senza appannamento il vetro si avvicina alla temperatura della stanza, e la differenza cala sempre nella stessa proporzione.",
+        "left_out": "Tralasciati: il respiro, il viso caldo e ogni corrente d’aria, che accelererebbe sia l’appannarsi sia l’asciugarsi. In realtà l’acqua sta sul vetro in goccioline e può colare. Sotto gli 0 °C può gelare in brina; qui resta liquida. L’aria della stanza mantiene sempre la stessa umidità, e si arieggia del tutto. I minuti sono quindi un’indicazione, non una misura. In un esperimento con vere lenti da occhiali, quelle in policarbonato sono tornate limpide prima di quelle nella plastica CR39, e queste prima di quelle di vetro."
+      },
+      "sweet": {
+        "trick": "Perché sono più freddi del punto di rugiada dell’aria della stanza. Proprio contro il vetro l’aria si raffredda tanto da non poter più contenere la sua acqua. Tre passi più in là la stessa aria è asciutta.",
+        "turn": "Nel modello l’appannamento è più denso proprio quando il vetro raggiunge il punto di rugiada. Da lì in poi si asciuga, anche se nessuno lo pulisce. Più la stanza è umida, più ci vuole: 54 secondi con il 30 % di umidità, poco più di 4 minuti con il 50 %, quasi 10 con il 70 %.",
+        "mirror": "Lo stesso vale per lo specchio del bagno. Dopo la doccia, a 24 °C e 90 %, il punto di rugiada è a 22,3 °C. Uno specchio a 20 °C si appanna, uno a 23 °C resta limpido.",
+        "airing": "D’inverno arieggiare aiuta, perché l’aria fredda contiene poca acqua. D’estate, in una cantina fresca, può essere il contrario: l’aria a 28 °C e 60 % porta più acqua di quanta ne può contenere l’aria a 15 °C. L’Agenzia tedesca per l’ambiente consiglia di arieggiare le cantine d’estate non di giorno, ma di notte o nelle ore fresche del mattino.",
+        "links": "Per continuare: l’aria che salendo si raffredda finché nasce una nuvola, il sudore che nell’aria umida non si asciuga e il punto freddo nel muro:"
+      },
+      "symbols": {
+        "ws": "massimo d’acqua che contiene l’aria alla temperatura T",
+        "w": "acqua nell’aria della stanza",
+        "es": "pressione del vapore acqueo nell’aria satura",
+        "p": "pressione dell’aria, 101 325",
+        "T": "temperatura; nelle formule del bilancio quella del vetro",
+        "Td": "punto di rugiada",
+        "gamma": "valore intermedio",
+        "phi": "umidità nella stanza, come frazione: 50 % è 0,5",
+        "TR": "temperatura nella stanza",
+        "j": "acqua che si deposita; negativa: quella che si asciuga",
+        "h": "scambio di calore attraverso l’aria",
+        "hs": "scambio di calore per radiazione, 5,4",
+        "cp": "capacità termica dell’aria, 1003,5",
+        "C": "capacità termica del vetro per superficie: occhiali 2100, specchio 8400",
+        "L": "calore che il vapore acqueo cede depositandosi, 2 501 000",
+        "t": "tempo",
+        "phiA": "umidità esterna, come frazione",
+        "phiN": "umidità nella stanza arieggiata, come frazione",
+        "TA": "temperatura esterna",
+        "k": "conducibilità termica dell’aria, 0,02514",
+        "H": "altezza del vetro",
+        "Ra": "numero di Rayleigh: con quanta forza la differenza di temperatura muove l’aria",
+        "Pr": "numero di Prandtl dell’aria, 0,7309",
+        "T0": "temperatura del vetro all’inizio",
+        "tau": "costante di tempo: occhiali 196, specchio 1035"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fogmirror": {
+          "warm": {
+            "title": "Punto di rugiada in una stanza umida",
+            "setting": "22 °C e 70 % di umidità nella stanza.",
+            "reads": "Wikipedia: a 22 °C e 70 % il punto di rugiada è di circa 16 °C.",
+            "why": "Verifica il punto di rugiada, da cui dipende tutto in questa pagina."
+          },
+          "cool": {
+            "title": "Punto di rugiada in una stanza fresca e asciutta",
+            "setting": "18 °C e 40 % di umidità nella stanza.",
+            "reads": "Wikipedia: a 18 °C e 40 % il punto di rugiada è intorno ai 4 °C.",
+            "why": "Verifica il punto di rugiada verso il limite inferiore di ciò che si trova nelle case."
+          },
+          "aired": {
+            "title": "Aria invernale nella stanza calda",
+            "setting": "20 °C nella stanza, fuori 0 °C e 80 %.",
+            "reads": "Tabella degli assicuratori tedeschi su Wikipedia: 3,9 g/m³ a 0 °C e 80 %, 17,3 g/m³ a 20 °C e 100 %.",
+            "why": "Verifica l’arieggiare con una tabella che non viene dalla formula di Magnus di questa pagina.",
+            "step": "Scaldandosi l’aria si dilata: 3,9 g/m³ diventano 3,9 · 273,15/293,15 = 3,63 g/m³. Divisi per 17,3 fanno il 21,0 %."
+          },
+          "warming": {
+            "title": "Un vetro che non si appanna",
+            "setting": "Occhiali a 0 °C, 21 °C e 19 % nella stanza, dopo 100 secondi.",
+            "reads": "Wikipedia: la formula per la lastra verticale; il vetro assorbe 2,1 J per centimetro cubo e grado.",
+            "why": "Verifica con quale rapidità si scalda il vetro asciutto.",
+            "step": "2 mm di vetro con due facce sono 2100 J per metro quadrato e grado. Divisi per 5,30 + 5,43 = 10,72 W per metro quadrato e grado danno 195,8 s. Dopo 100 s sono 21 · (1 − e^(−100/195,8)) = 8,4 °C."
+          },
+          "film": {
+            "title": "Il massimo d’acqua sugli occhiali",
+            "setting": "Occhiali a 0 °C, 21 °C e 50 % nella stanza, poco prima che il vetro raggiunga il punto di rugiada.",
+            "reads": "Wikipedia: la formula di Magnus, la lastra verticale, la capacità termica del vetro; calore e vapore acqueo attraversano l’aria quasi con la stessa facilità.",
+            "why": "Verifica insieme il calcolo della temperatura e dell’acqua.",
+            "step": "Un secondo programma avanza con altri passi, più fini, di 0,05 s, e usa solo i numeri delle fonti. Trova al massimo 1,137 g/m²."
+          },
+          "gone": {
+            "title": "Quando gli occhiali tornano limpidi",
+            "setting": "Occhiali a 0 °C, 21 °C e 50 % nella stanza, poco prima che sparisca l’ultima acqua.",
+            "reads": "Le stesse fonti del massimo d’acqua sugli occhiali.",
+            "why": "Verifica l’asciugarsi fino alla fine.",
+            "step": "Il secondo programma continua finché non c’è più acqua. Accade dopo 253,4 s."
+          }
+        }
+      },
+      "symbols": {
+        "fogmirror_Td": "punto di rugiada",
+        "fogmirror_gamma": "valore intermedio",
+        "fogmirror_phi": "umidità nella stanza, come frazione: 50 % è 0,5",
+        "fogmirror_TR": "temperatura nella stanza",
+        "fogmirror_phiN": "umidità nella stanza arieggiata, come frazione",
+        "fogmirror_tau": "costante di tempo: occhiali 196, specchio 1035",
+        "fogmirror_t": "tempo",
+        "fogmirror_T": "temperatura; nelle formule del bilancio quella del vetro",
+        "fogmirror_C": "capacità termica del vetro per superficie: occhiali 2100, specchio 8400",
+        "fogmirror_h": "scambio di calore attraverso l’aria",
+        "fogmirror_hs": "scambio di calore per radiazione, 5,4",
+        "fogmirror_j": "acqua che si deposita; negativa: quella che si asciuga",
+        "fogmirror_w": "acqua nell’aria della stanza",
+        "fogmirror_ws": "massimo d’acqua che contiene l’aria alla temperatura T",
+        "fogmirror_L": "calore che il vapore acqueo cede depositandosi, 2 501 000",
+        "fogmirror_cp": "capacità termica dell’aria, 1003,5",
+        "fogmirror_rhoA": "acqua per metro cubo d’aria a 0 °C e 80 %, 3,9",
+        "fogmirror_rhoS": "acqua per metro cubo d’aria satura a 20 °C, 17,3",
+        "fogmirror_mmax": "massimo d’acqua sul vetro",
+        "fogmirror_TRk": "temperatura nella stanza, 293,15",
+        "fogmirror_TAk": "temperatura esterna, 273,15",
+        "fogmirror_tg": "tempo finché il vetro torna limpido",
+        "fogmirror_tT": "tempo finché il vetro raggiunge il punto di rugiada"
+      }
+    }
+  }
+}

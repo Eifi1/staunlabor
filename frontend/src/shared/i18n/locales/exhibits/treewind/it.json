@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "treewind": {
+      "at": {
+        "storm": "Un albero sta nella tempesta. Il vento preme sulla chioma e il tronco fa da leva lunga 20 m, che strappa alle radici. Ma, a guardar bene, la chioma non resta com’era: rametti e aghi si piegano all’indietro e si stringono l’uno all’altro.",
+        "page": "Qui lo stesso albero sta due volte nello stesso vento. A sinistra la chioma resta rigida, a destra si ripiega. Faccia crescere il vento: quanto resiste di più l’albero di destra?"
+      },
+      "view_scene": "Due alberi uguali affiancati in un vento da sinistra: la chioma di sinistra resta larga, quella di destra si restringe; chi supera il suo limite è a terra",
+      "view_chart": "Carico secondo il vento: la curva dell’albero rigido sale più ripida e incrocia il limite a 85 km/h, quella dell’albero che cede solo a 120 km/h",
+      "scene": {
+        "wind": "Vento {{kmh}} km/h",
+        "stiff": "Chioma rigida",
+        "gives": "Chioma che cede",
+        "stands": "in piedi, {{percent}} % del limite",
+        "snapped": "tronco spezzato",
+        "uprooted": "sradicato"
+      },
+      "chart": {
+        "axis": "Carico al piede in kN m",
+        "foot": "Vento in km/h",
+        "limit": "quanto regge l’albero",
+        "stiff": "rigida",
+        "gives": "cede",
+        "caption": "Il pino dell’inizio, alto 25 m e spesso 30 cm. Dove una curva incrocia la linea tratteggiata, l’albero cade."
+      },
+      "play": {
+        "title": "Lasci arrivare la tempesta",
+        "hint": "Il pulsante d’avvio fa crescere il vento, il cursore lo ferma. Abbassi il vento e i due alberi tornano in piedi.",
+        "caption": "I due alberi sono uguali, solo le chiome no. Quella di destra è disegnata tanto più stretta quanto è sceso il suo coefficiente di resistenza. Tronchi troppo spessi, inclinazione solo accennata.",
+        "species": "Albero",
+        "pine": "Pino silvestre",
+        "spruce": "Abete rosso",
+        "roots": "Radici",
+        "shallow": "superficiali",
+        "deep": "profonde",
+        "wind": "Vento alla chioma",
+        "wind_hint": "Vento costante, senza raffiche. Oltre i 90 km/h non ci sono misure: lì nel modello la chioma non si ripiega oltre.",
+        "height": "Altezza",
+        "diameter": "Diametro del tronco",
+        "diameter_hint": "Preso ad altezza di petto, a 1,3 m dal suolo. Non ogni miscela cresce in un bosco: 35 m di altezza su 15 cm qui cadono con un vento leggero.",
+        "stands": "L’albero che cede regge fino a",
+        "stiff_stands": "L’albero rigido regge fino a",
+        "load": "Carico al piede, che cede",
+        "stiff_load": "Carico al piede, rigido",
+        "snap": "Il tronco regge",
+        "uproot": "Le radici reggono",
+        "push": "Spinta sulla chioma, che cede",
+        "drag": "Coefficiente di resistenza, che cede",
+        "area": "Superficie della chioma a riposo",
+        "stem": "Massa del tronco",
+        "status": {
+          "calm": "Senza vento niente preme sulle chiome.",
+          "same": "Fino a 36 km/h in questo modello nessuna chioma si ripiega. I due alberi portano lo stesso carico.",
+          "both_stand": "I due alberi sono in piedi. Quello che cede porta il {{percent}} % del carico di quello rigido.",
+          "one_down": "L’albero rigido è a terra, quello che cede è in piedi: porta solo il {{percent}} % del carico.",
+          "both_down": "Sono a terra tutti e due. L’albero rigido ha retto fino a {{stiff}} km/h, quello che cede fino a {{gives}} km/h.",
+          "thin": "Sono a terra tutti e due: questo tronco è così sottile che si spezza già a {{gives}} km/h, prima che la chioma si ripieghi."
+        }
+      },
+      "sweet": {
+        "answer": "Perché la loro chioma cede. Al vento si ripiega, gli offre meno superficie e lo lascia passare meglio. Perciò la spinta cresce più lentamente che su una cosa rigida. In questo modello un pino alto 25 m con la chioma rigida sarebbe a terra a 85 km/h. Con una chioma che cede, nel modello regge fino a 120 km/h.",
+        "gain": "A 90 km/h il vento preme sulla chioma ripiegata con la forza con cui pesano poco più di 210 kg, su quella rigida come poco più di 420 kg: metà carico. Al pino questo vale circa il 40 % di vento in più prima di cadere. L’abete rosso si ripiega meno. Alto e spesso uguale, regge fino a 85 invece di 68 km/h.",
+        "real": "Anche l’albero che cede può cadere. Per la tempesta Klaus, che nel 2009 colpì il sud-ovest della Francia, sotto i 72 km/h non risultano danni e sopra i 151 km/h si spezzò più della metà degli alberi. Si tratta di raffiche di un secondo. Il modello conta invece su un vento costante alla chioma. Raffiche e oscillazioni caricano ancora di più un albero."
+      },
+      "model": {
+        "intro": "Il vento preme sulla chioma, il tronco trasmette la spinta al suolo. Se l’albero cade, cede il tronco oppure cedono le radici.",
+        "push": "La spinta del vento sulla chioma. Conta la superficie della chioma a riposo, calcolata come un rombo. Se C non cambiasse, il doppio del vento porterebbe quattro volte la spinta.",
+        "folds": "La chioma cede: più forte è il vento, più piccolo è il coefficiente di resistenza. Per il pino n = 0,75, per l’abete rosso 0,51. Il doppio del vento, 86 invece di 43 km/h, porta così al pino solo 2,4 volte la spinta.",
+        "measured": "Questi valori vengono da prove in galleria del vento e valgono da 36 a 90 km/h. Sotto e sopra, nel modello C resta fermo. Per l’abete rosso il modello forestale ForestGALES prende gli stessi valori dell’abete di Sitka, un’altra specie. In biologia −n si chiama esponente di Vogel. In un’altra prova le chiome di giovani conifere mostravano al vento, a 72 km/h, dal 36 al 54 % di superficie in meno (Rudnicki, Mitchell e Novak, 2004).",
+        "load": "Il carico al piede è la spinta per l’altezza del centro della chioma. Si aggiunge il 13,6 %, perché anche il peso dell’albero inclinato tira.",
+        "limits": "Quanto regge l’albero. Il tronco si spezza quando la tensione nel suo strato esterno raggiunge la resistenza del legno verde. In basso è più spesso giusto quel tanto che rende la tensione uguale dappertutto. Quanto reggono le radici si sa da prove in cui alberi furono abbattuti con un argano: cresce con la massa del tronco.",
+        "which": "La resistenza del tronco cresce con il cubo dello spessore, la presa delle radici più lentamente. Perciò nel modello gli alberi sottili si spezzano e quelli grossi vengono sradicati. A 25 m di altezza e con radici superficiali il confine sta a circa 25 cm per il pino e 28 cm per l’abete rosso."
+      },
+      "computed": {
+        "direct": "Qui non servono passi nel tempo: il vento è costante e il carico lo segue subito. Si cerca il vento con cui il carico è grande giusto quanto l’albero può reggere.",
+        "wind": "La prima riga vale per l’albero rigido: il suo carico cresce con il quadrato del vento. La seconda lo converte per quello che cede, il cui carico cresce solo come u alla 2 − n. La terza ne prende il posto se risultano più di 90 km/h. Fino a 36 km/h i due sono uguali.",
+        "numbers": "Tutti i numeri di chioma, legno e radici vengono da ForestGALES, il modello del rischio di vento della ricerca forestale britannica. Secondo esso il pino dell’inizio ha una chioma larga 4,3 m e alta 9,2 m, cioè 20 m², e un tronco di 612 kg. Le sue radici reggono 86 kN m, il tronco 111 kN m. Verrebbe quindi sradicato.",
+        "left_out": "Non sono calcolate raffiche e oscillazioni, gli alberi vicini che riparano, il marciume, il terreno bagnato o gelato e la neve. Manca anche che gli alberi in luoghi ventosi si radicano più saldamente. Questa pagina non dice se un dato albero è sicuro."
+      },
+      "symbols": {
+        "F": "spinta del vento sulla chioma",
+        "rho": "densità dell’aria",
+        "C": "coefficiente di resistenza della chioma",
+        "A": "superficie della chioma a riposo",
+        "u": "vento alla chioma",
+        "c": "coefficiente della specie, riferito a 1 m/s",
+        "n": "quanto cede la chioma",
+        "M": "carico al piede del tronco",
+        "w": "supplemento per il peso dell’albero inclinato, 1,136",
+        "a": "altezza del centro della chioma",
+        "MT": "quanto regge il tronco, al piede",
+        "k": "quanto rami e nodi lasciano della resistenza",
+        "sigma": "resistenza del legno verde",
+        "d": "diametro del tronco ad altezza di petto",
+        "MW": "quanto reggono le radici",
+        "K": "presa delle radici per chilogrammo di tronco",
+        "m": "massa del tronco",
+        "us": "vento fino al quale regge l’albero rigido",
+        "umax": "vento fino al quale regge l’albero che cede",
+        "u0": "vento da cui la chioma si ripiega, 10 m/s",
+        "u1": "vento fino al quale si è misurato, 25 m/s",
+        "Mmax": "il minore dei valori di tronco e radici",
+        "M0": "carico a 10 m/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "treewind": {
+          "vogel": {
+            "title": "Pino in galleria del vento: esponente −0,72",
+            "setting": "Pino silvestre, 25 m, 30 cm, vento di 65 km/h.",
+            "reads": "Di quanto la spinta cresce più lentamente del quadrato del vento.",
+            "why": "Verifica il ripiegarsi della chioma. Il valore sta in una rassegna del 2019, il numero della pagina in ForestGALES. Entrambi risalgono a misure di Mayhead (1973) e distano il 4 %."
+          },
+          "half": {
+            "title": "A 90 km/h metà carico",
+            "setting": "Pino silvestre, 25 m, 30 cm, vento di 90 km/h.",
+            "reads": "Il carico della chioma che cede diviso per quello della rigida.",
+            "why": "È tutto il guadagno: in questo modello ripiegarsi non porta di più al pino.",
+            "step": "I due carichi differiscono solo nel coefficiente di resistenza. Scende come u alla −0,75 dal suo valore a 10 m/s. A 25 m/s resta 2,5 alla −0,75 = 0,503."
+          },
+          "snap": {
+            "title": "Il tronco regge 111 kN m",
+            "setting": "Pino silvestre, 25 m, 30 cm.",
+            "reads": "Il carico al piede a cui il tronco si spezza.",
+            "why": "Verifica legno e spessore. Lo spessore conta al cubo: un errore si noterebbe subito.",
+            "step": "π/32 · 0,85 · 46 MPa · (0,3 m)³ = 103,6 kN m ad altezza di petto. Lì la leva è più corta di 1,3 m che al suolo. Riferito al piede: 103,6 · 20,38/19,08 = 110,7 kN m."
+          },
+          "uproot": {
+            "title": "Le radici reggono 86 kN m",
+            "setting": "Pino silvestre, 25 m, 30 cm, radici superficiali.",
+            "reads": "Il carico al piede a cui cedono le radici.",
+            "why": "Decide il minore dei due valori: questo pino viene sradicato prima che il tronco si spezzi.",
+            "step": "Il volume del tronco è 8,6·10⁻⁵ · 30^1,634 · 25^1,080 = 0,720 m³. Per 850 kg/m³ sono 612 kg, per 140,1 N m/kg sono 85,8 kN m."
+          },
+          "stiff": {
+            "title": "Abete rosso rigido: fino a 68 km/h",
+            "setting": "Abete rosso, 25 m, 30 cm, radici superficiali, vento di 68 km/h.",
+            "reads": "Il vento fino al quale l’abete rosso regge con la chioma rigida.",
+            "why": "Verifica insieme spinta, leva e limite. ForestGALES ha la resistenza della chioma per l’abete di Sitka e prende la stessa per l’abete rosso.",
+            "step": "Le radici reggono 85,8 kN m. A 1 m/s il carico è 0,5 · 1,136 · 1,2226 · 0,726 · 24,4 m² · 19,33 m = 238 N m, e cresce con il quadrato. √(85 804/238) = 19,0 m/s, cioè 68 km/h."
+          },
+          "gives": {
+            "title": "Abete rosso che cede: fino a 85 km/h",
+            "setting": "Abete rosso, 25 m, 30 cm, radici superficiali, vento di 83 km/h.",
+            "reads": "Il vento fino al quale l’abete rosso regge con la chioma che cede.",
+            "why": "La risposta della pagina, per l’albero in cui il ripiegarsi agisce fino all’ultimo. Anche il ripiegarsi (n = 0,51) è quello dell’abete di Sitka.",
+            "step": "Da 10 m/s in poi il carico cresce come u alla 1,49 invece che come u². Da 19,0 m/s si passa a 10 · 1,90 alla 2/1,49 = 23,7 m/s, cioè 85 km/h."
+          }
+        }
+      },
+      "symbols": {
+        "treewind_F": "spinta del vento sulla chioma",
+        "treewind_u": "vento alla chioma",
+        "treewind_V": "esponente di Vogel",
+        "treewind_M": "carico al piede del tronco",
+        "treewind_Ms": "carico al piede dell’albero rigido",
+        "treewind_u0": "vento da cui la chioma si ripiega, 10 m/s",
+        "treewind_n": "quanto cede la chioma",
+        "treewind_MT": "quanto regge il tronco, al piede",
+        "treewind_k": "quanto rami e nodi lasciano della resistenza",
+        "treewind_sigma": "resistenza del legno verde",
+        "treewind_d": "diametro del tronco ad altezza di petto",
+        "treewind_a": "altezza del centro della chioma",
+        "treewind_MW": "quanto reggono le radici",
+        "treewind_K": "presa delle radici per chilogrammo di tronco",
+        "treewind_rhoH": "densità del legno verde",
+        "treewind_VH": "volume del tronco",
+        "treewind_us": "vento fino al quale regge l’albero rigido",
+        "treewind_w": "supplemento per il peso dell’albero inclinato, 1,136",
+        "treewind_rho": "densità dell’aria",
+        "treewind_C0": "coefficiente di resistenza della chioma rigida",
+        "treewind_A": "superficie della chioma a riposo",
+        "treewind_umax": "vento fino al quale regge l’albero che cede"
+      }
+    }
+  }
+}

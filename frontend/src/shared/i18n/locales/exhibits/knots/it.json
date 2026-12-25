@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "knots": {
+      "at": {
+        "ropes": "Due cordicelle unite da un nodo piano. Si tira da due capi, gli altri due sono liberi. Non ci sono ganci né colla, eppure il nodo può tenere.",
+        "turn": "Leghi la metà superiore al contrario. Il nodo sembra quasi uguale e ora si chiama nodo della nonna. Quale dei due tiene?",
+        "computed": "Le forze sono calcolate, non misurate. Il nodo è disegnato lento perché si vedano gli incroci. Sotto c’è un’altra cordicella, con i capi uniti."
+      },
+      "view_knot": {
+        "reef": "Un nodo piano lento di due cordicelle: in alto i capi liberi, in basso quelli tirati",
+        "granny": "Un nodo della nonna lento di due cordicelle: in alto i capi liberi, in basso quelli tirati"
+      },
+      "view_chart": "La parte del tiro che arriva al capo libero in funzione del coefficiente di attrito, per entrambi i nodi",
+      "view_twists": "Nodo piano e nodo della nonna affiancati, con un più o un meno a ogni incrocio secondo il verso di rotazione",
+      "view_closed": {
+        "trefoil": "Una cordicella chiusa con tre incroci, il nodo a trifoglio, in tre pezzi numerati",
+        "ring": "La stessa cordicella chiusa con un incrocio invertito, in tre pezzi numerati"
+      },
+      "scene": {
+        "free": "libero"
+      },
+      "play": {
+        "title": "Tiene o scivola?",
+        "hint": "Scelga il nodo e tiri. Poi renda la cordicella più liscia o più ruvida.",
+        "knot": "Nodo",
+        "knots": {
+          "reef": "Nodo piano",
+          "granny": "Nodo della nonna"
+        },
+        "caption": "In basso si tira, in alto ci sono i capi liberi. Un nodo vero è stretto. La velocità con cui scivola non è calcolata.",
+        "friction": "Coefficiente di attrito μ",
+        "friction_hint": "Corda su corda. Il nylon ha circa 0,22, il Dyneema, molto liscio, da 0,05 a 0,08.",
+        "tight": "Quanto è stretto",
+        "tight_hint": "0 % è lento, 100 % molto stretto. Più è stretto, più le cordicelle si curvano l’una attorno all’altra.",
+        "pull": "Tiro su ogni cordicella",
+        "pull_hint": "100 N è circa la forza che serve per reggere 10 kg.",
+        "held": "Presa sul capo libero",
+        "held_hint": "La forza con cui una mano tiene ciascuno dei due capi liberi.",
+        "needed": "Necessario al capo libero",
+        "share": "Come parte del tiro",
+        "threshold": "Tiene da solo da μ",
+        "wrap": "Curvatura della cordicella in giri",
+        "status": {
+          "locks": "Tiene: con μ = {{mu}} questo nodo nel modello si blocca da solo. Nessun capo libero va tenuto.",
+          "held": "Tiene solo grazie alla mano: ogni capo libero richiede almeno {{need}} N.",
+          "slips": "Scivola: per trattenerlo servirebbero {{need}} N a ogni capo libero. Nel modello terrebbe da solo da μ = {{threshold}}.",
+          "undone": "Sciolto: i capi liberi sono scivolati attraverso il nodo. {{need}} N su ciascuno lo avrebbero impedito."
+        }
+      },
+      "chart": {
+        "up": "Tiro al capo libero",
+        "along": "coefficiente di attrito μ",
+        "caption": "La parte del tiro che arriva ancora al capo libero. Dove una linea tocca lo zero, il nodo tiene da solo. Il punto è la Sua impostazione."
+      },
+      "colours": {
+        "title": "Un nodo senza attrito",
+        "hint": "Qui i capi sono uniti. Colori i tre pezzi con almeno due colori. A ogni incrocio possono incontrarsi solo colori uguali o tutti diversi.",
+        "rope": "Cordicella chiusa",
+        "trefoil": "Nodo a trifoglio",
+        "ring": "Un incrocio invertito",
+        "caption": "Un pezzo va da un passaggio sotto al successivo. Un cerchio tratteggiato indica che lì la regola non è rispettata.",
+        "piece": "{{n}}: {{colour}}",
+        "names": {
+          "blue": "blu",
+          "orange": "arancione",
+          "green": "verde"
+        },
+        "status": {
+          "one": "Ovunque lo stesso colore: la regola è rispettata, ma questo riesce con qualsiasi cordicella. Aggiunga un secondo colore.",
+          "broken": "In almeno un incrocio si incontrano esattamente due colori. Non è permesso.",
+          "proven": "Riuscito: con un semplice anello non riesce mai. Questa cordicella è dunque davvero annodata."
+        },
+        "allowed": "Colorazioni permesse su 27",
+        "plain": "Di cui con un solo colore"
+      },
+      "model": {
+        "friction": "Che cosa tiene il nodo? L’attrito, e proprio quello che il tiro stesso produce. Il coefficiente di attrito μ (mi) dice quanta forza si oppone allo scivolamento, rispetto a quella che preme le due cordicelle l’una contro l’altra. Per nylon su nylon Ben Crowell ha misurato 0,22, con un errore di 0,05.",
+        "wrap": "Una cordicella che si curva attorno a qualcosa cede forza lungo la via. Del tiro F₀ alla fine resta F: tanto meno quanto più grandi sono μ e l’angolo Φ (fi) di cui la cordicella si curva in tutto.",
+        "wrap_numbers": "In un nodo piano lento ogni cordicella si curva di circa 1,3 giri. Con μ = 0,22, di 100 N ne resterebbero così 17. È poco, ma mai zero: con la sola curvatura ogni nodo avrebbe bisogno di una mano al capo libero.",
+        "to_capstan": "La stessa formula su un palo:",
+        "squeeze": "Nel nodo si aggiunge qualcosa. Ogni cordicella è pizzicata dall’altra in due punti, una volta all’andata e una al ritorno. La forza M che stringe lì è la tensione in mezzo al cappio.",
+        "both_ends": "Al capo tirato (F₀) l’attrito del punto pizzicato si aggiunge al tiro; al capo libero (F₄) si sottrae. Conta doppio, perché la cordicella pizzicata striscia su entrambi i lati.",
+        "scale": "M cresce con il tiro: chi tira il doppio stringe il doppio. Perciò nel modello non è il tiro a decidere se il nodo tiene, ma solo μ e Φ.",
+        "hold": "Se il lato sinistro è almeno 1, al capo libero non arriva più alcuna forza. Il nodo si tiene da solo.",
+        "hold_numbers": "Lento, il nodo piano nel modello tiene da μ = 0,21, il nodo della nonna solo da 0,26. Il valore 0,22 sta in mezzo: con un tiro di 100 N bisognerebbe tenere ogni capo libero del nodo della nonna con 6,2 N. Molto stretti, le soglie scendono a 0,20 e 0,24.",
+        "measured": "E nella realtà? Crowell ha provato con quattro materiali. Con il raso di rayon il nodo piano ha tenuto, quello della nonna no. Con il nylon hanno tenuto entrambi, ma il nodo della nonna solo se disposto e stretto con cura. Con i materiali molto lisci Dyneema e teflon sono scivolati entrambi.",
+        "spill": "Il modello conosce solo lo scivolamento. Un nodo piano può anche rovesciarsi se si tira di lato un capo libero. Wikipedia lo definisce insicuro e non adatto a reggere un peso. Per unire due corde si usano altri nodi.",
+        "closed": "In matematica un nodo è un’altra cosa: una cordicella chiusa. L’attrito lì non conta. Si dice annodata se non può mai diventare un semplice anello senza tagliarla. Unendo i capi di mezzo nodo piano fatto in una sola cordicella si ottiene il nodo a trifoglio.",
+        "proof": "Alla dimostrazione bastano tre colori. Comunque si muova la cordicella, il numero di colorazioni permesse resta uguale. Un anello ha solo le tre di un colore, il nodo a trifoglio ne ha nove. Quindi non diventa mai un anello. Se si inverte un incrocio ne restano solo tre: quella cordicella si può districare in un anello.",
+        "to_mobius": "Come una striscia di carta diventa un nodo a trifoglio:"
+      },
+      "computed": {
+        "halving": "La disuguaglianza non si risolve semplicemente rispetto a μ. Il computer cerca la soglia tra 0 e 0,5 dimezzando 60 volte l’intervallo in cui si trova.",
+        "angles": "Le formule e gli angoli vengono da un articolo di Ulrich Leuthäusser (2023), pubblicato su un sito web. Gli angoli vi sono stimati: da 1,3 a 1,5 giri per il nodo piano, da 0,8 a 1 per quello della nonna. Che il cursore passi in modo uniforme da un valore all’altro è una nostra ipotesi.",
+        "colours": "Il computer chiama i tre colori 0, 1 e 2. Se a un incrocio si incontrano i colori a, b e c, sono tutti uguali o tutti diversi esattamente quando la loro somma è divisibile per tre. Così controlla tutte le 27 colorazioni.",
+        "left_out": "Sono tralasciati la rigidità della cordicella, gli strappi e il rovesciamento del nodo. Il modello ignora anche che l’attrito non cresce esattamente in proporzione alla forza."
+      },
+      "sweet": {
+        "bent": "Perché una metà legata al contrario conta tanto? Secondo Leuthäusser, perché così le cordicelle si curvano meno l’una attorno all’altra. Nel nodo piano i cappi si snodano nello spazio, in quello della nonna sono quasi piatti: 1,3 giri contro 0,8, entrambi lenti.",
+        "twist": "Una seconda spiegazione è di Vishal Patil e dei suoi colleghi del MIT (2020). Dove due cordicelle che scivolano si incrociano, ciascuna cerca di far rotolare l’altra, in un verso (+) o nell’altro (−). Rotazioni opposte si bloccano, rotazioni uguali lasciano rotolare le cordicelle.",
+        "caption": "Nel nodo piano tre più si oppongono a tre meno; in quello della nonna tutti e sei gli incroci girano nello stesso verso.",
+        "tau": "La misura di Patil. Ogni incrocio conta +1 o −1. Se si compensano, τ (tau) vale 1, come nel nodo piano; se girano tutti allo stesso modo, τ vale 0, come in quello della nonna. τ confronta nodi, non è una forza.",
+        "measured": "I suoi esperimenti con sottili fibre di Dyneema hanno confermato l’ordine: in media il nodo piano ha retto più di quello della nonna. Le singole misure, però, erano molto disperse."
+      },
+      "symbols": {
+        "mu": "coefficiente di attrito, corda su corda",
+        "Phi": "angolo totale di cui la cordicella si curva nel nodo",
+        "F": "forza che resta dopo la curvatura",
+        "F0": "tiro al capo tirato",
+        "F4": "forza con cui va tenuto il capo libero",
+        "M": "tensione in mezzo al cappio",
+        "tau": "misura di Patil di quanto le rotazioni si compensano, da 0 a 1",
+        "q": "verso di rotazione a ogni incrocio, +1 o −1",
+        "abc": "colori dei tre pezzi a un incrocio, ciascuno 0, 1 o 2",
+        "k": "un numero intero"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "knots_mu": "coefficiente di attrito, corda su corda",
+        "knots_Phi": "angolo totale di cui la cordicella si curva nel nodo",
+        "knots_F0": "tiro al capo tirato",
+        "knots_F4": "forza con cui va tenuto il capo libero",
+        "knots_M": "tensione in mezzo al cappio",
+        "knots_tau": "misura di Patil di quanto le rotazioni si compensano, da 0 a 1",
+        "knots_x": "metà dell’angolo per il coefficiente di attrito",
+        "knots_n": "numero di colorazioni permesse"
+      },
+      "cases": {
+        "knots": {
+          "turn": {
+            "title": "Da quando tiene un nodo con un giro",
+            "setting": "Nodo della nonna, molto stretto, μ = 0,24.",
+            "reads": "Wikipedia, «Reef knot»: un nodo tiene se 2μ·e^(μπ) è almeno 1, cioè da circa 0,24.",
+            "why": "Controlla la soglia. Il calcolo più vecchio suppone per il nodo piano esattamente un giro. Qui si curva così il nodo della nonna molto stretto."
+          },
+          "granny": {
+            "title": "Da quando tiene il nodo della nonna",
+            "setting": "Nodo della nonna, lento, μ = 0,26.",
+            "reads": "Leuthäusser, tabella 1: soglia da 0,24 a 0,26 per angoli da 2π a 1,6π.",
+            "why": "Controlla la soglia con meno curvatura. Il valore esatto è appena sopra 0,26, perciò con questa impostazione il nodo scivola ancora di poco."
+          },
+          "tight": {
+            "title": "Quanto trattiene un nodo piano stretto",
+            "setting": "Nodo piano, molto stretto, μ = 0,08.",
+            "reads": "Leuthäusser, tabella 1: il tiro è 3,08 volte la forza al capo libero.",
+            "why": "Controlla le forze di un nodo che scivola. L’articolo assume 0,08 per il Dyneema."
+          },
+          "free_end": {
+            "title": "La forza al capo libero",
+            "setting": "Nodo della nonna, lento, μ = 0,22, tiro di 100 N.",
+            "reads": "Leuthäusser, sezione 4: la forza che stringe è uguale alla tensione in mezzo al cappio.",
+            "why": "Segue la cordicella pezzo per pezzo invece di usare la formula finale.",
+            "step": "Sia 1 N in mezzo al cappio. Verso il capo tirato la forza cresce fino a e^0,553 = 1,738, più 0,44 della stretta: 2,178 N. Verso il capo libero scende a 0,575, meno 0,44: 0,135 N. 0,135 diviso 2,178, per 100 N, fa 6,2 N."
+          },
+          "twists": {
+            "title": "Tre contro tre nel nodo piano",
+            "setting": "Nodo piano.",
+            "reads": "Patil et al., Science 2020, figura 3D: il nodo piano ha sei incroci e τ = 1,0.",
+            "why": "Controlla che gli incroci siano disegnati nel modo giusto. I versi di rotazione sono calcolati dal disegno."
+          },
+          "nine": {
+            "title": "Nove colorazioni del nodo a trifoglio",
+            "setting": "Nodo a trifoglio, nel secondo riquadro.",
+            "reads": "Wikipedia, «Fox n-coloring»: il nodo a trifoglio ha nove colorazioni distinte, contando le tre di un solo colore.",
+            "why": "Controlla la regola e il conteggio. Tre di un colore, più ogni ordine di tre colori: 3 · 2 · 1 = 6."
+          }
+        }
+      }
+    }
+  }
+}

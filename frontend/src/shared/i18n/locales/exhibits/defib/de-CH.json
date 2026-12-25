@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "defib": {
+      "at": {
+        "box": "In vielen Bahnhöfen und Sporthallen hängt ein kleiner Kasten mit einem Herz und einem Blitz: ein Defibrillator. Er ist für einen Notfall da, bei dem das Herz nicht mehr pumpt, sondern flimmert. Seine Muskelfasern zucken dann durcheinander, jede für sich.",
+        "page": "Hier sehen Sie ein Stück Gewebe von oben. Rot ist, was gerade erregt ist, blau, was sich noch erholt. Zuerst jagen sich die Wellen. Geben Sie einen Stoss, und schauen Sie, was danach kommt.",
+        "model": "Das Gewebe ist ein Rechenmodell und kein Herz. Es zeigt eine Idee und sagt nichts darüber, wie viel Strom ein Mensch braucht."
+      },
+      "view_tissue": "Ein Stück Gewebe von oben, rot, wo es erregt ist, blau, wo es sich erholt",
+      "view_share": "Der Anteil der erregten Zellen in den letzten 60 Zeiteinheiten",
+      "view_pulse": "Der Strom durch den Brustkorb während des Stosses",
+      "view_trick": "Der Anteil der erregten Zellen nach einem Stoss von 60 und einem von 80 Prozent",
+      "scene": {
+        "rest": "bereit",
+        "hot": "erregt",
+        "tired": "erholt sich",
+        "caption": "Eine Erregung springt auf bereite Nachbarn über, auf blaue nicht. Der Taktgeber sitzt am linken Rand."
+      },
+      "chart": {
+        "share": "Erregte Zellen, in Prozent",
+        "ago": "vor {{t}} Zeiteinheiten",
+        "now": "jetzt",
+        "share_caption": "Die gestrichelte Linie ist Ihr Stoss. Beim Flimmern ist immer irgendwo etwas erregt. Im Takt gibt es Pausen, in denen gar nichts erregt ist.",
+        "current": "Strom durch den Brustkorb, in Ampere",
+        "ms": "Millisekunden",
+        "pulse_caption": "Der Stoss aus dem Kasten. Nach 6 Millisekunden dreht das Gerät die Richtung um, nach 12 schaltet es ab."
+      },
+      "play": {
+        "title": "Stoppen Sie das Durcheinander",
+        "hint": "Geben Sie einen Stoss mit 80 %, dann einen mit 30 %. Mit dem Knopf für den Neustart beginnt das Durcheinander von vorn. Schalten Sie auch einmal den Taktgeber aus. Eine Zeiteinheit dauert hier eine Fünftelsekunde.",
+        "strike": "Stoss",
+        "pacemaker": "Taktgeber am linken Rand",
+        "pacemaker_on": "arbeitet",
+        "pacemaker_off": "steht still",
+        "strength": "Stärke des Stosses im Gewebe",
+        "strength_hint": "So weit hebt der Stoss jede Zelle auf dem Weg zur vollen Erregung an. Die Regler darunter gehören zum Kasten: Wie viele Joule welche Stärke im Gewebe ergeben, weiss dieses Modell nicht.",
+        "energy": "Energie im Kondensator",
+        "energy_hint": "Ein Kondensator ist ein Speicher für elektrische Ladung. Heutige Geräte arbeiten je nach Hersteller mit anderen Energien. Die 150 J hier stammen aus einer Schrift von Philips.",
+        "capacitance": "Grösse des Kondensators",
+        "capacitance_hint": "Ein kleinerer Kondensator braucht für dieselbe Energie mehr Spannung.",
+        "resistance": "Widerstand des Brustkorbs",
+        "resistance_hint": "Von Mensch zu Mensch verschieden: laut Philips meist 25 bis 180 Ω. Die 1000 Ω am Ende des Reglers sind die eines Lehrbuchs.",
+        "share": "Gerade erregt",
+        "reach": "Steigt zuerst weiter bei Restpause bis",
+        "rest": "Schwelle einer erholten Zelle",
+        "voltage": "Spannung am Anfang",
+        "peak": "Strom am Anfang",
+        "tau": "Zeit bis 37 % der Spannung",
+        "given": "Davon im Brustkorb",
+        "left_v": "Spannung beim Abschalten",
+        "status": {
+          "whirl": "Flimmern: Die Wellen jagen sich. Der Taktgeber dringt nicht durch.",
+          "jolt": "Stoss mit {{s}} %: Alle Zellen wurden im selben Moment angehoben. Bleibt irgendwo eine Welle übrig?",
+          "left": "Nach dem Stoss mit {{s}} % laufen noch Wellen. Ganz still ist das Gewebe seither nie gewesen.",
+          "silent": "Stille: Keine Zelle ist erregt. Die nächste Welle kommt vom Taktgeber.",
+          "flat": "Stille, und dabei bleibt es: Ohne Taktgeber beginnt keine neue Welle. Ein weiterer Stoss ändert daran nichts.",
+          "beat": "Im Takt: Vom linken Rand läuft eine Welle nach der anderen durchs Gewebe.",
+          "last": "Der Taktgeber steht. Diese Welle läuft noch zu Ende."
+        }
+      },
+      "model": {
+        "intro": "Jede Zelle des Modells kennt zwei Zahlen: wie stark sie erregt ist und wie viel von ihrer Pause ihr noch bleibt. Mehr braucht es nicht, damit Wellen laufen, brechen und sich einrollen. Das Modell stammt von Bär und Eiswirth (1993) und wurde für erregbare Stoffe aller Art gebaut. Zeit und Länge haben darin keine Sekunden und Zentimeter.",
+        "voltage": "Liegt u über der Schwelle in der Klammer, schiesst es auf 1 hoch, sonst sinkt es auf 0 zurück. Der letzte Teil gibt Erregung an die Nachbarn weiter.",
+        "recovery": "Eine erregte Zelle sammelt Pause an, eine ruhende baut sie ab. Erst ab einem Drittel der vollen Erregung fängt das Ansammeln an. Dadurch brechen die Wellen immer wieder.",
+        "jolt": "Der Stoss hebt alle Zellen im selben Moment an. Eine ganz erholte Zelle zündet schon bei 8.3 %. Bei 80 % steigt die Erregung im ersten Moment auch dort weiter, wo noch bis zu 60 % der Pause bleiben, bei 50 % nur bis 35 %. Danach verschiebt sich die Schwelle, denn die Pause ändert sich ja weiter.",
+        "pacemaker": "Alle 20 Zeiteinheiten erregt der Taktgeber einen Streifen am linken Rand. Im Durcheinander fällt das nicht auf. Ist es still, wird daraus jedes Mal eine einzige Welle. Im Herzen gibt der Sinusknoten den Takt vor.",
+        "box": "Woher kommt der Stoss? Aus einem Kondensator, den das Gerät vorher auflädt. Die beiden Klebeflächen auf der Brust schliessen den Stromkreis.",
+        "charge": "150 J in 100 µF stehen unter 1732 Volt. Durch 80 Ω fliessen damit am Anfang 21.7 Ampere. Philips gibt für sein Gerät 21.0 an.",
+        "discharge": "Die Spannung sinkt, während der Strom fliesst. Nach 12 Millisekunden schaltet das Gerät ab. Bei 80 Ω sind dann 95 % der Energie im Brustkorb, 142.5 von 150 J, und 386 Volt übrig. Bei 160 Ω wären es 78 %. Echte Geräte messen den Widerstand und passen den Stoss an.",
+        "gap": "Zwischen beiden Teilen fehlt eine Brücke. Wie stark ein Stoss von 150 J jede einzelne Herzzelle trifft, hängt von der Lage der Elektroden, vom Körper und vom Bau des Herzens ab. Das rechnet diese Seite nicht."
+      },
+      "computed": {
+        "grid": "Das Gewebe besteht aus 64 mal 48 Zellen, also 3072. In jedem Schritt liest jede Zelle ihre vier Nachbarn ab und rechnet ihre beiden Zahlen ein kleines Stück weiter.",
+        "step": "Eulers Regel: alter Wert plus Zeitschritt mal Änderung. Vierzig solche Schritte sind eine Zeiteinheit.",
+        "start": "Am Anfang steht eine einzige Welle, die in der Mitte abgeschnitten ist. Ihr freies Ende rollt sich ein, und nach 40 Zeiteinheiten ist sie in viele zerbrochen. Dort beginnt die Seite, mit 34 % erregten Zellen. Auf so kleiner Fläche kann das Durcheinander auch ohne Stoss einmal verstummen: hier nach 817 Zeiteinheiten.",
+        "left_out": "Nicht im Modell: die Form des Herzens, seine Fasern und Kammern, das Blut. Der Stoss trifft hier jede Zelle gleich. Im Herzen ist er nahe den Elektroden stärker, und er hebt manche Zellen an und senkt andere ab. Warum ein Stoss manchmal nicht reicht, wird bis heute erforscht."
+      },
+      "sweet": {
+        "answer": "Ein Defibrillator bringt das Herz nicht in Gang. Er hält es an, für einen Moment. Erfasst der Stoss alle Zellen zugleich, findet keine Welle mehr bereite Nachbarn, und das Durcheinander verstummt. In diese Stille hinein kann der eigene Taktgeber des Herzens wieder schlagen.",
+        "rest": "Es kommt auf den Rest an. Trifft der Stoss mit 60 %, sind nach 4 Zeiteinheiten nur noch 1.2 % der Zellen erregt. Doch von diesem Rest gehen neue Wellen aus, und nach 15 Zeiteinheiten ist wieder ein Fünftel des Gewebes erregt. Bei 80 % bleibt nichts übrig.",
+        "flat": "Darum hilft der Stoss auch nur gegen das Durcheinander. Steht das Herz ganz still, die flache Linie aus dem Film, lässt es sich mit einem Defibrillator nicht wieder starten. Schalten Sie den Taktgeber aus, dann sehen Sie das am Modell: Der Stoss regt alle Zellen einmal an, danach ist wieder Stille.",
+        "real": "Am Menschen ist es weniger sauber als hier. Der Stoss erfasst nicht jede Zelle gleich, das Flimmern kann zurückkehren, und die Ursache ist damit nicht behoben.",
+        "help": "Im Ernstfall gilt, was die Schweizerische Herzstiftung schreibt: um Hilfe rufen, sofort den Notruf 144 alarmieren (im Ausland die örtliche Nummer), einen Defibrillator holen lassen, mit der Herzdruckmassage beginnen, den Defibrillator einschalten und seinen Anweisungen folgen. Die vollständige Anleitung:",
+        "help_link": "Verhalten im Notfall",
+        "nerve": "Wie eine einzelne Erregung läuft und warum sie danach pausiert:",
+        "heart": "Was in den Adern ankommt, wenn das Herz wieder pumpt:",
+        "zebra": "Ein anderes Muster aus Zellen, die nur ihre Nachbarn kennen:"
+      },
+      "trick": {
+        "jolt": "Stoss mit {{s}} %",
+        "left": "Stoss",
+        "right": "{{t}} Zeiteinheiten danach",
+        "caption": "Beide Stösse treffen dasselbe Durcheinander. Erst sieht es gleich aus, dann entscheidet der kleine Rest."
+      },
+      "symbols": {
+        "u": "Erregung einer Zelle, 0 in Ruhe, 1 voll erregt",
+        "v": "was einer Zelle von ihrer Pause noch bleibt, 0 ganz erholt",
+        "t": "Zeit",
+        "eps": "wie langsam die Erholung gegen das Zünden ist, 0.08",
+        "ab": "legen die Schwelle fest, 0.84 und 0.07",
+        "lap": "wie viel erregter die Nachbarn im Mittel sind",
+        "f": "wohin die Pause strebt, je nach Erregung",
+        "s": "Stärke des Stosses: Anteil des Wegs zur vollen Erregung",
+        "E": "Energie im Kondensator",
+        "C": "Kapazität des Kondensators, seine Grösse",
+        "V0": "Spannung am Anfang",
+        "I0": "Strom am Anfang",
+        "R": "Widerstand des Brustkorbs",
+        "V": "Spannung am Kondensator nach der Zeit t",
+        "E1": "Energie, die der Brustkorb im Stoss bekommt",
+        "T": "Dauer des Stosses, 12 Millisekunden",
+        "tau": "Zeit, in der die Spannung auf 37 % sinkt",
+        "uk": "Erregung der Zelle k, mit Strich einen Schritt später",
+        "dt": "Zeitschritt, 0.025 Zeiteinheiten",
+        "g": "die Änderung durch die Zelle selbst, der erste Teil der ersten Gleichung",
+        "uN": "Erregung der vier Nachbarn",
+        "h": "Abstand zweier Zellen, eine halbe Längeneinheit"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "defib_v": "was einer Zelle von ihrer Pause noch bleibt, 0 ganz erholt",
+        "defib_t": "Zeit",
+        "defib_eps": "wie langsam die Erholung gegen das Zünden ist, 0.08",
+        "defib_ab": "legen die Schwelle fest, 0.84 und 0.07",
+        "defib_s": "Stärke des Stosses: Anteil des Wegs zur vollen Erregung",
+        "defib_E": "Energie im Kondensator",
+        "defib_C": "Kapazität des Kondensators, seine Grösse",
+        "defib_V0": "Spannung am Anfang",
+        "defib_I0": "Strom am Anfang",
+        "defib_R": "Widerstand des Brustkorbs",
+        "defib_V": "Spannung am Kondensator nach der Zeit t",
+        "defib_E1": "Energie, die der Brustkorb im Stoss bekommt",
+        "defib_T": "Dauer des Stosses, 12 Millisekunden",
+        "defib_lambda": "so schnell verschwindet eine kleine Störung, pro Zeiteinheit"
+      },
+      "cases": {
+        "defib": {
+          "stored": {
+            "title": "400 J in 8 µF: 10 000 Volt",
+            "setting": "Der Kasten eines Lehrbuchs: 400 J, 8 µF, 1000 Ω.",
+            "reads": "Die Energie eines Kondensators, nach der Spannung aufgelöst.",
+            "why": "Prüft die Spannung am Anfang. Die Quelle rechnet umgekehrt von der Spannung auf die Kapazität."
+          },
+          "falls": {
+            "title": "Nach 8 ms noch 3680 Volt",
+            "setting": "Derselbe Kasten: 400 J, 8 µF, 1000 Ω.",
+            "reads": "Nach der Zeit Widerstand mal Kapazität ist die Spannung auf 36.8 % gesunken.",
+            "why": "Prüft, wie schnell der Stoss abklingt. Die Seite rechnet 3679 Volt, die Quelle rundet unterwegs."
+          },
+          "current": {
+            "title": "150 J aus 100 µF: 21 Ampere",
+            "setting": "Der Kasten vom Anfang: 150 J, 100 µF, 80 Ω.",
+            "reads": "Spannung geteilt durch Widerstand, im ersten Moment.",
+            "why": "Prüft den Strom an einem echten Gerät. Die Seite kommt auf 21.65 Ampere, weil im Gerät selbst nichts verloren geht."
+          },
+          "delivered": {
+            "title": "Nach 12 ms sind 95 % der Energie abgegeben",
+            "setting": "Der Kasten vom Anfang: 150 J, 100 µF, 80 Ω.",
+            "reads": "Der Rest der Energie sinkt doppelt so schnell wie die Spannung.",
+            "why": "Prüft, was beim Abschalten im Kasten bleibt.",
+            "step": "Die Energie geht mit dem Quadrat der Spannung, E = ½CV². Fällt V wie e^(−t/8 ms), fällt E wie e^(−2t/8 ms). Nach 12 ms bleibt e^(−3), das sind 5 %."
+          },
+          "rest": {
+            "title": "Ruhendes Gewebe schluckt kleine Störungen",
+            "setting": "Ein Gewebe, in dem alle Zellen in Ruhe sind, um ein Millionstel angehoben. Der Knopf zeigt den Kasten vom Anfang.",
+            "reads": "So schnell sinkt eine kleine Erregung zurück, wenn alle Zellen gleich angehoben sind.",
+            "why": "Prüft einen Schritt des Gewebes gegen die Rechnung von Sugimura und Kori. Ohne diese Ruhe gäbe es nach dem Stoss keine Stille."
+          },
+          "reach": {
+            "title": "Bei 80 % steigt, wer noch 60 % Pause vor sich hat",
+            "setting": "Ein Stoss mit 80 %.",
+            "reads": "Die Schwelle einer Zelle, danach aufgelöst, wie viel Pause sie noch vor sich haben darf.",
+            "why": "Prüft, bei welchen Zellen die Erregung gleich nach dem Stoss von selbst weiter steigt. Bei den anderen sinkt sie sofort.",
+            "step": "Barkley nennt (v + b)/a die Schwelle. Der Stoss hebt eine Zelle mit u = 0 auf u = s. Ihre Erregung steigt weiter, wenn s über der Schwelle liegt. Aus 0.8 = (v + 0.07)/0.84 folgt v = 0.602."
+          }
+        }
+      }
+    }
+  }
+}

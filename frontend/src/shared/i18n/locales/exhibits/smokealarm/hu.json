@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "smokealarm": {
+      "at": {
+        "two": "A mennyezeten füstjelző lóg. Belül két ötlet egyike rejlik. Az ionos érzékelőben egy gyenge radioaktív forrás, többnyire amerícium-241, vezetővé teszi a levegőt, és két lemez között alig mérhető áram folyik. Az optikai érzékelőben egy fénysugár halad el egy szem mellett, amely nem látja őt.",
+        "you": "Itt mindkettő ugyanabban a füstben van. Ön szabja meg, mekkorák a cseppecskéi, és hagyja sűrűsödni. Melyik szólal meg előbb?"
+      },
+      "view_scene": "Balra az ionos érzékelő kamrája vándorló ionokkal, jobbra az optikai érzékelőé a sugárral és a szemmel, mindkettő ugyanabban a füstben",
+      "view_chart": "Mennyi füst kell az egyik és a másik érzékelőnek a cseppecskék mérete szerint",
+      "names": {
+        "ion": "Ionos érzékelő",
+        "light": "Optikai érzékelő"
+      },
+      "scene": {
+        "alarm": "Riasztás",
+        "current": "Áram: {{share}} %",
+        "light": "Fény: {{share}} %"
+      },
+      "chart": {
+        "up": "mg füst 1 m³-ben",
+        "along": "a cseppecskék mérete µm-ben",
+        "flames": "Lángok",
+        "embers": "Parázs",
+        "caption": "Mindkét tengely tízhatványokban halad. A pont az Ön füstje: ha egy vonal fölött van, az az érzékelő megszólal. Szürkével: hol volt a füst tömege a lánggal égő és a parázsló anyagokkal végzett kísérletekben."
+      },
+      "share": {
+        "view": "Egy 1 µm-es cseppecske, mellette ugyanaz a tömeg 125 darab 0,2 µm-es cseppecskeként",
+        "coarse": "Egy 1 µm-es cseppecske",
+        "fine": "125 darab 0,2 µm-es",
+        "ions": "Elfogott ionok: {{times}}×",
+        "light": "Fény a szemben: {{times}}×",
+        "caption": "Balra és jobbra ugyanannyi füst van, híg füstre számolva. A kisebb érték mindig 1."
+      },
+      "play": {
+        "title": "Beengedni a füstöt",
+        "hint": "Válasszon lángot vagy parazsat, és indítsa el az időt: a füst 3 másodpercenként tízszer olyan sűrű lesz. Figyelje meg, melyik érzékelő szólal meg előbb, aztán vegye a másik füstöt.",
+        "caption": "Mindkét kamra alatt az áll, amit az érzékelő mér; a vonás mutatja, hol szólal meg. Az áram sávjának a vonás alá kell esnie, a fényének fölé kell emelkednie; az a kétszeresénél ér véget. A cseppecskék és az ionok erősen nagyítottak, a számuk csak jelzésszerű. A sugár valójában infravörös, tehát láthatatlan.",
+        "size": "A cseppecskék mérete",
+        "size_hint": "Az átmérőjük. 1 µm a milliméter ezredrésze. A láng inkább finom, a parázs inkább durva füstöt ad.",
+        "mass": "Füst a levegőben",
+        "mass_hint": "Az összes cseppecske tömege egy köbméter levegőben.",
+        "drop": "Az ionos ekkora esésnél jelez",
+        "drop_hint": "Ennyit kell esnie az áramnak, hogy ez az érzékelő megszólaljon. Minél kisebb az érték, annál érzékenyebb.",
+        "ion_alarm": "Az ionosnak kell",
+        "light_alarm": "Az optikainak kell",
+        "even": "Egyszerre szólalnak meg",
+        "number": "Cseppecske 1 cm³-ben",
+        "millions": "millió",
+        "lost": "Fényveszteség 1 m-en",
+        "preset": {
+          "flames": "Lángok",
+          "embers": "Parázs"
+        },
+        "status": {
+          "none": "Még csend van: az áram {{left}} %-a maradt meg, és a szembe a riasztáshoz szükséges fény {{share}} %-a jut.",
+          "ion_only": "Megszólal az ionos érzékelő: az áram {{left}} %-a maradt meg. Az optikai {{light}} mg/m³-ig hallgat.",
+          "light_only": "Megszólal az optikai érzékelő. Az ionos {{ion}} mg/m³-ig hallgat: az áram {{left}} %-a még megvan.",
+          "both_ion": "Mindkettő szól. Az ionosnak elég volt {{ion}} mg/m³, az optikainak {{light}} kellett.",
+          "both_light": "Mindkettő szól. Az optikainak elég volt {{light}} mg/m³, az ionosnak {{ion}} kellett.",
+          "both_even": "Mindkettő szól, méghozzá szinte ugyanannál a füstnél: az ionos {{ion}} mg/m³-től, az optikai {{light}} mg/m³-től."
+        }
+      },
+      "model": {
+        "intro": "A füst parányi cseppecskékből és koromszemcsékből áll. A modell csupa egyforma cseppecskével számol, olyan olajos folyadékból, amellyel 1980-ban ilyen érzékelőket mértek. Az ugyanannyi füst itt azt jelenti: ugyanannyi milligramm egy köbméter levegőben.",
+        "number": "Ennyi cseppecske van egy köbcentiméterben. A fele akkora cseppecske tömege a nyolcad része; ugyanakkora tömegnél nyolcszor annyi van belőlük.",
+        "balance": "Az ionos érzékelőben alfa-részecskék elektronokat ütnek ki a levegő molekuláiból. Így folyton pozitív és negatív ionokból álló párok keletkeznek. Kétféleképpen tűnnek el: ketten találkoznak és kioltják egymást, vagy az egyik rátapad egy cseppecskére. Egyensúlyban annyi tűnik el, amennyi keletkezik. Az η egyetlen számba foglalja a kamrát.",
+        "current": "Ha ebből kifejezzük az ionok számát, és az áramot ezzel arányosnak vesszük, Hosemann képletét kapjuk. Az számít, hány cseppecske van, szorozva az átmérőjükkel. Az a cseppecske, amely iont fogott, alig segíti az áramot: a gyenge elektromos térhez túlságosan lomha.",
+        "current_numbers": "Az áram pikoamper nagyságrendű. Egy pikoamper másodpercenként mintegy 6 millió elemi töltés. A forrás nem ad értéket az η-ra; ez az oldal 50-et választ cm²-enként. Ekkor minden cm³-ben 2,5 millió 0,2 µm-es cseppecske az áram 38 %-át veszi el.",
+        "to_geiger": "Azt, hogy a sugárzás vezetővé tesz egy gázt, a Geiger-számláló is használja:",
+        "light": "Az optikai érzékelőben tiszta levegőnél a szem sötétben marad. A cseppecskék eltérítik a fényt, egy részét a szembe. Ha sokkal kisebbek a hullámhossznál, ez az átmérőjük hatodik hatványával megy: fele akkora méret, darabonként 64-szer kevesebb fény.",
+        "light_numbers": "Ugyanakkora tömegnél ugyan nyolcszor annyian vannak, mégis csak a fény nyolcada marad. A sugár hullámhossza itt 0,94 µm, és a szabály körülbelül 0,1 µm-ig érvényes. Nagyobb cseppecskékre az oldal pontosabban számol, lásd lejjebb.",
+        "to_sky": "Ugyanez a szóródás nagyon kis részecskéken színezi az eget:",
+        "measured": "Mulholland és Liu 1980-ban mindkét fajtából három érzékelőt mért ilyen ködben. A két ionosnál, amelyet ki tudtak értékelni, a jel az átmérő 1,1-es és 0,81-os hatványával nőtt; a modell szerint 1. Az optikaiak a legfeljebb 0,1 µm-es cseppecskékből semmit sem vettek észre. Fölötte a jelük 0,5 µm-ig a negyedik-ötödik hatvánnyal emelkedett, a modellben valamivel a hatodik fölött. A különbség itt tehát nagyobb a mértnél: 0,58 µm-nél egy ionos érzékelőnek négyszer annyi cseppecske kellett, mint egy optikainak, a modellben 31-szer annyi.",
+        "fires": "Ugyanez a munka duglászfenyővel, PVC-vel és keményhabbal végzett kísérleteket idéz: lánggal égve a füst tömege főleg 0,1–0,3 µm-es részecskékben volt, parázsolva 0,5–1,5 µm-esekben. Az amerikai NIST intézet lakásokban végzett tűzkísérleteiben az optikai érzékelők a parázsló tüzekre átlagosan 30 perccel előbb jeleztek, mint az ionosak; lángoknál az ionosak voltak valamivel gyorsabbak."
+      },
+      "computed": {
+        "closed": "Mozgást nem számolunk: az oldal a füst minden sűrűségéhez újra kiszámítja az áramot és a fényt. Hogy a füst milyen gyorsan sűrűsödik, azt mi választottuk.",
+        "mie": "Ha egy cseppecske nagyjából akkora, mint a hullámhossz, minden részéből érkező hullámok rakódnak egymásra. Gustav Mie ezt gömbre összegként írta fel; az oldal addig adja hozzá a tagokat, amíg a továbbiak már nem számítanak. A nagy cseppecskék főleg előre szórnak. Ezért néz a szem ferdén a sugár felé, 21°-ra az irányától, mint az 1980-as érzékelők egyikében.",
+        "chosen": "Három dolgot választottunk. Először az η-t. Másodszor azt a füstöt, amelynél az optikai érzékelő megszólal: 0,3 µm-es cseppecskék, amelyek egy fénysugarat egy méteren 6,5 %-kal gyengítenek. A gyengítés a forrás mércéje, lábanként 2 %, a méret a miénk. Harmadszor az áram a riasztásig 23 %-ot esik; ezt Ön megváltoztathatja. Így 0,30 µm-nél egyformán gyorsak, nagyjából ott, ahol a forrás is egyformán erősnek találta a két fajtát. 5 %-nál ez 0,41 µm lenne, 50 %-nál 0,25 µm.",
+        "left_out": "Kimaradt: a különböző méretű részecskékből álló füst; a korompelyhek, amelyek elnyelik a fényt, ahelyett hogy szórnák; az összeütköző és növekvő részecskék; a füst útja a házba; és a második, füstmentes kamra, amellyel egyes ionos érzékelők az időjárást egyenlítik ki."
+      },
+      "sweet": {
+        "trick": "Mindkét érzékelő részecskékre vár, nem hőre. Az egyikben hirtelen hiányzik az áram, mert az ionok a cseppecskékre tapadnak. A másikban hirtelen fény van ott, ahol nem volna szabad lennie. De nem látják egyformán jól ugyanazt a füstöt: ha egy 1 µm-es cseppecskét 125 kicsire osztunk, ezek a modellben együtt 25-ször annyi iont fognak el, és 79-szer kevesebb fényt vetnek a szembe.",
+        "which": "Ezért a modellben a finom füstnél, amilyet a lángok adnak, az ionos érzékelő szólal meg előbb: 0,2 µm-nél elég neki 5,5 mg/m³, az optikainak 47 kell. A parázs durva füstjénél fordítva van: 1 µm-nél az optikainak elég 0,6 mg/m³, az ionosnak 137 kell.",
+        "swiss": "Svájcban a Szövetségi Közegészségügyi Hivatal szerint 2000 elejéig építettek ionos érzékelőket tűzjelző berendezésekbe. A leszerelt készülékek radioaktív hulladéknak számítanak. Leszerelni és ártalmatlanítani csak a berendezést telepítő cég szakemberei vagy az általa megbízott cégek szabad.",
+        "to_shielding": "Miért maradnak az alfa-részecskék az érzékelőben:"
+      },
+      "symbols": {
+        "N": "cseppecskék száma köbcentiméterenként",
+        "m": "a füst tömege a levegőben",
+        "rho": "a cseppecskék sűrűsége, 0,99 g/cm³",
+        "D": "a cseppecskék átmérője",
+        "q": "köbcentiméterenként és másodpercenként keletkező ionpárok",
+        "alpha": "milyen könnyen oltja ki egymást két ion",
+        "n": "egyfajta ionok száma köbcentiméterenként",
+        "C": "milyen könnyen tapad egy ion cseppecskére, 0,3 cm²/s",
+        "eta": "a kamra állandója, itt 50 cm²-enként",
+        "I": "áram a füstben",
+        "I0": "áram tiszta levegőben",
+        "S": "a szembe jutó fény",
+        "lambda": "a sugár hullámhossza, 0,94 µm",
+        "S12": "szórási amplitúdók a fény két rezgési irányára",
+        "ab": "az egyes gömbhullámok részei, a méretből és a törésmutatóból",
+        "pitau": "hogyan függ az egyes gömbhullám a szögtől",
+        "order": "a gömbhullám sorszáma, 1, 2, 3 …"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smokealarm": {
+          "current": {
+            "title": "Az áram Hosemann szerint: 38,2 %-kal kevesebb",
+            "setting": "0,2 µm, 10,37 mg/m³: a darabszám szorozva az átmérővel akkora, mint a kamra η állandója.",
+            "reads": "Mulholland és Liu közli Hosemann képletét az áram veszteségére, N·D-vel és η-val.",
+            "why": "Az oldal áramát ellenőrzi. Kézzel: ½ + 1 − √(¼ + 1) = 0,382."
+          },
+          "size": {
+            "title": "Az áram és a méret: nagyjából arányosak",
+            "setting": "1,3 µm, 11,4 mg/m³, ez 10 000 cseppecske cm³-enként. Összehasonlítva ugyanannyi 0,05 µm-essel.",
+            "reads": "Két ionos érzékelőn mérve: a jel az átmérő 1,1-es és 0,81-os hatványával nő, ±20 %-on belül Hosemann 1-e körül.",
+            "why": "A modellt méréssel veti össze. A kettő átlaga 0,955, az oldal 0,998-at ad; a forrás 20 %-a megengedett."
+          },
+          "sample": {
+            "title": "Egy gömb szórt fénye: Bohren és Huffman példája",
+            "setting": "1,55 törésmutatójú gömb, amelynek kerülete 5,213 hullámhossz, 18° alatt. A beállítás egy hasonló méretű, 1,3 µm-es cseppecske.",
+            "reads": "A miepython program kézikönyve közli Bohren és Huffman tankönyvének példáját: az előre menő fény 0,35688492-szerese.",
+            "why": "Mie összegét hét jegyig ellenőrzi, más programjával."
+          },
+          "blind": {
+            "title": "Cseppecskék, amelyeket az optikai érzékelő nem lát",
+            "setting": "0,1 µm, 1,56 mg/m³, ez 3 millió cseppecske cm³-enként.",
+            "reads": "A kísérlet optikai érzékelői a 0,1 µm-es és kisebb cseppecskékre cm³-enként 3 millióig nem reagáltak.",
+            "why": "Azt ellenőrzi, hogy az optikai érzékelő itt szinte vak: a riasztáshoz szükséges fény 0,4 %-át kapja; 1 %-ig semminek számít."
+          },
+          "sixth": {
+            "title": "Fele akkora, nyolcszor annyi füst",
+            "setting": "0,1 µm, 433 mg/m³: itt az optikai érzékelő épp megszólal. Összehasonlítva 0,05 µm-rel.",
+            "reads": "Rayleigh képlete: a szórt fény az átmérő hatodik hatványával nő, amíg az a hullámhossz tizede alatt van.",
+            "why": "Az optikai érzékelőt finom füstnél ellenőrzi: 8,33 a 8-hoz képest. 0,1 µm-nél a szabály már nem egészen érvényes; 5 % megengedett.",
+            "step": "A fele akkora cseppecskék egyenként 2⁶ = 64-szer kevesebbet szórnak, és ugyanakkora tömegnél 2³ = 8-szor annyian vannak. Ugyanannyi fényhez 64/8 = 8-szoros tömeg kell."
+          },
+          "foot": {
+            "title": "A riasztás mércéje: lábanként 2 %",
+            "setting": "0,3 µm, 12,3 mg/m³: az a füst, amelynél az optikai érzékelő megszólal.",
+            "reads": "Mulholland és Liu: a riasztás méterenként 0,029 optikai sűrűségű füstnek felel meg, ez lábanként 2 % gyengítés.",
+            "why": "A cseppecskék számát és árnyékát ellenőrzi. Pontosan számolva 2,01 %; a forrás kerekít."
+          }
+        }
+      },
+      "symbols": {
+        "smokealarm_N": "cseppecskék száma köbcentiméterenként",
+        "smokealarm_D": "a cseppecskék átmérője",
+        "smokealarm_I": "áram a füstben",
+        "smokealarm_I0": "áram tiszta levegőben",
+        "smokealarm_eta": "a kamra állandója",
+        "smokealarm_R": "az érzékelő jele osztva a cseppecskék számával",
+        "smokealarm_k": "a két ionos érzékelő mért hatványai",
+        "smokealarm_S11": "egy adott szögbe szórt fény",
+        "smokealarm_n": "a gömb törésmutatója",
+        "smokealarm_lambda": "a fény hullámhossza",
+        "smokealarm_S": "a szembe jutó fény",
+        "smokealarm_SA": "a fény, amelynél az érzékelő megszólal",
+        "smokealarm_m": "a füst tömege a levegőben",
+        "smokealarm_L": "egy láb"
+      }
+    }
+  }
+}

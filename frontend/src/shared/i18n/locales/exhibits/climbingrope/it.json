@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "climbingrope": {
+      "at": {
+        "weights": "Due pesi uguali sono legati a corde dello stesso tipo, ognuna fissata a un punto. A sinistra il peso cade di poco e c’è poca corda. A destra cade di quattro volte tanto, con quattro volte più corda.",
+        "play": "Li lasci cadere entrambi e confronti quanto forte tirano le corde. Poi dia più corda, o ne prenda una che si allunga appena."
+      },
+      "view_scene": "Due pesi legati a corde: la caduta, l’allungamento e la trazione",
+      "view_chart": "Trazione delle due corde da quando si tendono al punto più basso",
+      "view_metres": "Le due corde divise in metri, con la parte di caduta di ognuno",
+      "view_ropes": "Trazione massima secondo il fattore di caduta, corda da arrampicata e statica",
+      "scene": {
+        "fall": "{{fall}} m di caduta",
+        "rope": "su {{rope}} m di corda",
+        "pull": "La corda tira con {{kn}} kN",
+        "stretch": "allungata di {{m}} m"
+      },
+      "play": {
+        "title": "Due cadute affiancate",
+        "hint": "Prima li lasci cadere. Poi scelga «Più corda»: il peso a destra cade allora quanto quello a sinistra, ma su più corda.",
+        "drop": "Lasciar cadere",
+        "skip": "Alla fine",
+        "factor": "Uguale per metro",
+        "more_rope": "Più corda",
+        "climbing": "Corda da arrampicata",
+        "static": "Corda statica",
+        "caption": "Sinistra e destra sono nella stessa scala. Striscia chiara: caduta libera; striscia intensa: allungamento della corda. Colonna: quanto forte tira la corda in quel momento, in kN. Il filmato va a metà della velocità della caduta e finisce nel punto più basso. I pesi non sono in scala.",
+        "left_fall": "Caduta a sinistra",
+        "right_fall": "Caduta a destra",
+        "fall_hint": "Di quanto cade il peso finché la corda è tesa. Non più del doppio della corda: da una lunghezza sopra il punto fisso a una sotto.",
+        "left_rope": "Corda a sinistra",
+        "right_rope": "Corda a destra",
+        "rope_hint": "Quanta corda c’è fra il peso e il punto fisso, misurata non allungata. Se la corda diventa troppo corta per la caduta, la pagina riduce anche la caduta.",
+        "stiffness": "Rigidezza della corda",
+        "stiffness_hint": "La forza che nel modello allungherebbe la corda al doppio. Tacche: 24 kN per una corda da arrampicata, 58,8 kN per una statica.",
+        "mass": "Massa del peso",
+        "mass_hint": "Uguale sui due lati. Nella prova normalizzata delle corde singole il peso ha 80 kg.",
+        "left_pull": "Trazione massima a sinistra",
+        "right_pull": "Trazione massima a destra",
+        "left_brake": "Tempo di arresto a sinistra",
+        "right_brake": "Tempo di arresto a destra",
+        "left_speed": "Velocità quando la corda si tende, a sinistra",
+        "right_speed": "Velocità quando la corda si tende, a destra",
+        "test_tile": "La stessa corda nella prova normalizzata",
+        "test_stretch": "Allungamento nella prova normalizzata",
+        "status": {
+          "falling": "I due pesi sono stati lasciati andare nello stesso istante.",
+          "same": "Le due corde tirano uguale, con {{kn}} kN: a sinistra come a destra toccano circa {{factor}} m di caduta a ogni metro di corda.",
+          "left": "La corda di sinistra tira di più: {{left}} kN contro {{right}} kN. A sinistra toccano {{left_factor}} m di caduta a ogni metro di corda, a destra {{right_factor}} m.",
+          "right": "La corda di destra tira di più: {{right}} kN contro {{left}} kN. A destra toccano {{right_factor}} m di caduta a ogni metro di corda, a sinistra {{left_factor}} m."
+        }
+      },
+      "chart": {
+        "up": "Trazione della corda (kN)",
+        "along": "Tempo da quando la corda è tesa (s)",
+        "left": "sinistra",
+        "right": "destra",
+        "caption": "La trazione di ogni corda finché il peso si ferma nel punto più basso (punto). Con più corda l’arresto dura di più."
+      },
+      "metres": {
+        "row": "{{fall}} m di caduta, ripartiti su {{rope}} m di corda",
+        "caption": "Ogni casella è un metro di corda. Il riempimento mostra quanta caduta gli tocca; una casella piena sarebbe 1 m. Qui sono 0,8 m, a sinistra come a destra."
+      },
+      "ropes": {
+        "up": "Trazione massima (kN)",
+        "along": "Fattore di caduta",
+        "limit": "Norma: al massimo 12 kN",
+        "static": "Statica",
+        "climbing": "Corda da arrampicata",
+        "caption": "Il modello per 80 kg. Punti: la prova della norma con fattore di caduta 1,77. Lì una corda da arrampicata può tirare al massimo con 12 kN; questo limite non vale per le corde statiche."
+      },
+      "sweet": {
+        "trick": "Immagini la corda tagliata in metri. Tutti tirano lo stesso peso e si allungano allo stesso modo, quindi si dividono la caduta. A sinistra 4 m si ripartiscono su 5 pezzi, a destra 16 m su 20. A ogni pezzo toccano 0,8 m e non nota differenze. Perciò entrambe le corde tirano con 6,33 kN, circa otto volte più che con il peso fermo.",
+        "stretch": "Perché funzioni, la corda deve allungarsi: le serve spazio per fermare il peso con dolcezza. Nel modello la corda lunga da arrampicata si allunga di 5,3 m. Una corda statica cederebbe solo di 3,2 m nella stessa caduta e tirerebbe con 9,41 kN, circa una volta e mezza tanto.",
+        "deep": "Uguale è solo la trazione della corda. La caduta lunga è due volte più veloce, 64 invece di 32 km/h, e nessuna corda aiuta chi urta la roccia lungo la via."
+      },
+      "model": {
+        "intro": "Il modello tratta la corda come una molla. Quanto è rigida dipende dalla lunghezza: una corda lunga il doppio cede il doppio a parità di trazione. La forza M invece dipende solo dal tipo di corda. Nel modello la allungherebbe al doppio, corta o lunga che sia. Un kilonewton, kN, è quanto pesano poco più di 100 kg.",
+        "energy": "Nel punto più basso il peso è fermo. A sinistra c’è l’energia che ha perso lungo tutto il percorso, la caduta h e l’allungamento x. A destra, quella che ora sta nella corda tesa.",
+        "peak": "Ne segue la trazione massima. Della caduta e della corda vi resta solo il rapporto f, il fattore di caduta: quanti metri di caduta toccano a ogni metro di corda.",
+        "numbers": "All’inizio f vale 0,8 sui due lati, e le due corde tirano con 6,33 kN. Se anche a destra il peso cade solo di 4 m, ma su 20 m di corda, f scende a 0,2 e la trazione a 3,64 kN.",
+        "root": "La trazione cresce più lentamente del fattore. Dal fattore massimo, 2, a 0,5, un quarto, scende da 9,50 a 5,19 kN, quindi solo a circa la metà. E anche senza caduta libera, con f = 0, la corda tira con il doppio del peso se questo vi si appende di colpo.",
+        "momentum": "A sinistra c’è la quantità di moto con cui il peso cade nella corda, massa per velocità. La corda deve toglierla tutta: con la trazione Z, per quanto supera il peso, sommata lungo il tempo T.",
+        "momentum_numbers": "La caduta lunga porta il doppio della quantità di moto, 1417 invece di 709 kg·m/s. La corda lunga ha il doppio del tempo, 0,44 invece di 0,22 s. Così basta la stessa trazione.",
+        "test": "Le corde da arrampicata si provano con una caduta dura: 80 kg cadono di 4,6 m su 2,6 m di corda, fattore 1,77. La prima volta la corda può tirare al massimo con 12 kN e allungarsi al massimo del 40 %. Nel modello la corda da arrampicata della pagina arriva a 9,0 kN e al 37 %.",
+        "static": "Una corda statica deve allungarsi poco, per esempio per risalirla senza rimbalzi: al massimo il 2,5 % sotto 150 kg. Ne risulta per M almeno 58,8 kN. Nella stessa prova tirerebbe nel modello con 13,6 kN, più di quanto è permesso a una corda da arrampicata.",
+        "slow": "Questo 2,5 % è misurato lentamente. In una caduta una corda è più rigida: una corda da arrampicata che si allunga dell’8 % consentito sotto 80 kg darebbe, tirata lentamente, solo 9,8 kN per M invece di 24 kN. In una caduta la corda statica tira quindi probabilmente ancora più forte di quanto calcolato qui.",
+        "real": "Arrampicando le forze sono per lo più minori che in questa prova: i corpi cedono, l’imbracatura si deforma, la corda scorre nell’assicuratore. Se scorre, conta anche la profondità della caduta. L’attrito nei moschettoni agisce al contrario, perché allora solo una parte della corda si allunga del tutto. Non abbiamo trovato cadute misurate con lo stesso fattore e profondità diverse; che tirino uguale lo dice il modello.",
+        "bungee": "Una corda che si allunga molto di più e rimbalza:",
+        "egg": "Anche un uovo sopravvive se ha spazio per fermarsi:"
+      },
+      "computed": {
+        "system": "Il peso cade liberamente finché la corda è tesa. Poi oscilla come su una molla, e la pagina segue l’oscillazione fino al punto più basso. Tutto si risolve in forma chiusa ed è ricalcolato a ogni impostazione.",
+        "motion": "Di tanto è allungata la corda t secondi dopo essersi tesa. La prima parte viene dal peso, la seconda dalla velocità. Il punto più basso si raggiunge dove x smette di crescere.",
+        "left_out": "Sono tralasciati: il cedimento di corpo, imbracatura e nodo, la corda che scorre, l’attrito nei moschettoni, la massa della corda e l’aria. Una corda vera non si allunga esattamente in proporzione alla trazione, e assorbe la maggior parte del rimbalzo. Perciò il filmato finisce nel punto più basso. Il calcolo spiega il principio e non serve come aiuto per arrampicare."
+      },
+      "symbols": {
+        "F": "trazione massima della corda",
+        "m": "massa del peso",
+        "g": "accelerazione di gravità, 9,80665",
+        "M": "rigidezza del tipo di corda: la forza che la allungherebbe al doppio",
+        "L": "lunghezza della corda non allungata",
+        "h": "caduta finché la corda è tesa",
+        "x": "allungamento della corda",
+        "f": "fattore di caduta: metri di caduta per metro di corda",
+        "v": "velocità quando la corda si tende",
+        "T": "tempo da quando la corda si tende al punto più basso",
+        "Z": "trazione della corda in ogni istante",
+        "t": "tempo da quando la corda è tesa",
+        "xt": "allungamento della corda all’istante t",
+        "omega": "ritmo dell’oscillazione (pulsazione)"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "climbingrope_F": "trazione massima della corda",
+        "climbingrope_m": "massa del peso",
+        "climbingrope_g": "accelerazione di gravità, 9,80665",
+        "climbingrope_M": "rigidezza del tipo di corda: la forza che la allungherebbe al doppio",
+        "climbingrope_L": "lunghezza della corda non allungata",
+        "climbingrope_h": "caduta finché la corda è tesa",
+        "climbingrope_x": "allungamento della corda"
+      },
+      "cases": {
+        "climbingrope": {
+          "generic": {
+            "title": "Una caduta comune: 3,2 m di allungamento",
+            "setting": "80 kg cadono di 2 m su 30 m di corda, rigidezza 24 kN, sui due lati.",
+            "reads": "Diapositive di un corso del MIT (2006), con la corda come semplice molla: allungamento 3,2 m.",
+            "why": "Verifica allungamento e rigidezza con un esempio altrui. Lì g è arrotondata a 10 m/s²; la pagina dà 3,19 m."
+          },
+          "same": {
+            "title": "Dieci volte più caduta e più corda: stessa trazione",
+            "setting": "A sinistra 0,61 m di caduta su 1,22 m di corda (2 e 4 piedi), a destra 6,1 m su 12,2 m (20 e 40 piedi).",
+            "reads": "Beverly e Attaway: la trazione massima di una corda da arrampicata dipende dal rapporto fra lunghezza di corda e altezza di caduta. 2 piedi su 4 e 20 piedi su 40 hanno lo stesso fattore.",
+            "why": "Verifica la risposta alla domanda della pagina: la trazione a destra divisa per quella a sinistra. È un’affermazione della fonte, non una misura."
+          },
+          "zero": {
+            "title": "Nessuna caduta, eppure il doppio del peso",
+            "setting": "Caduta di 0 m sui due lati, 5 m e 20 m di corda, 80 kg.",
+            "reads": "Wikipedia: anche con h = 0 la trazione massima è 2mg, perché il peso carica la corda di colpo.",
+            "why": "Verifica l’estremo inferiore del cursore: la trazione a sinistra divisa per il peso."
+          },
+          "quarter": {
+            "title": "Un quarto del fattore di caduta: circa metà trazione",
+            "setting": "10 m di caduta sui due lati, a sinistra su 5 m di corda (fattore 2), a destra su 20 m (fattore 0,5).",
+            "reads": "Coley e Kirkpatrick: per dimezzare la forza, il fattore di caduta dovrebbe scendere a un quarto.",
+            "why": "Verifica come la trazione cresce con il fattore. La regola pratica trascura il peso, che entrambe le corde reggono comunque; perciò la pagina dà 0,55 invece di 0,5."
+          },
+          "static": {
+            "title": "La corda statica nella prova delle corde da arrampicata: 13,6 kN",
+            "setting": "80 kg, a sinistra 4,6 m di caduta su 2,6 m di corda, a destra 46 m su 26 m, rigidezza 58,8 kN.",
+            "reads": "UIAA 110: al massimo il 2,5 % di allungamento a 150 kg. Wikipedia: la caduta di prova e l’energia nel punto più basso.",
+            "why": "Verifica che una corda che si allunga poco tira più dei 12 kN validi per le corde da arrampicata.",
+            "step": "Dal 2,5 % a 150 kg segue M = 58,8 kN. Con questo si cerca, dimezzando sessanta volte, il punto più basso in cui l’energia persa dal peso è uguale a quella della corda. L’allungamento in quel punto, per M diviso L, dà 13,6 kN."
+          },
+          "braking": {
+            "title": "Quattro volte più corda: 0,44 s per fermarsi",
+            "setting": "Le due cadute dell’inizio; si verifica il tempo a destra, 16 m di caduta su 20 m di corda.",
+            "reads": "MIT: la corda come semplice molla di rigidezza M/L. Wikipedia: la trazione è la costante della molla per l’allungamento.",
+            "why": "Verifica la formula del moto, seguita anche dal filmato. A sinistra sono 0,22 s, la metà.",
+            "step": "Forza uguale massa per accelerazione, con il peso verso il basso e la trazione M/L · x verso l’alto. Si procede a passi di un centomillesimo di secondo finché la velocità è zero: dopo 0,442 s."
+          }
+        }
+      }
+    }
+  }
+}

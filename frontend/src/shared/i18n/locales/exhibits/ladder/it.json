@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "ladder": {
+      "at": {
+        "ladder": "Una scala di 5 m è appoggiata a una parete liscia. Vuota, sta ben ferma. Qualcuno sale, fino a metà non succede nulla, e poco più su il piede scivola via.",
+        "you": "Qui è Lei a far salire qualcuno. Decide quanto è ripida la scala, quanta presa ha il pavimento e quanto pesa la persona."
+      },
+      "view_scene": "Una scala alla parete vista di lato, qualcuno sale; alcune linee segnano la metà e il punto in cui scivola, una barra sotto il piede l’attrito necessario",
+      "view_chart": "Il coefficiente d’attrito necessario dal piede alla cima, per questa scala e per una messa a 1 su 4",
+      "view_trick": "Il coefficiente d’attrito necessario per la scala vuota, con 15 kg e con 75 kg: le tre linee si incontrano a metà",
+      "scene": {
+        "middle": "metà",
+        "slips": "qui scivola",
+        "gauge": "serve {{need}}, c’è {{floor}}",
+        "angle": "angolo {{deg}}°",
+        "steep": "1 su {{n}}"
+      },
+      "chart": {
+        "this": "questa scala, {{deg}}°",
+        "rule": "la stessa scala messa a 1 su 4",
+        "floor": "l’attrito che dà il pavimento",
+        "foot": "piede",
+        "middle": "metà",
+        "top": "cima",
+        "place": "dove sta la persona",
+        "caption": "Quanto attrito serve al piede, a seconda di dove sta la persona. Dove la linea supera quello che dà il pavimento, la scala scivola."
+      },
+      "trick": {
+        "need": "coefficiente d’attrito necessario",
+        "empty": "vuota",
+        "foot": "piede",
+        "middle": "metà",
+        "top": "cima",
+        "caption": "La stessa scala a 65°, vuota e con due persone di peso diverso. Sotto la metà le serve meno attrito che da vuota, sopra di più."
+      },
+      "play": {
+        "title": "Faccia salire qualcuno",
+        "hint": "Avvii e guardi la barra sotto il piede. Poi metta la scala più ripida: la persona arriva in cima?",
+        "caption": "Scala e persona sono disegnate in proporzione. La barra mostra l’attrito necessario, la cornice quello che c’è. Quando la scala scivola è calcolato; come arriva a terra è solo disegnato.",
+        "flat": "Poco ripida, 60°",
+        "rule": "1 su 4",
+        "enough": "Abbastanza ripida",
+        "place": "Altezza sulla scala",
+        "place_hint": "0 % è il piede, 100 % la cima.",
+        "angle": "Angolo con il pavimento",
+        "angle_hint": "1 su 4 sono circa 76°.",
+        "friction": "Coefficiente d’attrito del pavimento",
+        "friction_hint": "L’attrito massimo diviso per il peso sul piede. 0,3 è un valore ipotizzato; un manuale dà 0,5 per legno su legno.",
+        "climber": "Persona",
+        "climber_hint": "Con 0 kg la scala è vuota.",
+        "ladder": "Scala",
+        "wall": "Coefficiente d’attrito della parete",
+        "wall_hint": "0 è una parete perfettamente liscia.",
+        "need": "Coefficiente necessario",
+        "need_note": "con la persona dove si trova",
+        "empty": "Scala vuota",
+        "empty_note": "coefficiente d’attrito necessario",
+        "limit": "Tiene fino a",
+        "limit_note": "{{m}} m lungo la scala",
+        "top": "Fino in cima da",
+        "top_note": "così ripida tiene anche in cima",
+        "push": "Spinta sulla parete",
+        "push_note": "uguale all’attrito al piede",
+        "push_rough": "almeno così tanto perché stia in piedi",
+        "status": {
+          "empty_holds": "La scala vuota sta in piedi: le serve {{need}}, il pavimento dà {{floor}}.",
+          "empty_slips": "Scivola anche vuota: le serve {{need}}, il pavimento dà solo {{floor}}.",
+          "at_once": "Troppo poco ripida per questo pavimento: scivola appena qualcuno sta anche solo al piede.",
+          "slipped": "Scivolata via: sopra il {{limit}} % della lunghezza al piede serve più dello {{floor}} che dà il pavimento.",
+          "only_with": "Tiene solo perché qualcuno sta in basso. Vuota le servirebbe {{empty}}, il pavimento dà {{floor}}. Al {{limit}} % scivola.",
+          "top": "In cima. Tiene: serve {{need}}, c’è {{floor}}.",
+          "lower": "Tiene, e meglio che da vuota: le serve {{need}} invece di {{empty}}.",
+          "upper": "Tiene ancora: serve {{need}}, c’è {{floor}}. Al {{limit}} % scivola.",
+          "upper_safe": "Tiene fino in cima. Qui le serve {{need}} e c’è {{floor}}."
+        }
+      },
+      "sweet": {
+        "trick": "Chi sta sulla scala fa due cose: preme il piede più forte sul pavimento e preme la scala contro la parete, che respinge altrettanto e cerca di spostare il piede. La prima è uguale su ogni piolo. La seconda cresce con l’altezza. Esattamente a metà si compensano: lì alla scala serve tanto attrito quanto da vuota, chiunque ci stia sopra.",
+        "once": "Perciò una scala che in basso sembra salda non dice nulla su come si comporta in alto. Ed essere più leggeri aiuta poco: a 65° e con un coefficiente di 0,3 chi pesa 40 kg arriva al 70 % della lunghezza, chi pesa 110 kg al 66 %. Una volta scivolata, la scala si abbassa e le serve ancora più attrito. In questo modello non si ferma più da sola.",
+        "rule": "Quanto ripida deve stare, allora? Tanto che il pavimento basti anche con qualcuno proprio in cima. Con un coefficiente di 0,3 sono qui 71,9°. L’ente britannico per la sicurezza sul lavoro HSE indica la regola di 1 su 4: una parte di distanza dalla parete, quattro parti di altezza. Nel modello con la parete liscia significa: chiunque salga, alla scala non serve mai più di un quarto, cioè 0,25."
+      },
+      "model": {
+        "intro": "Il modello prende una scala diritta e uniforme contro una parete perfettamente liscia: la parete spinge solo in orizzontale. La persona è un peso in un punto della scala.",
+        "forces": "Il pavimento porta tutto il peso. L’attrito al piede deve reggere la spinta della parete.",
+        "turning": "Attorno al piede si equilibrano due momenti: la parete raddrizza la scala, i pesi la premono verso il basso. La lunghezza L e l’accelerazione di gravità g alla fine si semplificano.",
+        "need": "Il coefficiente d’attrito necessario: il punto in cui sta in media tutto il peso sulla scala, diviso per la pendenza. Vuota, s = ½. Quando la persona sale, s si sposta in alto.",
+        "furthest": "Fin qui arriva la persona se il pavimento offre il coefficiente μ. A 65° e con 0,3 è il 67 % della lunghezza, 3,36 m. Se risulta più di 1, la scala tiene fino in cima.",
+        "top": "Così ripida deve stare per tenere anche in cima, qui almeno 71,9°.",
+        "measured": "In misure con persone che salivano, al piede serviva in media dal 73 al 77 % di attrito in più con la scala a 65° invece che a 75°. Il modello dice 74 %.",
+        "to_overhang": "Anche una pila tiene esattamente finché si raggiunge un limite:",
+        "to_tablecloth": "Che cos’altro l’attrito non riesce a fare:"
+      },
+      "computed": {
+        "smooth": "Con la parete liscia ci sono tre equazioni per tre forze sconosciute. Tutto in questa pagina ne segue senza passi di tempo.",
+        "rough": "Se anche la parete fa attrito, porta una parte del peso. Allora le incognite sono quattro e la ripartizione non è fissata. La scala può stare in piedi finché esiste una ripartizione che entrambi gli attriti permettono. L’ultima è quella in cui la parete dà già tutto quello che può.",
+        "helps": "Qui la parete non aiuta molto: con un coefficiente di 0,5 alla parete la persona arriva, a 65°, al 73 % della lunghezza invece che al 67 %.",
+        "left_out": "Non nel modello: gli scossoni della salita, un corpo che si sporge all’indietro o di lato, una scala che si flette, un terreno irregolare, il ribaltamento all’indietro se è troppo ripida. L’attrito reale varia con il bagnato e lo sporco. La pagina spiega un equilibrio e non sostituisce le istruzioni di una scala."
+      },
+      "symbols": {
+        "N": "spinta del pavimento sul piede",
+        "R": "attrito al piede",
+        "P": "spinta della parete",
+        "m": "massa della persona",
+        "M": "massa della scala",
+        "g": "accelerazione di gravità",
+        "L": "lunghezza della scala",
+        "alpha": "angolo tra scala e pavimento",
+        "x": "posto della persona come parte della lunghezza, 0 al piede, 1 in cima",
+        "need": "coefficiente d’attrito necessario al piede",
+        "s": "posto di tutto il peso come parte della lunghezza",
+        "tan": "pendenza: altezza diviso distanza dalla parete",
+        "xmax": "posto più alto in cui la scala tiene ancora",
+        "mu": "coefficiente d’attrito che offre il pavimento",
+        "muw": "coefficiente d’attrito alla parete"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ladder": {
+          "friction": {
+            "title": "Scala da manuale: coefficiente 0,377",
+            "setting": "Una scala vuota di 400 N a 53° contro una parete liscia.",
+            "reads": "Il coefficiente d’attrito che serve al piede.",
+            "why": "Verifica l’equilibrio su un esempio svolto di un manuale."
+          },
+          "push": {
+            "title": "Scala da manuale: 150,7 N alla parete",
+            "setting": "La stessa scala di 400 N a 53°.",
+            "reads": "La spinta della scala sulla parete.",
+            "why": "Verifica la forza stessa, non solo il rapporto."
+          },
+          "wall": {
+            "title": "Parete ruvida: basta 0,15 al pavimento",
+            "setting": "Una scala vuota a 70°, coefficiente alla parete 1,19.",
+            "reads": "Il coefficiente che serve ancora al piede.",
+            "why": "Verifica la formula con attrito alla parete. La fonte procede al contrario, da 0,15 al pavimento al valore della parete, e arrotonda strada facendo."
+          },
+          "flatter": {
+            "title": "Meno ripida: 75 % di attrito in più",
+            "setting": "La scala a 65°, confrontata con 75°.",
+            "reads": "Di quanto aumenta il coefficiente necessario.",
+            "why": "Confronta il modello con misure su persone che salivano, che hanno dato dal 73 al 77 %."
+          },
+          "halfway": {
+            "title": "Sul punto di scivolare: fino a metà",
+            "setting": "Una scala a 60° che da vuota sta appena in piedi. La persona è poco sotto la metà.",
+            "reads": "Il posto più alto in cui la scala tiene ancora, come parte della lunghezza.",
+            "why": "Verifica l’idea centrale della pagina. Nella dimostrazione della fonte qualcuno sale su una scala così quasi fino a metà.",
+            "step": "Vuota, il peso sta a s = ½, e questa scala non regge di più. Con la persona, s = ½ solo a x = ½, per qualsiasi massa."
+          },
+          "four": {
+            "title": "1 su 4, persona in cima: 0,229",
+            "setting": "La scala sale di quattro parti e si scosta di una; 75 kg stanno in cima.",
+            "reads": "Il coefficiente d’attrito necessario.",
+            "why": "Verifica che nel modello alla regola di 1 su 4 basta meno di un quarto.",
+            "step": "Con tan α = 4 resta un quarto di (75 + 7,5)/90."
+          }
+        }
+      },
+      "symbols": {
+        "ladder_alpha": "angolo con il pavimento",
+        "ladder_need": "coefficiente d’attrito necessario al piede",
+        "ladder_push": "spinta sulla parete",
+        "ladder_weight": "peso della scala",
+        "ladder_wall": "coefficiente d’attrito alla parete",
+        "ladder_x": "posto della persona come parte della lunghezza",
+        "ladder_m": "massa della persona",
+        "ladder_M": "massa della scala"
+      }
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "experiments": {
+    "foehn": {
+      "at": {
+        "mountain": "Una montaña en sección y, delante, aire en reposo: 15 °C en el suelo, −3 °C a 3000 m. El viento empuja aire por encima de la cresta, y al otro lado baja al valle.",
+        "two": "Hay dos caminos para cruzar. O el aire sube desde el fondo del valle y descarga su lluvia. O el aire de abajo se queda delante de la montaña y solo cruza aire de lo alto, sin una gota de lluvia.",
+        "look": "Haga pasar los dos y lea el termómetro detrás de la montaña. ¿Revela qué camino ha seguido el aire?"
+      },
+      "view_scene": "Una montaña en sección: el aire pasa desde la altura elegida por encima de la cresta al valle de detrás, con su temperatura.",
+      "view_chart": "Cuánto más cálido llega el aire detrás de la montaña, según la altura de la que viene.",
+      "view_trick": "Temperatura según la altura: aire del valle y aire de lo alto en su camino sobre la montaña.",
+      "scene": {
+        "wind": "Viento →",
+        "stays": "se queda",
+        "before": "ante la montaña",
+        "crest": "Cresta",
+        "behind": "tras la montaña"
+      },
+      "chart": {
+        "drawn": "por descender",
+        "rain": "por la lluvia",
+        "axis": "Altura de la que viene el aire",
+        "caption": "Cuántos kelvin más cálido que delante de la montaña llega el aire: el primer color por descender, el segundo por la lluvia. La línea está en su altura."
+      },
+      "trick": {
+        "from_valley": "del valle: {{t}} °C",
+        "from_aloft": "de lo alto: {{t}} °C",
+        "standing": "aire en reposo",
+        "axis": "Temperatura (°C)",
+        "caption": "Temperatura según la altura, con el aire que usted ha ajustado. A trazos, el aire en reposo delante de la montaña. Segundo color: aire del fondo del valle, que sube y vuelve a bajar. Primer color: aire de la altura de la cresta, que solo baja."
+      },
+      "play": {
+        "title": "Aire sobre la montaña",
+        "hint": "Elija de qué altura viene el aire y hágalo pasar sobre la montaña. Lo que queda por debajo se queda delante.",
+        "from_valley": "Del valle",
+        "from_aloft": "De lo alto",
+        "caption": "La montaña en sección. Sombreado, el aire que se queda delante de la montaña; a trazos, el camino del aire que cruza, con su nube y su lluvia. Las alturas están a escala, el ancho no.",
+        "source": "Altura de la que viene el aire",
+        "source_hint": "La marca: 1800 m. En el curso calculado de un föhn sin lluvia en el valle suizo del Rin, la mayor parte del aire venía de más arriba (Miltenberger y otros, 2016).",
+        "humidity": "Humedad ante la montaña",
+        "humidity_hint": "La humedad relativa del aire en reposo; la página la supone igual a cualquier altura.",
+        "lapse": "Enfriamiento con la altura",
+        "lapse_hint": "Cuánto más frío es el aire en reposo por cada kilómetro de altura. La marca: 6 K, como entre 15 °C en el suelo y −3 °C a 3 km.",
+        "temp": "Temperatura ante la montaña",
+        "crest": "Altura de la cresta",
+        "crest_hint": "Sobre los dos valles, que aquí están al nivel del mar.",
+        "lee_tile": "Tras la montaña",
+        "warmer_tile": "Más cálido que antes",
+        "drawn_tile": "de ello, por descender",
+        "rain_k_tile": "de ello, por la lluvia",
+        "rain_tile": "Lluvia caída",
+        "lee_humidity_tile": "Humedad después",
+        "crest_tile": "En la cresta",
+        "base_tile": "Base de la nube",
+        "no_cloud": "sin nube",
+        "status": {
+          "ready": "El aire está listo a {{z}} m, a {{t}} °C. Hágalo pasar sobre la montaña.",
+          "coming": "El aire se acerca a la montaña a {{z}} m, a {{t}} °C.",
+          "rising": "A {{z}} m: {{t}} °C. El aire sube, se expande y se enfría.",
+          "cloud": "A {{z}} m: {{t}} °C, en la nube. Llueve, y el aire se enfría más despacio.",
+          "sinking": "A {{z}} m: {{t}} °C. El aire baja, se comprime y se calienta.",
+          "rained": "En el valle tras la montaña: {{t}} °C, {{warmer}} K más que delante. Es el calor de la lluvia.",
+          "drawn": "En el valle tras la montaña: {{t}} °C, {{warmer}} K más que delante, sin nada de lluvia. Bastó con que el aire viniera de arriba.",
+          "both": "En el valle tras la montaña: {{t}} °C, {{warmer}} K más que delante: {{drawn}} K por descender de lo alto, {{rain}} K por la lluvia.",
+          "same": "En el valle tras la montaña: {{t}} °C, igual que delante. El aire venía de abajo y no ha perdido nada."
+        }
+      },
+      "model": {
+        "intro": "El modelo sigue una porción de aire que no intercambia calor con su entorno. Al bajar queda bajo mayor presión, se comprime y se calienta, 9,8 K por kilómetro. Al subir se enfría igual de rápido, mientras no se forme una nube.",
+        "drawn": "El aire en reposo delante de la montaña también es más cálido abajo que arriba, pero menos: aquí 6 K por kilómetro. El aire que baja de lo alto al valle gana, pues, la diferencia en cada kilómetro. Por eso es más cálido que el aire que se quedó abajo.",
+        "drawn_numbers": "Son 3,8 K por kilómetro. Desde 3000 m y −3 °C, el aire llega a 26,3 °C, 11,3 K más que los 15 °C de delante de la montaña. En la investigación se llama el tipo austríaco del föhn.",
+        "rain_intro": "Si el aire viene de más abajo, primero sube. Lleva consigo su vapor de agua, y cuando está lo bastante frío se forma una nube.",
+        "base": "El aire frío admite menos vapor que el cálido. La nube empieza donde el aire solo admite ya el vapor que ha traído (fórmula de August, Roche y Magnus).",
+        "moist": "En la nube, el vapor se convierte en agua y cede su calor al aire. Por eso este se enfría más despacio que sin nube.",
+        "sum": "El agua cae como lluvia y el aire baja seco. Al bajar se calienta más deprisa de lo que se enfrió en la nube, y esa diferencia le queda. Junto con el descenso desde lo alto, es todo el calentamiento del modelo.",
+        "rain_numbers": "Desde el fondo del valle, con un 80 % de humedad, la nube empieza a 429 m. En ella el aire se enfría en promedio solo 5,6 K por kilómetro; en la cresta está a −3,6 °C y de cada kilogramo han caído 4,3 g de agua. Llega al valle a 25,7 °C, 10,7 K más que delante. Es el tipo suizo del föhn.",
+        "dry": "Abajo, el aire solo lleva el vapor que le quedó en la cresta, pero con el calor podría llevar mucho más. Por eso el föhn es seco.",
+        "dry_numbers": "En el modelo, el aire del valle acaba con un 21 % de humedad, el de 3000 m con un 17 %. MeteoSuiza da para el föhn típico entre el 30 y el 40 % por lo general, y para el föhn sin lluvia entre el 10 y el 20 %.",
+        "found": "¿Qué camino cuenta más en la naturaleza? Casi siempre actúan los dos. Steinacker atribuye al descenso el calentamiento principal en los Alpes. En un föhn de noviembre de 2016, calculado después para seis valles alpinos, el descenso fue lo más importante para el 57 % de las porciones de aire, y para el 35 % lo fue el calor de las nubes (Jansing y Sprenger). Depende del tiempo que haga.",
+        "earth": "Donde la naturaleza es más que el modelo: sobre la montaña el aire también se mezcla con aire más cálido de encima; en 3 de 15 casos en la península Antártica esa fue la mayor parte (Elvidge y Renfrew). Cuánto aire se queda delante de la montaña depende del viento y de la estratificación; aquí lo ajusta usted. Y por qué el aire cálido y ligero llega siquiera a bajar al valle y desaloja de allí el aire frío, el modelo no lo responde: fue durante mucho tiempo una cuestión principal de la investigación del föhn.",
+        "link_mountain": "Por qué se enfría el aire que sube y cómo nace la nube lo muestra con más detalle:",
+        "link_front": "El aire también puede elevarse y dejar lluvia sin montaña:"
+      },
+      "computed": {
+        "system": "La temperatura del aire según la altura sigue una ecuación diferencial de primer orden. Sin nube, su solución es una recta; en la nube, el enfriamiento depende de la temperatura y de la presión.",
+        "equation": "Al subir (↑) el aire se enfría de manera uniforme hasta la nube y más despacio por encima; al bajar (↓) se calienta de manera uniforme todo el camino.",
+        "solved": "La página halla la base de la nube con 50 bisecciones y el camino por la nube con el método clásico de Runge-Kutta, en pasos de 25 m como máximo. Con pasos diez veces más finos, la temperatura en la cresta cambia menos de una millonésima de kelvin. La presión es la de la atmósfera estándar.",
+        "left_out": "Se omiten: la mezcla con otro aire, el sol, la nieve y el hielo, la lluvia que pasa la cresta y se evapora, y el propio viento. Se supone que el aire que baja está tan cálido como su entorno; calculado con más exactitud, llegaría de 3000 m 0,7 K más cálido."
+      },
+      "sweet": {
+        "trick": "El föhn es cálido porque baja. El aire que desciende se calienta casi 10 K por kilómetro, y lo hace en los dos caminos. Lo único que importa es que arriba no estuviera demasiado frío. O bien ya venía de lo alto, o bien la lluvia le dejó calor mientras subía.",
+        "numbers": "Con el aire del comienzo, el termómetro apenas revela el camino: 25,7 °C desde el valle, 26,3 °C desde lo alto y, entre ambos, nunca menos de 24,7 °C. Y es que el aire en reposo se enfría con la altura casi tan despacio como el aire que sube por la nube. La diferencia la muestra la lluvia delante de la montaña. Ponga un 40 % de humedad y los caminos se separan: 19,1 °C desde el valle, 26,3 °C como antes desde lo alto."
+      },
+      "symbols": {
+        "TB": "temperatura del aire en el lugar de donde viene",
+        "T0": "temperatura en el valle ante la montaña",
+        "gamma": "enfriamiento del aire en reposo con la altura",
+        "zB": "altura de la que viene el aire",
+        "dTd": "calentamiento por descender de lo alto",
+        "Gd": "enfriamiento del aire que sube y calentamiento del que baja, sin nube",
+        "g": "aceleración de la gravedad",
+        "cpd": "capacidad calorífica del aire seco",
+        "es": "presión de vapor de saturación: la mayor que admite el aire",
+        "theta": "temperatura en grados Celsius",
+        "abc": "constantes de la fórmula: 610,94 Pa, 17,625 y 243,04 °C",
+        "rs": "vapor en el aire saturado, por kilogramo de aire seco",
+        "eps": "cociente de las constantes de gas del aire seco y del vapor, 0,622",
+        "p": "presión del aire a la altura correspondiente",
+        "pB": "presión del aire en el lugar de donde viene",
+        "zW": "altura a la que empieza la nube",
+        "phi": "humedad relativa ante la montaña",
+        "Gw": "enfriamiento del aire que sube por la nube",
+        "Lv": "calor de vaporización del agua, 2501 kJ/kg",
+        "Rsd": "constante de gas del aire seco, 287 J/(kg·K)",
+        "Rsw": "constante de gas del vapor de agua, 461,5 J/(kg·K)",
+        "T": "temperatura del aire",
+        "dT": "cuánto más cálido llega el aire tras la montaña que delante",
+        "dTr": "calentamiento por la lluvia",
+        "zK": "altura de la cresta",
+        "phiL": "humedad relativa en el valle tras la montaña",
+        "eL": "presión de vapor en el valle tras la montaña",
+        "TL": "temperatura en el valle tras la montaña",
+        "rK": "vapor que le queda al aire en la cresta, por kilogramo de aire seco",
+        "p0": "presión del aire en el valle, 101 325 Pa",
+        "z": "altura"
+      }
+    },
+    "checks": {
+      "cases": {
+        "foehn": {
+          "aloft": {
+            "title": "Desde 3 km de altura: 12 K más",
+            "setting": "15 °C en el suelo, −3 °C en la cresta a 3000 m; el aire viene de la altura de la cresta.",
+            "reads": "Steinacker (promet 2006, en el sitio de MeteoSuiza) dibuja el föhn sin lluvia con valores de ejemplo: 15 °C ante la montaña, −3 °C a 3 km, 27 °C detrás. Elvidge y Renfrew nombran el origen a mayor altura como la primera de las causas conocidas.",
+            "why": "Comprueba el descenso por sí solo: la página halla 11,3 K en vez de 12 K. El dibujo cuenta con 10 K redondos por kilómetro, la página con 9,77 K. Se admite un 7 %."
+          },
+          "poisson": {
+            "title": "Lo mismo, calculado por la presión",
+            "setting": "Como arriba: aire de 3000 m a −3 °C.",
+            "reads": "Wikipedia: la temperatura potencial θ = T (P₀/P)^0,286 no cambia en ningún movimiento sin intercambio de calor. La presión sale de la fórmula barométrica de la atmósfera estándar.",
+            "why": "Comprueba el cálculo con 9,77 K fijos por kilómetro frente a otro más riguroso: por la presión salen 12,0 K, en la página 11,3 K. Se admite un 7 %, porque la página supone que el aire que baja está tan cálido como su entorno.",
+            "step": "Ninguna fuente escribe así el cálculo. A 3000 m la presión de la atmósfera estándar es de 701,1 hPa. Llevados a 1013,25 hPa, 270,15 K se convierten según la fórmula en 300,16 K, es decir, 27,0 °C, 12,0 K más que 15 °C."
+          },
+          "kilometre": {
+            "title": "Un kilómetro hacia abajo: 3,8 K ganados",
+            "setting": "Una cresta de 1000 m; el aire viene de su altura, y el aire en reposo está allí 6 K más frío que en el valle.",
+            "reads": "Wikipedia: el aire sin nube se enfría 9,8 °C por kilómetro al subir y se calienta lo mismo al bajar.",
+            "why": "Comprueba la ganancia por kilómetro: 9,8 K menos los 6 K del aire en reposo son 3,8 K; la página halla 3,77 K. La diferencia es el redondeo de la fuente."
+          },
+          "cloud": {
+            "title": "En la nube: unos 6 K por kilómetro",
+            "setting": "Aire del fondo del valle, 15 °C y 80 %, sobre 3000 m.",
+            "reads": "Wikipedia en alemán: en la nube, el aire que sube se enfría solo unos 0,6 °C cada 100 m.",
+            "why": "Comprueba el enfriamiento más lento: entre la base de la nube y la cresta son en la página 5,6 K por kilómetro en promedio. La fuente dice «unos»; se admite una décima parte."
+          },
+          "rain": {
+            "title": "El calor de 4,3 g de lluvia: 10,7 K",
+            "setting": "Aire del fondo del valle, 15 °C y 80 %, sobre 3000 m.",
+            "reads": "Wikipedia en alemán: al aire que baja le falta el agua caída como lluvia, pero conserva el calor que esta cedió al condensarse. Las constantes están en Wikipedia en inglés.",
+            "why": "Comprueba la parte de la lluvia con la energía: a mano salen 10,70 K, en la página 10,68 K. Se admite un 2 %, porque la fórmula de la nube contiene pequeñas aproximaciones.",
+            "step": "Ninguna fuente escribe así el cálculo. Calor, altura y vapor juntos, c_pd·T + g·z + L·r, no cambian durante la subida. En la cresta el aire está saturado; eso fija su temperatura y con ella el vapor que le queda. Faltan 4,29 g por kilogramo, y L·Δr/c_pd son 10,70 K."
+          },
+          "humidity": {
+            "title": "Föhn sin lluvia: 10 a 20 % de humedad",
+            "setting": "Aire de 3000 m con un 80 % de humedad.",
+            "reads": "MeteoSuiza: en el föhn típico la humedad suele estar entre el 30 y el 40 %; en el föhn sin lluvia (anticiclónico) puede bajar al 10–20 %, rara vez aún menos.",
+            "why": "Compara la sequedad con la experiencia: la página halla un 16,6 %. Se admite todo el intervalo de la fuente, un tercio a cada lado del centro. El 80 % en lo alto es una suposición de la página."
+          }
+        }
+      },
+      "symbols": {
+        "foehn_T0": "temperatura en el valle ante la montaña",
+        "foehn_TL": "temperatura en el valle tras la montaña",
+        "foehn_TK": "temperatura en la cresta",
+        "foehn_dT": "cuánto más cálido llega el aire tras la montaña que delante",
+        "foehn_p0": "presión del aire en el valle, 101 325 Pa",
+        "foehn_pK": "presión del aire en la cresta",
+        "foehn_Gd": "enfriamiento del aire que sube y calentamiento del que baja, sin nube",
+        "foehn_gamma": "enfriamiento del aire en reposo con la altura",
+        "foehn_zB": "altura de la que viene el aire",
+        "foehn_Gw": "enfriamiento medio en la nube",
+        "foehn_TW": "temperatura donde empieza la nube",
+        "foehn_zK": "altura de la cresta",
+        "foehn_zW": "altura a la que empieza la nube",
+        "foehn_cpd": "capacidad calorífica del aire seco",
+        "foehn_Lv": "calor de vaporización del agua, 2501 kJ/kg",
+        "foehn_r0": "vapor del aire en el valle, por kilogramo de aire seco",
+        "foehn_rK": "vapor que le queda al aire en la cresta, por kilogramo de aire seco",
+        "foehn_g": "aceleración de la gravedad",
+        "foehn_phiL": "humedad relativa en el valle tras la montaña",
+        "foehn_eL": "presión de vapor en el valle tras la montaña",
+        "foehn_es": "presión de vapor de saturación: la mayor que admite el aire"
+      }
+    }
+  }
+}

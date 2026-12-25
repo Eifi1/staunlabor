@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "thermalbridge": {
+      "at": {
+        "wall": "Le mur d’une maison, coupé : des blocs de béton à l’intérieur, des briques à l’extérieur, de la laine de verre entre les deux. Il fait 20 °C dedans et −5 °C dehors.",
+        "gap": "Une bande traverse tout le mur : le plancher en béton, épais de 20 cm. À cet endroit, la laine manque. On appelle cela un pont thermique. Épaississez la laine ou fermez la brèche. Qu’est-ce qui garde le plus de chaleur dans la maison ?",
+        "computed": "Le mur est calculé, haut d’un étage, avec une bande. Les fenêtres, les angles et l’air qui passe par les fentes n’en font pas partie."
+      },
+      "view_wall": "Coupe du mur avec les températures en couleurs : à gauche la pièce, à droite l’air du dehors, au milieu la bande",
+      "view_help": "Trois barres : la chaleur que perd le mur tel quel, avec 10 cm de laine en plus et avec la brèche fermée",
+      "view_face": "La température de la face intérieure du mur selon la hauteur, avec deux limites pour l’humidité",
+      "view_loss": "La chaleur perdue selon l’épaisseur de la laine, avec et sans plancher en béton",
+      "scene": {
+        "room": "Pièce",
+        "outside": "Dehors",
+        "strip": {
+          "wood": "Bois",
+          "concrete": "Béton",
+          "steel": "Acier"
+        }
+      },
+      "help": {
+        "now": "Le mur tel quel",
+        "thicker": "Avec 10 cm de laine en plus",
+        "closed": "Brèche fermée",
+        "caption": "Chaleur que perd un mètre de mur sur un étage, en watts."
+      },
+      "face": {
+        "mould": "80 % d’humidité :",
+        "dew": "L’eau se dépose :",
+        "axis": "Hauteur au-dessus du milieu de la bande, m",
+        "caption": "La température du mur à l’intérieur. Sous la ligne pointillée du haut, l’air de la pièce a plus de 80 % d’humidité contre le mur ; sous celle du bas, l’eau se dépose. En gris : la bande."
+      },
+      "loss": {
+        "gap": "avec le plancher en béton",
+        "closed": "sans brèche",
+        "watts": "Watts",
+        "axis": "Épaisseur de la laine, cm",
+        "caption": "Perte d’un mètre de mur par −5 °C dehors. Les deux points sont à la même hauteur : 40 cm de laine avec le plancher en béton, 10 cm sans brèche."
+      },
+      "play": {
+        "title": "Laine ou brèche ?",
+        "hint": "Ajoutez de la laine ou fermez la brèche. Observez les trois barres et l’endroit froid à l’intérieur.",
+        "bridge": "Qu’est-ce qui traverse la laine ?",
+        "bridges": {
+          "none": "Rien",
+          "wood": "Bois",
+          "concrete": "Béton",
+          "steel": "Acier"
+        },
+        "more": "+{{cm}} cm de laine",
+        "close": "Fermer la brèche",
+        "caption": "Le rouge est chaud, le bleu est froid ; entre deux lignes blanches, il y a 5 °C. À gauche figure la température la plus froide du mur. Une barre orange sur le mur signale plus de 80 % d’humidité, une bleue que l’eau se dépose.",
+        "wool": "Épaisseur de la laine",
+        "width": "Épaisseur de la bande",
+        "width_hint": "Un plancher en béton fait environ 20 cm, une plaque d’acier 1 cm, un poteau en bois 6 cm.",
+        "outside": "Air dehors",
+        "inside": "Air de la pièce",
+        "humidity": "Humidité de la pièce",
+        "humidity_hint": "Humidité relative au milieu de la pièce.",
+        "heat_tile": "Perte par mètre de mur",
+        "strips_tile": "La somme simple",
+        "face_share_tile": "Surface de la bande",
+        "heat_share_tile": "Perte ajoutée par elle",
+        "u_tile": "Valeur U du mur entier",
+        "psi_tile": "Supplément ψ",
+        "plain_face_tile": "Mur loin de la brèche",
+        "damp_tile": "Humidité au point le plus froid",
+        "status": {
+          "none": "La laine n’a pas de brèche. 10 cm de plus économisent {{wool}} W.",
+          "better": "Ici, la bande retient mieux la chaleur que le mur voisin : sans elle, {{more}} W de plus seraient perdus. 10 cm de laine en plus économisent {{wool}} W.",
+          "closing": "Fermer la brèche économise {{closing}} W ; 10 cm de laine en plus économisent {{wool}} W.",
+          "wool": "10 cm de laine en plus économisent {{wool}} W ; fermer la brèche économise {{closing}} W.",
+          "wet": "Le point le plus froid à l’intérieur est à {{t}} °C : l’eau de l’air de la pièce s’y dépose.",
+          "damp": "Le point le plus froid à l’intérieur est à {{t}} °C : l’air de la pièce y a 80 % d’humidité ou plus.",
+          "dry": "Le point le plus froid à l’intérieur est à {{t}} °C : l’air de la pièce y a moins de 80 % d’humidité."
+        }
+      },
+      "model": {
+        "layers": "Chaque couche retient la chaleur, d’autant plus qu’elle est épaisse et qu’elle conduit mal. C’est sa résistance thermique. Quand les couches se suivent, les résistances s’additionnent. L’air contre les deux surfaces a aussi la sienne.",
+        "sum": "La perte P d’un mur sans brèche. U est la valeur U, l’inverse de toutes les résistances réunies.",
+        "first": "Avec 10 cm de laine, la résistance totale est de 2,89 m²·K/W, dont 2,5 dans la laine. Un mètre de ce mur perd 21,6 W sur un étage de 2,5 m. Sans laine, ce serait 160,9 W. Les 10 premiers centimètres économisent donc 139 W, les 10 suivants 10,0 W, ceux d’après 3,7 W.",
+        "gap": "Si le plancher en béton traverse la laine, la perte passe de 21,6 à 44,9 W. La bande occupe 8 % de la surface, et 52 % de la perte lui sont dus. Fermer la brèche économise 23,2 W ; 10 cm de laine en plus économisent 12,9 W. Cela ne vaut pas pour tous les murs : avec 5 cm de laine ou moins, 10 cm de plus aident davantage que la brèche fermée.",
+        "psi": "Les spécialistes expriment la brèche par un supplément : ψ (psi) est la perte ajoutée par mètre de longueur de la brèche et par degré d’écart. Le plancher en béton a ici un ψ de 0,93 W/(m·K).",
+        "sideways": "Si l’on calcule la bande et le mur séparément pour les additionner, on trouve 37,1 W, c’est trop peu. Car la chaleur coule aussi de côté : du mur voisin vers la bande. On le voit aux lignes de l’image, qui se courbent autour d’elle.",
+        "steel": "C’est avec l’acier que cela se voit le mieux. Une plaque de 1 cm occupe 0,4 % de la surface. D’après la somme simple, elle coûte 1,3 W ; dans le modèle, 16,0 W, soit 43 % de toute la perte. Elle tire la chaleur des pierres des deux côtés. Un poteau en bois de 6 cm, lui, ne coûte que 0,5 W.",
+        "cold": "Là où beaucoup de chaleur s’échappe, le mur est froid à l’intérieur : 11,4 °C devant le plancher en béton, 18,9 °C loin de lui. L’air froid contient moins de vapeur d’eau. À l’endroit froid, le même air de la pièce a donc une humidité relative plus élevée.",
+        "damp": "L’humidité contre le mur. La vapeur contenue dans l’air reste la même ; seule la quantité maximale qu’il peut contenir dépend de la température.",
+        "mould": "L’air d’une pièce à 20 °C et 50 % d’humidité atteint 80 % contre une surface à 12,6 °C ; à 9,3 °C, l’eau se dépose. Le guide sur les moisissures du ministère autrichien dit : à 80 % en surface, de nombreuses espèces de moisissures peuvent pousser si cela dure un certain temps. Cette page ne dit pas si une moisissure pousse sur un mur réel.",
+        "thermal": "Les images thermiques montrent ces endroits du dehors et du dedans. Ce qu’une caméra thermique voit et ce qu’elle ne voit pas :",
+        "thermos": "Comment fermer les trois chemins de la chaleur dans une bouteille :",
+        "igloo": "Comment même la neige isole :"
+      },
+      "computed": {
+        "grid": "Le mur est divisé en petits rectangles, plus fins près de la bande et aux limites des couches. Dans chacun, on cherche la température qui s’établit quand il fait longtemps aussi froid.",
+        "balance": "Il entre alors dans chaque rectangle autant de chaleur qu’il en sort. La somme porte sur les quatre voisins n. Aux deux surfaces, l’air prend la place du voisin.",
+        "solved": "Cela fait plusieurs centaines d’équations, une par rectangle. L’ordinateur les résout en un seul passage par substitution, sans s’approcher peu à peu. Le mur étant le même au-dessus et au-dessous de la bande, une moitié suffit.",
+        "held": "La même méthode est vérifiée sur le deuxième cas d’essai de la norme ISO 10211, un petit profilé d’aluminium dans un isolant : elle retrouve les neuf températures à 0,1 °C près et le flux de chaleur de 9,5 W par mètre à 0,1 W près.",
+        "left_out": "On suppose une bande à chaque étage de 2,5 m et un béton de 2,5 W/(m·K). Ici, la bande s’arrête aux surfaces du mur. En réalité, un plancher continue à l’intérieur, et souvent dehors en balcon. Les angles, les fenêtres, les courants d’air, le soleil et l’eau dans le mur manquent aussi. Qui coupe vraiment un plancher doit encore le porter ; il reste un bout de brèche."
+      },
+      "sweet": {
+        "trick": "Parce que la laine n’aide que là où elle est. En mettre plus réduit la perte à travers la laine. Mais celle-ci est déjà petite, et la brèche reste.",
+        "slab": "Le plancher en béton s’allonge aussi, il est vrai, quand le mur s’épaissit. Mais 10 cm de béton ne retiennent la chaleur qu’aussi bien que 1,6 mm de laine de verre.",
+        "same": "C’est pourquoi ce mur perd 21,6 W avec le plancher en béton et 40 cm de laine, autant qu’avec 10 cm de laine sans brèche.",
+        "thin": "À l’inverse, là où il n’y a presque pas de laine, c’est d’abord la laine qui aide. Et mieux une maison est isolée, plus la part de ses brèches grandit."
+      },
+      "symbols": {
+        "P": "chaleur perdue par le mur",
+        "U": "valeur U du mur sans brèche",
+        "A": "surface du mur, 2,5 m² pour un mètre de longueur",
+        "Ti": "température de la pièce",
+        "Te": "température du dehors",
+        "R": "résistance de l’air contre le mur, à l’intérieur (0,13) et à l’extérieur (0,04)",
+        "d": "épaisseur de la couche k",
+        "psi": "supplément de la brèche",
+        "Pgap": "perte du mur avec la brèche, pour un mètre de longueur",
+        "phis": "humidité relative contre le mur",
+        "phi": "humidité relative de la pièce",
+        "es": "pression de vapeur à laquelle l’air est saturé",
+        "Ts": "température du mur à l’intérieur",
+        "Tn": "température du rectangle et de son voisin n",
+        "G": "facilité avec laquelle la chaleur passe au voisin n, par mètre de profondeur",
+        "b": "largeur du côté commun",
+        "h": "taille du rectangle et du voisin, mesurée de l’un à l’autre",
+        "lambdan": "conductivité dans le rectangle et dans le voisin",
+        "lambda": "conductivité de la couche k : bloc de béton 1,13, laine de verre 0,04, brique 0,77"
+      }
+    },
+    "checks": {
+      "cases": {
+        "thermalbridge": {
+          "cavity": {
+            "title": "La valeur U d’un mur avec 5 cm de laine",
+            "setting": "5 cm de laine de verre, sans brèche.",
+            "reads": "Wikipédia, « Thermal transmittance » : briques, 5 cm de laine de verre et blocs de béton font ensemble 1,64 m²·K/W, donc 0,61 W/(m²·K).",
+            "why": "Vérifie les couches et les deux surfaces. Ce mur est celui de la page."
+          },
+          "mould": {
+            "title": "Où l’air atteint 80 % d’humidité",
+            "setting": "Pièce à 22 °C avec 50 % d’humidité.",
+            "reads": "Guide sur les moisissures du ministère autrichien : contre une surface à 14,5 °C, cet air a 80 %.",
+            "why": "Vérifie la formule de l’humidité contre le mur. C’est la ligne pointillée du haut dans l’image des températures."
+          },
+          "dew": {
+            "title": "Où l’eau se dépose",
+            "setting": "Pièce à 22 °C avec 50 % d’humidité.",
+            "reads": "Le même guide : le point de rosée est à environ 11 °C.",
+            "why": "Vérifie la même formule à 100 %. C’est la ligne pointillée du bas."
+          },
+          "face": {
+            "title": "La température du mur à l’intérieur",
+            "setting": "5 cm de laine de verre, sans brèche, 20 °C et −5 °C.",
+            "reads": "Le guide : Θsi = Θi − U·Rsi·(Θi − Θe). Wikipédia : 1,64 m²·K/W, dont 0,13 à la surface intérieure.",
+            "why": "Vérifie la température que la grille trouve à la surface.",
+            "step": "Sur les 25 degrés, 0,13 part de 1,64 tombe à la surface, soit 1,98 degré. 20 − 1,98 donne 18,0 °C."
+          },
+          "plain": {
+            "title": "La grille sans brèche",
+            "setting": "10 cm de laine de verre, sans brèche, 20 °C et −5 °C.",
+            "reads": "Wikipédia : Φ = A·U·(T₁ − T₂), et les résistances des couches.",
+            "why": "Sans brèche, la grille doit donner la même chose que la somme simple.",
+            "step": "Les résistances font ensemble 2,89 m²·K/W. 2,5 m² fois 25 degrés, divisés par 2,89, donnent 21,6 W."
+          },
+          "strips": {
+            "title": "Une plaque d’acier par la somme simple",
+            "setting": "10 cm de laine de verre, plaque d’acier de 1 cm, 20 °C et −5 °C.",
+            "reads": "Wikipédia, « R-value » : d’abord la valeur U de chaque partie, puis la moyenne selon la surface.",
+            "why": "Vérifie la somme simple à laquelle la page compare sa grille. La perte dans le modèle est plus grande, 37,7 W.",
+            "step": "À travers l’acier : 0,13 + 0,006 + 0,04 = 0,176 m²·K/W ; 0,01 m² divisé par 0,176, fois 25 degrés, donne 1,42 W. À travers le reste : 2,49 m² divisés par 2,89, fois 25 degrés, donnent 21,55 W. Ensemble 23,0 W."
+          }
+        }
+      },
+      "symbols": {
+        "thermalbridge_Ti": "température de la pièce",
+        "thermalbridge_Te": "température du dehors",
+        "thermalbridge_Ri": "résistance de l’air contre le mur à l’intérieur, 0,13",
+        "thermalbridge_Re": "résistance de l’air contre le mur à l’extérieur, 0,04",
+        "thermalbridge_RW": "résistance des trois couches",
+        "thermalbridge_phi": "humidité relative de la pièce",
+        "thermalbridge_es": "pression de vapeur à laquelle l’air est saturé",
+        "thermalbridge_U": "valeur U du mur",
+        "thermalbridge_T80": "température à laquelle l’air a 80 % d’humidité",
+        "thermalbridge_Td": "point de rosée",
+        "thermalbridge_Ts": "température du mur à l’intérieur",
+        "thermalbridge_P": "chaleur perdue par un mètre de mur",
+        "thermalbridge_A": "surface du mur, 2,5",
+        "thermalbridge_UA1": "valeur U et surface de la bande",
+        "thermalbridge_UA2": "valeur U et surface du reste du mur"
+      }
+    }
+  }
+}

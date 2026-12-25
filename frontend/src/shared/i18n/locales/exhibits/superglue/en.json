@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "superglue": {
+      "at": {
+        "cube": "A glass cube with edges of 1 cm hangs under a block of glass, and a load hangs from the cube. If both faces are smooth enough, it holds without any glue. If they are rough, it falls off at once.",
+        "you": "Here you decide how far apart the two faces are on average and what is between them: nothing, water or superglue. What does the glue bring that the faces lack on their own?"
+      },
+      "view_scene": {
+        "hangs": "A glass cube hangs with a load under a block of glass, beside it the gap between the faces magnified",
+        "lies": "The glass cube has fallen to the floor with its load, beside it the gap between the faces magnified"
+      },
+      "view_chart": "The force that 1 cm² holds against the distance between the faces: glass alone, water and superglue",
+      "view_steps": "Two rough faces three times: dry, wet and with hard glue between them",
+      "scene": {
+        "block": "Block of glass",
+        "gap": "Average gap: {{gap}}",
+        "holds": "Holds up to {{force}}",
+        "pulls": "The pull is {{force}}",
+        "reach": "Glass alone: only up to {{gap}}",
+        "reach_never": "Glass alone never holds this"
+      },
+      "fillers": {
+        "none": "Nothing",
+        "water": "Water",
+        "glue": "Superglue"
+      },
+      "chart": {
+        "up": "Force on 1 cm²",
+        "along": "Distance between the faces",
+        "none": "Glass alone",
+        "water": "Water",
+        "glue": "Superglue",
+        "weight": "Weight",
+        "caption": "Both axes go in powers of ten. Thick: what is in the gap now. Dashed: the weight of cube and load. Where a line lies above it, the cube hangs. Below 1 µN the ring stays at the lower edge."
+      },
+      "steps": {
+        "dry": "Dry",
+        "wet": "Wet",
+        "hard": "Hard",
+        "dry_says": "Touches in 3 places",
+        "wet_says": "Slides sideways",
+        "hard_says": "Holds sideways too",
+        "caption": "Two rough faces from the side, the hills greatly exaggerated. Drawn, not computed."
+      },
+      "play": {
+        "title": "Closing the gap",
+        "hint": "First bring the faces so close together, without glue, that the cube hangs. Then set the distance back and fill the gap.",
+        "caption": "On the right the gap, greatly magnified. With an empty gap the colour goes as far as the attraction still carries this load. Once the cube has fallen, the picture shows the gap before that.",
+        "close": "Close to 1 nm",
+        "filler": "In the gap",
+        "gap": "Distance between the faces",
+        "gap_hint": "This is how far apart the faces are on average, because they are rough. 1000 nm are 1 µm, a thousandth of a millimetre.",
+        "load": "Load on the cube",
+        "load_hint": "The cube itself weighs 2.53 g and is added.",
+        "carries": "1 cm² carries",
+        "widest": "Holds this load up to",
+        "bare": "Unfilled only up to",
+        "never": "at no distance",
+        "carries_tiny": "less than 1 µg",
+        "to_the_end": "as far as the slider goes",
+        "status": {
+          "none_holds": "It hangs without glue: at a distance of {{gap}} the glass faces hold up to {{held}}, and the pull is {{weight}}.",
+          "none_falls": "It falls: at a distance of {{gap}} the glass faces hold at most {{held}}, but the pull is {{weight}}.",
+          "water_holds": "It hangs from the water: the film, {{gap}} thick, holds up to {{held}}, and the pull is {{weight}}.",
+          "water_falls": "It falls: the film of water, {{gap}} thick, holds at most {{held}}, but the pull is {{weight}}.",
+          "glue_holds": "It sticks: the hard layer, {{gap}} thick, holds up to {{held}}, and the pull is {{weight}}.",
+          "glue_falls": "It tears off: the hard layer, {{gap}} thick, holds at most {{held}}, but the pull is {{weight}}."
+        }
+      },
+      "model": {
+        "intro": "Atoms attract each other when they come very close, whatever things are made of. This is the van der Waals force. That two glasses in the cupboard still do not stick together is due to their surfaces: greatly magnified, they are full of hills and valleys, and only a few hilltops touch. The model replaces the hills by a single gap D, the same everywhere.",
+        "bare": "This is how much glass alone holds. The distance stands under the fraction to the third power, farther out even to the fourth, because light takes time to cross the gap.",
+        "bare_numbers": "At a distance of 1 nm, 1 cm² holds 339 N in this model, the weight of 35 kg. At 10 nm it is still 0.26 N, at 1 µm only 10 nN, the weight of a millionth of a gram. With 100 g on the cube the gap may be at most 6.6 nm wide.",
+        "water": "Water flows into the valleys too and touches both faces everywhere. Its edge curves inwards, so the pressure in the water is lower than in the air outside, and the air presses the cube on. The model credits it with no more than the whole air pressure.",
+        "water_numbers": "Below 1.4 µm this limit is reached: 10 N on 1 cm², the weight of 1 kg. A thin film can do more. Gauge blocks, very smooth measuring blocks from the workshop, can withstand a pull of 300 N when they are slid together well; a trace of oil or water helps. Sideways, though, a film of water at rest holds nothing: the cube slides.",
+        "to_tension": "Where the hollow edge gets its force is shown by the ring of water:",
+        "glue": "Superglue also flows into every valley at first. Then the moisture on the faces turns it hard. The distance no longer appears in this formula.",
+        "glue_numbers": "One maker states 12 N/mm² as the lower value, measured on grit-blasted steel. With that, 1 cm² carries 122 kg in this model. The layer must not be as thick as one likes: 0.2 mm at most is typical, because the moisture comes from the faces, and thick layers harden more slowly.",
+        "to_gecko": "The gecko gets close enough without any glue:"
+      },
+      "computed": {
+        "closed": "No time runs here. The cube hangs as long as the gap holds at least what cube and load weigh. Only the fall is drawn, not computed.",
+        "widest": "The widest gap at which glass alone still carries the load. The browser finds it by halving the slider's range again and again.",
+        "numbers": "A = 6.6 · 10⁻²⁰ J is a table value for fused silica in vacuum. B = 1.05 · 10⁻²⁸ J·m was measured in 1971 between a lens and a plate of fused silica, at distances of 25 to 350 nm; theory gave only about half as much. How the curve passes from one law to the other in between, with D₀ = 30 nm, is our choice.",
+        "left_out": "Where hills touch, they attract each other too. But they are squeezed as they do and spring back, and that mostly cancels the gain. Also not computed: peeling from an edge, by which glued joints open much earlier, the time the glue takes to harden, and that the glass may break before the glue does. Below a thickness of 0.025 mm the maker no longer vouches for its glue; here the same value goes on."
+      },
+      "sweet": {
+        "trick": "Glue creates closeness. The attraction between atoms reaches only a few nanometres, and rough faces come that close in only a few places. Liquid glue nestles against both faces, right down into the valleys. Now glass sticks to glue and glue to glass.",
+        "hard": "Up to this point water can do it too. It lacks the second step: the glue turns hard. Only then does it hold sideways as well, and in this model the gap could be as wide as one likes up to 0.2 mm.",
+        "smooth": "Without any glue it works only with almost perfect faces. In optics, polished pieces of glass are joined that way; for that they have to match to about 1 nm."
+      },
+      "symbols": {
+        "F": "force the face holds",
+        "A": "Hamaker constant: how strongly two pieces of fused silica attract each other",
+        "D": "distance between the faces",
+        "D0": "distance at which one law passes into the other, 30 nm",
+        "B": "the same for large distances, measured",
+        "S": "face of the cube, 1 cm²",
+        "gamma": "surface tension of water, 0.0728 N/m",
+        "pL": "air pressure",
+        "sigma": "strength of the hard glue, 12 N/mm²",
+        "Dmax": "widest gap that still holds",
+        "m": "mass of cube and load",
+        "g": "acceleration of free fall, 9.81 m/s²"
+      }
+    },
+    "checks": {
+      "cases": {
+        "superglue": {
+          "film": {
+            "title": "A film of water of 0.01 mm",
+            "setting": "Water, distance 10 µm, load 100 g.",
+            "reads": "schoolphysics: two round plates of radius 5 cm with a film of water of 0.01 mm between them take 110 N to separate.",
+            "why": "Checks the force of the water on 1 cm²: 1.46 N against 1.40 N. The source rounds down, multiplied out its figures give 114 N; 5 % is allowed."
+          },
+          "near": {
+            "title": "Glass alone, very close",
+            "setting": "Empty gap, distance 1 nm, load 100 g.",
+            "reads": "The formula for the pressure between two faces, A/(6π·D³), and A = 6.6 · 10⁻²⁰ J for fused silica in vacuum.",
+            "why": "Checks that the curve follows the near law at small distances: 339 N against 350 N. It already bends away a little; 4 % is allowed.",
+            "step": "6.6 · 10⁻²⁰ J divided by 6π · (10⁻⁹ m)³ is 3.50 million Pa. On 1 cm² that makes 350 N."
+          },
+          "far": {
+            "title": "Glass alone, far apart",
+            "setting": "Empty gap, distance 350 nm, load 100 g.",
+            "reads": "Rouweler and Overbeek, 1971: measured on fused silica, B = 1.05 · 10⁻²⁸ J·m, at distances up to 350 nm.",
+            "why": "Checks that the curve follows the measured law at large distances: 0.64 against 0.70 µN. A remnant of the near law stays; 9 % is allowed.",
+            "step": "1.05 · 10⁻²⁸ J·m divided by (350 nm)⁴ is 0.0070 Pa. On 1 cm² that makes 0.70 µN."
+          },
+          "bare": {
+            "title": "The widest gap for 100 g",
+            "setting": "Empty gap, distance 6.58 nm, load 100 g: the cube only just hangs.",
+            "reads": "The formulas and constants for fused silica. Wikipedia: if two bodies match to better than 1 nm, they stick. Persson and others: roughness is the main reason why everyday things do not stick to each other.",
+            "why": "Checks the search for the widest gap by another way of computing.",
+            "step": "102.53 g weigh 1.005 N. Newton’s method solves the equation for D: 6.58 nm."
+          },
+          "glue": {
+            "title": "What 1 cm² of superglue carries",
+            "setting": "Superglue, distance 50 µm, load 119 kg: the cube still hangs.",
+            "reads": "Data sheet of Loctite 401: tensile strength on grit-blasted steel 12 to 25 N/mm², best in thin layers of 0.05 mm.",
+            "why": "Checks the conversion of the strength into kilograms, with the lower value.",
+            "step": "12 N/mm² times 100 mm² is 1200 N. Divided by 9.80665 m/s² that is 122.4 kg."
+          }
+        }
+      },
+      "symbols": {
+        "superglue_F": "force the face holds",
+        "superglue_S": "face of the cube, 1 cm²",
+        "superglue_D": "distance between the faces",
+        "superglue_gamma": "surface tension of water, 0.0728 N/m",
+        "superglue_A": "Hamaker constant: how strongly two pieces of fused silica attract each other",
+        "superglue_B": "the same for large distances, measured",
+        "superglue_D0": "distance at which one law passes into the other, 30 nm",
+        "superglue_m": "mass of cube and load",
+        "superglue_sigma": "strength of the hard glue, 12 N/mm²",
+        "superglue_g": "acceleration of free fall, 9.81 m/s²"
+      }
+    }
+  }
+}

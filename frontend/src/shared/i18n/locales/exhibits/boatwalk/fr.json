@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "boatwalk": {
+      "at": {
+        "jetty": "Une petite barque se trouve la proue tout près du ponton, sans amarre. Vous êtes à l’arrière et marchez vers l’avant pour descendre. Arrivé à la proue, le ponton est plus loin de la barque qu’avant.",
+        "page": "Ici, vous voyez la barque de côté. Vous choisissez la masse de la personne et de la barque, la distance et la vitesse de la marche et la façon dont l’eau freine. Et vous voyez ce que fait la barque après le dernier pas."
+      },
+      "view_scene": "Une barque vue de côté, avec une personne qui marche vers le ponton ; en tirets, l’endroit où elle se trouvait au début ; sous l’eau, le centre de masse commun",
+      "view_place": "La position de la proue au fil du temps : en haut le ponton, en tirets le départ, un point pour l’instant montré",
+      "view_trick": "La position de la proue pendant 70 s pour trois façons dont l’eau freine : dans un cas la barque reste au loin, dans un autre elle s’approche du départ, dans le dernier elle le dépasse jusqu’au ponton",
+      "scene": {
+        "jetty": "ponton",
+        "centre": "centre de masse commun",
+        "behind": "Barque : {{cm}} cm plus loin",
+        "ahead": "Barque : {{cm}} cm plus près du ponton",
+        "start": "Barque : au départ"
+      },
+      "chart": {
+        "axis": "Position de la proue en m, 0 = départ",
+        "none": "sans freinage",
+        "linear": "proportionnel à la vitesse",
+        "towed": "comme une coque remorquée",
+        "caption_place": "La proue au fil du temps, jusqu’à {{minutes}} minutes après la marche ou jusqu’à ce qu’elle touche le ponton. En tirets : le départ.",
+        "caption_trick": "Les trois mêmes pas, 70 kg dans une barque de 80 kg, calculés trois fois. Dans les deux cas avec freinage, la traînée est de 2 N à 0,5 m/s."
+      },
+      "play": {
+        "title": "Marchez vers l’avant",
+        "hint": "Laissez d’abord la personne marcher avec une eau qui ne freine pas. Activez ensuite le freinage et attendez après le dernier pas : que fait la barque ?",
+        "walker": "Masse de la personne",
+        "boat": "Masse de la barque",
+        "way": "Chemin dans la barque",
+        "way_hint": "2,1 m font trois pas de 70 cm.",
+        "pace": "Vitesse dans la barque, moyenne",
+        "drag": "Traînée à 0,5 m/s",
+        "drag_hint": "La force avec laquelle l’eau freine quand la barque avance d’un demi-mètre par seconde. Une maquette de navire remorquée de 4,5 m de long avait environ 2 N.",
+        "water": "L’eau freine",
+        "slip": "Recul de la barque après la marche",
+        "ground": "Chemin de la personne par rapport au sol",
+        "gap": "De la proue au ponton après la marche",
+        "centre": "Centre de masse déplacé après la marche",
+        "push": "Quantité de mouvement vers le ponton après la marche",
+        "last": "Barque {{s}} s après la marche",
+        "farther": "plus loin qu’au départ",
+        "nearer": "plus près du ponton qu’au départ",
+        "caption": "Vue de côté, à l’échelle. En tirets : la barque au départ. Le triangle sous l’eau indique le centre de masse commun de la personne et de la barque.",
+        "waters": {
+          "none": "pas du tout",
+          "linear": "en proportion de la vitesse",
+          "towed": "comme une coque remorquée"
+        },
+        "status": {
+          "slid": "Après {{way}} m dans la barque, celle-ci est {{cm}} cm plus loin du ponton.",
+          "none": "Elle y reste, car rien ne la repousse.",
+          "linear": "Puis l’eau la ramène lentement. Deux minutes plus tard, il manque encore {{rest}} cm, et dans ce modèle elle s’approche du départ autant qu’on veut, sans jamais le dépasser.",
+          "linear_there": "Puis l’eau la ramène. Deux minutes plus tard, elle est de nouveau au départ, au centimètre près.",
+          "coming": "Puis l’eau la ramène lentement. Deux minutes plus tard, il lui manque encore {{rest}} cm pour atteindre le départ.",
+          "touched": "Puis elle revient : {{back}} s après la marche, elle est de nouveau au départ, et au bout de {{seconds}} s elle touche le ponton.",
+          "past": "Puis elle revient : {{back}} s après la marche, elle est de nouveau au départ, et au bout de deux minutes elle est {{rest}} cm plus près du ponton qu’avant."
+        }
+      },
+      "sweet": {
+        "answer": "Pourquoi la barque s’éloigne-t-elle ? Qui marche vers l’avant pousse des pieds vers l’arrière. Sur la terre ferme, on pousse la Terre, trop lourde pour qu’on s’en aperçoive. Dans la barque, on pousse la barque. Ici, elle ne pèse guère plus que la personne et prend donc près de la moitié du chemin : pour trois pas, 2,1 m en tout, elle recule de 98 cm, et la personne ne s’approche du ponton que de 1,12 m. Sans freinage, traîner ou se hâter n’y change rien.",
+        "water": "Si l’eau freine, les choses deviennent étranges. Pendant que la barque s’éloigne, l’eau s’y oppose et pousse ainsi les deux un peu vers le ponton. Au dernier pas, la barque n’est donc pas immobile : elle glisse en sens inverse. Si la traînée croît en proportion de la vitesse, elle revient dans ce modèle exactement au départ. La force du freinage ne change que la durée du retour.",
+        "past": "Une vraie coque est freinée autrement : deux fois plus vite, c’est presque quatre fois plus de traînée. Pendant que la barque s’éloigne vite, l’eau lui donne une bonne poussée ; pendant qu’elle revient lentement, l’eau ne la freine presque plus. Dans ce modèle, la barque dépasse donc le départ : au bout de 40 s elle y est de nouveau, au bout de 63 s elle est au ponton.",
+        "open": "Mieux vaut ne pas y compter. La traînée n’a été mesurée que sur une maquette de navire, et seulement à partir de 0,56 m/s ; ici, la barque revient à 2,4 cm/s au plus. Et sur un lac, le vent et les vagues poussent aussi."
+      },
+      "model": {
+        "intro": "Au début, la personne et la barque sont immobiles. Tant que rien ne pousse de l’extérieur, leur centre de masse commun reste où il est. Si la personne marche vers l’avant, la barque doit donc reculer.",
+        "shift": "La position de la barque après la marche, sans eau qui freine. La fraction est la part de la personne dans la masse totale. Avec une barque de 500 kg, ce ne serait que 26 cm au lieu de 98.",
+        "rope_link": "Que les forces entre deux corps ne déplacent pas leur centre de masse commun, c’est ce que montre aussi",
+        "push": "La quantité de mouvement de la barque et de la personne ensemble. Seule la traînée de l’eau la change, car elle seule vient de l’extérieur. Pendant que la barque s’éloigne du ponton, V est négative et l’eau pousse vers le ponton. Après trois pas, cela fait 3,6 à 3,8 kg m/s, selon la loi de traînée.",
+        "linear": "Si l’eau freine en proportion de la vitesse, à chaque mètre de chemin correspond la même quantité de mouvement. La somme de la quantité de mouvement et de b fois la position reste nulle. Quand tout est immobile à la fin, la quantité de mouvement est nulle, et la position aussi : la barque est revenue au départ.",
+        "stool": "Chang et Jeon appellent cela l’auto-rétablissement par amortissement et le démontrent en 2013 pour toute une classe de machines. Leur exemple est un tabouret tournant dont le palier freine. Qui, assis dessus, lance une roue puis l’arrête, tourne ensuite en sens inverse d’autant de tours. Dans des expériences, le tabouret a même dépassé le départ."
+      },
+      "computed": {
+        "steps": "La quantité de mouvement et la position de la barque sont calculées pas à pas avec la méthode de Runge et Kutta, jusqu’à deux minutes après la marche ou jusqu’à ce que la proue touche le ponton.",
+        "law": "La traînée de l’eau, toujours opposée au mouvement de la barque. Avec n = 1, elle croît en proportion de la vitesse, avec n = 1,9 comme sur une coque remorquée.",
+        "tank": "Le nombre 1,9 vient d’une série de mesures dans un bassin de traction : une maquette de navire de 4,46 m de long a demandé 2,5 N à 0,555 m/s et 12,3 N à 1,277 m/s. Ramené à 0,5 m/s, cela donne les 2 N du départ. En dessous, le modèle prolonge simplement la même loi.",
+        "assumed": "Sont supposés les 4 m de longueur de la barque, le demi-mètre jusqu’au ponton et les pas de 70 cm. La personne part en douceur et s’arrête en douceur ; la vitesse est une moyenne.",
+        "left_out": "Sont laissés de côté l’eau qu’une barque entraîne en démarrant, les vagues, le vent, le courant et les amarres, le balancement, l’à-coup de chaque pas et le débarquement lui-même."
+      },
+      "symbols": {
+        "X": "position de la barque, positive vers le ponton, nulle au départ",
+        "m": "masse de la personne",
+        "M": "masse de la barque",
+        "L": "chemin de la personne dans la barque",
+        "P": "quantité de mouvement de la barque et de la personne",
+        "V": "vitesse de la barque par rapport au sol",
+        "u": "vitesse de la personne dans la barque",
+        "F": "traînée de l’eau",
+        "t": "temps",
+        "b": "traînée par vitesse",
+        "F0": "traînée à 0,5 m/s",
+        "n": "exposant : 1 ou 1,9"
+      }
+    },
+    "checks": {
+      "cases": {
+        "boatwalk": {
+          "canoe": {
+            "title": "Canoë, 55 kg contre 65 kg : 1,15 m",
+            "setting": "Personne 55 kg, barque 65 kg, 2,5 m de chemin, l’eau ne freine pas.",
+            "reads": "De combien le canoë glisse sous la personne qui marche.",
+            "why": "Un exercice corrigé : si la page le retrouve, la part de la personne est juste."
+          },
+          "twice": {
+            "title": "Barque deux fois plus lourde : deux fois moins loin",
+            "setting": "Personne 70 kg, barque 140 kg, l’eau ne freine pas.",
+            "reads": "Combien de fois plus loin que la barque la personne avance par rapport au sol.",
+            "why": "Sans force extérieure, les deux se partagent le chemin en raison inverse de leurs masses."
+          },
+          "centre": {
+            "title": "Le centre de masse commun ne bouge pas",
+            "setting": "Le départ : l’eau ne freine pas.",
+            "reads": "De combien le centre de masse commun se déplace pendant la marche.",
+            "why": "C’est la loi dont tout le reste découle. Le calcul ne la connaît pas : il ne fait qu’additionner des forces."
+          },
+          "closed": {
+            "title": "Avec freinage : 94,2 cm à la fin de la marche",
+            "setting": "Le départ, l’eau freinant en proportion de la vitesse.",
+            "reads": "De combien la barque s’est éloignée au dernier pas.",
+            "why": "Confronte le calcul par petits pas à une formule.",
+            "step": "De dP/dt = −b V découle (m + M) dX/dt + b X = −m u. Avec u = ū (1 − cos ωt), cela se résout à la main. Avec τ = 150 kg / (4 kg/s) = 37,5 s et T = 3 s, on trouve 0,942 m."
+          },
+          "back": {
+            "title": "Exactement de retour au départ",
+            "setting": "Traînée de 20 N à 0,5 m/s, en proportion de la vitesse.",
+            "reads": "Où se trouve la barque deux minutes après la marche.",
+            "why": "Chang et Jeon démontrent qu’elle revient toujours là où elle a commencé. Avec une telle traînée, deux minutes suffisent."
+          },
+          "towed": {
+            "title": "2,3 fois plus vite, 4,9 fois plus de traînée",
+            "setting": "Le départ, l’eau freinant comme sur une coque remorquée.",
+            "reads": "Le rapport des traînées à 1,277 et à 0,555 m/s.",
+            "why": "Deux lignes du tableau d’un bassin de traction. La loi de la page retrouve ce rapport à environ 1 % près."
+          }
+        }
+      },
+      "symbols": {
+        "boatwalk_X": "position de la barque, positive vers le ponton, nulle au départ",
+        "boatwalk_L": "chemin de la personne dans la barque",
+        "boatwalk_m": "masse de la personne",
+        "boatwalk_M": "masse de la barque",
+        "boatwalk_u": "vitesse moyenne de la personne dans la barque",
+        "boatwalk_tau": "temps au bout duquel la barque, si personne ne marche, tombe à environ un tiers de sa vitesse",
+        "boatwalk_T": "durée de la marche",
+        "boatwalk_omega": "pulsation du départ et de l’arrêt en douceur",
+        "boatwalk_b": "traînée par vitesse",
+        "boatwalk_F": "traînée de l’eau",
+        "boatwalk_V": "deux vitesses de la barque"
+      }
+    }
+  }
+}

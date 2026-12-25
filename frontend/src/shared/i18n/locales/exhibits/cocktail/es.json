@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "cocktail": {
+      "at": {
+        "party": "Mucha gente habla y, aun así, puede usted seguir a una sola persona. Si se tapa un oído, cuesta más. El segundo oído, pues, no oye simplemente lo mismo otra vez.",
+        "you": "Aquí hay una voz y una multitud alrededor de alguien que escucha. La voz es un solo tono puro; la multitud, un ruido uniforme. Usted elige dónde están, lo fuerte que es el tono y si escucha un oído o los dos."
+      },
+      "view_party": "Una cabeza vista desde arriba con una voz y una multitud ruidosa alrededor; al lado, lo que oye un oído y lo que queda al comparar los dos",
+      "view_around": "La ganancia del segundo oído para cada dirección del ruido",
+      "view_pitch": "La ganancia del segundo oído para cada altura del tono, con las mediciones de Hirsh",
+      "scene": {
+        "voice": "voz",
+        "noise": "multitud",
+        "one": "Lo que oye un oído",
+        "both": "Los dos oídos comparados",
+        "plugged": "Oído izquierdo tapado",
+        "tone": "en el centro suena el tono"
+      },
+      "chart": {
+        "gain": "ganancia del segundo oído, dB",
+        "needs": "a trazos: lo que necesita el tono",
+        "measured": "círculos: medido, tono invertido en un oído",
+        "around": "dirección del ruido (0° = delante)",
+        "pitch": "altura del tono, Hz",
+        "around_caption": "Si el ruido está en la dirección de la voz, o en su lugar simétrico, con delante y detrás cambiados, la ganancia es nula. Donde la curva pasa por encima de la línea a trazos, los dos oídos oyen el tono.",
+        "pitch_caption": "La curva es lo máximo que da el modelo sin eco. Los círculos son las medias de los tres oyentes de Hirsh con auriculares. El punto lleno es su ajuste."
+      },
+      "play": {
+        "title": "Siga la voz",
+        "hint": "Deje que el ruido dé vueltas alrededor de la cabeza. ¿Dónde sale el tono del ruido y dónde desaparece? Después tape el oído izquierdo.",
+        "caption": "A la derecha, el ruido está dibujado con la fuerza con que aún molesta, según la ganancia del modelo. Las oscilaciones mismas son un ejemplo.",
+        "ears": "Quién escucha",
+        "ears_one": "Un oído",
+        "ears_both": "Los dos oídos",
+        "kind": "Dónde",
+        "kind_room": "En la sala",
+        "kind_flipped": "Auriculares, tono invertido",
+        "noise": "Dirección de la multitud",
+        "noise_hint": "0° es delante, 90° a la derecha, 180° detrás. Al moverla, el paseo se detiene.",
+        "voice": "Dirección de la voz",
+        "voice_hint": "Quien se vuelve hacia la voz la tiene a 0°.",
+        "level": "Intensidad del tono",
+        "level_hint": "0 dB: un solo oído apenas oye el tono en este ruido. Por debajo lo pierde.",
+        "pitch": "Altura del tono",
+        "pitch_hint": "Cuanto más agudo es el tono, peor hacen coincidir los oídos sus oscilaciones.",
+        "alike": "Ruido igual en ambos oídos",
+        "alike_hint": "100 % sin eco. En una sala con eco, cada oído recibe un ruido propio.",
+        "gain_tile": "Ganancia del segundo oído",
+        "weaker_tile": "Como si el ruido fuera más débil",
+        "most_tile": "Máximo a esta altura",
+        "apart_tile": "Desfase entre voz y ruido",
+        "voice_tile": "Voz: retardo entre los oídos",
+        "noise_tile": "Ruido: retardo entre los oídos",
+        "phones_note": "solo en la sala",
+        "sound_hint": "Solo con auriculares, y empiece con volumen bajo. Ruido con dos tonos breves, una y otra vez, según su ajuste. Que oiga el tono depende también de usted y de los auriculares.",
+        "status": {
+          "loud": "El tono es bastante fuerte: ya lo oye un solo oído, {{l}} dB por encima de su límite.",
+          "one_lost": "Un solo oído pierde el tono: es {{l}} dB demasiado débil para él.",
+          "both_heard": "Los dos oídos juntos oyen el tono, {{s}} dB por encima de su límite. Un solo oído lo perdería.",
+          "both_lost": "El segundo oído aporta {{g}} dB, pero aún faltan {{s}} dB. El tono sigue oculto.",
+          "no_gain": "El segundo oído no aporta nada aquí. El tono sigue oculto, faltan {{s}} dB."
+        }
+      },
+      "sweet": {
+        "two": "El ruido llega a los dos oídos con un retardo; la voz, con otro. Si el cerebro desplaza el sonido de un oído hasta que el ruido coincide en ambos, puede restar uno del otro. El ruido desaparece. La voz no coincide después del desplazamiento, así que algo de ella queda.",
+        "minus": "Los dos oídos después del desplazamiento: el ruido n es igual en ambos, la voz s llega a uno un poco más tarde. Al restar uno del otro, n desaparece.",
+        "where": "Eso solo funciona si la voz y el ruido tienen retardos distintos. Si ambos están delante, la voz también desaparece. Lo mismo ocurre si el ruido está justo detrás: también entonces ambos retardos son nulos. Con la voz delante y el ruido a 60°, un tono de 500 Hz puede ser en este modelo 9,6 dB más débil que para un oído. Es como si el ruido tuviera solo una novena parte de su potencia.",
+        "voice": "Así pues, se sigue una voz entre muchas aprovechando que viene de otro lugar. Eso no es todo. La cabeza protege un oído de parte del ruido, y también ayudan la altura de la voz, el sentido de las palabras y la atención. La página calcula solo la comparación."
+      },
+      "model": {
+        "intro": "La teoría se llama igualación y cancelación; Nathaniel Durlach la propuso en 1963. Dice qué resulta, no en qué lugar del cerebro ocurre. Eso no se sabe.",
+        "phase": "Lo que cuenta es cuánto están desplazadas entre sí, de un oído al otro, las oscilaciones de la voz y del ruido. Lo mejor es media oscilación, 180°. Las oscilaciones enteras no cuentan.",
+        "gain": "Cuántos decibelios más débil puede ser el tono con dos oídos que con uno. Arriba está lo que queda de la voz, abajo lo que queda del ruido. Un resultado negativo cuenta como cero: aquí un segundo oído nunca perjudica.",
+        "why_k": "Si los oídos pudieran hacerse coincidir con exactitud, k sería 1 y un ruido sin eco desaparecería del todo. Pero no son tan exactos.",
+        "errors": "La teoría da a cada oído dos errores al azar: 0,25 de la intensidad y 105 millonésimas de segundo. Para tonos agudos eso es una gran parte de una oscilación. Por eso k crece deprisa y la ganancia se pierde.",
+        "measured": "Ira Hirsh midió el efecto en 1948 con tres oyentes con auriculares. El ruido era igual en ambos oídos y el tono estaba invertido en uno. Eso aportó 13,6 dB a 200 Hz, 10,8 dB a 500 Hz y 7,6 dB a 1000 Hz. El modelo da 14,1, 10,7 y 6,1 dB. A 100 Hz se equivoca mucho: 14,9 dB en vez de 5,5. En tonos agudos aún se midieron unos 2,5 dB, donde el modelo no da casi nada.",
+        "speech": "El habla se compone de muchas alturas, y las agudas ganan poco. Para el habla, la comparación de los oídos aporta hasta unos 4 dB. En un estudio con 45 oyentes, dos voces molestas, llevadas de delante a 30° a cada lado, podían ser de media 5,6 dB más fuertes; ahí está incluido todo lo que ayuda.",
+        "to_locate": "Cómo los dos oídos sacan una dirección del mismo retardo:",
+        "to_masking": "Por qué un sonido fuerte oculta uno débil:",
+        "to_silence": "Restar sonido de sonido también se puede en el aire:"
+      },
+      "computed": {
+        "steps": "Los retardos son los de un tono constante alrededor de una esfera rígida del tamaño de una cabeza, con un oído a cada lado. De ellos se sigue el desfase y, con las fórmulas de arriba, la ganancia. Nada se calcula por pasos de tiempo.",
+        "level": "La intensidad se cuenta desde el tono que un oído apenas oye. Para el sonido son 15,8 dB por encima del nivel del ruido en un hercio, como en la medición de Hirsh a 500 Hz. La página usa ese valor para cualquier altura.",
+        "drawn": "En el dibujo, el tono a 0 dB es tan fuerte como el ruido cercano a su altura. Es una regla aproximada de lo que un oído aún puede separar.",
+        "left_out": "Se dejan fuera la sombra de la cabeza y las diferencias de intensidad entre los oídos, el habla real, la atención y lo distintas que son las personas. El eco solo hace aquí que el ruido se parezca menos en ambos oídos. No emborrona la voz."
+      },
+      "symbols": {
+        "L": "sonido en un oído, desplazado hasta coincidir",
+        "R": "sonido en el otro oído",
+        "n": "oscilación del ruido",
+        "s": "oscilación de la voz",
+        "t": "tiempo",
+        "delta": "lo que queda del retardo de la voz tras el desplazamiento",
+        "phase": "desfase entre voz y ruido",
+        "f": "altura del tono",
+        "ts": "retardo de la voz entre los oídos",
+        "tn": "retardo del ruido entre los oídos",
+        "G": "ganancia del segundo oído",
+        "k": "lo inexacta que es la coincidencia de los oídos; 1 es exacta",
+        "rho": "lo igual que es el ruido en ambos oídos, de 0 a 1",
+        "sa": "error al azar de la intensidad, 0,25",
+        "st": "error al azar del tiempo, 105 µs"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cocktail_G": "ganancia del segundo oído",
+        "cocktail_k": "lo inexacta que es la coincidencia de los oídos",
+        "cocktail_f": "altura del tono",
+        "cocktail_phase": "desfase entre voz y ruido",
+        "cocktail_rho": "lo igual que es el ruido en ambos oídos, de 0 a 1",
+        "cocktail_P": "potencia que queda; la raya indica la media sobre todos los errores",
+        "cocktail_alpha": "desfase entre las dos oscilaciones",
+        "cocktail_delta": "error al azar del tiempo entre los oídos: 105 µs en cada uno"
+      },
+      "cases": {
+        "cocktail": {
+          "low": {
+            "title": "Tono invertido a 200 Hz: 13,6 dB",
+            "setting": "Auriculares, el ruido igual en ambos oídos, el tono invertido en uno, 200 Hz.",
+            "reads": "La ganancia del segundo oído; comparada con los oyentes de Hirsh, 74,0 menos 60,4 dB.",
+            "why": "Comprueba la teoría con personas. Las ganancias de los tres oyentes estaban entre 11,8 y 14,8 dB, por eso se admite un 10 %."
+          },
+          "middle": {
+            "title": "Tono invertido a 500 Hz: 10,8 dB",
+            "setting": "Como antes, con 500 Hz.",
+            "reads": "La ganancia; comparada con los oyentes de Hirsh, 74,9 menos 64,1 dB.",
+            "why": "Comprueba la altura con la que empieza la página. Los oyentes estaban entre 10,2 y 11,2 dB; se admite de nuevo un 10 %."
+          },
+          "higher": {
+            "title": "Tono invertido a 1000 Hz: 7,6 dB",
+            "setting": "Como antes, con 1000 Hz.",
+            "reads": "La ganancia; comparada con los oyentes de Hirsh, 74,2 menos 66,6 dB.",
+            "why": "Comprueba lo deprisa que baja la ganancia. El modelo da 6,1 dB, una quinta parte de menos; los oyentes estaban entre 6,0 y 9,0 dB. Por eso se admite un 20 %."
+          },
+          "behind": {
+            "title": "Voz delante, ruido detrás: sin ganancia",
+            "setting": "Voz a 0°, ruido a 180°, 500 Hz, sin eco.",
+            "reads": "La ganancia cuando ambos tienen el mismo retardo.",
+            "why": "Comprueba que no cuenta la dirección sino el retardo: dos lugares opuestos pueden taparse uno a otro."
+          },
+          "echo": {
+            "title": "Ruido sin nada en común: 2,7 dB",
+            "setting": "Auriculares, tono invertido, 500 Hz, cada oído con su propio ruido.",
+            "reads": "La ganancia cuando no se puede restar nada del ruido.",
+            "why": "Comprueba el otro extremo del control del eco, con la fórmula y las constantes de dos fuentes."
+          },
+          "errors": {
+            "title": "Promediado sobre los errores: 9,6 dB",
+            "setting": "El comienzo de la página: voz delante, ruido a 60°, 500 Hz.",
+            "reads": "La potencia que queda de voz y ruido, promediada sobre 4000 pasos del error al azar.",
+            "why": "Comprueba que k es de verdad lo que resulta de dos oídos inexactos.",
+            "step": "Dos oscilaciones de tamaño 1, desplazadas α, dejan 2 − 2 cos α al restarlas. Si cada tamaño varía al azar en 0,25, el 2 se convierte en 2 · (1 + 0,25²). Si cada tiempo varía en 105 µs, el coseno se promedia sobre el error δ. Voz entre ruido da la ganancia."
+          }
+        }
+      }
+    }
+  }
+}

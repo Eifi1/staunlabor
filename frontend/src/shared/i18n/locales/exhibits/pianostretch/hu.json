@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "pianostretch": {
+      "at": {
+        "octave": "Két azonos nevű billentyű, egy oktávnyira egymástól: a felső húrnak pontosan kétszer olyan gyorsan kellene rezegnie, mint az alsónak. Ha pontosan így állítjuk be, az oktáv a zongorán nyugtalanul szól. Lebeg, vagyis a hang felváltva erősödik és halkul.",
+        "tune": "Hangolja a felső húrt egyszer számok szerint, egyszer pedig mintha hallás után tenné, és kapcsolja be a hangot. Mi lesz nyugodtabb, és mi nem?"
+      },
+      "view_octave": "Két húr öt részhangpárja: balra a távolságuk, jobbra a lebegésük két másodperce",
+      "view_keyboard": "Három görbe a billentyűzet mentén: hangolás után mennyivel van az egyes A hangok helye a számok szerinti fölött vagy alatt",
+      "view_partials": "Mennyivel vannak az A0 és az A4 húr első tíz részhangja az egész többszörösök fölött",
+      "play": {
+        "title": "Hangoljon egy oktávot",
+        "hint": "Válassza ki, mi szerint hangolunk, vagy húzza szét az oktávot saját kezűleg. Figyelje a sávokat.",
+        "tune": "Hangolás",
+        "untune": "Vissza a 2 : 1-hez",
+        "strings": "Húrok",
+        "strings_grand": "zongora",
+        "strings_upright": "pianínó",
+        "strings_ideal": "merevség nélkül",
+        "rule": "Az oktáv hangolása",
+        "rule_numbers": "számok szerint, 2 : 1",
+        "rule_first": "a 2:1 pár nyugodt",
+        "rule_second": "a 4:2 pár nyugodt",
+        "rule_tuner": "mintha hallás után",
+        "key": "Alsó billentyű",
+        "key_hint": "Balról számolva. Az A4 a 49. billentyű, 440 Hz; a felső húr a tizenkét hellyel jobbra lévő billentyűé. A hangnevek nemzetköziek: a B itt a magyar H.",
+        "stretch": "Az oktáv tágabb 2 : 1-nél ennyivel",
+        "stretch_hint": "Centben (ct), a félhang századrészeiben. Az alsó húr a számok szerinti helyén marad; a felsőt hangoljuk magasabbra.",
+        "sound_hint": "Mindkét húr kitartott hangként, a részhangok fölfelé egyre halkabbak: az n-edik az első n-ed része, ez feltevés. Figyelje az erősödést és a halkulást.",
+        "upper": "A felső húr alaphangja",
+        "double": "Az alsó kétszerese",
+        "second_partial": "Az alsó húr második részhangja",
+        "tuner_width": "Tágabb, mintha hallás után",
+        "caption": "Minden sor két részhang, amelyek majdnem találkoznak: a 4:2 az alsó húr negyedik és a felső második részhangja. Balra a távolságuk, sötét az alsóé, színes a felsőé. Jobbra két másodperc: ahol a sáv elkeskenyedik, ott a pár halk. Színes sáv: nyugodt, 20 másodperc alatt egynél kevesebb lebegés. Szürke sáv: másodpercenként több mint 20. Halvány sor: 20 000 Hz fölött, nem hallható.",
+        "keyboard_caption": "Hány centtel van minden A a számok szerinti helye fölött vagy alatt, ha A4-ből indulva oktávonként hangolunk. Szürke: a fent beállított oktáv.",
+        "status": {
+          "all": "Minden hallható pár nyugodt: ez az oktáv teljesen csendesen áll.",
+          "some": "Nyugodt: {{quiet}}. A leggyorsabban a {{fast}} lebeg, másodpercenként {{quickly}} alkalommal.",
+          "none": "Egyik pár sem nyugodt. A leglassabban a {{slow}} lebeg, másodpercenként {{slowly}} alkalommal, a leggyorsabban a {{fast}}, {{quickly}} alkalommal."
+        }
+      },
+      "legend": {
+        "tuner": "mintha hallás után, a modellben",
+        "second": "mindig a 4:2 pár nyugodt",
+        "first": "mindig a 2:1 pár nyugodt"
+      },
+      "sweet": {
+        "answer": "Mert a zongora húrjai merevek. Az acélhuzal ellenáll a hajlításnak, és ettől főleg a magas részhangok rezegnek gyorsabban. Ezért kissé az alaphang kétszerese, háromszorosa, négyszerese fölött vannak. A modellben az A4 második részhangja 880,9 Hz a 880 helyett. A pontosan 880 Hz-es A5 ezzel másodpercenként 0,9-szer lebeg. Ez a pár csak akkor nyugszik meg, ha az A5-öt magasabbra hangoljuk.",
+        "caption": "Hány centtel vannak a zongora két húrjának első tíz részhangja az egész többszörösök fölött, a modellben. Egy félhang 100 cent.",
+        "compromise": "Az oktáv ettől még nem lesz egészen nyugodt. Minden pár a maga tágasságát kívánja: A4-nél az első 1,8 centet, a második 3,6-ot, az ötödik 15-öt. Aki hallás után hangol, ezért kompromisszumot keres. Ebben a modellben ez A4-nél az első két pár között van, a mélyben magasabb pároknál.",
+        "sum": "És a tágítások összeadódnak, mert minden oktávot az előzőhöz hangolnak. A modell zongoráján a legmélyebb A végül 13 centtel túl mélyen, a legmagasabb 25 centtel túl magasan van, a pianínón 31 és 28 centtel. Valódi hangszereken mindkét irányban nagyjából 30 centig szokásos. A vonal neve Railsback-görbe, a fizikatanár után, aki az 1930-as években elsőként mérte meg."
+      },
+      "model": {
+        "intro": "A modell csak két húrt és azok részhangjait ismeri. Azt kérdezi, mely részhangok találkoznak majdnem, és azok milyen gyakran lebegnek.",
+        "partials": "Egy merev húr n-edik részhangja. B = 0 esetén pontos többszörösök volnának. Mivel n négyzeten szerepel, a magas részhangok tolódnak el leginkább: az A4 tizedik részhangja 59 centtel magasabb, több mint egy fél félhanggal.",
+        "stiffness": "Honnan jön B: a vastag, rövid, laza huzal merev. A képlet csupasz huzalra érvényes. A basszushúroknak nehéznek kell lenniük, ezért rézzel tekerik körül őket, ahelyett hogy csak a huzalt vastagítanák. Az oldal nem ezzel a képlettel számol, hanem mérésekből veszi B-t.",
+        "beats": "Az alsó húr 2ρ-edik részhangja a felső ρ-adik részhangja mellett van: a második az első, a negyedik a második mellett. Ahány hertzre vannak egymástól, másodpercenként annyiszor lebeg a pár.",
+        "width": "Ennyi centtel kell az oktávnak 2 : 1-nél tágabbnak lennie, hogy ez a pár nyugodt legyen. 1200 cent egy oktáv. Minden magasabb pár többet kíván, így soha nem hallgat el mind egyszerre, amíg a húrok merevek.",
+        "bass": "Az első pár egymaga a magas hangokat magyarázza, a mélyeket nem: vele a zongora legmagasabb A-ja 24 centtel volna túl magas, a legmélyebb viszont csak 1,3 centtel túl mély. A mély hangokban sok részhang erős, és hangoláskor a magasabb párok is számítanak.",
+        "ear": "A hallás is hozzájárul. Egy kísérletben (Jaatinen és Pätynen, 2022) szakemberek olyan mesterséges zongorahangokat hangoltak, amelyeknek részhangjai pontos többszörösök voltak. Ha a hangok együtt szóltak, az oktávok alig lettek tágabbak. Ha egymás után szóltak, mégis tágabbak lettek 2 : 1-nél. Erről a modell semmit sem tud.",
+        "links": "Hogyan keletkeznek a lebegések, és miért nem tiszták a zongora kvintjei sem:"
+      },
+      "computed": {
+        "intro": "Itt semmi sem zajlik időben, minden szám azonnal következik egy képletből. A húrok és a hallás görbéi egy doktori értekezésből valók (François Rigaud, 2013), amely egyes zongorahangok felvételeihez illesztette őket.",
+        "strings": "B a billentyűzet mentén; m a billentyű száma plusz 20, vagyis A4-nél 69. Az egyik rész a magas, a másik a mély hangok felé nő. A zongoránál s_B = −0,1239 és y_B = −6,486, a pianínónál −0,0864 és −6,336.",
+        "tuner": "Melyik párra figyel az ember hangoláskor: a mélyben egy magasra, legfelül az elsőre; a köztes értékek kompromisszumot jelentenek. κ, m₀ és α a zongoránál 3,470, 58,03 és 15,93, a pianínónál 3,715, 56,59 és 25,15. Ez simított görbe; az egyes oktávok jól láthatóan szóródnak körülötte.",
+        "sum": "Ennyivel van egy billentyű a számok szerinti helye fölött: egy oktávval feljebb az oktáv tágításával több. A4-nél kezdjük, és lefelé ugyanígy számolunk.",
+        "pianos": "A zongora egyike annak a háromnak, amelyet az értekezés jól hangoltnak tekintett, a saját görbéjével. A pianínó el volt hangolódva; ehhez az értekezés a három zongora átlagos görbéjét veszi, és azzal javasol hangolást. Merevség nélküli húr nincs; olyan húrokkal a számoknak volna igazuk.",
+        "left_out": "Kimaradt, hogy a húrok a húrlábat is mozgatják, hogy a legtöbb billentyűhöz több húr tartozik, hogy milyen erős az egyes részhang, és hogyan hal el. Hangoláskor az oktávon kívül más hangközökre is figyelnek. Ezért minden valódi hangolás kicsit más."
+      },
+      "symbols": {
+        "fn": "az n-edik részhang frekvenciája",
+        "n": "a részhang sorszáma",
+        "F0": "ugyanennek a húrnak az alaphangja merevség nélkül",
+        "B": "a húr merevségi száma",
+        "E": "a huzal rugalmassági modulusa",
+        "diameter": "a huzal átmérője",
+        "T": "a húr feszítőereje",
+        "L": "rezgő hossz",
+        "b": "a pár lebegései másodpercenként",
+        "f2r": "az alsó húr 2ρ-edik részhangja",
+        "fr": "a felső húr ρ-adik részhangja",
+        "rho": "a pár sorszáma, 1 = 2:1, 2 = 4:2",
+        "s": "a 2 : 1 fölötti tágítás, amelynél a pár nyugodt",
+        "Blow": "az alsó húr merevségi száma",
+        "Bup": "a felső húr merevségi száma",
+        "m": "a billentyű száma plusz 20",
+        "bassline": "a mély hangok egyenesének meredeksége és kezdete",
+        "trebleline": "a magas hangok egyenesének meredeksége és kezdete",
+        "kappa": "mennyivel magasabb a pár a legmélyebb hangoknál",
+        "m0": "az átmenet közepe",
+        "alpha": "az átmenet szélessége",
+        "erf": "hibafüggvény, sima átmenet −1-ből 1-be",
+        "d": "eltérés a számok szerinti helytől",
+        "stuner": "ennek az oktávnak a 2 : 1 fölötti tágítása"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "pianostretch_B": "az alsó húr merevségi száma",
+        "pianostretch_B2": "a felső húr merevségi száma",
+        "pianostretch_s": "a 2 : 1 fölötti tágítás, amelynél a pár nyugodt",
+        "pianostretch_b": "a pár lebegései másodpercenként",
+        "pianostretch_d": "eltérés a számok szerinti helytől",
+        "pianostretch_f1": "az A4 frekvenciája"
+      },
+      "cases": {
+        "pianostretch": {
+          "textbook": {
+            "title": "A tankönyvi példa: 1,3 cent",
+            "setting": "Zongora, 45. billentyű (F4), a 2:1 pár nyugodt.",
+            "reads": "Ennyivel lesz tágabb az oktáv, ha a felső húr az alsó második részhangjával találkozik.",
+            "why": "Az első pár tágítását ellenőrzi. A modellben a húr B értéke 0,00049 a forrás kerek 0,0005-je helyett, és a forrás az eredményt is kerekíti."
+          },
+          "fork": {
+            "title": "220 és 442 Hz: két lebegés",
+            "setting": "Merevség nélküli húrok, 37. billentyű (A3), az oktáv 7,85 centtel tágabb.",
+            "reads": "Az alsó húr második részhangja 440 Hz, a felső húr 442.",
+            "why": "A lebegéseket a legegyszerűbb esetben, merevség nélkül ellenőrzi."
+          },
+          "bass": {
+            "title": "A legmélyebb A: nagyjából 30 centtel túl mély",
+            "setting": "Pianínó, mintha hallás után, A4-től A0-ig hangolva.",
+            "reads": "Négy oktáv, mindegyik kicsit túl tág, összeadódik.",
+            "why": "A teljes láncot ellenőrzi lefelé, a görbe bal végét. A forrás kerek, jellemző értéket ad; a modell 30,7 centet mond, a zongoránál csak 13-at."
+          },
+          "numbers": {
+            "title": "A4 és A5 számok szerint: 0,94 lebegés",
+            "setting": "Zongora, 49. billentyű (A4), számok szerint.",
+            "reads": "Ennyivel van az A4 második részhangja 880 Hz, az A5 frekvenciája fölött.",
+            "why": "Azt ellenőrzi, hogy a pontosan megkettőzött oktáv merev húrokon lebeg.",
+            "step": "A forrás szerint fₙ = n·F₀·√(1 + B·n²). A második részhang osztva az elsővel tehát 2·√((1 + 4B)/(1 + B)). A magas húrok görbéjéből vett B = 0,00071 értékkel és 440 Hz-es első részhanggal 0,94 Hz marad 880 fölött."
+          },
+          "four_two": {
+            "title": "A 4:2 pár nyugodt: 3,6 cent",
+            "setting": "Zongora, 49. billentyű (A4), a 4:2 pár nyugodt.",
+            "reads": "Ennyivel kell tágabbnak lennie az oktávnak, hogy az alsó negyedik részhang a felső másodikkal találkozzon.",
+            "why": "Azt ellenőrzi, hogy a második pár nagyjából kétszer annyit kíván, mint az első a maga 1,8 centjével.",
+            "step": "A forrás 4.2 egyenlete ρ = 2 esetén a merevség nélküli alaphangok arányát adja. Az egyes húrok valódi első részhangja √(1 + B)-szer magasabb; így lesz belőle az első részhangok aránya, centben kifejezve."
+          }
+        }
+      }
+    }
+  }
+}

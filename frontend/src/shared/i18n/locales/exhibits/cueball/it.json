@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "cueball": {
+      "at": {
+        "table": "Su un tavolo da biliardo ci sono due bilie dello stesso peso. La stecca manda la bianca dritta contro l’altra, ma la colpisce sotto il centro. Va avanti, urta l’altra, resta quasi ferma un istante e torna indietro. I giocatori lo chiamano colpo di ritorno.",
+        "page": "Qui decide Lei quanto in basso e quanto veloce si colpisce e quanto è lontana l’altra bilia. L’urto è sempre pieno; che cosa succede con gli urti laterali lo mostra «Coriolis al tavolo da biliardo»."
+      },
+      "view_scene": "Sopra, la bilia bianca ingrandita con la velocità e l’effetto come frecce; sotto, il tavolo di lato con le due bilie",
+      "view_chart": "Velocità ed effetto della bilia bianca nel tempo",
+      "view_trick": "Tre istanti: la bilia arriva con effetto all’indietro, cede la velocità nell’urto e il panno la spinge indietro",
+      "play": {
+        "title": "Faccia il Suo tiro",
+        "hint": "Scelga dove colpisce la stecca e tiri. Poi provi lo stesso colpo basso più lentamente o da più lontano.",
+        "shoot": "Tirare",
+        "caption": "Velocità ed effetto sono disegnati allo stesso modo: se le due frecce vanno ugualmente lontano nello stesso verso, la bilia rotola. Finché striscia, il tempo scorre cinque volte più lento. Alla sponda il calcolo di una bilia finisce; l’altra bilia lì scompare.",
+        "stroke": "Dove colpisce la stecca",
+        "low": "In basso",
+        "middle": "Al centro",
+        "high": "In alto",
+        "height": "Altezza sopra il centro",
+        "height_hint": "In raggi R della bilia; il meno significa sotto. Oltre 0,5 R il cuoio scivola via facilmente.",
+        "speed": "Velocità dopo il colpo",
+        "speed_hint": "Con quale velocità la bilia bianca lascia la stecca.",
+        "way": "Strada fino all’altra bilia",
+        "way_hint": "Quanto percorre la bilia bianca prima di toccare l’altra.",
+        "friction": "Attrito radente sul panno, μ",
+        "friction_hint": "Tra bilia e panno, da 0,15 a 0,4, tipicamente 0,2.",
+        "restitution": "Coefficiente di restituzione, e",
+        "restitution_hint": "La velocità con cui le bilie si separano, rispetto a quella dell’urto. Per le bilie da biliardo da 0,92 a 0,98; 1 sarebbe perfettamente elastico.",
+        "status": {
+          "ready": "Pronta: {{cm}} cm fino all’altra bilia.",
+          "coming": "La bilia bianca è in viaggio.",
+          "after": "Urto: l’altra bilia parte.",
+          "back": "È tornata: si trova {{cm}} cm dietro il punto dell’urto.",
+          "back_cushion": "È tornata di {{cm}} cm, fino alla sponda.",
+          "ahead": "Non è tornata: si trova {{cm}} cm oltre il punto dell’urto.",
+          "ahead_cushion": "Non è tornata: ha proseguito per {{cm}} cm fino alla sponda.",
+          "stop": "Si trova quasi esattamente dove ha urtato.",
+          "short": "Colpo troppo debole: si ferma a {{cm}} cm dall’altra bilia."
+        },
+        "spin_tile": "Effetto dopo il colpo, al bordo",
+        "hit_speed": "Velocità all’urto",
+        "hit_spin": "Effetto all’urto, al bordo",
+        "after_speed": "Velocità subito dopo",
+        "target_speed": "Velocità dell’altra bilia",
+        "roll_speed": "Poi rotola a",
+        "rest": "Si ferma infine a",
+        "at_cushion": "alla sponda",
+        "not_yet": "dopo il tiro",
+        "turn": "Torna indietro fino a una strada di",
+        "never": "con nessuna strada",
+        "roll_from": "Senza urto, rotola da",
+        "still": "ferma",
+        "slides": "striscia · 5× più lento",
+        "rolls": "rotola · tempo reale",
+        "magnified": "la bilia bianca, ingrandita",
+        "speed_now": "Velocità",
+        "spin_now": "Effetto, al bordo",
+        "meet": "Urto"
+      },
+      "chart": {
+        "speed": "Velocità della bilia",
+        "spin": "Effetto, al bordo",
+        "caption": "Sotto lo zero significa all’indietro. All’urto (tratteggio) la velocità scende quasi a zero, l’effetto resta. Dove le due linee si uniscono, la bilia rotola."
+      },
+      "trick": {
+        "arrives": "arriva",
+        "hit": "urta",
+        "back": "torna indietro",
+        "caption": "Freccia dritta in alto: la velocità. Freccia nella bilia: il suo effetto. Freccia sotto il panno: la spinta del panno sulla bilia."
+      },
+      "sweet": {
+        "trick": "L’urto toglie alla bilia la velocità, ma non l’effetto. Due bilie lisce dello stesso peso si spingono solo in linea retta: quella ferma prende quasi tutta la velocità, e questa spinta non può far girare nessuna delle due. Così la bilia bianca resta quasi ferma un istante e continua a girare all’indietro come una ruota che slitta. Il suo bordo striscia sul panno e l’attrito la spinge indietro.",
+        "numbers": "Ma l’effetto deve esserci ancora. Lungo la strada la bilia striscia, e lo stesso attrito consuma l’effetto: con il tiro di questa pagina, 3 m/s da 60 cm, all’urto è sparito il 35 % dell’effetto, ma solo il 14 % della velocità. Con la resistenza al rotolamento di 0,01 assunta qui, il resto basta in questo modello per tornare di 139 cm, oltre il punto di partenza. Con 0,015, l’estremo superiore dell’intervallo usuale, sarebbero 95 cm.",
+        "square": "A metà velocità, colpita altrettanto in basso e da altrettanto lontano, la bilia rotola già da tempo quando arriva e, con la stessa resistenza al rotolamento, prosegue per 19 cm. A 3 m/s può tornare indietro dopo una strada di 143 cm al massimo, a 1,5 m/s dopo 36 cm: metà velocità, un quarto della strada. Perciò un ritorno da lontano va colpito non solo in basso, ma anche veloce."
+      },
+      "model": {
+        "intro": "La pagina calcola il tiro in tre pezzi: la strada fino all’altra bilia, l’urto e la strada dopo. Bastano due grandezze, la velocità v della bilia e la velocità w con cui l’effetto muove il bordo. Se sono uguali, rotola; finché non lo sono, striscia sul panno.",
+        "cue_intro": "La stecca dà alla bilia entrambe con un solo colpo. Più lontano dal centro colpisce, più effetto c’è: sotto il centro all’indietro, sopra in avanti.",
+        "cue": "La velocità del bordo è cinque mezzi per l’altezza sopra il centro, in raggi, per la velocità della bilia. Con b = 2/5 le due sono uguali: colpita a due quinti del raggio sopra il centro, sette quinti sopra il panno, la bilia rotola fin dall’inizio.",
+        "cloth_intro": "Finché il punto di contatto striscia, l’attrito agisce contro lo strisciamento. Dopo un colpo basso frena la bilia e insieme la fa girare in avanti, quindi l’effetto all’indietro diminuisce.",
+        "cloth": "La velocità cala in modo uniforme, quella del bordo sale due volte e mezzo più in fretta. Se il bordo gira in avanti più veloce di quanto corre la bilia, è il contrario: l’attrito la spinge.",
+        "rolls": "Finisce quando le due sono uguali: allora la bilia rotola, con cinque settimi della sua velocità e due settimi di quella del bordo. Quanto è liscio il panno, per questo non conta.",
+        "hit_intro": "L’urto è così breve che il panno non vi ha parte. Come in «Il pendolo di Newton», la velocità passa quasi tutta all’altra bilia.",
+        "hit": "Della velocità alla bilia bianca resta solo il piccolo residuo che manca all’urto per essere perfettamente elastico. L’effetto le resta intero, perché due bilie lisce non possono farsi girare a vicenda.",
+        "numbers": "Con il tiro di questa pagina la bilia bianca arriva a 2,58 m/s, con il bordo che gira all’indietro a 1,95 m/s. Dopo l’urto le restano 0,06 m/s, l’altra bilia ne ha 2,51. Sul panno l’effetto diventa un rotolamento all’indietro a 0,51 m/s.",
+        "out": "Una bilia che rotola è frenata solo dalla piccola resistenza al rotolamento. Fin qui rotola prima di fermarsi."
+      },
+      "computed": {
+        "solved": "Tutte le frenate sono costanti, quindi ogni pezzo ha la sua formula; nulla è calcolato a piccoli passi. Si può scrivere anche la strada più lunga dopo la quale la bilia torna ancora indietro: lì l’effetto all’urto basta appena a compensare ciò che resta della velocità.",
+        "farthest": "La strada più lunga cresce con il quadrato della velocità e si accorcia su un panno più ruvido. Questa formula non si trova in nessuna delle fonti lette; è ricavata da quelle sopra. Per e = 1 è la distanza di Alciatore fino a una bilia senza effetto. Vale per colpi sotto il centro con |b| > k.",
+        "values": "Bilia: 57 mm di diametro. Attrito radente 0,2, che David Alciatore indica come valore tipico. Si assumono una resistenza al rotolamento di 0,01 e un coefficiente di restituzione di 0,95, presi ciascuno al centro degli intervalli che indica. Il tavolo misura 2,54 m tra le sponde; il posto dell’altra bilia l’ha scelto la pagina.",
+        "left_out": "Tralasciati: l’attrito fra le due bilie, che nell’urto costa un po’ di effetto, qui circa l’8 % secondo la formula di Alciatore, per cui la bilia tornerebbe meno indietro; che una bilia colpita in basso lascia la stessa stecca più lentamente (si regola la velocità della bilia); una stecca inclinata e il salto che provoca; l’effetto laterale e il rimbalzo sulle sponde."
+      },
+      "symbols": {
+        "w0": "velocità del bordo dovuta all’effetto, subito dopo il colpo; positiva in avanti",
+        "R": "raggio della bilia",
+        "omega0": "rotazione della bilia subito dopo il colpo",
+        "b": "altezza della stecca sopra il centro, in raggi; negativa sotto",
+        "v0": "velocità della bilia subito dopo il colpo",
+        "v": "velocità della bilia finché striscia",
+        "w": "velocità del suo bordo dovuta all’effetto",
+        "mu": "attrito radente tra bilia e panno",
+        "g": "accelerazione di gravità",
+        "t": "tempo dal colpo",
+        "vr": "velocità quando la bilia rotola",
+        "vw": "velocità della bilia e del suo bordo all’inizio dello strisciamento",
+        "vw_hit": "velocità della bilia bianca e del suo bordo all’urto",
+        "vw_after": "le stesse subito dopo l’urto",
+        "e": "coefficiente di restituzione: velocità con cui le bilie si separano divisa per quella con cui si incontrano",
+        "s": "distanza finché la bilia che rotola si ferma",
+        "mur": "resistenza al rotolamento sul panno",
+        "dmax": "strada più lunga fino all’urto dopo la quale la bilia torna ancora indietro",
+        "tau": "quota di velocità che la bilia ha perso fino a quel punto",
+        "k": "quota di velocità che la bilia bianca conserva nell’urto"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cueball": {
+          "top": {
+            "title": "Colpita in alto: bordo 2,000 m/s",
+            "setting": "Colpita 0,4 raggi sopra il centro, 2 m/s.",
+            "reads": "L’effetto dopo il colpo è ω = (5/2)·v·b/R²; ω < 0 è effetto all’indietro, ω > 0 in avanti.",
+            "why": "Verifica che cosa la stecca dà alla bilia. A mano: R·ω = 2,5 · 2 m/s · 0,4 = 2 m/s, veloce quanto la bilia stessa: rotola subito."
+          },
+          "arrives": {
+            "title": "Effetto dopo 60 cm: −1,945 m/s",
+            "setting": "Il tiro con cui inizia la pagina: 0,4 raggi sotto il centro, 3 m/s, 60 cm.",
+            "reads": "Sulla strada x fino all’altra bilia la velocità scende a √(v² − 2·μ·g·x) e l’effetto cambia di 5/(2R) per la velocità persa.",
+            "why": "Verifica quanto effetto arriva. A mano: √(9 − 2 · 0,2 · 9,80665 · 0,6) = 2,578 m/s; −3 + 2,5 · (3 − 2,578) = −1,945 m/s."
+          },
+          "keeps": {
+            "title": "Quel che lascia l’urto: 0,103 m/s",
+            "setting": "Lo stesso tiro con coefficiente di restituzione 0,92, l’estremo inferiore dell’intervallo per le bilie da biliardo.",
+            "reads": "Poiché le bilie non sono perfettamente elastiche, la bianca conserva dopo l’urto v″ = (1 − e)/2 · v′.",
+            "why": "Verifica l’urto stesso. A mano: (1 − 0,92)/2 = 0,04; 0,04 · 2,578 m/s = 0,103 m/s, in avanti."
+          },
+          "skid": {
+            "title": "Finché rotola: 1,873 m",
+            "setting": "Il tiro con cui inizia la pagina, come se non ci fosse un’altra bilia sulla strada.",
+            "reads": "La distanza totale finché lo strisciamento finisce e comincia il rotolamento è d = 2/(49·μ·g) · (6v² − 5v·Rω − (Rω)²), se il bordo non gira in avanti più veloce di quanto corre la bilia.",
+            "why": "Verifica quanto a lungo agisce l’attrito. A mano, con Rω = −3 m/s: 2 · (54 + 45 − 9)/(49 · 0,2 · 9,80665) = 180/96,105 = 1,873 m."
+          },
+          "stun": {
+            "title": "Strada finché l’effetto è sparito: 1,468 m",
+            "setting": "Lo stesso tiro con bilie perfettamente elastiche, e = 1.",
+            "reads": "Una bilia con effetto all’indietro non ha più effetto dopo la distanza d = 2R·(−ω)/(5·μ·g) · (v − (−ω)·R/5).",
+            "why": "Verifica la strada più lunga dopo la quale la bilia torna ancora indietro: con e = 1 nell’urto non conserva velocità, e basta il minimo resto di effetto. A mano: 6/(5 · 0,2 · 9,80665) · (3 − 0,6) = 1,468 m."
+          },
+          "draw": {
+            "title": "Indietro con bilie perfettamente elastiche: 1,654 m",
+            "setting": "Il tiro con cui inizia la pagina, con e = 1; il meno significa dietro il punto dell’urto.",
+            "reads": "Il ritorno è il tratto che la bilia striscia dopo l’urto più quello che poi rotola, v²/(2·μᵣ·g), con v = 2/7 · Rω′.",
+            "why": "Verifica tutto il tiro in una volta. A mano, con Rω′ = −1,945 m/s: 2 · 1,945²/96,105 = 0,079 m strisciando e 0,5558²/0,19613 = 1,575 m rotolando, insieme 1,654 m."
+          }
+        }
+      },
+      "symbols": {
+        "cueball_rim": "velocità del bordo dovuta all’effetto, dopo il colpo",
+        "cueball_v": "velocità della bilia dopo il colpo",
+        "cueball_mus": "attrito radente tra bilia e panno",
+        "cueball_g": "accelerazione di gravità",
+        "cueball_omega": "effetto dopo il colpo",
+        "cueball_b": "altezza della stecca sopra il centro",
+        "cueball_R": "raggio della bilia",
+        "cueball_rimdrag": "velocità del bordo all’urto",
+        "cueball_x": "strada fino all’altra bilia",
+        "cueball_v2": "velocità della bilia bianca dopo l’urto",
+        "cueball_v1": "velocità della bilia bianca all’urto",
+        "cueball_eb": "coefficiente di restituzione delle due bilie",
+        "cueball_d": "distanza finché la bilia rotola",
+        "cueball_ds": "distanza finché la bilia non ha più effetto",
+        "cueball_ddraw": "ritorno, qui senza segno",
+        "cueball_rimhit": "velocità del bordo all’urto",
+        "cueball_mur": "resistenza al rotolamento sul panno"
+      }
+    }
+  }
+}

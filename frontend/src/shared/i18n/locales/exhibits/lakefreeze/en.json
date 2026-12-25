@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "lakefreeze": {
+      "at": {
+        "lake": "A lake lies in the cold air and cools, day after day. You see it cut open, with its temperature at the top and at the bottom, and its ice.",
+        "play": "Then swap the water: once for one that grows heavier with every degree of cold, once for one whose ice sinks."
+      },
+      "view": {
+        "lake": "A lake cut open, with its temperatures, the ice and three fish",
+        "air": "Air {{temp}}",
+        "ice": "Ice {{m}} m",
+        "deep": "{{m}} m deep"
+      },
+      "chart": {
+        "view": "The ice’s thickness over the days of the winter, if ice floats and if it sinks",
+        "floats": "Ice floats",
+        "sinks": "Ice sinks",
+        "up": "Thickness of the ice, m",
+        "along": "Days since the cold began",
+        "caption": "Floating ice slows itself down: the thicker it is, the slower it grows. Sinking ice grows on evenly until the lake is full."
+      },
+      "density": {
+        "view": "The density of water between 0 and 10 °C, with its peak at just under 4 °C",
+        "up": "Density of water, kg/m³",
+        "along": "Temperature, °C",
+        "stays": "Colder stays on top",
+        "goes_down": "Colder sinks",
+        "caption": "The differences are tiny; the axis does not begin at zero. Ice would lie far below the picture, at 916 kg/m³."
+      },
+      "play": {
+        "title": "Let the lake freeze over",
+        "hint": "Let the days run. Then change the water and compare the same day.",
+        "world": "Water in the lake",
+        "worlds": {
+          "real": "Real water",
+          "plain": "Without the peak at 4 °C",
+          "sinks": "Ice that sinks"
+        },
+        "speeds": {
+          "1": "1 day/s",
+          "5": "5 days/s"
+        },
+        "day": "Day",
+        "day_unit": "d",
+        "air": "Air",
+        "depth": "Depth of the lake",
+        "stir": "How deep the wind stirs",
+        "stir_hint": "Below 4 °C only the layer the wind stirs goes on cooling. If it stirs to the bottom, the whole lake gets cold.",
+        "caption": "The darker the water, the warmer it is. The loops show where it mixes. Fish and pieces of ice are not to scale and are drawn only where enough water is open.",
+        "first_tile": "First ice on day",
+        "solid_tile": "Frozen solid on day",
+        "deep_tile": "Water at the bottom",
+        "frozen_tile": "Share of the lake frozen",
+        "status": {
+          "mixing": "The whole lake mixes and cools: {{top}} °C everywhere.",
+          "skin": "At the top the water is at {{top}} °C and lighter. Below it stays at {{deep}} °C.",
+          "stirred": "The wind stirs to the bottom, so the whole lake cools on: {{top}} °C.",
+          "ice": "There are {{ice}} cm of ice on top; at the bottom it is {{deep}} °C.",
+          "ice_cold": "There are {{ice}} cm of ice on top; the water under it is at 0 °C throughout.",
+          "chilling": "The ice sinks, melts below and so cools the deep water: {{deep}} °C left.",
+          "filling": "The lake fills with ice from the bottom: {{share}} % is frozen.",
+          "solid": "The lake is frozen solid, all {{depth}} m of it."
+        }
+      },
+      "sweet": {
+        "peak": "Two oddities of water work together. The first: it is heaviest at just under 4 °C. While the lake is warmer, cooled water sinks and everything mixes. Below that, colder water gets lighter and stays on top. Only this thin layer still has to reach 0 °C, and so that is where the ice begins.",
+        "floats": "The second: ice floats. A cubic metre of it is 84 kg lighter than a cubic metre of water. The ice lies on the lake as a lid, and the heat has to get out through it. In the model, the lake the page starts with loses on day 100 only a tenth of what open water would.",
+        "both": "It is often said that without the peak at 4 °C a lake would freeze from the bottom. In the model that is not enough: the ice then comes later, on day 8.4 instead of 5.1, and the water under it is at 0 instead of 4 °C, but the lid holds. Only if the ice sinks does the lake freeze from below, and after 106 days it is solid. With the lid the ice is then only about a metre thick."
+      },
+      "model": {
+        "intro": "One square metre of lake from top to bottom is enough for a model. The figures are for the lake the page starts with: 5 m deep, at 10 °C, air at −10 °C, the wind stirring the top metre.",
+        "density": "This is how heavy water is at each temperature between 0 and 40 °C. It is heaviest at 3.98 °C. At 0 °C a cubic metre is 132 g lighter, which is enough to float.",
+        "cooling": "The larger the difference to the air, the faster the lake cools. A deeper lake takes longer in proportion.",
+        "mixing": "Down to just under 4 °C all water that cools at the top sinks. So the whole lake cools as one, and that takes 4.3 days.",
+        "skin": "The first ice. The first part is the time the whole lake takes to the peak, the second the time for the stirred layer alone. That takes only 0.8 days.",
+        "plain": "If colder water were always heavier, the whole lake would have to reach 0 °C before ice could stay. That takes 8.4 days.",
+        "ice": "This is how thick floating ice gets. The heat has to get out through the ice, so it grows ever more slowly. On day 100 it is 99 cm.",
+        "ice_link": "How the ice on a lake grows day by day, under snow too:",
+        "sinks": "If ice sank, the water at the top would stay open and lose the same heat every day. At first the ice would melt below and cool the deep water to 0 °C, in 3.9 days. Then it would stay lying there until the lake is full.",
+        "real": "In a real lake the border between cold and deep water is not sharp. In strong wind or in a shallow lake all the water cools towards 0 °C before the ice comes. You set the wind with the slider.",
+        "cellar_link": "The ground, too, keeps the frost from the depths:"
+      },
+      "computed": {
+        "closed": "Every part of the winter has a closed formula. It takes no time steps, only the days on which one part passes into the next.",
+        "newton": "The equation behind the cooling: the heat the lake loses is missing from its temperature. For the stirred layer d stands in place of D.",
+        "chosen": "The heat loss, 20 W per square metre and degree, is an estimate for lakes in southern Finland. The model takes it to be the same for water and ice. Assumed, too, are the 10 °C at the start, the steady air, and that sinking ice cools the deep water evenly and lies without gaps.",
+        "left_out": "Left out are sun, snow, inflows, the warmth of the lake’s bed and the heat the deep water gives to the ice. Where the ice grows into water of 4 °C, it takes 5 % more heat loss. The model does not say whether ice will bear a load."
+      },
+      "symbols": {
+        "T": "temperature of the water",
+        "T0": "temperature at the start, 10 °C",
+        "Ta": "temperature of the air",
+        "Tm": "temperature at which water is heaviest, 3.98 °C",
+        "t": "time",
+        "tau": "time constant: after this time 37 % of the difference to the air is left",
+        "tice": "time until the first ice",
+        "tcold": "time until the whole lake is at 0 °C",
+        "tsolid": "time until the lake is frozen solid",
+        "rho": "density of the water",
+        "rhom": "greatest density, 999.975",
+        "rhow": "density of water in the reckoning of heat, 1000",
+        "rhoi": "density of the ice, 916.2",
+        "a": "numbers of the formula: 301.797, 522528.9 and 69.34881",
+        "c": "heat capacity of water, 4184",
+        "D": "depth of the lake",
+        "d": "depth to which the wind stirs",
+        "gamma": "heat loss per square metre and degree, 20",
+        "theta": "sum of frost: degrees below zero times time",
+        "h": "thickness of the ice",
+        "k": "thermal conductivity of the ice, 2.22",
+        "L": "heat of fusion, 333,550"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lakefreeze": {
+          "light": {
+            "title": "Water at 0 °C: 999.843 kg/m³",
+            "setting": "Real water, day 30, the water just under the ice.",
+            "reads": "Wikipedia gives the density of water at 0 °C to eight digits.",
+            "why": "Checks that the page’s formula makes cold water lighter. At 3.98 °C it is 999.975 kg/m³."
+          },
+          "peak": {
+            "title": "The whole lake down to 3.98 °C: 4.33 days",
+            "setting": "The lake the page starts with: 5 m deep, at 10 °C, air at −10 °C.",
+            "reads": "Newton’s law of cooling, with the heat loss Leppäranta estimates for lakes in southern Finland.",
+            "why": "Checks the cooling while everything mixes. By hand: 12.11 · ln(20/13.98) = 4.33 days."
+          },
+          "plain": {
+            "title": "Without the peak: ice only after 8.39 days",
+            "setting": "The same lake with water that grows heavier with every degree of cold.",
+            "reads": "If water were heaviest at its freezing point, the lake would mix until then. Newton’s law gives the time to 0 °C.",
+            "why": "Checks the lake without the peak at 4 °C. By hand: 12.11 · ln 2 = 8.39 days."
+          },
+          "first": {
+            "title": "The first ice: after 5.14 days",
+            "setting": "Real water, the wind stirring the top metre.",
+            "reads": "With little wind only a thin cold layer lies above the water of 4 °C when the ice comes.",
+            "why": "Checks when the ice begins. By hand: 4.33 + 2.42 · ln(13.98/10) = 5.14 days.",
+            "step": "The source gives no time. Here first the whole lake cools to 3.98 °C, then only the top metre, both by Newton’s law."
+          },
+          "floating": {
+            "title": "Floating ice on day 100: 98.6 cm",
+            "setting": "Real water, day 100.",
+            "reads": "Ice on water grows with the root of the sum of frost, slowed by the passage to the air.",
+            "why": "Checks the page’s ice against the equation of a review. By hand: √(0.111² + 1.191) − 0.111 = 0.986 m.",
+            "step": "The source counts from the first ice. So here the frost counts only from day 5.14. The passage to the air has the same 20 W as over water."
+          },
+          "solid": {
+            "title": "If ice sinks: solid after 105.5 days",
+            "setting": "The same lake, its ice sinking.",
+            "reads": "A kilogram of ice forms once 333.55 kJ of heat have been taken away. To cool a kilogram of water by one degree it is 4.184 kJ.",
+            "why": "Checks the day on which the lake is full of ice. By hand: 5.14 + 3.86 + 96.51 = 105.5 days.",
+            "step": "No source works out this lake. Here the heat of the deep water and of the freezing is divided by what open water at 0 °C loses in a day."
+          }
+        }
+      },
+      "symbols": {
+        "lakefreeze_T0": "temperature at the start, 10 °C",
+        "lakefreeze_Tm": "temperature at which water is heaviest, 3.98 °C",
+        "lakefreeze_Ta": "temperature of the air",
+        "lakefreeze_rhow": "density of water in the reckoning of heat, 1000",
+        "lakefreeze_c": "heat capacity of water, 4184",
+        "lakefreeze_D": "depth of the lake",
+        "lakefreeze_d": "depth to which the wind stirs",
+        "lakefreeze_gamma": "heat loss per square metre and degree, 20",
+        "lakefreeze_tau": "time constant: after this time 37 % of the difference to the air is left",
+        "lakefreeze_t1": "time until the first ice",
+        "lakefreeze_L": "heat of fusion, 333,550",
+        "lakefreeze_rho": "density of the water",
+        "lakefreeze_t": "time",
+        "lakefreeze_h": "thickness of the ice",
+        "lakefreeze_k": "thermal conductivity of the ice, 2.22",
+        "lakefreeze_theta": "sum of frost: degrees below zero times time",
+        "lakefreeze_rhoi": "density of the ice, 916.2",
+        "lakefreeze_t3": "time until the lake is frozen solid"
+      }
+    }
+  }
+}

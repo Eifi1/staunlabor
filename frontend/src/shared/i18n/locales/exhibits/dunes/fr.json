@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "dunes": {
+      "at": {
+        "desert": "Là où le vent souffle presque toujours du même côté sur un sol ferme, les dunes ont la forme de faucilles : derrière un dos doux, devant un front raide, sur les côtés deux cornes. Une dune de 3 m de haut avance de bien des mètres par an et garde sa forme.",
+        "page": "Vous voyez ici deux de ces dunes d’en haut, l’une derrière l’autre, et dessous l’une des deux coupée. Réglez leur hauteur : celle de derrière rattrape-t-elle celle de devant ? Et que fait le sable à l’intérieur ?"
+      },
+      "view_scene": "En haut, deux dunes en croissant vues du ciel, celle de derrière en route vers celle de devant ; en bas, l’une des deux coupée, avec des couches inclinées et des grains marqués qui se libèrent sur le dos et passent vers l’avant par-dessus la crête",
+      "view_chart": "Vitesse selon la hauteur : dans les deux séries de mesures, les dunes basses sont plus rapides que les hautes",
+      "view_cone": "Un cône de sable vu d’en haut, coupé en bandes ; après neuf mois, les bandes basses des bords ont pris de l’avance et un croissant est apparu",
+      "scene": {
+        "rear": "Derrière : {{speed}} m par an",
+        "front": "Devant : {{speed}} m par an",
+        "cut_rear": "Coupée : la dune de derrière",
+        "cut_front": "Coupée : la dune de devant",
+        "years": "Après {{years}} ans",
+        "wind": "Vent"
+      },
+      "chart": {
+        "axis": "Vitesse en m par an",
+        "foot": "Hauteur de la dune en m",
+        "caption": "Points : mesurés dans le sud du Pérou, chacun la moyenne de plusieurs dunes, lus sur une figure. Lignes : la formule. Au-delà de 7 m, personne n’a mesuré ici ; elles y sont en tirets."
+      },
+      "cone": {
+        "start": "Au début",
+        "later": "Après neuf mois",
+        "caption": "Un cône de 6 m de haut, vu d’en haut. Chaque bande avance aussi vite que sa hauteur l’exige et ne cède rien à ses voisines. Le cercle en tirets montre où se trouvait le cône."
+      },
+      "play": {
+        "title": "Faites marcher les dunes",
+        "hint": "Changez les hauteurs et regardez laquelle est la plus rapide. Une seconde montre cinq mois.",
+        "caption": "En haut, le sol ne défile qu’une fois que la dune de devant atteint le bord. En bas, l’image marche avec la dune ; la silhouette mesure 1,7 m, les traits au sol sont espacés de 5 m. Les vols des grains sont fortement ralentis.",
+        "look": "Couper",
+        "rear": "dune de derrière",
+        "front": "dune de devant",
+        "rear_m": "Hauteur de la dune de derrière",
+        "front_m": "Hauteur de la dune de devant",
+        "wind": "Années et mesures",
+        "finkel": "Finkel, 1955–58",
+        "hastenrath": "Hastenrath, 1958–64",
+        "skip": "À la rencontre",
+        "speed": "Vitesse",
+        "sand": "Sable par-dessus la crête, par mètre de largeur",
+        "turnover": "Une fois sa propre longueur",
+        "metres_a_year": "m/an",
+        "cubes_a_year": "m³/an",
+        "years": "ans",
+        "status": {
+          "chasing": "La dune de derrière est plus basse, donc plus rapide. Encore {{gap}} m ; après {{years}} ans, elle rattrape celle de devant.",
+          "equal": "Les deux sont aussi hautes, donc aussi rapides l’une que l’autre : la distance reste de {{gap}} m.",
+          "behind": "La dune de derrière est plus haute, donc plus lente. Elle se laisse distancer ; l’écart est de {{gap}} m.",
+          "met": "Après {{years}} ans, les cornes de la dune de derrière touchent celle de devant.",
+          "merge": "Elle a {{share}} % du sable de celle-ci. Dans les simulations sur ordinateur, des dunes aussi petites sont absorbées par la grande.",
+          "shed": "Elle a {{share}} % du sable de celle-ci. Dans les simulations sur ordinateur, de nouvelles petites dunes se détachent de celle de devant.",
+          "swap": "Elle a {{share}} % du sable de celle-ci. Dans les simulations sur ordinateur, de telles paires échangent leurs rôles : celle de derrière grandit, celle de devant rétrécit et s’échappe."
+        }
+      },
+      "sweet": {
+        "answer": "Le vent enlève le sable à l’arrière et le remet à l’avant. Les grains soufflés par-dessus la crête atterrissent à l’abri du vent sur le front raide, glissent et restent là. Ils y sont ensevelis et reposent jusqu’à ce que la dune soit passée sur eux et que le dos les libère. Le front retient tout ce qui passe la crête : voilà pourquoi la dune ne se défait pas. Ce n’est qu’aux cornes, où il n’y a pas de front raide, qu’une vraie dune perd du sable.",
+        "small": "Pour avancer d’un mètre, la dune doit couvrir tout son front d’un mètre de sable. Un front haut en demande davantage. Dans le modèle, le vent porte 1,4 fois plus de sable par-dessus la dune de 15 m que par-dessus celle de 3 m, mais le front est cinq fois plus haut. La petite va donc 3,5 fois plus vite et bute contre le dos de la grande.",
+        "crescent": "La même règle explique le croissant. Imaginez un cône de sable coupé en bandes. À mi-chemin du bord, il est deux fois moins haut, et la bande y avance 1,6 fois plus vite que celle du milieu. Les bords prennent donc de l’avance et deviennent des cornes. En réalité, du sable coule du milieu vers les côtés et les freine, jusqu’à ce que toute la dune avance à la même vitesse."
+      },
+      "model": {
+        "intro": "Le modèle déplace la dune d’un bloc : à chaque hauteur, il s’ajoute à l’avant autant de sable qu’il en disparaît à l’arrière.",
+        "balance": "Pour avancer d’une certaine distance, la dune a besoin, par mètre de largeur, de cette distance fois sa hauteur en sable. Le vent doit l’apporter par-dessus la crête. Ce raisonnement remonte à Ralph Bagnold.",
+        "speed": "C’est ainsi qu’elle rend les mesures du Pérou. Par-dessus les dunes basses, le vent porte moins de sable que par-dessus les hautes ; c’est ce que traduit la hauteur ajoutée au dénominateur. Les années 1955 à 1958 donnent 85 m² par an et 1,8 m, celles de 1958 à 1964, 425 m² par an et 10,9 m. Les points s’écartent de leur ligne de 6 % et de 19 % au plus.",
+        "turnover": "C’est le temps que met la dune à parcourir sa propre longueur, et à peu près celui qu’un grain du fond passe enseveli : 1,5 an pour 3 m de haut, 18,4 ans pour 15 m, d’après la première série. Des habitants du Sahara en auraient tiré parti : ils cachaient du grain dans les dunes et en choisissaient une petite ou une grande selon le moment où ils voulaient le retrouver.",
+        "meeting": "Quand deux dunes se rencontrent, le calcul de cette page s’arrête. La suite, d’autres l’ont simulée avec des modèles plus élaborés : elle dépend de la quantité de sable de la dune de derrière par rapport à celle de devant. Au-dessous de 7 %, elle est absorbée ; au-dessus de 25 %, les deux échangent leurs rôles ; entre les deux, de petites dunes se détachent.",
+        "heap": "Pourquoi le front a justement cette pente :",
+        "song": "Ce qu’on entend quand il glisse :"
+      },
+      "computed": {
+        "direct": "Pas besoin de pas de temps : la vitesse ne dépend que de la hauteur, et le chemin est la vitesse fois le temps. Au début, 60 m séparent les pointes des cornes de derrière et le pied de la dune de devant.",
+        "shape": "Voilà la taille moyenne d’une dune selon sa hauteur dans le sud du Pérou. Les petites sont plus longues en proportion, leur dos monte plus doucement : de 7° en moyenne pour 3 m de haut, de 12° pour 15 m. Le front est à 34°. La ligne courbe du dos et le contour vu d’en haut sont dessinés, non calculés.",
+        "grains": "Au début, les grains marqués se trouvent à la verticale sous la crête. Chacun repose dans le sol jusqu’à ce que le dos l’atteigne, puis il saute par-dessus la crête. En haut, la dune est courte, et les tours y sont rapides. Dans le modèle, un grain retombe à son ancienne hauteur ; dans une vraie avalanche, il s’arrêtera n’importe où. Les lignes inclinées montrent où se trouvait le front auparavant, une par dixième de la longueur.",
+        "left_out": "Ne sont pas calculés : le vent lui-même et la force qu’il lui faut pour faire sauter les grains, le sable qui arrive de l’arrière ou se perd aux cornes, les vents changeants et les rides. Les dunes de moins de 1 m environ ne tiennent pas, le vent les use. Ailleurs, d’autres chiffres valent."
+      },
+      "symbols": {
+        "q": "sable qui passe la crête en un an, par mètre de largeur",
+        "c": "vitesse de la dune",
+        "H": "hauteur de la dune",
+        "Q": "sable que le vent porterait par-dessus une dune très haute, par mètre de largeur et par an",
+        "H0": "hauteur ajoutée d’après les mesures",
+        "T": "temps pour sa propre longueur",
+        "L": "longueur du pied du dos au pied du front",
+        "W": "largeur en travers du vent",
+        "Lh": "longueur des cornes"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dunes": {
+          "finkel": {
+            "title": "3 m de haut : 18,1 m par an",
+            "setting": "Mesures de 1955–58, dune de derrière de 3 m.",
+            "reads": "La vitesse de la dune de derrière.",
+            "why": "Vérifie la formule sur un point mesuré. C’est une moyenne de plusieurs dunes, lue sur une figure."
+          },
+          "hastenrath": {
+            "title": "5 m de haut : 25,9 m par an",
+            "setting": "Mesures de 1958–64, dune de derrière de 5 m.",
+            "reads": "La vitesse de la dune de derrière dans les années suivantes.",
+            "why": "Vérifie la deuxième série. Ses points sont plus dispersés ; le plus éloigné est à 19 % de la ligne."
+          },
+          "face": {
+            "title": "Le front est à 34°",
+            "setting": "Dune de derrière de 3 m.",
+            "reads": "L’angle d’après la hauteur et la longueur du front raide.",
+            "why": "Vérifie la forme dessinée. L’angle lui-même est donné, non calculé."
+          },
+          "turnover": {
+            "title": "Une dune de 15 m : 18,4 ans",
+            "setting": "Mesures de 1955–58, dune de devant de 15 m.",
+            "reads": "Le temps qu’elle met à parcourir sa propre longueur.",
+            "why": "Vérifie ensemble la longueur et la vitesse. La source donne 6 à 25 ans pour de telles dunes.",
+            "step": "La longueur est 10,8 + 5,5 · 15 = 93,3 m, la vitesse 85 / (1,8 + 15) = 5,06 m par an. Le quotient est de 18,44 ans."
+          },
+          "catch": {
+            "title": "Rattrapée après 4,7 ans",
+            "setting": "Derrière 3 m, devant 15 m, mesures de 1955–58.",
+            "reads": "Le temps jusqu’à ce que les cornes touchent la dune de devant.",
+            "why": "Vérifie la poursuite. Les 60 m d’écart sont le choix de cette page.",
+            "step": "Les vitesses sont 85 / 4,8 = 17,71 et 85 / 16,8 = 5,06 m par an. 60 m divisés par la différence, 12,65 m par an, font 4,74 ans."
+          },
+          "volumes": {
+            "title": "1,6 % du sable",
+            "setting": "Derrière 3 m, devant 15 m.",
+            "reads": "La quantité de sable de la dune de derrière par rapport à celle de devant.",
+            "why": "Vérifie ce qui est dit de la rencontre : au-dessous de 7 %, la petite dune est absorbée dans les simulations.",
+            "step": "Les largeurs sont 34,6 et 137,8 m. Le volume croît comme le cube de la largeur : (34,6 / 137,8)³ = 0,0158."
+          }
+        }
+      },
+      "symbols": {
+        "dunes_c": "vitesse de la dune",
+        "dunes_Q": "sable que le vent porterait par-dessus une dune très haute, par mètre de largeur et par an",
+        "dunes_H0": "hauteur ajoutée d’après les mesures",
+        "dunes_H": "hauteur de la dune",
+        "dunes_L": "longueur de la dune",
+        "dunes_alpha": "angle du front raide",
+        "dunes_B": "longueur du front raide au sol",
+        "dunes_T": "temps pour sa propre longueur",
+        "dunes_t": "temps jusqu’à la rencontre",
+        "dunes_A": "distance au début, 60 m",
+        "dunes_c1": "vitesse de la dune de derrière",
+        "dunes_c2": "vitesse de la dune de devant",
+        "dunes_r": "sable de la dune de derrière par rapport à celle de devant",
+        "dunes_W1": "largeur de la dune de derrière",
+        "dunes_W2": "largeur de la dune de devant"
+      }
+    }
+  }
+}

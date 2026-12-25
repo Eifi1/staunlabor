@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "penguins": {
+      "at": {
+        "winter": "Emperor penguins breed in the middle of the Antarctic winter. The males carry the egg on their feet, eat nothing for months and stand packed together when it is cold.",
+        "rule": "Those outside freeze, those inside are warm. Here you see such a huddle from above, with the wind from the left. In every turn the bird that is coldest walks to where it is least cold. There are no other rules.",
+        "you": "Let the birds walk, make them stand still or turn the wind off, and watch how the cold is shared out. This is a model, not the behaviour of living animals."
+      },
+      "view_scene": "The penguins from above, the wind from the left",
+      "view_shares": "Cold per bird compared with the average",
+      "view_trick": "Cold per bird after five rounds, compared three times",
+      "play": {
+        "title": "Penguins in the wind",
+        "hint": "The run button lets one bird after another walk. “One round” works out as many turns at once as there are birds.",
+        "round": "One round",
+        "who": "The coldest bird",
+        "moving": "walks",
+        "still": "stays put",
+        "no_wind": "Wind off",
+        "birds": "Birds",
+        "birds_hint": "The larger the huddle, the smaller the part that stands outside. A change starts again from the beginning.",
+        "wind": "Wind",
+        "wind_hint": "How strongly the wind carries the warm air off, compared with how readily it mixes with the cold. A plain number, not a wind force.",
+        "whim": "Whim",
+        "whim_hint": "How far a bird is mistaken when it compares. At 0 each feels exactly what it loses.",
+        "caption": "Blue: has had much cold so far; ochre: little. The warm air is tinted ochre too. The bird with the ring began right in the middle. The picture moves along, the ruler stays on the ground.",
+        "coldest": "The coldest",
+        "coldest_note": "times the average cold; the warmest {{warmest}} times",
+        "never_out": "Never at the edge",
+        "never_out_note": "birds since the start",
+        "wait": "Until it walks again",
+        "wait_note": "turns on average; spread {{spread}} % of a round, drawn by lot it would be {{chance}} %",
+        "wait_none": "nobody has walked twice yet",
+        "loss": "Loss per bird",
+        "loss_note": "now, of what one alone would lose in the same wind; sideways only",
+        "open": "Open sides",
+        "open_note": "each has six; {{edge}} birds stand at the edge",
+        "length": "Length along the wind",
+        "length_note": "{{breadth}} m across it, at ten birds a square metre",
+        "drift": "Wandered",
+        "drift_note": "with the wind, since the start",
+        "peclet": "Péclet number",
+        "peclet_note": "wind against mixing, for the whole huddle",
+        "status": {
+          "start": "Of {{birds}} birds, {{edge}} stand at the edge and lose heat. The {{inside}} in the middle lose none in this model.",
+          "still": "Turn {{turn}}, and nobody has moved: the coldest bears {{cold}} times the average cold, and {{inside}} birds bear none at all.",
+          "begun": "Turn {{turn}}: {{inside}} birds have never stood at the edge. So far the coldest has borne {{cold}} times the average cold.",
+          "calm": "Turn {{turn}} without wind: {{inside}} birds have never stood at the edge, while one has already walked {{most}} times.",
+          "all": "Turn {{turn}}: every bird has stood at the edge. Each has walked {{fewest}} to {{most}} times so far, and the coldest has borne {{cold}} times the average cold."
+        }
+      },
+      "scene": {
+        "turn": "Turn {{n}}",
+        "wind": "wind from the left",
+        "calm": "no wind",
+        "little": "little cold",
+        "much": "much",
+        "metres": "{{n}} m"
+      },
+      "shares": {
+        "caption": "The cold each bird has had since the start. The bar in a colour of its own belongs to the bird with the ring; the dashed line is the average.",
+        "times": "{{n}}×",
+        "axis_cold": "cold compared with the average",
+        "middle": "began in the middle",
+        "edge": "began at the edge"
+      },
+      "sweet": {
+        "peel": "The coldest mostly stands at the front, in the wind. When it goes to the back, its neighbour stands at the front. So the wind takes the huddle away row by row at the front, and at the back it grows again. A bird in the middle comes to the front without taking a step.",
+        "numbers": "Of sixty birds in this model, each had stood at the edge before the first round was over. After five rounds each has walked four to six times, and the coldest has still borne 1.8 times the average cold. If all stand still it is 4.5 times, and 36 birds bear none.",
+        "calm": "Nobody here means to be fair; the wind makes it so. Without it there is no front and no back: the same ones at the edge walk again and again, one of them 96 times in five rounds, and 32 of the sixty never get out. A twentieth of the strongest wind on this page is already enough for all to have their turn.",
+        "price": "Fair does not mean thrifty. The wind draws the huddle out, and then more birds stand at the edge: on average each loses 8.4 instead of 7.5 % of what one alone would lose. The researchers, too, found that their huddles as a whole do not lose as little as they could."
+      },
+      "trick": {
+        "caption": "Sixty birds after five rounds, a bar for each, from the coldest to the warmest. Dashed: the average of that huddle.",
+        "still": "All stand still",
+        "wind": "The coldest walks, with wind",
+        "calm": "The coldest walks, no wind",
+        "most": "coldest: {{n}} times the average",
+        "coldest": "coldest bird",
+        "warmest": "warmest bird"
+      },
+      "model": {
+        "intro": "The model follows Aaron Waters, François Blanchette and Arnold Kim, who published it in 2012. The birds stand like the cells of a honeycomb, each with up to six neighbours. The wind blows round the huddle, not through it, and carries off the warm air at its edge.",
+        "flow": "This is how the wind blows round the huddle: smoothly, without friction or eddies. It blows towards where φ grows. The equation says that at every open place as much air arrives as goes on.",
+        "warmth": "This is how warm the air is. On the left the heat the wind carries off, on the right what spreads by mixing; the two balance. In a strong wind it stays warm only close behind the huddle.",
+        "loss": "What a bird loses: for each open side, how much colder it is there than at the bird. In the middle no side is open, so the loss is zero.",
+        "rule": "In every turn the bird with the greatest loss walks to the place at the edge where it would lose the least. It must have at least two neighbours there. Then wind and warmth settle anew.",
+        "whim": "No bird measures exactly. What it feels differs from the true loss by chance, more or less so with its whim.",
+        "size": "Size helps. At the start each of twenty birds loses on average 16 % of what one alone would lose, each of a hundred only 5 %. Only what is lost sideways is counted. A real penguin also loses heat upwards and through its feet, and so saves far less.",
+        "real": "Living emperor penguins have been seen walking along the edge to the sheltered side, and measurements show that all get about the same share of the warmth. But in dense huddles a wave of small steps also runs through all of them every half minute to minute, even in a light wind. That stirs the huddle further and is not in the model. Whether penguins do look after one another as well, it leaves open.",
+        "to_flock": "Another order without a leader:"
+      },
+      "computed": {
+        "grid": "Wind and warmth are worked out on the same honeycomb on which the birds stand, one cell for each bird. At every open place the equations then become an average.",
+        "mean": "Every open place is as warm as the average of its six neighbours. Those the wind blows from count for more. At a bird T is 1, far outside 0.",
+        "solved": "These averages are repeated until nothing changes any more, first for the wind, then for the warmth. This is done anew after every turn, in the browser. The original paper maps the outline of the huddle onto a circle instead.",
+        "compared": "In the original the huddle grows longer and longer with the wind: about eight times as long as wide at the Péclet number expected outdoors, longer than with living penguins. This coarse grid cannot resolve so strong a wind. It reaches a Péclet number of 21, so the slider ends there. The whim, too, makes the huddle less round here than in the original.",
+        "left_out": "Left out: gusts and a turning wind, heat lost upwards and through the feet, the effort of walking, that it can get too warm inside, and how long a turn lasts. The metres hold for ten birds a square metre; according to the original they can stand that close."
+      },
+      "symbols": {
+        "phi": "potential of the wind; it grows in the wind’s direction",
+        "laplace": "how far a value differs from the average around it (Laplace operator)",
+        "T": "warmth of the air: 1 at a bird, 0 far outside",
+        "w": "wind compared with mixing, the slider",
+        "nabla": "how fast something changes from place to place, and which way",
+        "U": "wind speed",
+        "a": "distance between two birds, 0.34 m",
+        "D": "how readily warm and cold air mix",
+        "q": "heat loss of bird i",
+        "O": "the open places beside bird i",
+        "Tj": "warmth at the neighbouring place j",
+        "felt": "what the bird feels",
+        "beta": "whim, the slider",
+        "r": "random number, new each time",
+        "qbar": "average loss of the birds at the edge",
+        "Ti": "warmth at the open place i",
+        "g": "weight of neighbour j: 1 for the mixing, plus the wind that comes from it; 1 for a bird",
+        "phii": "potential of the wind at the two places"
+      }
+    },
+    "checks": {
+      "cases": {
+        "penguins": {
+          "turn": {
+            "title": "Each about every 40 turns",
+            "setting": "40 birds, wind 2, whim 0.25, after 200 turns.",
+            "reads": "If the cold is shared evenly, the authors expect each of N penguins to walk about every N turns.",
+            "why": "Checks how long a bird waits on average until it walks again. On the page it is 39.9 turns: only those that have walked twice are counted, and these are rather the shorter waits."
+          },
+          "chance": {
+            "title": "By lot the spread is 0.987",
+            "setting": "40 birds, before the first turn.",
+            "reads": "For comparison the authors give how much the waits would spread if a draw decided who walks: 0.987 of a round for 40 birds.",
+            "why": "Checks the figure for comparison under “Until it walks again” against the authors’ number. The page shows it rounded, as 99 %."
+          },
+          "sides": {
+            "title": "42 of 222 sides are open",
+            "setting": "37 birds, before the first turn: a hexagon.",
+            "reads": "37 is a centred hexagonal number: one dot in the middle and three rings round it. Each bird has six neighbouring places.",
+            "why": "Checks the share of open sides by hand.",
+            "step": "The outermost ring has 18 birds. The six at the corners have three open sides, the twelve between them two: 18 + 24 = 42. Divided by 37 · 6 = 222 that is 18.9 %."
+          },
+          "length": {
+            "title": "Seven birds are 2.38 m",
+            "setting": "37 birds, before the first turn: a hexagon.",
+            "reads": "Up to ten birds stand on a square metre, on a hexagonal grid.",
+            "why": "Checks the length of the huddle in metres by hand.",
+            "step": "On the grid each bird has an area of √3/2 · a², which at ten a square metre is 0.1 m². That gives a = 0.340 m. The middle row of the hexagon has seven birds: 7 · 0.340 m = 2.38 m."
+          },
+          "peclet": {
+            "title": "Péclet number of about 10",
+            "setting": "100 birds, wind 1.9, no whim.",
+            "reads": "The authors refer the wind to the radius L of a round huddle with as many birds. Their first example has 100 birds and a Péclet number of 10.",
+            "why": "Checks the step from the slider’s wind to the authors’ Péclet number.",
+            "step": "100 birds fill 100 · √3/2 · a² = 86.6 a². A circle of that area has a radius of √(86.6/π) · a = 5.25 a, and 1.9 · 5.25 = 9.98."
+          }
+        }
+      },
+      "symbols": {
+        "penguins_t": "average number of turns until the same bird walks again",
+        "penguins_N": "number of birds",
+        "penguins_sigma": "spread of the waits, divided by the number of birds",
+        "penguins_s": "share of open sides",
+        "penguins_l": "length of the huddle",
+        "penguins_a": "distance between two birds",
+        "penguins_n": "birds on a square metre",
+        "penguins_Pe": "Péclet number",
+        "penguins_U": "wind speed",
+        "penguins_L": "radius of a round huddle with as many birds",
+        "penguins_D": "how readily warm and cold air mix",
+        "penguins_w": "wind, the slider"
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "bayestest": {
+      "at": {
+        "thousand": "Mille persone fanno un test per una malattia. Tre di loro ce l’hanno. Il test è buono: trova 99 malati su 100 e lascia passare 99 sani su 100. «Sano» qui vuol dire: senza questa malattia.",
+        "rings": "Faccia fare il test a tutti. Ogni punto è una persona, ogni anello un risultato positivo. Guardi poi quanti anelli stanno attorno a un malato.",
+        "no_advice": "È un esempio di calcolo, senza una malattia né un test precisi. La pagina non dà consigli: che cosa significhi un risultato per una singola persona dipende da che cos’altro si sa di lei."
+      },
+      "view_crowd": "Mille punti, un anello attorno a ogni allarme e sotto gli allarmi divisi in giusti e falsi",
+      "view_curve": "Quota di allarmi giusti secondo la frequenza",
+      "view_arrows": "Un allarme come freccia di uguale lunghezza da tre inizi diversi",
+      "crowd_caption": "Valori medi, arrotondati a persone o messaggi interi. La barra divide tutti gli allarmi: a sinistra quelli giusti, a destra quelli falsi.",
+      "curve_caption_1": "Lo stesso test, un’altra frequenza: ecco la quota di allarmi giusti. Il punto è la Sua impostazione. Verso destra ogni passo moltiplica la frequenza per lo stesso numero.",
+      "curve_caption_2": "Ecco la quota di malati tra chi è positivo due volte. A puntini fini: dopo un solo test. Il punto è la Sua impostazione. Verso destra ogni passo moltiplica la frequenza per lo stesso numero.",
+      "arrows": {
+        "row": "{{n}} su 1000 → {{p}} %"
+      },
+      "status": {
+        "running": "Controllati: {{n}} su 1000. Allarmi finora: {{alarms}}, a ragione: {{right}}.",
+        "few": "In media meno di una persona su 1000 è positiva due volte.",
+        "always": "Un allarme così qui è sempre giusto.",
+        "half": "Un allarme così è giusto nel {{p}} % dei casi, cioè una volta su due.",
+        "wrong": "Un allarme così è giusto nel {{p}} % dei casi, quindi il più delle volte è falso.",
+        "right": "Un allarme così è giusto nel {{p}} % dei casi, cioè il più delle volte."
+      },
+      "play": {
+        "title": "Mille persone fanno il test",
+        "hint": "Guardi dove compaiono anelli. Poi cambi la frequenza della malattia e lasci il test com’è.",
+        "kind": "Che cosa si controlla",
+        "kinds": {
+          "illness": "Persone",
+          "mail": "E-mail"
+        },
+        "tests": "Allarme dopo",
+        "tests_1": "un test",
+        "tests_2": "due test"
+      },
+      "figures": {
+        "all_right": "Risultati giusti",
+        "false_alarms": "Falsi allarmi su 1000",
+        "factor": "Fattore di un allarme",
+        "no_factor": "qui non ci sono falsi allarmi"
+      },
+      "words": {
+        "illness": {
+          "sick": "Malati su 1000 persone",
+          "sensitivity": "Malati trovati",
+          "sensitivity_hint": "Di tutti i malati, un test dichiara positiva questa percentuale. Il termine tecnico è sensibilità.",
+          "specificity": "Sani senza allarme",
+          "specificity_hint": "Di tutti i sani, un test dichiara negativa questa percentuale. Il termine tecnico è specificità.",
+          "alarm_right": "Positivi che sono malati",
+          "quiet_right": "Gli altri che sono sani",
+          "missed": "Malati sfuggiti su 1000",
+          "alarms_1": "Positivi: {{n}}",
+          "alarms_2": "Positivi due volte: {{n}}",
+          "right": "malati: {{n}}",
+          "wrong": "sani: {{n}}",
+          "count_1": "Su 1000 persone circa {{alarms}} sono positive, di cui circa {{right}} malate.",
+          "count_2": "Su 1000 persone circa {{alarms}} sono positive due volte, di cui circa {{right}} malate.",
+          "key": {
+            "sick": "malato",
+            "healthy": "sano",
+            "alarm": "positivo",
+            "once": "positivo una volta sola",
+            "twice": "positivo due volte"
+          }
+        },
+        "mail": {
+          "sick": "Spam su 1000 e-mail",
+          "sensitivity": "Spam catturato",
+          "sensitivity_hint": "Di tutto lo spam, il filtro scarta questa percentuale.",
+          "specificity": "Posta buona che arriva",
+          "specificity_hint": "Di tutta la posta buona, il filtro lascia passare questa percentuale.",
+          "alarm_right": "Scartate che sono spam",
+          "quiet_right": "Arrivate che sono buone",
+          "missed": "Spam passato su 1000",
+          "alarms_1": "Scartate: {{n}}",
+          "right": "spam: {{n}}",
+          "wrong": "posta buona: {{n}}",
+          "count_1": "Su 1000 e-mail il filtro ne scarta circa {{alarms}}, di cui circa {{right}} spam.",
+          "key": {
+            "sick": "spam",
+            "healthy": "posta buona",
+            "alarm": "scartata"
+          }
+        }
+      },
+      "model": {
+        "answer": "Che cosa dice davvero un test positivo? Dice che si è tra i positivi. Quanti di loro siano malati dipende anche da quanto è frequente la malattia. Con tre malati su mille risultano positivi in media 2,97 malati e 9,97 sani. Tra i positivi è quindi malato il 23,0 %, poco meno di un quarto, anche se il 99 % di tutti i risultati è giusto. I sani sono così tanti che il raro errore ne colpisce più di quanti malati ci siano in tutto.",
+        "alarm": "La quota di malati tra i positivi. Sopra stanno i malati con risultato positivo, sotto tutti quelli con risultato positivo. La frequenza h ne fa parte: con 500 malati su mille lo stesso test dà il 99,0 %.",
+        "quiet": "E un risultato negativo? Qui è giusto al 99,997 %. Stupisce meno di quanto sembri: già prima del test è sano il 99,7 %.",
+        "silence": "La quota di sani tra i negativi, con lo stesso ragionamento.",
+        "again": "Se si fa un secondo test ai positivi e risultano di nuovo positivi, il 96,7 % di loro è malato. Questo vale solo se gli errori dei due test non hanno niente a che fare l’uno con l’altro. Lo stesso test, semplicemente ripetuto, può sbagliare di nuovo per lo stesso motivo.",
+        "twice": "La quota di malati tra chi è positivo due volte. Le due quote, quella trovata e quella sbagliata, sono ora al quadrato; quella sbagliata diventa così molto più piccola.",
+        "mail": "Lo stesso calcolo smista la posta. Nel 2003 Paul Graham parlò di un filtro che catturava il 92 % dello spam e intanto tratteneva l’1,16 % della posta buona. Se metà della posta è spam, e questa è una nostra ipotesi, il 98,8 % di ciò che viene scartato è davvero spam. Se lo fosse solo un messaggio su cento, sarebbe il 44,5 %.",
+        "epidemic": "La frequenza di una malattia non resta uguale. Mentre circola un’influenza, cambia di giorno in giorno:"
+      },
+      "computed": {
+        "means": "La pagina calcola valori medi per mille controllati. Il disegno li arrotonda a interi: 2,97 diventa 3. Un vero gruppo di mille se ne discosta, ora verso l’alto, ora verso il basso. Il posto dei malati nel disegno è stato sorteggiato una volta e resta quello.",
+        "left_out": "Fuori dal modello: le malattie che hanno gradi diversi e i test che sbagliano più spesso con certe persone che con altre. Inoltre di rado qualcuno fa un test per puro caso. E i filtri antispam continuano a imparare, come chi manda lo spam."
+      },
+      "sweet": {
+        "trick": "Un allarme non dice dove ci si trova, ma di quanto ci si sposta. Scriva quanti malati ci sono per quanti sani: 3 a 997. Un risultato positivo di questo test rende il rapporto 99 volte più grande, da qualunque inizio. 3 a 997 diventa 297 a 997, cioè il 23,0 %.",
+        "odds": "A sinistra il rapporto tra malati e sani dopo l’allarme, a destra quello di prima, per il fattore del test: qui 0,99 diviso 0,01, cioè 99.",
+        "caption": "Malati a sani, ogni tacca dieci volte di più. Le frecce sono lunghe uguali; solo il loro inizio decide se superano la metà, a 1:1.",
+        "group": "Per questo conta chi fa il test. In un gruppo in cui la malattia è più frequente, la freccia comincia più a destra e lo stesso risultato dice di più.",
+        "survey": "Questo inganna anche gli esperti. Nel 2013 alcuni ricercatori posero questa domanda a 61 medici e studenti di un ospedale della zona di Boston: una persona su 1000 è malata, il test segnala per errore il 5 % dei sani; quanto è probabile che chi ha un risultato positivo sia malato? È giusto circa il 2 %, e in 14 risposero bene. La risposta più frequente fu il 95 %, 27 volte. Il gruppo era piccolo e non sorteggiato.",
+        "doors": "Anche davanti a tre porte l’intuito spesso sbaglia, e contare aiuta:"
+      },
+      "symbols": {
+        "P": "quota di allarmi giusti",
+        "Q": "quota di risultati senza allarme che sono giusti",
+        "P2": "quota di doppi allarmi giusti",
+        "h": "frequenza: quota di malati fra tutti",
+        "e": "quota di malati che il test trova (sensibilità)",
+        "z": "quota di sani che il test lascia passare (specificità)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bayestest": {
+          "asked": {
+            "title": "La domanda a 61 esperti",
+            "setting": "Una persona su 1000 è malata; il test trova ogni malato e segnala il 5 % dei sani.",
+            "reads": "Lo studio calcola l’1,96 %.",
+            "why": "Verifica la quota di malati tra i positivi con la domanda di Boston."
+          },
+          "rare": {
+            "title": "Tre su mille",
+            "setting": "È colpito lo 0,3 %; il test è giusto al 99 % per gli uni e per gli altri.",
+            "reads": "Wikipedia calcola circa il 23 %.",
+            "why": "Verifica l’inizio della pagina."
+          },
+          "even": {
+            "title": "Esattamente metà e metà",
+            "setting": "È malato l’1 %; il test è giusto al 99 %.",
+            "reads": "Wikipedia: il rapporto è uno a uno, cioè il 50 %.",
+            "why": "Verifica il caso in cui la rarità e la qualità del test si compensano."
+          },
+          "quiet": {
+            "title": "Quanto vale un risultato negativo",
+            "setting": "2030 persone, 30 delle quali malate; 20 vengono trovate, 180 sane segnalate per errore.",
+            "reads": "Wikipedia: 1820 negativi su 1830 sono sani, il 99,45 %.",
+            "why": "Verifica la quota di sani tra i negativi."
+          },
+          "twice": {
+            "title": "Positivo due volte",
+            "setting": "Tre malati su 1000, due test indipendenti al 99 % ciascuno.",
+            "reads": "La formula dà il 96,72 %.",
+            "why": "Verifica il secondo test.",
+            "step": "Con un malato scattano entrambi i test con 0,99², con un sano con 0,01². Moltiplicando per 0,003 e 0,997 e facendo il rapporto: 0,0029403 diviso 0,0029403 + 0,0000997."
+          },
+          "spam": {
+            "title": "Il filtro antispam",
+            "setting": "Il filtro cattura il 92 % dello spam e l’1,16 % della posta buona; metà è spam (ipotesi).",
+            "reads": "Il calcolo dà il 98,75 %.",
+            "why": "Verifica la stessa formula con la posta.",
+            "step": "Con tanto spam quanta posta buona la metà si semplifica: 0,92 diviso 0,92 + 0,0116."
+          }
+        }
+      },
+      "symbols": {
+        "bayestest_P": "quota di allarmi giusti",
+        "bayestest_Q": "quota di risultati senza allarme che sono giusti",
+        "bayestest_P2": "quota di doppi allarmi giusti",
+        "bayestest_h": "frequenza: quota di malati fra tutti",
+        "bayestest_e": "quota di malati che il test trova (sensibilità)",
+        "bayestest_z": "quota di sani che il test lascia passare (specificità)"
+      }
+    }
+  }
+}

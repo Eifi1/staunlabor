@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "boatlift": {
+      "at": {
+        "wheel": "En Falkirk, en Escocia, una rueda sube barcos 24 m, en su camino de un canal a otro. En cada extremo de su brazo cuelga una cuba llena de agua. Al girar la rueda, una cuba sube y la otra baja.",
+        "boat": "Un barco entra en una de las cubas. ¿No debería pesar más ahora? No es así. Las dos cubas pesan lo mismo, con barco o sin él.",
+        "page": "Aquí elige los barcos y ve cuánto pesan las cubas y qué deben aportar los motores. La rueda y las cubas tienen al principio los valores de Falkirk. Los barcos son inventados."
+      },
+      "view_scene": "A la izquierda, una rueda con dos cubas en los extremos de su brazo. A la derecha, las dos cubas ampliadas, con agua, barco y peso",
+      "view_power": "Curva de la potencia de los motores durante los cuatro minutos de media vuelta",
+      "view_trick": "Tres columnas de acero, agua y barco: igual de altas sin barco y con un barco que entró navegando, más alta con uno bajado con grúa",
+      "scene": {
+        "rising": "cuba que sube",
+        "sinking": "cuba que baja",
+        "water": "agua",
+        "boat": "barco",
+        "no_boat": "sin barco"
+      },
+      "power": {
+        "axis": "Potencia de los motores, kW",
+        "middle": "a mitad del giro: {{kw}} kW",
+        "minutes": "minutos",
+        "caption": "A trazos: lo que consume el rozamiento en este modelo. Por debajo de cero los motores deben frenar."
+      },
+      "trick": {
+        "without": "sin barco",
+        "open": "compuerta abierta",
+        "shut": "compuerta cerrada",
+        "steel": "cuba",
+        "water": "agua",
+        "boat": "barco",
+        "caption": "Un barco de 20 t: si entra por la compuerta abierta, sustituye al agua. Si se baja con la compuerta cerrada, se suma."
+      },
+      "play": {
+        "title": "Elija los barcos",
+        "hint": "Haga más pesado un barco y observe el peso de las cubas. Luego deje girar la rueda. ¿Qué cambia si una grúa baja el barco con las compuertas cerradas?",
+        "caption": "La rueda es un esquema y gira aquí 30 veces más rápido que en Falkirk. A la derecha, las cubas ampliadas. A trazos: el nivel de la cuba que sube antes de llegar un barco.",
+        "gates": "¿Cómo entra el barco?",
+        "gates_open": "navegando, compuerta abierta",
+        "gates_shut": "grúa, compuerta cerrada",
+        "rising_t": "Barco en la cuba que sube",
+        "sinking_t": "Barco en la cuba que baja",
+        "extra": "Más agua en la cuba que baja",
+        "extra_hint": "Cuánto más alta está el agua allí que en la cuba que sube, con igual carga. Por debajo de cero está más baja. Marcado: 37 mm, el límite en Falkirk.",
+        "area": "Superficie de agua de una cuba",
+        "area_hint": "En Falkirk, unos 200 m². El dibujo no cambia de anchura.",
+        "height": "Altura de elevación",
+        "height_hint": "En Falkirk, 24 m. El tiempo y el rozamiento no cambian en este modelo.",
+        "tiles": {
+          "motor": "Trabajo de los motores, media vuelta",
+          "mean": "Potencia media",
+          "given": "Lo que aporta la diferencia de peso",
+          "lone": "Cuba que sube, sin contrapeso",
+          "boat": "Solo su barco, sin rozamiento",
+          "free": "Agua extra que cubre el rozamiento"
+        },
+        "status": {
+          "equal": "Las dos cubas pesan lo mismo, {{load}} t cada una. Los motores solo vencen el rozamiento: {{kwh}} kWh por media vuelta.",
+          "harder": "La cuba que sube pesa {{more}} t más. Los motores deben subir también eso: {{kwh}} kWh por media vuelta.",
+          "helps": "La cuba que baja pesa {{more}} t más y ayuda. A los motores les quedan {{kwh}} kWh en la media vuelta.",
+          "brakes": "La cuba que baja pesa {{more}} t más. Eso da más de lo que consume el rozamiento: los motores deben frenar {{kwh}} kWh."
+        }
+      },
+      "sweet": {
+        "trick": "Un barco que flota desplaza tanta agua como pesa él mismo. Cuando entra en la cuba por la compuerta abierta, esa misma cantidad de agua sale al canal. Después la cuba pesa lo que pesaba antes.",
+        "balance": "Por eso las dos cubas se equilibran mientras su agua esté a la misma altura. La que baja hace subir a la otra. A los motores les queda sobre todo el rozamiento.",
+        "numbers": "Con su agua, una cuba pesa 300 t. Subirla sola 24 m costaría 19,6 kWh. La rueda necesita 1,5 kWh por media vuelta, la decimotercera parte. Es poco más de lo que una grúa sin rozamiento gastaría solo con el barco de 20 t: 1,3 kWh."
+      },
+      "model": {
+        "intro": "Mientras las compuertas están abiertas, el agua de la cuba está tan alta como la del canal, haya o no un barco dentro.",
+        "open": "El barco desplaza el volumen V, y esa agua pesa tanto como el barco (Arquímedes). Eso falta en la cuba, y el barco aporta lo mismo. Se cancela.",
+        "open_numbers": "En Falkirk una cuba vacía pesa 50 t, y a ellas se suman 250 t de agua sobre unos 200 m², con 1,25 m de profundidad media. Con un barco de 20 t son 230 t de agua y 20 t de barco, otra vez 300 t en total.",
+        "shut": "Si las compuertas ya están cerradas cuando una grúa baja el barco, nada puede salir. El agua sube Δz y la cuba pesa todo el barco de más.",
+        "shut_numbers": "Un barco de 20 t eleva 10 cm el agua sobre 200 m², y la cuba pesa 320 t. Si es la que sube, los motores necesitan en este modelo 2,81 kWh en vez de 1,5.",
+        "energy_intro": "¿Y si las cubas no pesan lo mismo? La más pesada da energía al bajar o la cuesta al subir.",
+        "energy": "Los motores hacen el trabajo del rozamiento, menos lo que la cuba que baja cede en altura por encima de lo que toma la que sube. Si es más ligera, Δm es negativa y el trabajo crece.",
+        "energy_numbers": "Un centímetro de agua sobre 200 m² pesa 2 t y aporta 0,13 kWh en 24 m. En este modelo, 11,5 cm más en la cuba que baja cubrirían todo el rozamiento.",
+        "real": "En Falkirk un sistema de control mantiene iguales los niveles con una diferencia de 37 mm como mucho, según la Wikipedia inglesa. Otras fuentes dan otros límites. En el sentido equivocado, 37 mm cuestan aquí 0,48 kWh. Peterborough, en Canadá, aprovecha la diferencia: la cuba de arriba toma unos 30 cm más de agua, unas 131 t. Baja 19,8 m y sube la otra, sin motor. Eso da 7,1 kWh.",
+        "ship": "Por qué un barco que flota se mantiene derecho lo muestra"
+      },
+      "computed": {
+        "even": "La rueda gira de manera uniforme. Las cubas se mueven en un círculo, por eso suben y bajan más rápido a mitad del giro y nada arriba y abajo.",
+        "power": "Lo que aportan los motores en cada instante: siempre lo mismo contra el rozamiento, menos la potencia de la cuba más pesada que baja. Sumado en la media vuelta da el trabajo E.",
+        "assumed": "De las fuentes proceden la altura de 24 m, 50 t por cuba, 500 t de agua y barcos en total, 22,5 kW y 1,5 kWh por media vuelta. De ahí salen 240 s. Se supone que esos 1,5 kWh valen para cubas igual de pesadas, que corresponden solo al rozamiento y que no cambian con la carga, la superficie ni la altura.",
+        "left_out": "Se omiten el arranque y la parada, los engranajes que mantienen horizontales las cubas, las bombas de los canales, el viento y el vaivén del agua. Los barcos se dibujan como cajas de 80 m². Su calado es solo un esquema."
+      },
+      "symbols": {
+        "m": "masa del barco",
+        "rho": "densidad del agua, 1000 kg/m³",
+        "V": "volumen desplazado",
+        "M": "masa de la cuba con todo su contenido",
+        "M0": "masa de la cuba vacía",
+        "A": "superficie de agua de la cuba",
+        "z": "profundidad del agua antes del barco",
+        "dz": "diferencia de nivel del agua",
+        "E": "trabajo de los motores en media vuelta",
+        "ER": "trabajo contra el rozamiento, 1,5 kWh = 5,4 MJ",
+        "dm": "cuánto más pesa la cuba que baja",
+        "g": "aceleración de la gravedad",
+        "h": "altura de elevación",
+        "P": "potencia de los motores",
+        "PR": "potencia contra el rozamiento, 22,5 kW",
+        "T": "duración de media vuelta",
+        "t": "tiempo desde el inicio"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "boatlift_rho": "densidad del agua, 1000 kg/m³",
+        "boatlift_A": "superficie de agua de la cuba",
+        "boatlift_dz": "diferencia de nivel del agua",
+        "boatlift_dm": "cuánto más pesa la cuba que baja",
+        "boatlift_E": "trabajo de los motores en media vuelta",
+        "boatlift_ER": "trabajo contra el rozamiento, 1,5 kWh = 5,4 MJ",
+        "boatlift_g": "aceleración de la gravedad",
+        "boatlift_h": "altura de elevación",
+        "boatlift_T": "duración de media vuelta",
+        "boatlift_PR": "potencia contra el rozamiento, 22,5 kW",
+        "boatlift_m": "masa del barco",
+        "boatlift_m12": "barcos en las dos cubas",
+        "boatlift_w12": "agua en las dos cubas"
+      },
+      "cases": {
+        "boatlift": {
+          "same_weight": {
+            "title": "Dos barcos, y siguen siendo 500 t",
+            "setting": "Un barco de 35 t en la cuba que sube y otro de 10 t en la que baja, entrados por compuertas abiertas.",
+            "reads": "El agua y los barcos de las dos cubas pesan siempre 500 t en total.",
+            "why": "Comprueba lo esencial: el barco sustituye agua del mismo peso."
+          },
+          "centimetre": {
+            "title": "Un centímetro de agua: 2 t",
+            "setting": "El agua está 1 cm más alta en la cuba que baja, sobre 200 m².",
+            "reads": "En Falkirk, un centímetro de agua equivale a unas dos toneladas.",
+            "why": "Comprueba lo sensible que es el equilibrio al nivel del agua."
+          },
+          "half_turn": {
+            "title": "Media vuelta en 240 s",
+            "setting": "Las dos cubas pesan lo mismo.",
+            "reads": "22,5 kW mueven la rueda y media vuelta cuesta 1,5 kWh.",
+            "why": "Comprueba que la potencia y la energía de la fuente encajan. Otra fuente da unos cuatro minutos.",
+            "step": "Energía entre potencia da el tiempo: 5 400 000 J / 22 500 W = 240 s."
+          },
+          "peterborough": {
+            "title": "Peterborough: 131 t mueven el ascensor",
+            "setting": "Cubas de 429 m², el agua de la que baja 30,5 cm más alta, 19,8 m de altura.",
+            "reads": "Un pie más de agua en la cuba de arriba pesa 130,6 t.",
+            "why": "Comprueba el mismo cálculo en otro ascensor, que funciona con la diferencia. Las medidas de la fuente están redondeadas."
+          },
+          "level_limit": {
+            "title": "37 mm en el sentido equivocado: 1,98 kWh",
+            "setting": "El agua de la cuba que baja está 3,7 cm más baja.",
+            "reads": "El control mantiene los niveles iguales con 37 mm de diferencia como mucho.",
+            "why": "Comprueba lo que cuesta a los motores una diferencia en el límite.",
+            "step": "37 mm sobre 200 m² son 7400 kg. Subidos 24 m: 7400 · 9,80665 · 24 = 1,742 MJ, es decir, 0,484 kWh. Más los 1,5 kWh de rozamiento."
+          },
+          "gates_shut": {
+            "title": "Con las compuertas cerradas: 2,81 kWh",
+            "setting": "Una grúa baja un barco de 20 t en la cuba que sube, con las compuertas cerradas.",
+            "reads": "Al entrar, un barco desplaza agua de su propio peso, que sale de la cuba.",
+            "why": "Comprueba el caso contrario: si el agua no puede salir, el barco cuenta por entero.",
+            "step": "Si nada sale, la cuba pesa 20 000 kg más. 20 000 · 9,80665 · 24 = 4,707 MJ, es decir, 1,308 kWh. Más los 1,5 kWh de rozamiento."
+          }
+        }
+      }
+    }
+  }
+}

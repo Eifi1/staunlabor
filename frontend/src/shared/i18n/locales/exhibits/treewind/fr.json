@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "treewind": {
+      "at": {
+        "storm": "Un arbre se dresse dans la tempête. Le vent pousse sur la cime, et le tronc agit comme un levier de 20 m qui tire sur les racines. Mais, à bien regarder, la cime ne reste pas comme elle était : rameaux et aiguilles se courbent vers l’arrière et se serrent les uns contre les autres.",
+        "page": "Ici, le même arbre se dresse deux fois dans le même vent. À gauche, la cime reste rigide ; à droite, elle se replie. Laissez monter le vent : combien de temps de plus l’arbre de droite tient-il ?"
+      },
+      "view_scene": "Deux arbres identiques côte à côte dans un vent venu de la gauche : la cime de gauche reste large, celle de droite se resserre ; un arbre au-delà de sa limite est à terre",
+      "view_chart": "Charge selon le vent : la courbe de l’arbre rigide monte plus vite et croise la limite à 85 km/h, celle de l’arbre qui cède à 120 km/h seulement",
+      "scene": {
+        "wind": "Vent {{kmh}} km/h",
+        "stiff": "Cime rigide",
+        "gives": "Cime qui cède",
+        "stands": "debout, {{percent}} % de sa limite",
+        "snapped": "tronc cassé",
+        "uprooted": "déraciné"
+      },
+      "chart": {
+        "axis": "Charge au pied en kN m",
+        "foot": "Vent en km/h",
+        "limit": "ce que l’arbre supporte",
+        "stiff": "rigide",
+        "gives": "cède",
+        "caption": "Le pin du début, 25 m de haut et 30 cm d’épaisseur. Là où une courbe croise la ligne en tirets, l’arbre tombe."
+      },
+      "play": {
+        "title": "Laissez venir la tempête",
+        "hint": "Le bouton de départ fait monter le vent, le curseur l’arrête. Baissez le vent, et les deux arbres se redressent.",
+        "caption": "Les deux arbres sont identiques, seules les cimes diffèrent. Celle de droite est dessinée d’autant plus étroite que son coefficient de traînée a baissé. Troncs trop épais, inclinaison seulement suggérée.",
+        "species": "Arbre",
+        "pine": "Pin sylvestre",
+        "spruce": "Épicéa",
+        "roots": "Racines",
+        "shallow": "superficielles",
+        "deep": "profondes",
+        "wind": "Vent à la cime",
+        "wind_hint": "Un vent régulier, sans rafales. Au-dessus de 90 km/h, rien n’est mesuré : la cime ne se replie alors pas davantage dans le modèle.",
+        "height": "Hauteur",
+        "diameter": "Diamètre du tronc",
+        "diameter_hint": "Pris à hauteur de poitrine, à 1,3 m du sol. Tous les mélanges ne poussent pas en forêt : 35 m de haut sur 15 cm tombent ici par vent léger.",
+        "stands": "L’arbre qui cède tient jusqu’à",
+        "stiff_stands": "L’arbre rigide tient jusqu’à",
+        "load": "Charge au pied, qui cède",
+        "stiff_load": "Charge au pied, rigide",
+        "snap": "Le tronc supporte",
+        "uproot": "Les racines supportent",
+        "push": "Poussée sur la cime, qui cède",
+        "drag": "Coefficient de traînée, qui cède",
+        "area": "Surface de la cime au repos",
+        "stem": "Masse du tronc",
+        "status": {
+          "calm": "Pas de vent : rien ne pousse sur les cimes.",
+          "same": "Jusqu’à 36 km/h, aucune cime ne se replie dans ce modèle. Les deux arbres portent autant.",
+          "both_stand": "Les deux arbres sont debout. Celui qui cède porte {{percent}} % de la charge du rigide.",
+          "one_down": "L’arbre rigide est à terre, celui qui cède est debout : il ne porte que {{percent}} % de la charge.",
+          "both_down": "Les deux sont à terre. L’arbre rigide a tenu jusqu’à {{stiff}} km/h, celui qui cède jusqu’à {{gives}} km/h.",
+          "thin": "Les deux sont à terre : ce tronc est si mince qu’il casse dès {{gives}} km/h, avant que la cime ne se replie."
+        }
+      },
+      "sweet": {
+        "answer": "Parce que leur cime cède. Elle se replie au vent, lui offre moins de surface et le laisse mieux passer. La poussée croît donc plus lentement que sur une chose rigide. Dans ce modèle, un pin de 25 m à la cime rigide serait à terre à 85 km/h. Avec une cime qui cède, il tient dans le modèle jusqu’à 120 km/h.",
+        "gain": "À 90 km/h, le vent pousse sur la cime repliée aussi fort que pèsent un peu plus de 210 kg, sur la rigide comme un peu plus de 420 kg : moitié moins de charge. Cela vaut au pin environ 40 % de vent en plus avant de tomber. L’épicéa se replie moins. Aussi haut et aussi épais, il tient jusqu’à 85 au lieu de 68 km/h.",
+        "real": "L’arbre qui cède peut tomber lui aussi. Pour la tempête Klaus, qui a frappé le sud-ouest de la France en 2009, aucun dégât n’est relevé en dessous de 72 km/h, et au-dessus de 151 km/h plus de la moitié des arbres ont cassé. Il s’agit de rafales d’une seconde. Le modèle, lui, compte avec un vent régulier à la cime. Les rafales et le balancement chargent encore davantage un arbre."
+      },
+      "model": {
+        "intro": "Le vent pousse sur la cime, le tronc transmet la poussée au sol. Si l’arbre tombe, c’est le tronc qui cède, ou les racines.",
+        "push": "La poussée du vent sur la cime. On compte la surface de la cime au repos, prise comme un losange. Si C ne changeait pas, un vent double donnerait quatre fois la poussée.",
+        "folds": "La cime cède : plus le vent est fort, plus le coefficient de traînée est petit. Pour le pin, n = 0,75, pour l’épicéa 0,51. Un vent double, 86 au lieu de 43 km/h, ne donne ainsi au pin que 2,4 fois la poussée.",
+        "measured": "Ces valeurs viennent d’essais en soufflerie et valent de 36 à 90 km/h. En dessous et au-dessus, C ne bouge plus dans le modèle. Pour l’épicéa, le modèle forestier ForestGALES prend les mêmes valeurs que pour l’épicéa de Sitka, une autre espèce. En biologie, −n s’appelle l’exposant de Vogel. Dans un autre essai, les cimes de jeunes conifères offraient au vent, à 72 km/h, de 36 à 54 % de surface en moins (Rudnicki, Mitchell et Novak, 2004).",
+        "load": "La charge au pied est la poussée multipliée par la hauteur du milieu de la cime. S’y ajoutent 13,6 %, parce que le poids de l’arbre penché tire aussi.",
+        "limits": "Ce que l’arbre supporte. Le tronc casse quand la contrainte dans sa couche extérieure atteint la résistance du bois vert. Vers le bas, il est juste assez plus épais pour que la contrainte soit partout la même. Ce que supportent les racines, on le sait par des essais où des arbres ont été renversés au treuil : cela croît avec la masse du tronc.",
+        "which": "La résistance du tronc croît avec le cube de son épaisseur, la tenue des racines plus lentement. Dans le modèle, les arbres minces cassent donc, et les gros sont déracinés. À 25 m de haut avec des racines superficielles, la limite est à environ 25 cm pour le pin et 28 cm pour l’épicéa."
+      },
+      "computed": {
+        "direct": "Pas besoin ici de pas dans le temps : le vent est régulier, et la charge le suit aussitôt. On cherche le vent auquel la charge est juste égale à ce que l’arbre supporte.",
+        "wind": "La première ligne vaut pour l’arbre rigide : sa charge croît avec le carré du vent. La deuxième la convertit pour celui qui cède, dont la charge ne croît que comme u puissance 2 − n. La troisième prend sa place s’il en sort plus de 90 km/h. Jusqu’à 36 km/h, les deux sont égales.",
+        "numbers": "Tous les nombres sur la cime, le bois et les racines viennent de ForestGALES, le modèle de risque de vent de la recherche forestière britannique. D’après lui, le pin du début a une cime de 4,3 m de large et 9,2 m de haut, soit 20 m², et un tronc de 612 kg. Ses racines supportent 86 kN m, le tronc 111 kN m. Il serait donc déraciné.",
+        "left_out": "Ne sont pas calculés les rafales et le balancement, les arbres voisins qui abritent, la pourriture, le sol détrempé ou gelé et la neige. Il manque aussi que les arbres des lieux venteux s’enracinent plus fermement. Cette page ne dit pas si un arbre donné est sûr."
+      },
+      "symbols": {
+        "F": "poussée du vent sur la cime",
+        "rho": "masse volumique de l’air",
+        "C": "coefficient de traînée de la cime",
+        "A": "surface de la cime au repos",
+        "u": "vent à la cime",
+        "c": "coefficient de l’espèce, rapporté à 1 m/s",
+        "n": "à quel point la cime cède",
+        "M": "charge au pied du tronc",
+        "w": "supplément pour le poids de l’arbre penché, 1,136",
+        "a": "hauteur du milieu de la cime",
+        "MT": "ce que le tronc supporte, au pied",
+        "k": "ce que branches et nœuds laissent de la résistance",
+        "sigma": "résistance du bois vert",
+        "d": "diamètre du tronc à hauteur de poitrine",
+        "MW": "ce que les racines supportent",
+        "K": "tenue des racines par kilogramme de tronc",
+        "m": "masse du tronc",
+        "us": "vent jusqu’auquel l’arbre rigide tient",
+        "umax": "vent jusqu’auquel l’arbre qui cède tient",
+        "u0": "vent à partir duquel la cime se replie, 10 m/s",
+        "u1": "vent jusqu’auquel on a mesuré, 25 m/s",
+        "Mmax": "la plus petite des valeurs du tronc et des racines",
+        "M0": "charge à 10 m/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "treewind": {
+          "vogel": {
+            "title": "Pin en soufflerie : exposant −0,72",
+            "setting": "Pin sylvestre, 25 m, 30 cm, vent de 65 km/h.",
+            "reads": "De combien la poussée croît moins vite que le carré du vent.",
+            "why": "Vérifie le repli de la cime. La valeur figure dans un article de synthèse de 2019, le nombre de la page dans ForestGALES. Les deux remontent à des mesures de Mayhead (1973) et s’écartent de 4 %."
+          },
+          "half": {
+            "title": "À 90 km/h, moitié moins de charge",
+            "setting": "Pin sylvestre, 25 m, 30 cm, vent de 90 km/h.",
+            "reads": "La charge de la cime qui cède, divisée par celle de la rigide.",
+            "why": "C’est tout le gain : dans ce modèle, se replier n’apporte pas plus au pin.",
+            "step": "Les deux charges ne diffèrent que par le coefficient de traînée. Il baisse comme u puissance −0,75 à partir de sa valeur à 10 m/s. À 25 m/s, il reste 2,5 puissance −0,75 = 0,503."
+          },
+          "snap": {
+            "title": "Le tronc supporte 111 kN m",
+            "setting": "Pin sylvestre, 25 m, 30 cm.",
+            "reads": "La charge au pied à laquelle le tronc casse.",
+            "why": "Vérifie le bois et l’épaisseur. L’épaisseur compte au cube : une erreur se verrait aussitôt.",
+            "step": "π/32 · 0,85 · 46 MPa · (0,3 m)³ = 103,6 kN m à hauteur de poitrine. Le levier y est plus court de 1,3 m qu’au sol. Ramené au pied : 103,6 · 20,38/19,08 = 110,7 kN m."
+          },
+          "uproot": {
+            "title": "Les racines supportent 86 kN m",
+            "setting": "Pin sylvestre, 25 m, 30 cm, racines superficielles.",
+            "reads": "La charge au pied à laquelle les racines cèdent.",
+            "why": "La plus petite des deux valeurs décide : ce pin est déraciné avant que son tronc ne casse.",
+            "step": "Le volume du tronc est 8,6·10⁻⁵ · 30^1,634 · 25^1,080 = 0,720 m³. Fois 850 kg/m³, cela fait 612 kg, fois 140,1 N m/kg, 85,8 kN m."
+          },
+          "stiff": {
+            "title": "Épicéa rigide : jusqu’à 68 km/h",
+            "setting": "Épicéa, 25 m, 30 cm, racines superficielles, vent de 68 km/h.",
+            "reads": "Le vent jusqu’auquel l’épicéa tient avec une cime rigide.",
+            "why": "Vérifie ensemble la poussée, le levier et la limite. ForestGALES donne la traînée de la cime pour l’épicéa de Sitka et prend la même pour cet épicéa.",
+            "step": "Les racines supportent 85,8 kN m. À 1 m/s, la charge est 0,5 · 1,136 · 1,2226 · 0,726 · 24,4 m² · 19,33 m = 238 N m, et elle croît avec le carré. √(85 804/238) = 19,0 m/s, soit 68 km/h."
+          },
+          "gives": {
+            "title": "Épicéa qui cède : jusqu’à 85 km/h",
+            "setting": "Épicéa, 25 m, 30 cm, racines superficielles, vent de 83 km/h.",
+            "reads": "Le vent jusqu’auquel l’épicéa tient avec une cime qui cède.",
+            "why": "La réponse de la page, pour l’arbre dont le repli agit jusqu’au bout. Le repli aussi (n = 0,51) est celui de l’épicéa de Sitka.",
+            "step": "À partir de 10 m/s, la charge croît comme u puissance 1,49 au lieu de u². De 19,0 m/s on passe à 10 · 1,90 puissance 2/1,49 = 23,7 m/s, soit 85 km/h."
+          }
+        }
+      },
+      "symbols": {
+        "treewind_F": "poussée du vent sur la cime",
+        "treewind_u": "vent à la cime",
+        "treewind_V": "exposant de Vogel",
+        "treewind_M": "charge au pied du tronc",
+        "treewind_Ms": "charge au pied de l’arbre rigide",
+        "treewind_u0": "vent à partir duquel la cime se replie, 10 m/s",
+        "treewind_n": "à quel point la cime cède",
+        "treewind_MT": "ce que le tronc supporte, au pied",
+        "treewind_k": "ce que branches et nœuds laissent de la résistance",
+        "treewind_sigma": "résistance du bois vert",
+        "treewind_d": "diamètre du tronc à hauteur de poitrine",
+        "treewind_a": "hauteur du milieu de la cime",
+        "treewind_MW": "ce que les racines supportent",
+        "treewind_K": "tenue des racines par kilogramme de tronc",
+        "treewind_rhoH": "masse volumique du bois vert",
+        "treewind_VH": "volume du tronc",
+        "treewind_us": "vent jusqu’auquel l’arbre rigide tient",
+        "treewind_w": "supplément pour le poids de l’arbre penché, 1,136",
+        "treewind_rho": "masse volumique de l’air",
+        "treewind_C0": "coefficient de traînée de la cime rigide",
+        "treewind_A": "surface de la cime au repos",
+        "treewind_umax": "vent jusqu’auquel l’arbre qui cède tient"
+      }
+    }
+  }
+}

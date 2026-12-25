@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "cocktail": {
+      "at": {
+        "party": "Beaucoup de gens parlent, et pourtant vous pouvez suivre l’un d’eux. Bouchez une oreille, et cela devient plus difficile. La seconde oreille n’entend donc pas simplement la même chose une fois de plus.",
+        "you": "Ici, une voix et une foule entourent quelqu’un qui écoute. La voix est un seul son pur, la foule un bruit régulier. Vous choisissez où elles se trouvent, la force du son, et si une oreille écoute ou les deux."
+      },
+      "view_party": "Une tête vue de dessus avec une voix et une foule bruyante autour ; à côté, ce qu’entend une oreille et ce qui reste quand on compare les deux",
+      "view_around": "Le gain de la seconde oreille pour chaque direction du bruit",
+      "view_pitch": "Le gain de la seconde oreille pour chaque hauteur, avec les mesures de Hirsh",
+      "scene": {
+        "voice": "voix",
+        "noise": "foule",
+        "one": "Ce qu’entend une oreille",
+        "both": "Les deux oreilles comparées",
+        "plugged": "Oreille gauche bouchée",
+        "tone": "le son retentit au milieu"
+      },
+      "chart": {
+        "gain": "gain de la seconde oreille, dB",
+        "needs": "en tirets : ce qu’il faut au son",
+        "measured": "cercles : mesuré, son inversé dans une oreille",
+        "around": "direction du bruit (0° = devant)",
+        "pitch": "hauteur du son, Hz",
+        "around_caption": "Si le bruit est dans la direction de la voix, ou à sa place en miroir, devant et derrière échangés, le gain est nul. Là où la courbe passe au-dessus des tirets, les deux oreilles entendent le son.",
+        "pitch_caption": "La courbe est le maximum que donne le modèle sans écho. Les cercles sont les moyennes des trois auditeurs de Hirsh, au casque. Le point plein est votre réglage."
+      },
+      "play": {
+        "title": "Suivez la voix",
+        "hint": "Laissez le bruit tourner autour de la tête. Où le son sort-il du bruit, et où disparaît-il ? Bouchez ensuite l’oreille gauche.",
+        "caption": "À droite, le bruit est dessiné aussi fort qu’il gêne encore, d’après le gain du modèle. Les oscillations elles-mêmes sont un exemple.",
+        "ears": "Qui écoute",
+        "ears_one": "Une oreille",
+        "ears_both": "Les deux oreilles",
+        "kind": "Où",
+        "kind_room": "Dans la pièce",
+        "kind_flipped": "Au casque, son inversé",
+        "noise": "Direction de la foule",
+        "noise_hint": "0° est devant, 90° à droite, 180° derrière. La déplacer arrête la promenade.",
+        "voice": "Direction de la voix",
+        "voice_hint": "Qui se tourne vers la voix l’a à 0°.",
+        "level": "Force du son",
+        "level_hint": "0 dB : une oreille seule entend tout juste le son dans ce bruit. En dessous, elle le perd.",
+        "pitch": "Hauteur du son",
+        "pitch_hint": "Plus le son est aigu, moins les oreilles arrivent à superposer ses oscillations.",
+        "alike": "Bruit pareil aux deux oreilles",
+        "alike_hint": "100 % sans écho. Dans une pièce qui résonne, chaque oreille reçoit un bruit à elle.",
+        "gain_tile": "Gain de la seconde oreille",
+        "weaker_tile": "Comme si le bruit était plus faible",
+        "most_tile": "Au plus à cette hauteur",
+        "apart_tile": "Décalage entre voix et bruit",
+        "voice_tile": "Voix : retard entre les oreilles",
+        "noise_tile": "Bruit : retard entre les oreilles",
+        "phones_note": "seulement dans la pièce",
+        "sound_hint": "Seulement au casque, et commencez doucement. Du bruit avec deux sons brefs, encore et encore, selon votre réglage. Que vous entendiez le son dépend aussi de vous et du casque.",
+        "status": {
+          "loud": "Le son est assez fort : une oreille seule l’entend déjà, {{l}} dB au-dessus de sa limite.",
+          "one_lost": "Une oreille seule perd le son : il est {{l}} dB trop faible pour elle.",
+          "both_heard": "Les deux oreilles ensemble entendent le son, {{s}} dB au-dessus de leur limite. Une oreille seule le perdrait.",
+          "both_lost": "La seconde oreille apporte {{g}} dB, mais il manque encore {{s}} dB. Le son reste caché.",
+          "no_gain": "La seconde oreille n’apporte rien ici. Le son reste caché, il manque {{s}} dB."
+        }
+      },
+      "sweet": {
+        "two": "Le bruit arrive aux deux oreilles avec un certain retard, la voix avec un autre. Si le cerveau décale le son d’une oreille jusqu’à ce que le bruit coïncide des deux côtés, il peut soustraire l’un de l’autre. Le bruit disparaît. La voix ne coïncide pas après le décalage, il en reste donc quelque chose.",
+        "minus": "Les deux oreilles après le décalage : le bruit n est le même dans les deux, la voix s arrive un peu plus tard dans l’une. Si l’on soustrait l’une de l’autre, n disparaît.",
+        "where": "Cela ne marche que si la voix et le bruit ont des retards différents. Si les deux sont devant, la voix disparaît aussi. Il en va de même si le bruit est exactement derrière : là aussi, les deux retards sont nuls. Avec la voix devant et le bruit à 60°, un son de 500 Hz peut être dans ce modèle 9,6 dB plus faible que pour une oreille. C’est comme si le bruit n’avait plus qu’un neuvième de sa puissance.",
+        "voice": "On suit donc une voix parmi beaucoup d’autres en profitant de ce qu’elle vient d’ailleurs. Ce n’est pas tout. La tête protège une oreille d’une partie du bruit, et la hauteur de la voix, le sens des mots et l’attention aident aussi. La page ne calcule que la comparaison."
+      },
+      "model": {
+        "intro": "La théorie s’appelle égalisation et annulation ; Nathaniel Durlach l’a proposée en 1963. Elle dit ce qui en résulte, non où cela se passe dans le cerveau. On ne le sait pas.",
+        "phase": "Ce qui compte, c’est de combien les oscillations de la voix et du bruit sont décalées l’une par rapport à l’autre entre les oreilles. Le mieux est une demi-oscillation, 180°. Les oscillations entières ne comptent pas.",
+        "gain": "De combien de décibels le son peut être plus faible avec deux oreilles qu’avec une. En haut se trouve ce qui reste de la voix, en bas ce qui reste du bruit. Un résultat négatif compte pour zéro : ici, une seconde oreille ne nuit jamais.",
+        "why_k": "Si les oreilles se superposaient exactement, k vaudrait 1 et un bruit sans écho disparaîtrait tout à fait. Mais elles ne sont pas si exactes.",
+        "errors": "La théorie donne à chaque oreille deux erreurs au hasard : 0,25 de la force et 105 millionièmes de seconde. Pour les sons aigus, c’est une grande partie d’une oscillation. C’est pourquoi k croît vite et le gain se perd.",
+        "measured": "Ira Hirsh a mesuré l’effet en 1948 sur trois auditeurs au casque. Le bruit était le même dans les deux oreilles, le son inversé dans l’une. Cela a apporté 13,6 dB à 200 Hz, 10,8 dB à 500 Hz et 7,6 dB à 1000 Hz. Le modèle donne 14,1, 10,7 et 6,1 dB. À 100 Hz, il se trompe beaucoup : 14,9 dB au lieu de 5,5. Pour les sons aigus, on a encore mesuré environ 2,5 dB, là où le modèle n’a presque plus rien.",
+        "speech": "La parole est faite de nombreuses hauteurs, et les aiguës gagnent peu. Pour la parole, la comparaison des oreilles apporte jusqu’à 4 dB environ. Dans une étude avec 45 auditeurs, deux voix gênantes, déplacées de devant à 30° de chaque côté, pouvaient être en moyenne 5,6 dB plus fortes ; tout ce qui aide y est compris.",
+        "to_locate": "Comment les deux oreilles tirent une direction du même retard :",
+        "to_masking": "Pourquoi un son fort en cache un faible :",
+        "to_silence": "Soustraire un son d’un autre se fait aussi dans l’air :"
+      },
+      "computed": {
+        "steps": "Les retards sont ceux d’un son continu autour d’une boule rigide de la taille d’une tête, avec une oreille de chaque côté. Il en découle le décalage et, par les formules ci-dessus, le gain. Rien n’est calculé pas à pas dans le temps.",
+        "level": "La force se compte à partir du son qu’une oreille entend tout juste. Pour le son émis, c’est 15,8 dB au-dessus du niveau du bruit dans un hertz, comme dans la mesure de Hirsh à 500 Hz. La page prend cette valeur pour toutes les hauteurs.",
+        "drawn": "Dans le dessin, le son à 0 dB est aussi fort que le bruit proche de sa hauteur. C’est une règle approximative pour ce qu’une oreille peut encore séparer.",
+        "left_out": "Sont laissés de côté l’ombre de la tête et les différences de force entre les oreilles, la vraie parole, l’attention et les différences entre les personnes. L’écho rend ici seulement le bruit moins pareil aux deux oreilles. Il ne brouille pas la voix."
+      },
+      "symbols": {
+        "L": "son à une oreille, décalé pour coïncider",
+        "R": "son à l’autre oreille",
+        "n": "oscillation du bruit",
+        "s": "oscillation de la voix",
+        "t": "temps",
+        "delta": "ce qui reste du retard de la voix après le décalage",
+        "phase": "décalage entre voix et bruit",
+        "f": "hauteur du son",
+        "ts": "retard de la voix entre les oreilles",
+        "tn": "retard du bruit entre les oreilles",
+        "G": "gain de la seconde oreille",
+        "k": "inexactitude de la superposition des oreilles ; 1 est exact",
+        "rho": "à quel point le bruit est pareil aux deux oreilles, de 0 à 1",
+        "sa": "erreur au hasard sur la force, 0,25",
+        "st": "erreur au hasard sur le temps, 105 µs"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cocktail_G": "gain de la seconde oreille",
+        "cocktail_k": "inexactitude de la superposition des oreilles",
+        "cocktail_f": "hauteur du son",
+        "cocktail_phase": "décalage entre voix et bruit",
+        "cocktail_rho": "à quel point le bruit est pareil aux deux oreilles, de 0 à 1",
+        "cocktail_P": "puissance qui reste ; la barre indique la moyenne sur toutes les erreurs",
+        "cocktail_alpha": "décalage entre les deux oscillations",
+        "cocktail_delta": "erreur au hasard sur le temps entre les oreilles : 105 µs dans chacune"
+      },
+      "cases": {
+        "cocktail": {
+          "low": {
+            "title": "Son inversé à 200 Hz : 13,6 dB",
+            "setting": "Casque, le bruit pareil aux deux oreilles, le son inversé dans l’une, 200 Hz.",
+            "reads": "Le gain de la seconde oreille ; comparé aux auditeurs de Hirsh, 74,0 moins 60,4 dB.",
+            "why": "Vérifie la théorie sur des personnes. Les gains des trois auditeurs allaient de 11,8 à 14,8 dB, on admet donc 10 %."
+          },
+          "middle": {
+            "title": "Son inversé à 500 Hz : 10,8 dB",
+            "setting": "Comme avant, à 500 Hz.",
+            "reads": "Le gain ; comparé aux auditeurs de Hirsh, 74,9 moins 64,1 dB.",
+            "why": "Vérifie la hauteur avec laquelle la page commence. Les auditeurs allaient de 10,2 à 11,2 dB ; on admet de nouveau 10 %."
+          },
+          "higher": {
+            "title": "Son inversé à 1000 Hz : 7,6 dB",
+            "setting": "Comme avant, à 1000 Hz.",
+            "reads": "Le gain ; comparé aux auditeurs de Hirsh, 74,2 moins 66,6 dB.",
+            "why": "Vérifie à quelle vitesse le gain baisse. Le modèle donne 6,1 dB, un cinquième de moins ; les auditeurs allaient de 6,0 à 9,0 dB. On admet donc 20 %."
+          },
+          "behind": {
+            "title": "Voix devant, bruit derrière : aucun gain",
+            "setting": "Voix à 0°, bruit à 180°, 500 Hz, sans écho.",
+            "reads": "Le gain quand les deux ont le même retard.",
+            "why": "Vérifie que ce n’est pas la direction qui compte, mais le retard : deux places opposées peuvent se cacher l’une l’autre."
+          },
+          "echo": {
+            "title": "Bruit sans rien de commun : 2,7 dB",
+            "setting": "Casque, son inversé, 500 Hz, à chaque oreille un bruit à elle.",
+            "reads": "Le gain quand on ne peut rien soustraire du bruit.",
+            "why": "Vérifie l’autre bout du réglage de l’écho, sur la formule et les constantes de deux sources."
+          },
+          "errors": {
+            "title": "Moyenne sur les erreurs : 9,6 dB",
+            "setting": "Le début de la page : voix devant, bruit à 60°, 500 Hz.",
+            "reads": "La puissance qui reste de la voix et du bruit, en moyenne sur 4000 pas de l’erreur au hasard.",
+            "why": "Vérifie que k est bien ce que donnent deux oreilles inexactes.",
+            "step": "Deux oscillations de taille 1, décalées de α, laissent 2 − 2 cos α quand on les soustrait. Si chaque taille varie au hasard de 0,25, le 2 devient 2 · (1 + 0,25²). Si chaque temps varie de 105 µs, on prend la moyenne du cosinus sur l’erreur δ. La voix divisée par le bruit donne le gain."
+          }
+        }
+      }
+    }
+  }
+}

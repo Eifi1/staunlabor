@@ -790,6 +790,9 @@ def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):
     wires = [k["figures"] for k in stored["powerline"]["lines"]]
     assert {f["arrives"] for f in wires} == {True, False}, "a town that gets its power, and one that does not"
     assert {f["hot"] for f in wires} == {True, False}, "a wire hotter than its data sheet allows, and not"
+    turned = {m["phase"] for k in stored["reactionwheel"]["setups"] for _, m in k["moments"]}
+    ends = {"level", "loading", "lost", "unloading", "empty"}
+    assert turned == {"blocked", "still", "turning", "done"} | ends, "every state of telescope and wheel"
     halves = stored["magdeburg"]
     played = [f[2] for b in halves["balls"] for f in b["figures"]]
     assert {f["holds"] for f in played} == {True, False}, "held, and parted"

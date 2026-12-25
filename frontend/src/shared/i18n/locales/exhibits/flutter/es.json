@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "flutter": {
+      "at": {
+        "deck": "Se ve en corte el tablero del antiguo puente de Tacoma Narrows, de 11,9 m de ancho, colgado de sus péndolas. Desde la izquierda sopla un viento constante. El tablero ha recibido un pequeño empujón y gira de un lado a otro en torno a su centro.",
+        "wind": "Con viento flojo se calma. A partir de cierta fuerza, cada oscilación es un poco mayor que la anterior, aunque el viento no sopla a ráfagas ni a ningún compás.",
+        "real": "El 7 de noviembre de 1940 el puente, en el estado de Washington (EE. UU.), se retorció de un lado a otro durante cerca de una hora con un viento de 68 km/h; después se desprendió su parte central. Tenía solo cuatro meses. No murió ninguna persona, solo un perro que se había quedado en un coche sobre el puente."
+      },
+      "view_scene": "El tablero del puente en corte entre dos péndolas, inclinado hacia un lado; el viento desde la izquierda, en flechas, y remolinos sobre el tablero",
+      "view_trace": "La inclinación del tablero durante los últimos cuatro minutos, con los límites de la página a 40° hacia ambos lados",
+      "view_trick": "Lo que el aire aporta al giro según el viento: primero bajo cero, luego en ascenso; la curva del puente antiguo corta el amortiguamiento a 30 km/h, la de un tablero cuatro veces más rígido a 60 km/h",
+      "scene": {
+        "wind": "Viento {{kmh}} km/h",
+        "twist": "Amplitud {{deg}}°"
+      },
+      "trace": {
+        "axis_time": "minutos",
+        "caption": "La inclinación del tablero. A trazos: a 40° la página detiene el crecimiento."
+      },
+      "trick": {
+        "axis_share": "por ciento del amortiguamiento crítico",
+        "axis_wind": "viento (km/h)",
+        "kmh": "{{n}} km/h",
+        "old": "el aire aporta: puente antiguo",
+        "stiff": "el aire aporta: cuatro veces más rígido",
+        "own": "el tablero quita: su amortiguamiento",
+        "caption": "Por encima de la línea de puntos el aire aporta más de lo que quita el tablero, y el giro crece. A trazos: más allá de la medición, prolongado con el último valor."
+      },
+      "play": {
+        "title": "Viento sobre el tablero",
+        "hint": "Al principio sopla el viento de aquella mañana. Redúzcalo hasta que el tablero se calme. ¿Dónde está el límite? ¿Y qué cambia un tablero más rígido?",
+        "caption": "El tablero y su inclinación están a escala; el tiempo corre cinco veces más rápido. Los remolinos son un esbozo y no entran en el cálculo. A 40° la página detiene el crecimiento, y nunca deja que la amplitud baje de medio grado.",
+        "ahead": "+1 minuto",
+        "to_critical": "Viento en el límite",
+        "to_start": "7 de noviembre de 1940",
+        "wind": "Viento",
+        "wind_hint": "Constante, de través al puente. Marcas: el límite del puente antiguo y el viento del 7 de noviembre de 1940.",
+        "stiffness": "Rigidez a la torsión",
+        "stiffness_hint": "En comparación con el puente antiguo. Un tablero cuatro veces más rígido oscila el doble de rápido.",
+        "damping": "Amortiguamiento propio",
+        "damping_hint": "En por ciento del amortiguamiento con el que el tablero ya no oscilaría de un lado a otro. Para el puente antiguo se considera probable un 0,5 %; no se midió.",
+        "critical_tile": "Límite: desde aquí el giro crece",
+        "fed_tile": "Amortiguamiento que quita el aire (bajo cero: añade)",
+        "net_tile": "Amortiguamiento que queda",
+        "reach_tile": "De 2° a 40° en",
+        "reach_none": "no crece",
+        "beat_tile": "Ritmo del giro",
+        "shed_tile": "Ritmo de los vórtices tras el tablero en reposo",
+        "in_time_tile": "Viento con el que ambos ritmos serían iguales",
+        "status": {
+          "seconds": "{{n}} s",
+          "minutes": "{{n}} minutos",
+          "steady": "Justo en el límite: el aire aporta tanto como quita el tablero. La amplitud se queda como está.",
+          "grows": "El aire aporta más de lo que quita el tablero: la amplitud se duplica en {{time}}.",
+          "full": "Se han alcanzado los 40°, más o menos lo que se retorció el puente real. Aquí la página detiene el crecimiento; la ecuación no conoce final.",
+          "dies": "El tablero quita más de lo que aporta el aire: la amplitud se reduce a la mitad en {{time}}.",
+          "brakes": "El aire no aporta nada, incluso ayuda a frenar: la amplitud se reduce a la mitad en {{time}}.",
+          "calm": "El giro se ha apagado, salvo el medio grado que la página deja.",
+          "beyond": "Un viento tan fuerte queda más allá de la medición; la página usa el último valor medido."
+        }
+      },
+      "sweet": {
+        "trick": "Entonces, ¿por qué se cayó? Porque el viento ya no frenaba el giro, sino que lo impulsaba. Todo tablero quita algo a sus oscilaciones por rozamiento, y un viento flojo le ayuda. Por encima del límite ocurre lo contrario: el aire empuja a favor del movimiento y, como es el propio giro el que decide cuándo empuja, el momento siempre es el justo. Cada oscilación crece y la próxima vez recibe más. Eso se llama flameo.",
+        "swirls": "¿Cómo lo hace el aire? Según una imagen del investigador A. Larsen, en el borde delantero se forma un remolino cada vez que el tablero pasa por la horizontal: arriba cuando el borde sube, abajo cuando baja. Un remolino succiona. Tira, pues, del borde hacia donde ya va, y luego recorre el tablero. Si lo cruza en menos de una oscilación, da al giro más de lo que le quita.",
+        "myth": "A menudo se dice que el viento empujó el puente a su propio compás, en resonancia. Pero los vórtices que se desprenden tras un tablero en reposo habrían llegado aquella mañana unas 0,85 veces por segundo, alrededor de cuatro veces más a menudo que el giro. Habrían ido al compás a 16 km/h, y con ese viento, según la curva medida, el aire incluso frena un poco el giro.",
+        "cure": "¿Qué ayuda? Un tablero más rígido oscila más rápido, y el límite sube con él: cuatro veces más rígido, 60 en vez de 30 km/h. Para el viento de aquella mañana haría falta en este modelo algo más de cinco veces. El doble de amortiguamiento solo da 37 km/h. Su sucesor de 1950 recibió una celosía abierta de 10 m de canto en lugar de las vigas cerradas de 2,4 m, y franjas de rejilla en la calzada que dejan pasar el aire. Algunos puentes más nuevos tienen para ello una ranura en el centro.",
+        "open": "¿Por qué empezó el giro tan de repente? Hasta cerca de las 10 el puente solo oscilaba arriba y abajo, y después el viento apenas cambió. El informe sobre el derrumbe señala una abrazadera del cable principal que se deslizó. Este modelo no dice nada al respecto."
+      },
+      "model": {
+        "intro": "La página sigue a K. Yusuf Billah y Robert Scanlan, que en 1991 mostraron lo que muchos libros de texto explican mal de este derrumbe. El tablero solo puede girar en torno a su centro. Ninguna fuerza depende del reloj: el aire actúa como un segundo amortiguamiento, y este puede cambiar de signo.",
+        "growth": "Esta es la amplitud al cabo del tiempo t. Si el tablero quita más de lo que aporta el aire, el exponente es negativo y el giro se apaga. Si ζ_L es mayor que ζ, crece, sin ningún compás de fuera.",
+        "growth_numbers": "El puente antiguo giraba ida y vuelta en 5 s. A 68 km/h el aire aporta en este modelo un 2,0 %, alrededor de cuatro veces lo que quita el amortiguamiento supuesto del 0,5 %; está calculado con el último valor medido de la curva. Cada oscilación es un 10 % mayor que la anterior, la amplitud se duplica en 37 s y pasa de 2° a 40° en 2,6 minutos. Los bordes suben y bajan entonces 3,8 m.",
+        "air": "Lo que aporta el aire depende de cuántos anchos de tablero recorre el viento en una oscilación; eso es v. La curva A₂* se midió en un túnel de viento con un tramo del tablero antiguo. Bajo cero el aire frena, por encima impulsa.",
+        "curve": "Hasta v = 2,1 el aire frena; después la curva sube con fuerza. Termina en v = 5,75, para el puente antiguo a 49 km/h. Con viento más fuerte la página mantiene el último valor. Es una suposición; una medición más antigua sigue subiendo.",
+        "critical": "En el límite el aire aporta exactamente lo que quita el amortiguamiento. El v_c correspondiente queda fijado por el amortiguamiento. Un tablero más rígido, con κ mayor, oscila más rápido, y el viento ha de ser más fuerte para llegar igual de lejos en una oscilación.",
+        "critical_numbers": "Para el puente antiguo resultan 30 km/h. Un modelo del puente entero empezó a flamear en el túnel de viento a lo que equivale a 26 km/h, y la imagen de Larsen da de 31 a 34 km/h.",
+        "vortex_intro": "¿Y los vórtices, a los que tantas veces se culpa? Tras un tablero en reposo se desprenden por turnos arriba y abajo, con esta frecuencia:",
+        "vortex": "Su ritmo crece con el viento y depende del canto del tablero, no de su giro. Para este puente S = 0,11 y D = 2,4 m.",
+        "vortex_numbers": "A 68 km/h serían 0,85 por segundo; a 16 km/h, justo 0,2, tan a menudo como el giro. Tales vórtices sí movieron el puente, pero con vientos más flojos y solo arriba y abajo, y esas ondas dejaban de crecer por sí solas. De ellas le viene el apodo «Galloping Gertie», Gertie la galopante.",
+        "street": "Cómo se desprenden los vórtices tras un obstáculo lo muestra",
+        "footbridge": "También en una pasarela el amortiguamiento se volvió impulso, allí por la gente en vez del viento:"
+      },
+      "computed": {
+        "motion": "A la izquierda, la inercia, el amortiguamiento y la recuperación del tablero; a la derecha, el momento del aire, todo por metro de puente. A la derecha solo aparece lo rápido que gira el tablero: si está en reposo, el aire no lo pone en marcha. Por eso el lado derecho puede sumarse al amortiguamiento, y la solución es la fórmula de la amplitud, sin pasos intermedios.",
+        "source": "La inercia, el ancho, el ritmo, la densidad del aire y la curva proceden del trabajo de Billah y Scanlan. Cinco puntos de la curva están allí en una tabla; los cinco por debajo de v = 3,2 se han leído en un dibujo, con unos 0,005 de precisión. Entre ellos la página traza rectas. Se omite un segundo coeficiente que solo desplaza un poco el ritmo.",
+        "kept": "Al mover la rigidez se mantienen la inercia, la proporción de amortiguamiento y la forma del tablero. Un tablero realmente más rígido tendría otra forma y, por tanto, otra curva.",
+        "limits": "En la ecuación el giro crece sin fin. La página se detiene a 40° porque el puente real se retorció más o menos hasta ahí. En el modelo del puente entero, entre unos 26 y 56 km/h, el giro crecía solo hasta un tamaño fijo, según el viento. Este cálculo no lo muestra. La página deja siempre medio grado, para que un viento más fuerte encuentre después algo sobre lo que actuar.",
+        "left_out": "Se omiten el movimiento arriba y abajo del tablero, los cables, las péndolas y las torres, las ráfagas y lo que al final se rompió. Los controles no dicen nada sobre un puente actual."
+      },
+      "symbols": {
+        "size": "amplitud hacia cada lado",
+        "size0": "amplitud al principio",
+        "zeta": "amortiguamiento del tablero, como parte del crítico",
+        "zetaL": "lo que aporta el aire, como parte del amortiguamiento crítico",
+        "omega": "frecuencia angular del giro, 2π·n",
+        "t": "tiempo",
+        "rho": "densidad del aire",
+        "B": "ancho del tablero",
+        "I": "momento de inercia del tablero por metro de puente",
+        "A2": "coeficiente medido del aire para el amortiguamiento",
+        "v": "anchos de tablero que recorre el viento en una oscilación",
+        "U": "velocidad del viento",
+        "n": "frecuencia del giro",
+        "Uc": "viento en el límite",
+        "vc": "valor de v en el límite",
+        "kappa": "rigidez a la torsión del tablero por metro de puente",
+        "fs": "frecuencia de los vórtices tras el tablero en reposo",
+        "S": "número de Strouhal del tablero",
+        "D": "canto del tablero",
+        "alpha": "inclinación del tablero"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flutter": {
+          "critical": {
+            "title": "El puente antiguo flamea desde 29,9 km/h",
+            "setting": "Amortiguamiento del 0,5 %, rigidez del puente antiguo.",
+            "reads": "Para el 0,5 %, la tabla del trabajo da un viento crítico de 18,6 millas por hora.",
+            "why": "Comprueba el camino del amortiguamiento al límite a través de la curva medida. La tabla está redondeada a tres cifras; por eso se admite un 0,4 %."
+          },
+          "damped": {
+            "title": "Cuatro veces más amortiguamiento: 49,2 km/h",
+            "setting": "Amortiguamiento del 2 %, rigidez del puente antiguo.",
+            "reads": "La tabla del trabajo da para ello 30,6 millas por hora.",
+            "why": "Comprueba el extremo superior de la curva medida. De nuevo se admite un 0,4 % por el redondeo."
+          },
+          "tunnel": {
+            "title": "En el túnel de viento el modelo flameó desde 25,6 km/h",
+            "setting": "Amortiguamiento del 0,5 %, el que se considera probable para el puente antiguo.",
+            "reads": "Un modelo del puente entero a escala 1:50 empezó a flamear a 3,3 pies por segundo. Para el puente son 15,91 millas por hora.",
+            "why": "Compara la página con una medición independiente. Queda un 17 % por encima; se admite un 20 %, pues el amortiguamiento es solo una estimación y el otro modelo era del puente entero."
+          },
+          "vortices": {
+            "title": "Los vórtices llegarían más o menos una vez por segundo",
+            "setting": "Viento de 68 km/h, el tablero en reposo.",
+            "reads": "Con un viento de 42 millas por hora, el ritmo de los vórtices es de alrededor de 1 Hz, lejos de los 0,2 Hz del puente.",
+            "why": "Comprueba que los vórtices no van al compás del giro. La fuente redondea, la página obtiene 0,85 Hz; se admite un 20 %."
+          },
+          "grown": {
+            "title": "A los 100 segundos el tablero está a 13,26°",
+            "setting": "Viento de 68 km/h, puente antiguo, amplitud de 2° al principio.",
+            "reads": "La ecuación de movimiento del trabajo, calculada a pasos pequeños.",
+            "why": "Comprueba la fórmula con la que la página hace avanzar el tiempo frente a un cálculo de otra mano.",
+            "step": "La ecuación se recorre con los números del trabajo y A₂* = 0,290 en 20 000 pasos de 5 ms. A los 100 s, veinte oscilaciones, los 2° se han hecho 6,6 veces mayores: 13,26°."
+          },
+          "stiffer": {
+            "title": "Cuatro veces más rígido: 60,0 km/h",
+            "setting": "Amortiguamiento del 0,5 %, cuatro veces la rigidez.",
+            "reads": "La frecuencia de una oscilación de torsión crece con la raíz de la rigidez; la condición del flameo depende de la relación entre viento y frecuencia.",
+            "why": "Comprueba cómo sube el límite con la rigidez.",
+            "step": "Cuatro veces la rigidez da el doble de frecuencia, 0,4 Hz. La condición A₂* = 2Iζ/(ρB⁴) = 0,0723 lleva, entre dos filas de la tabla, a v = 3,503. Así, U = 3,503 · 0,4 · 11,89 m = 16,66 m/s, es decir, 60,0 km/h."
+          }
+        }
+      },
+      "symbols": {
+        "flutter_Um": "viento en el túnel de viento",
+        "flutter_Uc": "viento en el límite",
+        "flutter_v": "anchos de tablero que recorre el viento en una oscilación",
+        "flutter_n": "frecuencia del giro",
+        "flutter_B": "ancho del tablero",
+        "flutter_A2": "coeficiente medido del aire para el amortiguamiento",
+        "flutter_I": "momento de inercia del tablero por metro de puente",
+        "flutter_zeta": "amortiguamiento del tablero, como parte del crítico",
+        "flutter_rho": "densidad del aire",
+        "flutter_fs": "frecuencia de los vórtices tras el tablero en reposo",
+        "flutter_S": "número de Strouhal del tablero",
+        "flutter_U": "velocidad del viento",
+        "flutter_D": "canto del tablero",
+        "flutter_alpha": "inclinación del tablero",
+        "flutter_omega": "frecuencia angular del giro, 2π·n",
+        "flutter_kappa": "rigidez a la torsión del tablero por metro de puente"
+      }
+    }
+  }
+}

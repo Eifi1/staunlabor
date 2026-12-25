@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "smokealarm": {
+      "at": {
+        "two": "En el techo cuelga un detector de humo. Dentro lleva una de dos ideas. En el detector iónico, una débil fuente radiactiva, casi siempre americio-241, vuelve conductor el aire, y entre dos placas fluye una corriente apenas medible. En el detector óptico, un haz de luz pasa junto a un ojo que no lo ve.",
+        "you": "Aquí los dos están en el mismo humo. Usted decide el tamaño de sus gotitas y deja que se haga más denso. ¿Cuál salta primero?"
+      },
+      "view_scene": "A la izquierda la cámara del detector iónico con iones en movimiento, a la derecha la del óptico con su haz y su ojo, ambas en el mismo humo",
+      "view_chart": "Cuánto humo necesita cada detector según el tamaño de las gotitas",
+      "names": {
+        "ion": "Detector iónico",
+        "light": "Detector óptico"
+      },
+      "scene": {
+        "alarm": "Alarma",
+        "current": "Corriente: {{share}} %",
+        "light": "Luz: {{share}} %"
+      },
+      "chart": {
+        "up": "mg de humo por m³",
+        "along": "tamaño de las gotitas en µm",
+        "flames": "Llamas",
+        "embers": "Brasas",
+        "caption": "Ambos ejes van en potencias de diez. El punto es su humo: si queda por encima de una línea, ese detector salta. En gris, dónde estaba la masa del humo en ensayos con llamas y con materiales humeantes sin llama."
+      },
+      "share": {
+        "view": "Una gotita de 1 µm y al lado la misma masa en 125 gotitas de 0,2 µm",
+        "coarse": "Una gotita de 1 µm",
+        "fine": "125 de 0,2 µm",
+        "ions": "Iones atrapados: ×{{times}}",
+        "light": "Luz en el ojo: ×{{times}}",
+        "caption": "A izquierda y derecha hay el mismo humo, calculado para humo poco denso. El valor menor es siempre 1."
+      },
+      "play": {
+        "title": "Dejar entrar el humo",
+        "hint": "Elija llamas o brasas y deje correr el tiempo: el humo se hace diez veces más denso cada 3 segundos. Fíjese en qué detector salta primero y pruebe luego con el otro humo.",
+        "caption": "Bajo cada cámara está lo que mide el detector; la marca indica dónde salta. La barra de la corriente tiene que bajar de la marca; la de la luz, superarla, y termina en el doble. Las gotitas y los iones están muy ampliados y su número es solo orientativo. El haz es en realidad infrarrojo, es decir, invisible.",
+        "size": "Tamaño de las gotitas",
+        "size_hint": "Su diámetro. 1 µm es la milésima parte de un milímetro. Las llamas suelen dar humo fino; las brasas, humo grueso.",
+        "mass": "Humo en el aire",
+        "mass_hint": "Masa de todas las gotitas en un metro cúbico de aire.",
+        "drop": "El iónico salta al caer",
+        "drop_hint": "Lo que tiene que caer la corriente para que salte este detector. Cuanto menor es el valor, más sensible es.",
+        "ion_alarm": "El iónico necesita",
+        "light_alarm": "El óptico necesita",
+        "even": "Los dos a la vez con",
+        "number": "Gotitas por cm³",
+        "millions": "millones",
+        "lost": "Luz perdida en 1 m",
+        "preset": {
+          "flames": "Llamas",
+          "embers": "Brasas"
+        },
+        "status": {
+          "none": "Todo sigue en silencio: queda el {{left}} % de la corriente y al ojo le llega el {{share}} % de la luz necesaria para la alarma.",
+          "ion_only": "Salta el detector iónico: queda el {{left}} % de la corriente. El óptico calla hasta que haya {{light}} mg/m³.",
+          "light_only": "Salta el detector óptico. El iónico calla hasta que haya {{ion}} mg/m³: queda el {{left}} % de la corriente.",
+          "both_ion": "Saltan los dos. Al iónico le bastaron {{ion}} mg/m³; el óptico necesitó {{light}}.",
+          "both_light": "Saltan los dos. Al óptico le bastaron {{light}} mg/m³; el iónico necesitó {{ion}}.",
+          "both_even": "Saltan los dos, y casi con el mismo humo: el iónico desde {{ion}} mg/m³, el óptico desde {{light}}."
+        }
+      },
+      "model": {
+        "intro": "El humo se compone de gotitas diminutas y partículas de hollín. El modelo toma gotitas todas iguales de un líquido aceitoso con el que se midieron estos detectores en 1980. La misma cantidad de humo significa aquí los mismos miligramos en un metro cúbico de aire.",
+        "number": "Tantas gotitas hay en un centímetro cúbico. Una gotita de la mitad de tamaño pesa un octavo; con la misma masa hay ocho veces más.",
+        "balance": "En el detector iónico, las partículas alfa arrancan electrones a las moléculas del aire. Así se forman sin cesar pares de iones positivos y negativos. Desaparecen de dos maneras: dos se encuentran y se anulan, o uno se queda pegado a una gotita. En equilibrio desaparecen tantos como se forman. η resume la cámara en un número.",
+        "current": "Si se despeja el número de iones y se toma la corriente proporcional a él, sale la fórmula de Hosemann. Lo que cuenta es el número de gotitas por su diámetro. Una gotita que ha atrapado un ion apenas ayuda a la corriente: es demasiado torpe para el débil campo eléctrico.",
+        "current_numbers": "La corriente es del orden de los picoamperios. Un picoamperio son unos 6 millones de cargas elementales por segundo. La fuente no da ningún valor de η; esta página elige 50 por cm². Entonces 2,5 millones de gotitas de 0,2 µm en cada cm³ quitan a la corriente un 38 %.",
+        "to_geiger": "También el contador Geiger se sirve de que la radiación vuelve conductor un gas:",
+        "light": "En el detector óptico, el ojo queda a oscuras con aire limpio. Las gotitas desvían luz, y parte de ella va al ojo. Si son mucho menores que la longitud de onda, eso va con la sexta potencia de su diámetro: la mitad de tamaño, 64 veces menos luz de cada una.",
+        "light_numbers": "Con la misma masa hay ocho veces más, pero solo queda un octavo de la luz. El haz tiene aquí una longitud de onda de 0,94 µm y la regla vale hasta unos 0,1 µm. Para gotitas mayores la página calcula con más exactitud, véase más abajo.",
+        "to_sky": "La misma dispersión en partículas muy pequeñas da color al cielo:",
+        "measured": "En 1980 Mulholland y Liu midieron tres detectores de cada tipo en una niebla así. En los dos iónicos que pudieron evaluar, la señal creció con la potencia 1,1 y 0,81 del diámetro; el modelo dice 1. Los ópticos no notaron nada de las gotitas de hasta 0,1 µm. Por encima, su señal subió hasta 0,5 µm con la cuarta a quinta potencia; en el modelo, con algo más de la sexta. Aquí la diferencia es, pues, mayor que la medida: con 0,58 µm un detector iónico necesitó cuatro veces más gotitas que uno óptico; en el modelo son 31 veces más.",
+        "fires": "El mismo trabajo cita ensayos con abeto de Douglas, PVC y espuma rígida: al arder con llama, la masa del humo estaba sobre todo en partículas de 0,1 a 0,3 µm; al arder sin llama, de 0,5 a 1,5 µm. En ensayos de incendio del instituto estadounidense NIST en viviendas, los detectores ópticos respondieron a los fuegos sin llama de media 30 minutos antes que los iónicos; con llamas, los iónicos fueron algo más rápidos."
+      },
+      "computed": {
+        "closed": "No se calcula ningún movimiento: para cada densidad del humo la página calcula de nuevo la corriente y la luz. La rapidez con que el humo se hace más denso la hemos elegido nosotros.",
+        "mie": "Si una gotita es más o menos tan grande como la longitud de onda, se superponen ondas de todas sus partes. Gustav Mie lo escribió como una suma para una esfera; la página suma términos hasta que los siguientes ya no cuentan. Las gotitas grandes dispersan sobre todo hacia delante. Por eso el ojo mira en diagonal hacia el haz, a 21° de su dirección, como en uno de los detectores de 1980.",
+        "chosen": "Hay tres cosas elegidas. Primero, η. Segundo, el humo con el que salta el detector óptico: gotitas de 0,3 µm que debilitan un haz de luz un 6,5 % en un metro. El debilitamiento es la medida de la fuente, 2 % por pie; el tamaño es nuestro. Tercero, la corriente cae un 23 % hasta la alarma; eso lo puede cambiar usted. Así los dos son igual de rápidos con 0,30 µm, más o menos donde también la fuente encontró los dos tipos igual de fuertes. Con un 5 % estaría en 0,41 µm; con un 50 %, en 0,25 µm.",
+        "left_out": "Se ha dejado fuera: el humo con partículas de distinto tamaño; los copos de hollín, que se tragan la luz en vez de dispersarla; las partículas que chocan y crecen; el camino del humo hasta el interior; y la segunda cámara, sin humo, con la que algunos detectores iónicos compensan el tiempo que hace."
+      },
+      "sweet": {
+        "trick": "Los dos detectores esperan partículas, no calor. En uno falta de pronto corriente, porque los iones se quedan pegados a las gotitas. En el otro hay de pronto luz donde no debería haberla. Pero no ven igual de bien el mismo humo: si se divide una gotita de 1 µm en 125 pequeñas, estas atrapan juntas en el modelo 25 veces más iones y envían al ojo 79 veces menos luz.",
+        "which": "Por eso, en el modelo, con humo fino como el de las llamas salta primero el detector iónico: con 0,2 µm le bastan 5,5 mg/m³ y el óptico necesita 47. Con humo grueso de brasas es al revés: con 1 µm al óptico le bastan 0,6 mg/m³ y el iónico necesita 137.",
+        "swiss": "En Suiza, según la Oficina Federal de Salud Pública, se instalaron detectores iónicos en sistemas de alarma de incendios hasta comienzos de 2000. Los retirados se consideran residuos radiactivos. Solo pueden desmontarlos y eliminarlos especialistas de la empresa que instaló el sistema o empresas a las que esta lo encargue.",
+        "to_shielding": "Por qué las partículas alfa no salen del detector:"
+      },
+      "symbols": {
+        "N": "gotitas por centímetro cúbico",
+        "m": "masa del humo en el aire",
+        "rho": "densidad de las gotitas, 0,99 g/cm³",
+        "D": "diámetro de las gotitas",
+        "q": "pares de iones que se forman por centímetro cúbico y segundo",
+        "alpha": "con qué facilidad se anulan dos iones",
+        "n": "iones de un tipo por centímetro cúbico",
+        "C": "con qué facilidad se pega un ion a una gotita, 0,3 cm²/s",
+        "eta": "constante de la cámara, aquí 50 por cm²",
+        "I": "corriente con humo",
+        "I0": "corriente con aire limpio",
+        "S": "luz que llega al ojo",
+        "lambda": "longitud de onda del haz, 0,94 µm",
+        "S12": "amplitudes de dispersión para las dos direcciones de vibración de la luz",
+        "ab": "partes de cada onda esférica, según el tamaño y el índice de refracción",
+        "pitau": "cómo depende del ángulo cada onda esférica",
+        "order": "número de la onda esférica, 1, 2, 3 …"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smokealarm": {
+          "current": {
+            "title": "La corriente según Hosemann: un 38,2 % menos",
+            "setting": "0,2 µm, 10,37 mg/m³: número por diámetro es tan grande como la constante η de la cámara.",
+            "reads": "Mulholland y Liu reproducen la fórmula de Hosemann para la pérdida de corriente, con N·D y η.",
+            "why": "Comprueba la corriente de la página. A mano: ½ + 1 − √(¼ + 1) = 0,382."
+          },
+          "size": {
+            "title": "La corriente y el tamaño: casi proporcionales",
+            "setting": "1,3 µm, 11,4 mg/m³, que son 10 000 gotitas por cm³. Se compara con otras tantas de 0,05 µm.",
+            "reads": "Medido en dos detectores iónicos: la señal crece con la potencia 1,1 y 0,81 del diámetro, a menos de un ±20 % del 1 de Hosemann.",
+            "why": "Comprueba el modelo con una medición. La media de las dos es 0,955; la página da 0,998; se admite el 20 % de la fuente."
+          },
+          "sample": {
+            "title": "Luz dispersada por una esfera: el ejemplo de Bohren y Huffman",
+            "setting": "Una esfera de índice de refracción 1,55 cuyo contorno mide 5,213 longitudes de onda, a 18°. Se ajusta una gotita de tamaño parecido, 1,3 µm.",
+            "reads": "El manual del programa miepython reproduce el ejemplo del libro de Bohren y Huffman: 0,35688492 de la luz en línea recta.",
+            "why": "Comprueba la suma de Mie hasta siete cifras con un programa ajeno."
+          },
+          "blind": {
+            "title": "Gotitas que el detector óptico no ve",
+            "setting": "0,1 µm, 1,56 mg/m³, que son 3 millones de gotitas por cm³.",
+            "reads": "Los detectores ópticos del ensayo no respondieron a gotitas de 0,1 µm o menos con hasta 3 millones por cm³.",
+            "why": "Comprueba que el detector óptico está aquí casi ciego: recibe el 0,4 % de la luz que necesita para la alarma; hasta un 1 % cuenta como nada."
+          },
+          "sixth": {
+            "title": "La mitad de tamaño, ocho veces más humo",
+            "setting": "0,1 µm, 433 mg/m³: aquí el detector óptico salta por poco. Se compara con 0,05 µm.",
+            "reads": "La fórmula de Rayleigh: la luz dispersada crece con la sexta potencia del diámetro mientras este sea menor que una décima parte de la longitud de onda.",
+            "why": "Comprueba el detector óptico con humo fino: 8,33 frente a 8. Con 0,1 µm la regla ya no vale del todo; se admite un 5 %.",
+            "step": "Las gotitas de la mitad de tamaño dispersan cada una 2⁶ = 64 veces menos y, con la misma masa, hay 2³ = 8 veces más. Para la misma luz hace falta 64/8 = 8 veces más masa."
+          },
+          "foot": {
+            "title": "La medida de la alarma: 2 % por pie",
+            "setting": "0,3 µm, 12,3 mg/m³: el humo con el que salta el detector óptico.",
+            "reads": "Mulholland y Liu: la alarma corresponde a un humo de densidad óptica 0,029 por metro, es decir, un debilitamiento del 2 % por pie.",
+            "why": "Comprueba el número de gotitas y su sombra. Calculado con exactitud es un 2,01 %; la fuente redondea."
+          }
+        }
+      },
+      "symbols": {
+        "smokealarm_N": "gotitas por centímetro cúbico",
+        "smokealarm_D": "diámetro de las gotitas",
+        "smokealarm_I": "corriente con humo",
+        "smokealarm_I0": "corriente con aire limpio",
+        "smokealarm_eta": "constante de la cámara",
+        "smokealarm_R": "señal del detector dividida por el número de gotitas",
+        "smokealarm_k": "potencias medidas de los dos detectores iónicos",
+        "smokealarm_S11": "luz dispersada en un ángulo",
+        "smokealarm_n": "índice de refracción de la esfera",
+        "smokealarm_lambda": "longitud de onda de la luz",
+        "smokealarm_S": "luz que llega al ojo",
+        "smokealarm_SA": "luz con la que salta el detector",
+        "smokealarm_m": "masa del humo en el aire",
+        "smokealarm_L": "un pie"
+      }
+    }
+  }
+}

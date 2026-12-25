@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "ruin": {
+      "at": {
+        "purses": "Auf dem Tisch liegen zwei Beutel mit Chips, zehn in Ihrem und dreissig im anderen. Jede Runde fällt eine Münze: Bei Kopf bekommen Sie einen Chip aus dem anderen Beutel, bei Zahl geben Sie einen ab. Gespielt wird, bis ein Beutel leer ist.",
+        "wheel": "Statt der Münze kann auch ein Rouletterad entscheiden. Sie setzen auf Rot, 18 der 37 Fächer. Bei Schwarz verlieren Sie, und bei der grünen Null auch. Manche Räder haben zwei Nullen, dann sind es 38 Fächer."
+      },
+      "view_game": "Beide Beutel und der Weg der Chips von Runde zu Runde",
+      "view_chance": "Die Chance auf alle Chips nach dem eigenen Anteil",
+      "view_finer": "Dasselbe Viertel des Geldes in immer feineren Chips",
+      "scene": {
+        "mine": "Sie: {{n}}",
+        "other": "Der andere: {{n}}",
+        "top": "Der andere Beutel ist leer: {{n}}-mal",
+        "foot": "Ihr Beutel ist leer: {{n}}-mal",
+        "round": "Runde {{n}}",
+        "over": "Aus nach Runde {{n}}"
+      },
+      "play": {
+        "title": "Bis ein Beutel leer ist",
+        "hint": "Füllen Sie die Beutel, wählen Sie Münze oder Rad und den Einsatz. «Alles» setzt den ganzen Beutel, oder nur so viel, wie noch fehlt. «+100» spielt hundert Spiele auf einmal.",
+        "coin": "Münze oder Rad",
+        "coins": {
+          "fair": "Faire Münze",
+          "zero": "Rot, eine Null",
+          "zeros": "Rot, zwei Nullen"
+        },
+        "stake": "Einsatz je Runde",
+        "stakes": {
+          "one": "Ein Chip",
+          "all": "Alles"
+        },
+        "speed": "Runden je Sekunde",
+        "per_s": "{{n}}/s",
+        "mine": "Chips in Ihrem Beutel",
+        "other": "Chips im anderen Beutel",
+        "chips": "Chips",
+        "more": "Hundert Spiele mehr",
+        "caption": "Oben alle Chips, links Ihre, rechts die des anderen Beutels. Darunter die Chips in Ihrem Beutel, Runde für Runde dieses Spiels: Unten ist Ihr Beutel leer, oben der andere, gestrichelt der Anfang. Die Zahlen zählen die Spiele, die dort endeten.",
+        "status": {
+          "fair": "{{coin}}: Alle Chips landen mit der Wahrscheinlichkeit {{chance}} % bei Ihnen. Das ist gerade Ihr Anteil an den Chips.",
+          "unfair": "{{coin}}: Alle Chips landen mit der Wahrscheinlichkeit {{chance}} % bei Ihnen, mit der fairen Münze wären es {{fair}} %. Bis zum Ende setzen Sie im Mittel {{staked}} Chips und verlieren im Mittel {{lost}}."
+        },
+        "tally_none": "Noch ist kein Spiel zu Ende.",
+        "tally": "Gespielte Spiele: {{games}}. Davon war der andere Beutel zuerst leer: {{won}}, das sind {{share}} %. Runden je Spiel im Mittel: {{rounds}}.",
+        "chance": "Chance auf alle Chips",
+        "share": "Ihr Anteil an den Chips",
+        "ceiling": "Höchstens, wie voll Ihr Beutel auch ist",
+        "rounds": "Runden im Mittel",
+        "staked": "Gesetzte Chips im Mittel",
+        "lost": "Verloren im Mittel",
+        "kept": "Am Ende im Mittel noch da"
+      },
+      "chart": {
+        "axis": "Chips in Ihrem Beutel am Anfang",
+        "caption": "Die Chance, am Ende alle Chips zu haben, je nachdem, wie viele davon am Anfang Ihnen gehören. Der Punkt ist Ihre Einstellung. Der Ring zeigt, in welchem Anteil der bisher gespielten Spiele der andere Beutel zuerst leer war."
+      },
+      "finer": {
+        "axis": "Chips in Ihrem Beutel, dreimal so viele im anderen",
+        "all": "Alles auf Rot, eine Null",
+        "caption": "Ein Viertel des ganzen Geldes in immer feineren Chips, einer davon je Runde gesetzt: die Chance, am Ende alles zu haben. Zum Vergleich, wenn jede Runde alles auf Rot gesetzt wird."
+      },
+      "model": {
+        "intro": "Das Spiel steht in einer einzigen Zahl: den Chips in Ihrem Beutel. Jede Runde geht sie hinauf oder hinunter, bis sie bei null steht oder bei allen Chips. Das ist ein Zufallsweg zwischen zwei Enden, an denen er stehen bleibt.",
+        "step": "Die Chance von k Chips aus ist das Mittel der Chancen einen Chip höher und einen Chip tiefer, jede so stark gezählt, wie wahrscheinlich sie als Nächstes kommt. Mit leerem Beutel ist sie null, mit allen Chips eins.",
+        "fair": "Mit der fairen Münze steigt die Chance in gleichen Schritten von null bis eins, also ist sie Ihr Anteil an den Chips. Und das Spiel dauert im Mittel so viele Runden, wie Ihre Chips mal die des anderen ergeben.",
+        "fair_numbers": "Zehn gegen dreissig: 25 % und im Mittel 300 Runden. Fünfzig gegen fünfzig: 50 % und 2500 Runden.",
+        "unfair": "Auf Rot mit einer Null sind die Schritte nicht mehr gleich, jeder ist 19/18-mal so gross wie der vorige, bei zwei Nullen 10/9-mal. Mit jedem Chip mehr im anderen Beutel schrumpft die Grenze um denselben Faktor, über die auch der vollste eigene Beutel nicht hinausführt.",
+        "unfair_numbers": "Zehn gegen dreissig auf Rot: 9.3 % mit einer Null, 2.8 % mit zweien. Hundert gegen hundert mit einer Null: 0.45 %, und mehr als 0.45 % werden es auch mit noch so vielen eigenen Chips nicht.",
+        "cost": "Was Ihnen am Ende im Mittel fehlt, ist der Anteil, den die Null von jedem Einsatz nimmt, 1/37 oder 2/38, mal alle Chips, die Sie bis dahin gesetzt haben. Mit der fairen Münze ist das null: Im Mittel behalten Sie, was Sie mitgebracht haben.",
+        "cost_numbers": "Zehn gegen dreissig, eine Null, ein Chip je Runde: Aus einem Beutel von zehn werden im Mittel 232 Chips gesetzt, weil dieselben Chips immer wieder über den Tisch gehen. Ein Siebenunddreissigstel davon sind 6.3 Chips.",
+        "bold": "Wer jede Runde alles setzt, oder nur so viel, wie noch fehlt, ist schneller fertig. Dann zählt nur noch der Anteil x, nicht mehr die Zahl der Chips. Unter der Hälfte müssen Sie die Runde gewinnen und spielen mit dem doppelten Anteil weiter. Ab der Hälfte reicht ein Gewinn, und nach einem Verlust bleibt der Rest.",
+        "bold_numbers": "Zehn gegen dreissig mit einer Null: 23.7 %, im Mittel nach 1.5 Runden und 19.7 gesetzten Chips. Mathematisch bewiesen ist, dass auf einem solchen Rad keine Art zu setzen eine grössere Chance gibt. Sie bleibt unter den fairen 25 %, und im Mittel verliert man auch so.",
+        "bank": "Und die Bank? Sie gewinnt nicht jedes Spiel. Im Mittel gewinnt sie wegen der Null, und weil sie viel mehr hat, ist fast nie sie es, die aufhören muss. Eine Bank, die nie leer wird, macht jeden, der immer weiterspielt, mit der Wahrscheinlichkeit eins arm, sogar mit der fairen Münze. Mit einer Null halten zehn Chips im Mittel 370 Runden, einen Chip je Runde.",
+        "history": "Die Aufgabe ist alt: Christiaan Huygens stellte sie 1657 in seinem Buch über Glücksspiele, mit zwölf Punkten für jeden Spieler. Den Namen «Ruin des Spielers» bekam sie erst viel später.",
+        "links": "Wie ein Weg ohne Enden heimfindet, wie zwei Verlustspiele gewinnen, wie lang die Pechsträhnen werden und wie man den besseren Automaten findet:"
+      },
+      "symbols": {
+        "unit": "Chips",
+        "rounds": "Runden",
+        "Pk": "Wahrscheinlichkeit, von k Chips aus alle zu bekommen",
+        "k": "Chips in Ihrem Beutel jetzt",
+        "N": "alle Chips zusammen",
+        "p": "Wahrscheinlichkeit, eine Runde zu gewinnen: 1/2, 18/37 oder 18/38",
+        "q": "Wahrscheinlichkeit, eine Runde zu verlieren, 1 − p",
+        "P": "Wahrscheinlichkeit, am Ende alle Chips zu haben",
+        "a": "Chips in Ihrem Beutel am Anfang",
+        "b": "Chips im anderen Beutel am Anfang",
+        "R": "Runden, bis ein Beutel leer ist, im Mittel",
+        "r": "Verlust zu Gewinn: 19/18 mit einer Null, 10/9 mit zweien",
+        "edge": "Anteil, den die Null im Mittel von jedem Einsatz nimmt: 0, 1/37 oder 2/38",
+        "S": "alle Chips, die Sie bis zum Ende setzen, im Mittel",
+        "F": "Wahrscheinlichkeit, am Ende alles zu haben, wenn man jede Runde alles setzt",
+        "x": "Ihr Anteil an allen Chips"
+      },
+      "computed": {
+        "system": "Die Gleichung für die Chancen verbindet drei Nachbarn, das Gegenstück in Schritten zu einer Differentialgleichung zweiter Ordnung. Sie hat zwei Grundlösungen, die Konstante 1 und die Potenzen von r. Wie viel von jeder gebraucht wird, sagen die beiden Enden. Mit der fairen Münze fallen die beiden zusammen, und an die Stelle der zweiten tritt k selbst, die Gerade.",
+        "rounds": "Bei einem Chip je Runde sind die Runden so viele wie die gesetzten Chips. Also gibt der mittlere Verlust auch ihre Zahl. Mit der fairen Münze stünde hier null durch null, dort gilt das Produkt der beiden Beutel.",
+        "bold": "Beim Einsatz «Alles» folgt die Seite der Regel von Runde zu Runde und führt mit, wie wahrscheinlich das Spiel noch läuft, bis das unter 10⁻¹⁸ liegt.",
+        "games": "Die gezeigten Spiele werden wirklich gespielt, Runde für Runde, mit Zufallszahlen aus einem Rechenverfahren (Mulberry32). Jeder Neustart nimmt andere. Sie streuen um die berechnete Chance, hundert Spiele oft um einige Prozentpunkte.",
+        "left_out": "Weggelassen sind der kleinste und der grösste Einsatz eines Tisches, die übrigen Wetten des Roulettes, Regeln, die bei der Null den halben Einsatz zurückgeben, das Verdoppeln nach einem Verlust und mehr als zwei Spieler. Die Chips stehen für nichts, es wird um kein Geld gespielt."
+      },
+      "sweet": {
+        "why": "Eine Pechsträhne leert den kleinen Beutel lange vor dem grossen: Zehn verlorene Chips, und Ihrer ist leer, der andere erträgt dreissig. Fair heisst nur, dass im Mittel niemand gewinnt. Von hundert Spielen zehn gegen dreissig verlieren Sie im Mittel 75-mal Ihre zehn Chips und gewinnen 25-mal dreissig, und 75 mal 10 ist gleich viel wie 25 mal 30.",
+        "zero": "Mit einer Null kommt es auch darauf an, wie fein die Chips sind. Wechseln Sie dasselbe Viertel des Geldes in kleinere, einer davon je Runde: Die faire Münze bleibt bei 25 %. Auf Rot mit einer Null sind es 23.0 % bei einem Chip gegen drei, 9.3 % bei zehn gegen dreissig und 1.3 % bei 25 gegen 75.",
+        "cost": "Die Null nimmt ihr Siebenunddreissigstel nicht einmal von Ihrem Beutel, sondern von jedem Einsatz. Feinere Chips heissen mehr Runden, und jeder Chip wird viele Male gesetzt. Keine Art zu setzen hebt das auf: Im Mittel verlieren Sie immer ein Siebenunddreissigstel von allem, was Sie gesetzt haben."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ruin": {
+          "pennies": {
+            "title": "Acht gegen fünf mit der fairen Münze: 5/13",
+            "setting": "8 Chips gegen 5, faire Münze, ein Chip je Runde.",
+            "reads": "Zwei Spieler werfen eine Münze, der Verlierer gibt dem Gewinner jedes Mal einen Penny, bis einer alle hat. Der Spieler mit 8 Pennys geht gegen einen mit 5 mit der Wahrscheinlichkeit 5/13 leer aus.",
+            "why": "Prüft die Wahrscheinlichkeit, dass der eigene Beutel zuerst leer ist, gegen den Bruch der Quelle: 0.3846."
+          },
+          "long": {
+            "title": "Fünfzig gegen fünfzig: 2500 Runden",
+            "setting": "50 Chips gegen 50, faire Münze, ein Chip je Runde.",
+            "reads": "Bei der fairen Münze sind es im Mittel x mal (a − x) Runden, wenn man mit x Chips beginnt und a haben will. Mit 50 und dem Ziel 100 sind das 2500, für viele überraschend viel.",
+            "why": "Prüft die mittlere Dauer eines Spiels gegen die Zahl der Quelle."
+          },
+          "zero": {
+            "title": "Zehn gegen dreissig auf Rot: 9.3 %",
+            "setting": "10 Chips gegen 30, Rot mit einer Null, ein Chip je Runde.",
+            "reads": "Die Quelle gibt die Wahrscheinlichkeit, mit z Chips ruiniert zu sein, ehe man M hat. Eins weniger diese ist die Chance auf alle Chips. Eine einfache Wette auf Rot gewinnt in 18 von 37 Fächern.",
+            "why": "Prüft die Chance mit einer Null, hier in ganzen Brüchen gerechnet: 0.0932, statt eines Viertels."
+          },
+          "finer": {
+            "title": "Jeder Chip in zwei gewechselt: 2.6 %",
+            "setting": "20 Chips gegen 60, Rot mit einer Null, ein Chip je Runde.",
+            "reads": "Die Quelle sagt, wie sich die Chance ändert, wenn alle Chips doppelt so viele werden und weiter einer je Runde gesetzt wird. Ist die Wette unfair, wird sie kleiner.",
+            "why": "Prüft den Trick der Seite: Dasselbe Geld in feineren Chips, und aus 9.3 % werden 2.6 %."
+          },
+          "bold": {
+            "title": "Alles gesetzt, eins gegen sieben: dreimal Rot",
+            "setting": "1 Chip gegen 7, Rot mit einer Null, jede Runde alles.",
+            "reads": "Wer jede Runde alles setzt und ein Achtel des Geldes hat, muss dreimal hintereinander gewinnen: 1, 2, 4, 8. Die Quelle gibt dafür p³.",
+            "why": "Prüft die Regel, der die Seite beim Einsatz «Alles» folgt, gegen den Wert der Quelle: 0.1151."
+          },
+          "drawn": {
+            "title": "Tausend gespielte Spiele, fünf gegen fünfzehn",
+            "setting": "5 Chips gegen 15, faire Münze, ein Chip je Runde.",
+            "reads": "Der andere geht mit der Wahrscheinlichkeit leer aus, die dem eigenen Anteil an allen Chips entspricht: 5/20.",
+            "why": "Prüft die Runde für Runde gespielten Spiele der Seite gegen die berechnete Chance: 263 der ersten tausend. Gespielte Spiele streuen, darum sind 17 % erlaubt, gut drei Standardfehler."
+          }
+        }
+      },
+      "symbols": {
+        "ruin_P1": "Wahrscheinlichkeit, dass Spieler eins leer ausgeht",
+        "ruin_P2": "Wahrscheinlichkeit, dass Spieler zwei leer ausgeht",
+        "ruin_n12": "Chips der beiden Spieler am Anfang",
+        "ruin_g": "Runden bis zum Ende, im Mittel",
+        "ruin_x": "eigene Chips am Anfang",
+        "ruin_a": "alle Chips zusammen, das Ziel",
+        "ruin_p": "Wahrscheinlichkeit, eine Runde zu gewinnen",
+        "ruin_q": "Wahrscheinlichkeit, eine Runde zu verlieren",
+        "ruin_qz": "Wahrscheinlichkeit, vor dem Ziel ruiniert zu sein",
+        "ruin_f": "Wahrscheinlichkeit, von x Chips aus a zu erreichen, ein Chip je Runde",
+        "ruin_F": "Wahrscheinlichkeit, alles zu gewinnen, wenn man jede Runde alles setzt; in Klammern der eigene Anteil"
+      }
+    }
+  }
+}

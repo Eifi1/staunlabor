@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "souprace": {
+      "names": {
+        "ball": "Bille",
+        "cylinder": "Cylindre",
+        "ring": "Anneau",
+        "can": "Boîte"
+      },
+      "view_race": "Quatre pistes sur une rampe avec une bille, un cylindre, un anneau et une boîte de soupe",
+      "view_energy": "La part de l’énergie qui est dans l’avancée au pied de la rampe, pour chacun des quatre",
+      "view_tie": "Temps de la boîte pour des soupes plus ou moins épaisses, face à la bille, au cylindre et à l’anneau",
+      "energy": {
+        "caption": "En couleur : la part de l’énergie qui est dans l’avancée au pied de la rampe. Le reste est dans la rotation. Avec une soupe liquide, une partie est aussi devenue chaleur, et la barre seule ne dit pas qui arrive en premier."
+      },
+      "tie": {
+        "up": "Temps jusqu’au pied de la rampe, s",
+        "along": "Viscosité de la soupe, mm²/s",
+        "caption": "Plus bas, c’est plus rapide. Courbe : la boîte sur 2 m de rampe à 10°, selon la soupe. Cercles : elle arrive ici en même temps que la bille ou le cylindre."
+      },
+      "at": {
+        "ramp": "En haut d’une rampe se trouvent une bille, un cylindre plein, un anneau et une boîte de soupe. On les lâche tous les quatre au même instant.",
+        "guess": "Devinez d’abord qui gagne. Puis versez une autre soupe dans la boîte et laissez-les rouler encore."
+      },
+      "play": {
+        "title": "Lâcher les quatre",
+        "hint": "Devinez qui arrive en bas le premier et lancez la course. Changez ensuite ce que contient la boîte.",
+        "contents": "Dans la boîte",
+        "contents_liquid": "Liquide",
+        "contents_solid": "Solide",
+        "contents_free": "Ne tourne jamais",
+        "viscosity": "Viscosité de la soupe",
+        "viscosity_hint": "L’eau a 1 mm²/s, l’huile d’olive environ 60, le miel plus de 1000. Le bouillon clair compte ici comme de l’eau.",
+        "steel": "Acier de la boîte",
+        "steel_hint": "L’acier tourne toujours avec la boîte. Une vraie boîte en a environ 50 g. La soupe pèse 296 g.",
+        "angle": "Pente de la rampe",
+        "length": "Longueur de la rampe",
+        "size": "Rayon de la bille, du cylindre et de l’anneau",
+        "size_hint": "Essayez : les temps des trois ne changent pas. Leur poids ne compte pas non plus.",
+        "caption": "On voit la boîte de face, comme si son couvercle était en verre. Les points flottent dans la soupe et montrent combien elle tourne avec la boîte. Les corps et les pistes ne sont pas à la même échelle, et les pistes sont dessinées moins raides. Le coin en bas montre la vraie pente.",
+        "start_tile": "Boîte au départ : accélération par rapport au glissement libre",
+        "foot_tile": "Boîte au pied de la rampe",
+        "end_tile": "Boîte quand le contenu suit entièrement",
+        "grip_tile": "Adhérence nécessaire de la rampe (coefficient de frottement)",
+        "status": {
+          "guess": "Les quatre sont prêts. Qu’en pensez-vous : qui arrive en bas le premier ?",
+          "rolling": "Ils roulent.",
+          "down": "En bas, dans l’ordre : {{places}}."
+        }
+      },
+      "sweet": {
+        "energy": "La rampe donne à chaque corps la même énergie par kilogramme. Un corps qui roule doit la partager : une part le fait avancer, l’autre passe dans la rotation. Parmi les corps solides, le plus rapide est celui qui en cède le moins à la rotation.",
+        "shape": "Dans l’anneau, tout est au bord, là où cela bouge le plus vite. Il ne lui reste que la moitié de l’énergie pour avancer. Il en reste 67 % au cylindre et 71 % à la bille. Pour ces trois-là, seule compte la répartition de la masse, pas la taille ni le poids.",
+        "soup": "Une soupe claire fait ce qu’aucun corps solide ne peut faire : elle reste tout simplement en retard sur la rotation. La boîte roule autour d’elle, et l’acier est presque seul à tourner. Dans le modèle, 84 % de l’énergie va ainsi à l’avancée, et la boîte bat même la bille.",
+        "thick": "Plus la soupe est épaisse, plus vite la paroi l’entraîne. La boîte part donc vite et ne perd son avance de vitesse qu’en chemin : avec 50 mm²/s, dans le modèle, elle est en bas avant la bille, alors qu’elle y roule déjà un peu moins vite. Sur cette rampe, dans le modèle, la boîte passe derrière la bille à partir de 79 mm²/s, et derrière le cylindre aussi à partir de 316 mm²/s. Elle bat toujours l’anneau, même avec la soupe gelée."
+      },
+      "model": {
+        "intro": "Quand un corps roule, avancée et rotation vont ensemble. Pour aller plus vite, il doit aussi tourner plus vite. Il se comporte donc comme s’il avait plus de masse qu’il n’en a.",
+        "roll": "Voici l’accélération d’un corps qui roule sans glisser. β dit à quel point sa masse est vers l’extérieur. La masse et le rayon s’éliminent.",
+        "betas": "Pour la bille pleine β = 2/5, pour le cylindre plein 1/2, pour l’anneau mince 1. Sur 2 m de rampe à 10°, la bille met 1,81 s, le cylindre 1,88 s et l’anneau 2,17 s.",
+        "grip": "La rotation vient du frottement au sol. Le coefficient de frottement doit être au moins aussi grand, sinon le corps glisse.",
+        "slide": "Avec un coefficient de frottement de 0,5, l’anneau glisse à partir de 45°, le cylindre de 56° et la bille de 60°. La rampe s’arrête ici à 30°, et le modèle suppose qu’elle adhère assez.",
+        "can": "La boîte vient d’une expérience faite en classe : 65 mm de large, une paroi de 38,5 g, deux couvercles de 6,25 g chacun, 296 g de bouillon. La paroi tourne comme un anneau, les couvercles comme des disques.",
+        "ends": "En haut : la soupe ne tourne pas encore, il reste 89 % de l’accélération sans aucune rotation. En bas : le contenu suit, et il reste 64 %, comme pour une boîte au contenu solide.",
+        "liquid": "Entre les deux, la paroi frotte contre la soupe. Le mouvement gagne l’intérieur couche après couche, d’autant plus vite que la soupe est épaisse. À la paroi, la soupe va aussi vite que la boîte.",
+        "spread": "Cela prend à peu près R²/ν : avec de l’eau environ 18 minutes, avec une huile de 100 mm²/s 11 s. Avec de l’eau, la boîte est en bas bien avant dans le modèle, après 1,66 s.",
+        "real": "Un vrai bouillon ne s’écoule pas aussi sagement. Selon un calcul de Supekar et Panchagnula, cet écoulement devient instable, presque aussitôt avec de l’eau. Des tourbillons entraînent alors sans doute la soupe plus tôt que dans le modèle. Dans les cours de Richard Bankhead, dans un college américain, la boîte de bouillon de poule a pourtant nettement battu quatre autres boîtes. Aucune bille n’y roulait.",
+        "ramp_link": "Comment une bille qui roule va de plus en plus vite s’entend ici :",
+        "maxwell_link": "Et ici, presque toute l’énergie est dans la rotation :"
+      },
+      "computed": {
+        "closed": "La force reste la même : des formules suffisent, sans pas de temps. Pour les trois corps solides, le chemin est a·t²/2. Pour la boîte de liquide s’ajoute une somme.",
+        "sum": "La vitesse de la boîte, trouvée avec la transformée de Laplace. Chaque terme est un motif de l’écoulement qui s’efface avec le temps. La deuxième ligne dit quels motifs existent. La page prend les cent premiers.",
+        "parts": "Voici la contribution de chaque motif. Au départ, elles s’annulent toutes exactement, car la boîte est immobile.",
+        "left_out": "Ne sont pas comptés : les tourbillons dans la soupe, le frottement de la soupe sur les couvercles, une bulle d’air dans la boîte, la résistance au roulement et l’air. Rien ne glisse dans le modèle."
+      },
+      "symbols": {
+        "a": "accélération",
+        "g": "accélération de la pesanteur, 9,81",
+        "alpha": "pente de la rampe",
+        "I": "moment d’inertie : la résistance à tourner plus vite",
+        "m": "masse du corps",
+        "r": "rayon du corps",
+        "M": "masse de toute la boîte",
+        "S": "inertie de l’acier : la paroi plus la moitié des couvercles",
+        "mf": "masse de la soupe",
+        "t": "temps",
+        "nu": "viscosité cinématique de la soupe",
+        "R": "rayon de la boîte",
+        "beta": "à quel point la masse est vers l’extérieur",
+        "mu": "coefficient de frottement entre le corps et la rampe",
+        "a0": "accélération de la boîte au départ",
+        "aend": "accélération quand le contenu suit",
+        "u": "vitesse de la soupe autour de l’axe de la boîte",
+        "rr": "distance à l’axe de la boîte",
+        "v": "vitesse de la boîte",
+        "C": "avance de vitesse que la boîte garde à la fin",
+        "Ak": "contribution d’un motif de l’écoulement",
+        "k": "nombre d’un motif : plus il est grand, plus le motif est fin",
+        "kappa": "la boîte comparée à la soupe",
+        "J": "fonctions de Bessel : les formes d’onde dans un cercle"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "souprace_a": "accélération",
+        "souprace_g": "accélération de la pesanteur, 9,81",
+        "souprace_alpha": "pente de la rampe",
+        "souprace_I": "moment d’inertie : la résistance à tourner plus vite",
+        "souprace_m": "masse du corps",
+        "souprace_r": "rayon du corps",
+        "souprace_M": "masse de toute la boîte",
+        "souprace_S": "inertie de l’acier : la paroi plus la moitié des couvercles",
+        "souprace_mf": "masse de la soupe",
+        "souprace_t": "temps",
+        "souprace_nu": "viscosité cinématique de la soupe",
+        "souprace_R": "rayon de la boîte",
+        "souprace_v": "vitesse au pied de la rampe",
+        "souprace_L": "longueur de la rampe",
+        "souprace_h": "hauteur de la rampe",
+        "souprace_me": "masse d’un couvercle, 6,25 g",
+        "souprace_ms": "masse de la paroi, 38,5 g",
+        "souprace_pim": "masse de l’acier divisée par la masse du liquide",
+        "souprace_x": "chemin de la boîte ; avec un chapeau, sa transformée de Laplace",
+        "souprace_s": "variable de la transformation de Laplace",
+        "souprace_lambda": "zéros de la fonction de Bessel J₁"
+      },
+      "cases": {
+        "souprace": {
+          "ball": {
+            "title": "La bille : 2,206 m/s",
+            "setting": "La rampe de la page, 2 m à 10°.",
+            "reads": "Quand un corps roule sans glisser, son accélération est la force divisée par m + I/r². Pour une bille pleine, I = 2/5 · m · r².",
+            "why": "Vérifie la vitesse de la bille au pied de la rampe. À la main : a = 1,216 m/s², v = √(2 · 1,216 · 2) = 2,206 m/s."
+          },
+          "ring": {
+            "title": "L’anneau : 1,845 m/s",
+            "setting": "La rampe de la page, 2 m à 10°.",
+            "reads": "La paroi d’une boîte sans fonds roule comme un anneau et arrive en bas à √(g·h), quels que soient sa masse et son rayon.",
+            "why": "Vérifie la vitesse de l’anneau. La rampe est haute de 0,347 m, donc √(9,807 · 0,347) = 1,845 m/s."
+          },
+          "broth": {
+            "title": "Un bouillon qui ne tourne jamais : 1,331",
+            "setting": "La boîte de la page, dont le contenu ne tourne jamais.",
+            "reads": "Le bouillon est très peu visqueux : on suppose qu’il ne tourne pas. Le carré de la vitesse est alors 1,77 · g · h.",
+            "why": "Vérifie la boîte de la page avec la source dont elle vient. À la main : (25 + 77 + 592)/(18,75 + 77 + 296) = 1,77, la racine est 1,331."
+          },
+          "tomato": {
+            "title": "Soupe de tomate épaisse : 1,134",
+            "setting": "La même boîte avec 303 g de contenu solide.",
+            "reads": "La soupe de tomate concentrée est traitée comme un cylindre solide qui tourne avec la boîte. Le carré de la vitesse est 1,29 · g · h.",
+            "why": "Vérifie la boîte au contenu solide. À la main : (25 + 77 + 606)/(18,75 + 77 + 454,5) = 1,29, la racine est 1,134."
+          },
+          "settled": {
+            "title": "Un contenu très épais : 63,6 % de l’accélération",
+            "setting": "Une boîte dont les 51 g d’acier sont tous dans la paroi, avec 296 g d’un liquide de 100 000 mm²/s.",
+            "reads": "Un tube plein de liquide finit avec une accélération constante. Elle ne dépend pas de la viscosité, seulement du rapport des masses.",
+            "why": "Vérifie l’accélération de la boîte au pied de la rampe quand le liquide suit. À la main : π_m = 51/296, donc 2,345/3,689 = 0,636."
+          },
+          "oil": {
+            "title": "De l’huile dans la boîte : 1,827 s",
+            "setting": "La boîte de la page avec un liquide de 100 mm²/s.",
+            "reads": "La transformée de Laplace de la vitesse de rotation, pour un tube sans couvercles plein de liquide.",
+            "why": "Vérifie la somme utilisée par la page par une tout autre voie de calcul.",
+            "step": "La source ne donne que la transformée, pas de temps. On y ajoute ici les deux couvercles, on passe de la vitesse au chemin et on l’inverse numériquement. On resserre le temps jusqu’à ce que le chemin soit de 2 m."
+          }
+        }
+      }
+    }
+  }
+}

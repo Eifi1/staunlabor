@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "rcd": {
+      "at": {
+        "box": "A biztosítékszekrényben a kismegszakítók mellett gyakran ül egy szélesebb kapcsoló, próbagombbal. Benne egy vasgyűrű van, amelyen az áramkör mindkét vezetéke átmegy: az is, amelyik a készülékhez visz, és az is, amelyik onnan jön.",
+        "you": "Itt mellékút nyílik az áramnak, például egy emberen át a földbe. Ön állítja be, mekkora az ellenállása. Észreveszi-e a kapcsoló, és milyen gyorsnak kell lennie?"
+      },
+      "view_scene": "Két vezeték megy a hálózattól egy kapcsolón és egy vasgyűrűn át a készülékhez; a gyűrű mögött mellékút ágazik el",
+      "view_wave": "Fent a gyűrűn oda és vissza folyó áram, alatta a kettőből megmaradó rész, az idő függvényében",
+      "view_zones": "Melyik áram meddig folyhat: a c1 görbe, a kapcsoló lépcsői és a mellékút árama",
+      "scene": {
+        "ring": "Vasgyűrű",
+        "out": "ki {{amps}} A",
+        "back": "be {{amps}} A",
+        "load": "Készülék",
+        "trip": "Kioldó",
+        "mains": "230 V",
+        "time": "{{ms}} ms",
+        "astray": "{{ma}} mA",
+        "ground": "a földbe",
+        "wires": "vezetéktől vezetékig"
+      },
+      "wave": {
+        "above": "A gyűrűn ki és be, A",
+        "below": "Ami megmarad, mA",
+        "caption": "Alul az idő fut ezredmásodpercben; 0-nál nyílik meg a mellékút. A visszafolyó áram fordítva számít, mert ellenkező irányban megy át a gyűrűn. A maradéknak alul saját, jóval finomabb léptéke van, amely igazodik; szaggatott vonal a kapcsoló névleges árama."
+      },
+      "zones": {
+        "c1": "c1 görbe: alatta a kamrafibrilláció valószínűtlen",
+        "steps": "Ennyi ideje van legfeljebb a {{ma}} mA-esnek",
+        "along": "Áram a mellékúton, mA",
+        "caption": "Felfelé az időtartam, mindkét tengely tíz hatványaiban. A vastag vonal az Ön árama, ameddig legfeljebb folyhat; a nyíl azt jelenti: a kapcsolónak nem kötelező lekapcsolnia. A görbe a bal kéztől a lábakig folyó váltakozó áramra vonatkozik."
+      },
+      "compare": {
+        "view": "Két sáv: mennyit kap a két kapcsoló abból, amire be van állítva",
+        "breaker": "16 A-es kismegszakító",
+        "breaker_says": "{{amps}} A folyik; {{holds}} A-t egy óráig bírnia kell",
+        "ring": "30 mA-es áram-védőkapcsoló",
+        "ring_says": "{{ma}} mA hiányzik; {{rated}} mA-től le kell kapcsolnia",
+        "caption": "Ugyanaz a pillanat két kapcsolónak: 10 A a készülékben, 230 mA a földbe. A vonás mindkettő saját jele, 18,1 A vagy 30 mA; a sávok ennek többszörösei."
+      },
+      "play": {
+        "title": "Mellékutat nyitni",
+        "hint": "Indítsa el az időt: két rezgés után megnyílik a mellékút. Aztán változtassa meg az ellenállását, a kapcsolót vagy a mellékút célját, és indítsa újra az időt.",
+        "caption": "A valóságnál 40-szer lassabb. A nyilak az áram pillanatnyi értékét mutatják, a számok az effektív értékét. Ha áram hiányzik, a gyűrű világít; hogy mennyire, az csak jelzés. A kapcsoló itt a leghosszabb megengedett időt veszi igénybe.",
+        "path": "A mellékút ide visz",
+        "path_ground": "a földbe",
+        "path_wires": "a másik vezetékhez",
+        "rated": "A kapcsoló névleges árama",
+        "load": "A készülék árama",
+        "load_hint": "Amennyit a készülék felvesz, effektív értékben. Egy 2300 W-os vízforraló 10 A-t vesz fel.",
+        "path_kohm": "A mellékút ellenállása",
+        "path_kohm_hint": "Minden együtt, ami a mellékúton van. Minél több, annál kevesebb áram megy arra.",
+        "out": "Ki",
+        "back": "Be",
+        "missing": "Hiányzik",
+        "share": "Hiányzó rész",
+        "limit": "Legkésőbb lekapcsol",
+        "curve": "Lekapcsolás nélkül c1-nél",
+        "status": {
+          "must_high": "{{missing}} mA hiányzik. A kapcsolónak legfeljebb {{limit}} ms után le kell kapcsolnia. Nélküle az áram {{curve}} ms után elérné a c1 görbét.",
+          "must_low": "{{missing}} mA hiányzik. A kapcsolónak legfeljebb {{limit}} ms után le kell kapcsolnia. Ez az áram nélküle sem érné el a c1 görbét.",
+          "may_high": "{{missing}} mA hiányzik, több, mint {{rated}} mA fele, de kevesebb az egésznél: a kapcsoló lekapcsolhat, de nem kell. Ha bekapcsolva marad, {{curve}} ms után eléri a c1 görbét.",
+          "may_low": "{{missing}} mA hiányzik, több, mint {{rated}} mA fele, de kevesebb az egésznél: a kapcsoló lekapcsolhat, de nem kell. Ez az áram nem éri el a c1 görbét.",
+          "not_high": "{{missing}} mA hiányzik, legfeljebb {{rated}} mA fele: a kapcsolónak bekapcsolva kell maradnia. {{curve}} ms után eléri a c1 görbét.",
+          "not_low": "{{missing}} mA hiányzik, legfeljebb {{rated}} mA fele: a kapcsolónak bekapcsolva kell maradnia. Ez az áram nem éri el a c1 görbét.",
+          "blind_high": "Ugyanannyi folyik vissza, mint ki, a gyűrűnek semmi sem hiányzik: a kapcsoló bekapcsolva marad, pedig {{astray}} mA a mellékúton megy. {{curve}} ms után eléri a c1 görbét.",
+          "blind_low": "Ugyanannyi folyik vissza, mint ki, a gyűrűnek semmi sem hiányzik: a kapcsoló bekapcsolva marad, pedig {{astray}} mA a mellékúton megy. Ez az áram nem éri el a c1 görbét."
+        }
+      },
+      "model": {
+        "intro": "Az áramkörben nem vész el áram: amennyi az egyik vezetéken a készülékhez folyik, annyi folyik vissza a másikon. A kapcsoló mindkettőt ugyanazon a vasgyűrűn vezeti át. Mivel ellenkező irányban mennek át rajta, mágneses terük a vasban kioltja egymást.",
+        "ring": "A gyűrű mentén körbe csak a lyukán átmenő áramok összege számít: ki mínusz be, minden pillanatban.",
+        "any_load": "Ha 10 A folyik a készüléken és 230 mA a mellékúton a földbe, akkor a gyűrűn 10,23 A megy ki és 10 A jön vissza: 2,2 % hiányzik. Mellékút nélkül a modellben semmi sem marad, 16 A-nél éppúgy, mint 1 A-nél. Ezért figyelhet a kapcsoló ilyen kis áramokra.",
+        "to_transformer": "A maradék a hálózat ütemében mágnesezi a vasat. A gyűrű köré tekert tekercs ebből csinál áramot, amely kioldja a kapcsolót. Ez egy transzformátor:",
+        "astray": "A mellékúton annyi áram folyik, amennyit a hálózati feszültség áthajt az ellenállásán. Ha a földbe visz, pontosan ennyi hiányzik a gyűrűben.",
+        "resistance": "A csúszka 1000 Ω-nál kezdődik. A BEAMA szakmai szövetség ennyivel számol a test belsejére; a bőr több ezer ohmot adhat hozzá, ehhez jön a cipő és a padló. Az IEC 1984-es jelentése 220 V-ra, kéztől kézig vagy kéztől lábig ezt adja: az emberek 5 %-ánál legfeljebb 1000 Ω, a felénél legfeljebb 1350 Ω.",
+        "times": "Ennyi ideje van legfeljebb az EN 61008-1 szabvány szerint egy beépített késleltetés nélküli kapcsolónak. Névleges árama feléig bekapcsolva kell maradnia; a fele és az egésze között lekapcsolhat. Két lépcső között az oldal a hosszabb időt veszi.",
+        "curve": "Hogy egy áram mennyire veszélyes, az az időtartamától is függ. Kamrafibrillációkor a szívizom rostjai rendezetlenül rángatóznak, és a szív nem pumpál többé. Az IEC jelentése egy görbét rajzol, a c1-et, amely alatt ez valószínűtlen: 500 mA 10 ms-ig, 50 mA 1 s-ig, 40 mA 3 s-tól. Főleg állatkísérleteken alapul. Ebben a számításban 230 mA körülbelül 0,3 s után éri el; egy 30 mA-es kapcsolónak 0,04 s után már ki kell kapcsolnia."
+      },
+      "computed": {
+        "closed": "Semmit sem lépésenként számolunk: az áramok 50 Hz-es szinuszgörbék 230 V-on, az idők a képletekből adódnak. A nyilak és a hullámok kivételével mindenütt effektív értékek állnak; a hullám csúcsa 1,41-szer ekkora.",
+        "between": "Két ismert pont között a c1 görbe itt egyenes, ha mindkét tengely tíz hatványaiban halad. Ebből adódik, mikor éri el egy áram.",
+        "chosen": "A jelentés 500 mA-t ad 10 ms-nál, 400 mA-t 100 ms-nál, 50 mA-t 1 s-nál és 40 mA-t 3 s-tól. A kettő között csak sima görbéről beszél. A 200 ms-hoz tartozó 365 mA-t, a 350 ms-hoz tartozó 200 mA-t és az 500 ms-hoz tartozó 100 mA-t az ábrájáról olvastuk le, körülbelül egytized pontossággal.",
+        "left_out": "Kimaradt: a bőr, amelynek ellenállása csökken, miközben áram folyik; a szívverés azon pillanata, amikor az áramütés éri; a kis áramok, amelyek minden hálózatban a földbe szöknek; az egyenáram, amelyet egy ilyen gyűrű nem vesz észre; és az érintkezők közötti ív.",
+        "to_mains": "Miért leng a hálózati áram másodpercenként ötvenszer ide-oda:"
+      },
+      "sweet": {
+        "trick": "A kapcsoló nem azt veszi észre, hogy valaki hozzáér a vezetékhez. Azt veszi észre, hogy áram hiányzik. Egy közönséges kismegszakító csak azt látja, ami kifolyik: 10 A helyett 10,23 A-t. Egy 16 A-esnek 18,1 A-t egy óráig kioldás nélkül bírnia kell. Itt nem túl lassú: nincs mit észrevennie, hiszen a vezetéket védi a túl nagy áramtól. A gyűrűben viszont 230 mA marad, több mint hétszerese annak a 30 mA-nek, amelytől a kapcsolónak le kell kapcsolnia.",
+        "thirty": "Miért éppen 30 mA? Névleges árama alatt a kapcsolónak soha nem kell lekapcsolnia, órák múlva sem. 30 mA-nél ez a c1 görbe végét jelentő 40 mA alatt marad. Egy 100 mA-esnél majdnem 100 mA folyhatna, és ez ebben a számításban fél másodperc után eléri a c1-et. A BEAMA szerint a 100 mA-es és nagyobb kapcsolók tűz ellen védenek, az embereket azonban nem teljesen.",
+        "limits": "A kapcsoló az áramütést nem akadályozza meg: amíg le nem kapcsol, a teljes áram folyik. A görbe alatt a kamrafibrilláció valószínűtlen, de nem kizárt. És ha a mellékút az egyik vezetéktől a másikhoz visz, minden áram visszajön a gyűrűn. Akkor a kapcsoló számára az ember is csak olyan készülék, mint a többi."
+      },
+      "symbols": {
+        "H": "mágneses tér a vasban",
+        "s": "a gyűrűt megkerülő út kis darabja",
+        "i_out": "a gyűrűn a készülék felé folyó áram, ebben a pillanatban",
+        "i_back": "a gyűrűn visszafolyó áram, ebben a pillanatban",
+        "t": "idő",
+        "missing": "hiányzó áram, effektív érték",
+        "U": "hálózati feszültség, 230 V",
+        "R": "az egész mellékút ellenállása",
+        "t_off": "idő a lekapcsolásig",
+        "rated": "a kapcsoló névleges árama, például 30 mA",
+        "t_curve": "idő, amely után az áram eléri a c1 görbét",
+        "I": "a mellékút árama",
+        "first": "az előző ismert pont: idő és áram",
+        "second": "a következő ismert pont: idő és áram",
+        "k": "hol jár a két pont között, 0 és 1 között"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rcd_i_out": "a gyűrűn a készülék felé folyó áram, ebben a pillanatban",
+        "rcd_i_back": "a gyűrűn visszafolyó áram, ebben a pillanatban",
+        "rcd_missing": "hiányzó áram, effektív érték",
+        "rcd_U": "hálózati feszültség, 230 V",
+        "rcd_R": "az egész mellékút ellenállása",
+        "rcd_t_off": "idő a lekapcsolásig",
+        "rcd_rated": "a kapcsoló névleges árama, például 30 mA",
+        "rcd_I_c1": "a c1 görbe árama egy adott időtartamnál"
+      },
+      "cases": {
+        "rcd": {
+          "body": {
+            "title": "Az áram 1000 Ω-on át: 230 mA",
+            "setting": "Mellékút a földbe, 1,0 kΩ.",
+            "reads": "BEAMA: ha valaki a hálózati feszültséget és a földet érinti, az áram 230 mA nagyságrendű; a test belseje körülbelül 1000 Ω.",
+            "why": "A mellékút áramát ellenőrzi. Kézzel: 230 V osztva 1000 Ω-mal."
+          },
+          "fast": {
+            "title": "A szükséges ötszöröse: 40 ms",
+            "setting": "30 mA-es kapcsoló, 1,5 kΩ-os mellékút: 153 mA hiányzik.",
+            "reads": "BEAMA: a 30 mA-es kapcsolók 150 mA-nél 40 ms-on belül lekapcsolnak.",
+            "why": "A három lépcső közül a legrövidebbet ellenőrzi."
+          },
+          "half": {
+            "title": "15 mA-ig bekapcsolva marad",
+            "setting": "30 mA-es kapcsoló, 15,4 kΩ-os mellékút: 14,9 mA hiányzik, épp a határ alatt.",
+            "reads": "A kapcsoló csak a névleges áram fele fölött oldhat ki.",
+            "why": "Megkeresi a legnagyobb hiányzó áramot, amelynél bekapcsolva kell maradnia."
+          },
+          "second": {
+            "title": "A c1 görbe 50 mA-nél: egy másodperc",
+            "setting": "4,6 kΩ-os mellékút: 50 mA.",
+            "reads": "Az IEC 479-1 1984-es jelentése 1 s-nál 50 mA-re teszi a görbét.",
+            "why": "Azt ellenőrzi, mikor éri el egy áram a görbét."
+          },
+          "wires": {
+            "title": "Vezetéktől vezetékig: semmi sem hiányzik",
+            "setting": "1,0 kΩ-os mellékút, egyik vezetéktől a másikig.",
+            "reads": "Egy ilyen kapcsoló nem tudja megkülönböztetni az emberen átfolyó áramot a készüléken átfolyótól.",
+            "why": "A kapcsoló korlátját ellenőrzi: a hiányzó áram 0."
+          },
+          "sum": {
+            "title": "Ami a gyűrűben megmarad",
+            "setting": "10 A a készülékben, 1,0 kΩ-os mellékút a földbe.",
+            "reads": "A kapcsoló a két vezető áramának különbségét méri; ha összegük nem nulla, áram folyik el máshová.",
+            "why": "A rajz hullámait ellenőrzi: különbségük effektív értékét egy rezgés 400 pillanatából.",
+            "step": "Ki 10 A + 230 V/1000 Ω = 10,23 A folyik, vissza 10 A. Marad 0,23 A = 230 mA."
+          }
+        }
+      }
+    }
+  }
+}

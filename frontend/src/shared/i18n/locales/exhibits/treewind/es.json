@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "treewind": {
+      "at": {
+        "storm": "Un árbol está en plena tormenta. El viento empuja la copa y el tronco actúa como una palanca de 20 m que tira de las raíces. Pero, si se mira bien, la copa no se queda como estaba: ramas y agujas se doblan hacia atrás y se juntan.",
+        "page": "Aquí el mismo árbol está dos veces en el mismo viento. A la izquierda la copa sigue rígida, a la derecha se pliega. Deje crecer el viento: ¿cuánto más aguanta el árbol de la derecha?"
+      },
+      "view_scene": "Dos árboles iguales, uno junto a otro, con viento desde la izquierda: la copa del izquierdo sigue ancha, la del derecho se estrecha; el que pasa de su límite está en el suelo",
+      "view_chart": "Carga según el viento: la curva del árbol rígido sube más y cruza el límite a 85 km/h, la del que cede solo a 120 km/h",
+      "scene": {
+        "wind": "Viento {{kmh}} km/h",
+        "stiff": "Copa rígida",
+        "gives": "Copa que cede",
+        "stands": "en pie, {{percent}} % del límite",
+        "snapped": "tronco roto",
+        "uprooted": "arrancado de raíz"
+      },
+      "chart": {
+        "axis": "Carga al pie en kN m",
+        "foot": "Viento en km/h",
+        "limit": "lo que aguanta el árbol",
+        "stiff": "rígida",
+        "gives": "cede",
+        "caption": "El pino del principio, de 25 m de alto y 30 cm de grosor. Donde una curva cruza la línea discontinua, el árbol cae."
+      },
+      "play": {
+        "title": "Deje que llegue la tormenta",
+        "hint": "El botón de inicio hace crecer el viento, el regulador lo detiene. Baje el viento y los dos árboles vuelven a estar en pie.",
+        "caption": "Los dos árboles son iguales, solo cambian las copas. La derecha está dibujada tanto más estrecha cuanto ha bajado su coeficiente de resistencia. Troncos demasiado gruesos, inclinación solo insinuada.",
+        "species": "Árbol",
+        "pine": "Pino silvestre",
+        "spruce": "Pícea",
+        "roots": "Raíces",
+        "shallow": "someras",
+        "deep": "profundas",
+        "wind": "Viento en la copa",
+        "wind_hint": "Viento constante, sin ráfagas. Por encima de 90 km/h no hay mediciones: ahí la copa ya no se pliega más en el modelo.",
+        "height": "Altura",
+        "diameter": "Diámetro del tronco",
+        "diameter_hint": "Medido a la altura del pecho, a 1,3 m del suelo. No toda mezcla crece en un bosque: 35 m de altura sobre 15 cm caen aquí con un viento ligero.",
+        "stands": "El árbol que cede aguanta hasta",
+        "stiff_stands": "El árbol rígido aguanta hasta",
+        "load": "Carga al pie, cediendo",
+        "stiff_load": "Carga al pie, rígido",
+        "snap": "El tronco aguanta",
+        "uproot": "Las raíces aguantan",
+        "push": "Empuje en la copa, cediendo",
+        "drag": "Coeficiente de resistencia, cediendo",
+        "area": "Superficie de la copa en reposo",
+        "stem": "Masa del tronco",
+        "status": {
+          "calm": "Sin viento: nada empuja las copas.",
+          "same": "Hasta 36 km/h ninguna copa se pliega en este modelo. Los dos árboles soportan lo mismo.",
+          "both_stand": "Los dos árboles están en pie. El que cede soporta el {{percent}} % de la carga del rígido.",
+          "one_down": "El árbol rígido ha caído, el que cede sigue en pie: soporta solo el {{percent}} % de la carga.",
+          "both_down": "Los dos han caído. El rígido aguantó hasta {{stiff}} km/h, el que cede hasta {{gives}} km/h.",
+          "thin": "Los dos han caído: este tronco es tan delgado que se rompe ya a {{gives}} km/h, antes de que la copa se pliegue."
+        }
+      },
+      "sweet": {
+        "answer": "Porque su copa cede. Se pliega con el viento, le ofrece menos superficie y lo deja pasar mejor. Por eso el empuje crece más despacio que en una cosa rígida. En este modelo, un pino de 25 m con la copa rígida estaría en el suelo a 85 km/h. Con una copa que cede, aguanta en el modelo hasta 120 km/h.",
+        "gain": "A 90 km/h el viento empuja la copa plegada con la fuerza con que pesan algo más de 210 kg, y la rígida como algo más de 420 kg: la mitad de carga. Eso le da al pino cerca de un 40 % más de viento antes de caer. La pícea se pliega menos. Igual de alta e igual de gruesa, aguanta hasta 85 en vez de 68 km/h.",
+        "real": "También el árbol que cede puede caer. De la tormenta Klaus, que azotó el suroeste de Francia en 2009, no constan daños por debajo de 72 km/h, y por encima de 151 km/h se rompió más de la mitad de los árboles. Son ráfagas de un segundo. El modelo, en cambio, cuenta con un viento constante en la copa. Las ráfagas y el balanceo cargan más el árbol."
+      },
+      "model": {
+        "intro": "El viento empuja la copa y el tronco transmite el empuje al suelo. Si el árbol cae, cede el tronco o ceden las raíces.",
+        "push": "El empuje del viento sobre la copa. Cuenta la superficie de la copa en reposo, calculada como un rombo. Si C no cambiara, el doble de viento traería cuatro veces más empuje.",
+        "folds": "La copa cede: cuanto más fuerte el viento, menor el coeficiente de resistencia. Para el pino n = 0,75, para la pícea 0,51. El doble de viento, 86 en vez de 43 km/h, le trae así al pino solo 2,4 veces el empuje.",
+        "measured": "Estos valores vienen de ensayos en túnel de viento y valen de 36 a 90 km/h. Por debajo y por encima, C no cambia en el modelo. Para la pícea, el modelo forestal ForestGALES toma los mismos valores que para la pícea de Sitka, otra especie. En biología, −n se llama exponente de Vogel. En otro ensayo, las copas de coníferas jóvenes mostraron al viento a 72 km/h entre un 36 y un 54 % menos de superficie (Rudnicki, Mitchell y Novak, 2004).",
+        "load": "La carga al pie es el empuje por la altura del centro de la copa. Se añade un 13,6 %, porque el peso del árbol inclinado también tira.",
+        "limits": "Lo que aguanta el árbol. El tronco se rompe cuando la tensión en su capa exterior alcanza la resistencia de la madera verde. Abajo es justo tanto más grueso que la tensión es igual en todas partes. Lo que aguantan las raíces se sabe por ensayos en los que se derribaron árboles con un cabrestante: crece con la masa del tronco.",
+        "which": "La resistencia del tronco crece con el cubo de su grosor, el agarre de las raíces más despacio. Por eso en el modelo los árboles delgados se rompen y los gruesos se arrancan de raíz. Con 25 m de altura y raíces someras, el límite está en unos 25 cm para el pino y unos 28 cm para la pícea."
+      },
+      "computed": {
+        "direct": "Aquí no hacen falta pasos en el tiempo: el viento es constante y la carga lo sigue al instante. Se busca el viento con el que la carga es justo tan grande como lo que aguanta el árbol.",
+        "wind": "La primera línea vale para el árbol rígido: su carga crece con el cuadrado del viento. La segunda la convierte en la del árbol que cede, cuya carga crece solo como u elevado a 2 − n. La tercera ocupa su lugar si salen más de 90 km/h. Hasta 36 km/h las dos son iguales.",
+        "numbers": "Todos los números de copa, madera y raíces vienen de ForestGALES, el modelo de riesgo de viento de la investigación forestal británica. Según él, el pino del principio tiene una copa de 4,3 m de ancho y 9,2 m de alto, o sea 20 m², y un tronco de 612 kg. Sus raíces aguantan 86 kN m, el tronco 111 kN m. Sería, pues, arrancado de raíz.",
+        "left_out": "No se calculan las ráfagas ni el balanceo, los árboles vecinos que protegen, la podredumbre, el suelo mojado o helado ni la nieve. También falta que los árboles de lugares ventosos se arraigan con más fuerza. Esta página no dice si un árbol concreto es seguro."
+      },
+      "symbols": {
+        "F": "empuje del viento sobre la copa",
+        "rho": "densidad del aire",
+        "C": "coeficiente de resistencia de la copa",
+        "A": "superficie de la copa en reposo",
+        "u": "viento en la copa",
+        "c": "coeficiente de la especie, referido a 1 m/s",
+        "n": "cuánto cede la copa",
+        "M": "carga al pie del tronco",
+        "w": "suplemento por el peso del árbol inclinado, 1,136",
+        "a": "altura del centro de la copa",
+        "MT": "lo que aguanta el tronco, al pie",
+        "k": "lo que ramas y nudos dejan de la resistencia",
+        "sigma": "resistencia de la madera verde",
+        "d": "diámetro del tronco a la altura del pecho",
+        "MW": "lo que aguantan las raíces",
+        "K": "agarre de las raíces por kilogramo de tronco",
+        "m": "masa del tronco",
+        "us": "viento hasta el que aguanta el árbol rígido",
+        "umax": "viento hasta el que aguanta el árbol que cede",
+        "u0": "viento a partir del cual la copa se pliega, 10 m/s",
+        "u1": "viento hasta el que se midió, 25 m/s",
+        "Mmax": "el menor de los valores de tronco y raíces",
+        "M0": "carga a 10 m/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "treewind": {
+          "vogel": {
+            "title": "Pino en el túnel de viento: exponente −0,72",
+            "setting": "Pino silvestre, 25 m, 30 cm, viento de 65 km/h.",
+            "reads": "Cuánto más despacio que el cuadrado crece el empuje con el viento.",
+            "why": "Comprueba el plegado de la copa. El valor está en un artículo de revisión de 2019, el número de la página en ForestGALES. Ambos se remontan a mediciones de Mayhead (1973) y difieren en un 4 %."
+          },
+          "half": {
+            "title": "A 90 km/h, la mitad de carga",
+            "setting": "Pino silvestre, 25 m, 30 cm, viento de 90 km/h.",
+            "reads": "La carga de la copa que cede dividida por la de la rígida.",
+            "why": "Es toda la ganancia: en este modelo, plegarse no le da más al pino.",
+            "step": "Las dos cargas solo se distinguen en el coeficiente de resistencia. Baja como u elevado a −0,75 desde su valor a 10 m/s. A 25 m/s queda 2,5 elevado a −0,75 = 0,503."
+          },
+          "snap": {
+            "title": "El tronco aguanta 111 kN m",
+            "setting": "Pino silvestre, 25 m, 30 cm.",
+            "reads": "La carga al pie con la que se rompe el tronco.",
+            "why": "Comprueba madera y grosor. El grosor cuenta al cubo: un error ahí se notaría enseguida.",
+            "step": "π/32 · 0,85 · 46 MPa · (0,3 m)³ = 103,6 kN m a la altura del pecho. Ahí la palanca es 1,3 m más corta que en el suelo. Referido al pie: 103,6 · 20,38/19,08 = 110,7 kN m."
+          },
+          "uproot": {
+            "title": "Las raíces aguantan 86 kN m",
+            "setting": "Pino silvestre, 25 m, 30 cm, raíces someras.",
+            "reads": "La carga al pie con la que ceden las raíces.",
+            "why": "Decide el menor de los dos valores: este pino se arranca de raíz antes de que se rompa el tronco.",
+            "step": "El volumen del tronco es 8,6·10⁻⁵ · 30^1,634 · 25^1,080 = 0,720 m³. Por 850 kg/m³ son 612 kg, por 140,1 N m/kg son 85,8 kN m."
+          },
+          "stiff": {
+            "title": "Pícea rígida: hasta 68 km/h",
+            "setting": "Pícea, 25 m, 30 cm, raíces someras, viento de 68 km/h.",
+            "reads": "El viento hasta el que aguanta la pícea con la copa rígida.",
+            "why": "Comprueba juntos empuje, palanca y límite. ForestGALES tiene la resistencia de la copa para la pícea de Sitka y toma la misma para esta pícea.",
+            "step": "Las raíces aguantan 85,8 kN m. A 1 m/s la carga es 0,5 · 1,136 · 1,2226 · 0,726 · 24,4 m² · 19,33 m = 238 N m, y crece con el cuadrado. √(85 804/238) = 19,0 m/s, o 68 km/h."
+          },
+          "gives": {
+            "title": "Pícea que cede: hasta 85 km/h",
+            "setting": "Pícea, 25 m, 30 cm, raíces someras, viento de 83 km/h.",
+            "reads": "El viento hasta el que aguanta la pícea con la copa que cede.",
+            "why": "La respuesta de la página, para el árbol en el que el plegado actúa hasta el final. También el plegado (n = 0,51) es el de la pícea de Sitka.",
+            "step": "Desde 10 m/s la carga crece como u elevado a 1,49 en vez de u². Así, 19,0 m/s se convierten en 10 · 1,90 elevado a 2/1,49 = 23,7 m/s, o 85 km/h."
+          }
+        }
+      },
+      "symbols": {
+        "treewind_F": "empuje del viento sobre la copa",
+        "treewind_u": "viento en la copa",
+        "treewind_V": "exponente de Vogel",
+        "treewind_M": "carga al pie del tronco",
+        "treewind_Ms": "carga al pie del árbol rígido",
+        "treewind_u0": "viento a partir del cual la copa se pliega, 10 m/s",
+        "treewind_n": "cuánto cede la copa",
+        "treewind_MT": "lo que aguanta el tronco, al pie",
+        "treewind_k": "lo que ramas y nudos dejan de la resistencia",
+        "treewind_sigma": "resistencia de la madera verde",
+        "treewind_d": "diámetro del tronco a la altura del pecho",
+        "treewind_a": "altura del centro de la copa",
+        "treewind_MW": "lo que aguantan las raíces",
+        "treewind_K": "agarre de las raíces por kilogramo de tronco",
+        "treewind_rhoH": "densidad de la madera verde",
+        "treewind_VH": "volumen del tronco",
+        "treewind_us": "viento hasta el que aguanta el árbol rígido",
+        "treewind_w": "suplemento por el peso del árbol inclinado, 1,136",
+        "treewind_rho": "densidad del aire",
+        "treewind_C0": "coeficiente de resistencia de la copa rígida",
+        "treewind_A": "superficie de la copa en reposo",
+        "treewind_umax": "viento hasta el que aguanta el árbol que cede"
+      }
+    }
+  }
+}

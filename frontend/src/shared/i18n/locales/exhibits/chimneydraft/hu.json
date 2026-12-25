@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "chimneydraft": {
+      "at": {
+        "scene": "A házban tűz ég, fölötte nyolcméteres kémény áll. Senki sem szivattyúz, semmi sem forog, alul mégis folyton friss levegő áramlik a tűzbe, fölül pedig távozik a füst.",
+        "page": "Itt két egyforma magas légoszlop áll egymás mellett: balra a kinti levegő, jobbra a kéményben lévő. A könnyebb emelkedik. Ön választja a magasságot, a szélességet és a hőmérsékleteket, és látja, milyen erős a huzat és mennyi levegő jut át."
+      },
+      "view_scene": "Balra szaggatottan a kinti levegő oszlopa, jobbra ugyanolyan magas kémény meleg levegővel; köztük nyíl mutatja, merre nyom a levegő",
+      "view_chart": "A huzat és a levegő mennyisége a kémény magassága szerint: a huzat egyenesen nő, a levegő egyre lassabban",
+      "view_heat": "A huzat és a levegő mennyisége a kémény hőmérséklete szerint: a huzat egyre nő, a levegő mennyiségének maximuma van",
+      "play": {
+        "title": "Húzasson a kéménnyel",
+        "hint": "A „Tél” egy ház kéménye tűzzel, a „Nyár” ugyanaz tűz nélkül, forró napon. A „Torony” a spanyolországi Manzanares naptornyának méreteit kapja.",
+        "winter": "Tél",
+        "summer": "Nyár",
+        "tower": "Torony",
+        "wall": "A kémény fala",
+        "soot": "Kormos",
+        "sheet": "Sima lemez",
+        "caption": "Több pont sűrűbb levegőt jelent. A magasság és a szélesség nem egyforma léptékű, és a gyors levegő itt lassabban áramlik, mint a valóságban. A bal oldali oszlop csak összehasonlításul áll ott.",
+        "height": "Magasság",
+        "height_hint": "A tűztől a kémény szájáig. A jelek: házi kémény 8 m, naptorony 194,6 m.",
+        "width": "Szélesség",
+        "width_hint": "Belül mérve, kerek. A jelek: 20 cm és 10,16 m.",
+        "inside": "Hőmérséklet bent",
+        "inside_hint": "A teljes magasság átlaga. A jelek: 20 °C tűz nélkül, 150 °C tűzzel.",
+        "outside": "Hőmérséklet kint",
+        "outside_hint": "A jelek: 5 °C és 30 °C.",
+        "losses": "Ellenállás az úton",
+        "losses_hint": "A falon kívül minden. Az 1 szabad utat jelent: csak a kiáramló levegő lendülete vész el. A 13 rostélyon égő széntűzre érvényes.",
+        "status": {
+          "still": "Bent és kint egyforma meleg van: a két oszlop egyforma nehéz, semmi sem húz.",
+          "up": "Húz: alul a kinti levegő {{pa}} Pa-lal erősebben nyom. A levegő {{v}} m/s-mal emelkedik, percenként {{kg}} kg.",
+          "down": "Fordítva húz: bent hidegebb van, a kéményben lévő oszlop nehezebb. A levegő {{v}} m/s-mal süllyed, percenként {{kg}} kg.",
+          "best": "A legtöbb {{best}} °C-on jutna át; most ennek {{share}} %-a."
+        },
+        "pull": "Huzat",
+        "speed": "A levegő sebessége",
+        "flow": "Levegő a kéményen át",
+        "best": "Legjobb belső hőmérséklet",
+        "limit": "Legfeljebb, bármilyen magasan",
+        "wall_share": "A fal ellenállása",
+        "weight": "{{kg}} kg/m²",
+        "outside_label": "Kint {{c}} °C",
+        "inside_label": "Bent {{c}} °C"
+      },
+      "chart": {
+        "pull": "Huzat",
+        "flow": "Levegő a kéményen át",
+        "axis_share": "a legnagyobb érték %-ában",
+        "axis_height": "A kémény magassága, m",
+        "caption": "Az Ön kéménye minden magasságban, 100 % 200 m-nél; a pontok az Ön magasságát mutatják. Kétszer olyan magasan kétszer olyan erősen húz, de kétszeresnél kevesebb levegőt enged át."
+      },
+      "heat": {
+        "pull": "Huzat",
+        "flow": "Levegő a kéményen át",
+        "axis_share": "a legnagyobb érték %-ában",
+        "axis_heat": "Hőmérséklet bent, °C",
+        "caption": "A fent beállított kéményre. A pontozott vonal a legjobb hőmérséklet: fölötte erősebben húz, mégis kevesebb levegő jut át. Nulla alatt a levegő süllyed."
+      },
+      "sweet": {
+        "trick": "A trükk: fölül semmi sem szív. A kinti hideg levegő nyom be alul, mert az oszlopa nehezebb. Nyolc méter 5 °C-os levegő 10,2 kg-ot nyom minden négyzetméterre, nyolc méter 150 °C-os csak 6,7 kg-ot.",
+        "numbers": "Ennek a kéménynek a nyílására számítva ez 109 gramm különbség. Elég ahhoz, hogy percenként 3,7 kg levegőt toljon át a tűzön. Minden méter magasság ugyanannyit tesz hozzá: ezért húz erősebben a magas kémény.",
+        "heat": "A forróbb azonban nem mindig jobb. A forró levegő gyorsabban emelkedik, de ritkább is. Ha kint 5 °C van, a legtöbb levegő 283 °C-os kéményen jut át. 800 °C-on már csak ennek 88 %-a."
+      },
+      "model": {
+        "intro": "Két egyforma magas légoszlop áll ugyanazon a talajon, egy kint, egy a kéményben. A meleg levegő ritkább, ezért az oszlopa könnyebb. Alul, ahol találkoznak, a nehezebb erősebben nyom.",
+        "pull": "A huzat a két súly különbsége egy négyzetméteren. A magassággal egyenletesen nő.",
+        "pull_numbers": "A házi kéménynél ez 34 Pa, 3,5 kg súlya egy négyzetméteren. 16 m magasságnál 68 Pa volna.",
+        "way_intro": "Hogy a levegő áramoljon, a huzatnak le kell győznie, ami útban van: a tüzet, a kémény falát és magának a levegőnek a tehetetlenségét.",
+        "way": "Kétszeres sebességhez négyszeres huzat kell. A ζ összefoglalja, ami a tűznél és a kilépésnél elvész. A második tag a fal súrlódása: a magassággal nő, széles kéményben kicsi.",
+        "way_numbers": "A házi kéménynél a fal az ellenállás 13 %-a. Kétszer olyan szélesen, 40 cm-rel, négyszer annyi levegőt enged át: percenként 15,2 kg-ot.",
+        "speed": "A két egyenlet együtt adja a sebességet. Nagyon magas kéményben már csak a fal fékez, az pedig épp olyan hosszú, amilyen magas a kémény. Így a magasság kiesik, és marad egy legnagyobb sebesség.",
+        "speed_numbers": "A házi kémény 2,3 m/s-ot ér el. 16 m-rel kétszer olyan erősen húzna, de csak harmadával több levegő jutna át. Nyolcszor olyan magasan, 64 m-rel, valamivel több mint kétszer annyi. Ebben a modellben 6,5 m/s fölé soha nem jutna.",
+        "best_intro": "A tűznek nem a sebesség számít, hanem hogy hány kilogramm levegő érkezik.",
+        "best": "A tömeg sűrűség szorozva sebességgel és területtel. Akkor a legnagyobb, ha a benti levegő fele olyan sűrű, mint a kinti. Tiszta levegőnél ez kelvinben mérve kétszeres hőmérséklet.",
+        "best_numbers": "Ha kint 5 °C van, ez 283 °C. A maximum lapos: már 150 °C-on átjut a 95 %-a, a többi elpazarolt hő volna. William Rankine mérnök a 19. században a levegőnél kicsit nehezebb füstgázzal számolt, és 10 °C-os külső levegőnél 318 °C-ot kapott. A szabálya: olyan forró, hogy az ólom majdnem megolvadjon.",
+        "summer": "Ha kint melegebb van, mint a kéményben, minden megfordul. Egy 30 °C-os nyári napon a 20 °C-os kéményben lévő levegő a nehezebb. A huzat 3,1 Pa-lal lefelé húz, a levegő 0,59 m/s-mal süllyed.",
+        "tower": "Aki elég magasra épít, annak kevés meleg is elég. A spanyolországi Manzanaresben a nap egy nagy tető alatt legfeljebb 17 °C-kal melegítette fel a levegőt. Egy 194,6 m-es torony ezt legfeljebb 12 m/s-mal húzta át egy turbinán. A modell 12,7 m/s-ot ad, ha más nincs útban.",
+        "to_balloon": "Ugyanez a könnyű levegő egy kosárnyi embert is megtart:",
+        "to_rijke": "Itt pedig a saját huzata szólaltat meg egy csövet:"
+      },
+      "computed": {
+        "order": "Az oldal sorban számol: a hőmérsékletekből a sűrűségeket, azokból a huzatot, majd a sebességet és a levegő mennyiségét. Mind zárt képlet, semmit sem léptet időben.",
+        "density": "A száraz levegő sűrűsége tengerszinten, bent és kint egyaránt. Kelvinben kétszeres hőmérséklet fele akkora sűrűséget ad.",
+        "assumed": "Az ellenállás számai Péclet széntüzeken végzett méréseiből valók, ahogy Rankine közli őket: 13 a rostélyra és a kilépésre, λ = 0,048 a kormos falra. Sima lemezre λ = 0,019. A fatűz vagy a csappantyús kályha értéke más, ezért van a csúszka. A házi kémény magassága, szélessége és 150 °C-a feltevés.",
+        "left_out": "Nincs a modellben: a füst fölfelé haladva hűl, ezért egy nagyon magas kémény kis tűz fölött rosszabbul húz, mint itt. Hiányzik a kémény szája fölött fújó szél, a füstben lévő elégett tüzelő, és az a ház is, amely olyan légtömör, hogy alig jut be levegő."
+      },
+      "symbols": {
+        "dp": "Huzat: a két nyomás különbsége alul",
+        "g": "Nehézségi gyorsulás, 9,81 m/s²",
+        "H": "A kémény magassága",
+        "rhoo": "A kinti levegő sűrűsége",
+        "rhoi": "A benti levegő sűrűsége",
+        "v": "A levegő sebessége a kéményben",
+        "zeta": "A tűz és a kilépés ellenállása",
+        "lambda": "A fal súrlódása: kormos 0,048, sima lemez 0,019",
+        "D": "A kémény belső szélessége",
+        "Ti": "Belső hőmérséklet, az abszolút nullától számítva",
+        "To": "Külső hőmérséklet, az abszolút nullától számítva",
+        "p": "Légnyomás tengerszinten, 101 325 Pa",
+        "vmax": "Sebesség, amelyet semmilyen magasság nem múl felül",
+        "m": "A levegő tömege másodpercenként",
+        "A": "A nyílás területe",
+        "rho": "A levegő sűrűsége",
+        "M": "Egy mol levegő tömege, 0,02896 kg/mol",
+        "R": "Gázállandó, 8,314 J/(mol·K)",
+        "T": "Hőmérséklet, az abszolút nullától számítva"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "chimneydraft_dp": "Huzat: a két nyomás különbsége alul",
+        "chimneydraft_g": "Nehézségi gyorsulás, 9,81 m/s²",
+        "chimneydraft_H": "A kémény magassága",
+        "chimneydraft_rhoo": "A kinti levegő sűrűsége",
+        "chimneydraft_rhoi": "A benti levegő sűrűsége",
+        "chimneydraft_v": "A levegő sebessége a kéményben",
+        "chimneydraft_zeta": "A tűz és a kilépés ellenállása",
+        "chimneydraft_lambda": "A fal súrlódása: kormos 0,048, sima lemez 0,019",
+        "chimneydraft_D": "A kémény belső szélessége",
+        "chimneydraft_Ti": "Belső hőmérséklet, az abszolút nullától számítva",
+        "chimneydraft_To": "Külső hőmérséklet, az abszolút nullától számítva",
+        "chimneydraft_p": "Légnyomás tengerszinten, 101 325 Pa",
+        "chimneydraft_C": "Nehézségi gyorsulás szorozva a levegő moláris tömegével, osztva a gázállandóval, 0,0342 K/m"
+      },
+      "cases": {
+        "chimneydraft": {
+          "inches": {
+            "title": "100 lábas gyárkémény: 0,67 hüvelyk víz",
+            "setting": "30,48 m magas, bent 260 °C, kint 15,6 °C. Az 1,5 m-es szélesség a huzatnál nem számít.",
+            "reads": "A huzatot.",
+            "why": "A huzatot egy kazángyártó kézikönyvének számpéldájával veti össze. Az eredménye átszámítva 166,9 Pa, két számjegyre kerekítve; az oldal 167,6 Pa-t ad."
+          },
+          "peclet": {
+            "title": "Házi kémény Péclet szerint: 2,34 m/s",
+            "setting": "8 m magas, 20 cm széles, kormos, bent 150 °C, kint 5 °C, széntűz a rostélyon.",
+            "reads": "A levegő sebességét.",
+            "why": "A sebességet Péclet képletével veti össze, a saját számaival, ahogy Rankine közli. Ott láb és a szélesség negyede szerepel, itt méter és a teljes szélesség."
+          },
+          "tower": {
+            "title": "A manzanaresi naptorony: 12 m/s mérve",
+            "setting": "194,6 m magas, 10,16 m széles, sima lemez, bent 17 °C-kal melegebb, más nincs útban.",
+            "reads": "A levegő sebességét.",
+            "why": "A sebességet méréssel veti össze. A forrás „legfeljebb” 17 °C-ot és „legfeljebb” 12 m/s-ot ír, nem feltétlenül egyszerre. Az oldal 12,7 m/s-ot ad; a tetőt és a turbinát, amelyek szintén fékeznek, nem ismeri. Hogy a kettő ilyen közel van, részben szerencse."
+          },
+          "summer": {
+            "title": "Nyár tűz nélkül: 3,1 Pa lefelé",
+            "setting": "A házi kémény, bent 20 °C, kint 30 °C.",
+            "reads": "A huzatot, az előjelével.",
+            "why": "Azt ellenőrzi, hogy a huzat megfordul. A forrás 0,0342 K/m-re kerekíti az állandót, ezért a kis eltérés."
+          },
+          "best": {
+            "title": "Legjobb hőmérséklet 10 °C-os kinti levegőnél: 293 °C",
+            "setting": "A házi kémény 10 °C-os kinti levegőnél, bent rögtön 293 °C-ra állítva.",
+            "reads": "A legjobb belső hőmérsékletet.",
+            "why": "Azt ellenőrzi, hol jut át a legtöbb levegő. Rankine füstgázra 318 °C-ot ad, mert azt négy századdal nehezebbnek veszi a levegőnél.",
+            "step": "Rankine-nál a gáz ekkor fele olyan sűrű, mint a kinti levegő. A levegő akkor lesz fele olyan sűrű, ha kelvinben mért hőmérséklete megkétszereződik: 2 · 283,15 K = 566,3 K, azaz 293 °C."
+          },
+          "duct": {
+            "title": "Szellőzőcső télen: 3,19 m/s",
+            "setting": "8 m magas, 20 cm széles, sima lemez, bent 20 °C, kint −10 °C, más nincs útban.",
+            "reads": "A levegő sebességét.",
+            "why": "A sebességet tűz nélkül, csak a szoba melegével ellenőrzi. A forrás ugyanabban a házban csak 3,5 m-es csővel számol, és 3,7 m/s-ot kap.",
+            "step": "A forrás képlete, ha a cső olyan hosszú, amilyen magas az oszlop: √(2 · 9,81 · 0,114 · 8 / (0,019 · 8 / 0,2 + 1)) = 3,19 m/s."
+          }
+        }
+      }
+    }
+  }
+}

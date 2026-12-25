@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "moonlanding": {
+      "at": {
+        "moon": "A lander comes down to the Moon. A parachute is no use here, for there is no air. Only the engine under the lander can brake, and only as long as there is something in the tank.",
+        "page": "You decide at what height the engine is lit, or fly yourself. The lander weighs about as much as Apollo 11’s and starts 150 m up, coming down at 5 m/s. The 400 kg in the tank are our choice."
+      },
+      "view_scene": "The lander over the Moon’s ground, beside it the tank and the speed",
+      "view_chart": "Chart: height against speed, with the limit beyond which braking no longer suffices",
+      "view_cost": "Chart: propellant burnt against the height of ignition",
+      "scene": {
+        "lit": "Ignition at {{at}} m",
+        "tank": "Tank",
+        "speed": "Speed",
+        "faster": "Time-lapse {{rate}}×"
+      },
+      "play": {
+        "title": "Land the lander",
+        "hint": "At what height must the engine be lit to burn as little as possible? Then fly by hand.",
+        "caption": "The mark on the speed stands at 3 m/s: the legs of the Apollo lander were built for that much. If the lander rises, the speed turns negative. If it is faster than the bar reaches, only the number shows it.",
+        "pilot": "Who flies?",
+        "plan": "By plan",
+        "hand": "By hand",
+        "at_once": "Light it at once",
+        "last_moment": "At the last moment",
+        "second_late": "A second too late",
+        "engine_on": "Engine on",
+        "engine_off": "Engine off",
+        "ignition": "Height of ignition",
+        "ignition_hint": "Down to here the lander falls freely. Then it brakes at full thrust to 1 m/s and sinks on like that to the ground.",
+        "height": "Height at the start",
+        "height_hint": "For Apollo 11 the last phase of the landing began about 150 m up.",
+        "start_speed": "Speed at the start",
+        "start_speed_hint": "Straight down.",
+        "thrust": "Full thrust",
+        "thrust_hint": "43.6 kN was the most the Apollo engine gave in use. This page’s full lander weighs 12 kN on the Moon.",
+        "fuel": "Propellant in the tank",
+        "fuel_hint": "Fuel and oxidizer together. More of it also makes the lander heavier.",
+        "height_tile": "Height",
+        "speed_tile": "Speed downwards",
+        "time_tile": "Time of flight",
+        "used_tile": "Burnt",
+        "paid_tile": "Done by the engine",
+        "second_tile": "One second of hovering",
+        "least_tile": "Most sparing plan",
+        "status": {
+          "fall": "Free fall. The engine is lit {{at}} m up.",
+          "never": "Free fall. The engine stays off.",
+          "off": "The engine is off. The Moon pulls the lander down.",
+          "full": "Full thrust.",
+          "hold": "The lander sinks at 1 m/s. Every second costs about {{kg}} kg.",
+          "dry": "The tank is empty, nothing brakes any more.",
+          "landed": "Landed at {{v}} m/s after {{t}} s. Burnt: {{kg}} kg.",
+          "spared": "Lit at the last moment it would be only {{kg}} kg.",
+          "sparing": "In this model it can hardly be done on less.",
+          "crash_unlit": "The engine stayed off: it strikes at {{v}} m/s.",
+          "crash_dry": "The tank was empty before the lander was down: it strikes at {{v}} m/s.",
+          "crash_late": "There was not enough way left to brake: it strikes at {{v}} m/s.",
+          "crash_hand": "It strikes at {{v}} m/s. The legs are built for 3 m/s.",
+          "hopeless": "From here it cannot be done: whenever the engine is lit, the lander comes down faster than the legs can stand.",
+          "try": "Set a height of ignition.",
+          "gentlest": "It can still be done: lit at {{at}} m, the engine sets the lander down at {{v}} m/s, and the legs hold that."
+        }
+      },
+      "chart": {
+        "axis_height": "Height, m",
+        "axis_speed": "Speed downwards, m/s",
+        "too_late": "too late",
+        "caption": "The flight starts at the upper left. In the coloured area even full thrust no longer brings it to 1 m/s in time, reckoned with a full tank."
+      },
+      "trick": {
+        "axis_fuel": "Burnt, kg",
+        "axis_height": "Height of ignition, m",
+        "late": "too late",
+        "lands": "landed",
+        "dry": "tank empty",
+        "caption": "What this page’s lander with 400 kg in the tank burns, depending on the height at which the engine is lit. In the coloured areas it crashes."
+      },
+      "sweet": {
+        "time": "On the Moon the engine has two things to do: take away the speed the lander comes with, and all that the Moon adds on the way. The Moon adds 1.6 m/s every second, whether the lander falls, brakes or hovers. So for this lander every second costs about 4 kg. To save is to be down quickly.",
+        "moment": "So the most sparing way is to fall and to brake fully at the last moment. From 150 m the engine is then lit 43.4 m up and burns 62 kg. Lit already 100 m up it burns 350 kg, and from about 112 m on the 400 kg no longer last. But the last moment forgives nothing: a second later the lander strikes at 15 m/s, that is 56 km/h.",
+        "apollo": "Apollo 11 did not fly it that close. The crew took 148 seconds over the last 150 m and looked for a spot without craters and rocks. In this model that time alone costs about 610 kg, some ten times the most sparing landing. By NASA’s report the propellant would have lasted another 40 to 50 seconds at touchdown."
+      },
+      "model": {
+        "intro": "An engine hurls gas downwards and pushes off from it. How much speed it can take from the lander depends only on how fast the gas is and what share of the mass is burnt.",
+        "rocket": "The rocket equation. This engine’s gas leaves at about 2990 m/s.",
+        "law": "What the engine does has to cover two things: the speed that is gone at the end, and what the Moon adds during the whole flight. Start and end are given, so only the time counts. That holds for every flight, the one by hand too.",
+        "second": "This is what a lander that keeps its speed burns every second. With a full tank it is 4.0 kg here.",
+        "meaning": "The landing is shortest if the lander first falls freely and then brakes at full thrust down to the ground. That this also burns the least was shown for the Moon landing by J. S. Meditch in 1964.",
+        "latest": "The last moment, if the mass is held fixed: on the braking way the thrust must take up the energy of the height and of the motion. By hand that gives 43.5 m. With the propellant burnt on the way taken into account it is 43.4 m.",
+        "weak": "A weaker engine takes longer and must be lit earlier: with 20 kN it is 95 m up and 82 kg.",
+        "to_staging": "What the rocket equation asks for at launch is shown by",
+        "to_parachute": "How it is done where air brakes is shown by"
+      },
+      "computed": {
+        "system": "This is how speed, way and mass change at full thrust. All three stand in closed form; no small time steps are needed.",
+        "legs": "The planned flight has at most four legs: free fall, full thrust, sinking at 1 m/s and, if the tank is empty, free fall again. Where one ends is found by halving. By hand the page computes frame by frame with the same formulas.",
+        "chosen": "From NASA’s reports come the thrust, the speed of the gas, the 3 m/s for the legs and the 7 tonnes that Apollo 11 weighed at touchdown without what was left in the tanks. Height and speed at the start are rounded: the plan had 4.9 m/s downwards 152 m up.",
+        "left_out": "Left out is the way sideways: at this height Apollo was still moving forward at about 17 m/s and so flew tilted. The real engine could only be throttled between 10 and 60 per cent or run full; throttled down it burnt somewhat more. The time to light it, the dust and the shape of the ground are missing too."
+      },
+      "symbols": {
+        "dv": "change of speed done by the engine",
+        "ve": "speed of the gas, about 2990 m/s",
+        "m0": "mass at the start",
+        "m": "mass of the lander at the moment",
+        "v0": "speed downwards at the start",
+        "v": "speed downwards",
+        "g": "acceleration of gravity on the Moon, 1.625 m/s²",
+        "h0": "height at the start",
+        "v1": "speed after braking, 1 m/s",
+        "F": "full thrust",
+        "hz": "last possible height of ignition",
+        "t": "time since the start",
+        "mdot": "mass burnt per second",
+        "va": "speed at ignition",
+        "ma": "mass at ignition",
+        "tb": "time since ignition",
+        "s": "way down since ignition",
+        "q": "mass burnt per second at full thrust"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "moonlanding_dv": "change of speed done by the engine",
+        "moonlanding_ve": "speed of the gas, about 2990 m/s",
+        "moonlanding_m0": "mass at the start",
+        "moonlanding_g": "acceleration of gravity on the Moon, 1.625 m/s²",
+        "moonlanding_v0": "speed downwards at the start",
+        "moonlanding_h0": "height at the start",
+        "moonlanding_v1": "speed after braking, 1 m/s",
+        "moonlanding_F": "full thrust",
+        "moonlanding_hz": "last possible height of ignition",
+        "moonlanding_t": "duration",
+        "moonlanding_mb": "propellant burnt",
+        "moonlanding_m1": "mass with an empty tank",
+        "moonlanding_v": "speed at the ground",
+        "moonlanding_hd": "height at which the tank is empty",
+        "moonlanding_ts": "time at 1 m/s until the tank is empty",
+        "moonlanding_tb": "duration of the braking",
+        "moonlanding_sb": "way while braking"
+      },
+      "cases": {
+        "moonlanding": {
+          "seconds": {
+            "title": "16 seconds longer: 26 m/s",
+            "setting": "The lander sinks from 16 m up at 1 m/s, so for 16 s.",
+            "reads": "What the engine does; compared with the allowance in Apollo 11’s plan for 120 instead of 104 seconds.",
+            "why": "Checks that every second of flight costs 1.6 m/s. NASA reckoned in whole feet a second, so half a per cent is allowed."
+          },
+          "margin": {
+            "title": "32 seconds in reserve: 137 kg",
+            "setting": "The lander sinks from 32 m up at 1 m/s, so for 32 s.",
+            "reads": "The propellant burnt; compared with the margin in Apollo 11’s plan, 301 pounds for 32 seconds.",
+            "why": "Checks mass and gas speed together against a number of NASA’s. The real engine burnt somewhat more when throttled down than the model does, so 10 % is allowed."
+          },
+          "rocket": {
+            "title": "100 seconds of sinking: 392 kg",
+            "setting": "The lander sinks from 100 m up at 1 m/s to the ground.",
+            "reads": "The propellant burnt, by the rocket equation.",
+            "why": "Checks that the lander gets lighter on the way and so needs less and less."
+          },
+          "fall": {
+            "title": "Without the engine: 22.6 m/s",
+            "setting": "The lander starts 150 m up at 5 m/s. The engine stays off.",
+            "reads": "The speed on striking, by the law of free fall.",
+            "why": "Checks the free fall with the Moon’s gravity."
+          },
+          "latest": {
+            "title": "The last moment: 43.4 m",
+            "setting": "The lander starts 150 m up at 5 m/s, the thrust is 43.6 kN, the tank full.",
+            "reads": "The lowest height of ignition from which the lander still gets down to 1 m/s at the ground.",
+            "why": "Checks the braking through the energy, without the time. By hand the mass stays the same, in truth it drops by just under 1 % while braking; so half a per cent is allowed.",
+            "step": "The thrust works along the height of ignition, gravity along the whole height. Together they change the kinetic energy: F · h_z = m · g · h₀ + ½ · m · (v₀² − v₁²). Solved for h_z the formula is there."
+          },
+          "empty": {
+            "title": "Lit at once: 12.6 m/s",
+            "setting": "The engine is lit 150 m up already, there are 400 kg in the tank.",
+            "reads": "The speed on striking, after the tank has run dry.",
+            "why": "Checks the whole flight together: braking, sinking and falling. By hand the mass stays the same during the one second of braking, so a thousandth is allowed.",
+            "step": "The 400 kg are worth 165.8 m/s. Of these 4 m/s go into braking from 5 to 1 m/s, the rest holds against gravity: while braking and then while sinking at 1 m/s. That leaves 48.6 m, which the lander falls freely, starting at 1 m/s."
+          }
+        }
+      }
+    }
+  }
+}

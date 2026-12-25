@@ -431,6 +431,64 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "weber",
         "maze",
         "meander",
+        "reactionwheel",
+        "shipgyro",
+        "shockabsorber",
+        "pagerank",
+        "rcd",
+        "defib",
+        "vformation",
+        "boatlift",
+        "boatwalk",
+        "geostation",
+        "stoneskip",
+        "moonlanding",
+        "cueball",
+        "crane",
+        "treewind",
+        "singingsand",
+        "dunes",
+        "souprace",
+        "editdistance",
+        "ruin",
+        "knots",
+        "foehn",
+        "magiceye",
+        "machbands",
+        "balloon",
+        "colourblind",
+        "neckercube",
+        "cocktail",
+        "sevendigits",
+        "curling",
+        "chimneydraft",
+        "countercurrent",
+        "bayestest",
+        "condensate",
+        "vulcanise",
+        "forceplate",
+        "firehose",
+        "ketchup",
+        "pelton",
+        "silo",
+        "domains",
+        "gravitypendulum",
+        "climbingrope",
+        "quantumdice",
+        "seismometer",
+        "coffeespill",
+        "claycooler",
+        "fmradio",
+        "fogmirror",
+        "flutter",
+        "xraytube",
+        "betadecay",
+        "oklo",
+        "lakefreeze",
+        "oceanacid",
+        "nightsound",
+        "ladder",
+        "standup",
         "mobius",
         "mercury",
         "nightdark",
@@ -526,6 +584,47 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "suspension",
         "forearm",
         "foodenergy",
+        "frisbee",
+        "flashlag",
+        "chimneyfall",
+        "whipcrack",
+        "aurora",
+        "whitedwarf",
+        "spacejunk",
+        "radiodish",
+        "solder",
+        "thermalbridge",
+        "rightangle",
+        "compton",
+        "chocolate",
+        "popcorn",
+        "pressurecooker",
+        "diaper",
+        "heatshield",
+        "pianostretch",
+        "crown",
+        "penguins",
+        "cochlea",
+        "flicker",
+        "dome",
+        "pisa",
+        "spaceelevator",
+        "redmoon",
+        "superglue",
+        "smokealarm",
+        "haircurl",
+        "softener",
+        "iondrive",
+        "analemma",
+        "fluteholes",
+        "pistolshrimp",
+        "darkadapt",
+        "darkroom",
+        "missingtone",
+        "vinyl",
+        "soundbeam",
+        "mapleseed",
+        "freekick",
         "helicopter",
         "quicksand",
         "footbridge",
@@ -1658,6 +1757,65 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["forearm"] == {**arm, "arm_kg": 2.5, "angle_deg": 90.0}
     bar = {"food": "chocolate", "grams": 100.0, "way": "lift", "car_kg": 1000.0}
     assert body["foodenergy"] == {**bar, "person_kg": 70.0, "efficiency": 0.25}
+    kick = {"speed_m_s": 25.0, "spin_rev_s": 8.0, "direction_deg": 16.0, "elevation_deg": 15.0}
+    assert body["freekick"] == {**kick, "distance_m": 22.0, "players": 6}
+    assert body["chimneyfall"] == {"height_m": 50.0, "slender": 10.0, "strength_kpa": 200.0, "tilt_deg": 5.0}
+    cord = {"length_m": 3.0, "tip_share": 0.05, "loop_m": 0.1}
+    assert body["spacejunk"] == {"altitude_km": 900.0, "satellites": 200, "fragments": 200.0, "fleet": "all_1999"}
+    assert body["whipcrack"] == {**cord, "hand_m_s": 10.0, "pull_m_s": 5.0}
+    assert body["aurora"] == {"beam": "both", "fast_kev": 5.0, "height_km": 110.0, "off_s": 0.0}
+    assert body["whitedwarf"] == {"mass_suns": 0.6, "matter": "carbon"}
+    watch = {"places": ["chile", "spain"], "hours": 0.0, "wave_mm": 1.3}
+    assert body["radiodish"] == {**watch, "scene": "ring", "clean": False}
+    assert body["rightangle"] == {"offset": 0.5, "ratio": 1.0, "restitution": 1.0, "speed_m_s": 0.5}
+    assert body["compton"] == {"wave_pm": 70.8, "angle_deg": 90.0}
+    stages = {"low_c": 27.0, "low_min": 27.0, "work_c": 31.0, "work_min": 10.0}
+    assert body["chocolate"] == {**stages, "method": "none", "seed": 0.01, "set_c": 18.0}
+    assert body["solder"] == {"tin": 40.0, "seconds": 0.0}
+    air = {"outside_c": -5.0, "inside_c": 20.0, "humidity": 50.0}
+    assert body["thermalbridge"] == {"wool_cm": 10.0, "bridge": "concrete", "width_cm": 20.0, **air}
+    vostok = {"diameter_m": 2.3, "mass_kg": 2460.0, "speed_km_s": 7.8, "path_deg": 1.5}
+    assert body["heatshield"] == {**vostok, "nose_share": 1.2, "cone_deg": 10.0}
+    assert body["pianostretch"] == {"strings": "grand", "key": 49, "stretch_cents": 0.0}
+    wreath = {"mass_g": 1000.0, "metal": "silver", "share": 0.3, "air_cm3": 0.0, "opening_cm": 20.0}
+    assert body["crown"] == wreath
+    assert body["penguins"] == {"birds": 60, "wind": 2.0, "whim": 0.25, "seed": 7}
+    assert body["diaper"] == {"gel": "loose", "powder_g": 2.0, "water_ml": 200.0, "salt_g_l": 0.0}
+    assert body["cochlea"] == {"tone_hz": 440.0, "semitones": 12.0, "amplifier": True}
+    assert body["flicker"] == {"rate_hz": 30.0, "luminance": 200.0, "swing": 1.0, "hard": True}
+    shell = {"radius_m": 10.0, "foot_deg": 90.0, "hole_deg": 0.0, "top_m": 0.5, "base_m": 0.5}
+    assert body["dome"] == {**shell, "density": 2000.0}
+    orbit = {"eccentricity": 0.016709, "tilt_deg": 23.4393, "perihelion_deg": 282.9381}
+    assert body["analemma"] == {**orbit, "day": 0.0}
+    tower = {"height_m": 58.36, "width_m": 19.6, "ground_mpa": 2.85}
+    assert body["pisa"] == {**tower, "flaw_deg": 0.58, "eased_arcsec": 0.0}
+    rope = {"strength_gpa": 43.0, "density": 1300.0, "margin": 2.0}
+    assert body["spaceelevator"] == {**rope, "load_t": 1.0, "top_km": 100_000.0, "place_km": 400.0}
+    clear = {"there": True, "dust": 0.0, "cloud_km": 0.0}
+    assert body["redmoon"] == {**clear, "miss_arcmin": 12.0, "hours": 0.0}
+    assert body["superglue"] == {"filler": "none", "gap_nm": 1000.0, "load_kg": 0.1}
+    assert body["smokealarm"] == {"size_um": 0.2, "mass_mg_m3": 0.1, "drop_pct": 23.0}
+    assert body["haircurl"] == {"rh_pct": 65.0, "held_s": 3600.0, "time_s": 10.0, "wet": False}
+    assert body["softener"] == {"hardness_fh": 30.0, "resin_l": 0.5, "salt_g": 100.0, "brine_g_l": 100.0}
+    assert body["iondrive"] == {"voltage_v": 1100.0, "power_w": 2325.0, "ship_kg": 793.0, "xenon_kg": 425.0}
+    drilled = {"places_mm": [152.0, 178.0, 208.0, 248.0, 267.0, 305.0], "widths_mm": [8.73] * 6}
+    assert body["fluteholes"] == {**drilled, "closed": [True] * 6, "upper": False}
+    assert body["pistolshrimp"] == {"speed_m_s": 21.0, "width_us": 360.0, "depth_m": 0.0}
+    note = {"note_hz": 100.0, "partials": list(range(1, 13))}
+    assert body["missingtone"] == {**note, "speaker_hz": 0.0, "shift_pct": 0.0}
+    groove = {"freq_hz": 1000.0, "level_db": 0.0, "radius_mm": 146.05}
+    assert body["vinyl"] == {**groove, "curve": True, "sides": "same"}
+    row = {"speakers": 8, "spacing_cm": 17.0, "tone_hz": 1000.0}
+    assert body["soundbeam"] == {**row, "delay_us": 0.0, "seat_deg": 30.0}
+    lamp = {"lamp": "white", "lamp_cd_m2": 100.0, "lamp_s": 60.0, "lamp_min": 30.0}
+    assert body["darkadapt"] == {"bleached": 0.98, **lamp}
+    assert body["darkroom"] == {"grain_um": 1.0, "threshold": 4, "light_um2": 8.0, "seed": 1}
+    seed = {"mass_mg": 102.4, "area_cm2": 4.8, "length_cm": 5.65}
+    assert body["mapleseed"] == {**seed, "height_m": 18.0, "wind_m_s": 3.0}
+    disc = {"speed_m_s": 14.0, "path_deg": 6.0, "nose_deg": 5.0}
+    assert body["frisbee"] == {**disc, "bank_deg": 0.0, "spin_hz": 8.0}
+    bar = {"speed_pct_s": 40.0, "after": "on", "change_ms": 0.0}
+    assert body["flashlag"] == {**bar, "lag_ms": 40.0, "scatter_ms": 40.0}
     coil = {"volts": 2.83, "tone_hz": 50.0, "mount": "box", "box_l": 20.0, "magnet": 1.0}
     assert body["loudspeaker"] == coil
     assert body["clarinet"] == {"length_m": 0.6, "blow": 0.6, "opening": 0.4}
@@ -1777,12 +1935,197 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     }
     candle = {"period_d": 31.39, "read_d": 20.0, "seen_mag": 19.4, "range_mag": 1.2, "dust_mag": 0.0}
     assert body["cepheid"] == {**candle, "kind": "first", "day": 0.0}
+    draw = {"height": -0.4, "speed_m_s": 3.0, "way_m": 0.6}
+    can = {"can_radius_m": 0.0325, "side_kg": 0.0385, "lids_kg": 0.0125, "soup_kg": 0.296, "contents": "liquid"}
+    party = {"kind": "room", "voice_deg": 0.0, "noise_deg": 60.0, "pitch_hz": 500.0}
+    assert body["cocktail"] == {**party, "level_db": -6.0, "alike": 1.0}
+    assert body["neckercube"] == {"fatigue": 0.25, "noise": 0.15, "grip": 1.75, "recover_s": 3.0}
+    assert body["colourblind"] == {
+        "eye": "all",
+        "cone": "L",
+        "strength": 1.0,
+        "spread": 0.15,
+        "seed": 6,
+        "l_share": 0.022,
+        "m_share": 0.057,
+    }
+    assert body["souprace"] == {**can, "angle_deg": 10.0, "length_m": 2.0, "size_m": 0.0325, "viscosity_mm2_s": 1.0}
+    page = {"repeat_mm": 32.5, "distance_mm": 500.0, "eye_mm": 65.0, "gaze": "behind", "seed": 1}
+    face = body["magiceye"].pop("cells")
+    assert (len(face), set(face)) == (240, set("012"))
+    assert body["magiceye"] == {**page, "shape": "ring", "raise_dots": 16}
+    assert body["balloon"] == {"volume_m3": 2832.0, "inside_c": 20.0, "outside_c": 20.0, "people": 5}
+    assert body["machbands"] == {"ramp": 0.2, "share": 0.3, "reach": 0.03}
+    throw = {"speed_m_s": 12.0, "down_deg": 10.0, "tilt_deg": 20.0}
+    assert body["stoneskip"] == {**throw, "diameter_m": 0.05, "thickness_m": 0.00275, "spin_hz": 14.0}
+    assert body["sevendigits"] == {"kind": "digits", "items": 10, "group": 1, "slots": 7}
+    eagle = {"height_m": 150.0, "speed_m_s": 5.0, "thrust_kn": 43.6}
+    assert body["moonlanding"] == {**eagle, "fuel_kg": 400.0, "ignition_m": 100.0}
+    assert body["foehn"] == {
+        "source_m": 0.0,
+        "crest_m": 3000.0,
+        "temp_c": 15.0,
+        "lapse_k_km": 6.0,
+        "humidity_pct": 80.0,
+    }
+    assert body["ruin"] == {"mine": 10, "other": 30, "coin": "fair", "stake": "one"}
+    pulled = {"tight": 0.0, "friction": 0.22, "pull_n": 100.0, "held_n": 0.0}
+    assert body["knots"] == {**pulled, "knot": "reef", "diagram": "trefoil"}
+    assert body["editdistance"] == {
+        "a": "KITTEN",
+        "b": "SITTING",
+        "keys": "alike",
+        "typed": "GOTEL",
+    }
+    assert body["cueball"] == {**draw, "friction": 0.2, "restitution": 0.95}
+    assert body["standup"] == {
+        "lean_deg": 0.0,
+        "shin_deg": 20.0,
+        "seat_cm": 40.0,
+        "speed_m_s": 0.0,
+        "load_kg": 0.0,
+        "load_at": "back",
+    }
+    assert body["ladder"] == {
+        "angle_deg": 65.0,
+        "friction": 0.3,
+        "wall_friction": 0.0,
+        "climber_kg": 75.0,
+        "ladder_kg": 15.0,
+    }
+    assert body["oceanacid"] == {"co2_ppm": 425.6, "temp_c": 18.35}
+    assert body["pressurecooker"] == {"valve_bar": 1.0, "edge_cm": 2.0, "height_m": 0.0}
+    assert body["lakefreeze"] == {"air_c": -10.0, "depth_m": 5.0, "stir_m": 1.0, "world": "real"}
+    cold = {"thing": "glasses", "room_c": 21.0, "humidity_pct": 50.0, "surface_c": 0.0, "seconds": 60.0}
+    assert body["fogmirror"] == {**cold, "outside_c": 0.0, "outside_pct": 80.0}
+    assert body["xraytube"] == {"metal": "tungsten", "voltage_kv": 100.0, "filter_mm": 2.5, "limb_cm": 5.0}
+    assert body["flutter"] == {"wind_m_s": 18.77568, "damping": 0.005, "stiffness": 1.0}
+    assert body["betadecay"] == {"nucleus": "radium", "partner": "shared", "mass_ev": 0.0, "seed": 1930}
+    assert body["oklo"] == {"age_myr": 2000.0, "water": 1.5, "poison_b": 2.0}
+    assert body["claycooler"] == {"air_c": 38.0, "humidity_pct": 15.0, "wind_m_s": 0.5, "water_l": 2.0}
+    dice = {"source": "computer", "seed_bits": 16, "seed": 1905, "photon_seed": 1900, "bits": 0, "through": 0.7}
+    assert body["quantumdice"] == dice
+    assert body["climbingrope"] == {
+        "left_rope_m": 5.0,
+        "left_fall_m": 4.0,
+        "right_rope_m": 20.0,
+        "right_fall_m": 16.0,
+        "mass_kg": 80.0,
+        "stiffness_kn": 24.0,
+    }
+    floor = {"shake": "wave", "ground_s": 0.5, "amplitude_mm": 5.0}
+    assert body["seismometer"] == {**floor, "own_s": 5.0, "damping": 0.7}
+    mug = {"across_cm": 8.2, "depth_cm": 8.0, "steps_hz": 1.7}
+    assert body["fmradio"] == {"kind": "crackle", "strength": 0.2, "spread": 5}
+    assert body["coffeespill"] == {**mug, "sway_mm": 5.0, "second_mm": 0.7, "dying": 0.67}
+    climb = {"home_deg": 47.5, "home_m": 735.0, "there_deg": 47.42, "there_m": 2941.0}
+    assert body["gravitypendulum"] == {**climb, "rock_pct": 67.0, "warmer_c": 0.0}
+    assert body["domains"] == {
+        "rows": 24,
+        "cols": 72,
+        "spread": 2.0,
+        "coupling": 1.0,
+        "grip": 0.0,
+        "seed": 436,
+    }
+    assert body["silo"] == {"diameter_m": 4.0, "height_m": 25.0, "friction": 0.3, "side": 0.67}
+    assert body["nightsound"] == {"warmer_k": 1.0, "wind_m_s": 0.0, "distance_m": 800.0, "ear_m": 1.6}
+    buckets = {"speed_pct": 25.0, "turn_deg": 165.0, "kept_pct": 100.0}
+    assert body["pelton"] == {**buckets, "head_m": 1869.0, "jet_mm": 184.7}
+    assert body["firehose"] == {
+        "pressure_bar": 5.0,
+        "jet_mm": 22.0,
+        "hose_mm": 75.0,
+        "people": 1,
+        "open": True,
+    }
+    kernel = {"moisture_pct": 13.5, "air_c": 200.0, "hull_bar": 8.8, "hull": "whole", "seconds": 0.0}
+    assert body["popcorn"] == kernel
+    assert body["vulcanise"] == {"bridges": 0.0, "mass_kg_mol": 193.0, "atoms": 4.0}
+    jump = {"mass_kg": 70.0, "least": 0.25, "most": 2.8, "depth_cm": 26.0, "lower_cm": 0.0, "give_cm": 30.0}
+    assert body["forceplate"] == jump
+    flue = {"height_m": 8.0, "diameter_m": 0.2, "inside_c": 150.0, "outside_c": 5.0, "losses": 13.0, "wall": "soot"}
+    assert body["chimneydraft"] == flue
+    leg = {"arrangement": "apart", "contact_w_k": 3.0, "flow_ml_min": 5.0, "ground_c": 0.0}
+    tested = {"kind": "illness", "sick": 3.0, "sensitivity_pct": 99.0, "specificity_pct": 99.0, "tests": 1}
+    assert body["bayestest"] == tested
+    assert body["countercurrent"] == leg
+    assert body["ketchup"] == {
+        "diameter_mm": 14.0,
+        "tilt_deg": 90.0,
+        "rest_pa": 45.0,
+        "wait_min": 10.0,
+        "jolt_g": 1.0,
+    }
+    assert body["condensate"] == {"atoms": 40_000.0, "trap_hz": 187.0, "temperature_nk": 400.0}
+    assert body["curling"] == {
+        "thing": "stone",
+        "way": "cw",
+        "rpm": 7.5,
+        "grip": "ring",
+        "back": 0.5,
+        "height_mm": 40.0,
+    }
+    assert body["crane"] == {"load_t": 0.0, "reach_m": 30.0, "counter_t": 11.2, "ballast_t": 0.0, "base_m": 3.8}
+    assert body["dunes"] == {"wind": "finkel", "rear_m": 3.0, "front_m": 15.0}
+    assert body["singingsand"] == {"sand": "even", "grain_mm": 0.16, "flow_mm": 5.0, "dry_m": 1.7}
+    assert body["treewind"] == {
+        "species": "pine",
+        "roots": "shallow",
+        "height_m": 25.0,
+        "diameter_cm": 30.0,
+        "wind_ms": 15.0,
+    }
+    assert body["geostation"] == {
+        "height_km": pytest.approx(35_786.0326, abs=1e-4),
+        "tilt_deg": 0.0,
+        "lat_deg": 47.4,
+        "east_deg": 10.7,
+    }
+    assert body["boatwalk"] == {
+        "walker_kg": 70.0,
+        "boat_kg": 80.0,
+        "way_m": 2.1,
+        "pace_ms": 0.7,
+        "water": "none",
+        "drag_n": 2.0,
+    }
+    assert body["boatlift"] == {
+        "rising_t": 20.0,
+        "sinking_t": 0.0,
+        "gates": "open",
+        "extra_cm": 0.0,
+        "area_m2": 200.0,
+        "height_m": 24.0,
+    }
+    assert body["shipgyro"] == {"height_m": 0.2, "period_s": 3.85, "brake_nms": 1000.0, "spin_rpm": 7600.0}
+    assert body["pagerank"] == {"web": "town", "d": 0.85, "farm": 8, "caught": False, "homes": []}
+    assert body["rcd"] == {"load_a": 10.0, "path_kohm": 1.0, "rated_ma": 30.0, "path": "ground"}
+    jolt = {"energy_j": 150.0, "capacitance_uf": 100.0, "resistance_ohm": 80.0}
+    assert body["defib"] == {**jolt, "strength": 0.8, "pacemaker": True}
+    assert body["vformation"] == {"geese": 7, "gap_m": 0.2, "behind_m": 2.0, "span_m": 1.5}
+    assert body["shockabsorber"] == {
+        "damper_nsm": 0.0,
+        "spring_nm": 20_000.0,
+        "height_m": 0.05,
+        "speed_kmh": 30.0,
+    }
     assert body["meander"] == {
         "start": "one",
         "size_m": 100.0,
         "bends": 5,
         "width_m": 200.0,
         "depth_m": 6.0,
+    }
+    assert body["reactionwheel"] == {
+        "scene": "turn",
+        "angle_deg": 90.0,
+        "torque_nm": 0.8,
+        "start_rpm": 0.0,
+        "load_nm": 0.25,
+        "rods": False,
+        "wheel_kg_m2": 0.84,
+        "craft_kg_m2": 86868.0,
     }
     assert body["maze"] == {
         "way": "out",

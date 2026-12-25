@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "lakefreeze": {
+      "at": {
+        "lake": "Un lac se trouve sous l’air froid et refroidit jour après jour. Vous le voyez en coupe, avec sa température en haut et au fond et avec sa glace.",
+        "play": "Changez ensuite l’eau : une fois pour une eau qui s’alourdit à chaque degré de froid, une fois pour une eau dont la glace coule."
+      },
+      "view": {
+        "lake": "Un lac en coupe avec ses températures, la glace et trois poissons",
+        "air": "Air {{temp}}",
+        "ice": "Glace {{m}} m",
+        "deep": "{{m}} m de fond"
+      },
+      "chart": {
+        "view": "L’épaisseur de la glace au fil de l’hiver, si la glace flotte et si elle coule",
+        "floats": "La glace flotte",
+        "sinks": "La glace coule",
+        "up": "Épaisseur de la glace, m",
+        "along": "Jours depuis le début du froid",
+        "caption": "La glace qui flotte se freine elle-même : plus elle est épaisse, plus elle croît lentement. La glace qui coule croît régulièrement jusqu’à remplir le lac."
+      },
+      "density": {
+        "view": "La masse volumique de l’eau entre 0 et 10 °C, avec son maximum à presque 4 °C",
+        "up": "Masse volumique de l’eau, kg/m³",
+        "along": "Température, °C",
+        "stays": "La froide reste en haut",
+        "goes_down": "La plus froide coule",
+        "caption": "Les différences sont infimes ; l’axe ne commence pas à zéro. La glace serait bien en dessous de l’image, à 916 kg/m³."
+      },
+      "play": {
+        "title": "Laissez geler le lac",
+        "hint": "Laissez passer les jours. Changez ensuite l’eau et comparez le même jour.",
+        "world": "Eau du lac",
+        "worlds": {
+          "real": "Eau réelle",
+          "plain": "Sans le maximum à 4 °C",
+          "sinks": "Glace qui coule"
+        },
+        "speeds": {
+          "1": "1 jour/s",
+          "5": "5 jours/s"
+        },
+        "day": "Jour",
+        "day_unit": "d",
+        "air": "Air",
+        "depth": "Profondeur du lac",
+        "stir": "Profondeur brassée par le vent",
+        "stir_hint": "En dessous de 4 °C, seule la couche brassée par le vent continue de refroidir. S’il brasse jusqu’au fond, tout le lac devient froid.",
+        "caption": "Plus l’eau est foncée, plus elle est chaude. Les boucles montrent où elle se mélange. Les poissons et les morceaux de glace ne sont pas à l’échelle et ne sont dessinés que là où il reste assez d’eau libre.",
+        "first_tile": "Première glace, jour",
+        "solid_tile": "Gelé jusqu’au fond, jour",
+        "deep_tile": "Eau au fond",
+        "frozen_tile": "Part du lac gelée",
+        "status": {
+          "mixing": "Tout le lac se mélange et refroidit : {{top}} °C partout.",
+          "skin": "En haut, l’eau est à {{top}} °C et plus légère. En bas, elle reste à {{deep}} °C.",
+          "stirred": "Le vent brasse jusqu’au fond et tout le lac continue de refroidir : {{top}} °C.",
+          "ice": "Il y a {{ice}} cm de glace en haut ; au fond, il fait {{deep}} °C.",
+          "ice_cold": "Il y a {{ice}} cm de glace en haut ; dessous, toute l’eau est à 0 °C.",
+          "chilling": "La glace coule, fond en bas et refroidit ainsi l’eau profonde : encore {{deep}} °C.",
+          "filling": "Le lac se remplit de glace à partir du fond : {{share}} % sont gelés.",
+          "solid": "Le lac est entièrement gelé, sur {{depth}} m."
+        }
+      },
+      "sweet": {
+        "peak": "Deux bizarreries de l’eau agissent ensemble. La première : elle est la plus lourde à presque 4 °C. Tant que le lac est plus chaud, l’eau refroidie coule et tout se mélange. En dessous, l’eau plus froide est plus légère et reste en haut. Seule cette mince couche doit encore atteindre 0 °C, et c’est donc là que la glace commence.",
+        "floats": "La seconde : la glace flotte. Un mètre cube de glace pèse 84 kg de moins qu’un mètre cube d’eau. La glace couvre le lac comme un couvercle, et la chaleur doit sortir à travers elle. Dans le modèle, le lac du début de la page ne perd plus au jour 100 qu’un dixième de ce que perdrait l’eau libre.",
+        "both": "On dit souvent que sans le maximum à 4 °C, un lac gèlerait par le fond. Dans le modèle, cela ne suffit pas : la glace vient alors plus tard, au jour 8,4 au lieu de 5,1, et l’eau dessous est à 0 au lieu de 4 °C, mais le couvercle tient. Ce n’est que si la glace coule que le lac gèle par le bas, et après 106 jours il est entièrement gelé. Avec le couvercle, la glace n’a alors qu’environ un mètre d’épaisseur."
+      },
+      "model": {
+        "intro": "Un mètre carré de lac, de haut en bas, suffit au modèle. Les chiffres valent pour le lac du début de la page : 5 m de profondeur, 10 °C, un air à −10 °C et un vent qui brasse le premier mètre.",
+        "density": "Voici la masse volumique de l’eau à chaque température entre 0 et 40 °C. Elle est la plus grande à 3,98 °C. À 0 °C, un mètre cube pèse 132 g de moins, et cela suffit pour flotter.",
+        "cooling": "Plus l’écart avec l’air est grand, plus le lac refroidit vite. Un lac plus profond met plus longtemps, dans la même proportion.",
+        "mixing": "Jusqu’à presque 4 °C, toute l’eau qui refroidit en haut coule. Le lac refroidit donc d’un seul tenant, et cela dure 4,3 jours.",
+        "skin": "La première glace. La première partie est le temps que met tout le lac jusqu’au maximum, la seconde celui de la couche brassée seule. Celle-ci ne met que 0,8 jour.",
+        "plain": "Si l’eau plus froide était toujours plus lourde, tout le lac devrait atteindre 0 °C avant que de la glace reste. Cela dure 8,4 jours.",
+        "ice": "Voici l’épaisseur de la glace qui flotte. La chaleur doit sortir à travers la glace, qui croît donc de plus en plus lentement. Au jour 100, elle atteint 99 cm.",
+        "ice_link": "Comment la glace d’un lac croît jour après jour, même sous la neige :",
+        "sinks": "Si la glace coulait, l’eau du haut resterait libre et perdrait chaque jour autant de chaleur. La glace fondrait d’abord en bas et refroidirait l’eau profonde à 0 °C, en 3,9 jours. Puis elle y resterait jusqu’à remplir le lac.",
+        "real": "Dans un vrai lac, la limite entre l’eau froide et l’eau profonde n’est pas nette. Par vent fort ou dans un lac peu profond, toute l’eau s’approche de 0 °C avant que la glace vienne. Vous réglez le vent avec le curseur.",
+        "cellar_link": "Le sol aussi tient le gel loin des profondeurs :"
+      },
+      "computed": {
+        "closed": "Chaque partie de l’hiver a une formule fermée. Il ne faut pas de pas de temps, seulement les jours où une partie passe à la suivante.",
+        "newton": "L’équation du refroidissement : la chaleur que perd le lac manque à sa température. Pour la couche brassée, d prend la place de D.",
+        "chosen": "La perte de chaleur, 20 W par mètre carré et par degré, est une estimation pour des lacs du sud de la Finlande. Le modèle la prend égale pour l’eau et pour la glace. On suppose aussi les 10 °C du début, un air constant, et que la glace qui coule refroidit uniformément l’eau profonde et se dépose sans vides.",
+        "left_out": "Sont laissés de côté le soleil, la neige, les affluents, la chaleur du lit du lac et celle que l’eau profonde donne à la glace. Là où la glace gagne sur de l’eau à 4 °C, il faut perdre 5 % de chaleur en plus. Le modèle ne dit pas si la glace peut porter."
+      },
+      "symbols": {
+        "T": "température de l’eau",
+        "T0": "température au début, 10 °C",
+        "Ta": "température de l’air",
+        "Tm": "température où l’eau est la plus lourde, 3,98 °C",
+        "t": "temps",
+        "tau": "constante de temps : après elle, il reste 37 % de l’écart avec l’air",
+        "tice": "temps jusqu’à la première glace",
+        "tcold": "temps jusqu’à ce que tout le lac soit à 0 °C",
+        "tsolid": "temps jusqu’à ce que le lac soit entièrement gelé",
+        "rho": "masse volumique de l’eau",
+        "rhom": "masse volumique maximale, 999,975",
+        "rhow": "masse volumique de l’eau pour le calcul de la chaleur, 1000",
+        "rhoi": "masse volumique de la glace, 916,2",
+        "a": "nombres de la formule : 301,797, 522528,9 et 69,34881",
+        "c": "capacité thermique de l’eau, 4184",
+        "D": "profondeur du lac",
+        "d": "profondeur jusqu’où le vent brasse",
+        "gamma": "perte de chaleur par mètre carré et par degré, 20",
+        "theta": "somme de gel : degrés sous zéro fois le temps",
+        "h": "épaisseur de la glace",
+        "k": "conductivité thermique de la glace, 2,22",
+        "L": "chaleur de fusion, 333 550"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lakefreeze": {
+          "light": {
+            "title": "Eau à 0 °C : 999,843 kg/m³",
+            "setting": "Eau réelle, jour 30, l’eau juste sous la glace.",
+            "reads": "Wikipédia donne la masse volumique de l’eau à 0 °C avec huit chiffres.",
+            "why": "Vérifie que la formule de la page allège l’eau froide. À 3,98 °C, c’est 999,975 kg/m³."
+          },
+          "peak": {
+            "title": "Tout le lac jusqu’à 3,98 °C : 4,33 jours",
+            "setting": "Le lac du début de la page : 5 m de profondeur, 10 °C, air à −10 °C.",
+            "reads": "La loi de refroidissement de Newton, avec la perte de chaleur que Leppäranta estime pour des lacs du sud de la Finlande.",
+            "why": "Vérifie le refroidissement tant que tout se mélange. À la main : 12,11 · ln(20/13,98) = 4,33 jours."
+          },
+          "plain": {
+            "title": "Sans le maximum : de la glace après 8,39 jours seulement",
+            "setting": "Le même lac avec une eau qui s’alourdit à chaque degré de froid.",
+            "reads": "Si l’eau était la plus lourde à son point de congélation, le lac se mélangerait jusque-là. La loi de Newton donne le temps jusqu’à 0 °C.",
+            "why": "Vérifie le lac sans le maximum à 4 °C. À la main : 12,11 · ln 2 = 8,39 jours."
+          },
+          "first": {
+            "title": "La première glace : après 5,14 jours",
+            "setting": "Eau réelle, le vent brasse le premier mètre.",
+            "reads": "Par vent faible, seule une mince couche froide se trouve au-dessus de l’eau à 4 °C quand la glace vient.",
+            "why": "Vérifie quand la glace commence. À la main : 4,33 + 2,42 · ln(13,98/10) = 5,14 jours.",
+            "step": "La source ne donne pas de temps. Ici, tout le lac refroidit d’abord jusqu’à 3,98 °C, puis seulement le premier mètre, chaque fois selon la loi de Newton."
+          },
+          "floating": {
+            "title": "Glace flottante au jour 100 : 98,6 cm",
+            "setting": "Eau réelle, jour 100.",
+            "reads": "La glace sur l’eau croît comme la racine de la somme de gel, freinée par le passage à l’air.",
+            "why": "Vérifie la glace de la page avec l’équation d’un article de synthèse. À la main : √(0,111² + 1,191) − 0,111 = 0,986 m.",
+            "step": "La source compte à partir de la première glace. Ici, le gel ne compte donc qu’à partir du jour 5,14. Le passage à l’air a les mêmes 20 W que sur l’eau."
+          },
+          "solid": {
+            "title": "Si la glace coule : tout est gelé après 105,5 jours",
+            "setting": "Le même lac, dont la glace coule.",
+            "reads": "Un kilogramme de glace se forme quand 333,55 kJ de chaleur ont été retirés. Pour refroidir un kilogramme d’eau d’un degré, il faut 4,184 kJ.",
+            "why": "Vérifie le jour où le lac est plein de glace. À la main : 5,14 + 3,86 + 96,51 = 105,5 jours.",
+            "step": "Aucune source ne calcule ce lac. Ici, la chaleur de l’eau profonde et celle du gel sont divisées par ce que l’eau libre à 0 °C perd en un jour."
+          }
+        }
+      },
+      "symbols": {
+        "lakefreeze_T0": "température au début, 10 °C",
+        "lakefreeze_Tm": "température où l’eau est la plus lourde, 3,98 °C",
+        "lakefreeze_Ta": "température de l’air",
+        "lakefreeze_rhow": "masse volumique de l’eau pour le calcul de la chaleur, 1000",
+        "lakefreeze_c": "capacité thermique de l’eau, 4184",
+        "lakefreeze_D": "profondeur du lac",
+        "lakefreeze_d": "profondeur jusqu’où le vent brasse",
+        "lakefreeze_gamma": "perte de chaleur par mètre carré et par degré, 20",
+        "lakefreeze_tau": "constante de temps : après elle, il reste 37 % de l’écart avec l’air",
+        "lakefreeze_t1": "temps jusqu’à la première glace",
+        "lakefreeze_L": "chaleur de fusion, 333 550",
+        "lakefreeze_rho": "masse volumique de l’eau",
+        "lakefreeze_t": "temps",
+        "lakefreeze_h": "épaisseur de la glace",
+        "lakefreeze_k": "conductivité thermique de la glace, 2,22",
+        "lakefreeze_theta": "somme de gel : degrés sous zéro fois le temps",
+        "lakefreeze_rhoi": "masse volumique de la glace, 916,2",
+        "lakefreeze_t3": "temps jusqu’à ce que le lac soit entièrement gelé"
+      }
+    }
+  }
+}

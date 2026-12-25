@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "seismometer": {
+      "at": {
+        "instrument": "Dans un cadre, un poids pend à un ressort souple. Le poids porte un stylet, le cadre un papier. Si le sol tremble, le cadre tremble avec lui et le stylet trace une ligne sur le papier. Les sismographes fonctionnent aujourd’hui encore selon ce principe, mais le plus souvent sans papier.",
+        "page": "Ici, le sol monte et descend d’abord deux fois par seconde. Regardez le poids et la ligne en tirets. Ralentissez ensuite le sol, ou bougez-le vous-même."
+      },
+      "view_scene": "Un cadre sur un sol qui oscille, avec un poids au bout d’un ressort, son stylet et un papier portant sa ligne",
+      "view_strip": "Le trajet du sol et la ligne du stylet pendant les 12 dernières secondes",
+      "view_chart": "Quelle part du trajet du sol est sur le papier et de combien la masse suit, selon le rythme du sol",
+      "view_trick": "Sur un sol rapide, le papier donne le trajet, sur un sol lent l’accélération",
+      "scene": {
+        "mass": "Masse : {{mm}} mm",
+        "floor": "Sol : {{mm}} mm",
+        "caption": "La ligne en tirets ne bouge pas, elle marque la hauteur de la masse au repos. Si le sol monte, le papier monte avec lui et le stylet trace vers le bas. Il ne va pas au-delà de 18 mm, où finit le papier."
+      },
+      "strip": {
+        "floor": "Trajet du sol",
+        "written": "Ligne du stylet, retournée",
+        "ago": "il y a {{s}} s",
+        "now": "maintenant",
+        "caption": "Le trait épais est le sol, le trait fin la ligne du papier, haut et bas échangés. S’ils se superposent, l’appareil a mesuré juste."
+      },
+      "chart": {
+        "title": "Part du trajet du sol, une fois stabilisé",
+        "paper": "sur le papier",
+        "mass": "mouvement de la masse",
+        "push": "lu comme accélération",
+        "own": "rythme propre",
+        "foot": "Rythme du sol, en secondes",
+        "foot_trick": "Rythme du sol divisé par le rythme propre",
+        "caption": "À gauche, le sol oscille vite, à droite lentement. À 1, le papier est exact. À droite du rythme propre de la masse, il en reste de moins en moins, car la masse suit le sol."
+      },
+      "play": {
+        "title": "Faites trembler le sol",
+        "hint": "Réglez le rythme du sol sur 10 s et regardez ce que fait la masse. Ou tirez vous-même le sol du dessin vers le haut et le bas. « À-coup » le soulève d’un seul coup.",
+        "jerk": "À-coup",
+        "shake": "Qui bouge le sol ?",
+        "wave": "il oscille",
+        "hand": "votre main",
+        "ground": "Rythme du sol",
+        "ground_hint": "Durée d’une montée et d’une descente du sol.",
+        "amplitude": "Trajet du sol",
+        "amplitude_hint": "Distance du sol au milieu, vers le haut et vers le bas.",
+        "height": "Hauteur du sol",
+        "height_hint": "Où votre main place le sol. Il suit à 100 mm par seconde au plus.",
+        "own": "Rythme propre de la masse",
+        "own_hint": "Durée d’une oscillation de la masse au bout de son ressort quand on la pousse. Plus long : ressort plus souple ou masse plus grande.",
+        "damping": "Amortissement",
+        "damping_hint": "Force avec laquelle l’amortisseur sous la masse freine. Dès 100 %, elle n’oscille plus après une poussée.",
+        "written": "Papier, une fois stabilisé",
+        "mass": "Masse, une fois stabilisée",
+        "accel": "Accélération maximale du sol",
+        "next": "Après une poussée : oscillation suivante",
+        "string": "Pendule à fil de même rythme",
+        "status": {
+          "true": "Une fois stabilisé, le stylet écrit le trajet du sol à 5 % près ou mieux : ±{{written}} mm pour ±{{floor}} mm. La masse elle-même bouge de ±{{mass}} mm.",
+          "more": "Le stylet écrit trop : une fois stabilisé, ±{{written}} mm pour ±{{floor}} mm. Avec si peu d’amortissement, ce rythme fait osciller la masse, qui bouge de ±{{mass}} mm.",
+          "less": "Le stylet écrit trop peu : une fois stabilisé, ±{{written}} mm pour ±{{floor}} mm. La masse suit le sol, de ±{{mass}} mm.",
+          "off": "Le stylet bute contre le bord du papier. Une fois stabilisé, il devrait écrire ±{{written}} mm pour ±{{floor}} mm du sol : la masse se met à osciller, de ±{{mass}} mm.",
+          "hand": "Maintenant, votre main bouge le sol. Le stylet écrit les mouvements rapides. Tenez le sol immobile à une nouvelle hauteur, et il revient peu à peu à sa ligne zéro comme si de rien n’était."
+        }
+      },
+      "model": {
+        "intro": "Le cadre est posé sur le sol, il bouge donc avec lui. La masse pend à un ressort et tend, par inertie, à rester où elle est. Le stylet ne peut écrire que l’écart entre les deux. Les chiffres donnés ici valent pour l’appareil du début, avec 5 s et 70 % d’amortissement.",
+        "motion": "z dit de combien le sol est plus haut que la masse, mesuré depuis le repos. C’est la ligne sur le papier. L’accélération du sol l’entraîne, le ressort et l’amortisseur la ramènent.",
+        "settled": "Voici la taille de la ligne quand le sol oscille régulièrement. Deux fois par seconde, c’est dix fois plus vite que la masse d’elle-même : 5 mm donnent alors 5,0 mm sur le papier. À 10 s, il n’en reste que 1,2 mm.",
+        "mass": "La masse non plus n’est pas tout à fait immobile. À deux oscillations par seconde, elle bouge encore de 0,7 mm, soit 14 % du trajet du sol. C’est surtout l’amortisseur qui l’entraîne. À 10 s, ce sont 5,9 mm, plus que le sol lui-même.",
+        "slow": "Si le sol oscille bien plus lentement que la masse, l’équation se simplifie. Le papier ne montre alors plus le trajet du sol, mais son accélération. Plus le ressort est raide, plus la ligne est petite.",
+        "damping": "Pourquoi freiner la masse ? Avec seulement 5 % d’amortissement, elle serait plus immobile sur un sol rapide : elle bougerait de 0,07 mm. Mais à son propre rythme, elle oscillerait dix fois plus loin que le sol, et longtemps encore après chaque poussée.",
+        "swings": "Voici la taille de chaque oscillation après une poussée, comparée à la précédente de l’autre côté. Avec 70 % d’amortissement, il reste 4,6 %, avec 5 % encore 85 %. Dès 100 %, la masse n’oscille plus.",
+        "real": "Les sismomètres modernes n’ont ni papier ni stylet. Beaucoup tiennent la masse presque immobile dans son boîtier par une force électrique et mesurent la force nécessaire. Il y en a en général trois ensemble : haut-bas, nord-sud et est-ouest."
+      },
+      "computed": {
+        "lines": "Le trajet du sol est relevé toutes les 0,002 s et suit une droite entre deux. Sur une droite, le sol n’accélère pas, la masse oscille donc librement par rapport au cadre. Pour cela, il existe une solution exacte.",
+        "step": "Un pas : l’écart et la vitesse du début donnent ceux de la fin. Au-delà de 100 % d’amortissement, cosh et sinh remplacent cos et sin.",
+        "exact": "À chaque coin des droites, seule la vitesse du sol saute, jamais celle de la masse. Tout mouvement se calcule donc, aussi celui de votre main. Après un à-coup de 5 mm, le stylet de l’appareil du début trace 4,8 mm, dépasse de 1,05 mm de l’autre côté et est de retour à 0,05 mm près après 4,2 s.",
+        "left_out": "Le modèle laisse de côté le frottement du stylet, le poids du ressort et un sol qui s’incline. Un sismographe horizontal distingue à peine une inclinaison d’une accélération. Au bord du papier, le stylet s’arrête sur le dessin, le calcul continue."
+      },
+      "sweet": {
+        "answer": "Comment mesurer un sol qui tremble quand tout tremble avec lui ? On suspend quelque chose si souplement que cela ne suit presque pas. Par rapport à cette masse, on voit alors comment le sol bouge.",
+        "limit": "Mais la masse n’est assez libre que pour des mouvements plus rapides que son propre rythme. Elle suit un sol lent, et il reste peu sur le papier. Un sol qui monte et reste en haut, le stylet l’oublie tout à fait.",
+        "two": "En revanche, le même appareil sait faire deux choses, ici avec 70 % d’amortissement. Si le sol est cinq fois plus rapide que la masse, le papier donne le bon trajet. S’il est cinq fois plus lent, il n’en reste que 4 %, mais la ligne montre alors l’accélération, et correctement.",
+        "gate": "Pour que les ondes sismiques lentes arrivent aussi sur le papier, la masse doit être encore plus lente. Un pendule à fil mesurerait déjà 6,2 m pour 5 s et quelque 100 m pour 20 s. Beaucoup de sismographes suspendent donc la masse comme un portillon de jardin, à un axe presque vertical. Long de 30 cm et incliné de 0,2 degré, il oscille aussi lentement que le pendule de 100 m.",
+        "quake": "Ce qu’on peut lire dans les lignes de plusieurs sismographes :",
+        "house": "Une maison entière posée aussi souplement que cette masse :"
+      },
+      "trick": {
+        "caption": "Avec 70 % d’amortissement. À gauche, le sol est plus rapide que la masse : le trajet est juste. À droite, il est plus lent : l’accélération est juste. Les deux courbes sont le reflet l’une de l’autre."
+      },
+      "symbols": {
+        "z": "la ligne sur le papier : sol moins masse",
+        "xdd": "accélération du sol",
+        "omega0": "pulsation de la masse sur son ressort",
+        "T0": "rythme propre de la masse",
+        "T": "rythme du sol",
+        "h": "amortissement, 1 signifie 100 %",
+        "Z": "plus grand écart sur le papier",
+        "X": "plus grand trajet du sol",
+        "Y": "plus grand trajet de la masse",
+        "r": "combien de fois plus vite le sol oscille que la masse d’elle-même",
+        "q": "une oscillation divisée par la précédente de l’autre côté",
+        "z01": "la ligne sur le papier au début et à la fin du pas",
+        "w01": "vitesse du sol par rapport à la masse au début et à la fin",
+        "tau": "durée d’un pas, 0,002 s",
+        "E": "ce que laisse l’amortissement d’un pas",
+        "C": "abréviation du cosinus",
+        "S": "abréviation du sinus divisé par la pulsation",
+        "omegad": "pulsation de la masse amortie"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "seismometer_xdd": "accélération du sol",
+        "seismometer_omega0": "pulsation de la masse sur son ressort",
+        "seismometer_T0": "rythme propre de la masse",
+        "seismometer_T": "rythme du sol",
+        "seismometer_h": "amortissement, 1 signifie 100 %",
+        "seismometer_Z": "plus grand écart sur le papier",
+        "seismometer_X": "plus grand trajet du sol",
+        "seismometer_Y": "plus grand trajet de la masse",
+        "seismometer_q": "une oscillation divisée par la précédente de l’autre côté",
+        "seismometer_omega": "pulsation du sol",
+        "seismometer_j": "unité imaginaire, j² = −1",
+        "seismometer_M": "la masse qui porte le stylet",
+        "seismometer_D": "force de l’amortisseur par vitesse",
+        "seismometer_dz": "écart sur le papier",
+        "seismometer_l": "longueur du fil du pendule",
+        "seismometer_g": "accélération de la chute libre"
+      },
+      "cases": {
+        "seismometer": {
+          "fast": {
+            "title": "Sol rapide : 5,0 mm pour 5 mm",
+            "setting": "Le sol oscille de 5 mm deux fois par seconde, la masse d’elle-même en 5 s, avec 70 % d’amortissement.",
+            "reads": "Le plus grand écart sur le papier.",
+            "why": "Vérifie avec la formule du manuel que le papier montre juste un sol rapide. La source calcule avec des nombres complexes, la page sans."
+          },
+          "mass": {
+            "title": "La masse bouge de 0,70 mm",
+            "setting": "Le sol oscille de 5 mm deux fois par seconde, la masse d’elle-même en 5 s, avec 70 % d’amortissement.",
+            "reads": "Le plus grand trajet de la masse, vu de la pièce.",
+            "why": "Vérifie à quel point la masse est vraiment immobile. C’est 14 % du trajet du sol.",
+            "step": "Le manuel donne le mouvement de la masse par rapport au sol. En y ajoutant le trajet du sol, on obtient celui de la masse dans la pièce : Y = X + Z, additionnés comme nombres complexes."
+          },
+          "corner": {
+            "title": "À son propre rythme : dix fois trop",
+            "setting": "Le sol et la masse ont tous deux un rythme de 5 s, le sol bouge de 1 mm, l’amortissement est de 5 %.",
+            "reads": "L’écart sur le papier divisé par le trajet du sol.",
+            "why": "Vérifie ce qui se passe sans fort amortissement. Au rythme propre, seul l’amortisseur compte."
+          },
+          "slow": {
+            "title": "Sol lent : le papier montre l’accélération",
+            "setting": "Le sol monte et descend de 10 mm une fois en 10 s, la masse oscille d’elle-même en 0,5 s, avec 70 % d’amortissement.",
+            "reads": "L’écart sur le papier, converti par la formule en accélération du sol.",
+            "why": "Vérifie la deuxième lecture du papier. La formule ne vaut que pour des mouvements lents, d’où un écart admis d’un dix-millième."
+          },
+          "halfwave": {
+            "title": "Après un à-coup : chaque oscillation 4,3 % de la précédente",
+            "setting": "Le sol monte de 5 mm d’un à-coup et reste en haut. L’amortissement est de 71 %, exactement 1 sur racine de 2.",
+            "reads": "Le troisième point de retour du stylet divisé par le deuxième.",
+            "why": "Vérifie le calcul pas à pas avec lequel la page suit aussi votre main. La lecture se fait toutes les 0,002 s, d’où le petit écart."
+          },
+          "string": {
+            "title": "2 s demandent 1 m de fil",
+            "setting": "Le rythme propre de la masse est de 2 s.",
+            "reads": "La longueur du pendule à fil de même rythme.",
+            "why": "Vérifie pourquoi les sismographes lents ne sont pas de simples pendules. La source dit « presque 2 secondes » pour 1 m, d’où 1 % admis."
+          }
+        }
+      }
+    }
+  }
+}

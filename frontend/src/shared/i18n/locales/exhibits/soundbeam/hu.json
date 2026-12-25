@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "soundbeam": {
+      "at": {
+        "row": "Nyolc hangszóró áll egy sorban, és ugyanazt a hangot adja. Egyik sem fordul el. A sor mégis oda tudja küldeni a hangot, ahol Ön ül, mellette pedig elhalkul.",
+        "delay": "Ehhez mindegyik egy hajszállal később kezd, mint a szomszédja: az ezredmásodperc töredékével. Keresse meg azt a késést, amelynél az Ön helyén lesz hangos."
+      },
+      "view_waves": "Felülről: a hangszórók sora, előtte a hangjuk hullámai és az Ön helye",
+      "view_directions": "Görbe: mennyi hang megy az egyes irányokba, 90 foktól balra 90 fokig jobbra",
+      "view_arrows": "Nyolc nyíl egymáshoz illesztve, három irányra: egyenesen, meghajolva, gyűrűvé zárulva",
+      "play": {
+        "title": "Célozza meg a helyet",
+        "hint": "Állítsa a késést addig, amíg a nyaláb el nem éri a fejet. A képre koppintva áthelyezheti a helyét.",
+        "take_aim": "Célzás",
+        "together": "Mind egyszerre",
+        "delay": "Késés hangszórónként",
+        "delay_hint": "Plusz: mindegyik később kezd, mint a bal oldali szomszédja. Mínusz: korábban.",
+        "seat": "Az Ön helye",
+        "seat_hint": "A 0° egyenesen a sor előtt van, a plusz jobbra.",
+        "tone": "Hang",
+        "tone_hint": "Egy hullám {{cm}} cm hosszú.",
+        "spacing": "A hangszórók távolsága",
+        "speakers": "A hangszórók száma",
+        "sound_hint": "Ugyanaz a hang, olyan hangosan, ahogy az Ön helyére érkezik. Ahol csend van, nem hall semmit.",
+        "caption": "Felülről, 6 m széles. Világos: hullámhegy, sötét: hullámvölgy, egyszínű: csend. Szaggatott: ahol minden hullám ütemben van. Egy rezgés itt egy másodpercig tart. Azt, hogy a hang a távolsággal halkul, a kép nem mutatja. A számok nagy távolságra érvényesek.",
+        "chart_caption": "Mennyi érkezik messzire az egyes irányokba, decibelben a teljes szint alatt. Háromszög: mind ütemben. Pont: az Ön helye. Ami több mint 40 dB-lel alatta van, az az alsó szélen látszik.",
+        "still": "csend",
+        "aim": "A késés ide céloz",
+        "width": "Nyaláb, csendtől csendig",
+        "side": "Legerősebb melléknyaláb",
+        "gain": "A helyen, egyhez képest",
+        "phase": "Eltolás szomszédonként",
+        "last": "Az utolsó ennyivel később kezd",
+        "status": {
+          "ahead": "Egyenesen előre minden hullám ütemben találkozik.",
+          "right": "Jobbra {{deg}}°-nál minden hullám ütemben találkozik.",
+          "left": "Balra {{deg}}°-nál minden hullám ütemben találkozik.",
+          "many": "{{n}} irányban találkozik minden hullám ütemben.",
+          "none": "Egyetlen irányban sem találkozik minden hullám ütemben.",
+          "wide": "A sor előtt sehol sincs teljes csend.",
+          "seat_still": "Az Ön helyén kioltják egymást.",
+          "seat_full": "Az Ön helyén olyan hangos, amennyire ez a sor képes.",
+          "seat_less": "Az Ön helyére {{db}} dB-lel kevesebb jut, mint ha mind ütemben volna."
+        }
+      },
+      "sweet": {
+        "answer": "Ha Ön a sor előtt jobbra ül, hangszóróról hangszóróra egy kicsit rövidebb az út Önig. Ha a közelebbi éppen annyival később kezd, amennyi idő alatt a hang ezt a darabkát megteszi, minden hullám ütemben érkezik. 30°-ra jobbra, 17 cm-es távolságnál ez 8,5 cm és 248 milliomod másodperc.",
+        "caption": "Minden nyíl egy hangszóró hulláma, 1000 Hz, 17 cm-es távolság. Balra az irány a nyalábhoz képest, jobbra, ami a nyolcból marad. A nyalábban minden nyíl egyfelé mutat. Mellette mindegyik elfordul az előzőhöz képest: 7,2°-nál a szaggatott szakasz marad, 5,1. 14,6°-nál a gyűrű bezárul, és csend van.",
+        "pitch": "Hogy merre mutat a nyaláb, az nem függ a hangmagasságtól: a késés egy utat egyenlít ki. A szélessége viszont igen. Egyenesen előre célozva az 1000 Hz-es hang 14,6°-nál hallgat el, egy oktávval feljebb már 7,2°-nál. A 200 Hz-es hang túl mély ehhez a sorhoz: szinte nyalábolatlanul megy el, és 30°-kal oldalt csak 2 dB hiányzik.",
+        "apart": "A magas hangok viszont második nyalábot hoznak. Ha a sor 2000 Hz-cel 30°-ra jobbra céloz, ugyanannyi megy 31°-ra balra, mert a hullámok egy teljes rezgéssel eltolva is összeillenek. Amíg a hangszórók fél hullámhossznál közelebb állnak egymáshoz, a modellben sosem lesz egynél több nyaláb."
+      },
+      "model": {
+        "intro": "A számítás távoli helyre szól, sok sorhossznyira a hangszóróktól. Ott az összes hangszórótól jövő utak egymás mellett futnak.",
+        "way": "Ennyivel rövidebb az út a jobb oldali szomszédtól, ha Ön az egyenes iránytól θ szöggel jobbra ül.",
+        "aim": "Bal oldalt az út, amelyet a hang a késés alatt megtesz. Ha ugyanolyan hosszú, mint amennyivel a szomszéd közelebb van, a két hullám ütemben érkezik. A hangmagasság nem szerepel benne. Ha hosszabb magánál a távolságnál, nincs ilyen irány.",
+        "share": "A q azt számolja, hány rezgéssel jár minden hullám a bal oldali szomszédjáé előtt. Az A az, ami N egyforma erős hullámból megmarad: minden, ha q egész; semmi, ha N·q egész, de q nem. Közöttük gyengébb melléknyalábok vannak. Nyolc hangszórónál a legerősebbe a teljes hangnyomás valamivel kevesebb mint negyede jut.",
+        "edges": "Itt van a nyaláb két oldalán az első csendes irány. Minél hosszabb a sor és minél rövidebb a hullám, annál keskenyebb a nyaláb. Ha a szinusz 1-nél nagyobbra jön ki, azon az oldalon nincs ilyen.",
+        "second": "Egész rezgésekkel eltolva is ütemben vannak a hullámok. Minden m egész szám, amely −1 és 1 közötti szinuszt ad, egy ugyanolyan erős nyalábot jelent; m = 0 a megcélzott.",
+        "low": "A mély hangokat így alig lehet irányítani. A körülbelül három méternél rövidebb sorokról egy forrás azt írja, hogy 100 Hz alatt kezdenek körben sugározni. A modell egyetért: tizenkét hangszórónak 25 cm-enként csak 114 Hz-től van egyáltalán csendes iránya.",
+        "elsewhere": "Ugyanezzel a számítással irányítják a radarok a nyalábjukat az antenna forgatása nélkül. Fordítva pedig egy mikrofonsor egy kiválasztott irányba figyel.",
+        "links": "Egymást erősítő vagy kioltó hullámok itt is vannak:"
+      },
+      "computed": {
+        "closed": "Itt semmi sem időben lépésenként számolódik: a görbe minden irányban kiértékeli az A képletét. A legerősebb melléknyalábot az oldal az első két csendes irány között keresi, a szakaszt újra meg újra egyharmaddal rövidítve.",
+        "level": "A teljes hangnyomásból való részből decibel lesz. A fele nyomás 6 dB-lel kevesebb.",
+        "picture": "A képhez az oldal minden pontban összeadja az összes hangszóró hullámait, mindegyiket a saját útján. Az r/rₙ tört kiveszi a távolsággal járó gyengülést, hogy a széle is világos maradjon.",
+        "left_out": "Kimaradt, hogy az igazi hangszórók a magas hangokat már maguk is előre nyalábolják. Itt mindegyik minden oldalra egyformán sugároz, hátra is. Hiányoznak a padló és a falak visszhangjai is, amelyek egy teremben kitöltik a csendes helyeket."
+      },
+      "symbols": {
+        "x": "ennyivel van közelebb a szomszéd",
+        "d": "a hangszórók távolsága",
+        "theta": "irány, egyenesen előrétől jobbra",
+        "theta0": "a megcélzott irány",
+        "c": "a hang sebessége, 343 m/s",
+        "tau": "késés szomszédról szomszédra",
+        "q": "előny szomszédról szomszédra, rezgésekben",
+        "f": "a hang frekvenciája",
+        "lambda": "hullámhossz",
+        "A": "a teljes hangnyomásból való rész",
+        "N": "a hangszórók száma",
+        "m": "egész szám",
+        "L": "szint a nyalábhoz képest",
+        "p": "rezgés egy pontban, 1 = mind ütemben",
+        "n": "a hangszóró sorszáma",
+        "rn": "út az n-edik hangszórótól",
+        "r": "út a sor közepétől",
+        "t": "idő"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soundbeam": {
+          "radar": {
+            "title": "Egy radar 40°-ra céloz: 347,1° eltolás",
+            "setting": "Nyolc hangszóró, 15 cm-es távolság, 3430 Hz, 40°-ra célozva.",
+            "reads": "Szomszédról szomszédra a hang a d·sin θ úttal tolódik el, egy rezgés fokaiban.",
+            "why": "Egy kiszámolt radarpéldán ellenőrzi a késést. Levegőben a 3430 Hz-es hang hullámhossza ugyanannyi, 10 cm."
+          },
+          "second": {
+            "title": "Ugyanennek a sornak van egy második nyalábja: −1,4°",
+            "setting": "Mint az előbb, a hely majdnem egyenesen előtte.",
+            "reads": "Egy teljes rezgéssel kevesebb is megfelel, és az majdnem egyenesen előre esik.",
+            "why": "A további nyalábokat ellenőrzi, amikor az elemek fél hullámnál távolabb állnak.",
+            "step": "Az első forrás szerint a hullámok egész rezgésekkel eltolva is összeillenek; a számok a másodikban állnak. Egy rezgéssel kevesebb: sin θ = sin 40° − 10/15 = −0,024."
+          },
+          "direction": {
+            "title": "250 milliomod másodperc: 30°",
+            "setting": "Távolság 17,15 cm, késés 250 µs.",
+            "reads": "A késés alatt a hang 8,575 cm-t tesz meg, a távolság felét.",
+            "why": "Azt az irányt ellenőrzi, amelyet egy késés ad.",
+            "step": "Az első forrás a rövidebb utat adja meg, d·sin θ, a második a hang sebességét. A c·τ út ezzel egyenlő: sin θ = 0,08575/0,1715 = 1/2."
+          },
+          "silence": {
+            "title": "Az első csendes irány: 14,5°",
+            "setting": "Mind egyszerre, fél hullámnyi távolság, 17,15 cm.",
+            "reads": "A szinusz egynegyed: a hullámhossz osztva a távolság nyolcszorosával.",
+            "why": "Azt ellenőrzi, milyen széles a nyaláb.",
+            "step": "A képlet számlálója először akkor nulla, amikor N·ψ/2 = π. A ψ = 2π·d·sin θ/λ összefüggéssel sin θ = λ/(N·d) = 1/4."
+          },
+          "sidebeam": {
+            "title": "A legerősebb melléknyaláb: −13 dB",
+            "setting": "A sor úgy, ahogy induláskor áll.",
+            "reads": "13 dB-lel van a nyaláb alatt.",
+            "why": "A melléknyaláb keresését ellenőrzi. A forrás kerekít; nyolc hangszóróra az oldal −12,8 dB-t számol."
+          },
+          "eight": {
+            "title": "Nyolc ütemben egy ellen: 18 dB",
+            "setting": "A 30°-os helyre célozva.",
+            "reads": "Egyetlen hangszóró hangnyomásának nyolcszorosa, decibelben.",
+            "why": "A nyaláb szintjét ellenőrzi.",
+            "step": "A forrás a mértéket adja meg, 20·log(p₁/p₂). Nyolc egyforma, ütemben lévő hullám nyomása nyolcszoros: 20·log 8 = 18,06 dB."
+          }
+        }
+      },
+      "symbols": {
+        "soundbeam_theta": "irány, egyenesen előrétől jobbra",
+        "soundbeam_theta0": "a megcélzott irány",
+        "soundbeam_d": "a szomszédok távolsága",
+        "soundbeam_lambda": "hullámhossz",
+        "soundbeam_dphi": "eltolás szomszédról szomszédra",
+        "soundbeam_c": "a hang sebessége, 343 m/s",
+        "soundbeam_tau": "késés szomszédról szomszédra",
+        "soundbeam_N": "a hangszórók száma",
+        "soundbeam_L": "a melléknyaláb szintje a nyalábhoz képest",
+        "soundbeam_dL": "a szintek különbsége",
+        "soundbeam_p1": "nyolc ütemben szóló hangszóró hangnyomása",
+        "soundbeam_p2": "egyetlen hangszóró hangnyomása"
+      }
+    }
+  }
+}

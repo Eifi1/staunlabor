@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "popcorn": {
+      "at": {
+        "kernel": "Un solo grano de maíz para palomitas está en aire caliente, dibujado en corte. En su almidón hay algo de agua, y lo rodea una cáscara dura y hermética. A la izquierda se ve lo caliente que está el grano; a la derecha, la presión que hay dentro.",
+        "play": "Caliente el grano hasta que ceda la cáscara. Después pruebe con un grano más seco, con aire menos caliente o con una cáscara rajada."
+      },
+      "view_kernel": "El grano en aire caliente, con su temperatura y la presión de dentro; tras el estallido, la palomita",
+      "view_pressure": "La presión del vapor según la temperatura, con el límite de la cáscara",
+      "view_growth": "Cuántos granos llenarían el vapor ya presente, la palomita y toda el agua hecha vapor",
+      "view_moisture": "A qué temperatura revienta un grano según su agua, con cinco valores medidos",
+      "view": {
+        "hull": "cáscara",
+        "kernel": "grano",
+        "inside": "dentro"
+      },
+      "play": {
+        "title": "Hasta que ceda la cáscara",
+        "hint": "Un segundo aquí muestra diez segundos de calentamiento. Todo cambio en el grano o en el aire empieza con un grano frío.",
+        "skip": "Hasta que estalle",
+        "hull": "Cáscara",
+        "whole": "entera",
+        "cracked": "rajada",
+        "seconds": "Tiempo al calor",
+        "moisture": "Agua en el grano",
+        "moisture_hint": "Gramos de agua en 100 g de granos. Las palomitas son más grandes con un 12 a 14 %, más o menos.",
+        "air": "Aire caliente",
+        "holds": "La cáscara aguanta",
+        "holds_hint": "Tanto más que la presión del aire de fuera. En este modelo, los 8,8 bar se deducen de granos medidos. La palomita dibujada no cambia con este control.",
+        "inside_tile": "Presión en el grano",
+        "free_tile": "Vapor sobre agua libre",
+        "pops_tile": "Revienta a",
+        "when_tile": "Revienta tras",
+        "never": "no en cinco minutos",
+        "water_tile": "Agua en el grano antes de reventar",
+        "bound_tile": "Presión de vapor frente a agua libre",
+        "caption": "En azul, el agua y su presión. La raya de la columna derecha indica dónde cede la cáscara. El grano y la palomita están a la misma escala; el tamaño de la palomita está medido, no calculado.",
+        "status": {
+          "cold": "El vapor del grano aún no presiona más que el aire de fuera.",
+          "holds": "Más caliente que el agua que hierve en una olla abierta, y aun así no hierve: la cáscara no deja salir el vapor, y la presión sube.",
+          "popped": "Reventó, a {{temp}} °C y tras {{seconds}} s. La presión cae, el agua hierve de golpe e infla el almidón blando. Se midieron palomitas unas {{times}} veces más grandes que el grano.",
+          "popped_dry": "Reventó, a {{temp}} °C y tras {{seconds}} s. No se midieron granos tan secos; se dibuja la palomita del más seco que sí se midió, unas {{times}} veces más grande.",
+          "shut": "Cinco minutos en aire a {{air}} °C, y el grano sigue cerrado: el vapor presiona demasiado poco para esta cáscara.",
+          "cracked": "La cáscara tiene una raja. Dentro no puede acumularse presión.",
+          "leaks": "El vapor se escapa por la raja. Dentro no presiona más que fuera, y en este modelo el grano no revienta nunca."
+        }
+      },
+      "chart": {
+        "along": "Temperatura en °C",
+        "up": "Presión en bar",
+        "hull": "Aquí cede la cáscara",
+        "caption": "Cuanto más calor, más deprisa sube la presión. Azul: en este grano. A trazos: sobre agua libre en una olla hermética. El punto es el grano ahora; al reventar cae a la presión del aire."
+      },
+      "growth": {
+        "one": "El grano",
+        "steam": "Vapor que ya estaba (como mucho)",
+        "flake": "La palomita, medida",
+        "water": "Toda el agua del grano hecha vapor",
+        "caption": "Cuántos granos llenaría cada cosa, con un 13,5 % de agua. El vapor presente nunca basta para la palomita; el agua alcanzaría doce veces."
+      },
+      "moisture": {
+        "along": "Agua en 100 g de granos, g",
+        "up": "Revienta a °C",
+        "air": "Aire a 200 °C",
+        "caption": "Azul: el modelo con una cáscara para 8,8 bar. Puntos: medias de granos medidos; las barras, su dispersión (Wu y Schwartzberg, 1992). Donde la curva pasa por encima de la línea a trazos, el grano sigue cerrado en aire a 200 °C."
+      },
+      "model": {
+        "intro": "El agua hierve cuando su vapor presiona tanto como lo que pesa sobre ella. En una olla abierta es el aire, y ocurre a 100 °C. En el grano, la cáscara retiene el vapor. Este presiona sobre el agua de la que sale, y por eso no hierve ni muy por encima de 100 °C.",
+        "free": "Así de fuerte presiona el vapor sobre agua libre a la temperatura T: una fórmula de Wagner y Pruss, ajustada a mediciones.",
+        "free_numbers": "A 100 °C es 1,0 bar, a 150 °C 4,8 bar y a 180 °C ya 10,0 bar, diez veces la presión del aire.",
+        "bound": "En el grano, el agua está adherida al almidón y presiona algo menos. La parte a depende de cuánta agua m hay por cada 100 g de almidón seco.",
+        "bound_numbers": "Los dos números se han ajustado aquí a cinco valores para 180 °C, todos con 6,5 g de agua como mucho. Más allá y a otras temperaturas, la fórmula es una suposición. Un grano pierde algo de agua antes de reventar, un 19 % de media según las mediciones; el modelo lo descuenta desde el principio. Así, el grano con un 13,5 % de agua llega al 91 % de la presión sobre agua libre.",
+        "pop": "La cáscara cede en cuanto el vapor presiona Δp más que el aire de fuera. De esta condición sale la temperatura a la que revienta el grano.",
+        "pop_numbers": "Los 8,8 bar no están medidos. Son la media de lo que da el modelo para cinco lotes de granos de distinta humedad cuya temperatura de estallido midieron Wu y Schwartzberg. Ese único número reproduce las cinco temperaturas con un error menor que un tercio de su dispersión. Los dos autores calculan con menos, de 6,6 a 7,2 bar, porque toman una parte a menor.",
+        "growth_intro": "¿Y de dónde sale la espuma? Arriba: cuánto se expande el vapor que ya estaba hasta presionar solo como el aire, si no recibe calor. Abajo: cuánto sitio necesitaría toda el agua del grano hecha vapor a 100 °C.",
+        "growth": "Ambos comparados con el volumen V₀ del grano. Quinn, Hong y Both usan la fórmula de arriba para toda la palomita; aquí muestra que el vapor solo no basta.",
+        "growth_numbers": "Si el grano entero estuviera lleno de vapor, crecería 5,7 veces. El agua alcanza para 286 granos, y la palomita medida llena 23. Quien lo atribuye todo al vapor ya presente llega, para una palomita sesenta veces mayor, a 200 veces la presión del aire, mucho más de lo posible a 180 °C.",
+        "open": "Así que a la palomita la infla agua que solo se hace vapor tras el estallido. La mayor parte se escapa. Al hervir enfría el almidón, que se solidifica; según Wu y Schwartzberg, este cede casi tanto calor como el que necesita el agua, y el grano se enfría solo unos 6 °C.",
+        "geyser": "Dónde más el agua a más de 100 °C no hierve hasta que cede la presión:"
+      },
+      "computed": {
+        "system": "El grano tiene la misma temperatura en todas partes y se acerca a la del aire tanto más despacio cuanto menor es la diferencia que queda.",
+        "heating": "La ley de Newton del calentamiento y su solución. La constante de tiempo de 44 s se ha elegido para que un grano en aire a 200 °C llegue a 183,5 °C tras 104 s, como la media de 125 granos medidos.",
+        "solved": "La temperatura del estallido está en el exponente de la fórmula de la presión y no se puede despejar sin más. Por eso la página divide por la mitad sesenta veces el intervalo entre 100 y 370 °C. Para el grano con un 13,5 % de agua salen 183 °C, en aire a 200 °C tras 103 s.",
+        "left_out": "Se omite: que el almidón debe ablandarse antes y que las cáscaras muy húmedas son más débiles; que al calentar despacio el vapor se escapa por la punta del grano; el aire del grano; que cada grano es algo distinto. Aquí una raja deja salir toda la presión. En realidad reventó aún más de la mitad de los granos con un corte, pero en palomitas mucho más pequeñas. El modelo no dice cómo toma forma la palomita, cómo salta ni de dónde viene el estallido."
+      },
+      "sweet": {
+        "trick": "El grano revienta porque su agua no puede hervir mientras la cáscara sea hermética. A algo más de 180 °C, esta ya no aguanta la presión. Entonces sobre el agua solo pesa el aire, y hierve a la vez por todo el almidón blando. No es el vapor que ya estaba el que hace tan grande la palomita, sino el que se forma en ese momento.",
+        "dry": "Un grano seco tiene que calentarse más, porque su poca agua se adhiere con más fuerza al almidón y presiona menos. En aire a 200 °C, en este modelo, sigue cerrado el que tiene menos de un 6,7 % de agua, más o menos. Con un 5 % harían falta 211 °C."
+      },
+      "symbols": {
+        "ps": "presión del vapor sobre agua libre",
+        "p0": "presión del aire de fuera, 101 325",
+        "dp": "lo que aguanta la cáscara por encima de la presión del aire",
+        "m": "agua en el grano antes de reventar, por 100 g de almidón seco",
+        "T": "temperatura",
+        "p": "presión del vapor en el grano",
+        "a": "parte de la presión sobre agua libre (actividad de agua)",
+        "V": "volumen del vapor tras expandirse",
+        "V0": "volumen del grano",
+        "VW": "volumen de toda el agua como vapor",
+        "gamma": "cociente de las capacidades caloríficas del vapor, 1,3",
+        "R": "constante de los gases, 8,314",
+        "M": "masa molar del agua, 0,018",
+        "v0": "volumen del grano por masa de almidón seco, 0,000752",
+        "pc": "presión en el punto crítico del agua, 22 064 000",
+        "Tc": "temperatura en el punto crítico, 647,096",
+        "ai": "seis números ajustados y sus exponentes",
+        "Tk": "temperatura del grano",
+        "TL": "temperatura del aire",
+        "T0": "temperatura al principio, 25",
+        "t": "tiempo al calor",
+        "tau": "constante de tiempo, 44"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "popcorn_ps": "presión del vapor sobre agua libre",
+        "popcorn_p0": "presión del aire de fuera, 101 325",
+        "popcorn_dp": "lo que aguanta la cáscara por encima de la presión del aire",
+        "popcorn_m": "agua en el grano antes de reventar, por 100 g de almidón seco",
+        "popcorn_T": "temperatura",
+        "popcorn_p": "presión del vapor en el grano",
+        "popcorn_a": "parte de la presión sobre agua libre (actividad de agua)",
+        "popcorn_V": "volumen del vapor tras expandirse",
+        "popcorn_V0": "volumen del grano",
+        "popcorn_VW": "volumen de toda el agua como vapor",
+        "popcorn_gamma": "cociente de las capacidades caloríficas del vapor, 1,3",
+        "popcorn_R": "constante de los gases, 8,314",
+        "popcorn_M": "masa molar del agua, 0,018",
+        "popcorn_v0": "volumen del grano por masa de almidón seco, 0,000752"
+      },
+      "cases": {
+        "popcorn": {
+          "free": {
+            "title": "Vapor a 180 °C: 10 bar",
+            "setting": "Aire a 180 °C, tras cinco minutos.",
+            "reads": "Wu y Schwartzberg, 1992: la presión de vapor del agua a 180 °C es de 1,0021 MPa.",
+            "why": "Comprueba la presión sobre agua libre. Tras cinco minutos al grano aún le faltan 0,17 °C; por eso aquí hay 9,99 en vez de 10,02 bar."
+          },
+          "bound": {
+            "title": "Agua ligada: 3,6 bar en vez de 10",
+            "setting": "3,4 % de agua, aire a 180 °C, tras cinco minutos.",
+            "reads": "Wu y Schwartzberg, tabla VI: con 2,83 g de agua por 100 g de almidón seco, la actividad de agua es 0,36 y la presión 0,3608 MPa.",
+            "why": "Comprueba que poca agua presiona menos. El valor es uno de los cinco a los que se ajustó la fórmula; se comprueba el ajuste, no la medición."
+          },
+          "middle": {
+            "title": "Un grano algo húmedo: 184 °C",
+            "setting": "12,9 % de agua, es decir, 14,8 g por 100 g en seco.",
+            "reads": "Wu y Schwartzberg, tabla I: en aire a 200 °C, estos granos reventaron a 184,3 ± 7,9 °C.",
+            "why": "Comprueba la temperatura del estallido con una medición. El modelo da 183,8 °C. Pero la resistencia de la cáscara es la media de cinco mediciones así, y esta es una de ellas."
+          },
+          "dry": {
+            "title": "Un grano más seco: 189 °C",
+            "setting": "10,2 % de agua, es decir, 11,4 g por 100 g en seco.",
+            "reads": "Wu y Schwartzberg, tabla I: los granos más secos de los medidos reventaron a 188,8 ± 4,5 °C.",
+            "why": "Comprueba que un grano más seco tiene que calentarse más con la misma cáscara. El modelo da 188,0 °C."
+          },
+          "steam": {
+            "title": "Solo vapor: 5,7 veces más grande",
+            "setting": "Una cáscara para 8,8 bar; se comprueba la barra del truco.",
+            "reads": "Quinn, Hong y Both, ecuación 3: el volumen crece según el cociente de presiones elevado a 1/γ, con γ = 1,3 para el vapor de agua.",
+            "why": "Comprueba hasta dónde llega como mucho el vapor ya presente. 9,685 elevado a 1/1,3 es 5,74; las palomitas medidas son de 10 a 25 veces más grandes que el grano."
+          },
+          "water": {
+            "title": "Toda el agua hecha vapor: 287 granos llenos",
+            "setting": "13,5 % de agua; se comprueba la barra inferior del truco.",
+            "reads": "La ley de los gases p · V = (m/M) · R · T de Wikipedia, «Ideal gas law»; el agua y el volumen del grano, de la tabla VI de Wu y Schwartzberg.",
+            "why": "Comprueba que el agua puede dar vapor de sobra. La página calcula con medias redondeadas y llega a 286.",
+            "step": "Por 1 g de almidón seco hay 0,156 g de agua, de los que quedan 0,127 g antes de reventar. Un gramo de vapor ocupa 1,70 L a 100 °C; el grano, 0,752 mL por gramo seco. Eso da unos 287."
+          }
+        }
+      }
+    }
+  }
+}

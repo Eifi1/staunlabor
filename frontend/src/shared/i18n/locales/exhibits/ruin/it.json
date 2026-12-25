@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "ruin": {
+      "at": {
+        "purses": "Sul tavolo ci sono due borse di gettoni, dieci nella vostra e trenta nell’altra. A ogni turno si lancia una moneta: con testa ricevete un gettone dall’altra borsa, con croce ne cedete uno. Si gioca finché una borsa è vuota.",
+        "wheel": "Al posto della moneta può decidere una roulette. Puntate sul rosso, 18 delle 37 caselle. Con il nero perdete, e con lo zero verde anche. Alcune roulette hanno due zeri: allora le caselle sono 38."
+      },
+      "view_game": "Le due borse e il cammino dei gettoni di turno in turno",
+      "view_chance": "La probabilità di avere tutti i gettoni secondo la propria parte",
+      "view_finer": "Lo stesso quarto del denaro in gettoni sempre più piccoli",
+      "scene": {
+        "mine": "Voi: {{n}}",
+        "other": "L’altra: {{n}}",
+        "top": "L’altra borsa è vuota: {{n}} ×",
+        "foot": "La vostra borsa è vuota: {{n}} ×",
+        "round": "Turno {{n}}",
+        "over": "Fine al turno {{n}}"
+      },
+      "play": {
+        "title": "Finché una borsa è vuota",
+        "hint": "Riempite le borse, scegliete la moneta o la roulette e la puntata. «Tutto» punta l’intera borsa, o solo quanto ancora manca. «+100» gioca cento partite in una volta.",
+        "coin": "Moneta o roulette",
+        "coins": {
+          "fair": "Moneta equa",
+          "zero": "Rosso, uno zero",
+          "zeros": "Rosso, due zeri"
+        },
+        "stake": "Puntata a turno",
+        "stakes": {
+          "one": "Un gettone",
+          "all": "Tutto"
+        },
+        "speed": "Turni al secondo",
+        "per_s": "{{n}}/s",
+        "mine": "Gettoni nella vostra borsa",
+        "other": "Gettoni nell’altra borsa",
+        "chips": "gettoni",
+        "more": "Cento partite in più",
+        "caption": "In alto tutti i gettoni, a sinistra i vostri, a destra quelli dell’altra borsa. Sotto, i gettoni nella vostra borsa, turno per turno di questa partita: in basso la vostra borsa è vuota, in alto l’altra; tratteggiato l’inizio. I numeri contano le partite finite lì.",
+        "status": {
+          "fair": "{{coin}}: tutti i gettoni finiscono a voi con una probabilità del {{chance}} %. È proprio la vostra parte dei gettoni.",
+          "unfair": "{{coin}}: tutti i gettoni finiscono a voi con una probabilità del {{chance}} %; con la moneta equa sarebbe del {{fair}} %. Fino alla fine puntate in media {{staked}} gettoni e ne perdete in media {{lost}}."
+        },
+        "tally_none": "Nessuna partita è ancora finita.",
+        "tally": "Partite giocate: {{games}}. L’altra borsa si è svuotata per prima in {{won}}, cioè il {{share}} %. Turni a partita in media: {{rounds}}.",
+        "chance": "Probabilità di tutti i gettoni",
+        "share": "La vostra parte dei gettoni",
+        "ceiling": "Al massimo, per piena che sia la vostra borsa",
+        "rounds": "Turni in media",
+        "staked": "Gettoni puntati in media",
+        "lost": "Persi in media",
+        "kept": "Alla fine restano in media"
+      },
+      "chart": {
+        "axis": "Gettoni nella vostra borsa all’inizio",
+        "caption": "La probabilità di avere alla fine tutti i gettoni, secondo quanti sono vostri all’inizio. Il punto è la vostra impostazione. L’anello mostra in quale parte delle partite giocate finora l’altra borsa si è svuotata per prima."
+      },
+      "finer": {
+        "axis": "Gettoni nella vostra borsa, il triplo nell’altra",
+        "all": "Tutto sul rosso, uno zero",
+        "caption": "Un quarto di tutto il denaro in gettoni sempre più piccoli, uno puntato a turno: la probabilità di avere tutto alla fine. Per confronto, tutto puntato sul rosso a ogni turno."
+      },
+      "model": {
+        "intro": "La partita sta in un solo numero: i gettoni nella vostra borsa. A ogni turno sale o scende, finché arriva a zero o a tutti i gettoni. È una passeggiata casuale tra due estremi in cui si ferma.",
+        "step": "La probabilità a partire da k gettoni è la media delle probabilità con un gettone in più e uno in meno, ciascuna contata secondo quanto è probabile che venga dopo. Con la borsa vuota è zero, con tutti i gettoni è uno.",
+        "fair": "Con la moneta equa la probabilità sale da zero a uno a passi uguali: è quindi la vostra parte dei gettoni. E la partita dura in media tanti turni quanti sono i vostri gettoni per quelli dell’altra borsa.",
+        "fair_numbers": "Dieci contro trenta: 25 % e in media 300 turni. Cinquanta contro cinquanta: 50 % e 2500 turni.",
+        "unfair": "Sul rosso con uno zero i passi non sono più uguali: ciascuno è 19/18 volte il precedente, con due zeri 10/9 volte. A ogni gettone in più nell’altra borsa il limite si riduce dello stesso fattore, e neppure la più piena delle borse proprie lo supera.",
+        "unfair_numbers": "Dieci contro trenta sul rosso: 9,3 % con uno zero, 2,8 % con due. Cento contro cento con uno zero: 0,45 %, e non si supera lo 0,45 % per quanti gettoni propri portiate.",
+        "cost": "Ciò che vi manca alla fine in media è la parte che lo zero prende da ogni puntata, 1/37 o 2/38, per tutti i gettoni puntati fino ad allora. Con la moneta equa è zero: in media conservate ciò che avete portato.",
+        "cost_numbers": "Dieci contro trenta, uno zero, un gettone a turno: da una borsa di dieci si puntano in media 232 gettoni, perché gli stessi gettoni attraversano il tavolo più e più volte. Un trentasettesimo di questi sono 6,3 gettoni.",
+        "bold": "Chi punta tutto a ogni turno, o solo quanto ancora manca, finisce prima. Allora conta solo la parte x, non più il numero di gettoni. Sotto la metà dovete vincere il turno e continuare con una parte doppia. Dalla metà in su basta una vincita, e dopo una perdita resta l’avanzo.",
+        "bold_numbers": "Dieci contro trenta con uno zero: 23,7 %, in media dopo 1,5 turni e 19,7 gettoni puntati. È dimostrato matematicamente che su una roulette così nessun modo di puntare dà una probabilità maggiore. Resta sotto il 25 % equo, e in media si perde anche così.",
+        "bank": "E il banco? Non vince ogni partita. In media vince a causa dello zero e, poiché ha molto di più, quasi mai è lui a doversi fermare. Un banco che non si svuota mai rovina con probabilità uno chi continua a giocare, anche con la moneta equa. Con uno zero, dieci gettoni durano in media 370 turni, a un gettone per turno.",
+        "history": "Il problema è antico: Christiaan Huygens lo pose nel 1657 nel suo libro sui giochi d’azzardo, con dodici punti per ogni giocatore. Il nome di «rovina del giocatore» arrivò solo molto più tardi.",
+        "links": "Come un cammino senza estremi ritrova casa, come due giochi perdenti vincono, quanto diventano lunghe le serie e come si trova la macchina migliore:"
+      },
+      "symbols": {
+        "unit": "gettoni",
+        "rounds": "turni",
+        "Pk": "probabilità di ottenere tutti i gettoni partendo da k",
+        "k": "gettoni nella vostra borsa adesso",
+        "N": "tutti i gettoni insieme",
+        "p": "probabilità di vincere un turno: 1/2, 18/37 o 18/38",
+        "q": "probabilità di perdere un turno, 1 − p",
+        "P": "probabilità di avere alla fine tutti i gettoni",
+        "a": "gettoni nella vostra borsa all’inizio",
+        "b": "gettoni nell’altra borsa all’inizio",
+        "R": "turni finché una borsa è vuota, in media",
+        "r": "perdere su vincere: 19/18 con uno zero, 10/9 con due",
+        "edge": "parte che lo zero prende in media da ogni puntata: 0, 1/37 o 2/38",
+        "S": "tutti i gettoni che puntate fino alla fine, in media",
+        "F": "probabilità di avere tutto alla fine puntando tutto a ogni turno",
+        "x": "la vostra parte di tutti i gettoni"
+      },
+      "computed": {
+        "system": "L’equazione delle probabilità lega tre vicini, il corrispettivo a passi di un’equazione differenziale del secondo ordine. Ha due soluzioni di base, la costante 1 e le potenze di r. Quanto serve di ciascuna lo dicono i due estremi. Con la moneta equa le due coincidono, e al posto della seconda entra k stesso, la retta.",
+        "rounds": "Con un gettone a turno i turni sono tanti quanti i gettoni puntati, quindi la perdita media dà anche il loro numero. Con la moneta equa si avrebbe zero su zero; lì vale il prodotto delle due borse.",
+        "bold": "Per la puntata «Tutto» la pagina segue la regola di turno in turno e tiene conto di quanto è probabile che la partita continui ancora, finché è sotto 10⁻¹⁸.",
+        "games": "Le partite mostrate sono giocate davvero, turno per turno, con numeri casuali prodotti da un calcolo (Mulberry32). Ogni riavvio ne prende altri. Si disperdono attorno alla probabilità calcolata; cento partite spesso di alcuni punti percentuali.",
+        "left_out": "Sono tralasciate la puntata minima e quella massima di un tavolo, le altre scommesse della roulette, le regole che con lo zero restituiscono metà della puntata, il raddoppio dopo una perdita e più di due giocatori. I gettoni non rappresentano nulla; non si gioca denaro."
+      },
+      "sweet": {
+        "why": "Una serie sfortunata svuota la borsa piccola molto prima della grande: dieci gettoni persi e la vostra è vuota; l’altra ne sopporta trenta. Equo significa solo che in media nessuno vince. Su cento partite di dieci contro trenta perdete in media 75 volte i vostri dieci gettoni e ne vincete 25 volte trenta, e 75 per 10 fa quanto 25 per 30.",
+        "zero": "Con uno zero conta anche quanto sono piccoli i gettoni. Cambiate lo stesso quarto del denaro in gettoni più piccoli, uno a turno: la moneta equa resta al 25 %. Sul rosso con uno zero è il 23,0 % con un gettone contro tre, il 9,3 % con dieci contro trenta e l’1,3 % con 25 contro 75.",
+        "cost": "Lo zero non prende il suo trentasettesimo una volta sola dalla vostra borsa, ma da ogni puntata. Gettoni più piccoli vogliono dire più turni, e ogni gettone viene puntato molte volte. Nessun modo di puntare lo annulla: in media perdete sempre un trentasettesimo di tutto ciò che avete puntato."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ruin": {
+          "pennies": {
+            "title": "Otto contro cinque con la moneta equa: 5/13",
+            "setting": "8 gettoni contro 5, moneta equa, un gettone a turno.",
+            "reads": "Due giocatori lanciano una moneta e ogni volta chi perde dà un penny a chi vince, finché uno li ha tutti. Il giocatore con 8 penny contro uno con 5 resta senza nulla con probabilità 5/13.",
+            "why": "Verifica la probabilità che la propria borsa sia vuota per prima con la frazione della fonte: 0,3846."
+          },
+          "long": {
+            "title": "Cinquanta contro cinquanta: 2500 turni",
+            "setting": "50 gettoni contro 50, moneta equa, un gettone a turno.",
+            "reads": "Con la moneta equa servono in media x per (a − x) turni se si comincia con x gettoni e se ne vogliono a. Con 50 e l’obiettivo 100 sono 2500, sorprendentemente tanti.",
+            "why": "Verifica la durata media di una partita con il numero della fonte."
+          },
+          "zero": {
+            "title": "Dieci contro trenta sul rosso: 9,3 %",
+            "setting": "10 gettoni contro 30, rosso con uno zero, un gettone a turno.",
+            "reads": "La fonte dà la probabilità di essere rovinati con z gettoni prima di averne M. Uno meno questa è la probabilità di tutti i gettoni. Una scommessa semplice sul rosso vince in 18 caselle su 37.",
+            "why": "Verifica la probabilità con uno zero, calcolata qui con frazioni esatte: 0,0932 invece di un quarto."
+          },
+          "finer": {
+            "title": "Ogni gettone cambiato in due: 2,6 %",
+            "setting": "20 gettoni contro 60, rosso con uno zero, un gettone a turno.",
+            "reads": "La fonte dice come cambia la probabilità quando tutti i gettoni raddoppiano e se ne punta sempre uno a turno. Se la scommessa non è equa, diminuisce.",
+            "why": "Verifica il trucco della pagina: lo stesso denaro in gettoni più piccoli, e il 9,3 % diventa il 2,6 %."
+          },
+          "bold": {
+            "title": "Tutto puntato, uno contro sette: tre volte rosso",
+            "setting": "1 gettone contro 7, rosso con uno zero, tutto a ogni turno.",
+            "reads": "Chi punta tutto a ogni turno e ha un ottavo del denaro deve vincere tre volte di fila: 1, 2, 4, 8. La fonte dà p³.",
+            "why": "Verifica la regola che la pagina segue per la puntata «Tutto» con il valore della fonte: 0,1151."
+          },
+          "drawn": {
+            "title": "Mille partite giocate, cinque contro quindici",
+            "setting": "5 gettoni contro 15, moneta equa, un gettone a turno.",
+            "reads": "L’altro resta senza nulla con la probabilità pari alla propria parte di tutti i gettoni: 5/20.",
+            "why": "Verifica le partite della pagina, giocate turno per turno, con la probabilità calcolata: 263 delle prime mille. Le partite giocate si disperdono, perciò è ammesso il 17 %, poco più di tre errori standard."
+          }
+        }
+      },
+      "symbols": {
+        "ruin_P1": "probabilità che il giocatore uno resti senza nulla",
+        "ruin_P2": "probabilità che il giocatore due resti senza nulla",
+        "ruin_n12": "gettoni dei due giocatori all’inizio",
+        "ruin_g": "turni fino alla fine, in media",
+        "ruin_x": "gettoni propri all’inizio",
+        "ruin_a": "tutti i gettoni insieme, l’obiettivo",
+        "ruin_p": "probabilità di vincere un turno",
+        "ruin_q": "probabilità di perdere un turno",
+        "ruin_qz": "probabilità di essere rovinati prima dell’obiettivo",
+        "ruin_f": "probabilità di raggiungere a partendo da x gettoni, un gettone a turno",
+        "ruin_F": "probabilità di vincere tutto puntando tutto a ogni turno; tra parentesi la propria parte"
+      }
+    }
+  }
+}

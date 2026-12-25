@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "boatlift": {
+      "at": {
+        "wheel": "A skóciai Falkirkben egy kerék 24 m-rel emeli fel a hajókat, útban az egyik csatornából a másikba. Karjának mindkét végén egy vízzel teli medence függ. Ahogy a kerék fordul, az egyik medence emelkedik, a másik süllyed.",
+        "boat": "Egy hajó beúszik az egyik medencébe. Nem kellene most ennek nehezebbnek lennie? Nem az. A két medence egyforma nehéz, hajóval és hajó nélkül is.",
+        "page": "Itt kiválaszthatja a hajókat, és láthatja, mennyit nyomnak a medencék, és mit kell a motoroknak teljesíteniük. A kerék és a medencék kezdetben Falkirk adataival szerepelnek. A hajók kitaláltak."
+      },
+      "view_scene": "Balra egy kerék, karjának végein két medencével. Jobbra a két medence nagyítva, vízzel, hajóval és súllyal",
+      "view_power": "A motorok teljesítményének görbéje a félfordulat négy perce alatt",
+      "view_trick": "Három oszlop acélból, vízből és hajóból: hajó nélkül és beúszott hajóval egyforma magas, daruval beemelt hajóval magasabb",
+      "scene": {
+        "rising": "emelkedő medence",
+        "sinking": "süllyedő medence",
+        "water": "víz",
+        "boat": "hajó",
+        "no_boat": "nincs hajó"
+      },
+      "power": {
+        "axis": "A motorok teljesítménye, kW",
+        "middle": "a fordulat közepén: {{kw}} kW",
+        "minutes": "perc",
+        "caption": "Szaggatottan: amennyit ebben a modellben a súrlódás igényel. Nulla alatt a motoroknak fékezniük kell."
+      },
+      "trick": {
+        "without": "hajó nélkül",
+        "open": "kapu nyitva",
+        "shut": "kapu zárva",
+        "steel": "medence",
+        "water": "víz",
+        "boat": "hajó",
+        "caption": "Egy 20 t-s hajó: ha a nyitott kapun úszik be, víz helyére lép. Ha zárt kapuknál emelik be, hozzáadódik."
+      },
+      "play": {
+        "title": "Válassza ki a hajókat",
+        "hint": "Tegyen nehezebbé egy hajót, és figyelje a medencék súlyát. Aztán indítsa el a kereket. Mi változik, ha a hajót zárt kapuknál daru emeli be?",
+        "caption": "A kerék vázlat, és itt 30-szor olyan gyorsan forog, mint Falkirkben. Jobbra a medencék nagyítva. Szaggatottan: az emelkedő medence vízszintje, mielőtt hajó érkezett.",
+        "gates": "Hogyan kerül be a hajó?",
+        "gates_open": "a nyitott kapun át",
+        "gates_shut": "daruval, zárt kapuknál",
+        "rising_t": "Hajó az emelkedő medencében",
+        "sinking_t": "Hajó a süllyedő medencében",
+        "extra": "Több víz a süllyedő medencében",
+        "extra_hint": "Ennyivel áll ott magasabban a víz, mint az emelkedő medencében, egyforma terhelésnél. Nulla alatt alacsonyabban áll. Megjelölve: 37 mm, a falkirki határ.",
+        "area": "Egy medence vízfelülete",
+        "area_hint": "Falkirkben mintegy 200 m². A rajz szélessége nem változik.",
+        "height": "Emelési magasság",
+        "height_hint": "Falkirkben 24 m. Az idő és a súrlódás ebben a modellben nem változik.",
+        "tiles": {
+          "motor": "A motorok munkája, félfordulat",
+          "mean": "Átlagos teljesítmény",
+          "given": "Amit a súlykülönbség ad",
+          "lone": "Emelkedő medence ellensúly nélkül",
+          "boat": "Csak a benne lévő hajó, súrlódás nélkül",
+          "free": "Többletvíz, amely fedezi a súrlódást"
+        },
+        "status": {
+          "equal": "A két medence egyforma nehéz, egyenként {{load}} t. A motorok csak a súrlódást győzik le: {{kwh}} kWh félfordulatonként.",
+          "harder": "Az emelkedő medence {{more}} t-val nehezebb. A motoroknak ezt is fel kell emelniük: {{kwh}} kWh félfordulatonként.",
+          "helps": "A süllyedő medence {{more}} t-val nehezebb, és segít. A motorokra félfordulatonként {{kwh}} kWh marad.",
+          "brakes": "A süllyedő medence {{more}} t-val nehezebb. Ez többet ad, mint amennyit a súrlódás igényel: a motoroknak {{kwh}} kWh-t kell lefékezniük."
+        }
+      },
+      "sweet": {
+        "trick": "Az úszó hajó annyi vizet szorít ki, amennyi a saját súlya. Amikor a nyitott kapun át beúszik a medencébe, ugyanennyi víz folyik ki a csatornába. A medence utána annyit nyom, mint előtte.",
+        "balance": "Ezért a két medence egyensúlyban tartja egymást, amíg egyforma magasan áll bennük a víz. A süllyedő felhúzza az emelkedőt. A motorokra főként a súrlódás marad.",
+        "numbers": "Egy medence a vízzel együtt 300 t. Egyedül 24 m-rel felemelni 19,6 kWh-ba kerülne. A keréknek egy félfordulathoz 1,5 kWh kell, ennek a tizenharmada. Ez alig több, mint amennyi egy súrlódásmentes darunak csupán a 20 t-s hajóhoz kellene: 1,3 kWh."
+      },
+      "model": {
+        "intro": "Amíg a kapuk nyitva vannak, a víz a medencében olyan magasan áll, mint a csatornában, akár van benne hajó, akár nincs.",
+        "open": "A hajó V térfogatú vizet szorít ki, és ez a víz annyit nyom, mint a hajó (Arkhimédész). Ennyi hiányzik a medencéből, a hajó pedig ugyanennyit hoz. A kettő kiejti egymást.",
+        "open_numbers": "Falkirkben egy üres medence 50 t, ehhez jön 250 t víz mintegy 200 m²-en, átlagosan 1,25 m mélyen. Egy 20 t-s hajóval ez 230 t víz és 20 t hajó, összesen ismét 300 t.",
+        "shut": "Ha a kapuk már zárva vannak, amikor a daru beemeli a hajót, semmi sem folyhat ki. A víz Δz-vel emelkedik, és a medence a hajó teljes súlyával lesz nehezebb.",
+        "shut_numbers": "Egy 20 t-s hajó 200 m²-en 10 cm-rel emeli meg a vizet, és a medence 320 t lesz. Ha ez emelkedik, a motoroknak ebben a modellben 1,5 helyett 2,81 kWh kell.",
+        "energy_intro": "Mi történik, ha a medencék nem egyforma nehezek? A nehezebb süllyedéskor energiát ad, emelkedéskor energiába kerül.",
+        "energy": "A motorok a súrlódás munkáját végzik, levonva azt, amennyivel a süllyedő medence több helyzeti energiát ad le, mint amennyit az emelkedő felvesz. Ha könnyebb, Δm negatív, és a munka nő.",
+        "energy_numbers": "Egy centiméter víz 200 m²-en 2 t, és 24 m-en 0,13 kWh-t ad. Ebben a modellben 11,5 cm-rel több víz a süllyedő medencében fedezné a teljes súrlódást.",
+        "real": "Falkirkben az angol Wikipédia szerint vezérlés tartja 37 mm-en belül egyformán a vízszinteket. Más források más határt adnak meg. Rossz irányban 37 mm itt 0,48 kWh-ba kerül. A kanadai Peterborough kihasználja a különbséget: a felső medence mintegy 30 cm-rel több vizet vesz fel, körülbelül 131 t-t. 19,8 m-t süllyed, és közben motor nélkül felemeli a másikat. Ez 7,1 kWh-t ad.",
+        "ship": "Hogy az úszó hajó miért marad egyenesen, azt megmutatja:"
+      },
+      "computed": {
+        "even": "A kerék egyenletesen forog. A medencék körön mozognak, ezért a fordulat közepén emelkednek és süllyednek a leggyorsabban, fent és lent pedig egyáltalán nem.",
+        "power": "Amit a motorok az egyes pillanatokban teljesítenek: a súrlódás ellen mindig ugyanannyit, levonva a nehezebb, süllyedő medence teljesítményét. A félfordulatra összegezve ez az E munka.",
+        "assumed": "A forrásokból való a 24 m-es emelés, a medencénkénti 50 t, az összesen 500 t víz és hajó, a 22,5 kW és a félfordulatonkénti 1,5 kWh. Ebből 240 s adódik. Feltételezzük, hogy ez az 1,5 kWh egyforma nehéz medencékre érvényes, csak a súrlódást jelenti, és nem függ a terheléstől, a vízfelülettől és a magasságtól.",
+        "left_out": "Kimaradt az indulás és a megállás, a medencéket vízszintesen tartó fogaskerekek, a csatornák szivattyúi, a szél és a víz lötyögése. A hajókat 80 m²-es dobozokként rajzoltuk. Merülésük csak vázlat."
+      },
+      "symbols": {
+        "m": "a hajó tömege",
+        "rho": "a víz sűrűsége, 1000 kg/m³",
+        "V": "a kiszorított térfogat",
+        "M": "a medence tömege mindennel együtt",
+        "M0": "az üres medence tömege",
+        "A": "a medence vízfelülete",
+        "z": "vízmélység a hajó előtt",
+        "dz": "a vízszint különbsége",
+        "E": "a motorok munkája félfordulat alatt",
+        "ER": "munka a súrlódás ellen, 1,5 kWh = 5,4 MJ",
+        "dm": "ennyivel nehezebb a süllyedő medence",
+        "g": "nehézségi gyorsulás",
+        "h": "emelési magasság",
+        "P": "a motorok teljesítménye",
+        "PR": "teljesítmény a súrlódás ellen, 22,5 kW",
+        "T": "egy félfordulat ideje",
+        "t": "az indulás óta eltelt idő"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "boatlift_rho": "a víz sűrűsége, 1000 kg/m³",
+        "boatlift_A": "a medence vízfelülete",
+        "boatlift_dz": "a vízszint különbsége",
+        "boatlift_dm": "ennyivel nehezebb a süllyedő medence",
+        "boatlift_E": "a motorok munkája félfordulat alatt",
+        "boatlift_ER": "munka a súrlódás ellen, 1,5 kWh = 5,4 MJ",
+        "boatlift_g": "nehézségi gyorsulás",
+        "boatlift_h": "emelési magasság",
+        "boatlift_T": "egy félfordulat ideje",
+        "boatlift_PR": "teljesítmény a súrlódás ellen, 22,5 kW",
+        "boatlift_m": "a hajó tömege",
+        "boatlift_m12": "hajók a két medencében",
+        "boatlift_w12": "víz a két medencében"
+      },
+      "cases": {
+        "boatlift": {
+          "same_weight": {
+            "title": "Két hajó, és még mindig 500 t",
+            "setting": "Egy 35 t-s hajó az emelkedő, egy 10 t-s a süllyedő medencében, nyitott kapun át beúszva.",
+            "reads": "A két medence vize és hajói együtt mindig 500 t-t nyomnak.",
+            "why": "A lényeget ellenőrzi: a hajó ugyanolyan súlyú víz helyére lép."
+          },
+          "centimetre": {
+            "title": "Egy centiméter víz: 2 t",
+            "setting": "A víz 1 cm-rel magasabban áll a süllyedő medencében, 200 m²-en.",
+            "reads": "Falkirkben egy centiméter vízmagasság körülbelül két tonnának felel meg.",
+            "why": "Azt ellenőrzi, mennyire érzékeny az egyensúly a vízszintre."
+          },
+          "half_turn": {
+            "title": "Félfordulat 240 s alatt",
+            "setting": "A két medence egyforma nehéz.",
+            "reads": "22,5 kW hajtja a kereket, egy félfordulat 1,5 kWh-ba kerül.",
+            "why": "Azt ellenőrzi, összeillik-e a forrás teljesítménye és energiája. Egy másik forrás körülbelül négy percet ad meg.",
+            "step": "Az energia és a teljesítmény hányadosa az idő: 5 400 000 J / 22 500 W = 240 s."
+          },
+          "peterborough": {
+            "title": "Peterborough: 131 t hajtja az emelőt",
+            "setting": "429 m²-es medencék, a süllyedőben 30,5 cm-rel magasabb a víz, 19,8 m emelés.",
+            "reads": "A felső medencében egy lábnyival több víz 130,6 t.",
+            "why": "Ugyanezt a számítást egy másik emelőn ellenőrzi, amelyet a különbség hajt. A forrás méretei kerekítettek."
+          },
+          "level_limit": {
+            "title": "37 mm rossz irányban: 1,98 kWh",
+            "setting": "A süllyedő medencében 3,7 cm-rel alacsonyabban áll a víz.",
+            "reads": "A vezérlés 37 mm-en belül egyformán tartja a vízszinteket.",
+            "why": "Azt ellenőrzi, mennyibe kerül a motoroknak a határon lévő különbség.",
+            "step": "37 mm 200 m²-en 7400 kg. 24 m-rel megemelve: 7400 · 9,80665 · 24 = 1,742 MJ, azaz 0,484 kWh. Ehhez jön a súrlódás 1,5 kWh-ja."
+          },
+          "gates_shut": {
+            "title": "Zárt kapuknál: 2,81 kWh",
+            "setting": "Egy daru 20 t-s hajót emel az emelkedő medencébe, a kapuk zárva.",
+            "reads": "Beúszáskor a hajó a saját súlyának megfelelő vizet szorít ki, amely elhagyja a medencét.",
+            "why": "Az ellenpróbát ellenőrzi: ha a víz nem távozhat, a hajó teljes súlya számít.",
+            "step": "Ha semmi sem folyik ki, a medence 20 000 kg-mal nehezebb. 20 000 · 9,80665 · 24 = 4,707 MJ, azaz 1,308 kWh. Ehhez jön a súrlódás 1,5 kWh-ja."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "chocolate": {
+      "at": {
+        "bar": "A bar of chocolate shines and snaps when you break it. Let it melt and simply set again, and it turns out dull and softer, often with whitish patches. Yet it is still the same chocolate.",
+        "you": "Here you take melted chocolate through cold and warmth before it goes into the mould. In which crystals does its fat set in the end?"
+      },
+      "view_scene": "On the left a thermometer with the melting points of the six crystal forms, on the right the chocolate with the crystals in its fat",
+      "view_chart": "Above, the chocolate’s temperature over time; below, the crystal forms’ shares of the fat",
+      "view_trick": "How much of the bar is rebuilt later, depending on how many seeds of form V went in",
+      "scene": {
+        "five": "Form V, set that way at once",
+        "quick": "quick forms (I to IV)",
+        "rebuilt": "Form V, rebuilt only once solid"
+      },
+      "stage": {
+        "cold": "Stirred cold",
+        "warm": "Warmed again",
+        "cooling": "Cooled and stirred",
+        "seeded": "Seeds stirred in",
+        "mould": "In the mould",
+        "kept": "Four days at 20 °C"
+      },
+      "chart": {
+        "temp": "Temperature",
+        "share": "Share of the fat",
+        "days": "+ 4 days",
+        "caption": "Above: in the pale band it is too warm for forms I to IV but not yet for form V. Below: form V solid, the quick forms dashed, what turns into form V only in the solid fat dotted."
+      },
+      "trick": {
+        "up": "Rebuilt later",
+        "along": "Seeds of form V when poured",
+        "caption": "In this model, with the mould at 18 °C. Each mark below is ten times the one before. The pale band shows 1 to 3 %, which is what tempering brings."
+      },
+      "play": {
+        "title": "From the pot into the mould",
+        "hint": "First simply let the chocolate set. Then temper it, and once warm it to 35 °C instead of 31 °C.",
+        "caption": "Each of the 240 squares stands for a piece of fat. On the left, the forms that do not melt at this temperature stand out. How fast it all goes is chosen, not measured.",
+        "method": "Before pouring",
+        "none": "Do nothing",
+        "temper": "Temper",
+        "seed": "Seed",
+        "low": "Stir cold at",
+        "low_hint": "Below 27.5 °C the quick forms appear beside form V.",
+        "low_min": "Stirring cold for",
+        "low_min_hint": "Stirring longer gives more seeds; at some point the chocolate gets too thick.",
+        "work": "Warm to",
+        "work_seed": "Seed at",
+        "work_hint": "Between 27.5 °C and 33.9 °C the quick forms melt and form V stays.",
+        "work_min": "Stirring warm for",
+        "work_min_hint": "Here too the seeds of form V go on growing.",
+        "seeds": "Seeds stirred in",
+        "seeds_hint": "Grated chocolate already set in form V, as a share of all the fat.",
+        "set": "Air round the mould",
+        "set_hint": "Colder is faster, but the quick forms catch up.",
+        "seeds_in": "Form V when poured",
+        "quick_in": "Quick ones when poured",
+        "half": "Half solid after",
+        "five_set": "Form V after 3 hours",
+        "rebuilt": "Rebuilt by day 4",
+        "lasting": "Forms that do not melt there",
+        "lasting_note": "of six",
+        "status": {
+          "none": "Without seeds, only {{five}} % of the fat is in form V after three hours in the mould. By the fourth day {{rebuilt}} % turns into it inside the solid bar.",
+          "lost": "At {{work}} °C form V melts too, and the seeds are gone. The bar turns out as if untempered: {{rebuilt}} % is rebuilt in the solid by the fourth day.",
+          "thick": "{{solid}} % of the fat is solid before the chocolate reaches the mould: you are pouring a thick mush. By the fourth day {{rebuilt}} % is rebuilt.",
+          "few": "Only {{seeds}} % of the fat is seeds of form V, little against the quick forms. By the fourth day {{rebuilt}} % is rebuilt inside the solid bar.",
+          "good": "With {{seeds}} % of seeds, {{five}} % of the bar is in form V after three hours. By the fourth day only {{rebuilt}} % is rebuilt in the solid."
+        }
+      },
+      "model": {
+        "intro": "Cocoa butter is the fat of chocolate. Its molecules can order themselves into crystals in six ways, counted from I to VI. The higher the number, the higher the melting point: 17.3, 23.3, 25.5, 27.5, 33.9 and 36.3 °C. Other laboratories measure up to 4.3 degrees less. The model takes forms I to IV together as “quick forms” and lets them all melt at 27.5 °C. Form VI comes only after long storage and is missing here.",
+        "five": "This much is added in form V every minute: the more, the further the chocolate is below the melting point, the more seeds are there already and the more fat is still liquid.",
+        "quick": "The same holds for the quick forms with their own melting point. In addition they keep losing a little to form V, even in the solid bar.",
+        "numbers": "Forms I to IV are quick because they start much more easily: in the model their start counts like 0.5 % of crystals already there, that of form V like one millionth. Stirring makes everything ten times faster. These numbers are chosen so that what the sources describe comes out. Only the rough pace of the rebuilding is measured: after one day at 23 °C forms IV and V stood side by side, after four days at 20 °C everything was form V. A rebuilding time of one day fits both.",
+        "melt": "Above its melting point a crystal vanishes. This is how fast form V then shrinks, and above 27.5 °C the quick forms likewise.",
+        "outcome": "Stir for 27 minutes at 27 °C and, in this model, 0.3 % of the fat is in form V and almost as much in the quick forms. Ten minutes at 31 °C melt the quick ones away, and form V grows to 2 %. At 35 °C, by contrast, practically nothing of it is left.",
+        "to_crystalgrow": "Why a crystal needs a seed at all is shown by the salt solution:",
+        "to_heatpack": "The heat pad, too, stays liquid until a seed is there:"
+      },
+      "computed": {
+        "temperature": "The chocolate starts liquid at 45 °C. In each stage it approaches the temperature around it, with τ = 2 minutes when stirred, 10 in the mould and 30 on the shelf.",
+        "relax": "This is how the temperature runs within a stage: the gap to the surroundings shrinks to about a third in every time τ.",
+        "steps": "The browser works out the shares by Runge and Kutta’s method, in steps of 6 seconds while stirring, half a minute in the mould and 5 minutes on the shelf. Seeding means: after 20 minutes of cooling the seeds go in all at once.",
+        "left_out": "Not worked out are the heat set free as the fat sets, nor sugar, cocoa and milk fat. In reality part of the cocoa butter also stays liquid at room temperature. The model does not work out gloss or snap: they depend on the size of the crystals and on fine cracks as well. This is no recipe; the right temperatures depend on the chocolate."
+      },
+      "sweet": {
+        "trick": "Only form V gives the bar that shines and snaps, but it is slow to start. Forms I to IV are there sooner. Yet they melt by 27.5 °C, form V only at 33.9 °C. The trick lies in this gap: tempering lets crystals form in the cold and then warms just enough for the quick ones to melt and form V to stay. On its seeds the whole bar grows in the mould.",
+        "numbers": "A few seeds are enough. If in this model 2 % of the fat goes into the mould as form V, 3 % is rebuilt inside the solid bar by the fourth day. Without seeds it is 69 %.",
+        "not_only": "The right form alone is not enough. In a measurement from 2021, chocolate melted and set without tempering was also in form V after four days, and yet it was only half as stiff when bent, 37 instead of 75 N/mm². What matters is how the bar grew. When form V appears only later, in the solid fat, whitish fat bloom often comes with it, and fine cracks were found in untempered chocolate."
+      },
+      "symbols": {
+        "V": "share of the fat in form V",
+        "U": "share of the fat in the quick forms I to IV",
+        "L": "share of the fat that is still liquid",
+        "t": "time",
+        "g": "pace of growth, 0.005 at rest, 0.05 stirred",
+        "T": "temperature of the chocolate",
+        "TV": "melting point of form V, 33.9 °C",
+        "TU": "melting point of the quick forms, 27.5 °C",
+        "nV": "how easily form V starts by itself, 10⁻⁶",
+        "nU": "how easily the quick forms start by themselves, 0.005",
+        "tw": "time of the rebuilding in the solid, 1440 min, one day",
+        "m": "pace of melting, 2",
+        "B": "temperature of the surroundings in this stage",
+        "T0": "temperature at the stage’s start",
+        "tau": "time in which the chocolate follows its surroundings"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chocolate": {
+          "gap": {
+            "title": "What survives 31 °C",
+            "setting": "Temper, stirring warm at 31 °C.",
+            "reads": "Chen et al., 2021: Wille and Lutton found melting points of 17.3, 23.3, 25.5, 27.5, 33.9 and 36.3 °C for forms I to VI. Stobbs et al., 2025: one warms to 31 to 32 °C, just below form V’s melting point, mainly to remove form IV.",
+            "why": "Checks that at the tempering temperature only two of the six forms do not melt, V and VI."
+          },
+          "seeds": {
+            "title": "How many seeds tempering makes",
+            "setting": "Temper: 27 minutes at 27 °C, then 10 minutes at 31 °C.",
+            "reads": "Wikipedia: in tempering, 1 to 3 % of the fat crystallizes and forms seeds on which the rest sets in the right form.",
+            "why": "Checks that the page’s start lies within the source’s range, 2.0 % against its middle. The model’s rates were chosen with this in view, so it is no proof; 50 % is allowed."
+          },
+          "grown": {
+            "title": "Seeds stirred in grow",
+            "setting": "Seed with 1 % at 31 °C, stir for 10 minutes.",
+            "reads": "Form V’s melting point, 33.9 °C, and the equation for growth with a limit.",
+            "why": "Checks the browser’s steps where only form V can grow: above 27.5 °C the equation can be solved by hand.",
+            "step": "Without the quick forms the liquid rest is 1 − V. Counting degrees below the melting point times minutes instead of minutes gives the equation of growth with a limit. Ten minutes at 31 °C are 29 degrees times minutes; 1 % becomes 4.1 %."
+          },
+          "melted": {
+            "title": "Barely too warm, and the seeds melt",
+            "setting": "Seed with 1 % at 34 °C, stir for 10 minutes.",
+            "reads": "Wikipedia: if there is too much heat, all the crystals melt. With it the law for something that decreases in proportion to itself.",
+            "why": "Checks the melting: a tenth of a degree above the melting point leaves only 0.14 % of 1 % after ten minutes. The pace is chosen; what is checked is the calculation.",
+            "step": "34 °C is 0.1 degrees above the melting point; times 2 per minute and degree times 10 minutes makes 2. So 1 % becomes 1 % · e⁻² = 0.14 %; the tail of the cooling changes very little."
+          },
+          "four_days": {
+            "title": "Form V after four days even untempered",
+            "setting": "Do nothing, the mould at 5 °C, then four days at 20 °C.",
+            "reads": "Chen et al., 2021: melted chocolate, set for one hour at 5 °C and kept for four days at 20 °C, showed form V’s crystals in X-ray diffraction.",
+            "why": "Checks the rebuilding time of one day: in the model 98 % is form V after four days. The bar lies here three hours in the cold instead of one; 2 % is allowed, because after four rebuilding times e⁻⁴ is still left."
+          }
+        }
+      },
+      "symbols": {
+        "chocolate_V": "share of the fat in form V",
+        "chocolate_t": "time",
+        "chocolate_g": "pace of growth, 0.005 at rest, 0.05 stirred",
+        "chocolate_T": "temperature of the chocolate",
+        "chocolate_TV": "melting point of form V, 33.9 °C",
+        "chocolate_m": "pace of melting, 2",
+        "chocolate_V0": "share of form V at the start",
+        "chocolate_N": "number of forms that do not melt",
+        "chocolate_i": "number of the form, I to VI",
+        "chocolate_Ti": "melting point of form i",
+        "chocolate_n": "how easily form V starts by itself, 10⁻⁶",
+        "chocolate_X": "pace times degrees below the melting point times time"
+      }
+    }
+  }
+}

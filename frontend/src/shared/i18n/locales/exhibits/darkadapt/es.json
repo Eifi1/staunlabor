@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "darkadapt": {
+      "at": {
+        "dark": "Se apaga la luz y usted no ve casi nada. En un muro hay seis gatos, cada uno diez veces menos brillante que el anterior. Minuto a minuto aparece otro, los últimos solo en gris.",
+        "lamp": "Entonces alguien enciende una lámpara, solo un minuto. Después vuelven a faltar gatos y la espera empieza de nuevo. Cuánto dura depende del brillo de la lámpara y de su color."
+      },
+      "view_scene": "Seis gatos en un muro de noche y cuáles de ellos ve el ojo",
+      "view_chart": "Cuánta luz necesita el ojo, minuto a minuto",
+      "view_trick": "El pigmento vuelve, la sensibilidad va con retraso",
+      "play": {
+        "title": "Espere a los gatos",
+        "hint": "Deje correr la noche: un segundo muestra dos minutos. Encienda la lámpara cuando quiera y cambie su color.",
+        "lamp": "Lámpara",
+        "lamp_white": "Blanca",
+        "lamp_red": "Roja",
+        "lamp_none": "Ninguna",
+        "lamp_now": "Lámpara ahora",
+        "minute": "Minuto de la noche",
+        "minute_hint": "Minutos desde que se apagó la luz. Al arrastrar, la noche se detiene.",
+        "luminance": "Brillo de la lámpara",
+        "luminance_hint": "La luminancia de la superficie que usted mira, según la valora el ojo de día; así, roja y blanca son igual de brillantes para los conos. La luz entra por una pupila de 3 mm.",
+        "seconds": "Cuánto tiempo alumbra",
+        "seconds_hint": "Durante ese tiempo usted mira la lámpara. Cuanto más dura, más pigmento se blanquea.",
+        "lamp_min": "Cuándo se enciende",
+        "lamp_min_hint": "El minuto de la noche en que se enciende la lámpara. El botón de la lámpara lo pone en el minuto mostrado.",
+        "bleached": "Blanqueado al principio",
+        "bleached_hint": "Cuánto pigmento de bastones y conos ha blanqueado la luz antes de la noche. El 98 % es casi todo, como tras una luz muy intensa en la medición de Lamb y Pugh.",
+        "caption": "Se muestran los gatos que el ojo del modelo distingue en este momento: en color donde llegan los conos, en gris donde solo ven los bastones. La imagen misma no es tan oscura como los gatos.",
+        "need": "Luz que necesita",
+        "need_note": "comparado con el ojo del todo adaptado",
+        "need_lit": "la lámpara deslumbra",
+        "pigment": "Pigmento de los bastones listo",
+        "takeover": "Los bastones toman el relevo a los",
+        "all_cats": "Los seis gatos a los",
+        "undisturbed": "sin lámpara",
+        "white_back": "La lámpara blanca cuesta",
+        "red_back": "La lámpara roja cuesta",
+        "back": "hasta que vuelven los seis",
+        "rod_td": "Luz de la lámpara para los bastones",
+        "lost": "Pigmento que falta tras la lámpara",
+        "lost_note": "en los bastones",
+        "status": {
+          "lit": "Minuto {{min}}: la lámpara está encendida y deslumbra. De los gatos no se ve nada.",
+          "cones": "Minuto {{min}}: todavía ven los conos. Gatos visibles: {{seen}} de {{all}}, todos en color.",
+          "rods": "Minuto {{min}}: ahora los bastones ven más que los conos. Gatos visibles: {{seen}} de {{all}}, en color: {{coloured}}."
+        }
+      },
+      "scene": {
+        "minute": "Minuto {{min}}",
+        "brightness": "Brillo de cada gato, en cd/m²",
+        "lamp": "La lámpara está encendida",
+        "rods": "Ven los bastones",
+        "cones": "Ven los conos"
+      },
+      "chart": {
+        "caption": "Cuántas veces más luz que en su mejor momento necesita el ojo (grueso, cada línea diez veces la inferior), lo que necesitarían los conos solos (a trazos) y la lámpara (banda). El punto es el minuto mostrado.",
+        "minutes": "Minutos a oscuras",
+        "light": "Luz que necesita (× la mínima)"
+      },
+      "trick": {
+        "caption": "El pigmento de los bastones vuelve (línea continua, de nada a todo) y la luz que aún necesitan baja (a trazos, en potencias de diez). En la marca, a los 15,9 minutos, todavía falta una centésima parte del pigmento.",
+        "pigment": "ha vuelto el {{pct}} %",
+        "light": "aún {{n}}× la luz"
+      },
+      "model": {
+        "intro": "En la retina hay dos tipos de células que ven: conos para el día y los colores, bastones para la noche. Ambos captan la luz con un pigmento, que en los bastones se llama rodopsina o púrpura visual. La luz lo blanquea: queda la proteína opsina, a la que le falta una parte, el 11-cis-retinal. Solo cuando esa parte ha llegado de nuevo vuelve a haber pigmento.",
+        "pigment": "Cómo cambia la fracción blanqueada O: la lámpara blanquea lo que aún queda y el suministro lo repone. Mientras falta mucho, avanza a ritmo casi constante; cuando falta poco, se frena en proporción a O.",
+        "rates": "En los bastones v = 0,094 por minuto y K = 0,17 (Lamb y Pugh 2006); en los conos, unos 0,5 por minuto y 0,2 (Mahroo y Lamb 2004): se recuperan algo más de cinco veces más deprisa. Q vale 10⁷ troland-segundos escotópicos para los bastones y 1,4 millones para los conos.",
+        "threshold_intro": "La opsina no es solo pigmento que falta. Según Lamb y Pugh actúa como una débil luz constante que solo ve la propia célula: todo lo oscuro tiene que destacar sobre esa luz interior. T dice cuántas veces más luz necesita el ojo que en su mejor momento, a unos 10⁻⁵ cd/m².",
+        "rods": "El umbral de los bastones. El factor k se eligió para que un quinto de opsina lo eleve 3,5 potencias de diez, como leyeron Lamb y Pugh en una persona.",
+        "cones": "El umbral de los conos. Nunca bajan de 5000 veces el de los mejores bastones. Que suba en proporción a su opsina es una suposición de esta página; tras un blanqueo total está en 100 000 veces, como se midió.",
+        "takeover": "Ve quien necesita menos luz. Tras un blanqueo casi total son los conos durante 7,5 minutos y luego los bastones. Por encima del umbral más bajo de los conos nadie ha medido aquí los bastones, y el modelo no los cuenta. Los dos gatos más brillantes están por encima del umbral de los conos y conservan el color; a los otros cuatro solo los encuentran los bastones: de noche son grises.",
+        "lamp_intro": "Por qué importa el color de la lámpara: los bastones ven mejor la luz azul verdosa y casi nada la roja intensa. Lo que apenas ven, apenas los blanquea.",
+        "lamp": "La luz de la lámpara en la retina, ponderada según ven los bastones: luminancia por área de la pupila por el cociente R. Vale 1,41 para la luz blanca incandescente (w) y 0,0157 para la luz roja de 650 nm (r).",
+        "lamp_numbers": "Un minuto ante una superficie blanca de 100 cd/m² blanquea el 0,44 % de la rodopsina. Basta para perder los dos gatos más oscuros durante 6,6 minutos. Un rojo igual de brillante da a los bastones 90 veces menos luz y en el modelo los seis siguen visibles. A 10 000 cd/m² el blanco cuesta 17,3 minutos, pero también el rojo 6,8: el rojo respeta los bastones, no carece de efecto.",
+        "doubt": "¿Qué exactitud tiene esto? Las curvas se midieron en pocas personas y las fuentes no coinciden. Según Webvision los bastones toman el relevo a los 5 a 8 minutos; en la persona de Lamb y Pugh, a los 10 aproximadamente. Webvision escribe que blanquear un uno por ciento de la rodopsina eleva el umbral diez veces; el modelo, que sigue a Lamb y Pugh, obtiene 214 veces.",
+        "to_pupil": "La pupila también se dilata a oscuras, pero eso es solo una pequeña parte:",
+        "to_afterimage": "Otra huella que la luz deja en el ojo:"
+      },
+      "computed": {
+        "dark": "A oscuras el término de la lámpara desaparece y la ecuación se puede resolver para el tiempo. De ahí salen todos los tiempos de esta página: el paso a los bastones, la aparición de cada gato, el coste de una lámpara.",
+        "time": "Cuánto tarda en quedar solo O de la fracción inicial O₀: una parte uniforme y otra logarítmica, que domina al final.",
+        "solved": "A la inversa, del tiempo a la fracción, hace falta la función W de Lambert; la página la halla con el método de Newton. Mientras la lámpara alumbra, la ecuación se resuelve con el método clásico de Runge-Kutta en pasos de un segundo como máximo.",
+        "left_out": "Se omite: el tiempo tras cualquier lámpara en que uno queda deslumbrado aunque apenas se blanquee pigmento; la pupila, que se dilata; los pasos entre la rodopsina y la opsina; el resplandor del cielo nocturno sobre el que se ve en realidad; el lugar, el tamaño y la duración de lo visto, pues en el centro de la mirada no hay bastones; la edad y las enfermedades. Todos los gatos tienen un color que conos y bastones encuentran igual de brillante."
+      },
+      "sweet": {
+        "trick": "El truco es esperar el último resto. A los 15,9 minutos ha vuelto el 99 % del pigmento y, aun así, los bastones necesitan 214 veces más luz que en su mejor momento; con el 99,9 %, a los 19,5 minutos, todavía 27 veces. Porque la poca opsina que queda hace creer a la célula que hay luz. Se ve más después de un rato porque esa luz falsa se apaga.",
+        "red": "Por eso quienes quieren conservar la vista nocturna usan luz roja: con ella leen los conos y los bastones apenas la notan. Wilhelm Trendelenburg inventó en 1916 unas gafas rojas para ello; los médicos las llevaban antes de mirar imágenes de rayos X en una pantalla fluorescente a oscuras."
+      },
+      "symbols": {
+        "O": "fracción blanqueada del pigmento, como opsina",
+        "t": "tiempo a oscuras",
+        "I": "luz de la lámpara en la retina",
+        "Q": "cantidad de luz que blanquea todo salvo el 37 %",
+        "v": "ritmo del retorno cuando todo está blanqueado",
+        "K": "fracción de opsina por debajo de la cual el retorno se frena claramente",
+        "Ts": "umbral de los bastones, como múltiplo del mejor",
+        "Tz": "umbral de los conos, en la misma unidad",
+        "R": "cuánto cuenta la luz para los bastones, comparada con los conos",
+        "L": "luminancia de la lámpara",
+        "d": "anchura de la pupila",
+        "k": "cuánto cuenta la opsina como luz",
+        "Oz": "fracción blanqueada en los conos",
+        "O0": "fracción blanqueada al principio"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "darkadapt_O": "fracción blanqueada del pigmento, como opsina",
+        "darkadapt_t": "tiempo a oscuras",
+        "darkadapt_I": "luz de la lámpara en la retina",
+        "darkadapt_Q": "cantidad de luz que blanquea todo salvo el 37 %",
+        "darkadapt_v": "ritmo del retorno cuando todo está blanqueado",
+        "darkadapt_K": "fracción de opsina por debajo de la cual el retorno se frena claramente",
+        "darkadapt_Ts": "umbral de los bastones, como múltiplo del mejor",
+        "darkadapt_Tz": "umbral de los conos, en la misma unidad",
+        "darkadapt_R": "cuánto cuenta la luz para los bastones, comparada con los conos",
+        "darkadapt_L": "luminancia de la lámpara",
+        "darkadapt_d": "anchura de la pupila",
+        "darkadapt_s": "descenso del umbral, en potencias de diez por minuto",
+        "darkadapt_T": "umbral del ojo, como múltiplo del mejor",
+        "darkadapt_L6": "brillo del gato más oscuro",
+        "darkadapt_L0": "lo más oscuro que ve el ojo en su mejor momento",
+        "darkadapt_H": "cantidad de luz del destello para los bastones"
+      },
+      "cases": {
+        "darkadapt": {
+          "slope": {
+            "title": "El umbral baja 0,24 potencias de diez por minuto",
+            "setting": "La noche de la página sin lámpara, del minuto 14 al 20.",
+            "reads": "Las rectas de la figura de Lamb y Pugh bajan 0,24 potencias de diez por minuto, al parecer un valor general en adultos jóvenes sanos.",
+            "why": "Comprueba el ritmo de los bastones donde la curva de la página es más recta: 0,2393 de media, un 0,3 % de diferencia."
+          },
+          "takeover": {
+            "title": "Los bastones toman el relevo a los 5 a 8 minutos",
+            "setting": "La noche de la página sin lámpara, minuto 7,5.",
+            "reads": "A los 5 a 8 minutos entra en juego un segundo mecanismo de visión y el umbral vuelve a bajar deprisa.",
+            "why": "Comprueba el relevo: 7,5 minutos, comparados con el centro, 6,5, y admitidos en el intervalo de la fuente. La persona de Lamb y Pugh tardó unos 10 minutos."
+          },
+          "all_six": {
+            "title": "Del todo adaptado a los 20 a 30 minutos",
+            "setting": "La noche de la página sin lámpara, minuto 24.",
+            "reads": "El ojo tarda unos 20 a 30 minutos en adaptarse del todo de la luz solar intensa a la oscuridad completa.",
+            "why": "Comprueba la duración. Del todo adaptado significa aquí que aparece el sexto gato, al triple del mejor umbral: a los 23,9 minutos, comparados con el centro, 25."
+          },
+          "fifth": {
+            "title": "Un quinto de opsina a los 9,76 minutos",
+            "setting": "Todo blanqueado al principio, sin lámpara, minuto 9,76.",
+            "reads": "La fracción de opsina restante sigue una función W de Lambert del tiempo, con v = 0,094 por minuto y K = 0,17.",
+            "why": "Comprueba cómo resuelve la página la función W: en el tiempo calculado a mano debe quedar exactamente un quinto.",
+            "step": "De y = W(x) se sigue y + ln y = ln x. Con y = O/K y B = 1 resulta (1 − O) + K·ln(1/O) = (1 + K)·v·t, y para O = 0,2 es t = 9,76 minutos."
+          },
+          "flash": {
+            "title": "Un destello blanquea el 0,5 %",
+            "setting": "Tras 30 minutos a oscuras, cinco segundos de luz blanca de 1005,7 cd/m²: en total 10^4,7 troland-segundos escotópicos.",
+            "reads": "Se estimó que exposiciones de 10^4,7 a 10^7,6 troland-segundos escotópicos blanqueaban del 0,5 % al 98 % de la rodopsina.",
+            "why": "Comprueba cuánto blanquea la lámpara de la página: 0,487 % en lugar de 0,5 %, porque en los cinco segundos ya vuelve un poco. Q se eligió a partir de la misma figura, así que se comprueba sobre todo el cálculo."
+          },
+          "red_lamp": {
+            "title": "El rojo da a los bastones 11,1 trolands",
+            "setting": "La lámpara roja de la página, 100 cd/m² por una pupila de 3 mm.",
+            "reads": "A 650 nm un vatio de luz vale 73,081 lúmenes para los conos y 1,151 para los bastones. Los trolands son luminancia por área de la pupila.",
+            "why": "Comprueba cómo valora la página el color. A mano: 100 · 7,07 mm² · 0,01575 = 11,13.",
+            "step": "Ninguna fuente da la cifra misma. La misma potencia de luz da R = 1,151/73,081 trolands escotópicos por cada fotópico; la lámpara da 100 · π · 3²/4 = 707 fotópicos."
+          }
+        }
+      }
+    }
+  }
+}

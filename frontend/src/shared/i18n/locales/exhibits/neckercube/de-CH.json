@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "neckercube": {
+      "at": {
+        "lines": "Ein Würfel aus zwölf gleichen Strichen. Vorn liegt das Quadrat links unten, der Würfel steht also unter Ihnen. Oder vorn liegt das Quadrat rechts oben, dann sehen Sie ihn von unten. Wer länger hinschaut, dem springt das Bild meist vom einen zum anderen, obwohl sich an der Zeichnung nichts ändert.",
+        "do": "Schauen Sie eine Minute lang hin und drücken Sie jedes Mal, wenn der Würfel kippt. Darunter schaut ein Modell dieselbe Zeichnung an. An ihm können Sie verstellen, was im Kopf verborgen bleibt.",
+        "private": "Was Sie drücken, bleibt auf dieser Seite: Nichts wird gespeichert, nichts gesendet. Wie oft es kippt, ist von Mensch zu Mensch sehr verschieden, und diese Seite schliesst daraus nichts über Sie."
+      },
+      "view_cube": "Ein Würfel aus zwölf gleichen Strichen, ohne Hinweis, welches Quadrat vorn liegt",
+      "view_model": "Welchen Würfel das Modell gerade sieht, und die letzte halbe Minute seiner beiden Lesarten",
+      "view_waits": "Wie oft das Modell wie lange bis zum nächsten Kippen wartete",
+      "view_yours": "Wie oft Sie wie lange bis zum nächsten Kippen warteten",
+      "view_causes": "Zehn Minuten des Modells als Streifen: nur Müdigkeit, nur Stösse, beides",
+      "model_view": {
+        "above": "von oben",
+        "below": "von unten",
+        "active": "Aktivität der beiden Lesarten",
+        "tired": "ihre Müdigkeit",
+        "ago": "vor {{s}} s",
+        "now": "jetzt"
+      },
+      "waits": {
+        "count": "Anzahl, zusammen {{n}} Wartezeiten",
+        "axis": "Sekunden bis zum nächsten Kippen"
+      },
+      "causes": {
+        "fatigue": "nur Müdigkeit",
+        "jolts": "nur zufällige Stösse",
+        "both": "beides",
+        "flips": "{{n}}-mal gekippt",
+        "axis": "zehn Minuten",
+        "caption": "Drei Läufe des Modells mit den Startwerten der Seite und denselben Zufallszahlen. Die Farbe zeigt, welchen Würfel es sieht. In den ersten beiden Zeilen ist je eine der zwei Ursachen ausgeschaltet."
+      },
+      "run": {
+        "title": "Eine Minute hinschauen",
+        "hint": "Drücken Sie bei jedem Kippen auf die grosse Taste, die Leertaste oder Enter. Die Wartezeiten zählen ab dem ersten Druck.",
+        "start": "Start",
+        "stop": "Abbrechen",
+        "pad": "Gekippt!",
+        "task": "Auftrag",
+        "task_look": "nur schauen",
+        "task_hold": "festhalten",
+        "task_hurry": "schnell kippen",
+        "left": "noch {{s}} s",
+        "caption": "Die Zeichnung bleibt die ganze Minute gleich. Was kippt, kippt in Ihrem Kopf.",
+        "waits_caption": "Balken: Ihre Wartezeiten von Druck zu Druck. Linie: die Gammaverteilung mit demselben Mittel und derselben Streuung. So wenige Wartezeiten legen ihre Form nur grob fest.",
+        "status": {
+          "idle": "Bereit. Wählen Sie einen Auftrag und drücken Sie auf «Start».",
+          "on_look": "Schauen Sie ruhig hin, ohne etwas zu erzwingen, und drücken Sie bei jedem Kippen.",
+          "on_hold": "Versuchen Sie, den einen Würfel festzuhalten, und drücken Sie, wenn er trotzdem kippt.",
+          "on_hurry": "Versuchen Sie, den Würfel so oft wie möglich zu kippen, und drücken Sie jedes Mal.",
+          "none": "Kein Druck in dieser Minute. Bei manchen kippt der Würfel selten. Hilft es, abwechselnd das eine und das andere Quadrat nach vorn zu denken?",
+          "few": "Gekippt in dieser Minute: {{n}}-mal. Zwölf Personen mit demselben Auftrag drückten im Mittel {{people}}-mal. Für die Verteilung der Wartezeiten braucht es mindestens {{needed}} Drücke.",
+          "found": "{{n}}-mal gekippt, im Mittel alle {{mean}} s. Zwölf Personen mit demselben Auftrag drückten in einer Minute im Mittel {{people}}-mal."
+        }
+      },
+      "play": {
+        "title": "Ein Modell schaut mit",
+        "hint": "Zwei Lesarten halten einander nieder. Die sichtbare ermüdet, zufällige Stösse rütteln an beiden. Stellen Sie das eine oder das andere auf null.",
+        "again": "Neuer Zufall",
+        "caption": "Oben: der Würfel, den das Modell gerade sieht. Darunter, was jede Lesart in der letzten halben Minute an Aktivität und an Müdigkeit hatte. Der Streifen zeigt, welche galt.",
+        "waits_caption": "Balken: die Wartezeiten des Modells in zehn Minuten, die erste Minute weggelassen. Linie: die Gammaverteilung mit demselben Mittel und derselben Streuung. Ohne jede Streuung gibt es keine Linie.",
+        "fatigue": "Müdigkeit φ",
+        "fatigue_hint": "Wie stark die Müdigkeit eine Lesart schwächt.",
+        "noise": "Zufällige Stösse σ",
+        "noise_hint": "Wie stark der Zufall an den beiden Lesarten rüttelt.",
+        "grip": "Gegenseitiges Niederhalten β",
+        "grip_hint": "Je stärker, desto schwerer kommt die andere Lesart hoch.",
+        "recover_s": "Zeit zum Ermüden τₐ",
+        "recover_s_hint": "Wie langsam eine Lesart ermüdet und sich wieder erholt.",
+        "mean_tile": "mittlere Wartezeit",
+        "scatter_tile": "Streuung",
+        "shape_tile": "Form α",
+        "shape_note": "1: reiner Zufall, sehr gross: eine Uhr",
+        "likely_tile": "häufigste Wartezeit laut Linie",
+        "often_tile": "Kippen je Minute",
+        "own_tile": "Wartezeit ohne Stösse",
+        "own_never": "kippt ohne Stösse nicht",
+        "status": {
+          "still": "In den neun gezählten Minuten kippt das Modell nie: Es bleibt bei einem Würfel.",
+          "seldom": "Das Modell kippt so selten, dass sich über seine Wartezeiten nichts sagen lässt.",
+          "clock": "Das Modell kippt wie eine Uhr, alle {{mean}} s: Die Müdigkeit allein stürzt jede Lesart, und kein Zufall stört.",
+          "needs": "Das Modell kippt im Mittel alle {{mean}} s, unregelmässig, mit der Form {{shape}}. Ohne die zufälligen Stösse bliebe es bei einem Würfel.",
+          "both": "Das Modell kippt im Mittel alle {{mean}} s, mit der Form {{shape}}. Auch ohne Stösse kippte es, dann aber regelmässig alle {{own}} s."
+        }
+      },
+      "model": {
+        "intro": "Eine Zeichnung ist flach. Wie weit hinten eine Ecke liegt, steht nicht in ihr. Darum passt zu denselben zwölf Strichen ein zweiter Würfel, bei dem vorn und hinten vertauscht sind und den man von der anderen Seite sieht.",
+        "picture": "Ein Punkt des Würfels mit der Tiefe Z erscheint im Bild um c·Z nach rechts und um d·Z nach oben versetzt. Dieselbe Stelle trifft der zweite Würfel mit der Tiefe 1 − Z und der umgekehrten Verschiebung.",
+        "rivals": "Welcher gilt, entscheidet das Gehirn. Das Modell der Seite, von Pastukhov und anderen 2013 nach Laing und Chow vereinfacht, gibt jeder Lesart eine Aktivität und eine Müdigkeit.",
+        "active": "Die Aktivität einer Lesart folgt dem, was sie erreicht: der Zeichnung selbst, vermindert um den Druck der anderen Lesart und die eigene Müdigkeit, dazu ein zufälliger Stoss. Für die zweite Lesart gilt dasselbe mit vertauschten Zahlen 1 und 2.",
+        "soft": "Die Funktion F macht daraus eine Zahl zwischen 0 und 1: weit unter null fast nichts, weit über null fast 1, dazwischen ein weicher Übergang.",
+        "tired": "Die Müdigkeit läuft der Aktivität langsam nach: Sie steigt, solange die Lesart gilt, und schwindet, wenn sie unterdrückt ist.",
+        "numbers": "Die Startwerte φ = 0.25, β = 1.75, I₀ = 0.5 und σ = 0.15 stammen aus dieser Arbeit, die Zeit zum Ermüden von 3 s ist hier gewählt. Damit kippt das Modell im Mittel alle 4.8 s, die Wartezeiten streuen um 2.5 s, und ihre Form ist 3.7. Mit anderen Zufallszahlen lag die Form in acht Läufen zwischen 2.8 und 4.4.",
+        "waits": "Wie lange es bis zum nächsten Kippen dauert, lässt sich nicht vorhersagen, wohl aber, wie sich viele Wartezeiten verteilen. Oft beschreibt man sie mit einer Gammaverteilung.",
+        "gamma": "So dicht liegen die Wartezeiten um die Dauer t. Die Form α entscheidet über das Aussehen: Bei 1 sind kurze Wartezeiten am häufigsten, bei grossen Werten drängen sich alle um das Mittel.",
+        "shape": "Form und Massstab folgen aus dem Mittel und der Streuung der Wartezeiten. So liest die Seite Ihre Wartezeiten und die des Modells.",
+        "measured": "Im Labor sahen 20 Personen jeden Würfel im Mittel 3.96 s lang, in einer anderen Untersuchung fünf Beobachter 6.6 s, mit grossen Unterschieden von Mensch zu Mensch. Als Form fand diese zweite Untersuchung über drei verschiedene Kippbilder 3.7 ± 0.7. Die Gammaverteilung ist aber nur eine Beschreibung: Bei 18 der 20 Personen passte eine andere Kurve besser, die Lognormalverteilung.",
+        "limits": "Das Modell behandelt beide Würfel gleich. Menschen nicht: Die meisten sehen den Würfel länger, der unter ihnen steht. Wohin man blickt, worauf man achtet und was man will, kommt im Modell nicht vor, und seine zwei Aktivitäten stehen für ganze Netze von Nervenzellen."
+      },
+      "computed": {
+        "system": "Zwei Aktivitäten und zwei Müdigkeiten ergeben vier gekoppelte Gleichungen. Der Browser rechnet sie nach Euler in Schritten von 2 ms, einem Fünftel der schnellsten Zeit im Modell. Die zufälligen Stösse vergisst es in 100 ms; sie werden bei jedem Schritt genau nachgeführt.",
+        "jolt": "Von jedem Stoss bleibt nach einem Schritt der Anteil q übrig, dazu kommt frischer Zufall, gerade so viel, dass die Streuung σ bleibt.",
+        "flip": "Als gekippt gilt das Modell, sobald die Aktivität der bisher unterdrückten Lesart die andere um ein Viertel übertrifft. Zehn Minuten werden gerechnet, die erste davon zählt nicht: Da wirkt der Anfang noch nach.",
+        "yours": "Ihre Wartezeiten liest die Seite auf dieselbe Weise, von Druck zu Druck. Was vor dem ersten und nach dem letzten liegt, ist angeschnitten und zählt nicht. Eine Minute legt die Form nicht fest: Teilt man den Lauf des Modells in Stücke von 14 Wartezeiten, so liegt sie einmal unter 3 und ein andermal über 6.",
+        "left_out": "Nicht gerechnet ist, dass eine Wartezeit ein wenig von den vorangegangenen abhängt, dass das Kippen in den ersten Minuten oft langsamer wird und dass zwischen Kippen und Drücken Zeit vergeht."
+      },
+      "sweet": {
+        "trick": "Weil der Zeichnung die Tiefe fehlt, passen zwei Würfel gleich gut, und das Auge erhält keinen Hinweis, welcher gilt. Im Modell halten die beiden Lesarten einander nieder. Die eine setzt sich durch, ermüdet und wird damit leichter zu stürzen. Dann genügt ein zufälliger Stoss, und die andere übernimmt. Mit den Startwerten reicht keine der beiden Ursachen allein weit: In zehn Minuten kippt das Modell mit Müdigkeit allein nie, mit Stössen allein 5-mal, mit beidem 127-mal.",
+        "why": "Ob es im Kopf so zugeht, ist damit nicht bewiesen. Für das Zusammenspiel sprechen die Wartezeiten: Wäre alles reiner Zufall, kämen die kürzesten am häufigsten vor. Triebe eine starke Müdigkeit allein, kippte es wie eine Uhr. Gemessen wird etwas dazwischen. Die Urheber des Modells warnen aber selbst, dass ganz verschiedene Mischungen dieselbe Form ergeben.",
+        "will": "Der Wille redet mit, hat aber nicht das letzte Wort. In einer Untersuchung drückten zwölf Personen in einer Minute im Mittel 14.75-mal, wenn sie nur schauten, und 23.67-mal, wenn sie möglichst schnell kippen sollten. Wer einen Würfel festhalten sollte, sah ihn länger am Stück, im Median 6.04 statt 4.12 s, drückte aber immer noch 13.83-mal.",
+        "impossible": "Eine Zeichnung, zu der man zuerst gar keinen Körper findet:",
+        "decay": "Warten auf reinen Zufall, bei dem nichts ermüdet:"
+      },
+      "symbols": {
+        "xy": "Ort des Punktes im Bild, in Kantenlängen",
+        "XYZ": "Ort des Punktes am Würfel, Z nach hinten, in Kantenlängen",
+        "cd": "wie weit das hintere Quadrat nach rechts und nach oben versetzt gezeichnet ist, in Kantenlängen",
+        "r1": "Aktivität der beiden Lesarten, 0 bis 1",
+        "a1": "Müdigkeit der beiden Lesarten, 0 bis 1",
+        "n1": "zufällige Stösse auf die beiden Lesarten",
+        "I0": "was die Zeichnung jeder Lesart gibt, 0.5",
+        "beta": "wie stark die Lesarten einander niederhalten",
+        "phi": "wie stark die Müdigkeit schwächt",
+        "F": "weicher Schalter von 0 nach 1",
+        "k": "Breite des weichen Übergangs, 0.1",
+        "tr": "wie schnell eine Aktivität folgt, 0.01 s",
+        "ta": "Zeit zum Ermüden und Erholen",
+        "tn": "wie lange ein Stoss nachwirkt, 0.1 s",
+        "t": "Zeit",
+        "sigma": "Streuung der Stösse",
+        "p": "Dichte der Wartezeiten",
+        "alpha": "Form der Gammaverteilung",
+        "theta": "Massstab der Gammaverteilung",
+        "Gamma": "Gammafunktion, die Fakultät für beliebige Zahlen: Γ(n) = (n − 1)!",
+        "m": "Mittel der Wartezeiten",
+        "s": "Streuung der Wartezeiten",
+        "n": "Stoss jetzt und einen Schritt später",
+        "q": "Anteil, der nach einem Schritt übrig bleibt",
+        "dt": "Schrittweite, 0.002 s",
+        "xi": "frische Zufallszahl aus der Glockenkurve mit Streuung 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "neckercube": {
+          "still": {
+            "title": "Ohne Stösse: nie gekippt",
+            "setting": "Die Startwerte, aber die Stösse auf null.",
+            "reads": "Wie oft das Modell in zehn Minuten kippt.",
+            "why": "Prüft, dass das Modell dort steht, wo die Quelle es zeichnet: im Bereich, in dem es ohne Zufall bei einer Lesart bleibt."
+          },
+          "shape": {
+            "title": "Die gemessene Form: 3.7",
+            "setting": "Die Startwerte der Seite, ihr erster Zufall.",
+            "reads": "Die Form α der Wartezeiten.",
+            "why": "Vergleicht den Lauf mit dem, was an drei Kippbildern gemessen wurde. Erlaubt sind 19 %, das ± 0.7 der Quelle. Dass es so genau passt, ist Glück: Mit anderen Zufallszahlen lag die Form zwischen 2.8 und 4.4."
+          },
+          "mean": {
+            "title": "Die gemessene Wartezeit: 6.6 s",
+            "setting": "Die Startwerte der Seite, ihr erster Zufall.",
+            "reads": "Das Mittel der Wartezeiten.",
+            "why": "Prüft nur die Grössenordnung. Die fünf Beobachter unterschieden sich um 5 s, ihr Mittel ist darum bloss auf 34 % bekannt. Und die Zeit zum Ermüden ist auf dieser Seite gewählt."
+          },
+          "chance": {
+            "title": "Nur Zufall: Streuung gleich Mittel",
+            "setting": "Die Müdigkeit auf null, die Stösse auf 0.2.",
+            "reads": "Die Streuung der Wartezeiten geteilt durch ihr Mittel.",
+            "why": "Wo nichts ermüdet, ist jeder Augenblick fast gleich gut zum Kippen, und die Wartezeiten sind annähernd exponentiell verteilt. Bei rund 75 Wartezeiten ist das Verhältnis auf 12 % bekannt."
+          },
+          "peak": {
+            "title": "Der Gipfel der Linie: 3.50 s",
+            "setting": "Die Startwerte der Seite, ihr erster Zufall.",
+            "reads": "Wo die Gammaverteilung am höchsten ist.",
+            "why": "Prüft Form und Massstab gegen die Formel der Quelle: das Mittel weniger das Quadrat der Streuung durch das Mittel. Die häufigste Wartezeit ist kürzer als die mittlere."
+          },
+          "twice": {
+            "title": "Doppelt so langsam müde: Faktor 2",
+            "setting": "Die Müdigkeit auf 1, keine Stösse, 8 s zum Ermüden, verglichen mit 4 s.",
+            "reads": "Die Wartezeit bei 8 s geteilt durch die bei 4 s.",
+            "why": "Prüft, dass ohne Zufall die Müdigkeit den Takt angibt. Es fehlen 2 %, weil das Umkippen selbst etwas Zeit braucht, die nicht mitwächst. Erlaubt sind 3 %.",
+            "step": "Die Zeit kommt in der Gleichung der Müdigkeit nur als Bruchteil von τₐ vor, und die Aktivitäten folgen fast augenblicklich. Wird τₐ doppelt so gross, läuft derselbe Vorgang halb so schnell ab, und jede Wartezeit wird doppelt so lang."
+          }
+        }
+      },
+      "symbols": {
+        "neckercube_N": "Zahl der Kippvorgänge in zehn Minuten",
+        "neckercube_sigma": "Streuung der Stösse",
+        "neckercube_beta": "wie stark die Lesarten einander niederhalten",
+        "neckercube_phi": "wie stark die Müdigkeit schwächt",
+        "neckercube_alpha": "Form der Gammaverteilung",
+        "neckercube_m": "Mittel der Wartezeiten",
+        "neckercube_s": "Streuung der Wartezeiten",
+        "neckercube_theta": "Massstab der Gammaverteilung",
+        "neckercube_ta": "Zeit zum Ermüden und Erholen",
+        "neckercube_waits": "Zahl der Wartezeiten",
+        "neckercube_T": "einzelne Wartezeit von Kippen zu Kippen",
+        "neckercube_tmax": "häufigste Wartezeit laut Gammaverteilung",
+        "neckercube_own": "Wartezeit ohne Stösse"
+      }
+    }
+  }
+}

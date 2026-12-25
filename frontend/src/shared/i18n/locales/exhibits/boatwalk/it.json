@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "boatwalk": {
+      "at": {
+        "jetty": "Una piccola barca ha la prua a poca distanza dal pontile e non è ormeggiata. Lei è a poppa e cammina in avanti per scendere. Arrivati a prua, il pontile è più lontano dalla barca di prima.",
+        "page": "Qui vede la barca di lato. Lei decide quanto pesano la persona e la barca, quanto lontano e quanto in fretta si cammina e come frena l’acqua. E vede che cosa fa la barca dopo l’ultimo passo."
+      },
+      "view_scene": "Una barca vista di lato con una persona che cammina verso il pontile; tratteggiato, dove si trovava la barca all’inizio; sotto l’acqua il centro di massa comune",
+      "view_place": "La posizione della prua nel tempo: in alto il pontile, tratteggiata la partenza, un punto per il momento mostrato",
+      "view_trick": "La posizione della prua per 70 s con tre modi di frenare dell’acqua: in uno la barca resta lontana, in uno si avvicina alla partenza, in uno la supera fino al pontile",
+      "scene": {
+        "jetty": "pontile",
+        "centre": "centro di massa comune",
+        "behind": "Barca: {{cm}} cm più lontana",
+        "ahead": "Barca: {{cm}} cm più vicina al pontile",
+        "start": "Barca: alla partenza"
+      },
+      "chart": {
+        "axis": "Posizione della prua in m, 0 = partenza",
+        "none": "senza freno",
+        "linear": "proporzionale alla velocità",
+        "towed": "come uno scafo rimorchiato",
+        "caption_place": "La prua nel tempo, fino a {{minutes}} minuti dopo la camminata o finché tocca il pontile. Tratteggiata: la partenza.",
+        "caption_trick": "Gli stessi tre passi, 70 kg in una barca di 80 kg, calcolati tre volte. In entrambi i casi con freno la resistenza è di 2 N a 0,5 m/s."
+      },
+      "play": {
+        "title": "Cammini in avanti",
+        "hint": "Prima lasci camminare la persona con l’acqua che non frena. Poi attivi il freno e aspetti dopo l’ultimo passo: che cosa fa la barca?",
+        "walker": "Massa della persona",
+        "boat": "Massa della barca",
+        "way": "Percorso nella barca",
+        "way_hint": "2,1 m sono tre passi di 70 cm.",
+        "pace": "Velocità nella barca, media",
+        "drag": "Resistenza a 0,5 m/s",
+        "drag_hint": "Quanto frena l’acqua quando la barca va a mezzo metro al secondo. Un modello di nave rimorchiato lungo 4,5 m aveva circa 2 N.",
+        "water": "L’acqua frena",
+        "slip": "Barca allontanata dopo la camminata",
+        "ground": "Percorso della persona rispetto al suolo",
+        "gap": "Dalla prua al pontile dopo la camminata",
+        "centre": "Centro di massa spostato dopo la camminata",
+        "push": "Quantità di moto verso il pontile dopo la camminata",
+        "last": "Barca {{s}} s dopo la camminata",
+        "farther": "più lontana che alla partenza",
+        "nearer": "più vicina al pontile che alla partenza",
+        "caption": "Vista di lato, in scala. Tratteggiata: la barca alla partenza. Il triangolo sotto l’acqua indica il centro di massa comune di persona e barca.",
+        "waters": {
+          "none": "per niente",
+          "linear": "in proporzione alla velocità",
+          "towed": "come uno scafo rimorchiato"
+        },
+        "status": {
+          "slid": "Dopo {{way}} m nella barca, questa è {{cm}} cm più lontana dal pontile.",
+          "none": "Lì resta, perché nulla la spinge indietro.",
+          "linear": "Poi l’acqua la riporta lentamente. Due minuti dopo mancano ancora {{rest}} cm, e in questo modello si avvicina alla partenza quanto si vuole, senza mai superarla.",
+          "linear_there": "Poi l’acqua la riporta indietro. Due minuti dopo è di nuovo alla partenza, al centimetro.",
+          "coming": "Poi l’acqua la riporta lentamente. Due minuti dopo le mancano ancora {{rest}} cm per arrivare alla partenza.",
+          "touched": "Poi torna: {{back}} s dopo la camminata è di nuovo alla partenza, dopo {{seconds}} s tocca il pontile.",
+          "past": "Poi torna: {{back}} s dopo la camminata è di nuovo alla partenza, e dopo due minuti è {{rest}} cm più vicina al pontile di prima."
+        }
+      },
+      "sweet": {
+        "answer": "Perché la barca si allontana? Chi cammina in avanti spinge con i piedi all’indietro. A terra si spinge la Terra, troppo pesante perché ce ne si accorga. In barca si spinge la barca. Qui pesa poco più della persona, quindi le tocca quasi metà del percorso: di tre passi, 2,1 m in tutto, arretra di 98 cm, e la persona si avvicina al pontile solo di 1,12 m. Senza freno, andare piano o in fretta non cambia nulla.",
+        "water": "Se l’acqua frena, la cosa diventa strana. Mentre la barca si allontana, l’acqua le si oppone e così spinge entrambe un po’ verso il pontile. All’ultimo passo la barca quindi non è ferma: scivola indietro. Se la resistenza cresce in proporzione alla velocità, in questo modello torna esattamente alla partenza. Quanto forte freni l’acqua cambia solo quanto tempo ci vuole.",
+        "past": "Uno scafo vero è frenato in un altro modo: il doppio della velocità significa quasi quattro volte la resistenza. Mentre la barca si allontana in fretta, l’acqua le dà una bella spinta; mentre torna piano, quasi non la frena. Perciò in questo modello la barca supera la partenza: dopo 40 s è di nuovo lì, dopo 63 s è al pontile.",
+        "open": "Meglio non farci affidamento. La resistenza è stata misurata solo su un modello di nave e solo da 0,56 m/s in su; qui la barca torna al massimo a 2,4 cm/s. E su un lago spingono anche il vento e le onde."
+      },
+      "model": {
+        "intro": "All’inizio persona e barca sono ferme. Finché nulla spinge dall’esterno, il loro centro di massa comune resta dov’è. Se la persona cammina in avanti, la barca deve quindi andare indietro.",
+        "shift": "La posizione della barca dopo la camminata, senza acqua che frena. La frazione è la parte della persona nella massa totale. Con una barca di 500 kg sarebbero solo 26 cm invece di 98.",
+        "rope_link": "Che le forze tra due corpi non spostano il loro centro di massa comune lo mostra anche",
+        "push": "La quantità di moto di barca e persona insieme. La cambia solo la resistenza dell’acqua, perché solo quella viene dall’esterno. Mentre la barca si allontana dal pontile, V è negativa e l’acqua spinge verso il pontile. Dopo tre passi si sono così accumulati da 3,6 a 3,8 kg m/s, secondo la legge di resistenza.",
+        "linear": "Se l’acqua frena in proporzione alla velocità, a ogni metro di percorso corrisponde la stessa quantità di moto. La somma della quantità di moto e di b per la posizione resta zero. Quando alla fine tutto è fermo, la quantità di moto è zero, e anche la posizione: la barca è tornata alla partenza.",
+        "stool": "Chang e Jeon lo chiamano autoripristino indotto dallo smorzamento e nel 2013 lo dimostrano per un’intera classe di macchine. Il loro esempio è uno sgabello girevole il cui cuscinetto frena. Chi, seduto sopra, fa girare una ruota e poi la ferma, dopo ruota indietro di altrettanti giri. Negli esperimenti lo sgabello ha perfino superato la partenza."
+      },
+      "computed": {
+        "steps": "La quantità di moto e la posizione della barca sono calcolate passo per passo con il metodo di Runge e Kutta, fino a due minuti dopo la camminata o finché la prua tocca il pontile.",
+        "law": "La resistenza dell’acqua, sempre contro il moto della barca. Con n = 1 cresce in proporzione alla velocità, con n = 1,9 come per uno scafo rimorchiato.",
+        "tank": "Il numero 1,9 viene da una serie di misure in una vasca di rimorchio: un modello di nave lungo 4,46 m ha richiesto 2,5 N a 0,555 m/s e 12,3 N a 1,277 m/s. Riportati a 0,5 m/s, sono i 2 N della partenza. Al di sotto il modello prolunga semplicemente la stessa legge.",
+        "assumed": "Sono ipotesi i 4 m di lunghezza della barca, il mezzo metro fino al pontile e i passi di 70 cm. La persona parte dolcemente e si ferma dolcemente; la velocità è una media.",
+        "left_out": "Sono tralasciati l’acqua che una barca trascina quando si mette in moto, le onde, il vento, la corrente e gli ormeggi, il dondolio, lo strappo di ogni singolo passo e lo sbarco stesso."
+      },
+      "symbols": {
+        "X": "posizione della barca, positiva verso il pontile, zero alla partenza",
+        "m": "massa della persona",
+        "M": "massa della barca",
+        "L": "percorso della persona nella barca",
+        "P": "quantità di moto di barca e persona",
+        "V": "velocità della barca rispetto al suolo",
+        "u": "velocità della persona nella barca",
+        "F": "resistenza dell’acqua",
+        "t": "tempo",
+        "b": "resistenza per velocità",
+        "F0": "resistenza a 0,5 m/s",
+        "n": "esponente: 1 o 1,9"
+      }
+    },
+    "checks": {
+      "cases": {
+        "boatwalk": {
+          "canoe": {
+            "title": "Canoa, 55 kg contro 65 kg: 1,15 m",
+            "setting": "Persona 55 kg, barca 65 kg, 2,5 m di percorso, l’acqua non frena.",
+            "reads": "Di quanto la canoa scivola via sotto chi cammina.",
+            "why": "Un esercizio svolto: se la pagina lo ritrova, la parte della persona è giusta."
+          },
+          "twice": {
+            "title": "Barca pesante il doppio: metà strada",
+            "setting": "Persona 70 kg, barca 140 kg, l’acqua non frena.",
+            "reads": "Quante volte più lontano della barca arriva la persona rispetto al suolo.",
+            "why": "Senza una forza esterna i due si dividono il percorso in proporzione inversa alle masse."
+          },
+          "centre": {
+            "title": "Il centro di massa comune resta fermo",
+            "setting": "La partenza: l’acqua non frena.",
+            "reads": "Di quanto si sposta il centro di massa comune durante la camminata.",
+            "why": "È la legge da cui segue tutto il resto. Il calcolo non la conosce: somma soltanto forze."
+          },
+          "closed": {
+            "title": "Con il freno: 94,2 cm alla fine della camminata",
+            "setting": "La partenza, con l’acqua che frena in proporzione alla velocità.",
+            "reads": "Di quanto la barca si è allontanata all’ultimo passo.",
+            "why": "Confronta il calcolo a piccoli passi con una formula.",
+            "step": "Da dP/dt = −b V segue (m + M) dX/dt + b X = −m u. Con u = ū (1 − cos ωt) si può risolvere a mano. Con τ = 150 kg / (4 kg/s) = 37,5 s e T = 3 s si ottengono 0,942 m."
+          },
+          "back": {
+            "title": "Esattamente di nuovo alla partenza",
+            "setting": "Resistenza di 20 N a 0,5 m/s, in proporzione alla velocità.",
+            "reads": "Dove si trova la barca due minuti dopo la camminata.",
+            "why": "Chang e Jeon dimostrano che torna sempre dove ha cominciato. Con tanta resistenza bastano due minuti."
+          },
+          "towed": {
+            "title": "2,3 volte più veloce, 4,9 volte la resistenza",
+            "setting": "La partenza, con l’acqua che frena come uno scafo rimorchiato.",
+            "reads": "Il rapporto tra le resistenze a 1,277 e a 0,555 m/s.",
+            "why": "Due righe della tabella di una vasca di rimorchio. La legge della pagina ritrova il rapporto entro circa l’1 %."
+          }
+        }
+      },
+      "symbols": {
+        "boatwalk_X": "posizione della barca, positiva verso il pontile, zero alla partenza",
+        "boatwalk_L": "percorso della persona nella barca",
+        "boatwalk_m": "massa della persona",
+        "boatwalk_M": "massa della barca",
+        "boatwalk_u": "velocità media della persona nella barca",
+        "boatwalk_tau": "tempo in cui la barca, se nessuno cammina, scende a circa un terzo della velocità",
+        "boatwalk_T": "durata della camminata",
+        "boatwalk_omega": "pulsazione della partenza e dell’arresto dolci",
+        "boatwalk_b": "resistenza per velocità",
+        "boatwalk_F": "resistenza dell’acqua",
+        "boatwalk_V": "due velocità della barca"
+      }
+    }
+  }
+}

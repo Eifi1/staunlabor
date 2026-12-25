@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "pianostretch": {
+      "at": {
+        "octave": "Two keys with the same name, an octave apart: the upper string should swing exactly twice as fast as the lower. Set exactly like that, the octave sounds restless on a piano. It beats, which means that the sound grows louder and softer in turn.",
+        "tune": "Tune the upper string once by the numbers and once as if by ear, and turn the sound on. What grows calmer, and what does not?"
+      },
+      "view_octave": "Five pairs of partials of two strings: on the left their distance, on the right two seconds of their beats",
+      "view_keyboard": "Three curves over the keyboard: how far each A lies above or below its place by the numbers once tuned",
+      "view_partials": "How far the first ten partials of the strings A0 and A4 lie above the whole multiples",
+      "play": {
+        "title": "Tune an octave",
+        "hint": "Choose what the octave is tuned by, or pull it apart yourself. Watch the bands.",
+        "tune": "Tune",
+        "untune": "Back to 2 : 1",
+        "strings": "Strings",
+        "strings_grand": "grand piano",
+        "strings_upright": "upright",
+        "strings_ideal": "without stiffness",
+        "rule": "Octave tuned",
+        "rule_numbers": "by the numbers, 2 : 1",
+        "rule_first": "pair 2:1 quiet",
+        "rule_second": "pair 4:2 quiet",
+        "rule_tuner": "as if by ear",
+        "key": "Lower key",
+        "key_hint": "Counted from the left. A4 is key 49, at 440 Hz; the upper string belongs to the key twelve places further right.",
+        "stretch": "Octave wider than 2 : 1 by",
+        "stretch_hint": "In cents (ct), hundredths of a semitone. The lower string stays where the numbers put it; the upper one is tuned higher.",
+        "sound_hint": "Both strings as a steady tone, their partials softer towards the top: the n-th one n-th as strong as the first, an assumption. Listen for the swelling and fading.",
+        "upper": "Upper string’s first partial",
+        "double": "Twice the lower one",
+        "second_partial": "Lower string’s second partial",
+        "tuner_width": "Wider as if by ear",
+        "caption": "Each row is a pair of partials that almost meet: 4:2 is the fourth of the lower string and the second of the upper. On the left their distance, dark the lower string’s, coloured the upper’s. On the right two seconds: where the band is narrow, the pair is soft. Coloured band: quiet, less than one beat in 20 seconds. Grey bar: more than 20 a second. Pale row: above 20,000 Hz, not heard.",
+        "keyboard_caption": "How many cents each A lies above or below its place by the numbers when one tunes octave by octave from A4. Grey: the octave set above.",
+        "status": {
+          "all": "All the pairs one can hear are quiet: this octave is perfectly calm.",
+          "some": "Quiet: {{quiet}}. The fastest to beat is {{fast}}, {{quickly}} times a second.",
+          "none": "No pair is quiet. The slowest to beat is {{slow}}, {{slowly}} times a second, the fastest {{fast}}, {{quickly}} times."
+        }
+      },
+      "legend": {
+        "tuner": "as if by ear, in the model",
+        "second": "pair 4:2 always quiet",
+        "first": "pair 2:1 always quiet"
+      },
+      "sweet": {
+        "answer": "Because piano strings are stiff. Steel wire resists bending, and that makes the high partials above all swing faster. They therefore lie a little above twice, three times, four times the fundamental. In the model the second partial of A4 has 880.9 instead of 880 Hz. An A5 of exactly 880 Hz beats with it 0.9 times a second. This pair falls quiet only when A5 is tuned higher.",
+        "caption": "How many cents the first ten partials of two of the grand’s strings lie above the whole multiples, in the model. A semitone has 100 cents.",
+        "compromise": "The octave does not fall quite calm even so. Each pair asks for a width of its own: at A4 the first for 1.8 cents, the second for 3.6, the fifth for 15. Whoever tunes by ear therefore looks for a compromise. In this model it lies between the first two pairs at A4, and at higher ones in the bass.",
+        "sum": "And the widths add up, because each octave is tuned against the one before. On the model’s grand the lowest A ends 13 cents too low and the highest 25 cents too high, on the upright 31 and 28. On real instruments up to some 30 cents either way are typical. The line is called the Railsback curve, after the physics teacher who first measured it in the 1930s."
+      },
+      "model": {
+        "intro": "The model knows only two strings and their partials. It asks which partials almost meet, and how often they then beat.",
+        "partials": "Partial n of a stiff string. With B = 0 they would be exact multiples. Since n is squared, the high partials move furthest: the tenth of A4 lies 59 cents too high, more than half a semitone.",
+        "stiffness": "Where B comes from: a thick, short, loosely stretched wire is stiff. The formula holds for plain wire. Bass strings have to be heavy, so they are wound with copper instead of only being made of thicker wire. The page does not use this formula but takes B from measurements.",
+        "beats": "Partial 2ρ of the lower string lies beside partial ρ of the upper: the second beside the first, the fourth beside the second. As many hertz as they are apart, so many times a second the pair beats.",
+        "width": "By so many cents the octave has to be wider than 2 : 1 for this pair to be quiet. 1200 cents are an octave. Every higher pair asks for more, so never are all of them quiet at once as long as the strings are stiff.",
+        "bass": "The first pair alone explains the treble, not the bass: with it the grand’s highest A would lie 24 cents too high, but the lowest only 1.3 cents too low. In low notes many partials are strong, and higher pairs count in the tuning, too.",
+        "ear": "Our hearing contributes, too. In an experiment (Jaatinen and Pätynen, 2022) professionals tuned artificial piano tones whose partials were exact multiples. When the tones sounded together, the octaves were hardly stretched. When they sounded one after the other, they still came out wider than 2 : 1. The model knows nothing of this.",
+        "links": "How beats arise, and why a piano’s fifths are not pure either:"
+      },
+      "computed": {
+        "intro": "Nothing here runs in time; every number follows at once from a formula. The curves for strings and hearing are from a doctoral thesis (François Rigaud, 2013), which fitted them to recordings of single piano notes.",
+        "strings": "B along the keyboard; m is the key’s number plus 20, so 69 for A4. One part grows towards the treble, the other towards the bass. For the grand s_B = −0.1239 and y_B = −6.486, for the upright −0.0864 and −6.336.",
+        "tuner": "Which pair one listens to in tuning: a high one in the bass, the first at the very top; values between are a compromise. κ, m₀ and α are 3.470, 58.03 and 15.93 for the grand, 3.715, 56.59 and 25.15 for the upright. This is a smoothed curve; the single octaves scatter clearly around it.",
+        "sum": "How far a key lies above its place by the numbers: an octave higher it is more by that octave’s width. One begins at A4 and reckons downwards in the same way.",
+        "pianos": "The grand is one of three that the thesis took to be well tuned, with a curve of its own. The upright was out of tune; for it the thesis takes the three grands’ mean curve and proposes a tuning with that. Strings without stiffness do not exist; with them the numbers would be right.",
+        "left_out": "Left out is that the strings move their bridge, that most keys have several strings, how loud each partial is and how it dies away. And in tuning one listens to other intervals than the octave as well. Every real tuning is therefore a little different."
+      },
+      "symbols": {
+        "fn": "frequency of partial n",
+        "n": "number of the partial",
+        "F0": "fundamental of the same string without stiffness",
+        "B": "stiffness number of the string",
+        "E": "Young’s modulus of the wire",
+        "diameter": "diameter of the wire",
+        "T": "tension of the string",
+        "L": "vibrating length",
+        "b": "beats of the pair a second",
+        "f2r": "partial 2ρ of the lower string",
+        "fr": "partial ρ of the upper string",
+        "rho": "number of the pair, 1 = 2:1, 2 = 4:2",
+        "s": "width over 2 : 1 that quiets the pair",
+        "Blow": "stiffness number of the lower string",
+        "Bup": "stiffness number of the upper string",
+        "m": "key number plus 20",
+        "bassline": "slope and start of the bass line",
+        "trebleline": "slope and start of the treble line",
+        "kappa": "how much higher the pair is in the low bass",
+        "m0": "middle of the transition",
+        "alpha": "width of the transition",
+        "erf": "error function, a smooth passage from −1 to 1",
+        "d": "distance from the place by the numbers",
+        "stuner": "width of this octave over 2 : 1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "pianostretch_B": "stiffness number of the lower string",
+        "pianostretch_B2": "stiffness number of the upper string",
+        "pianostretch_s": "width over 2 : 1 that quiets the pair",
+        "pianostretch_b": "beats of the pair a second",
+        "pianostretch_d": "distance from the place by the numbers",
+        "pianostretch_f1": "frequency of A4"
+      },
+      "cases": {
+        "pianostretch": {
+          "textbook": {
+            "title": "The textbook example: 1.3 cents",
+            "setting": "Grand piano, key 45 (F4), pair 2:1 quiet.",
+            "reads": "How much wider the octave gets when the upper string meets the lower one’s second partial.",
+            "why": "Checks the width of the first pair. In the model the string has B = 0.00049 instead of the source’s round 0.0005, and the source rounds the result, too."
+          },
+          "fork": {
+            "title": "220 and 442 Hz: two beats",
+            "setting": "Strings without stiffness, key 37 (A3), octave wider by 7.85 cents.",
+            "reads": "The lower string’s second partial has 440 Hz, the upper string 442.",
+            "why": "Checks the beats in the simplest case, without stiffness."
+          },
+          "bass": {
+            "title": "The lowest A: some 30 cents too low",
+            "setting": "Upright, tuned as if by ear from A4 down to A0.",
+            "reads": "Four octaves, each a little too wide, add up.",
+            "why": "Checks the whole chain downwards, the curve’s left end. The source gives a round, typical value; the model says 30.7 cents, for the grand only 13."
+          },
+          "numbers": {
+            "title": "A4 and A5 by the numbers: 0.94 beats",
+            "setting": "Grand piano, key 49 (A4), by the numbers.",
+            "reads": "By so much A4’s second partial lies above 880 Hz, A5’s frequency.",
+            "why": "Checks that an exactly doubled octave beats on stiff strings.",
+            "step": "The source gives fₙ = n·F₀·√(1 + B·n²). The second partial over the first is therefore 2·√((1 + 4B)/(1 + B)). With B = 0.00071 from its curve for the high strings and 440 Hz for the first, 0.94 Hz are left above 880."
+          },
+          "four_two": {
+            "title": "Pair 4:2 quiet: 3.6 cents",
+            "setting": "Grand piano, key 49 (A4), pair 4:2 quiet.",
+            "reads": "How much wider the octave has to be for the fourth partial below to meet the second above.",
+            "why": "Checks that the second pair asks for about twice as much as the first with its 1.8 cents.",
+            "step": "The source’s equation 4.2 with ρ = 2 gives the ratio of the fundamentals without stiffness. Each string’s real first partial lies higher by the factor √(1 + B); that turns it into the ratio of the first partials, reckoned in cents."
+          }
+        }
+      }
+    }
+  }
+}

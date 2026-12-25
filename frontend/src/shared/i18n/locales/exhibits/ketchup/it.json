@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "ketchup": {
+      "at": {
+        "tube": "Un tubo trasparente, aperto in alto, con 12 cm di ketchup. Lo tiene con la bocca in basso e la apre: non esce niente. Dà una scossa al tubo e ora il ketchup esce, anche molto dopo la scossa.",
+        "bottle": "È lo stesso ketchup nello stesso tubo e con lo stesso peso, una volta solido, una volta liquido. Una vera bottiglia è più di questo tubo: per ogni porzione che esce deve anche entrare aria."
+      },
+      "view_scene": "Il tubo di ketchup sopra un piatto, accanto il tiro alla parete",
+      "view_chart": "Quanto veloce scorre il ketchup in tubi di ogni larghezza",
+      "view_push": "Ketchup e sciroppo quando si spinge di più",
+      "scene": {
+        "heading": "Tiro alla parete",
+        "start": "parte da",
+        "keep": "continua da",
+        "weight": "peso",
+        "jolted": "con scossa"
+      },
+      "play": {
+        "title": "Aprire, aspettare, dare una scossa",
+        "hint": "Apra la bocca, dia una scossa al tubo o cambi il tubo e il ketchup. Ogni modifica riempie di nuovo il tubo.",
+        "open": "Aprire",
+        "refill": "Riempire",
+        "jolt": "Scossa",
+        "caption": "A sinistra il tubo in sezione; la freccia è la scossa; in chiaro il nucleo, che scivola in un pezzo solo. Sotto il piatto il tempo e, tra parentesi, di quante volte è accelerato. A destra il tiro alla parete: pieno il peso, tratteggiato con la scossa. Ciò che si muove durante la scossa stessa non è disegnato.",
+        "after": "dopo {{time}}",
+        "diameter": "Larghezza del tubo",
+        "diameter_hint": "Il diametro interno. Più largo è il tubo, più peso grava su ogni pezzo di parete. A 28 mm finisce l’intervallo in cui il ketchup è stato misurato.",
+        "tilt": "Inclinazione",
+        "tilt_hint": "0° è un tubo sdraiato, 90° la bocca dritta verso il basso.",
+        "jolt_size": "Forza della scossa",
+        "jolt_size_hint": "In multipli della gravità terrestre g: 1 g spinge il ketchup quanto il suo stesso peso, lungo il tubo.",
+        "wait": "Riposo da quando è stato agitato",
+        "wait_hint": "Per quanto tempo il ketchup è rimasto fermo prima di essere capovolto. La rapidità con cui si rassoda è ipotizzata: una costante di tempo di 1 minuto.",
+        "rest": "Tenuta a riposo",
+        "rest_hint": "Quale tiro sopporta un ketchup del tutto riposato. 20 ketchup in commercio stavano tra 25 e 65 Pa, in media 45 Pa.",
+        "weight": "Tiro del peso",
+        "needs": "Necessario per partire",
+        "least": "Scossa minima che lo libera",
+        "speed": "Velocità quando scorre",
+        "wall": "Velocità di taglio alla parete",
+        "core": "Nucleo in un pezzo",
+        "widest": "Tubo più largo che tiene",
+        "steepest": "Tiene fino all’inclinazione",
+        "lasts": "Esce da solo dopo averlo agitato",
+        "every_width": "tutti tengono",
+        "every_tilt": "a ogni inclinazione",
+        "always": "sempre",
+        "status": {
+          "closed": "La bocca è chiusa. Il peso tira sulla parete con {{weight}} Pa; perché il ketchup parta ne servono {{start}} Pa.",
+          "holds": "Aperto, e non esce niente: il peso tira con {{weight}} Pa, ne servirebbero {{start}} Pa.",
+          "weak": "La scossa porta il tiro solo a {{jolted}} Pa, ne servirebbero {{start}} Pa: il ketchup resta.",
+          "stops": "La scossa libera il ketchup, ma il solo peso, {{weight}} Pa, non lo tiene in moto: finita la scossa, è finita.",
+          "loose": "La scossa, {{jolted}} Pa, ha sciolto il ketchup, e ora basta il suo peso.",
+          "comes": "Il ketchup esce da solo: il suo peso tira con {{weight}} Pa, ne servono {{start}} Pa.",
+          "speed": "Scorre a {{speed}} mm/s, e dopo {{time}} il tubo è vuoto.",
+          "creeps": "Ma striscia appena: nemmeno dopo un giorno il tubo sarebbe vuoto."
+        }
+      },
+      "chart": {
+        "caption": "Quanto veloce scorre il ketchup alla Sua inclinazione, secondo la larghezza del tubo: tratteggiato solo se è sciolto, continuo da sé. Al limite punteggiato salta da fermo a quella velocità. Il punto è il Suo tubo.",
+        "up": "mm/s, ogni passo dieci volte tanto",
+        "along": "larghezza del tubo in mm"
+      },
+      "push": {
+        "caption": "Lo stesso tubo, largo 14 mm, il ketchup già sciolto: sotto il peso semplice il ketchup e lo sciroppo immaginato scorrono uguali. Con una spinta doppia lo sciroppo è due volte più veloce, il ketchup 52 volte.",
+        "up": "mm/s",
+        "along": "spinta in multipli del peso",
+        "ketchup": "Ketchup",
+        "syrup": "Sciroppo"
+      },
+      "model": {
+        "intro": "Il ketchup è una poltiglia di fini particelle di pomodoro che si toccano e formano un’impalcatura lasca. Se si tira poco, tiene come un solido. Se si tira abbastanza, cede e il ketchup scorre. Nel tubo tutto il suo peso è appeso alla parete; lì il tiro è massimo e lì cede per primo.",
+        "wall": "Il tiro alla parete: peso e scossa, distribuiti sulla parete. Cresce con la larghezza del tubo; la lunghezza del ketchup non conta.",
+        "numbers": "Nel tubo da 14 mm il peso tira con 39,5 Pa. Il ketchup riposato qui sopporta 45 Pa, quindi resta. Con una scossa di 1 g sono 79,0 Pa.",
+        "law": "La legge di flusso di Herschel e Bulkley per il ketchup che già scorre. Sotto τ₀ sta fermo. Sopra, la resistenza cresce molto più lentamente della velocità, perché n è piccolo: più in fretta lo si taglia, più è fluido.",
+        "measured": "Nel 1988 Ha e Choi misurarono un ketchup liofilizzato e poi reidratato, con il 33 % di sostanza secca a 30 °C: τ₀ = 8,544 Pa, K = 22,5047 Pa·sⁿ, n = 0,2131, fino a una velocità di taglio di 210 al secondo. La pagina calcola con questi valori appena il ketchup scorre. Nel tubo da 14 mm i suoi 39,5 Pa allora bastano: scorre a 3,4 mm/s.",
+        "two": "Per partire serve dunque più che per continuare. A Praga 20 ketchup in commercio hanno sopportato a riposo tra 25 e 65 Pa prima di cedere. L’impalcatura si rompe scorrendo e si riforma stando ferma; lì, dopo qualche minuto, era come prima. Questo comportamento si chiama tissotropia.",
+        "back": "Quanto tiro serve quando il ketchup è rimasto fermo t minuti. Che la tenuta torni così e che T sia un minuto lo suppone la pagina; misurato è solo «dopo qualche minuto». Nel tubo da 14 mm il ketchup agitato esce allora da solo ancora per 1,9 minuti.",
+        "others": "Anche il dentifricio e la vernice sono solidi molli di questo tipo: restano sullo spazzolino e sulla parete finché non li si preme o li si stende.",
+        "links": "Altre cose che sembrano solide e poi cedono, o viceversa:"
+      },
+      "computed": {
+        "system": "Finché il ketchup riposa, la pagina confronta due numeri: il tiro alla parete e quello che sopporta dopo il suo riposo. Se il tiro basta, anche solo durante la scossa, da lì vale la legge di flusso. Ne segue la velocità a ogni distanza dal centro e quindi quella media.",
+        "speed": "La velocità media nel tubo. All’interno, dove il tiro è sotto τ₀, un nucleo scivola in un pezzo solo; la sua quota del raggio è φ, il 22 % nel tubo da 14 mm.",
+        "assembled": "Il ketchup della pagina è composto: riposo e flusso sono stati misurati su ketchup diversi e la densità, 1150 kg/m³, è quella della categoria americana «Fancy». Un singolo ketchup può comportarsi diversamente.",
+        "left_out": "Tralasciati: la bottiglia con il collo stretto e l’aria che deve entrare e che trattiene ancora di più una bottiglia piena; il fatto che il ketchup può slittare su pareti lisce; il velo che resta sulla parete; il tiro della parte che già pende fuori e la tensione superficiale; il breve avvio fino alla piena velocità. Quanto esce durante la scossa stessa, la pagina non lo dice."
+      },
+      "sweet": {
+        "trick": "Ci sono due soglie, e il peso sta in mezzo. Non basta per partire, ma basta per continuare. La scossa deve portare il ketchup una sola volta oltre quella superiore, il resto lo fa il peso: per questo prima non esce niente e poi tutto.",
+        "numbers": "C’è poi una seconda cosa. Se si spinge due volte più forte il ketchup che già scorre nel tubo da 14 mm, nel modello diventa 52 volte più veloce, 177 invece di 3,4 mm/s. Uno sciroppo con viscosità sempre uguale andrebbe solo due volte più veloce.",
+        "why": "Per questo il ketchup è così difficile da dosare: appena sotto la soglia non esce niente, e chi per impazienza batte più forte non ne ottiene un po’ di più, ma molto di più."
+      },
+      "symbols": {
+        "tauw": "tiro alla parete (sforzo di taglio)",
+        "rho": "densità del ketchup",
+        "g": "accelerazione di gravità",
+        "alpha": "inclinazione del tubo rispetto all’orizzontale",
+        "a": "scossa in multipli di g",
+        "D": "diametro interno del tubo",
+        "tau0": "soglia di scorrimento del ketchup che già scorre",
+        "K": "consistenza, una misura della viscosità",
+        "shear": "velocità di taglio: quanto in fretta gli strati vicini scivolano l’uno sull’altro",
+        "n": "indice di flusso; sotto 1 il ketchup diventa più fluido quando lo si taglia",
+        "taus": "tiro che sopporta il ketchup del tutto riposato",
+        "phi": "quota del raggio occupata dal nucleo",
+        "U": "velocità media nel tubo",
+        "tau": "tiro tra due strati (sforzo di taglio)",
+        "start": "tiro necessario per partire dopo il riposo t",
+        "t": "tempo di riposo da quando è stato agitato o è scorso",
+        "T": "costante di tempo, ipotizzata: 1 minuto",
+        "S": "contributo dell’anello e del nucleo, mediato sulla sezione"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ketchup_tauw": "tiro alla parete (sforzo di taglio)",
+        "ketchup_rho": "densità del ketchup",
+        "ketchup_g": "accelerazione di gravità",
+        "ketchup_alpha": "inclinazione del tubo rispetto all’orizzontale",
+        "ketchup_a": "scossa in multipli di g",
+        "ketchup_D": "diametro interno del tubo",
+        "ketchup_tau0": "soglia di scorrimento del ketchup che già scorre",
+        "ketchup_K": "consistenza, una misura della viscosità",
+        "ketchup_shear": "velocità di taglio: quanto in fretta gli strati vicini scivolano l’uno sull’altro",
+        "ketchup_n": "indice di flusso; sotto 1 il ketchup diventa più fluido quando lo si taglia",
+        "ketchup_taus": "tiro che sopporta il ketchup del tutto riposato",
+        "ketchup_phi": "quota del raggio occupata dal nucleo",
+        "ketchup_U": "velocità media nel tubo",
+        "ketchup_Rp": "raggio del nucleo",
+        "ketchup_R": "raggio interno del tubo",
+        "ketchup_J": "contributo di anello e nucleo, come lo scrive la fonte"
+      },
+      "cases": {
+        "ketchup": {
+          "curve": {
+            "title": "Alla fine della misura: 210 al secondo",
+            "setting": "Un tubo da 27,97 mm, bocca in basso; alla sua parete il peso tira con 78,87 Pa.",
+            "reads": "Per un ketchup al 33 % a 30 °C, fino a 210 al secondo, sono stati misurati un indice di flusso di 0,2131, una consistenza di 22,5047 Pa·sⁿ e una soglia di scorrimento di 8,544 Pa.",
+            "why": "Verifica la legge di flusso della pagina alla parete del tubo. A mano: 8,544 Pa + 22,5047 Pa · 210^0,2131 = 78,87 Pa; quel tiro deve dare 210 al secondo."
+          },
+          "core": {
+            "title": "Il nucleo nel tubo da 20 mm: 15,15 % del raggio",
+            "setting": "Un tubo da 20 mm, bocca in basso; il ketchup esce da solo.",
+            "reads": "Il tiro cresce in modo uniforme dal centro alla parete, τ_w = −(∂P/∂z)·R/2; perciò la soglia di scorrimento sta al tiro alla parete come il raggio del nucleo sta a quello del tubo.",
+            "why": "Verifica quanto è spesso il nucleo disegnato. A mano: 1150 · 9,81 · 0,010/2 = 56,41 Pa alla parete, 8,544/56,41 = 0,1515."
+          },
+          "speed": {
+            "title": "La velocità nel tubo da 20 mm: 39,83 mm/s",
+            "setting": "Lo stesso tubo da 20 mm, bocca in basso.",
+            "reads": "La legge di flusso, sommata sulla sezione del tubo, dà la velocità media n·D/2 · (τ_w/K)^(1/n) · J con φ = τ₀/τ_w.",
+            "why": "Verifica la velocità con cui scorre il ketchup della pagina. A mano: 0,2131 · 10 mm · 74,59 al secondo · 0,2506 = 39,83 mm/s."
+          },
+          "widest": {
+            "title": "Il tubo più largo tenuto da 45 Pa: 15,96 mm",
+            "setting": "Ketchup di tenuta media, riposato un’ora, bocca in basso.",
+            "reads": "20 ketchup in commercio hanno ceduto a riposo in media a 45 Pa, il più molle a 25, il più sodo a 65 Pa.",
+            "why": "Verifica da quale larghezza in poi il ketchup della pagina esce da solo. A mano: 4 · 45/(1150 · 9,81) = 0,01596 m.",
+            "step": "Nessuna fonte dà la larghezza. Il peso per lunghezza, ρ·g·π·D²/4, è appeso alla circonferenza π·D; il loro rapporto è il tiro ρ·g·D/4. Raggiunge τ_s a D = 4·τ_s/(ρ·g)."
+          },
+          "jolt": {
+            "title": "Il ketchup più sodo nel tubo da 10 mm: una scossa di 1,305 g",
+            "setting": "Un tubo stretto da 10 mm con ketchup che sopporta 65 Pa; la scossa è a 1 g e non basta.",
+            "reads": "Il più sodo di 20 ketchup in commercio ha ceduto a riposo solo a 65 Pa.",
+            "why": "Verifica la scossa minima che lo libera. A mano: il peso dà 1150 · 9,81 · 0,010/4 = 28,20 Pa; 65/28,20 = 2,305 pesi, uno dei quali è il proprio.",
+            "step": "Nessuna fonte calcola la scossa. Lungo il tubo agisce come un peso in più pari ad a volte il proprio: ρ·g·(1 + a)·D/4 = τ_s, risolta per a."
+          },
+          "tilt": {
+            "title": "Il tubo da 20 mm cede a 52,9°",
+            "setting": "Un tubo da 20 mm con ketchup di tenuta media, riposato un’ora.",
+            "reads": "Il consiglio di un reologo: aprire la bottiglia, inclinarla e aumentare l’angolo finché la salsa comincia a scorrere.",
+            "why": "Verifica a quale inclinazione parte il ketchup della pagina. A mano: sin α = 45/56,41 = 0,798, quindi α = 52,9°.",
+            "step": "La fonte non indica alcun angolo. Lungo il tubo inclinato tira solo la quota sin α del peso: ρ·g·sin α·D/4 = τ_s."
+          }
+        }
+      }
+    }
+  }
+}

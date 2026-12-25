@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "cueball": {
+      "at": {
+        "table": "Sobre una mesa de billar hay dos bolas del mismo peso. El taco lanza la blanca justo hacia la otra, pero la golpea por debajo del centro. Avanza, choca con la otra, se queda casi quieta un instante y vuelve. Los jugadores lo llaman retroceso.",
+        "page": "Aquí decide usted a qué altura y con qué velocidad se golpea y a qué distancia está la otra bola. El choque es siempre de lleno; lo que pasa con choques laterales lo muestra «Coriolis en la mesa de billar»."
+      },
+      "view_scene": "Arriba, la bola blanca ampliada con su velocidad y su efecto como flechas; abajo, la mesa de lado con las dos bolas",
+      "view_chart": "Velocidad y efecto de la bola blanca a lo largo del tiempo",
+      "view_trick": "Tres momentos: la bola llega con efecto hacia atrás, entrega su velocidad en el choque y el paño la empuja hacia atrás",
+      "play": {
+        "title": "Haga su tiro",
+        "hint": "Elija dónde golpea el taco y tire. Después pruebe el mismo golpe bajo más despacio o desde más lejos.",
+        "shoot": "Tirar",
+        "caption": "La velocidad y el efecto se dibujan igual: si las dos flechas apuntan igual de lejos en el mismo sentido, la bola rueda. Mientras se desliza, el tiempo va cinco veces más lento. En la banda termina el cálculo de una bola; la otra bola desaparece allí.",
+        "stroke": "Dónde golpea el taco",
+        "low": "Abajo",
+        "middle": "Centro",
+        "high": "Arriba",
+        "height": "Altura sobre el centro",
+        "height_hint": "En radios R de la bola; el signo menos significa por debajo. Más allá de 0,5 R la punta del taco resbala con facilidad.",
+        "speed": "Velocidad tras el golpe",
+        "speed_hint": "Con qué velocidad sale la bola blanca del taco.",
+        "way": "Camino hasta la otra bola",
+        "way_hint": "Lo que recorre la bola blanca hasta tocar la otra.",
+        "friction": "Rozamiento de deslizamiento sobre el paño, μ",
+        "friction_hint": "Entre bola y paño, de 0,15 a 0,4, típicamente 0,2.",
+        "restitution": "Coeficiente de restitución, e",
+        "restitution_hint": "Con qué velocidad se separan las bolas, comparada con la del choque. En bolas de billar, de 0,92 a 0,98; 1 sería perfectamente elástico.",
+        "status": {
+          "ready": "Lista: {{cm}} cm hasta la otra bola.",
+          "coming": "La bola blanca está en camino.",
+          "after": "Choque: la otra bola sale rodando.",
+          "back": "Ha vuelto: está {{cm}} cm por detrás del lugar del choque.",
+          "back_cushion": "Ha vuelto {{cm}} cm, hasta la banda.",
+          "ahead": "No ha vuelto: está {{cm}} cm más allá del lugar del choque.",
+          "ahead_cushion": "No ha vuelto: ha seguido {{cm}} cm hasta la banda.",
+          "stop": "Está casi exactamente donde chocó.",
+          "short": "Golpe demasiado flojo: se queda a {{cm}} cm de la otra bola."
+        },
+        "spin_tile": "Efecto tras el golpe, en el borde",
+        "hit_speed": "Velocidad en el choque",
+        "hit_spin": "Efecto en el choque, en el borde",
+        "after_speed": "Velocidad justo después",
+        "target_speed": "Velocidad de la otra bola",
+        "roll_speed": "Después rueda a",
+        "rest": "Queda al final en",
+        "at_cushion": "en la banda",
+        "not_yet": "tras el tiro",
+        "turn": "Da la vuelta hasta un camino de",
+        "never": "con ningún camino",
+        "roll_from": "Sin choque, rueda desde",
+        "still": "en reposo",
+        "slides": "se desliza · 5× más lento",
+        "rolls": "rueda · tiempo real",
+        "magnified": "la bola blanca, ampliada",
+        "speed_now": "Velocidad",
+        "spin_now": "Efecto, en el borde",
+        "meet": "Choque"
+      },
+      "chart": {
+        "speed": "Velocidad de la bola",
+        "spin": "Efecto, en el borde",
+        "caption": "Por debajo de cero significa hacia atrás. En el choque (línea discontinua) la velocidad cae casi a cero y el efecto se queda. Donde las dos líneas se juntan, la bola rueda."
+      },
+      "trick": {
+        "arrives": "llega",
+        "hit": "choca",
+        "back": "vuelve",
+        "caption": "Flecha recta arriba: la velocidad. Flecha en la bola: su efecto. Flecha bajo el paño: el empuje del paño sobre la bola."
+      },
+      "sweet": {
+        "trick": "El choque le quita a la bola la velocidad, pero no el efecto. Dos bolas lisas del mismo peso solo se empujan en línea recta: la que está quieta se lleva casi toda la velocidad, y ese empuje no puede hacer girar a ninguna. Así la bola blanca queda casi quieta un instante y sigue girando hacia atrás como una rueda que patina. Su borde resbala sobre el paño y el rozamiento la empuja hacia atrás.",
+        "numbers": "Pero el efecto tiene que seguir ahí. Por el camino la bola se desliza y el mismo rozamiento va gastando el efecto: en el tiro de esta página, a 3 m/s desde 60 cm, al chocar se ha perdido el 35 % del efecto, pero solo el 14 % de la velocidad. Con la resistencia a la rodadura de 0,01 supuesta aquí, lo que queda basta en este modelo para volver 139 cm, más allá del punto de partida. Con 0,015, el extremo superior del intervalo habitual, serían 95 cm.",
+        "square": "A la mitad de velocidad, igual de abajo e igual de lejos, la bola ya hace rato que rueda cuando llega y, con la misma resistencia a la rodadura, sigue 19 cm hacia delante. A 3 m/s puede dar la vuelta tras un camino de 143 cm como máximo; a 1,5 m/s, de 36 cm: la mitad de velocidad, un cuarto del camino. Por eso un retroceso desde lejos no solo hay que golpearlo abajo, sino también rápido."
+      },
+      "model": {
+        "intro": "La página calcula el tiro en tres partes: el camino hasta la otra bola, el choque y el camino posterior. Bastan dos magnitudes, la velocidad v de la bola y la velocidad w con que su efecto mueve el borde. Si son iguales, rueda; mientras no lo sean, resbala sobre el paño.",
+        "cue_intro": "El taco le da a la bola ambas cosas de un golpe. Cuanto más lejos del centro golpea, más efecto: por debajo hacia atrás, por encima hacia delante.",
+        "cue": "La velocidad del borde es cinco medios por la altura sobre el centro, en radios, por la velocidad de la bola. Con b = 2/5 son iguales: golpeada a dos quintos del radio sobre el centro, siete quintos sobre el paño, la bola rueda desde el principio.",
+        "cloth_intro": "Mientras el punto de contacto resbala, el rozamiento actúa contra el resbalamiento. Tras un golpe bajo frena la bola y a la vez la hace girar hacia delante, así que el efecto hacia atrás disminuye.",
+        "cloth": "La velocidad baja de forma constante y la del borde sube dos veces y media más deprisa. Si el borde gira hacia delante más rápido de lo que corre la bola, es al revés: el rozamiento la impulsa.",
+        "rolls": "Termina cuando ambas son iguales: entonces la bola rueda, con cinco séptimos de su velocidad y dos séptimos de la de su borde. Lo liso que sea el paño no influye en eso.",
+        "hit_intro": "El choque es tan breve que el paño no influye en él. Como en «El péndulo de Newton», la velocidad pasa casi entera a la otra bola.",
+        "hit": "De su velocidad, la bola blanca conserva solo el pequeño resto que le falta al choque para ser perfectamente elástico. El efecto lo conserva entero, porque dos bolas lisas no pueden hacerse girar.",
+        "numbers": "En el tiro de esta página la bola blanca llega a 2,58 m/s y su borde gira hacia atrás a 1,95 m/s. Tras el choque le quedan 0,06 m/s y la otra bola lleva 2,51 m/s. Sobre el paño, el efecto se convierte en una rodadura hacia atrás a 0,51 m/s.",
+        "out": "A una bola que rueda solo la frena la pequeña resistencia a la rodadura. Hasta aquí rueda antes de pararse."
+      },
+      "computed": {
+        "solved": "Todos los frenados son constantes, así que cada parte tiene su fórmula; nada se calcula a pasos pequeños. También se puede escribir el camino más largo tras el cual la bola todavía da la vuelta: allí el efecto en el choque compensa justo lo que queda de velocidad.",
+        "farthest": "El camino más largo crece con el cuadrado de la velocidad y se acorta con un paño más áspero. Esta fórmula no aparece en ninguna de las fuentes leídas; se deduce de las anteriores. Con e = 1 es la distancia de Alciatore hasta una bola sin efecto. Vale para golpes por debajo del centro con |b| > k.",
+        "values": "Bola: 57 mm de diámetro. Rozamiento de deslizamiento 0,2, que David Alciatore da como valor típico. Se suponen una resistencia a la rodadura de 0,01 y un coeficiente de restitución de 0,95, ambos en el centro de los intervalos que él indica. La mesa mide 2,54 m entre bandas; el lugar de la otra bola lo ha elegido la página.",
+        "left_out": "Se omite: el rozamiento entre las dos bolas, que en el choque resta algo de efecto, aquí cerca del 8 % según la fórmula de Alciatore, con lo que la bola volvería menos; que una bola golpeada abajo sale más despacio del mismo taco (lo que se ajusta es la velocidad de la bola); un taco inclinado y el salto que provoca; el efecto lateral y el rebote en las bandas."
+      },
+      "symbols": {
+        "w0": "velocidad del borde debida al efecto, justo tras el golpe; positiva hacia delante",
+        "R": "radio de la bola",
+        "omega0": "giro de la bola justo tras el golpe",
+        "b": "altura del taco sobre el centro, en radios; negativa por debajo",
+        "v0": "velocidad de la bola justo tras el golpe",
+        "v": "velocidad de la bola mientras se desliza",
+        "w": "velocidad de su borde debida al efecto",
+        "mu": "rozamiento de deslizamiento entre bola y paño",
+        "g": "aceleración de la gravedad",
+        "t": "tiempo desde el golpe",
+        "vr": "velocidad en cuanto la bola rueda",
+        "vw": "velocidad de la bola y de su borde al empezar a deslizarse",
+        "vw_hit": "velocidad de la bola blanca y de su borde en el choque",
+        "vw_after": "las mismas justo después del choque",
+        "e": "coeficiente de restitución: velocidad a la que se separan las bolas entre la velocidad a la que chocan",
+        "s": "distancia hasta que la bola que rueda se para",
+        "mur": "resistencia a la rodadura sobre el paño",
+        "dmax": "camino más largo hasta el choque tras el cual la bola todavía da la vuelta",
+        "tau": "parte de la velocidad que la bola ha perdido hasta entonces",
+        "k": "parte de la velocidad que la bola blanca conserva en el choque"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cueball": {
+          "top": {
+            "title": "Golpeada arriba: borde 2,000 m/s",
+            "setting": "Golpeada 0,4 radios por encima del centro, 2 m/s.",
+            "reads": "El efecto tras el golpe es ω = (5/2)·v·b/R²; ω < 0 es efecto hacia atrás, ω > 0 hacia delante.",
+            "why": "Comprueba lo que el taco da a la bola. A mano: R·ω = 2,5 · 2 m/s · 0,4 = 2 m/s, tan rápido como la propia bola: rueda enseguida."
+          },
+          "arrives": {
+            "title": "Efecto tras 60 cm: −1,945 m/s",
+            "setting": "El tiro con que empieza la página: 0,4 radios por debajo del centro, 3 m/s, 60 cm.",
+            "reads": "En el camino x hasta la otra bola la velocidad baja a √(v² − 2·μ·g·x) y el efecto cambia en 5/(2R) por la velocidad perdida.",
+            "why": "Comprueba cuánto efecto llega. A mano: √(9 − 2 · 0,2 · 9,80665 · 0,6) = 2,578 m/s; −3 + 2,5 · (3 − 2,578) = −1,945 m/s."
+          },
+          "keeps": {
+            "title": "Lo que deja el choque: 0,103 m/s",
+            "setting": "El mismo tiro con un coeficiente de restitución de 0,92, el extremo inferior del intervalo para bolas de billar.",
+            "reads": "Como las bolas no son perfectamente elásticas, la blanca conserva tras el choque v″ = (1 − e)/2 · v′.",
+            "why": "Comprueba el choque mismo. A mano: (1 − 0,92)/2 = 0,04; 0,04 · 2,578 m/s = 0,103 m/s, hacia delante."
+          },
+          "skid": {
+            "title": "Hasta que rueda: 1,873 m",
+            "setting": "El tiro con que empieza la página, como si no hubiera otra bola en el camino.",
+            "reads": "La distancia total hasta que acaba el deslizamiento y empieza la rodadura es d = 2/(49·μ·g) · (6v² − 5v·Rω − (Rω)²), si el borde no gira hacia delante más rápido de lo que corre la bola.",
+            "why": "Comprueba cuánto actúa el rozamiento. A mano, con Rω = −3 m/s: 2 · (54 + 45 − 9)/(49 · 0,2 · 9,80665) = 180/96,105 = 1,873 m."
+          },
+          "stun": {
+            "title": "Camino hasta perder el efecto: 1,468 m",
+            "setting": "El mismo tiro con bolas perfectamente elásticas, e = 1.",
+            "reads": "Una bola con efecto hacia atrás se queda sin efecto tras la distancia d = 2R·(−ω)/(5·μ·g) · (v − (−ω)·R/5).",
+            "why": "Comprueba el camino más largo tras el cual la bola todavía da la vuelta: con e = 1 no conserva velocidad en el choque y basta el menor resto de efecto. A mano: 6/(5 · 0,2 · 9,80665) · (3 − 0,6) = 1,468 m."
+          },
+          "draw": {
+            "title": "Hacia atrás con bolas perfectamente elásticas: 1,654 m",
+            "setting": "El tiro con que empieza la página, con e = 1; el signo menos significa detrás del lugar del choque.",
+            "reads": "El retroceso es el tramo que la bola se desliza tras el choque más el que rueda después, v²/(2·μᵣ·g), con v = 2/7 · Rω′.",
+            "why": "Comprueba el tiro entero de una vez. A mano, con Rω′ = −1,945 m/s: 2 · 1,945²/96,105 = 0,079 m deslizándose y 0,5558²/0,19613 = 1,575 m rodando, en total 1,654 m."
+          }
+        }
+      },
+      "symbols": {
+        "cueball_rim": "velocidad del borde debida al efecto, tras el golpe",
+        "cueball_v": "velocidad de la bola tras el golpe",
+        "cueball_mus": "rozamiento de deslizamiento entre bola y paño",
+        "cueball_g": "aceleración de la gravedad",
+        "cueball_omega": "efecto tras el golpe",
+        "cueball_b": "altura del taco sobre el centro",
+        "cueball_R": "radio de la bola",
+        "cueball_rimdrag": "velocidad del borde en el choque",
+        "cueball_x": "camino hasta la otra bola",
+        "cueball_v2": "velocidad de la bola blanca tras el choque",
+        "cueball_v1": "velocidad de la bola blanca en el choque",
+        "cueball_eb": "coeficiente de restitución de las dos bolas",
+        "cueball_d": "distancia hasta que la bola rueda",
+        "cueball_ds": "distancia hasta que la bola se queda sin efecto",
+        "cueball_ddraw": "retroceso, aquí sin signo",
+        "cueball_rimhit": "velocidad del borde en el choque",
+        "cueball_mur": "resistencia a la rodadura sobre el paño"
+      }
+    }
+  }
+}

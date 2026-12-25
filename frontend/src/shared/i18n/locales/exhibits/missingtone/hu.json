@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "missingtone": {
+      "at": {
+        "note": "Egy mély hang nem egyetlen hang, hanem sok egyszerre: az alaphang, fölötte pedig a kétszeres, háromszoros, négyszeres frekvenciájú részhangok. Egy kis hangszóró, például egy telefoné, a legmélyebbeket alig szólaltatja meg.",
+        "strike": "Húzza ki a részhangokat egymás után, alulról kezdve, és kapcsolja be a hangot. A hang vékonyabb lesz. Magasabb is?"
+      },
+      "view_tone": "Fent tizenkét részhang a frekvenciája szerint és egy nyíl a hangmagasságnál, lent a belőlük adódó hullám",
+      "view_match": "Görbe: mennyire illik a hullám önmagára 0–33 ezredmásodperc késés után",
+      "view_trick": "A modell hangmagassága, amikor három részhang együtt 0–200 herzcel feljebb tolódik",
+      "play": {
+        "title": "Az alaphang kihúzása",
+        "hint": "Koppintson egy oszlopra, vagy válassza a kis hangszórót. Figyelje a nyilat és az ismétlődés hosszát.",
+        "strike": "Legmélyebb ki",
+        "whole": "Teljes hang",
+        "speaker": "Hangszóró",
+        "speaker_large": "nagy",
+        "speaker_small": "kicsi, 300 Hz-től",
+        "partials": "Részt vevő részhangok",
+        "partial": "{{n}}. részhang",
+        "partial_axis": "Részhang, a frekvenciája szerint",
+        "note": "A hang frekvenciája",
+        "speaker_from": "A hangszóró innentől szól",
+        "speaker_hint": "Alatta ebben a modellben semmit sem játszik. Egy igazi lefelé fokozatosan halkul.",
+        "shift": "Minden részhang feljebb",
+        "shift_hint": "A hang frekvenciájának százalékában. A szomszédok távolsága nem változik, de a részhangok már nem egész többszörösök, kivéve 0 és 100 %-nál.",
+        "sound_hint": "Folyamatos hang pontosan ezekből a részhangokból. Lehet, hogy az Ön hangszórója maga is kihagyja a legmélyebbeket; fejhallgatóval jobban hallani a különbséget.",
+        "listen": "Meghallgatás",
+        "listen_mix": "a részhangok",
+        "listen_pure": "tiszta hang a nyílnál",
+        "caption": "A teli oszlopok szólnak, a szaggatottak nem. Szürke: amit a hangszóró nem játszik le. A nyíl a modell által talált hangmagasságot mutatja. Alatta a hullám, a legjobb ismétlődés hosszával.",
+        "match_caption": "Mennyire illik a hullám önmagára, ha a lent jelölt idővel eltoljuk: fent teljesen, a középvonalon egyáltalán nem. A hosszú késés kevesebbet számít (szaggatott), a legmélyebb szóló részhang egy rezgésénél rövidebb semmit (szürke). A pont a hangmagasság; az üres pont majdnem ugyanolyan jól illik.",
+        "pitch": "Hangmagasság a modellben",
+        "lowest": "Legmélyebb szóló részhang",
+        "delay": "Legjobb ismétlődés",
+        "match": "Ennyire illik",
+        "status": {
+          "silent": "Csend: egyetlen részhang sem szól.",
+          "single": "Egyetlen részhang: tiszta hang, {{hz}} Hz.",
+          "there": "A legmélyebb szóló részhang éppen a hangmagasságnál van: {{hz}} Hz.",
+          "missing": "{{hz}} Hz-nél semmi sem szól, a hullám mégis {{hz}} alkalommal ismétlődik másodpercenként.",
+          "nearly": "{{hz}} Hz-nél semmi sem szól. A hullám {{ms}} ms után illik legjobban önmagára, de nem pontosan.",
+          "wavers": "Két hangmagasság majdnem egyformán illik: {{hz}} és {{other}} Hz.",
+          "few": "Ilyen kevés részhangnál egyesek inkább a különálló hangokat hallják."
+        }
+      },
+      "sweet": {
+        "answer": "Az apró hangszóró egyáltalán nem játssza le a basszust. A fölötte lévő részhangokat játssza: egy 100 Hz-es hangból például a 300, 400 és 500 Hz-eset. Ezek pontosan tíz ezredmásodpercenként találkoznak újra, másodpercenként százszor. Erről a közös ütemről ismeri fel a hallás a hangot, akkor is, ha az alaphang hiányzik.",
+        "test": "Talán csak a szomszédok távolságát halljuk? Három részhang 800, 1000 és 1200 Hz-en 200 Hz-re van egymástól. Ha mindet 90 Hz-cel feljebb toljuk, a távolság 200 Hz marad. A hangmagasság mégis emelkedik: a közlések szerint mintegy 20 Hz-cel, a modellben 18-cal.",
+        "caption": "Három részhang, eleinte 800, 1000 és 1200 Hz. Jobbra: hány herzcel tolódik feljebb mind. Felfelé: a hangmagasság a modellben, hertzben. Szaggatott: a szomszédok távolsága. Kör: a közölt érték.",
+        "jump": "Kevéssel a fele után a modell hangmagassága lefelé ugrik, 221-ről 185 Hz-re, majd visszakúszik 200-ra: egy egész hanggal eltolva ismét pontos többszörösök, csak mindegyik a következő sorszámmal. Az ugrás körül két hangmagasság majdnem egyformán illik."
+      },
+      "model": {
+        "intro": "A modell önmagával hasonlítja össze a hullámot. Kis idővel eltolva önmagára fekteti, és megnézi, mikor illik ismét.",
+        "partials": "Az n-edik részhang a hang n-szeresénél van. Az eltolás nulla, amíg nem mozdítja a csúszkáját. Itt minden részhang egyforma erős.",
+        "match": "Ennyire illik a hullám a késés után önmagára: a koszinuszok átlaga, pontos ismétlődésnél 1. A technikában autokorrelációnak hívják. Nem számít, hogy a részhangok rezgésük mely pontján kezdenek.",
+        "exact": "A hang egy rezgése után az n-edik részhang pontosan n rezgésen van túl, és minden koszinusz 1. Ez a részhangok bármely választására igaz, tehát az első nélkül is.",
+        "pitch": "A modell hangmagassága a legjobban illő késéshez tartozik. A hosszú késés kevesebbet számít, 33 ezredmásodperctől pedig semmit. Ilyen súlyozással egy hallásmodell visszaadta a mért, körülbelül 30 Hz-es határt, amely alatt a dallam már nem ismerhető fel.",
+        "shift": "Néhány szomszédos részhangra és kis eltolásra: a középső, a k-adik dönt. A hangmagasság csak az eltolás k-ad részével mozdul, k = 5-nél az ötödével. A pontos mérések ennél valamivel többet találtak.",
+        "listeners": "Nem mindenki hall egyformán. Kevés részhangnál egyesek a közös hangot hallják, mások inkább a különálló hangokat. A modell erről semmit sem tud.",
+        "distortion": "Sokáig azt hitték, hogy a fül maga kelti a hiányzó hangot, torzítással. Azután zajjal fedték el azt a helyet, ahol keletkeznie kellene, és a hangmagasság hallható maradt.",
+        "links": "Miből keveredik egy hangzás, és egy harang, amelyből hiányzik a saját hangja:"
+      },
+      "computed": {
+        "search": "Itt semmi sem zajlik időben. Minden változtatásnál az oldal megkeresi a görbe összes csúcsát a legmélyebb szóló részhang egy rezgésétől 33 ezredmásodpercig, és a legnagyobb súlyozott értékűt veszi.",
+        "peak": "A csúcson a meredekség nulla. Az oldal kis lépésekben végigtapogatja a görbét, és ahol a meredekség pluszból mínuszba vált, ötvenszer megfelezi a lépést.",
+        "astray": "Egy mély hang két-három magas részhangja félrevezeti a modellt: ha egy 60 Hz-es hangból csak a 600, 660 és 720 Hz szól, 332 Hz-cel válaszol. Egyik forrás sem állítja, hogy a fül is ezt teszi.",
+        "left_out": "Maga a fül kimaradt: hogy a mély részhangokat szétválasztja, a magasakat összefogja, hogy egyes részhangok többet számítanak, hogy milyen hangosak, és minden mellettük szóló zaj."
+      },
+      "symbols": {
+        "fn": "az n-edik részhang frekvenciája",
+        "n": "a részhang sorszáma",
+        "f0": "a hang frekvenciája",
+        "D": "minden részhang eltolása",
+        "r": "mennyire illik a hullám önmagára, 1 = pontosan",
+        "tau": "késés",
+        "N": "a szóló részhangok száma",
+        "P": "hangmagasság",
+        "taustar": "a legjobban illő késés",
+        "T": "a leghosszabb számító késés, 0,033 s",
+        "k": "a középső részhang sorszáma",
+        "fk": "a középső részhang frekvenciája",
+        "slope": "a görbe meredeksége"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "missingtone_P": "hangmagasság",
+        "missingtone_f0": "a hang frekvenciája",
+        "missingtone_n": "a részhang sorszáma",
+        "missingtone_D": "minden részhang eltolása",
+        "missingtone_k": "a középső részhang sorszáma",
+        "missingtone_tau": "késés",
+        "missingtone_T": "a leghosszabb számító késés",
+        "missingtone_gcd": "legnagyobb közös osztó",
+        "missingtone_dP": "a hangmagasság közölt emelkedése",
+        "missingtone_w": "az ismétlődés súlya"
+      },
+      "cases": {
+        "missingtone": {
+          "telephone": {
+            "title": "Férfihang a telefonban: 150 Hz",
+            "setting": "150 Hz-es hang, minden részhang, hangszóró 300 Hz-től.",
+            "reads": "A hangmagasság a hangé marad, bár csak a második részhang és a fölötte lévők jutnak át.",
+            "why": "A kis hangszórót ellenőrzi a forrás példáján."
+          },
+          "fifth": {
+            "title": "Két hang, egy mélyebb: 100 Hz",
+            "setting": "100 Hz-es hang, csak a 2. és a 3. részhang.",
+            "reads": "A 200 és a 300 Hz tíz ezredmásodperc után találkozik újra.",
+            "why": "A legkisebb esetet ellenőrzi: két részhang alaphang nélkül."
+          },
+          "evens": {
+            "title": "Csak a párosak: 200 Hz",
+            "setting": "100 Hz-es hang, csak a 2., 4. és 6. részhang.",
+            "reads": "A három frekvencia legnagyobb közös osztója.",
+            "why": "Azt ellenőrzi, hogy a hangmagasság nőhet is: egy oktávval."
+          },
+          "shifted": {
+            "title": "90 Hz-cel eltolva: mintegy 220 Hz",
+            "setting": "200 Hz-es hang, 4., 5. és 6. részhang, a hang 45 %-ával feljebb: 890, 1090 és 1290 Hz.",
+            "reads": "Az eltolás nélküli 200 Hz és a közölt, mintegy 20 Hz-es emelkedés.",
+            "why": "Azt ellenőrzi, hogy nem a szomszédok távolsága adja a hangmagasságot. A forrás kerekít; a modell 217,6 Hz-et mond."
+          },
+          "slope": {
+            "title": "Az eltolás tizede: 204 Hz",
+            "setting": "200 Hz-es hang, 9., 10. és 11. részhang, a hang 20 %-ával feljebb: 1840, 2040 és 2240 Hz.",
+            "reads": "A hangmagasság az eltolás és a középső részhang sorszámának hányadosával mozdul.",
+            "why": "A szabályt ellenőrzi magas részhangokra. A szomszédok 0,03 Hz-cel visszahúzzák a csúcsot.",
+            "step": "A forrás csak a meredekséget adja meg: nagyjából egy osztva a középső részhang sorszámával. 40 Hz-es eltolásnál és a 10-es sorszámnál ez 4 Hz a 200 fölött."
+          },
+          "line": {
+            "title": "Tíz ezredmásodperc 0,697-et ér",
+            "setting": "100 Hz-es hang, minden részhang, hangszóró 300 Hz-től.",
+            "reads": "A pontos ismétlődés annyit számít, amennyit az egyenes a késésénél még meghagy.",
+            "why": "Azt a súlyozást ellenőrzi, amellyel a modell a rövid ismétlődéseket részesíti előnyben.",
+            "step": "A forrás szavakkal írja le a vonalat: egyenes, és körülbelül 33 ms-tól semmi sem számít. Nullánál 1-ről indulva 10 ms után 1 − 10/33 marad."
+          }
+        }
+      }
+    }
+  }
+}

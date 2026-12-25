@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "editdistance": {
+      "at": {
+        "words": "Escriba dos palabras. Se busca cuántas letras hay que cambiar, quitar o añadir como mínimo para pasar de una a otra.",
+        "table": "Una tabla lo calcula, casilla a casilla. En la segunda tarjeta comete usted una errata, y el mismo cálculo busca la palabra más cercana.",
+        "private": "Sus palabras se quedan en esta página: no se guarda ni se envía nada."
+      },
+      "view_table": "Tabla de las dos palabras y, debajo, las palabras letra bajo letra",
+      "view_guess": "Distancia de cada palabra de la lista a la escrita",
+      "view_ways": "Casillas y caminos según la longitud de las palabras",
+      "chart": {
+        "ways": "caminos posibles",
+        "boxes": "casillas de la tabla",
+        "letters": "letras en cada una de las dos palabras"
+      },
+      "play": {
+        "title": "De palabra a palabra",
+        "hint": "Deje que la tabla se llene o pulse una casilla: verá de qué tres vecinas sale su número. La última, abajo a la derecha, es la distancia.",
+        "pair_a": "CASA",
+        "pair_b": "CAMA",
+        "example": "Ejemplo",
+        "own": "Sus propias palabras",
+        "from": "De",
+        "to": "A",
+        "words_hint": "Cuentan las primeras {{most}} letras. Da igual mayúscula o minúscula. É y E son dos letras distintas.",
+        "keys": "Cambiar cuesta (en ambas tarjetas)",
+        "alike": "siempre 1",
+        "empty_again": "Vaciar",
+        "step": "Llenar una casilla",
+        "built": "Casillas llenas",
+        "caption": "Al final queda coloreado el camino de vuelta por la tabla. Abajo están las palabras una bajo otra: | igual, × cambiada, − quitada, + añadida.",
+        "status": {
+          "empty": "Escriba dos palabras.",
+          "same": "Dos veces la misma palabra: no hay nada que cambiar.",
+          "start": "Solo está el borde: lo que cuesta quitar o añadir todas las letras hasta ahí.",
+          "box": "Casilla {{n}} de {{all}}: en diagonal {{slant}} + {{cost}}, desde arriba {{up}} + 1, desde la izquierda {{left}} + 1. Lo menor es {{least}}.",
+          "whole": "Distancia {{d}}. Cambiadas: {{change}}, quitadas: {{drop}}, añadidas: {{add}}."
+        },
+        "distance_tile": "Distancia",
+        "place_tile": "Comparadas posición a posición",
+        "place_note": "letras distintas, sin desplazar nada",
+        "boxes_tile": "Casillas por llenar",
+        "ways_tile": "Caminos posibles",
+        "ways_note": "de ellos, los más cortos: {{n}}"
+      },
+      "guess": {
+        "title": "¿Qué palabra se quería escribir?",
+        "hint": "Escriba mal una de las doce palabras. Luego elija su teclado: GOTEL está primero igual de cerca de dos palabras, y después ya no.",
+        "typed": "Escrito",
+        "caption": "Cuanto más corta la barra, más cerca la palabra. En color: la más cercana. Solo se compara con estas doce palabras.",
+        "half": "Con un teclado, cambiar por una tecla vecina que toca cuesta solo la mitad. Esa mitad la hemos elegido nosotros; no está medida.",
+        "status": {
+          "empty": "Escriba una palabra.",
+          "known": "{{words}} está tal cual en la lista.",
+          "one": "La más cercana es {{words}}, a una distancia de {{d}}.",
+          "several": "Igual de cerca están {{words}}, a una distancia de {{d}}. Aquí la distancia sola no decide."
+        }
+      },
+      "model": {
+        "intro": "Cada casilla responde a una pregunta pequeña: ¿qué distancia hay del principio de una palabra, hasta aquí, al principio de la otra? En la última casilla las dos palabras están enteras.",
+        "least": "Las dos últimas letras se conservan o se cambian (en diagonal), o una se quita (desde arriba) o se añade (desde la izquierda). Vale lo más barato.",
+        "least_numbers": "Un ejemplo de KITTEN a SITTING, la casilla de KITT y SIT: en diagonal hay un 2, y T sigue siendo T, así que 2. Desde arriba son 1 + 1, desde la izquierda 3 + 1. Lo menor es 2.",
+        "cost": "Lo que cuesta cambiar una letra por otra: nada si es la misma, la mitad si las teclas se tocan, y si no, 1.",
+        "half": "Quien se equivoca al teclear suele dar en la tecla de al lado. Por eso ese error puede costar menos. Que sea justo la mitad lo hemos fijado nosotros.",
+        "nearest": "La palabra más cercana no siempre es la que se quería. ADRES está más cerca de «acres» que de «address». El programa sencillo de Peter Norvig toma, entre las palabras inglesas más cercanas, la más frecuente. De 400 errores corrigió bien el 68 %.",
+        "swapped": "Dos vecinas intercambiadas, como en TEH por THE, cuestan 2 aquí. Frederick Damerau las contó en 1964 como un solo error. De las faltas que estudió, más del 80 % tenía solo uno: una letra equivocada, ausente o de más, o un par intercambiado.",
+        "genes": "La misma tabla alinea trozos de genes. En el ejemplo con A, C, G y T faltan tres letras, como en el cambio más frecuente del gen CFTR que lleva a la fibrosis quística. Posición a posición difieren siete; alineadas, son tres. Hay seis caminos igual de cortos: cuáles fueron exactamente las tres, la tabla no lo dice.",
+        "codon_link": "Qué provoca una letra que falta en un gen:",
+        "hamming_link": "Si solo cuentan los signos cambiados, la distancia lleva el nombre de Hamming. Más sobre ello:"
+      },
+      "computed": {
+        "edge": "Primero viene el borde: desde la palabra vacía hay que añadir cada letra, hacia la vacía hay que quitarlas todas. Luego la tabla se llena fila a fila, pues cada casilla solo necesita tres que ya están.",
+        "edge_reads": "Primera columna y primera fila: tantos pasos como letras.",
+        "back": "Qué cambios fueron lo muestra el camino de vuelta: desde la última casilla, siempre a una vecina de la que salió el número. Si hay varias, la página toma primero la diagonal y luego la de arriba.",
+        "keys": "Qué teclas se tocan se deduce de la posición de las filas en un teclado de ordenador: la segunda está desplazada un cuarto de tecla a la derecha, la tercera tres cuartos. Las letras sin tecla propia en nuestras filas cuestan siempre 1.",
+        "left_out": "Un móvil tiene en cuenta más que esta página: lo frecuente que es una palabra y qué palabras hay antes. Y con los genes se suele calcular con más detalle: allí un hueco largo es más probable que varios cortos."
+      },
+      "sweet": {
+        "small": "El truco es dividir la pregunta grande en pequeñas y anotar cada respuesta. Quien conoce el camino más corto a las tres vecinas lo conoce también a la casilla siguiente, y no tiene que calcular nada dos veces.",
+        "table": "De KITTEN a SITTING hay 19 825 caminos; la tabla necesita 42 casillas. Con dos palabras de 15 letras cada una son unos 45 000 millones de caminos y 225 casillas.",
+        "caption": "Dos palabras de la misma longitud. Cada línea hacia arriba significa mil veces más.",
+        "ways": "También los caminos se pueden contar así: a la última casilla se llega por tres vecinas, y sus caminos se suman.",
+        "phone": "Así adivina también un corrector ortográfico: busca palabras a solo unos pocos cambios de la escrita. Si varias están igual de cerca, ayudan las teclas vecinas y la pregunta de qué palabra es más frecuente."
+      },
+      "symbols": {
+        "Dij": "distancia de las primeras i letras de una palabra a las primeras j de la otra",
+        "i": "letras de la primera palabra hasta aquí",
+        "j": "letras de la segunda palabra hasta aquí",
+        "w": "coste de cambiar la última letra; 0 si es la misma",
+        "xy": "las dos letras",
+        "touch": "sus teclas se tocan en el teclado elegido",
+        "Di0": "distancia de las primeras i letras a la palabra vacía",
+        "D0j": "distancia de la palabra vacía a las primeras j letras",
+        "W": "número de caminos posibles para palabras de esas longitudes",
+        "mn": "número de letras de las dos palabras"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "editdistance_D": "distancia de las dos palabras",
+        "editdistance_nc": "letras cambiadas",
+        "editdistance_nd": "letras quitadas",
+        "editdistance_na": "letras añadidas",
+        "editdistance_W": "número de caminos posibles para palabras de esas longitudes",
+        "editdistance_w": "coste de cambiar la primera letra por la segunda"
+      },
+      "cases": {
+        "editdistance": {
+          "kitten": {
+            "title": "De KITTEN a SITTING: 3",
+            "setting": "KITTEN y SITTING, cada cambio cuesta 1.",
+            "reads": "K pasa a S, E pasa a I, y al final se añade G.",
+            "why": "Comprueba la distancia en el ejemplo más conocido. A mano: 2 cambiadas y 1 añadida son 3."
+          },
+          "flaw": {
+            "title": "De FLAW a LAWN: 2",
+            "setting": "FLAW y LAWN, cada cambio cuesta 1.",
+            "reads": "Delante se quita F, detrás se añade N. Posición a posición, las cuatro letras serían distintas.",
+            "why": "Comprueba que quitar y añadir juntos pueden ser más baratos que cambiar. A mano: 1 + 1 = 2."
+          },
+          "execution": {
+            "title": "De INTENTION a EXECUTION: 5",
+            "setting": "INTENTION y EXECUTION, cada cambio cuesta 1.",
+            "reads": "El manual quita una I, cambia tres letras y añade una. Hay también otros caminos de cinco pasos.",
+            "why": "Comprueba la distancia en un par más largo en el que aparecen los tres tipos. A mano: 3 + 1 + 1 = 5."
+          },
+          "gene": {
+            "title": "Faltan tres letras en el gen: 3",
+            "setting": "Quince letras del gen CFTR y el mismo lugar sin CTT.",
+            "reads": "Alineadas, faltan tres letras y todas las demás encajan. La secuencia es la de referencia del NCBI.",
+            "why": "Comprueba que la tabla encuentra un hueco. A mano: 15 − 12 = 3 letras menos, y ninguna cambiada."
+          },
+          "ways": {
+            "title": "Caminos de 6 a 7 letras: 19 825",
+            "setting": "KITTEN tiene seis letras, SITTING siete.",
+            "reads": "De tantas maneras se pueden escribir las dos palabras una bajo otra con huecos.",
+            "why": "Comprueba el número de caminos con la tabla de los números de Delannoy. A mano: 3653 + 7183 + 8989 = 19 825."
+          },
+          "neighbour": {
+            "title": "La tecla de al lado: 0,5",
+            "setting": "GOTEL y HOTEL, teclado QWERTY.",
+            "reads": "G y H están una junto a otra, así que este cambio cuesta solo la mitad.",
+            "why": "Comprueba el coste de las teclas vecinas. A mano: un cambio a la mitad, todo lo demás encaja.",
+            "step": "Las fuentes dicen que las teclas vecinas se confunden más a menudo y que cada cambio puede tener su propio precio. El número ½ no figura en ellas; es elección nuestra."
+          }
+        }
+      }
+    }
+  }
+}

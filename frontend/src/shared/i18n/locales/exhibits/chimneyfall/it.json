@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "chimneyfall": {
+      "at": {
+        "chimney": "Quando si abbatte un’alta ciminiera al piede, si ribalta come un albero. Ma di rado arriva giù in un pezzo solo: per strada si spezza in due, e la parte alta resta indietro anche se nulla la trattiene.",
+        "you": "Qui Lei lascia andare una ciminiera di mattoni che è già un po’ inclinata. Nello stesso istante cade un sasso accanto alla sua cima. Lei sceglie quanto la ciminiera è alta, snella e resistente."
+      },
+      "view_scene": "Una ciminiera inclinata vista di lato, con il bordo anteriore colorato dove è tirato e dove è compresso; accanto cade un sasso",
+      "view_chart": "Trazione e compressione lungo il lato anteriore, dal piede alla cima, con la resistenza come linea tratteggiata",
+      "view_trick": "Sopra: ciò che la gravità dà a ogni pezzo e ciò che la rotazione chiede. Sotto: la flessione, massima a un terzo",
+      "scene": {
+        "pulled": "davanti tirato",
+        "pressed": "davanti compresso",
+        "time": "{{t}} s",
+        "broken": "spezzata a {{m}} m",
+        "height": "altezza {{m}} m"
+      },
+      "chart": {
+        "height": "altezza, m",
+        "strength": "regge {{n}} kPa",
+        "pressed": "← compresso",
+        "pulled": "tirato, kPa →",
+        "caption": "Il lato anteriore dal piede alla cima. Quando il punto raggiunge la linea tratteggiata, la ciminiera si spezza lì. Poi resta l’immagine della rottura."
+      },
+      "trick": {
+        "gravity": "la sola gravità",
+        "turn": "la rotazione chiede",
+        "bending": "flessione",
+        "foot": "piede",
+        "top": "cima",
+        "caption": "Di traverso al fusto, dal piede alla cima. Fino a due terzi la gravità dà più del necessario, sopra troppo poco. La differenza la porta la flessione."
+      },
+      "play": {
+        "title": "Lasci andare la ciminiera",
+        "hint": "Avvii la caduta e osservi il bordo anteriore. Poi faccia la ciminiera alta 2 m: si spezza ancora?",
+        "caption": "Davanti è il lato verso cui cade. La ciminiera è disegnata sempre della stessa grandezza; il sasso non è in scala.",
+        "real": "In tempo reale.",
+        "slowed": "Rallentato {{n}} volte.",
+        "hurried": "Accelerato {{n}} volte.",
+        "chimney": "Ciminiera",
+        "blocks": "Cubi sciolti",
+        "stick": "Asta e pallina",
+        "time": "Tempo",
+        "time_hint": "Ferma la caduta e la muove a mano.",
+        "height": "Altezza",
+        "height_hint": "A parità di forma e di materiale.",
+        "strength": "Resistenza",
+        "strength_hint": "La trazione alla quale la muratura si strappa. A 0 i mattoni sono solo appoggiati l’uno sull’altro.",
+        "slender": "Altezza su larghezza",
+        "slender_hint": "10 vuol dire dieci volte più alta che larga.",
+        "tilt": "Inclinazione al rilascio",
+        "tilt_hint": "Misurata dalla verticale. Viene lasciata andare da ferma.",
+        "pull": "Trazione massima davanti",
+        "pull_broken": "Trazione alla rottura",
+        "pull_note": "a {{m}} m dal piede",
+        "pressed_note": "davanti tutto compresso",
+        "top": "La cima accelera",
+        "top_note": "verso il basso; il sasso con 1 g",
+        "top_broken": "solo finché è intera",
+        "lean": "Inclinazione al piede",
+        "break": "Spezzata a",
+        "break_note": "{{pct}} % dell’altezza",
+        "speed": "Velocità della cima",
+        "speed_note": "quando il primo pezzo tocca terra",
+        "status": {
+          "ready": "La ciminiera è inclinata di {{tilt}}°. La lasci andare.",
+          "pressed": "Ancora intera. Il lato anteriore è compresso dappertutto.",
+          "pulled": "Ancora intera, ma il lato anteriore è già tirato.",
+          "broken": "Spezzata a {{m}} m, al {{pct}} % dell’altezza: dopo {{s}} s, inclinata di {{lean}}°.",
+          "at_once": "Spezzata già al rilascio, a {{m}} m, al {{pct}} % dell’altezza.",
+          "landed_broken": "A terra: il sasso dopo {{stone}} s, il primo pezzo della ciminiera dopo {{column}} s. Si era spezzata a {{m}} m, al {{pct}} % dell’altezza.",
+          "landed_whole": "Rimasta intera: la trazione non ha mai raggiunto {{strength}} kPa. A terra: il sasso dopo {{stone}} s, la colonna dopo {{column}} s."
+        }
+      },
+      "sweet": {
+        "trick": "Se la ciminiera cade in un pezzo solo, tutte le sue parti ruotano alla stessa velocità. Più una parte è in alto, più deve accelerare di traverso al fusto. Ma la gravità dà a tutte lo stesso. Fino a due terzi dell’altezza è più del necessario, sopra è troppo poco: il terzo più alto da solo non terrebbe il passo.",
+        "bend": "Così la parte bassa deve trascinare quella alta, e il fusto si piega. Dal lato verso cui cade viene tirato. Appena la trazione supera la resistenza, si apre lì e la parte alta resta indietro. La flessione è massima a un terzo dell’altezza. Ma il peso soprastante comprime il fusto, in basso più che in alto. Perciò la rottura sta di solito un po’ più su, tra un terzo e la metà.",
+        "size": "Conta anche la grandezza: la trazione cresce con l’altezza, la resistenza no. La ciminiera di questa pagina si spezza già a 16,6° di inclinazione se è alta 100 m, a 19,0° se è alta 50 m, e con 2 m arriva giù intera."
+      },
+      "model": {
+        "intro": "Il modello prende la ciminiera come una colonna uniforme, piena e quadrata, che ruota attorno al piede come un’asta su una cerniera.",
+        "turn": "La gravità fa ruotare la ciminiera, tanto più quanto più è inclinata. Una ciminiera alta impiega più tempo di una corta a toccare terra, anche se alla fine la sua cima è più veloce.",
+        "demand": "Ciò che la rotazione chiede alla parte all’altezza x, di traverso al fusto. La gravità dà g·sin θ. A x = ⅔ le due cose sono uguali.",
+        "top": "Quanto la cima guadagna velocità verso il basso finché la ciminiera è intera. Se cade quasi dalla verticale, supera il sasso da 36° di inclinazione in poi. Lasciata andare da ferma, un’asta lo supera subito se sta al massimo a 35° sopra il suolo: è l’esperimento dell’asta e della pallina.",
+        "inside": "Nel fusto agiscono insieme due cose: la flessione e il peso dei mattoni soprastanti.",
+        "bending": "Il momento flettente con cui la parte bassa trascina quella alta. È nullo al piede e in cima, e massimo a x = ⅓.",
+        "along": "La forza lungo il fusto. All’inizio è una compressione, perché il peso soprastante preme. Con la rotazione diventa una trazione.",
+        "edge": "Trazione e compressione al bordo anteriore. Il materiale ha ovunque la stessa densità; si suppongono 2000 kg/m³. La ciminiera si spezza dove e appena σ raggiunge la resistenza.",
+        "where": "Se i mattoni sono solo appoggiati, una colonna snella che parte quasi dalla verticale si spezza quasi esattamente a metà. Più è resistente, più tardi e più in basso si spezza: la ciminiera di questa pagina si spezza al 44 % dell’altezza con 200 kPa, al 37 % con 1000 kPa, e con 3500 kPa resta intera.",
+        "size": "Le vere ciminiere sono cave e si restringono verso l’alto. In questo modello un fusto a parete sottile si piega come uno pieno snello la metà. Nelle fotografie le ciminiere di mattoni si sono spezzate al 47 % dell’altezza; alla stessa inclinazione il modello dice 42 %. Alcune si spezzano anche vicino al piede. È opera della forza di taglio, che qui manca.",
+        "to_sweetspot": "Il punto a due terzi di un’asta ritorna qui:",
+        "to_scaling": "Perché la sola grandezza può spezzare una cosa:"
+      },
+      "computed": {
+        "whole": "Fino alla rottura c’è un solo angolo da calcolare, quello della prima equazione qui sopra. Dopo ogni passo si cerca la trazione massima al bordo anteriore. Sta dove la derivata di σ rispetto a x è nulla, cioè nella soluzione di un’equazione di secondo grado.",
+        "pieces": "Dopo la rottura le aste sono due, quella alta con una cerniera libera all’estremità di quella bassa. Ciascuna ruota per il proprio peso e per ciò che l’altra tira alla cerniera. La massa al metro si semplifica.",
+        "solved": "Entrambe si calcolano con il metodo di Runge-Kutta del quarto ordine, con 200 passi nel tempo √(H/g). Gli istanti della rottura e dell’arrivo a terra si trovano dimezzando più volte l’ultimo passo.",
+        "left_out": "Non sono nel modello: la forza di taglio, lo schiacciamento sul retro, un fusto cavo o che si restringe, un piede che scivola o si solleva, il tempo che richiede una crepa, una seconda rottura e l’aria."
+      },
+      "symbols": {
+        "theta": "inclinazione dalla verticale",
+        "thetadd": "accelerazione angolare",
+        "g": "accelerazione di caduta libera",
+        "H": "altezza della ciminiera",
+        "a": "accelerazione richiesta, di traverso al fusto",
+        "x": "posto sul fusto come parte dell’altezza, 0 al piede, 1 in cima",
+        "adown": "accelerazione della cima verso il basso",
+        "theta0": "inclinazione al rilascio",
+        "M": "momento flettente all’altezza x",
+        "m": "massa della ciminiera",
+        "N": "forza lungo il fusto, positiva se tira",
+        "sigma": "tensione al bordo anteriore, positiva se tira",
+        "rho": "densità della muratura",
+        "n": "altezza su larghezza",
+        "theta12": "inclinazione del pezzo basso e di quello alto",
+        "delta": "differenza delle due, θ₁ − θ₂",
+        "ab": "lunghezza del pezzo basso e di quello alto"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chimneyfall": {
+          "third": {
+            "title": "Flessione massima: un ventisettesimo",
+            "setting": "La ciminiera è orizzontale, sta arrivando a terra.",
+            "reads": "Il momento flettente a un terzo dell’altezza, come parte del peso per l’altezza.",
+            "why": "Verifica la curva della flessione nel suo punto più alto, che la fonte pone esattamente a un terzo."
+          },
+          "stick": {
+            "title": "Veloce come il sasso: 35,3°",
+            "setting": "Un’asta di 1 m, lasciata andare a 35,3° sopra l’orizzontale, cioè a 54,7° dalla verticale.",
+            "reads": "L’accelerazione della cima verso il basso, divisa per quella del sasso.",
+            "why": "Verifica il limite sotto il quale l’estremità dell’asta supera il sasso fin dal rilascio."
+          },
+          "speed": {
+            "title": "Velocità della cima al suolo: 38,3 m/s",
+            "setting": "Una ciminiera di 50 m, così resistente da restare intera, lasciata andare con 5° di inclinazione.",
+            "reads": "La velocità della cima dall’altezza che il suo baricentro ha perso.",
+            "why": "Verifica i passi di tempo con una formula che non ne ha bisogno.",
+            "step": "La fonte lascia andare la ciminiera dalla verticale. Se parte da θ₀, nella parentesi c’è cos θ₀ invece di 1. Al suolo cos θ = 0, e la cima si muove a H·θ̇."
+          },
+          "blocks": {
+            "title": "Torre di 24 cubi di legno: si spezza a metà",
+            "setting": "Alta 0,76 m, 24 volte più alta che larga, i cubi solo appoggiati.",
+            "reads": "Il punto della rottura come parte dell’altezza, letto sulla fotografia.",
+            "why": "Confronta il modello con una torre vera. Un cubo è il 4 % dell’altezza, e la fotografia non mostra di più; perciò si ammette l’8 % del valore."
+          },
+          "blocks_lean": {
+            "title": "La stessa torre: si spezza a 6,3°",
+            "setting": "Alta 0,76 m, 24 volte più alta che larga, i cubi solo appoggiati.",
+            "reads": "L’inclinazione alla quale il lato anteriore è tirato per la prima volta.",
+            "why": "Verifica l’istante della rottura. La fonte legge sulla fotografia al massimo circa 10°.",
+            "step": "Senza il piccolo termine dovuto alla rotazione, σ = 0 dove 1,5·n·sin θ·x·(1 − x) = cos θ. Succede per la prima volta a x = ½, cioè con tan θ = 8/(3n). Il termine tralasciato vale poco più di un centesimo; se ne ammettono due."
+          },
+          "photo": {
+            "title": "Ciminiere fotografate: rottura al 47 %",
+            "setting": "Una ciminiera di 50 m, 10 volte più alta che larga, con 350 kPa: si spezza a 22° di inclinazione.",
+            "reads": "Il punto della rottura come parte dell’altezza, letto su fotografie, a inclinazioni da 20° a 25°.",
+            "why": "Confronta il modello con ciminiere di mattoni. La resistenza è scelta perché l’inclinazione corrisponda. Il modello si spezza l’11 % più in basso, si ammette il 15 %: le vere ciminiere sono cave e si restringono."
+          }
+        }
+      },
+      "symbols": {
+        "chimneyfall_M": "momento flettente",
+        "chimneyfall_mgH": "peso per altezza",
+        "chimneyfall_x": "posto sul fusto come parte dell’altezza",
+        "chimneyfall_theta": "inclinazione dalla verticale",
+        "chimneyfall_a": "accelerazione della cima verso il basso",
+        "chimneyfall_g": "accelerazione di caduta libera",
+        "chimneyfall_phi": "angolo sopra l’orizzontale",
+        "chimneyfall_v": "velocità della cima",
+        "chimneyfall_H": "altezza",
+        "chimneyfall_theta0": "inclinazione al rilascio",
+        "chimneyfall_r": "altezza della rottura",
+        "chimneyfall_width": "larghezza",
+        "chimneyfall_n": "altezza su larghezza"
+      }
+    }
+  }
+}

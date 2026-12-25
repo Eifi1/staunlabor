@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "domains": {
+      "at": {
+        "nail": "Ein Eisennagel liegt in einer Spule und ist der Länge nach aufgeschnitten gezeichnet. Jedes Kästchen ist ein Bezirk, in dem alle Atommagnete in dieselbe Richtung zeigen. Die Farbe sagt, in welche.",
+        "play": "Schalten Sie das Feld der Spule ein und wieder aus, schlagen Sie mit dem Hammer auf den Nagel, glühen Sie ihn aus. Zu sehen ist ein Modell mit 1728 Bezirken; in echtem Eisen sind sie meist mikroskopisch klein und viel zahlreicher."
+      },
+      "view_nail": "Der aufgeschnittene Nagel in der Spule, jeder Bezirk in der Farbe seiner Richtung",
+      "view_loop": "Die Magnetisierung des Nagels in Abhängigkeit vom Feld der Spule",
+      "view_jumps": "Die Sprünge der letzten Fahrt: wie viele Bezirke bei welchem Feld auf einmal kippten",
+      "view_trick": "Acht Bezirke, vorher gegeneinander und nachher alle gleich gerichtet",
+      "view": {
+        "field": "Feld der Spule: {{field}}",
+        "left": "magnetisch nach links",
+        "right": "magnetisch nach rechts"
+      },
+      "chart": {
+        "field": "Feld der Spule",
+        "magnetisation": "Magnetisierung",
+        "size": "Bezirke auf einmal",
+        "none": "noch kein Sprung",
+        "loop_caption": "Hin und zurück sind zwei Wege: Die blasse Schleife führt von voll nach voll und wieder zurück, die farbige Linie ist der Weg Ihres Nagels.",
+        "jumps_caption": "Jeder Strich ist ein Sprung auf der letzten Fahrt in einer Richtung. Bei echtem Eisen macht eine Spule mit Verstärker und Lautsprecher solche Sprünge als Knistern hörbar, das Barkhausen-Rauschen."
+      },
+      "play": {
+        "title": "Ein Nagel in der Spule",
+        "hint": "Schalten Sie das Feld ein, dann wieder aus. Was bleibt zurück?",
+        "material": "Material",
+        "soft": "Weiches Eisen",
+        "steel": "Stahl",
+        "on": "Feld an",
+        "off": "Feld aus",
+        "blow": "Schlag",
+        "heat": "Glühen",
+        "field": "Feld der Spule",
+        "field_hint": "In der Einheit des Modells: Mit 1 drückt am Anfang jeder Nachbarbezirk. Über null zeigt das Feld nach rechts, darunter nach links.",
+        "spread": "Fehler im Eisen",
+        "spread_hint": "Wie verschieden die Umgebung der Bezirke ist, durch Schmutz und Fehler im Kristall. Bei wenig Fehlern kippt fast alles auf einmal, bei vielen in kleinen Sprüngen.",
+        "coupling": "Druck der Nachbarn",
+        "coupling_hint": "Wie stark ein Bezirk seine Nachbarn in die eigene Richtung drängt. Bei null dreht sich jeder für sich.",
+        "each_tile": "in jedem Bezirk",
+        "mean_tile": "im ganzen Nagel, gemittelt",
+        "stays_tile": "bleibt nach vollem Feld",
+        "against_tile": "Gegenfeld, das die Hälfte umdreht",
+        "jumps_tile": "Sprünge von voll zu voll",
+        "largest_tile": "grösster Sprung, in Bezirken",
+        "status": {
+          "new": "Ein neuer Nagel: {{right}} von {{all}} Bezirken zeigen nach rechts, die übrigen nach links. Zusammen {{m}} % Magnetisierung.",
+          "moving": "Das Feld ändert sich langsam. Kippt ein Bezirk, kann er seine Nachbarn mitreissen.",
+          "field": "{{m}} % Magnetisierung im Feld. Sprünge auf der letzten Fahrt: {{jumps}}. Beim grössten kippten so viele Bezirke auf einmal: {{largest}}.",
+          "quiet": "{{m}} % Magnetisierung im Feld. Auf der letzten Fahrt ist kein Bezirk gekippt.",
+          "off": "Das Feld ist aus. Der Nagel hat {{m}} % Magnetisierung.",
+          "blow": "Nach dem Schlag hat der Nagel {{m}} % Magnetisierung.",
+          "heat": "Geglüht und abgekühlt, jeder Bezirk neu ausgewürfelt: {{m}} % Magnetisierung."
+        },
+        "caption": "Der Nagel längs aufgeschnitten, oben und unten die Windungen der Spule. Das Modell kennt nur zwei Richtungen; in echtem Eisen gibt es mehr."
+      },
+      "trick": {
+        "before": "vorher",
+        "after": "nachher",
+        "mean": "gemittelt",
+        "caption": "Dieselben acht Bezirke, jeder vor und nach dem Magnetisieren gleich stark. Nur die Richtungen sind andere."
+      },
+      "sweet": {
+        "trick": "Das Feld macht das Eisen nicht magnetisch, es ist es schon: jeder Bezirk mit vollen 2.15 Tesla, ob der Nagel etwas anzieht oder nicht. Solange die Bezirke gegeneinander zeigen, heben sie sich auf. Magnetisieren heisst, sie umzudrehen, bis sie in dieselbe Richtung zeigen.",
+        "numbers": "Im Modell hat der neue Nagel aus weichem Eisen −4 % Magnetisierung, im starken Feld 100 %, nach dem Abschalten 91 % und nach vier Schlägen wieder 0 %. Stahl hält seine Bezirke fester: 99 % bleiben, nach vier Schlägen sind es noch 75 %. Wie stark ein Schlag rüttelt und wie fest Stahl hält, ist angenommen.",
+        "hammer": "Ein Schlag kann auch das Gegenteil bewirken. Ein schwaches Feld von 0.3 allein bringt den neuen weichen Nagel im Modell auf 5 %. Nach sechs Schlägen im selben Feld sind es 43 %: Jeder Schlag rüttelt die Bezirke los, und das Feld lenkt, wohin sie fallen."
+      },
+      "model": {
+        "intro": "Pierre-Ernest Weiss schlug 1906 vor, dass Eisen aus solchen Bezirken besteht. Das Modell hier stammt von Sethna, Dahmen und Myers: ein Raster von Bezirken, jeder mit dem Nordpol nach rechts (+1) oder nach links (−1). Dreierlei drückt auf ihn.",
+        "push": "Der Druck auf einen Bezirk: das Feld der Spule, dazu jeder der vier Nachbarn mit J in seine Richtung (am Rand sind es weniger) und ein eigenes Feld, das für Schmutz und Fehler am Ort steht.",
+        "turn": "Ein Bezirk kippt erst, wenn der Druck gegen ihn die Haltekraft K erreicht, nach rechts oder nach links. Dazwischen bleibt er, wie er ist. Darum erinnert sich der Nagel an das Feld, das schon weg ist.",
+        "avalanche": "Kippt ein Bezirk, drückt er seine Nachbarn nun in die neue Richtung. Manche kippen mit und reissen weitere mit: eine Lawine. Von voll links nach voll rechts braucht der weiche Nagel vom Anfang 313 solche Sprünge; beim grössten kippen 94 Bezirke.",
+        "dirt": "Wie gross die Sprünge sind, entscheiden die Fehler. Mit fast sauberem Eisen (0.3) kippen im Modell alle 1728 Bezirke in einem einzigen Sprung. Mit sehr vielen Fehlern (4) sind es 827 Sprünge, und keiner nimmt mehr als 19 Bezirke mit.",
+        "grip": "Die Haltekraft K ist unsere Zutat und steht für harten Stahl, der seine Bezirke festhält. Sie verschiebt jeden Sprung um genau K und ändert keinen: Mit K = 1.5 braucht es ein Gegenfeld von 2.53 statt 1.03, um die Hälfte umzudrehen.",
+        "mean": "Die Magnetisierung des ganzen Nagels ist der Mittelwert über seine Bezirke. Jeder einzelne hat immer die volle.",
+        "real": "Echtes Eisen ist mehr als dieses Modell. Dort wandern die Wände zwischen den Bezirken, bleiben an Fehlern hängen und reissen sich los. Und das eigene Feld des Nagels drückt zurück. Deshalb gibt es überhaupt Bezirke, und deshalb behält ein kurzer Nagel aus weichem Eisen in Wirklichkeit weniger als hier.",
+        "to_curie": "Beim Glühen über der Curie-Temperatur verschwinden die Bezirke; beim Abkühlen entstehen sie neu. Was Wärme mit Magnetismus macht, zeigt",
+        "to_compass": "Magnete, die sich gegenseitig ausrichten und die man einzeln sieht:",
+        "to_transformer": "Eisen, dessen Bezirke vom Wechselstrom ständig umgedreht werden, steckt in"
+      },
+      "computed": {
+        "system": "Das Feld geht nicht in festen Schritten weiter, sondern gleich zu dem Wert, bei dem der nächste Bezirk nachgibt.",
+        "next": "Das Feld für den nächsten Sprung auf dem Weg nach rechts: das kleinste, bei dem einer der nach links zeigenden Bezirke kippt. Danach werden seine Nachbarn geprüft, dann deren Nachbarn, bis Ruhe ist.",
+        "order": "In welcher Reihenfolge eine Lawine abgearbeitet wird, ist gleichgültig. Und kehrt das Feld nach einem Umweg zu seinem bisher höchsten Wert zurück, steht jeder Bezirk wieder genau wie vorher.",
+        "shake": "Ein Schlag gibt jedem Bezirk für einen Augenblick ein zufälliges Feld mit der Streuung 2; danach kommt der Nagel ohne dieses Feld zur Ruhe. Beim Glühen wird jede Richtung ausgewürfelt, dann kommt der Nagel im Feld der Spule zur Ruhe. Beides ist angenommen.",
+        "full": "Die volle Magnetisierung von Eisen bei Zimmertemperatur: die Messung von Crangle und Goodman (1971) mal die Dichte.",
+        "left_out": "Weggelassen sind das eigene Feld des Nagels, mehr als zwei Richtungen, wandernde Wände, das Zittern durch Wärme und Wirbelströme. Die Felder sind Zahlen des Modells, keine Messwerte."
+      },
+      "symbols": {
+        "F": "Druck auf den Bezirk i",
+        "H": "Feld der Spule",
+        "J": "Druck eines Nachbarn",
+        "Sj": "Richtung des Nachbarn j, +1 oder −1",
+        "h": "eigenes Feld des Bezirks i, zufällig",
+        "Si": "Richtung des Bezirks i, +1 oder −1",
+        "K": "Haltekraft eines Bezirks",
+        "Bmean": "Magnetisierung des Nagels, gemittelt",
+        "Bs": "volle Magnetisierung eines Bezirks, 2.15",
+        "N": "Zahl der Bezirke, 1728",
+        "Hnext": "Feld, bei dem der nächste Bezirk kippt",
+        "mu0": "magnetische Feldkonstante",
+        "sigma": "magnetisches Moment je Kilogramm, 217.6",
+        "rho": "Dichte von Eisen, 7874"
+      }
+    },
+    "checks": {
+      "cases": {
+        "domains": {
+          "chain": {
+            "title": "Eine Kette von Bezirken: 71 % umgedreht",
+            "setting": "Eine Kette, ein Bezirk breit; Fehler 1, Nachbarn 1, Feld 1.",
+            "reads": "Dhar, Shukla und Sethna 1997: die exakte Lösung für Bezirke mit z Nachbarn, hier z = 2, wenn das Feld von weit unten kommt.",
+            "why": "Prüft Regel und Lawinen an einer exakten Lösung. Gezählt ist die Mitte von 400 zufälligen Ketten; «Einstellen» zeigt die erste, die für sich stärker abweicht. Das Mittel trifft auf 1 %."
+          },
+          "again": {
+            "title": "Zurück am alten Feld: 100 % der Bezirke wie vorher",
+            "setting": "Der weiche Nagel, Feld 1.",
+            "reads": "Sethna und andere 1993: Geht das Feld zurück und kommt wieder, kehrt der Nagel genau in den Zustand zurück, in dem er den Weg verliess.",
+            "why": "Prüft das Gedächtnis des Modells: Das Feld geht von 1 auf −0.5 und wieder auf 1. Unterwegs kippen Bezirke, am Ende steht jeder einzelne wie zuvor."
+          },
+          "corner": {
+            "title": "Eisen ohne Fehler: ein Sprung bei 3.5",
+            "setting": "Stahl, keine Fehler, Nachbarn 1, Feld 3.5.",
+            "reads": "Sethna, Dahmen und Myers 2001: Ein Bezirk kippt, sobald der Druck aus Feld, Nachbarn und eigenem Feld die Richtung wechselt.",
+            "why": "Prüft, wo eine Lawine beginnt und dass sie durch den ganzen Nagel läuft.",
+            "step": "Ohne Fehler ist das eigene Feld null. Am leichtesten kippt eine Ecke, sie hat nur zwei Nachbarn gegen sich: H = 2 · 1 + 1.5 = 3.5. Neben einem gekippten Bezirk hat dann immer ein nächster höchstens gleich viel gegen sich."
+          },
+          "grip": {
+            "title": "Stahl gegen weiches Eisen: 1.5 mehr Gegenfeld",
+            "setting": "Der Nagel aus Stahl, ohne Feld.",
+            "reads": "Wikipedia, «Magnetic domain»: Die Wände der Bezirke bleiben an Fehlern im Kristall hängen, darum können magnetisierte Zustände sehr stabil sein.",
+            "why": "Prüft, dass die Haltekraft die Schleife nur breiter macht und die Sprünge lässt.",
+            "step": "Auf dem Weg von voll nach voll kippt jeder Bezirk, sobald der Druck K statt null erreicht. Also kommt jeder Sprung um K später, und die halbe Breite der Schleife wächst um K = 1.5."
+          },
+          "full": {
+            "title": "Volles Eisen: 2.15 T",
+            "setting": "Der weiche Nagel im stärksten Feld.",
+            "reads": "Crangle und Goodman 1971: 217.6 J/(T·kg) bei Zimmertemperatur. Dichte nach Wikipedia: 7.874 g/cm³.",
+            "why": "Prüft, was in jedem Bezirk steckt, und dass der Nagel es erreicht, wenn alle gleich zeigen."
+          }
+        }
+      },
+      "symbols": {
+        "domains_H": "Feld der Spule",
+        "domains_J": "Druck eines Nachbarn",
+        "domains_K": "Haltekraft eines Bezirks",
+        "domains_Hc": "Feld, das die Hälfte der Bezirke umdreht",
+        "domains_q": "Anteil der umgedrehten Bezirke",
+        "domains_P": "Wahrscheinlichkeit, dass ein Nachbar vor dem Bezirk selbst kippt",
+        "domains_ps": "Wahrscheinlichkeit, mit s umgedrehten Nachbarn zu kippen",
+        "domains_s": "Zahl der umgedrehten Nachbarn, 0 bis 2",
+        "domains_R": "Streuung der eigenen Felder",
+        "domains_Nsame": "Bezirke, die wieder wie vorher zeigen",
+        "domains_N": "Zahl der Bezirke",
+        "domains_Bs": "volle Magnetisierung eines Bezirks",
+        "domains_mu0": "magnetische Feldkonstante",
+        "domains_sigma": "magnetisches Moment je Kilogramm",
+        "domains_rho": "Dichte von Eisen"
+      }
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "quantumdice": {
+      "at": {
+        "sources": "A row of noughts and ones comes into being, bit by bit. You choose where it comes from: a rule reckoned in a computer, single photons at a half-silvered mirror, or the digits of π.",
+        "machine": "Before every bit a machine bets on what will come. It knows the rule and how many seeds there are, nothing more. After every bit it strikes out all the seeds that do not fit. The secret seed is yours to set.",
+        "stand_in": "No photon flies inside a computer. The photons on this page are played by a second reckoned generator with the chances quantum theory gives. So the page shows what the theory says and does not prove it."
+      },
+      "view_scene": "Where the bits come from, the seeds that still fit, the last bits and the machine’s bets",
+      "view_bets": "Share of bets won over the number of bits",
+      "view_pairs": "Bits in pairs and what is left of each pair",
+      "view_times": "How long it takes to try every seed",
+      "scene": {
+        "fitting": "Seeds that fit",
+        "only": "seed {{seed}}",
+        "none": "none fits",
+        "fell": "Fell",
+        "bit": "Bit {{n}}",
+        "bet": "The machine’s bet",
+        "caption_computer": "The computer works out each number from the one before and gives 1 if it lies in the upper half. Filled: bet won. Dashed: lost. The bar shrinks by the same length at every halving.",
+        "caption_photon": "Each photon passes the mirror (1) or is thrown back (0). Filled: bet won. Dashed: lost. The bar shrinks by the same length at every halving.",
+        "caption_pi": "The digits of π in base two, one after another. Filled: bet won. Dashed: lost. The bar shrinks by the same length at every halving."
+      },
+      "bets": {
+        "axis": "Bits",
+        "caption": "Share of bets won since the first bit. Mere guessing brings 50% in the long run."
+      },
+      "times": {
+        "bits": "{{n}} bits",
+        "years": "{{years}} years"
+      },
+      "bent": {
+        "title": "The uneven mirror",
+        "hint": "{{n}} photons at a mirror that does not let exactly half of them through. John von Neumann’s trick turns their uneven bits into even ones.",
+        "caption": "The first 16 pairs. 01 and 10 come equally often: their first bit stays. 00 and 11 are dropped.",
+        "through": "The mirror lets through",
+        "raw": "Ones before",
+        "clean": "Ones after",
+        "kept": "Bits that stay",
+        "passed": "Test for equal numbers: passed (P at least {{level}})",
+        "failed": "Test for equal numbers: failed (P below {{level}})"
+      },
+      "play": {
+        "title": "Betting on the next bit",
+        "hint": "Let the bits come and watch the machine bet. Then swap the computer for the photon.",
+        "source": "Where the bits come from",
+        "sources": {
+          "computer": "Computer",
+          "photon": "Photon",
+          "pi": "π"
+        },
+        "other_photons": "Other photons",
+        "seed": "Your secret seed",
+        "seed_hint": "The computer starts reckoning from this number. The same seed always gives the same row.",
+        "seed_bits": "Length of the seed",
+        "seed_bits_hint": "With k bits there are 2^k seeds: 65,536 at 16 bits. The machine tries them all. The mark at 15: as many keys as a mistake in Debian left.",
+        "bits": "Bits so far",
+        "one": "One bit further",
+        "status": {
+          "start": "The machine begins with {{seeds}} possible seeds.",
+          "many": "After bit {{n}}, {{left}} seeds still fit.",
+          "one": "After bit {{n}} only seed {{seed}} still fits. The machine bets on it.",
+          "none": "After bit {{n}} no seed fits. All the machine can do is guess.",
+          "won": "From bit {{from}} on it won {{won}} of {{counted}} bets."
+        }
+      },
+      "figures": {
+        "won": "Bets won",
+        "usual": "Bits until one seed is left, with the computer, on average",
+        "ones": "Ones",
+        "frequency": "P-value: equally many?",
+        "runs": "P-value: enough changes?",
+        "too_short": "only from {{n}} bits on",
+        "failed": "failed, below {{level}}",
+        "passed": "passed, at least {{level}}",
+        "from": "counted from bit {{n}}"
+      },
+      "model": {
+        "answer": "Is there true chance? In the usual reading of quantum theory: yes. Which way a single photon takes at a half-silvered mirror is, according to it, settled nowhere beforehand. No row of numbers can prove that. The ordinary chance of a computer, by contrast, is reckoned: whoever knows the rule and the seed knows every bit in advance.",
+        "generator": "Park and Miller’s rule (1988): each number is the one before times 16,807, of which the remainder on division by m. The bit is 1 if the number lies in the upper half. X₀ is the seed; the first bit comes from X₂, because X₁ is always small for small seeds.",
+        "left": "A wrong seed survives each bit with a chance of about ½. This is how many seeds still fit after n bits on average. With the seed 1905 there are 273 after 8 bits, and after 18 only the right one.",
+        "usual": "This is how many bits it takes on average until the right one is left alone: 17.3 for a length of 16 bits. After 33 bits at the latest each of the 65,536 seeds is found, and the machine wins every further bet.",
+        "photon": "At the half-silvered mirror there is no seed to find. With this page’s first photons one still happens to fit after bit 18, and none after bit 21. From bit 34 on the machine wins 80 of 167 bets, about half. The single photon cannot be foretold, the pattern of many can:",
+        "independent": "What quantum theory says of a mirror that lets exactly half through: every row of n bits is equally likely. What fell before says nothing about the next bit. That is why no way of betting helps.",
+        "bell": "The interpretation is not settled. In de Broglie and Bohm’s everything is fixed, and yet the same frequencies come out; the photon cannot be foretold there either, because its exact starting place stays unknown. That particles simply carry their answers with them ready-made is what experiments with entangled pairs speak against:",
+        "tests": "Whether a row looks random is what tests check. The page works out two of the fifteen tests of the US agency NIST. A P-value below 0.01 means failed. That happens to a perfectly random row too, about once in a hundred.",
+        "frequency": "The first test: are there about as many ones as noughts? P₁ is the chance that a random row turns out at least as uneven.",
+        "runs": "The second test: does the row change about as often as it should? 0101… changes too often, 0000…1111 too rarely.",
+        "pi": "The first hundred digits of π pass both tests, although every one of them is fixed. After two hundred digits π fails the first: there are only 80 ones. So a test passed does not prove chance, and a test failed does not disprove it. Rows that people make up give themselves away more easily:"
+      },
+      "computed": {
+        "machine": "The machine reckons with all seeds at once, compares every bit and keeps those that fit. It bets what the majority of them say; once none fits, it bets on the last bit again. Bets are counted from bit 34 on.",
+        "photons": "The photons are played by the generator Mulberry32. It has a seed too. The machine just does not find it, because it searches by another rule.",
+        "pairs": "At the uneven mirror 01 and 10 are equally likely as long as the photons are independent. That is why the first bit of such pairs is even. At 70% some 42 of 100 pairs stay on average, and as many bits. At the best mirror, at 50%, it is half of the pairs, a quarter of the bits.",
+        "left_out": "Not in the model: lost photons, clicks without a photon, and a detector’s pause after every click. They make the bits of real devices uneven or dependent on one another. The generators computers use to protect secrets are also far stronger than the one here."
+      },
+      "sweet": {
+        "trick": "Reckoned chance does not give itself away by its looks. There are only as many rows as seeds, and each bit strikes out about half. So twice as many seeds cost the machine just one bit more. What really slows it down is the time to try them.",
+        "caption": "Every seed tried once, assuming a billion a second. The bar is the seed’s length, the time stands beside it. This holds only if the generator allows no short cut.",
+        "debian": "Too few seeds have really happened: a change to the program OpenSSL in Debian Linux left only 32,768 different private keys, as many as 15 bits give. It was in the release of September 2006."
+      },
+      "symbols": {
+        "X": "number i of the generator; X₀ is the seed",
+        "b": "bit number i, 0 or 1",
+        "m": "number divided by, 2,147,483,647",
+        "R": "seeds that fit after n bits, on average",
+        "k": "length of the seed in bits",
+        "n": "number of bits",
+        "N": "bits until only the right seed fits, on average",
+        "P": "chance of exactly this row",
+        "PF": "P-value of the first test",
+        "PV": "P-value of the second test",
+        "S": "ones less noughts",
+        "V": "stretches of equal bits",
+        "h": "share of ones",
+        "erfc": "area under both tails of the bell curve (complementary error function)",
+        "p": "share the mirror lets through",
+        "q": "share of pairs that give a bit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quantumdice": {
+          "minstd": {
+            "title": "The ten-thousandth number",
+            "setting": "Seed 1, ten thousand steps of the rule.",
+            "reads": "The C++ standard demands the number 1,043,618,065 of this generator.",
+            "why": "Checks the computer’s rule step by step."
+          },
+          "frequency": {
+            "title": "Ones and noughts in π",
+            "setting": "The first 100 binary digits of π, as in NIST’s example.",
+            "reads": "NIST: 42 ones, S = −16, P-value 0.109599.",
+            "why": "Checks the first test on the worked example of the agency that sets it."
+          },
+          "runs": {
+            "title": "Changes in the digits of π",
+            "setting": "The same 100 binary digits of π.",
+            "reads": "NIST: 52 stretches, P-value 0.500798.",
+            "why": "Checks the second test on the agency’s worked example."
+          },
+          "alone": {
+            "title": "How soon the seed is found",
+            "setting": "Seeds of 12 bits, every sixteenth of 4096 as the secret.",
+            "reads": "The sum gives 13.33 bits on average.",
+            "why": "Checks that each bit strikes out about half of the seeds.",
+            "step": "Each of the 4095 wrong seeds survives a bit with a chance of ½. So after n bits none is left with the chance (1 − 2⁻ⁿ) to the power 4095. The opposite chances for n = 0, 1, 2 … added up give the average number of bits."
+          },
+          "kept": {
+            "title": "What the trick leaves",
+            "setting": "A mirror that lets 70% through, a hundred times 1000 pairs.",
+            "reads": "Wikipedia: the share p² + (1 − p)² of the pairs is dropped, here 0.58. That leaves 0.42.",
+            "why": "Checks the yield of John von Neumann’s trick."
+          },
+          "half": {
+            "title": "Bets on the photon",
+            "setting": "A half-silvered mirror, a hundred rows of 200 photons each.",
+            "reads": "Half of the bets are won.",
+            "why": "Checks that striking out seeds is of no use with the photon.",
+            "step": "Each photon chooses with a chance of ½, independently of all before. So a bet on 1 wins with ½ and one on 0 does too, however often either is laid."
+          }
+        }
+      },
+      "symbols": {
+        "quantumdice_X": "number i of the generator; X₀ is the seed",
+        "quantumdice_P1": "P-value of the first test",
+        "quantumdice_P2": "P-value of the second test",
+        "quantumdice_n": "number of bits",
+        "quantumdice_S": "ones less noughts",
+        "quantumdice_erfc": "area under both tails of the bell curve (complementary error function)",
+        "quantumdice_V": "stretches of equal bits",
+        "quantumdice_h": "share of ones",
+        "quantumdice_N": "bits until only the right seed fits, on average",
+        "quantumdice_p": "share the mirror lets through",
+        "quantumdice_q": "share of pairs that give a bit",
+        "quantumdice_w": "share of bets won",
+        "quantumdice_g": "share of bets on 1"
+      }
+    }
+  }
+}

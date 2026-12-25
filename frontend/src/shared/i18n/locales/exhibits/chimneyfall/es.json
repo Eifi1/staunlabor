@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "chimneyfall": {
+      "at": {
+        "chimney": "Cuando se derriba una chimenea alta por el pie, vuelca como un árbol. Pero rara vez llega entera abajo: por el camino se parte en dos, y la parte de arriba se queda atrás, aunque nada la sujeta.",
+        "you": "Aquí suelta usted una chimenea de ladrillo que ya está un poco inclinada. En el mismo instante cae una piedra junto a su punta. Usted elige la altura, la esbeltez y la resistencia de la chimenea."
+      },
+      "view_scene": "Una chimenea inclinada vista de lado, con el borde delantero en color donde sufre tracción y donde sufre compresión; al lado cae una piedra",
+      "view_chart": "Tracción y compresión en la cara delantera, del pie a la punta, con la resistencia como línea discontinua",
+      "view_trick": "Arriba: lo que la gravedad da a cada trozo y lo que pide el giro. Abajo: la flexión, máxima a un tercio",
+      "scene": {
+        "pulled": "delante: tracción",
+        "pressed": "delante: compresión",
+        "time": "{{t}} s",
+        "broken": "rota a {{m}} m",
+        "height": "altura {{m}} m"
+      },
+      "chart": {
+        "height": "altura, m",
+        "strength": "aguanta {{n}} kPa",
+        "pressed": "← compresión",
+        "pulled": "tracción, kPa →",
+        "caption": "La cara delantera del pie a la punta. Si el punto llega a la línea discontinua, la chimenea se rompe allí. Después queda la imagen de la rotura."
+      },
+      "trick": {
+        "gravity": "solo la gravedad",
+        "turn": "lo que pide el giro",
+        "bending": "flexión",
+        "foot": "pie",
+        "top": "punta",
+        "caption": "De través al fuste, del pie a la punta. Hasta dos tercios la gravedad da más de lo necesario; por encima, demasiado poco. La flexión carga con la diferencia."
+      },
+      "play": {
+        "title": "Suelte la chimenea",
+        "hint": "Inicie la caída y fíjese en el borde delantero. Después haga la chimenea de 2 m: ¿todavía se rompe?",
+        "caption": "Delante es el lado hacia el que cae. La chimenea se dibuja siempre del mismo tamaño; la piedra no está a escala.",
+        "real": "En tiempo real.",
+        "slowed": "{{n}} veces más lento.",
+        "hurried": "{{n}} veces más rápido.",
+        "chimney": "Chimenea",
+        "blocks": "Bloques sueltos",
+        "stick": "Varilla y bola",
+        "time": "Tiempo",
+        "time_hint": "Detiene la caída y la mueve a mano.",
+        "height": "Altura",
+        "height_hint": "Con la misma forma y el mismo material.",
+        "strength": "Resistencia",
+        "strength_hint": "La tracción a la que se desgarra la obra de ladrillo. Con 0, los ladrillos están sueltos unos sobre otros.",
+        "slender": "Altura entre anchura",
+        "slender_hint": "10 significa diez veces más alta que ancha.",
+        "tilt": "Inclinación al soltarla",
+        "tilt_hint": "Medida desde la vertical. Se suelta en reposo.",
+        "pull": "Mayor tracción delante",
+        "pull_broken": "Tracción al romperse",
+        "pull_note": "a {{m}} m del pie",
+        "pressed_note": "delante, toda comprimida",
+        "top": "La punta acelera",
+        "top_note": "hacia abajo; la piedra, con 1 g",
+        "top_broken": "solo mientras está entera",
+        "lean": "Inclinación al pie",
+        "break": "Rota a",
+        "break_note": "{{pct}} % de la altura",
+        "speed": "Velocidad de la punta",
+        "speed_note": "cuando el primer trozo toca el suelo",
+        "status": {
+          "ready": "La chimenea está inclinada {{tilt}}°. Suéltela.",
+          "pressed": "Todavía entera. La cara delantera está toda comprimida.",
+          "pulled": "Todavía entera, pero la cara delantera ya sufre tracción.",
+          "broken": "Rota a {{m}} m, al {{pct}} % de su altura: a los {{s}} s, con {{lean}}° de inclinación.",
+          "at_once": "Rota ya al soltarla, a {{m}} m, al {{pct}} % de su altura.",
+          "landed_broken": "En el suelo: la piedra a los {{stone}} s, el primer trozo de la chimenea a los {{column}} s. Se había roto a {{m}} m, al {{pct}} % de su altura.",
+          "landed_whole": "Quedó entera: la tracción nunca llegó a {{strength}} kPa. En el suelo: la piedra a los {{stone}} s, la columna a los {{column}} s."
+        }
+      },
+      "sweet": {
+        "trick": "Si la chimenea cae de una pieza, todas sus partes giran igual de rápido. Cuanto más arriba está una parte, más debe acelerar de través al fuste. Pero la gravedad da a todas lo mismo. Hasta dos tercios de la altura es más de lo necesario; por encima, demasiado poco: el tercio superior no podría seguir por sí solo.",
+        "bend": "Por eso la parte de abajo tiene que tirar de la de arriba, y el fuste se dobla. Por el lado hacia el que cae sufre tracción. Cuando la tracción supera la resistencia, se abre por allí y la parte de arriba se queda atrás. La flexión es máxima a un tercio de la altura. Pero el peso de encima comprime el fuste, más abajo que arriba. Por eso la rotura suele estar algo más alta, entre un tercio y la mitad.",
+        "size": "El tamaño también cuenta: la tracción crece con la altura, la resistencia no. La chimenea de esta página se rompe ya a 16,6° de inclinación si mide 100 m, a 19,0° si mide 50 m, y con 2 m llega entera abajo."
+      },
+      "model": {
+        "intro": "El modelo toma la chimenea como una columna uniforme, maciza y cuadrada que gira sobre su pie como una varilla en una bisagra.",
+        "turn": "La gravedad hace girar la chimenea, tanto más cuanto más inclinada está. Una chimenea alta tarda más en llegar al suelo que una corta, aunque su punta va más rápido al final.",
+        "demand": "Lo que el giro pide a la parte situada a la altura x, de través al fuste. La gravedad da g·sen θ. En x = ⅔ las dos cosas son iguales.",
+        "top": "Cuánto gana la punta en velocidad hacia abajo mientras la chimenea está entera. Si cae casi desde la vertical, supera a la piedra a partir de 36° de inclinación. Soltada en reposo, una varilla la supera al instante si está como mucho a 35° sobre el suelo: es el experimento de la varilla y la bola.",
+        "inside": "Dentro del fuste actúan juntas dos cosas: la flexión y el peso de los ladrillos de encima.",
+        "bending": "El momento flector con el que la parte de abajo tira de la de arriba. Es nulo en el pie y en la punta, y máximo en x = ⅓.",
+        "along": "La fuerza a lo largo del fuste. Al principio es compresión, porque el peso de encima aprieta. Con el giro se vuelve tracción.",
+        "edge": "Tracción y compresión en el borde delantero. El material tiene la misma densidad en todas partes; se suponen 2000 kg/m³. La chimenea se rompe donde y en cuanto σ alcanza la resistencia.",
+        "where": "Si los ladrillos están sueltos unos sobre otros, una columna esbelta que empieza casi vertical se rompe casi justo por la mitad. Cuanto más resistente, más tarde y más abajo se rompe: la chimenea de esta página se rompe al 44 % de su altura con 200 kPa, al 37 % con 1000 kPa, y con 3500 kPa queda entera.",
+        "size": "Las chimeneas reales son huecas y se estrechan hacia arriba. En este modelo, un fuste de pared delgada se dobla como uno macizo la mitad de esbelto. En las fotografías, las chimeneas de ladrillo se rompieron al 47 % de su altura; con la misma inclinación el modelo da el 42 %. Algunas se rompen además cerca del pie. Eso lo hace la fuerza cortante, que aquí falta.",
+        "to_sweetspot": "El punto a dos tercios de una varilla aparece otra vez en:",
+        "to_scaling": "Por qué el tamaño por sí solo puede romper algo:"
+      },
+      "computed": {
+        "whole": "Hasta la rotura solo hay que calcular un ángulo, el de la primera ecuación de arriba. Tras cada paso se busca la mayor tracción en el borde delantero. Está donde la derivada de σ respecto a x es cero, es decir, en la solución de una ecuación de segundo grado.",
+        "pieces": "Tras la rotura hay dos varillas, la de arriba con una bisagra libre en el extremo de la de abajo. Cada una gira por su propio peso y por lo que la otra tira en la bisagra. La masa por metro se cancela.",
+        "solved": "Ambas cosas las calcula el método de Runge-Kutta de cuarto orden, con 200 pasos en el tiempo √(H/g). Los instantes de la rotura y de la llegada al suelo se hallan dividiendo por la mitad el último paso.",
+        "left_out": "No está en el modelo: la fuerza cortante, el aplastamiento por detrás, un fuste hueco o que se estrecha, un pie que resbala o se levanta, el tiempo que necesita una grieta, una segunda rotura ni el aire."
+      },
+      "symbols": {
+        "theta": "inclinación desde la vertical",
+        "thetadd": "aceleración angular",
+        "g": "aceleración de caída libre",
+        "H": "altura de la chimenea",
+        "a": "aceleración pedida, de través al fuste",
+        "x": "lugar en el fuste como parte de la altura, 0 en el pie, 1 en la punta",
+        "adown": "aceleración de la punta hacia abajo",
+        "theta0": "inclinación al soltarla",
+        "M": "momento flector a la altura x",
+        "m": "masa de la chimenea",
+        "N": "fuerza a lo largo del fuste, positiva como tracción",
+        "sigma": "tensión en el borde delantero, positiva como tracción",
+        "rho": "densidad de la obra de ladrillo",
+        "n": "altura entre anchura",
+        "theta12": "inclinación del trozo inferior y del superior",
+        "delta": "diferencia de las dos, θ₁ − θ₂",
+        "ab": "longitud del trozo inferior y del superior"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chimneyfall": {
+          "third": {
+            "title": "Mayor flexión: 1/27",
+            "setting": "La chimenea está horizontal, justo al llegar al suelo.",
+            "reads": "El momento flector a un tercio de la altura, como parte del peso por la altura.",
+            "why": "Comprueba la curva de la flexión en su punto más alto, que según la fuente está exactamente a un tercio."
+          },
+          "stick": {
+            "title": "Tan rápida como la piedra: 35,3°",
+            "setting": "Una varilla de 1 m, soltada a 35,3° sobre la horizontal, es decir, a 54,7° de la vertical.",
+            "reads": "La aceleración de la punta hacia abajo, dividida entre la de la piedra.",
+            "why": "Comprueba el límite por debajo del cual el extremo de la varilla supera a la piedra desde que se suelta."
+          },
+          "speed": {
+            "title": "Velocidad de la punta en el suelo: 38,3 m/s",
+            "setting": "Una chimenea de 50 m, tan resistente que queda entera, soltada con 5° de inclinación.",
+            "reads": "La velocidad de la punta a partir de la altura que ha perdido su centro de masas.",
+            "why": "Comprueba los pasos de tiempo con una fórmula que no los necesita.",
+            "step": "La fuente suelta la chimenea desde la vertical. Si empieza en θ₀, en el paréntesis está cos θ₀ en vez de 1. En el suelo cos θ = 0, y la punta se mueve a H·θ̇."
+          },
+          "blocks": {
+            "title": "Torre de 24 bloques de madera: se rompe por la mitad",
+            "setting": "0,76 m de alto, 24 veces más alta que ancha, los bloques sueltos unos sobre otros.",
+            "reads": "El lugar de la rotura como parte de la altura, leído en la fotografía.",
+            "why": "Compara el modelo con una torre real. Un bloque es el 4 % de la altura, y la fotografía no lo muestra con más detalle; por eso se admite un 8 % del valor."
+          },
+          "blocks_lean": {
+            "title": "La misma torre: se rompe a 6,3°",
+            "setting": "0,76 m de alto, 24 veces más alta que ancha, los bloques sueltos unos sobre otros.",
+            "reads": "La inclinación a la que la cara delantera sufre tracción por primera vez.",
+            "why": "Comprueba el instante de la rotura. La fuente lee en la fotografía unos 10° como mucho.",
+            "step": "Sin el pequeño término del giro, σ = 0 donde 1,5·n·sen θ·x·(1 − x) = cos θ. Eso ocurre primero en x = ½, es decir, con tan θ = 8/(3n). El término omitido supone algo más de una centésima; se admiten dos."
+          },
+          "photo": {
+            "title": "Chimeneas fotografiadas: rotura al 47 %",
+            "setting": "Una chimenea de 50 m, 10 veces más alta que ancha, con 350 kPa: se rompe a 22° de inclinación.",
+            "reads": "El lugar de la rotura como parte de la altura, leído en fotografías, con inclinaciones de 20° a 25°.",
+            "why": "Compara el modelo con chimeneas de ladrillo. La resistencia está elegida para que la inclinación coincida. El modelo se rompe un 11 % más abajo; se admite un 15 %: las chimeneas reales son huecas y se estrechan."
+          }
+        }
+      },
+      "symbols": {
+        "chimneyfall_M": "momento flector",
+        "chimneyfall_mgH": "peso por altura",
+        "chimneyfall_x": "lugar en el fuste como parte de la altura",
+        "chimneyfall_theta": "inclinación desde la vertical",
+        "chimneyfall_a": "aceleración de la punta hacia abajo",
+        "chimneyfall_g": "aceleración de caída libre",
+        "chimneyfall_phi": "ángulo sobre la horizontal",
+        "chimneyfall_v": "velocidad de la punta",
+        "chimneyfall_H": "altura",
+        "chimneyfall_theta0": "inclinación al soltarla",
+        "chimneyfall_r": "altura de la rotura",
+        "chimneyfall_width": "anchura",
+        "chimneyfall_n": "altura entre anchura"
+      }
+    }
+  }
+}

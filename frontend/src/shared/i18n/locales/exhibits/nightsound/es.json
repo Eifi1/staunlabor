@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "nightsound": {
+      "at": {
+        "lake": "Algunas noches se oye cada palabra de la otra orilla, como si uno estuviera sentado al lado. Otro día alguien grita allí y no llega nada. El lago es el mismo; el aire que tiene encima, no.",
+        "you": "Aquí alguien llama a través de un lago y usted está en la otra orilla. Usted decide si el aire a 10 m de altura es más cálido o más frío que junto al agua, y ve qué camino toma el sonido."
+      },
+      "view_lake": "Un lago visto de lado: a la izquierda alguien llama, a la derecha alguien escucha, y entre ambos hay rayos de sonido curvados; los que llegan al oído están marcados con más fuerza",
+      "view_chart": "Cuánto más fuerte llega la voz que en aire uniforme, de 100 a 1500 m de distancia",
+      "view_trick": "El mismo rayo horizontal a lo largo de 300 m en tres aires distintos: sube, sigue recto o se curva hacia el agua",
+      "scene": {
+        "wind": "Viento",
+        "shadow": "sombra sonora",
+        "layer": "a trazos: {{h}} m sobre el agua",
+        "caller": "alguien llama",
+        "listener": "usted, a {{m}} m"
+      },
+      "chart": {
+        "louder": "más fuerte que en aire uniforme, en dB",
+        "none": "ningún rayo",
+        "distance": "distancia en m",
+        "caption": "El punto es usted. En la zona gris no llega nada en este modelo; en realidad queda allí un débil resto."
+      },
+      "trick": {
+        "colder": "1 K más frío a 10 m de altura",
+        "even": "igual de cálido en todas partes",
+        "warmer": "1 K más cálido a 10 m de altura",
+        "caption": "Un rayo que sale horizontal de la boca, en tres aires distintos. Las alturas están muy ampliadas."
+      },
+      "play": {
+        "title": "Llame a través del lago",
+        "hint": "Elija aire más frío arriba y busque el lugar donde todavía oye algo. O pida ayuda al viento.",
+        "caption": "Los puntos corren tan rápido como el sonido. Las líneas fuertes son los rayos que llegan a su oído, {{most}} como máximo. Las alturas están dibujadas {{times}} veces mayores que las distancias; por eso los rayos poco inclinados parecen empinados.",
+        "colder": "Más frío arriba",
+        "even": "Igual en todas partes",
+        "warmer": "Más cálido arriba",
+        "warmth": "Aire a 10 m más cálido en",
+        "warmth_hint": "En comparación con el aire junto al agua. Un signo menos significa más frío arriba. 1 K es una diferencia de un grado.",
+        "wind": "Viento hacia usted",
+        "wind_hint": "A 10 m de altura; junto al agua es cero en este modelo. Un signo menos es viento en contra para el sonido.",
+        "distance": "Distancia",
+        "ear": "Altura de su oído",
+        "ear_hint": "1,6 m es de pie en la orilla; más alto, un balcón o una torre. La llamada sale siempre de 1,6 m de altura.",
+        "ways": "Rayos al oído",
+        "ways_note": "directamente o rebotando en el agua",
+        "gain": "Más fuerte en",
+        "gain_note": "que en aire uniforme, en promedio sobre 10 m de altura",
+        "shadow": "Sombra desde",
+        "shadow_note": "a la altura de su oído",
+        "climb": "Sombra hasta",
+        "climb_note": "hasta ahí tendría que subir usted",
+        "radius": "Radio de la curva",
+        "radius_note": "casi recto, y aun así basta",
+        "lead": "Borde superior adelantado",
+        "lead_note": "la onda a 10 m de altura frente a la del agua, donde está usted",
+        "status": {
+          "even": "Dos rayos llegan a su oído: uno directamente, otro rebotando en el agua. Nada los curva.",
+          "shadow": "Ningún rayo llega a su oído. La sombra empieza a {{shadow}} m, y aquí tiene {{climb}} m de altura.",
+          "before": "Todavía llegan dos rayos a su oído. A la altura de su oído, la sombra empieza a {{shadow}} m.",
+          "bent": "{{ways}} rayos llegan a su oído. El aire curva el sonido hacia el agua, pero aquí eso todavía no hace la voz más fuerte en promedio.",
+          "caught": "{{ways}} rayos llegan a su oído. En promedio sobre diez metros de altura, la voz llega {{gain}} dB más fuerte que en aire uniforme."
+        }
+      },
+      "sweet": {
+        "trick": "El sonido va más rápido en aire cálido. Si a diez metros sobre el lago hace un grado menos que junto al agua, el borde superior de la onda se retrasa: medio metro tras 300 m. Es poco, pero inclina la onda 3° hacia arriba. Un rayo que salió horizontal de la boca está allí, en este modelo, a 9,4 m de altura. Pasa por encima de todas las cabezas.",
+        "back": "Si arriba hace un grado más, el borde superior se adelanta y la onda se inclina hacia el lago. El agua la devuelve, el aire la curva otra vez hacia abajo, y así sucesivamente. Lo que sale con menos de 3,1° ya no abandona en este modelo los diez metros más bajos. Es solo una vigésima parte de la voz, más o menos, pero ya solo se reparte hacia los lados y no hacia arriba.",
+        "clock": "¿Por qué entonces de noche? Porque al anochecer el suelo se enfría, y con él el aire más bajo. Pero no cuenta la hora, sino el aire: sobre un lago fresco el sonido también puede llegar lejos por la mañana, y sobre agua más cálida que el aire quizá ni de noche. El físico Osborne Reynolds lo vivió en agosto de 1874 sobre el mar, a plena luz del día, y comparó el mar con una galería de los susurros."
+      },
+      "model": {
+        "intro": "El modelo toma 10 m de aire sobre un lago liso. Su temperatura cambia de manera uniforme desde el agua hasta esa altura, y más arriba ya no. El viento crece desde cero en ese mismo tramo. El grado de más o de menos es una suposición.",
+        "speed": "Así de rápido va el sonido en aire seco. A 15 °C son 340,3 m/s, a 16 °C 340,9 m/s: 0,59 m/s más.",
+        "gradient": "En esto aumenta la velocidad del sonido con cada metro de altura. Para rayos poco inclinados, el viento simplemente se suma: 0,59 m/s de viento a 10 m de altura hacen tanto como un grado.",
+        "snell": "A lo largo de un rayo, este cociente no cambia: es la ley de la refracción. Si la velocidad crece de manera uniforme con la altura, cada rayo es un arco de círculo que se curva hacia el lado más lento. Con un grado en 10 m, el radio es de 5,8 km.",
+        "shadow": "Si arriba hace más frío, el último rayo roza el agua y luego se aleja subiendo. Detrás queda la sombra. De la boca al oído, ambos a 1,6 m de altura, son 271 m. A 800 m, la sombra tiene 29 m de altura.",
+        "limit": "Si arriba hace más calor, queda atrapado lo que sale con menos inclinación que este ángulo, aquí 3,1°. Un rayo así da la vuelta antes de llegar a 10 m de altura.",
+        "gain": "Por este factor es más intensa la voz atrapada que en aire uniforme sobre el agua, en promedio sobre los 10 m. A 800 m, V = 4,3, es decir, 6,3 dB. Es una deducción, no una medición.",
+        "measured": "Algo parecido se midió un día de noviembre a 825 m: cuando a última hora de la tarde el aire era más cálido arriba, un estampido llegó unos 10 dB más fuerte que a primera hora de la tarde, en muchos golpes muy seguidos. No se puede comparar directamente, porque allí también había viento, y el viento y el calor crecían de otra manera con la altura.",
+        "to_whalesong": "En el mar, una capa lenta retiene el sonido por arriba y por abajo:",
+        "to_noisewall": "Una sombra detrás de un muro, y lo que entra en ella a pesar de todo:"
+      },
+      "computed": {
+        "arcs": "Los rayos no necesitan pasos de tiempo. Cada uno es una cadena de arcos de círculo: empieza de nuevo en el agua y sigue recto por encima de 10 m.",
+        "step": "A lo largo de un arco, el seno de la inclinación cambia de manera uniforme con la distancia. De ahí salen la altura, el punto de retorno y el siguiente rebote en el agua.",
+        "search": "Los rayos que llegan al oído se buscan: se prueban 1200 direcciones y, donde una pasa por encima del oído y la siguiente por debajo, el intervalo se divide en dos 50 veces. Sobre un lago fresco, a 800 m, son seis.",
+        "left_out": "Fuera del modelo: en realidad el aire cambia más justo sobre el suelo y cada vez menos hacia arriba. En la sombra no hay silencio total, pues el sonido rodea la curva y los remolinos lo dispersan hacia dentro. Los rayos son una imagen tosca: las ondas de una voz grave de 200 Hz miden 1,7 m. Faltan también las olas del lago, la atenuación en el aire y el ruido del entorno, del que depende que se distinga la voz."
+      },
+      "symbols": {
+        "c": "velocidad del sonido",
+        "theta": "temperatura del aire",
+        "g": "aumento de la velocidad del sonido por metro de altura",
+        "thetaH": "temperatura a la altura H",
+        "theta0": "temperatura junto al agua, 15 °C",
+        "w": "viento a la altura H hacia el oído",
+        "H": "altura de la capa de aire, 10 m",
+        "alpha": "ángulo del rayo con la horizontal",
+        "z": "altura sobre el agua",
+        "R": "radio del arco",
+        "c0": "velocidad del sonido junto al agua",
+        "xS": "distancia a la que empieza la sombra",
+        "h1": "altura de la boca, 1,6 m",
+        "h2": "altura del oído",
+        "alpham": "mayor ángulo que se queda en la capa",
+        "V": "ganancia frente al aire uniforme",
+        "D": "distancia a través del lago",
+        "x": "recorrido a lo largo del lago",
+        "alpha1": "ángulo al comienzo del arco",
+        "c1": "velocidad del sonido al comienzo del arco",
+        "x1": "lugar donde empieza el arco"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "nightsound_c": "velocidad del sonido",
+        "nightsound_g": "aumento de la velocidad del sonido por metro de altura",
+        "nightsound_H": "altura de la capa de aire, 10 m",
+        "nightsound_alpham": "mayor ángulo que se queda en la capa",
+        "nightsound_R": "radio del arco",
+        "nightsound_D": "distancia a través del lago",
+        "nightsound_xS": "distancia a la que empieza la sombra",
+        "nightsound_z": "altura sobre el agua",
+        "nightsound_h": "altura de la boca y del oído, 1,6 m",
+        "nightsound_T0": "temperatura junto al agua, 288,15 K",
+        "nightsound_beta": "enfriamiento por metro de altura",
+        "nightsound_u": "enfriamiento hasta la altura de la cabeza como parte de la temperatura",
+        "nightsound_n": "número de rayos que llegan al oído",
+        "nightsound_x1": "distancia de la boca al agua",
+        "nightsound_x2": "distancia del agua a 10 m de altura",
+        "nightsound_L": "diferencia de nivel"
+      },
+      "cases": {
+        "nightsound": {
+          "shadow": {
+            "title": "La sombra empieza a 271,6 m",
+            "setting": "A 10 m de altura hace 1 K menos que junto al agua. Boca y oído están a 1,6 m.",
+            "reads": "La distancia a partir de la cual ya no llega ningún rayo.",
+            "why": "Compara la página con la fórmula de un informe de investigación de 1955. Allí cambia de manera uniforme la temperatura, aquí la velocidad; por eso los valores difieren en un 0,4 por mil."
+          },
+          "shear": {
+            "title": "Viento frente a calor: 4 m/s por kilómetro",
+            "setting": "Con la altura hace 7,5 °C menos por kilómetro, aquí 0,075 K en 10 m.",
+            "reads": "Cuánto más lento se vuelve el sonido en un kilómetro de altura.",
+            "why": "Compara con el viento que, según la fuente, curva el sonido lo mismo. La fuente da solo la cifra redonda 4; la página obtiene 4,4."
+          },
+          "even": {
+            "title": "Aire uniforme: dos caminos",
+            "setting": "El aire es igual de cálido en todas partes, sin viento, 800 m.",
+            "reads": "Cuántos rayos llegan al oído.",
+            "why": "Comprueba la búsqueda de los rayos: sin curvatura solo existen el camino directo y el que rebota en el agua."
+          },
+          "limit": {
+            "title": "Hasta 3,09° el sonido se queda abajo",
+            "setting": "A 10 m de altura hace 1 K más que junto al agua.",
+            "reads": "El mayor ángulo con el que un rayo se queda en los 10 m más bajos.",
+            "why": "Comprueba la ley de la refracción: en el punto de retorno el rayo va horizontal."
+          },
+          "climb": {
+            "title": "En la otra orilla la sombra mide 29,2 m de alto",
+            "setting": "A 10 m de altura hace 1 K menos que junto al agua. Usted está a 800 m.",
+            "reads": "A qué altura tendría que subir usted para encontrar el primer rayo.",
+            "why": "Comprueba el rayo que roza el agua en toda la anchura del lago.",
+            "step": "El rayo es primero un arco de círculo que toca el agua a 136 m, y a partir de 10 m de altura, su tangente. Ambos se calculan con Pitágoras."
+          },
+          "gain": {
+            "title": "De noche, 6,3 dB más fuerte",
+            "setting": "A 10 m de altura hace 1 K más que junto al agua. Usted está a 800 m.",
+            "reads": "Cuánto más fuerte llega la voz que en aire uniforme, en promedio sobre 10 m de altura.",
+            "why": "Comprueba qué aporta que el sonido ya no escape hacia arriba. Una medición en otras condiciones dio unos 10 dB.",
+            "step": "La parte sen α de la voz se queda en la capa y se reparte por la pared de un cilindro, 2πDH. En aire uniforme sobre el agua, todo se reparte por la semiesfera, 2πD². El cociente es D · sen α / H."
+          }
+        }
+      }
+    }
+  }
+}

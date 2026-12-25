@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "cochlea": {
+      "at": {
+        "ear": "Mélyen a fülben van a csiga, egy feltekeredett, folyadékkal teli járat. Végig húzódik benne egy szalag, az alaphártya, rajta egy sorban mintegy 3500 belső szőrsejt ül. Ezek jelzik az agynak, hol mozog a szalag.",
+        "unrolled": "Itt a szalag ki van tekerve. Állítson be egy hangot, és nézze meg, meddig fut a hulláma. Az oldal nem ad ki hangot, és nem vizsgálja a hallását."
+      },
+      "view_membrane": "A belső fül kitekert szalagja: felül a hangok hullámai, középen a szőrsejtek, alul a zongorabillentyűk a helyükön",
+      "view_coil": "Ugyanaz a szalag csigává tekerve, oktávonként egy vonással és a hangok helyével",
+      "view_trick": "Két görbe a frekvencia függvényében 100-tól 10 000 hertzig: egy hallási szűrő szélessége félhangokban és milliméterben",
+      "play": {
+        "title": "Meddig fut a hang?",
+        "hint": "Húzza a hangot magasról mélyre, vagy menjen lefelé oktávonként. Figyelje, mennyit mozdul minden alkalommal a domb.",
+        "lower": "Oktávval lejjebb",
+        "amplifier": "A fül erősítője (külső szőrsejtek)",
+        "amplifier_on": "működik",
+        "amplifier_off": "kiesett",
+        "tone": "Hang",
+        "second": "Második hang, ennyivel magasabb",
+        "semitones": "félhang",
+        "second_hint": "0-nál csak egy hang szól. 12 félhang egy oktáv.",
+        "keys": "88 zongorabillentyű",
+        "window": "ovális ablak (bejárat)",
+        "tip": "a csiga csúcsa",
+        "window_short": "ovális ablak",
+        "caption": "Színesen: mennyire leng ki a szalag az egyes helyeken ebben a modellben. Néhány ezer hertz alatt a valódi fül másként működik. A vonal az alakja ebben a pillanatban, erősen lelassítva; minden domb egyforma magasra van rajzolva. Szaggatva: a hang helye a mért térkép szerint. Az alatta lévő sáv: ennyi szalagot fog át egy hallási szűrő.",
+        "coil_caption": "Így fekszik a szalag a fülben. Minden vonás egy oktávval mélyebb, 20 000 Hz-től indulva az ablaknál. A pontok az Ön hangjai.",
+        "place": "Hely a térkép szerint, az ablaktól",
+        "key": "Legközelebbi zongorabillentyű",
+        "filter_hz": "A hallási szűrő szélessége",
+        "filter_mm": "Ez a szalagon",
+        "periods": "Rezgések a dombig",
+        "height": "Magasság az erősítős fülhöz képest",
+        "apart": "A két hely távolsága",
+        "cells": "Belső szőrsejtek közöttük",
+        "status": {
+          "one": "{{hz}} Hz a szalagot leginkább {{place}} mm-rel az ablak mögött mozgatja.",
+          "far": "Két hely, {{apart}} mm távolságra. Ez {{filters}} szűrőszélesség: minden hangnak saját szakasza van.",
+          "near": "Két hely, csak {{apart}} mm távolságra. Ez kevesebb egy szűrőszélességnél: a szakaszaik átfedik egymást.",
+          "beyond": "A második hang 20 000 Hz fölött lenne, ott véget ér a térkép. Csak az első szól.",
+          "off": "Erősítő nélkül az első hang dombja ebben a modellben csak {{height}} %-nyi magas, és közelebb van az ablakhoz."
+        }
+      },
+      "sweet": {
+        "answer": "A fül a hangmagasságból helyet csinál. A szalag az ablaknál keskeny és merev, a csúcs felé széles és lágy. Minden hullám addig fut, amíg a szalag illik a frekvenciájához; ott kileng, azon túl a hullám véget ér. Hogy mely szőrsejtek jeleznek, az mondja meg az agynak, milyen magas a hang.",
+        "piano": "A zongora billentyűi tehát sorban fekszenek a fülben, csak nem egyforma szélesen. A zongora legfelső oktávja 4,8 mm-t kap, a legalsó 1,1 mm-t. És a legmagasabb billentyű előtt, közvetlenül az ablaknál még 11 mm marad olyan hangoknak, amelyek egyetlen zongorán sincsenek.",
+        "semitones": "Egy hallási szűrő szélessége félhangokban",
+        "millimetres": "Ugyanez a szélesség a szalagon, milliméterben",
+        "caption": "Jobbra: a frekvencia. Felül félhangokban, alul a szalag millimétereiben mérve.",
+        "even": "Az egyszerre szóló, túl közeli hangok ugyanabba a hallási szűrőbe esnek. 100 Hz-nél egy szűrő körülbelül 6 félhang széles, 1000 Hz-nél valamivel több mint 2. Igazságtalan elosztásnak tűnik, de a szalagon majdnem ugyanakkora darab: 100 és 10 000 Hz között mindenütt körülbelül 0,8–1,05 mm, nagyjából 80–105 belső szőrsejt. Ezért osztozik egy nagyterc a zongora mélyén egyetlen szűrőn, feljebb viszont nem."
+      },
+      "model": {
+        "intro": "A szalag minden helyéhez egy frekvencia tartozik. Ezt a térképet Donald Greenwood állította fel embereken és sok állaton végzett mérésekből.",
+        "map": "Ez az emberi fül térképe. Egyenlő lépések a szalagon egyenlő frekvenciaarányok; csak a mély hangoknál szorítja össze a −0,88 az oktávokat.",
+        "octave": "Ahol a térkép egyenes, nagyjából 1000 Hz fölött, minden oktáv majdnem ugyanannyi helyet foglal: 4,5–5 mm-t.",
+        "filter": "Ilyen széles az a tartomány, amelyen belül a fül két egyidejű hangot nem választ szét tisztán. A képlet fiatalokkal végzett hallási kísérletekből származik, közepes hangerőn, 100 és 10 000 Hz között. Azon kívül az oldal egyszerűen tovább számol vele.",
+        "piece": "A térkép meredekségével osztva a hertzben mért szélességből egy darab szalag lesz.",
+        "amplifier": "Az élő fül besegít: a külső szőrsejtek együtt rezegnek, és leveszik a súrlódást a hullámról. Nélkülük a fül mintegy 50 decibellel érzéketlenebb, ez a kilengésben több mint háromszázszoros. Ez a modell csak a súrlódást csökkenti, és nagyjából tízszeresre jut.",
+        "finer": "Két egymás utáni hangot a fül sokkal finomabban különböztet meg, mint amilyen széles egy szűrő: 1000 és 2000 Hz között már körülbelül 3,6 Hz-től. 1000 Hz-nél ez a térképen valamivel több mint két szőrsejt. Az agy tehát az egész mintát hasonlítja össze. Az idegimpulzusok ütemét is használja, ezt az oldal nem mutatja.",
+        "links": "Mi vész el egy szűrőn belül, és miért súrlódik némely hang:"
+      },
+      "computed": {
+        "strips": "A modell keskeny csíkokra vágja a szalagot. Mindegyik önálló rezgő tömeggel, rugalmassággal és súrlódással, és csak a folyadék köti össze a többivel. Saját frekvenciája az, amelyet a térkép arra a helyre ad.",
+        "wave": "A szalag fölötti és alatti járat nyomáskülönbsége hullámegyenletnek tesz eleget. Az ablaknál adott, a csúcson nulla, mert ott a járatok találkoznak.",
+        "number": "Hogy milyen sűrű a hullám, az a csíktól függ. Jóval a helye előtt a hang túl mély a merev csíkoknak, és a hullám átfut. Az r = 1 helyen lassú, rövid és magas lesz. Azon túl elhal, nem fut tovább.",
+        "solved": "Az oldal 1400 lépést tesz a szalagra, és minden egyenletet egyszerre old meg, minden változtatáskor újra. Mivel a csíkok a térkép szerint vannak hangolva, a domb erősítővel legfeljebb 0,2 mm-rel van a térkép helye előtt.",
+        "chosen": "Két szám választott, nem mért: a κ úgy, hogy egy közepes hang nagyjából két rezgésnyit fusson, mint állatok fülében, és az erősítő nélküli Q (20 helyett 2,25) úgy, hogy a 4000 Hz-es domb 2,5 mm-rel közelebb kerüljön az ablakhoz. Ez fél oktáv; ekkora eltolódást találtak a halál után vagy nagyon hangos zaj után.",
+        "left_out": "Mély hangoknál, néhány ezer hertz alatt, ez a kép túl egyszerű: ott még nem értik, hogyan választja szét őket ilyen jól a fül. Kimaradt a középfül, az idegek, és az is, hogy az erősítő a halk hangokat sokkal jobban felerősíti, mint a hangosakat."
+      },
+      "symbols": {
+        "f0": "az x helyhez tartozó frekvencia",
+        "x": "távolság az ovális ablaktól",
+        "L": "a szalag hossza, 35 mm",
+        "dx": "egy oktáv helye",
+        "B": "a hallási szűrő szélessége",
+        "f": "a hang frekvenciája",
+        "b": "a szűrő szélessége a szalagon",
+        "p": "nyomáskülönbség, az ablaknál 1",
+        "k": "hullámszám: milyen sűrű a hullám",
+        "kappa": "a hullámszám léptéke, 1,5",
+        "r": "a hely frekvenciája osztva a hangéval",
+        "Q": "jósági tényező: nagy, ha kicsi a súrlódás",
+        "i": "képzetes egység"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cochlea": {
+          "implant": {
+            "title": "Hallásjavító implantátum 25 mm mélyen: 513 Hz",
+            "setting": "Egy 513 Hz-es hang.",
+            "reads": "Az implantátum 10 mm-rel a csúcs előtt ér véget, tehát 25 mm-rel az ablak mögött.",
+            "why": "A térképet a forrás saját számpéldáján ellenőrzi, amely egész hertzre kerekít."
+          },
+          "erb": {
+            "title": "A hallási szűrő 1000 Hz-nél: 133 Hz",
+            "setting": "Egy 1000 Hz-es hang.",
+            "reads": "A szűrőszélesség képlete egy kilohertznél.",
+            "why": "Azt a szélességet ellenőrzi, amellyel az oldal eldönti, osztozik-e két hang egy szűrőn."
+          },
+          "octave": {
+            "title": "Egy oktáv: 5 mm",
+            "setting": "4000 Hz és 12 félhanggal feljebb, 8000 Hz.",
+            "reads": "Ennyi szalag van a két hely között ott, ahol a térkép egyenes.",
+            "why": "Azt ellenőrzi, hogy egyenlő hanglépések egyenlő helyet kérnek. A szabályból hiányzik a térkép −0,88-a, ez az oktávot 2,6 %-kal rövidíti.",
+            "step": "A −0,88 nélkül a térkép frekvenciája L/2,1 milliméteren tízszeresére nő. A kétszerezéshez ennek log₁₀ 2 része kell."
+          },
+          "step": {
+            "title": "A legkisebb hallható lépés: alig több két sejtnél",
+            "setting": "1000 Hz és egy 3,6 Hz-cel magasabb második hang, vagyis 0,06 félhang.",
+            "reads": "3,6 Hz osztva a térkép meredekségével, szorozva milliméterenként 100 szőrsejttel.",
+            "why": "A térképet és a szőrsejteket együtt ellenőrzi, egy parányi távolságon.",
+            "step": "A térkép meredeksége 1000 Hz-nél 2,1 · ln 10 / 35 mm · (1000 + 165,4 · 0,88) Hz = 158 Hz milliméterenként. 3500 szőrsejt 35 mm-en milliméterenként 100."
+          },
+          "peak": {
+            "title": "A 2000 Hz dombja: a térkép helyén",
+            "setting": "Egy 2000 Hz-es hang, az erősítő működik.",
+            "reads": "A térkép, a helyre megoldva.",
+            "why": "A kiszámolt hullámot ellenőrzi, nem a térképet: a csíkok aszerint vannak hangolva. A forrás szerint a dombja kissé a hely előtt van, itt 0,14 mm-rel."
+          },
+          "periods": {
+            "title": "Valamivel több mint két rezgés a dombig",
+            "setting": "Egy 1000 Hz-es hang, az erősítő működik.",
+            "reads": "A hullámszám, összegezve az ablaktól a dombig.",
+            "why": "Az összes egyenlet megoldását egy második úton ellenőrzi, amelyhez nem kell egyenletrendszer.",
+            "step": "A forrás szerint a hullámhossz minden helyen az ottani szalagot követi. A kilengés k 3/2-edik hatványaként nő; mivel k komplex, ez is ad egy kevés fázist."
+          }
+        }
+      },
+      "symbols": {
+        "cochlea_x": "távolság az ovális ablaktól",
+        "cochlea_L": "a szalag hossza, 35 mm",
+        "cochlea_f0": "az x helyhez tartozó frekvencia",
+        "cochlea_B": "a hallási szűrő szélessége",
+        "cochlea_F": "a hang frekvenciája kilohertzben",
+        "cochlea_dx": "egy oktáv helye",
+        "cochlea_n": "belső szőrsejtek a két hely között",
+        "cochlea_N": "belső szőrsejtek az egész szalagon",
+        "cochlea_df": "a legkisebb hallható különbség",
+        "cochlea_f": "a hang frekvenciája",
+        "cochlea_m": "rezgések a dombig",
+        "cochlea_k": "hullámszám",
+        "cochlea_xm": "a domb helye",
+        "cochlea_phi": "a növekvő kilengés által hozzáadott fázis"
+      }
+    }
+  }
+}

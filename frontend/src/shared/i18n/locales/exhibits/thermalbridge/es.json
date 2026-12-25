@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "thermalbridge": {
+      "at": {
+        "wall": "La pared de una casa, cortada: bloques de hormigón por dentro, ladrillos por fuera y lana de vidrio en medio. Dentro hay 20 °C, fuera −5 °C.",
+        "gap": "Una franja atraviesa toda la pared: el forjado de hormigón, de 20 cm de grosor. Allí falta la lana. Un sitio así se llama puente térmico. Ponga más lana o cierre el hueco. ¿Qué guarda más calor en la casa?",
+        "computed": "La pared está calculada, con la altura de un piso y una franja. No se incluyen ventanas, esquinas ni el aire que pasa por las rendijas."
+      },
+      "view_wall": "Corte de la pared con las temperaturas en colores: a la izquierda la habitación, a la derecha el aire de fuera, en medio la franja",
+      "view_help": "Tres barras: el calor que pierde la pared tal como está, con 10 cm más de lana y con el hueco cerrado",
+      "view_face": "La temperatura de la cara interior de la pared según la altura, con dos límites para la humedad",
+      "view_loss": "El calor perdido según el grosor de la lana, con y sin forjado de hormigón",
+      "scene": {
+        "room": "Habitación",
+        "outside": "Fuera",
+        "strip": {
+          "wood": "Madera",
+          "concrete": "Hormigón",
+          "steel": "Acero"
+        }
+      },
+      "help": {
+        "now": "La pared tal como está",
+        "thicker": "Con 10 cm más de lana",
+        "closed": "Hueco cerrado",
+        "caption": "Calor que pierde un metro de pared en la altura de un piso, en vatios."
+      },
+      "face": {
+        "mould": "80 % de humedad:",
+        "dew": "Se condensa agua:",
+        "axis": "Altura sobre el centro de la franja, m",
+        "caption": "La temperatura de la pared por dentro. Por debajo de la línea discontinua superior, el aire de la habitación tiene junto a la pared más del 80 % de humedad; por debajo de la inferior se condensa agua. En gris: la franja."
+      },
+      "loss": {
+        "gap": "con forjado de hormigón",
+        "closed": "sin hueco",
+        "watts": "Vatios",
+        "axis": "Grosor de la lana, cm",
+        "caption": "Pérdida de un metro de pared con −5 °C fuera. Los dos puntos están a la misma altura: 40 cm de lana con el forjado de hormigón, 10 cm sin hueco."
+      },
+      "play": {
+        "title": "¿Lana o hueco?",
+        "hint": "Añada lana o cierre el hueco. Observe las tres barras y el lugar frío por dentro.",
+        "bridge": "¿Qué atraviesa la lana?",
+        "bridges": {
+          "none": "Nada",
+          "wood": "Madera",
+          "concrete": "Hormigón",
+          "steel": "Acero"
+        },
+        "more": "+{{cm}} cm de lana",
+        "close": "Cerrar el hueco",
+        "caption": "El rojo es caliente, el azul es frío; entre dos líneas blancas hay 5 °C. A la izquierda figura la temperatura más fría de la pared. Una barra naranja en la pared significa más del 80 % de humedad; una azul, que se condensa agua.",
+        "wool": "Grosor de la lana",
+        "width": "Grosor de la franja",
+        "width_hint": "Un forjado de hormigón tiene unos 20 cm; una placa de acero, 1 cm; un poste de madera, 6 cm.",
+        "outside": "Aire de fuera",
+        "inside": "Aire de la habitación",
+        "humidity": "Humedad de la habitación",
+        "humidity_hint": "Humedad relativa en el centro de la habitación.",
+        "heat_tile": "Pérdida por metro de pared",
+        "strips_tile": "La suma sencilla",
+        "face_share_tile": "Superficie de la franja",
+        "heat_share_tile": "Pérdida añadida por ella",
+        "u_tile": "Valor U de toda la pared",
+        "psi_tile": "Suplemento ψ",
+        "plain_face_tile": "Pared lejos del hueco",
+        "damp_tile": "Humedad en el punto más frío",
+        "status": {
+          "none": "La lana no tiene huecos. 10 cm más ahorran {{wool}} W.",
+          "better": "Aquí la franja retiene el calor mejor que la pared de al lado: sin ella se perderían {{more}} W más. 10 cm más de lana ahorran {{wool}} W.",
+          "closing": "Cerrar el hueco ahorra {{closing}} W; 10 cm más de lana ahorran {{wool}} W.",
+          "wool": "10 cm más de lana ahorran {{wool}} W; cerrar el hueco ahorra {{closing}} W.",
+          "wet": "El punto más frío por dentro está a {{t}} °C: allí se condensa agua del aire de la habitación.",
+          "damp": "El punto más frío por dentro está a {{t}} °C: allí el aire de la habitación tiene un 80 % de humedad o más.",
+          "dry": "El punto más frío por dentro está a {{t}} °C: allí el aire de la habitación tiene menos del 80 % de humedad."
+        }
+      },
+      "model": {
+        "layers": "Cada capa retiene el calor, tanto más cuanto más gruesa es y peor conduce. Eso se llama su resistencia térmica. Si las capas están una tras otra, las resistencias se suman. También el aire junto a las dos superficies tiene la suya.",
+        "sum": "La pérdida P de una pared sin hueco. U es el valor U, el inverso de todas las resistencias juntas.",
+        "first": "Con 10 cm de lana la resistencia total es de 2,89 m²·K/W, de ella 2,5 en la lana. Un metro de esta pared pierde 21,6 W en un piso de 2,5 m. Sin lana serían 160,9 W. Así, los primeros 10 cm ahorran 139 W, los siguientes 10,0 W y los de después 3,7 W.",
+        "gap": "Si el forjado de hormigón atraviesa la lana, la pérdida sube de 21,6 a 44,9 W. La franja ocupa el 8 % de la superficie, y a ella se debe el 52 % de la pérdida. Cerrar el hueco ahorra 23,2 W; 10 cm más de lana ahorran 12,9 W. Esto no vale para cualquier pared: si solo tiene 5 cm de lana o menos, 10 cm más de lana ayudan más que cerrar el hueco.",
+        "psi": "Los técnicos expresan el hueco como un suplemento: ψ (psi) es la pérdida añadida por cada metro de longitud del hueco y cada grado de diferencia. El forjado de hormigón tiene aquí un ψ de 0,93 W/(m·K).",
+        "sideways": "Si se calculan la franja y la pared por separado y se suman, salen 37,1 W, demasiado poco. Y es que el calor también fluye de lado: de la pared vecina hacia la franja. Se ve en las líneas de la imagen, que se curvan a su alrededor.",
+        "steel": "Donde más se nota es en el acero. Una placa de 1 cm ocupa el 0,4 % de la superficie. Según la suma sencilla cuesta 1,3 W; en el modelo, 16,0 W: el 43 % de toda la pérdida. Saca el calor de las piedras de ambos lados. Un poste de madera de 6 cm cuesta en cambio solo 0,5 W.",
+        "cold": "Donde se escapa mucho calor, la pared está fría por dentro: 11,4 °C delante del forjado de hormigón, 18,9 °C lejos de él. El aire frío admite menos vapor de agua. Por eso, en el lugar frío, el mismo aire de la habitación tiene una humedad relativa mayor.",
+        "damp": "La humedad junto a la pared. El vapor del aire sigue siendo el mismo; solo la cantidad máxima que admite depende de la temperatura.",
+        "mould": "El aire de una habitación a 20 °C y con un 50 % de humedad llega al 80 % en una superficie a 12,6 °C; a 9,3 °C se condensa agua. La guía sobre el moho del ministerio austriaco dice: con un 80 % en la superficie pueden crecer muchas clases de moho si eso dura cierto tiempo. Esta página no dice si en una pared real crece moho.",
+        "thermal": "Las imágenes térmicas muestran esos lugares por fuera y por dentro. Qué ve una cámara térmica y qué no:",
+        "thermos": "Cómo se cierran en un termo los tres caminos del calor:",
+        "igloo": "Cómo aísla incluso la nieve:"
+      },
+      "computed": {
+        "grid": "La pared se divide en pequeños rectángulos, más finos junto a la franja y en los límites de las capas. En cada uno se busca la temperatura que se establece cuando hace el mismo frío durante mucho tiempo.",
+        "balance": "Entonces entra en cada rectángulo tanto calor como sale. La suma recorre los cuatro vecinos n. En las dos superficies, el aire ocupa el lugar del vecino.",
+        "solved": "Son varios cientos de ecuaciones, una por rectángulo. El ordenador las resuelve de una sola pasada por sustitución, no por aproximación. Como la pared es igual por encima y por debajo de la franja, basta con la mitad.",
+        "held": "El mismo método se ha comprobado con el segundo caso de prueba de la norma ISO 10211, un pequeño perfil de aluminio dentro de un aislante: acierta las nueve temperaturas con 0,1 °C de margen y el flujo de calor de 9,5 W por metro con 0,1 W.",
+        "left_out": "Suponemos una franja en cada piso de 2,5 m y un hormigón con 2,5 W/(m·K). Aquí la franja termina en las superficies de la pared. En realidad, un forjado sigue por dentro, y por fuera a menudo como balcón. También se omiten esquinas, ventanas, corrientes de aire, sol y agua en la pared. Quien corta de verdad un forjado tiene que seguir sosteniéndolo; queda un resto del hueco."
+      },
+      "sweet": {
+        "trick": "Porque la lana solo ayuda donde está. Poner más reduce la pérdida a través de la lana. Pero esa ya es pequeña, y el hueco sigue ahí.",
+        "slab": "Es cierto que el forjado también se alarga cuando la pared engorda. Pero 10 cm de hormigón retienen el calor solo tan bien como 1,6 mm de lana de vidrio.",
+        "same": "Por eso esta pared pierde 21,6 W con el forjado de hormigón y 40 cm de lana, lo mismo que con 10 cm de lana y sin hueco.",
+        "thin": "Al revés: donde apenas hay lana, lo primero que ayuda es la lana. Y cuanto mejor aislada está una casa, mayor es la parte de sus huecos."
+      },
+      "symbols": {
+        "P": "calor que pierde la pared",
+        "U": "valor U de la pared sin hueco",
+        "A": "superficie de la pared, 2,5 m² por metro de longitud",
+        "Ti": "temperatura de la habitación",
+        "Te": "temperatura de fuera",
+        "R": "resistencia del aire junto a la pared por dentro (0,13) y por fuera (0,04)",
+        "d": "grosor de la capa k",
+        "psi": "suplemento del hueco",
+        "Pgap": "pérdida de la pared con el hueco, por metro de longitud",
+        "phis": "humedad relativa junto a la pared",
+        "phi": "humedad relativa de la habitación",
+        "es": "presión de vapor con la que el aire está saturado",
+        "Ts": "temperatura de la pared por dentro",
+        "Tn": "temperatura del rectángulo y de su vecino n",
+        "G": "lo bien que llega el calor al vecino n, por metro de profundidad",
+        "b": "anchura del lado común",
+        "h": "tamaño del rectángulo y del vecino, medido de uno a otro",
+        "lambdan": "conductividad en el rectángulo y en el vecino",
+        "lambda": "conductividad de la capa k: bloque de hormigón 1,13, lana de vidrio 0,04, ladrillo 0,77"
+      }
+    },
+    "checks": {
+      "cases": {
+        "thermalbridge": {
+          "cavity": {
+            "title": "El valor U de una pared con 5 cm de lana",
+            "setting": "5 cm de lana de vidrio, sin hueco.",
+            "reads": "Wikipedia, «Thermal transmittance»: ladrillos, 5 cm de lana de vidrio y bloques de hormigón suman 1,64 m²·K/W, es decir, 0,61 W/(m²·K).",
+            "why": "Comprueba las capas y las dos superficies. Esta pared es la de la página."
+          },
+          "mould": {
+            "title": "Dónde llega el aire al 80 % de humedad",
+            "setting": "Habitación a 22 °C con un 50 % de humedad.",
+            "reads": "Guía sobre el moho del ministerio austriaco: en una superficie a 14,5 °C, este aire tiene un 80 %.",
+            "why": "Comprueba la fórmula de la humedad junto a la pared. Es la línea discontinua superior en la imagen de las temperaturas."
+          },
+          "dew": {
+            "title": "Dónde se condensa agua",
+            "setting": "Habitación a 22 °C con un 50 % de humedad.",
+            "reads": "La misma guía: el punto de rocío está a unos 11 °C.",
+            "why": "Comprueba la misma fórmula con el 100 %. Es la línea discontinua inferior."
+          },
+          "face": {
+            "title": "La temperatura de la pared por dentro",
+            "setting": "5 cm de lana de vidrio, sin hueco, 20 °C y −5 °C.",
+            "reads": "La guía: Θsi = Θi − U·Rsi·(Θi − Θe). Wikipedia: 1,64 m²·K/W, de ellos 0,13 en la superficie interior.",
+            "why": "Comprueba la temperatura que la cuadrícula halla en la superficie.",
+            "step": "De los 25 grados, 0,13 partes de 1,64 caen en la superficie; son 1,98 grados. 20 − 1,98 da 18,0 °C."
+          },
+          "plain": {
+            "title": "La cuadrícula sin hueco",
+            "setting": "10 cm de lana de vidrio, sin hueco, 20 °C y −5 °C.",
+            "reads": "Wikipedia: Φ = A·U·(T₁ − T₂), y las resistencias de las capas.",
+            "why": "Sin hueco, la cuadrícula debe dar lo mismo que la suma sencilla.",
+            "step": "Las resistencias suman 2,89 m²·K/W. 2,5 m² por 25 grados, dividido entre 2,89, son 21,6 W."
+          },
+          "strips": {
+            "title": "Una placa de acero con la suma sencilla",
+            "setting": "10 cm de lana de vidrio, placa de acero de 1 cm, 20 °C y −5 °C.",
+            "reads": "Wikipedia, «R-value»: primero el valor U de cada parte, luego la media según la superficie.",
+            "why": "Comprueba la suma sencilla con la que la página compara su cuadrícula. La pérdida en el modelo es mayor, 37,7 W.",
+            "step": "Por el acero: 0,13 + 0,006 + 0,04 = 0,176 m²·K/W; 0,01 m² entre 0,176, por 25 grados, son 1,42 W. Por el resto: 2,49 m² entre 2,89, por 25 grados, son 21,55 W. En total, 23,0 W."
+          }
+        }
+      },
+      "symbols": {
+        "thermalbridge_Ti": "temperatura de la habitación",
+        "thermalbridge_Te": "temperatura de fuera",
+        "thermalbridge_Ri": "resistencia del aire junto a la pared por dentro, 0,13",
+        "thermalbridge_Re": "resistencia del aire junto a la pared por fuera, 0,04",
+        "thermalbridge_RW": "resistencia de las tres capas",
+        "thermalbridge_phi": "humedad relativa de la habitación",
+        "thermalbridge_es": "presión de vapor con la que el aire está saturado",
+        "thermalbridge_U": "valor U de la pared",
+        "thermalbridge_T80": "temperatura a la que el aire tiene un 80 % de humedad",
+        "thermalbridge_Td": "punto de rocío",
+        "thermalbridge_Ts": "temperatura de la pared por dentro",
+        "thermalbridge_P": "calor que pierde un metro de pared",
+        "thermalbridge_A": "superficie de la pared, 2,5",
+        "thermalbridge_UA1": "valor U y superficie de la franja",
+        "thermalbridge_UA2": "valor U y superficie del resto de la pared"
+      }
+    }
+  }
+}

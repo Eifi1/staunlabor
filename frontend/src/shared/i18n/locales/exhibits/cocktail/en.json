@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "cocktail": {
+      "at": {
+        "party": "Many people are talking, and still you can follow one of them. Plug one ear, and it gets harder. So the second ear does more than hear the same thing once again.",
+        "you": "Here a voice and a crowd stand round a listener. The voice is a single pure tone, the crowd an even noise. You choose where both stand, how loud the tone is, and whether one ear listens or both."
+      },
+      "view_party": "A listener from above with a voice and a noisy crowd around; beside it what one ear hears and what is left when both ears are compared",
+      "view_around": "The gain through the second ear for every direction of the noise",
+      "view_pitch": "The gain through the second ear for every pitch, with Hirsh’s measurements",
+      "scene": {
+        "voice": "voice",
+        "noise": "crowd",
+        "one": "What one ear hears",
+        "both": "Both ears compared",
+        "plugged": "The left ear is plugged",
+        "tone": "the tone sounds in the middle"
+      },
+      "chart": {
+        "gain": "gain through the second ear, dB",
+        "needs": "dashed: what the tone needs",
+        "measured": "circles: measured, tone flipped in one ear",
+        "around": "direction of the noise (0° = ahead)",
+        "pitch": "pitch of the tone, Hz",
+        "around_caption": "Where the noise stands in the voice’s direction, or in its mirror place, front and back swapped, the gain is naught. Where the curve lies above the dashed line, both ears hear the tone.",
+        "pitch_caption": "The curve is the model’s most without echo. The circles are the means of Hirsh’s three listeners in headphones. The filled dot is your setting."
+      },
+      "play": {
+        "title": "Follow the voice",
+        "hint": "Let the noise walk round the listener. Where does the tone come out of the noise, and where does it vanish? Then plug the left ear.",
+        "caption": "On the right the noise is drawn as strong as it still disturbs, by the model’s gain. The swings themselves are an example.",
+        "ears": "Who listens",
+        "ears_one": "One ear",
+        "ears_both": "Both ears",
+        "kind": "Where",
+        "kind_room": "In the room",
+        "kind_flipped": "In headphones, tone flipped",
+        "noise": "Direction of the crowd",
+        "noise_hint": "0° is ahead, 90° right, 180° behind. Moving it stops the walk.",
+        "voice": "Direction of the voice",
+        "voice_hint": "Turning towards the voice puts it at 0°.",
+        "level": "Loudness of the tone",
+        "level_hint": "0 dB: one ear alone just hears the tone in this noise. Below that, one ear loses it.",
+        "pitch": "Pitch of the tone",
+        "pitch_hint": "The higher the tone, the less the ears can line up its swings.",
+        "alike": "Noise alike in both ears",
+        "alike_hint": "100 % without echo. In a room with echo each ear gets a noise of its own.",
+        "gain_tile": "Gain through the second ear",
+        "weaker_tile": "As if the noise were weaker by",
+        "most_tile": "Most at this pitch",
+        "apart_tile": "Voice and noise shifted by",
+        "voice_tile": "Voice: delay between the ears",
+        "noise_tile": "Noise: delay between the ears",
+        "phones_note": "only in the room",
+        "sound_hint": "Only with headphones, and start quietly. Noise with two short tones, again and again, with your setting. Whether you hear the tone depends on you and the headphones too.",
+        "status": {
+          "loud": "The tone is loud enough: one ear alone hears it, {{l}} dB above its limit.",
+          "one_lost": "One ear alone loses the tone: it is {{l}} dB too weak for that.",
+          "both_heard": "Both ears together hear the tone, {{s}} dB above their limit. One ear alone would lose it.",
+          "both_lost": "The second ear brings {{g}} dB, but {{s}} dB are still missing. The tone stays hidden.",
+          "no_gain": "The second ear brings nothing here. The tone stays hidden, {{s}} dB are missing."
+        }
+      },
+      "sweet": {
+        "two": "The noise reaches the two ears with one delay, the voice with another. If the brain shifts the sound of one ear until the noise of both matches, it can take one from the other. The noise drops out. The voice does not match after the shift, so something of it stays.",
+        "minus": "Both ears after the shift: the noise n is the same in both, the voice s comes a little later in one. Taken from each other, n is gone.",
+        "where": "That works only if voice and noise have different delays. If both stand ahead, the voice drops out too. The same holds if the noise stands exactly behind: both delays are naught then as well. With the voice ahead and the noise 60° to the side, a tone of 500 Hz may be 9.6 dB weaker in this model than for one ear. That is as if the noise had only a ninth of its power.",
+        "voice": "So one follows a voice among many by using that it comes from elsewhere. That is not all. The head keeps some of the noise from one ear, and the voice’s own pitch, the sense of the words and attention help too. The page computes only the comparison."
+      },
+      "model": {
+        "intro": "The theory is called equalisation and cancellation; Nathaniel Durlach proposed it in 1963. It says what comes out, not where in the brain it happens. That is not known.",
+        "phase": "What counts is how far the swings of voice and noise are shifted against each other between the ears. Half a swing, 180°, is best. Whole swings do not count.",
+        "gain": "How many decibels weaker the tone may be with two ears than with one. On top stands what is left of the voice, below what is left of the noise. A negative result counts as naught: a second ear never does harm here.",
+        "why_k": "If the ears could be lined up exactly, k would be 1 and a noise without echo would drop out entirely. But they are not that exact.",
+        "errors": "The theory gives each ear two random errors: 0.25 of the loudness and 105 millionths of a second. For high tones that is a large part of a swing, so k grows steeply and the gain is lost.",
+        "measured": "Ira Hirsh measured the effect in 1948 with three listeners in headphones. The noise was the same in both ears, the tone flipped in one. That gained 13.6 dB at 200 Hz, 10.8 dB at 500 Hz and 7.6 dB at 1000 Hz. The model gives 14.1, 10.7 and 6.1 dB. At 100 Hz it is far off: 14.9 dB instead of 5.5. For high tones about 2.5 dB were still measured, where the model has nearly nothing.",
+        "speech": "Speech is made of many pitches, and the high ones gain little. For speech the comparison of the ears brings up to about 4 dB. In a study with 45 listeners two disturbing voices, moved from ahead to 30° on either side, could be 5.6 dB louder on average; that includes everything that helps.",
+        "to_locate": "How the two ears find a direction from the same delays:",
+        "to_masking": "Why a loud sound hides a soft one at all:",
+        "to_silence": "Taking sound from sound also works in the air:"
+      },
+      "computed": {
+        "steps": "The delays are those of a steady tone round a rigid ball the size of a head, with an ear on each side. From them follow the shift and, by the formulas above, the gain. Nothing is stepped in time.",
+        "level": "The loudness counts from the tone one ear just hears. For the sound that is 15.8 dB above the noise’s level in one hertz, as in Hirsh’s measurement at 500 Hz. The page uses this value at every pitch.",
+        "drawn": "In the drawing the tone at 0 dB is as strong as the noise close to its pitch. That is a rough rule for what an ear can still tell apart.",
+        "left_out": "Left out are the head’s shadow and loudness differences between the ears, real speech, attention, and how much people differ. An echo here only makes the noise less alike in both ears. It does not smear the voice."
+      },
+      "symbols": {
+        "L": "sound at one ear, shifted to match",
+        "R": "sound at the other ear",
+        "n": "swing of the noise",
+        "s": "swing of the voice",
+        "t": "time",
+        "delta": "what is left of the voice’s delay after the shift",
+        "phase": "shift between voice and noise",
+        "f": "pitch of the tone",
+        "ts": "delay of the voice between the ears",
+        "tn": "delay of the noise between the ears",
+        "G": "gain through the second ear",
+        "k": "how inexactly the ears are lined up; 1 is exact",
+        "rho": "how alike the noise is in both ears, 0 to 1",
+        "sa": "random error in loudness, 0.25",
+        "st": "random error in time, 105 µs"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cocktail_G": "gain through the second ear",
+        "cocktail_k": "how inexactly the ears are lined up",
+        "cocktail_f": "pitch of the tone",
+        "cocktail_phase": "shift between voice and noise",
+        "cocktail_rho": "how alike the noise is in both ears, 0 to 1",
+        "cocktail_P": "power left over, the bar meaning the average over all errors",
+        "cocktail_alpha": "shift between the two swings",
+        "cocktail_delta": "random error in time between the ears: 105 µs in each"
+      },
+      "cases": {
+        "cocktail": {
+          "low": {
+            "title": "Flipped tone at 200 Hz: 13.6 dB",
+            "setting": "Headphones, the noise the same in both ears, the tone flipped in one, 200 Hz.",
+            "reads": "The gain through the second ear; compared with Hirsh’s listeners, 74.0 less 60.4 dB.",
+            "why": "Checks the theory against people. The three listeners’ own gains lay between 11.8 and 14.8 dB, so 10 % is allowed."
+          },
+          "middle": {
+            "title": "Flipped tone at 500 Hz: 10.8 dB",
+            "setting": "As before, with 500 Hz.",
+            "reads": "The gain; compared with Hirsh’s listeners, 74.9 less 64.1 dB.",
+            "why": "Checks the page’s own pitch. The listeners lay between 10.2 and 11.2 dB; again 10 % is allowed."
+          },
+          "higher": {
+            "title": "Flipped tone at 1000 Hz: 7.6 dB",
+            "setting": "As before, with 1000 Hz.",
+            "reads": "The gain; compared with Hirsh’s listeners, 74.2 less 66.6 dB.",
+            "why": "Checks how fast the gain falls. The model gives 6.1 dB, a fifth too little; the listeners lay between 6.0 and 9.0 dB. So 20 % is allowed."
+          },
+          "behind": {
+            "title": "Voice ahead, noise behind: no gain",
+            "setting": "Voice at 0°, noise at 180°, 500 Hz, no echo.",
+            "reads": "The gain when both have the same delay.",
+            "why": "Checks that not the direction counts but the delay: two opposite places can hide each other."
+          },
+          "echo": {
+            "title": "Nothing in common in the noise: 2.7 dB",
+            "setting": "Headphones, tone flipped, 500 Hz, each ear a noise of its own.",
+            "reads": "The gain when no noise can be taken away.",
+            "why": "Checks the other end of the slider for the echo, against the formula and the constants from two sources."
+          },
+          "errors": {
+            "title": "The errors averaged: 9.6 dB",
+            "setting": "The page’s start: voice ahead, noise at 60°, 500 Hz.",
+            "reads": "The power of voice and noise left over, averaged over 4000 steps of the random error.",
+            "why": "Checks that k really is what two inexact ears make of it.",
+            "step": "Two swings of size 1, shifted by α, leave 2 − 2 cos α when taken from each other. If each size is off by 0.25 at random, 2 becomes 2 · (1 + 0.25²). If each time is off by 105 µs, the cosine is averaged over the error δ. Voice over noise gives the gain."
+          }
+        }
+      }
+    }
+  }
+}

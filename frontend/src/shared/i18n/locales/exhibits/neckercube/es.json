@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "neckercube": {
+      "at": {
+        "lines": "Un cubo de doce líneas iguales. Delante está el cuadrado de abajo a la izquierda y el cubo queda por debajo de usted. O delante está el de arriba a la derecha, y entonces lo ve desde abajo. A casi todos los que miran un rato la imagen les salta de uno a otro, aunque en el dibujo no cambia nada.",
+        "do": "Mire durante un minuto y pulse cada vez que el cubo se invierta. Debajo, un modelo mira el mismo dibujo. En él puede cambiar lo que en la cabeza queda oculto.",
+        "private": "Lo que pulse se queda en esta página: no se guarda ni se envía nada. La frecuencia de las inversiones varía mucho de una persona a otra, y esta página no saca de ella ninguna conclusión sobre usted."
+      },
+      "view_cube": "Un cubo de doce líneas iguales, sin indicio de qué cuadrado está delante",
+      "view_model": "Qué cubo ve ahora el modelo, y el último medio minuto de sus dos lecturas",
+      "view_waits": "Con qué frecuencia esperó el modelo cuánto tiempo hasta la siguiente inversión",
+      "view_yours": "Con qué frecuencia esperó usted cuánto tiempo hasta la siguiente inversión",
+      "view_causes": "Diez minutos del modelo en franjas: solo cansancio, solo empujones, ambos",
+      "model_view": {
+        "above": "desde arriba",
+        "below": "desde abajo",
+        "active": "actividad de las dos lecturas",
+        "tired": "su cansancio",
+        "ago": "hace {{s}} s",
+        "now": "ahora"
+      },
+      "waits": {
+        "count": "número, {{n}} esperas en total",
+        "axis": "segundos hasta la siguiente inversión"
+      },
+      "causes": {
+        "fatigue": "solo cansancio",
+        "jolts": "solo empujones al azar",
+        "both": "ambos",
+        "flips": "inversiones: {{n}}",
+        "axis": "diez minutos",
+        "caption": "Tres rondas del modelo con los valores iniciales de la página y los mismos números al azar. El color muestra qué cubo ve. En las dos primeras filas está apagada una de las dos causas."
+      },
+      "run": {
+        "title": "Mirar un minuto",
+        "hint": "En cada inversión pulse la tecla grande, la barra espaciadora o Intro. Las esperas se cuentan desde la primera pulsación.",
+        "start": "Empezar",
+        "stop": "Parar",
+        "pad": "¡Invertido!",
+        "task": "Tarea",
+        "task_look": "solo mirar",
+        "task_hold": "retener uno",
+        "task_hurry": "invertir rápido",
+        "left": "quedan {{s}} s",
+        "caption": "El dibujo es el mismo durante todo el minuto. Lo que se invierte, se invierte en su cabeza.",
+        "waits_caption": "Barras: sus esperas de una pulsación a otra. Línea: la distribución gamma con la misma media y dispersión. Tan pocas esperas fijan su forma solo a grandes rasgos.",
+        "status": {
+          "idle": "Todo listo. Elija una tarea y pulse «Empezar».",
+          "on_look": "Mire con calma, sin forzar nada, y pulse en cada inversión.",
+          "on_hold": "Intente retener uno de los cubos y pulse cuando se invierta a pesar de todo.",
+          "on_hurry": "Intente invertir el cubo tantas veces como pueda y pulse cada vez.",
+          "none": "Ninguna pulsación en este minuto. A algunas personas el cubo se les invierte pocas veces. ¿Ayuda imaginar delante primero un cuadrado y luego el otro?",
+          "few": "Inversiones en este minuto: {{n}}. Doce personas con la misma tarea pulsaron de media {{people}} veces. Para la distribución de las esperas hacen falta al menos {{needed}} pulsaciones.",
+          "found": "{{n}} inversiones, una cada {{mean}} s de media. Doce personas con la misma tarea pulsaron de media {{people}} veces en un minuto."
+        }
+      },
+      "play": {
+        "title": "Un modelo mira también",
+        "hint": "Dos lecturas se frenan mutuamente. La que se ve se cansa y unos empujones al azar sacuden a las dos. Ponga lo uno o lo otro a cero.",
+        "again": "Nuevo azar",
+        "caption": "Arriba: el cubo que ve ahora el modelo. Debajo, la actividad y el cansancio de cada lectura en el último medio minuto. La franja muestra cuál valía.",
+        "waits_caption": "Barras: las esperas del modelo en diez minutos, sin el primero. Línea: la distribución gamma con la misma media y dispersión. Sin dispersión alguna no hay línea.",
+        "fatigue": "Cansancio φ",
+        "fatigue_hint": "Cuánto debilita el cansancio a una lectura.",
+        "noise": "Empujones al azar σ",
+        "noise_hint": "Con qué fuerza sacude el azar a las dos lecturas.",
+        "grip": "Freno mutuo β",
+        "grip_hint": "Cuanto más fuerte, más le cuesta surgir a la otra lectura.",
+        "recover_s": "Tiempo para cansarse τₐ",
+        "recover_s_hint": "Con qué lentitud se cansa y se recupera una lectura.",
+        "mean_tile": "espera media",
+        "scatter_tile": "dispersión",
+        "shape_tile": "forma α",
+        "shape_note": "1: puro azar, muy grande: un reloj",
+        "likely_tile": "espera más frecuente según la línea",
+        "often_tile": "inversiones por minuto",
+        "own_tile": "espera sin empujones",
+        "own_never": "sin empujones no se invierte",
+        "status": {
+          "still": "En los nueve minutos contados el modelo no se invierte nunca: se queda con un cubo.",
+          "seldom": "El modelo se invierte tan pocas veces que nada puede decirse de sus esperas.",
+          "clock": "El modelo se invierte como un reloj, cada {{mean}} s: el cansancio basta para derribar cada lectura y ningún azar lo perturba.",
+          "needs": "El modelo se invierte de media cada {{mean}} s, de forma irregular, con la forma {{shape}}. Sin los empujones al azar se quedaría con un cubo.",
+          "both": "El modelo se invierte de media cada {{mean}} s, con la forma {{shape}}. También se invertiría sin empujones, pero con regularidad, cada {{own}} s."
+        }
+      },
+      "model": {
+        "intro": "Un dibujo es plano. No dice a qué profundidad está cada esquina. Por eso encaja en las mismas doce líneas un segundo cubo, con delante y detrás intercambiados y visto desde el otro lado.",
+        "picture": "Un punto del cubo a la profundidad Z aparece en la imagen desplazado c·Z a la derecha y d·Z hacia arriba. El segundo cubo da en el mismo lugar con la profundidad 1 − Z y el desplazamiento contrario.",
+        "rivals": "Cuál vale lo decide el cerebro. El modelo de la página, simplificado por Pastukhov y otros en 2013 a partir de Laing y Chow, da a cada lectura una actividad y un cansancio.",
+        "active": "La actividad de una lectura sigue a lo que le llega: el propio dibujo, menos la presión de la otra lectura y el propio cansancio, más un empujón al azar. Para la segunda vale lo mismo con los números 1 y 2 intercambiados.",
+        "soft": "La función F lo convierte en un número entre 0 y 1: muy por debajo de cero casi nada, muy por encima casi 1, y entre ambos un paso suave.",
+        "tired": "El cansancio va despacio tras la actividad: crece mientras la lectura vale y se disipa mientras está frenada.",
+        "numbers": "Los valores iniciales φ = 0,25, β = 1,75, I₀ = 0,5 y σ = 0,15 proceden de ese trabajo; el tiempo para cansarse, 3 s, está elegido aquí. Con ellos el modelo se invierte de media cada 4,8 s, las esperas se dispersan 2,5 s y su forma es 3,7. Con otros números al azar la forma quedó entre 2,8 y 4,4 en ocho rondas.",
+        "waits": "No se puede predecir cuánto tardará la siguiente inversión, pero sí cómo se reparten muchas esperas. A menudo se describen con una distribución gamma.",
+        "gamma": "Así de densas están las esperas alrededor de la duración t. La forma α decide el aspecto: con 1 las esperas cortas son las más frecuentes, con valores grandes todas se agolpan en torno a la media.",
+        "shape": "La forma y la escala se siguen de la media y la dispersión de las esperas. Así lee la página sus esperas y las del modelo.",
+        "measured": "En el laboratorio 20 personas vieron cada cubo 3,96 s de media; en otro estudio, cinco observadores 6,6 s, con grandes diferencias de una persona a otra. Como forma, este segundo estudio halló 3,7 ± 0,7 en tres imágenes reversibles distintas. Pero la distribución gamma es solo una descripción: en 18 de las 20 personas ajustaba mejor otra curva, la distribución lognormal.",
+        "limits": "El modelo trata igual a los dos cubos. Las personas no: la mayoría ve durante más tiempo el cubo que queda por debajo de ellas. Adónde se mira, a qué se atiende y qué se quiere no aparece en el modelo, y sus dos actividades representan redes enteras de neuronas."
+      },
+      "computed": {
+        "system": "Dos actividades y dos cansancios dan cuatro ecuaciones acopladas. El navegador las calcula con el método de Euler en pasos de 2 ms, un quinto del tiempo más rápido del modelo. Los empujones al azar se olvidan en 100 ms; en cada paso se actualizan de forma exacta.",
+        "jolt": "Tras un paso queda de cada empujón la parte q, y se añade azar nuevo, justo el necesario para que la dispersión siga siendo σ.",
+        "flip": "El modelo cuenta como invertido en cuanto la actividad de la lectura hasta entonces frenada supera a la otra en un cuarto. Se calculan diez minutos y el primero no cuenta, porque aún se nota el comienzo.",
+        "yours": "La página lee sus esperas del mismo modo, de una pulsación a otra. Lo que queda antes de la primera y después de la última está cortado y no cuenta. Un minuto no fija la forma: si se parte la ronda del modelo en trozos de 14 esperas, en uno queda por debajo de 3 y en otro por encima de 6.",
+        "left_out": "No se tiene en cuenta que una espera depende un poco de las anteriores, que las inversiones suelen hacerse más lentas en los primeros minutos ni que pasa un tiempo entre la inversión y la pulsación."
+      },
+      "sweet": {
+        "trick": "Como al dibujo le falta la profundidad, dos cubos encajan igual de bien y el ojo no recibe ningún indicio de cuál vale. En el modelo las dos lecturas se frenan mutuamente. Una se impone, se cansa y resulta así más fácil de derribar. Entonces basta un empujón al azar y la otra toma el relevo. Con los valores iniciales ninguna causa llega lejos por sí sola: en diez minutos el modelo no se invierte nunca con solo cansancio, 5 veces con solo empujones y 127 veces con ambos.",
+        "why": "Con ello no queda probado que en la cabeza ocurra así. A favor de la combinación hablan las esperas: si todo fuera puro azar, las más cortas serían las más frecuentes. Si solo actuara un fuerte cansancio, se invertiría como un reloj. Lo medido queda entre ambos. Pero los propios autores del modelo advierten que mezclas muy distintas dan la misma forma.",
+        "will": "La voluntad influye, pero no tiene la última palabra. En un estudio, doce personas pulsaron de media 14,75 veces en un minuto cuando solo miraban, y 23,67 veces cuando debían invertirlo lo más rápido posible. Al tener que retener un cubo, lo vieron más tiempo seguido, una mediana de 6,04 en vez de 4,12 s, pero aun así pulsaron 13,83 veces.",
+        "impossible": "Un dibujo para el que al principio no se encuentra ningún cuerpo:",
+        "decay": "Esperar el puro azar, donde nada se cansa:"
+      },
+      "symbols": {
+        "xy": "lugar del punto en la imagen, en longitudes de arista",
+        "XYZ": "lugar del punto en el cubo, Z hacia atrás, en longitudes de arista",
+        "cd": "cuánto se dibuja desplazado el cuadrado de atrás a la derecha y hacia arriba, en longitudes de arista",
+        "r1": "actividad de las dos lecturas, de 0 a 1",
+        "a1": "cansancio de las dos lecturas, de 0 a 1",
+        "n1": "empujones al azar sobre las dos lecturas",
+        "I0": "lo que el dibujo da a cada lectura, 0,5",
+        "beta": "con qué fuerza se frenan las lecturas entre sí",
+        "phi": "cuánto debilita el cansancio",
+        "F": "interruptor suave de 0 a 1",
+        "k": "anchura del paso suave, 0,1",
+        "tr": "con qué rapidez sigue una actividad, 0,01 s",
+        "ta": "tiempo para cansarse y recuperarse",
+        "tn": "cuánto dura un empujón, 0,1 s",
+        "t": "tiempo",
+        "sigma": "dispersión de los empujones",
+        "p": "densidad de las esperas",
+        "alpha": "forma de la distribución gamma",
+        "theta": "escala de la distribución gamma",
+        "Gamma": "función gamma, el factorial para cualquier número: Γ(n) = (n − 1)!",
+        "m": "media de las esperas",
+        "s": "dispersión de las esperas",
+        "n": "empujón ahora y un paso después",
+        "q": "parte que queda tras un paso",
+        "dt": "longitud del paso, 0,002 s",
+        "xi": "número al azar nuevo de la campana de dispersión 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "neckercube": {
+          "still": {
+            "title": "Sin empujones: nunca se invierte",
+            "setting": "Los valores iniciales, pero los empujones a cero.",
+            "reads": "Cuántas veces se invierte el modelo en diez minutos.",
+            "why": "Comprueba que el modelo está donde lo dibuja la fuente: en la zona en que, sin azar, se queda con una lectura."
+          },
+          "shape": {
+            "title": "La forma medida: 3,7",
+            "setting": "Los valores iniciales de la página y su primer azar.",
+            "reads": "La forma α de las esperas.",
+            "why": "Compara la ronda con lo medido en tres imágenes reversibles. Se permite un 19 %, el ± 0,7 de la fuente. Que encaje tan bien es suerte: con otros números al azar la forma quedó entre 2,8 y 4,4."
+          },
+          "mean": {
+            "title": "La espera medida: 6,6 s",
+            "setting": "Los valores iniciales de la página y su primer azar.",
+            "reads": "La media de las esperas.",
+            "why": "Comprueba solo el orden de magnitud. Los cinco observadores diferían en 5 s, así que su media se conoce solo con un 34 %. Y el tiempo para cansarse está elegido en esta página."
+          },
+          "chance": {
+            "title": "Solo azar: la dispersión iguala a la media",
+            "setting": "El cansancio a cero, los empujones a 0,2.",
+            "reads": "La dispersión de las esperas dividida por su media.",
+            "why": "Donde nada se cansa, cualquier instante es casi igual de bueno para una inversión y las esperas siguen aproximadamente una distribución exponencial. Con unas 75 esperas el cociente se conoce con un 12 %."
+          },
+          "peak": {
+            "title": "La cima de la línea: 3,50 s",
+            "setting": "Los valores iniciales de la página y su primer azar.",
+            "reads": "Dónde es más alta la distribución gamma.",
+            "why": "Comprueba forma y escala con la fórmula de la fuente: la media menos el cuadrado de la dispersión entre la media. La espera más frecuente es más corta que la media."
+          },
+          "twice": {
+            "title": "Cansarse el doble de lento: factor 2",
+            "setting": "El cansancio a 1, sin empujones, 8 s para cansarse, comparado con 4 s.",
+            "reads": "La espera con 8 s dividida por la de 4 s.",
+            "why": "Comprueba que sin azar es el cansancio el que marca el ritmo. Falta un 2 % porque la propia inversión necesita algo de tiempo, que no crece con lo demás. Se permite un 3 %.",
+            "step": "En la ecuación del cansancio el tiempo aparece solo como fracción de τₐ, y las actividades siguen casi al instante. Si τₐ se duplica, el mismo proceso va a la mitad de velocidad y cada espera dura el doble."
+          }
+        }
+      },
+      "symbols": {
+        "neckercube_N": "número de inversiones en diez minutos",
+        "neckercube_sigma": "dispersión de los empujones",
+        "neckercube_beta": "con qué fuerza se frenan las lecturas entre sí",
+        "neckercube_phi": "cuánto debilita el cansancio",
+        "neckercube_alpha": "forma de la distribución gamma",
+        "neckercube_m": "media de las esperas",
+        "neckercube_s": "dispersión de las esperas",
+        "neckercube_theta": "escala de la distribución gamma",
+        "neckercube_ta": "tiempo para cansarse y recuperarse",
+        "neckercube_waits": "número de esperas",
+        "neckercube_T": "cada espera de una inversión a otra",
+        "neckercube_tmax": "espera más frecuente según la distribución gamma",
+        "neckercube_own": "espera sin empujones"
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "cocktail": {
+      "at": {
+        "party": "Molte persone parlano, eppure lei riesce a seguirne una. Se si tappa un orecchio, diventa più difficile. Il secondo orecchio quindi non sente semplicemente la stessa cosa un’altra volta.",
+        "you": "Qui una voce e una folla stanno intorno a chi ascolta. La voce è un solo tono puro, la folla un rumore uniforme. Lei sceglie dove stanno, quanto è forte il tono e se ascolta un orecchio o entrambe le orecchie."
+      },
+      "view_party": "Una testa vista dall’alto con una voce e una folla rumorosa intorno; accanto, ciò che sente un orecchio e ciò che resta confrontando le due orecchie",
+      "view_around": "Il guadagno del secondo orecchio per ogni direzione del rumore",
+      "view_pitch": "Il guadagno del secondo orecchio per ogni altezza, con le misure di Hirsh",
+      "scene": {
+        "voice": "voce",
+        "noise": "folla",
+        "one": "Ciò che sente un orecchio",
+        "both": "Le due orecchie a confronto",
+        "plugged": "Orecchio sinistro tappato",
+        "tone": "al centro suona il tono"
+      },
+      "chart": {
+        "gain": "guadagno del secondo orecchio, dB",
+        "needs": "tratteggio: quanto serve al tono",
+        "measured": "cerchi: misurato, tono invertito in un orecchio",
+        "around": "direzione del rumore (0° = davanti)",
+        "pitch": "altezza del tono, Hz",
+        "around_caption": "Se il rumore sta nella direzione della voce, o al suo posto speculare, con davanti e dietro scambiati, il guadagno è nullo. Dove la curva supera il tratteggio, le due orecchie sentono il tono.",
+        "pitch_caption": "La curva è il massimo che dà il modello senza eco. I cerchi sono le medie dei tre ascoltatori di Hirsh in cuffia. Il punto pieno è la sua impostazione."
+      },
+      "play": {
+        "title": "Segua la voce",
+        "hint": "Lasci girare il rumore intorno alla testa. Dove emerge il tono dal rumore, e dove sparisce? Poi tappi l’orecchio sinistro.",
+        "caption": "A destra il rumore è disegnato forte quanto ancora disturba, secondo il guadagno del modello. Le oscillazioni stesse sono un esempio.",
+        "ears": "Chi ascolta",
+        "ears_one": "Un orecchio",
+        "ears_both": "Due orecchie",
+        "kind": "Dove",
+        "kind_room": "Nella stanza",
+        "kind_flipped": "In cuffia, tono invertito",
+        "noise": "Direzione della folla",
+        "noise_hint": "0° è davanti, 90° a destra, 180° dietro. Spostandola, il giro si ferma.",
+        "voice": "Direzione della voce",
+        "voice_hint": "Chi si gira verso la voce la ha a 0°.",
+        "level": "Intensità del tono",
+        "level_hint": "0 dB: un orecchio solo sente appena il tono in questo rumore. Al di sotto lo perde.",
+        "pitch": "Altezza del tono",
+        "pitch_hint": "Più il tono è acuto, peggio le orecchie riescono a sovrapporne le oscillazioni.",
+        "alike": "Rumore uguale nelle due orecchie",
+        "alike_hint": "100 % senza eco. In una stanza con eco ogni orecchio riceve un rumore suo.",
+        "gain_tile": "Guadagno del secondo orecchio",
+        "weaker_tile": "Come se il rumore fosse più debole",
+        "most_tile": "Massimo a questa altezza",
+        "apart_tile": "Sfasamento tra voce e rumore",
+        "voice_tile": "Voce: ritardo tra le orecchie",
+        "noise_tile": "Rumore: ritardo tra le orecchie",
+        "phones_note": "solo nella stanza",
+        "sound_hint": "Solo in cuffia, e cominci a volume basso. Rumore con due toni brevi, più e più volte, secondo la sua impostazione. Se sente il tono dipende anche da lei e dalle cuffie.",
+        "status": {
+          "loud": "Il tono è abbastanza forte: lo sente già un orecchio solo, {{l}} dB sopra il suo limite.",
+          "one_lost": "Un orecchio solo perde il tono: per lui è {{l}} dB troppo debole.",
+          "both_heard": "Le due orecchie insieme sentono il tono, {{s}} dB sopra il loro limite. Un orecchio solo lo perderebbe.",
+          "both_lost": "Il secondo orecchio porta {{g}} dB, ma mancano ancora {{s}} dB. Il tono resta nascosto.",
+          "no_gain": "Qui il secondo orecchio non porta nulla. Il tono resta nascosto, mancano {{s}} dB."
+        }
+      },
+      "sweet": {
+        "two": "Il rumore arriva alle due orecchie con un certo ritardo, la voce con un altro. Se il cervello sposta il suono di un orecchio finché il rumore coincide in entrambe, può sottrarre un suono dall’altro. Il rumore sparisce. La voce dopo lo spostamento non coincide, quindi ne resta qualcosa.",
+        "minus": "Le due orecchie dopo lo spostamento: il rumore n è uguale in entrambe, la voce s arriva in una un po’ più tardi. Sottraendo l’una dall’altra, n sparisce.",
+        "where": "Funziona solo se voce e rumore hanno ritardi diversi. Se stanno entrambi davanti, sparisce anche la voce. Lo stesso vale se il rumore sta esattamente dietro: anche allora i due ritardi sono nulli. Con la voce davanti e il rumore a 60°, un tono di 500 Hz in questo modello può essere 9,6 dB più debole che per un orecchio. È come se il rumore avesse solo un nono della sua potenza.",
+        "voice": "Si segue dunque una voce tra tante sfruttando che viene da un altro punto. Non è tutto. La testa protegge un orecchio da una parte del rumore, e aiutano anche l’altezza della voce, il senso delle parole e l’attenzione. La pagina calcola solo il confronto."
+      },
+      "model": {
+        "intro": "La teoria si chiama equalizzazione e cancellazione; Nathaniel Durlach la propose nel 1963. Dice che cosa ne risulta, non dove avviene nel cervello. Questo non si sa.",
+        "phase": "Conta di quanto le oscillazioni della voce e del rumore sono spostate l’una rispetto all’altra tra le due orecchie. L’ideale è mezza oscillazione, 180°. Le oscillazioni intere non contano.",
+        "gain": "Di quanti decibel il tono può essere più debole con due orecchie che con uno. Sopra sta ciò che resta della voce, sotto ciò che resta del rumore. Un risultato negativo vale zero: qui un secondo orecchio non nuoce mai.",
+        "why_k": "Se le orecchie si potessero sovrapporre esattamente, k sarebbe 1 e un rumore senza eco sparirebbe del tutto. Ma non sono così esatte.",
+        "errors": "La teoria dà a ogni orecchio due errori casuali: 0,25 dell’intensità e 105 milionesimi di secondo. Per i toni acuti è una gran parte di un’oscillazione. Perciò k cresce ripido e il guadagno si perde.",
+        "measured": "Ira Hirsh misurò l’effetto nel 1948 su tre ascoltatori in cuffia. Il rumore era uguale nelle due orecchie, il tono invertito in un orecchio. Ciò portò 13,6 dB a 200 Hz, 10,8 dB a 500 Hz e 7,6 dB a 1000 Hz. Il modello dà 14,1, 10,7 e 6,1 dB. A 100 Hz sbaglia di molto: 14,9 dB invece di 5,5. Per i toni acuti si misurarono ancora circa 2,5 dB, dove il modello non ha quasi nulla.",
+        "speech": "Il parlato è fatto di molte altezze, e quelle acute guadagnano poco. Per il parlato il confronto delle orecchie porta fino a circa 4 dB. In uno studio con 45 ascoltatori due voci di disturbo, spostate da davanti a 30° da ciascun lato, potevano essere in media 5,6 dB più forti; lì è compreso tutto ciò che aiuta.",
+        "to_locate": "Come le due orecchie ricavano una direzione dallo stesso ritardo:",
+        "to_masking": "Perché un suono forte ne nasconde uno debole:",
+        "to_silence": "Sottrarre suono da suono si può anche nell’aria:"
+      },
+      "computed": {
+        "steps": "I ritardi sono quelli di un tono costante intorno a una sfera rigida grande come una testa, con un orecchio per lato. Ne seguono lo sfasamento e, con le formule sopra, il guadagno. Nulla è calcolato a passi di tempo.",
+        "level": "L’intensità si conta dal tono che un orecchio sente appena. Per il suono sono 15,8 dB sopra il livello del rumore in un hertz, come nella misura di Hirsh a 500 Hz. La pagina usa questo valore per ogni altezza.",
+        "drawn": "Nel disegno il tono a 0 dB è forte quanto il rumore vicino alla sua altezza. È una regola approssimativa per ciò che un orecchio sa ancora separare.",
+        "left_out": "Restano fuori l’ombra della testa e le differenze di intensità tra le orecchie, il parlato vero, l’attenzione e quanto le persone sono diverse. L’eco qui rende solo il rumore meno uguale nelle due orecchie. Non confonde la voce."
+      },
+      "symbols": {
+        "L": "suono a un orecchio, spostato fino a coincidere",
+        "R": "suono all’altro orecchio",
+        "n": "oscillazione del rumore",
+        "s": "oscillazione della voce",
+        "t": "tempo",
+        "delta": "ciò che resta del ritardo della voce dopo lo spostamento",
+        "phase": "sfasamento tra voce e rumore",
+        "f": "altezza del tono",
+        "ts": "ritardo della voce tra le orecchie",
+        "tn": "ritardo del rumore tra le orecchie",
+        "G": "guadagno del secondo orecchio",
+        "k": "quanto è inesatta la sovrapposizione delle orecchie; 1 è esatta",
+        "rho": "quanto è uguale il rumore nelle due orecchie, da 0 a 1",
+        "sa": "errore casuale dell’intensità, 0,25",
+        "st": "errore casuale del tempo, 105 µs"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cocktail_G": "guadagno del secondo orecchio",
+        "cocktail_k": "quanto è inesatta la sovrapposizione delle orecchie",
+        "cocktail_f": "altezza del tono",
+        "cocktail_phase": "sfasamento tra voce e rumore",
+        "cocktail_rho": "quanto è uguale il rumore nelle due orecchie, da 0 a 1",
+        "cocktail_P": "potenza che resta; la barra indica la media su tutti gli errori",
+        "cocktail_alpha": "sfasamento tra le due oscillazioni",
+        "cocktail_delta": "errore casuale del tempo tra le orecchie: 105 µs in ciascuna"
+      },
+      "cases": {
+        "cocktail": {
+          "low": {
+            "title": "Tono invertito a 200 Hz: 13,6 dB",
+            "setting": "Cuffie, il rumore uguale nelle due orecchie, il tono invertito in un orecchio, 200 Hz.",
+            "reads": "Il guadagno del secondo orecchio; confrontato con gli ascoltatori di Hirsh, 74,0 meno 60,4 dB.",
+            "why": "Verifica la teoria sulle persone. I guadagni dei tre ascoltatori andavano da 11,8 a 14,8 dB, perciò è ammesso il 10 %."
+          },
+          "middle": {
+            "title": "Tono invertito a 500 Hz: 10,8 dB",
+            "setting": "Come prima, con 500 Hz.",
+            "reads": "Il guadagno; confrontato con gli ascoltatori di Hirsh, 74,9 meno 64,1 dB.",
+            "why": "Verifica l’altezza con cui comincia la pagina. Gli ascoltatori andavano da 10,2 a 11,2 dB; è ammesso di nuovo il 10 %."
+          },
+          "higher": {
+            "title": "Tono invertito a 1000 Hz: 7,6 dB",
+            "setting": "Come prima, con 1000 Hz.",
+            "reads": "Il guadagno; confrontato con gli ascoltatori di Hirsh, 74,2 meno 66,6 dB.",
+            "why": "Verifica quanto in fretta cala il guadagno. Il modello dà 6,1 dB, un quinto in meno; gli ascoltatori andavano da 6,0 a 9,0 dB. Perciò è ammesso il 20 %."
+          },
+          "behind": {
+            "title": "Voce davanti, rumore dietro: nessun guadagno",
+            "setting": "Voce a 0°, rumore a 180°, 500 Hz, senza eco.",
+            "reads": "Il guadagno quando entrambi hanno lo stesso ritardo.",
+            "why": "Verifica che non conta la direzione ma il ritardo: due posti opposti possono nascondersi a vicenda."
+          },
+          "echo": {
+            "title": "Rumore senza nulla in comune: 2,7 dB",
+            "setting": "Cuffie, tono invertito, 500 Hz, a ogni orecchio un rumore suo.",
+            "reads": "Il guadagno quando del rumore non si può sottrarre nulla.",
+            "why": "Verifica l’altro estremo del cursore dell’eco, con la formula e le costanti di due fonti."
+          },
+          "errors": {
+            "title": "Media sugli errori: 9,6 dB",
+            "setting": "L’inizio della pagina: voce davanti, rumore a 60°, 500 Hz.",
+            "reads": "La potenza che resta di voce e rumore, in media su 4000 passi dell’errore casuale.",
+            "why": "Verifica che k sia davvero ciò che danno due orecchie inesatte.",
+            "step": "Due oscillazioni di grandezza 1, spostate di α, lasciano 2 − 2 cos α se sottratte. Se ogni grandezza varia a caso di 0,25, il 2 diventa 2 · (1 + 0,25²). Se ogni tempo varia di 105 µs, si fa la media del coseno sull’errore δ. Voce diviso rumore dà il guadagno."
+          }
+        }
+      }
+    }
+  }
+}

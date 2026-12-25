@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "balloon": {
+      "at": {
+        "bag": "Une enveloppe de nylon, pleine d’air et ouverte en bas. Sous l’ouverture se trouve un brûleur à gaz et, plus bas, pend une nacelle avec cinq personnes. Si le brûleur flambe assez longtemps, le tout décolle.",
+        "smoke": "Joseph Montgolfier, qui fit les premiers essais en 1782, croyait que la fumée portait le ballon ; il aimait donc un feu qui couve. Mais c’est la chaleur.",
+        "you": "Ici, vous allumez le brûleur, choisissez le temps et les passagers, et voyez quand le ballon décolle et jusqu’où il monte dans le modèle."
+      },
+      "view_scene": "Le ballon en coupe, l’air du dedans et du dehors en points, et l’altitude à côté",
+      "view_chart": "Ce que le ballon porte au sol selon la température intérieure, et sa charge",
+      "view_trick": "La poussée de l’air sur l’enveloppe, de la bouche au sommet",
+      "play": {
+        "title": "Allumez le brûleur",
+        "hint": "Le bouton de démarrage allume le brûleur, le flocon laisse refroidir l’air du ballon. La température se règle aussi au curseur.",
+        "cool": "Refroidir l’air",
+        "needed": "Juste assez chaud",
+        "morning": "Matin froid, 0 °C",
+        "summer": "Jour d’été, 30 °C",
+        "inside": "Air dans le ballon",
+        "inside_hint": "Une seule température pour toute l’enveloppe ; en réalité, il fait plus chaud en haut qu’en bas. On ne demande pas au nylon plus de 120 °C environ.",
+        "outside": "Air extérieur",
+        "outside_hint": "Au sol, au niveau de la mer. Dans le modèle, il perd 6,5 K par kilomètre d’altitude.",
+        "people": "Personnes dans la nacelle",
+        "people_hint": "68 kg chacune, comme dans la liste de la source.",
+        "volume": "Taille de l’enveloppe",
+        "volume_hint": "Le repère à 2832 m³ correspond à 100 000 pieds cubes, un ballon courant pour cinq. Une enveloppe plus grande pèse aussi davantage.",
+        "caption": "Plus il y a de points, plus l’air est dense. L’enveloppe est dessinée selon son volume, la nacelle trop grande. Le chauffage et la montée sont accélérés ; le modèle ne calcule pas la vitesse d’ascension.",
+        "lift": "Porte",
+        "lift_note": "au sol",
+        "load": "Charge",
+        "load_note": "enveloppe, nacelle, brûleur, gaz, personnes",
+        "pushed": "Air déplacé",
+        "within": "Air chaud dedans",
+        "needed_tile": "Nécessaire dedans",
+        "needed_none": "plus de 120 °C",
+        "ceiling": "Flotte à",
+        "ceiling_none": "reste au sol",
+        "higher": "Porte 1000 m plus haut",
+        "helium": "Hélium pour la même charge",
+        "helium_note": "à la température de l’air extérieur",
+        "status": {
+          "cold": "Il fait aussi chaud dedans que dehors : l’air ne porte rien. Au ballon pendent {{load}} kg.",
+          "grounded": "L’air porte {{lift}} kg, {{missing}} kg de trop peu. Le ballon reste au sol.",
+          "never": "L’air porte {{lift}} kg, {{missing}} kg de trop peu. Par ce temps, même 120 °C ne suffisent pas pour cette charge.",
+          "floats": "Le ballon décolle. Si le brûleur maintient l’air à {{inside}} °C, il flotte dans le modèle à {{height}} m.",
+          "beyond": "Le ballon décolle et, dans le modèle, monterait au-delà de {{height}} m. Le modèle ne va pas plus haut."
+        }
+      },
+      "scene": {
+        "outside": "Dehors",
+        "inside": "Dedans",
+        "height": "Altitude"
+      },
+      "chart": {
+        "caption": "Ce que le ballon porte au sol selon la température intérieure. Là où la courbe atteint la charge en tirets, il décolle.",
+        "load": "Charge",
+        "axis_inside": "température intérieure",
+        "axis_lift": "porte, en kg"
+      },
+      "trick": {
+        "caption": "Les flèches montrent de combien l’air du dedans appuie plus fort sur l’enveloppe que l’air du dehors, pour le ballon de la page à 99 °C dedans et 20 °C dehors. Le calcul prend une sphère.",
+        "crown": "au sommet",
+        "middle": "à mi-hauteur",
+        "mouth": "à la bouche"
+      },
+      "model": {
+        "intro": "L’air chaud est moins dense que l’air froid. Comme l’enveloppe est ouverte en bas, la pression à la bouche est la même dedans que dehors ; à pression égale, il tient moins d’air chaud dans chaque mètre cube. Le surplus est sorti par le bas pendant le chauffage.",
+        "density": "La masse volumique d’un gaz parfait : à pression égale, plus la température absolue est haute, plus elle est petite.",
+        "lift": "Ce que le ballon porte : la masse de l’air déplacé moins la masse de l’air dans l’enveloppe. C’est la règle d’Archimède pour tout ce qui est plongé dans un gaz ou un liquide.",
+        "numbers": "À 20 °C, le ballon de la page déplace 3410 kg d’air. Chauffé à 99 °C, il en contient encore 2686 kg. La différence, 724 kg, porte l’enveloppe, la nacelle, le brûleur, trois bouteilles de gaz pleines et cinq personnes.",
+        "needed": "Résolue pour la température intérieure : voilà à quel point l’air doit être chaud pour porter tout juste la charge. Plus la charge est lourde et l’air extérieur peu dense, plus il doit être chaud.",
+        "weather": "Par un matin froid, le ballon porte davantage. À 0 °C dehors, 67 °C suffisent pour cinq personnes ; à 20 °C il faut 99 °C, à 30 °C 115 °C, et à 40 °C il ne quitte plus le sol avec cinq.",
+        "height_intro": "Plus haut, l’air extérieur est moins dense, ce qui porte moins, mais aussi plus froid, ce qui porte plus. Près du sol, les deux se compensent presque.",
+        "air": "L’air extérieur à la hauteur h, tel que le calcule l’atmosphère standard : la température baisse régulièrement, la pression découle du poids de l’air au-dessus.",
+        "height_numbers": "Avec 99 °C dedans, le ballon ne porte que 1,6 % de moins 1000 m plus haut, avec 120 °C 3,2 %. C’est pourquoi un degré compte beaucoup : à 99 °C, il flotte dans le modèle à 42 m, à 100 °C à 655 m, à 101 °C à 1085 m. Dans une enveloppe seulement tiède et peu chargée, la portance augmente même d’abord avec l’altitude.",
+        "helium": "L’hélium n’a pas besoin de chaleur, car ses atomes sont légers : 697 m³ porteraient les mêmes 724 kg, un quart du volume. L’enveloppe n’est pas recalculée.",
+        "to_diver": "Le même bilan dans l’eau, où ce qui flotte ne trouve pas de hauteur fixe :",
+        "to_mountain": "Pourquoi l’air se refroidit avec l’altitude :"
+      },
+      "computed": {
+        "closed": "Rien ne bouge dans ce calcul : la masse volumique, la portance et la température nécessaire sont des formules directes. Seule l’altitude où flotte le ballon doit être cherchée.",
+        "ceiling": "L’altitude où l’air porte tout juste la charge. Le brûleur maintient la température intérieure, et la pression intérieure suit celle du dehors.",
+        "solved": "Avec l’altitude, la portance monte une fois au plus, puis ne fait que baisser. Si l’air porte la charge au sol et ne la porte plus à 11 km, il existe exactement une telle altitude ; elle est cernée par soixante divisions par deux. Un peu plus haut, l’air porterait trop peu, un peu plus bas, trop : c’est à cette altitude que le ballon reste.",
+        "assumed": "On suppose que l’enveloppe pèse selon sa surface, donc comme V à la puissance deux tiers ; la nacelle, le brûleur et le gaz pèsent toujours autant. Avec cet équipement, une enveloppe de 1000 m³ à 100 °C dedans et 20 °C dehors porterait 258 kg, trop peu pour les 395 kg de charge avec une personne.",
+        "left_out": "Laissés de côté : la vitesse d’ascension, la résistance de l’air et les oscillations du ballon autour de son altitude ; la chaleur qui traverse l’enveloppe et le gaz que le brûleur y consacre ; l’humidité ; le fait qu’il fait plus chaud en haut du ballon qu’en bas ; le vent, le temps et un départ au-dessus du niveau de la mer."
+      },
+      "sweet": {
+        "weight": "Ce n’est pas l’air chaud qui tire vers le haut, c’est l’air froid qui pousse. Le ballon, la charge et l’air chaud pèsent ensemble 3410 kg, dont presque quatre cinquièmes d’air. Ils flottent parce que l’air plus froid dont ils prennent la place pèse autant.",
+        "skin": "L’air n’a prise que sur l’enveloppe. À la bouche, il appuie autant dedans que dehors. Vers le haut, la pression baisse plus vite dehors que dedans, parce que l’air froid est plus lourd. Au sommet, l’air du dedans appuie de 44 Pa plus fort, autant que le poids de 4,5 kg sur chaque mètre carré. Additionné sur toute l’enveloppe, cela porte la charge et l’enveloppe elle-même.",
+        "push": "De combien l’air appuie plus fort dedans que dehors à la hauteur z au-dessus de la bouche : la différence des masses volumiques fois l’accélération de la pesanteur fois la hauteur."
+      },
+      "symbols": {
+        "rho": "masse volumique du gaz",
+        "p": "pression",
+        "M": "masse molaire, 28,96 kg/kmol pour l’air",
+        "R": "constante universelle des gaz",
+        "T": "température absolue",
+        "m": "masse que porte le ballon",
+        "V": "volume de l’enveloppe",
+        "rho_oi": "masse volumique de l’air dehors et dedans",
+        "T_oi": "température absolue dehors et dedans",
+        "mL": "charge : tout sauf l’air de l’enveloppe",
+        "h": "hauteur au-dessus du sol",
+        "T0": "température absolue dehors, au sol",
+        "L": "refroidissement avec l’altitude, 6,5 K par kilomètre",
+        "p0": "pression au sol, 101 325 Pa",
+        "g": "accélération de la pesanteur",
+        "hstar": "altitude où flotte le ballon",
+        "dp": "pression dedans moins pression dehors",
+        "z": "hauteur au-dessus de la bouche"
+      }
+    },
+    "checks": {
+      "cases": {
+        "balloon": {
+          "ninety_nine": {
+            "title": "2832 m³ à 99 °C : 723,5 kg",
+            "setting": "Une enveloppe de 100 000 pieds cubes, 2831,7 m³, 99 °C dedans, 20 °C dehors.",
+            "reads": "100 000 pieds cubes d’air sec pèsent 3409,7 kg à 20 °C et 2686,2 kg à 99 °C ; la portance est de 723,5 kg. Cela suffit tout juste pour la masse entière du ballon, sans compter l’air chaud.",
+            "why": "Vérifie la portance avec le tableau de la source. À la main : 2831,7 m³ · (1,2041 − 0,9486) kg/m³ = 723,5 kg. La page a 723,8 kg, car elle n’arrondit pas les masses volumiques."
+          },
+          "hottest": {
+            "title": "2832 m³ à 120 °C : 867,3 kg",
+            "setting": "La même enveloppe, aussi chaude qu’on vole avec du nylon : 120 °C.",
+            "reads": "À 120 °C, la masse volumique est de 0,8978 kg/m³ et la portance de 867,3 kg. Pour la plupart des enveloppes en nylon, la température maximale est d’environ 120 °C.",
+            "why": "Vérifie la portance au bout du curseur. À la main : 2831,7 m³ · (1,2041 − 0,8978) kg/m³ = 867,3 kg."
+          },
+          "standard_air": {
+            "title": "Air à 15 °C : 1,2250 kg/m³",
+            "setting": "15 °C dehors, au niveau de la mer.",
+            "reads": "Selon l’atmosphère standard internationale, l’air au niveau de la mer, à 101,325 kPa et 15 °C, a une masse volumique de 1,2250 kg/m³ ; elle découle de la loi des gaz parfaits.",
+            "why": "Vérifie la masse volumique de l’air extérieur avec la valeur de la norme."
+          },
+          "helium": {
+            "title": "Un mètre cube d’hélium porte 1,114 kg",
+            "setting": "0 °C dehors ; on vérifie l’hélium qui porterait la charge.",
+            "reads": "Dans l’air au niveau de la mer à 0 °C, l’hélium porte (1,292 − 0,178) kg/m³ = 1,114 kg/m³.",
+            "why": "Vérifie la case de l’hélium : la charge divisée par le volume est ce que porte un mètre cube."
+          },
+          "higher": {
+            "title": "1000 m plus haut : environ 3 % de moins",
+            "setting": "L’enveloppe à 120 °C, 20 °C dehors au sol.",
+            "reads": "Dans la basse atmosphère, la portance d’une montgolfière baisse d’environ 3 % par 1000 m.",
+            "why": "Vérifie comment la portance baisse avec l’altitude. La page arrive à 3,2 % à 120 °C. À 99 °C, ce n’est que 1,6 % : la règle pratique de la source ne vaut pas pour toute température."
+          },
+          "skin": {
+            "title": "La poussée sur l’enveloppe, additionnée : 723,8 kg",
+            "setting": "La même enveloppe à 99 °C, calculée comme une sphère ouverte en bas.",
+            "reads": "À la bouche ouverte, la pression est la même dedans que dehors. Archimède : la poussée est égale au poids de l’air déplacé.",
+            "why": "Vérifie si la pression sur l’enveloppe donne vraiment toute la portance. 20 000 anneaux de la sphère, additionnés un à un, donnent les mêmes 723,8 kg que le volume fois la différence des masses volumiques.",
+            "step": "Aucune source n’additionne ainsi. À la hauteur z au-dessus de la bouche, l’air du dedans appuie de Δϱ·g·z plus fort ; en chaque point de la sphère, la part cos θ compte vers le haut, et la somme sur la surface, divisée par g, est la masse portée."
+          }
+        }
+      },
+      "symbols": {
+        "balloon_m": "masse que porte le ballon",
+        "balloon_V": "volume de l’enveloppe",
+        "balloon_rho_oi": "masse volumique de l’air dehors et dedans",
+        "balloon_rho": "masse volumique de l’air",
+        "balloon_p": "pression, 101 325 Pa",
+        "balloon_M": "masse molaire de l’air, 28,9644 kg/kmol",
+        "balloon_R": "constante universelle des gaz, 8314,32 J/(kmol·K)",
+        "balloon_T": "température absolue",
+        "balloon_rho_he": "masse volumique de l’air extérieur et de l’hélium",
+        "balloon_mh": "masse que porte le ballon à la hauteur h",
+        "balloon_g": "accélération de la pesanteur",
+        "balloon_dp": "pression dedans moins pression dehors",
+        "balloon_theta": "angle depuis le sommet, vu du centre",
+        "balloon_A": "surface de l’enveloppe",
+        "balloon_r": "rayon de la sphère"
+      }
+    }
+  }
+}

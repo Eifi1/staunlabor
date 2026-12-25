@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "soundbeam": {
+      "at": {
+        "row": "Eight loudspeakers stand in a row and play the same tone. None of them turns. Yet the row can send the tone to where you sit, while beside you it gets quiet.",
+        "delay": "To do so, each starts a tiny bit later than its neighbour, by a fraction of a thousandth of a second. Find the delay that makes it loud at your seat."
+      },
+      "view_waves": "From above: the row of loudspeakers, in front of it the waves of their tone and your seat",
+      "view_directions": "Curve: how much sound goes in every direction, from 90 degrees left to 90 degrees right",
+      "view_arrows": "Eight arrows laid tip to tail, for three directions: straight, bent, closed to a ring",
+      "play": {
+        "title": "Aim at the seat",
+        "hint": "Move the delay until the beam meets the head. A tap in the picture moves your seat.",
+        "take_aim": "Take aim",
+        "together": "All at once",
+        "delay": "Delay per loudspeaker",
+        "delay_hint": "Plus: each starts later than its neighbour on the left. Minus: earlier.",
+        "seat": "Your seat",
+        "seat_hint": "0° is straight ahead of the row, plus is to the right.",
+        "tone": "Tone",
+        "tone_hint": "One wave is {{cm}} cm long.",
+        "spacing": "Distance between loudspeakers",
+        "speakers": "Number of loudspeakers",
+        "sound_hint": "The same tone, as loud as it arrives at your seat. Where it is silent you hear nothing.",
+        "caption": "From above, 6 m wide. Bright: crests, dark: troughs, one even colour: silence. Dashed: where all are in step. One swing takes a second here. The picture does not show that sound gets quieter with distance. The figures hold for far away.",
+        "chart_caption": "How much arrives far away in every direction, in decibels below the full level. Triangles: all in step. Dot: your seat. What lies more than 40 dB below is drawn at the lower edge.",
+        "still": "silent",
+        "aim": "The delay aims at",
+        "width": "Beam, silence to silence",
+        "side": "Strongest side beam",
+        "gain": "At the seat, against one alone",
+        "phase": "Shift per neighbour",
+        "last": "The last one starts after",
+        "status": {
+          "ahead": "Straight ahead all the waves meet in step.",
+          "right": "{{deg}}° to the right all the waves meet in step.",
+          "left": "{{deg}}° to the left all the waves meet in step.",
+          "many": "In {{n}} directions all the waves meet in step.",
+          "none": "In no direction do all the waves meet in step.",
+          "wide": "Nowhere in front of the row is it quite silent.",
+          "seat_still": "At your seat they cancel.",
+          "seat_full": "At your seat it is as loud as this row can make it.",
+          "seat_less": "At your seat {{db}} dB less arrives than if all were in step."
+        }
+      },
+      "sweet": {
+        "answer": "If you sit to the right in front of the row, the way to you gets a little shorter from each loudspeaker to the next. If the nearer one starts later by just the time sound needs for that little piece, all the waves arrive in step. For 30° to the right, with 17 cm between neighbours, that is 8.5 cm and 248 millionths of a second.",
+        "caption": "Each arrow stands for one loudspeaker’s wave, 1000 Hz, 17 cm between neighbours. On the left the direction beside the beam, on the right what is left of eight. In the beam all arrows point the same way. Beside it each is turned against the last: at 7.2° the dashed length is left, 5.1. At 14.6° the ring closes, and it is silent.",
+        "pitch": "Where the beam points does not depend on the pitch: the delay makes up for a way. How wide it is does. Aimed straight ahead, a tone of 1000 Hz falls silent at 14.6°, one an octave higher already at 7.2°. A tone of 200 Hz is too low for this row: it leaves almost unbundled, and 30° to the side only 2 dB are missing.",
+        "apart": "High tones, in return, bring a second beam. If the row aims 2000 Hz at 30° to the right, just as much goes 31° to the left, because the waves also fit together when shifted by a whole swing. As long as the loudspeakers stand less than half a wavelength apart, there is never more than one beam in this model."
+      },
+      "model": {
+        "intro": "This is worked out for a seat far away, many lengths of the row in front of the loudspeakers. There the ways from all the loudspeakers run side by side.",
+        "way": "By this much the way from the right-hand neighbour is shorter if you sit at the angle θ to the right of straight ahead.",
+        "aim": "On the left, how far sound travels during the delay. If that is as long as the piece by which the neighbour is nearer, both waves arrive in step. The pitch does not appear. If it is longer than the distance between neighbours itself, there is no such direction.",
+        "share": "q counts by how many swings each wave is ahead of its left-hand neighbour’s. A is what remains of N equally strong waves: everything if q is whole; nothing if N·q is whole but q is not. In between lie weaker side beams. With eight loudspeakers the strongest has just under a quarter of the full sound pressure.",
+        "edges": "Here lies the first silent direction on either side of the beam. The longer the row and the shorter the wave, the narrower the beam. If the sine comes out larger than 1, there is none on that side.",
+        "second": "Shifted by whole swings the waves are in step as well. Every whole number m that gives a sine between −1 and 1 stands for an equally strong beam; m = 0 is the one aimed.",
+        "low": "Low tones can hardly be steered this way. Of rows shorter than about three metres a source reports that below 100 Hz they start to radiate all round. The model agrees: twelve loudspeakers 25 cm apart have a silent direction only from 114 Hz up.",
+        "elsewhere": "With the same sums radar sets steer their beam without turning the aerial. The other way round, a row of microphones listens in a chosen direction.",
+        "links": "Waves that strengthen or cancel each other are found here, too:"
+      },
+      "computed": {
+        "closed": "Nothing here is stepped through time: the curve works out the formula for A in every direction. The page looks for the strongest side beam between the first two silent directions, shortening the stretch by a third again and again.",
+        "level": "The share of the full sound pressure becomes decibels. Half the pressure is 6 dB less.",
+        "picture": "For the picture the page adds up the waves of all the loudspeakers at every point, each on its own way. The fraction r/rₙ takes out the fall with distance, so that the edge stays bright too.",
+        "left_out": "Left out is that real loudspeakers bundle high tones forwards by themselves. Here each radiates equally to all sides, backwards too. Also missing are echoes from floor and walls, which fill the silent places in a room."
+      },
+      "symbols": {
+        "x": "piece by which the neighbour is nearer",
+        "d": "distance between loudspeakers",
+        "theta": "direction, from straight ahead to the right",
+        "theta0": "direction aimed at",
+        "c": "speed of sound, 343 m/s",
+        "tau": "delay from neighbour to neighbour",
+        "q": "lead from neighbour to neighbour, in swings",
+        "f": "frequency of the tone",
+        "lambda": "wavelength",
+        "A": "share of the full sound pressure",
+        "N": "number of loudspeakers",
+        "m": "whole number",
+        "L": "level compared with the beam",
+        "p": "swing at a point, 1 = all in step",
+        "n": "number of the loudspeaker",
+        "rn": "way from loudspeaker n",
+        "r": "way from the middle of the row",
+        "t": "time"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soundbeam": {
+          "radar": {
+            "title": "A radar aims at 40°: 347.1° of shift",
+            "setting": "Eight loudspeakers, 15 cm apart, 3430 Hz, aimed at 40°.",
+            "reads": "From neighbour to neighbour the tone is shifted by the way d·sin θ, in degrees of a swing.",
+            "why": "Checks the delay on a worked radar example. In air a tone of 3430 Hz has the same wavelength, 10 cm."
+          },
+          "second": {
+            "title": "The same row has a second beam: −1.4°",
+            "setting": "As before, the seat almost straight ahead.",
+            "reads": "One whole swing less fits as well, and that lies almost straight ahead.",
+            "why": "Checks the further beams, where the elements stand more than half a wave apart.",
+            "step": "By the first source the waves also fit together when shifted by whole swings; the numbers are in the second. One swing less: sin θ = sin 40° − 10/15 = −0.024."
+          },
+          "direction": {
+            "title": "250 millionths of a second: 30°",
+            "setting": "17.15 cm apart, delay 250 µs.",
+            "reads": "During the delay sound gets 8.575 cm far, half the distance between neighbours.",
+            "why": "Checks the direction a delay gives.",
+            "step": "The first source gives the shorter way d·sin θ, the second the speed of sound. The way c·τ is set equal to it: sin θ = 0.08575/0.1715 = 1/2."
+          },
+          "silence": {
+            "title": "The first silent direction: 14.5°",
+            "setting": "All at once, half a wave apart, 17.15 cm.",
+            "reads": "The sine is a quarter: the wavelength divided by eight times the distance.",
+            "why": "Checks how wide the beam is.",
+            "step": "The formula’s numerator becomes naught for the first time where N·ψ/2 = π. With ψ = 2π·d·sin θ/λ it follows that sin θ = λ/(N·d) = 1/4."
+          },
+          "sidebeam": {
+            "title": "The strongest side beam: −13 dB",
+            "setting": "The row as it stands at the start.",
+            "reads": "It lies 13 dB below the beam.",
+            "why": "Checks the search for the side beam. The source rounds; for eight loudspeakers the page works out −12.8 dB."
+          },
+          "eight": {
+            "title": "Eight in step against one: 18 dB",
+            "setting": "Aimed at the seat at 30°.",
+            "reads": "Eight times the sound pressure of a single one, in decibels.",
+            "why": "Checks the level in the beam.",
+            "step": "The source gives the measure, 20·log(p₁/p₂). Eight equal waves in step have eight times the pressure: 20·log 8 = 18.06 dB."
+          }
+        }
+      },
+      "symbols": {
+        "soundbeam_theta": "direction, from straight ahead to the right",
+        "soundbeam_theta0": "direction aimed at",
+        "soundbeam_d": "distance between neighbours",
+        "soundbeam_lambda": "wavelength",
+        "soundbeam_dphi": "shift from neighbour to neighbour",
+        "soundbeam_c": "speed of sound, 343 m/s",
+        "soundbeam_tau": "delay from neighbour to neighbour",
+        "soundbeam_N": "number of loudspeakers",
+        "soundbeam_L": "level of the side beam against the beam",
+        "soundbeam_dL": "difference of the levels",
+        "soundbeam_p1": "sound pressure of eight loudspeakers in step",
+        "soundbeam_p2": "sound pressure of a single one"
+      }
+    }
+  }
+}

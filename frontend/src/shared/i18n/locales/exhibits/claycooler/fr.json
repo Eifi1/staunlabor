@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "claycooler": {
+      "at": {
+        "pots": "Un petit pot en terre cuite est posé dans un grand, avec du sable mouillé entre les deux. Des légumes sont dans le petit, et un linge mouillé couvre le tout. Il n’y a pas de prise.",
+        "play": "Versez de l’eau sur le sable et attendez. Jusqu’où les légumes se refroidissent-ils ? Et que se passe-t-il quand l’air est humide ?"
+      },
+      "view_scene": "Deux pots en terre cuite l’un dans l’autre, en coupe, du sable mouillé entre eux, des légumes dedans ; de la vapeur monte de la paroi et du linge",
+      "view_chart": "Température de l’air, du pot et des légumes pendant 48 heures avec un seul remplissage d’eau",
+      "view_trick": "Température du pot mouillé, de l’air sec à l’air humide, par vent faible et par vent fort",
+      "scene": {
+        "hour": "après {{h}} h",
+        "air": "Air",
+        "humidity": "Humidité",
+        "wind": "Vent",
+        "pot": "Pot",
+        "food": "Légumes",
+        "water": "Eau dans le sable"
+      },
+      "chart": {
+        "up": "°C",
+        "hours": "heures",
+        "humidity": "humidité de l’air en %",
+        "air": "air",
+        "pot": "pot",
+        "food": "légumes",
+        "wet": "thermomètre mouillé",
+        "calm": "pot, vent de 0,2 m/s",
+        "windy": "pot, vent de 5 m/s",
+        "caption": "Un remplissage d’eau, 48 heures. Tant que le sable est mouillé, le pot reste frais. Ensuite, il redevient aussi chaud que l’air."
+      },
+      "play": {
+        "title": "Le pot dans le pot",
+        "hint": "Laissez passer les deux jours. Comparez ensuite le désert avec la chaleur humide.",
+        "caption": "Les pots en coupe. Plus le sable est foncé, plus il contient d’eau. Les lignes ondulées sont de l’eau qui s’évapore : plus il y en a, plus l’eau s’en va.",
+        "desert": "Désert",
+        "damp": "Chaleur humide",
+        "mild": "Jour d’été",
+        "hour": "Temps depuis l’arrosage",
+        "hour_hint": "Au début, le pot et les légumes sont aussi chauds que l’air.",
+        "air": "Température de l’air",
+        "air_hint": "Le pot est à l’ombre, et les murs autour sont aussi chauds que l’air. Le modèle n’a ni jour ni nuit.",
+        "humidity": "Humidité de l’air",
+        "humidity_hint": "Combien de vapeur d’eau l’air contient, comparé au maximum possible à cette température.",
+        "wind": "Vent",
+        "wind_hint": "À quelle vitesse l’air passe le long du pot. À l’intérieur, c’est souvent moins de 1 m/s ; 5 m/s, c’est dehors une bonne brise.",
+        "water": "Eau sur le sable",
+        "water_hint": "Elle est versée une seule fois, au début.",
+        "status": {
+          "dry": "L’eau est épuisée depuis l’heure {{dry}}. Le pot redevient aussi chaud que l’air ; les légumes sont maintenant à {{food}} °C.",
+          "damp": "L’air est trop humide : peu d’eau s’évapore, et le pot devient au plus {{drop}} °C plus frais que lui.",
+          "cooling": "L’eau s’évapore et le pot se refroidit. Les légumes sont maintenant à {{food}} °C et vont vers {{pot}} °C.",
+          "cold": "Au frais : les légumes sont à {{food}} °C, soit {{less}} °C de moins que l’air. Cela dure tant que le sable est mouillé."
+        },
+        "pot_tile": "Le pot mouillé descend à",
+        "drop_tile": "Plus frais que l’air de",
+        "wet_tile": "Thermomètre mouillé",
+        "litres_tile": "Eau en un jour",
+        "dry_tile": "Le sable est sec après",
+        "lasts": "L’eau dure plus de 48 heures",
+        "coldest_tile": "Légumes les plus frais",
+        "from_air_tile": "Chaleur de l’air",
+        "from_walls_tile": "Chaleur rayonnée alentour"
+      },
+      "model": {
+        "intro": "Pour s’évaporer, l’eau a besoin de chaleur. L’argile mouillée la cède et se refroidit. Mais plus elle est froide, plus il arrive de chaleur du dehors, et moins l’eau s’évapore. À une certaine température, les deux sont égaux. Le pot y reste.",
+        "balance": "À gauche, la chaleur qu’emporte l’eau qui s’évapore. À droite, ce qui vient du dehors : la chaleur de l’air qui passe et le rayonnement des alentours.",
+        "balance_numbers": "Dans le désert de la page, à 38 °C, 15 % d’humidité et 0,5 m/s de vent, ce sont 27 W venant de l’air et 31 W de rayonnement. Ensemble, ils évaporent 2,1 L d’eau par jour. Le pot reste à 23,1 °C.",
+        "loss": "Ce qui s’évapore dépend de la vapeur : juste au-dessus de l’argile mouillée, l’air en est plein ; plus loin, il en contient moins. Plus l’écart est grand, plus l’eau s’en va vite. Dans un air humide, il est petit.",
+        "loss_numbers": "À 30 °C et 85 %, le pot ne devient que 1,8 °C plus frais que l’air ; à 30 °C et 40 %, c’est 8,0 °C.",
+        "analogy": "Le même air apporte de la chaleur au pot et en emporte la vapeur. L’un se déduit donc de l’autre : deux fois plus de chaleur, c’est aussi deux fois plus de vapeur.",
+        "wet": "Dans le modèle, le pot ne descend pas plus bas qu’un thermomètre mouillé. Dans le désert de la page, celui-ci indique 19,0 °C. La même limite vaut pour une personne qui transpire :",
+        "measured": "Les vrais pots refroidissent moins que ce modèle. Au Mali, des chercheurs ont mesuré en 2017 dans de tels doubles pots 6,7 °C de moins que dans l’air en moyenne journalière, avec moins de 40 % d’humidité et des moyennes journalières de 29 à 37 °C. Le modèle donnerait 11,2 °C à 33 °C et 25 %. Certains pots étaient au soleil ou dans un coin sans courant d’air. De plus, le modèle est mouillé partout et ne connaît pas de toits brûlants.",
+        "cloth": "Le linge compte : dans le calcul plus détaillé du même groupe de recherche, un linge sec fait perdre 72 % du refroidissement.",
+        "milk": "Ce n’est pas un réfrigérateur. Le MIT D-Lab écrit que ces refroidisseurs ne conviennent pas à ce qui doit rester en permanence sous 20 °C, comme les médicaments, la viande et les produits laitiers. Les tomates, les aubergines et les légumes-feuilles s’y gardent plus longtemps, aussi parce qu’il fait humide dans le pot.",
+        "history": "Les jarres poreuses qui rafraîchissent leur eau sont très anciennes. Le pot dans le pot avec du sable mouillé a été popularisé dans les années 1990 par Mohamed Bah Abba dans le nord du Nigeria. Il a reçu pour cela un prix Rolex en 2001."
+      },
+      "computed": {
+        "system": "Pour le déroulement dans le temps, le navigateur calcule avec deux corps : le pot avec son sable et son linge, et les légumes dedans. Chacun a partout la même température.",
+        "pot": "Le pot se réchauffe de ce qui vient du dehors et des légumes, et se refroidit de ce qu’emporte l’eau. Pour le refroidir de 1 °C, il faut enlever 86,5 kJ. Quand il n’y a plus d’eau, le dernier terme disparaît.",
+        "food": "Les légumes, 3 kg traités comme de l’eau, n’échangent de la chaleur qu’avec le pot. Avec quelle facilité, c’est une hypothèse : 8 W par mètre carré et par degré. Les légumes sont donc en retard : dans le désert de la page, ils sont à 28,1 °C après 6 heures et à 24,2 °C après 12.",
+        "share": "C’est ainsi qu’on juge un tel refroidisseur : quelle part du chemin entre l’air et le thermomètre mouillé parcourt-il ? Dans le désert de la page, c’est 78 %. Pour leurs pots à 1 m/s, les chercheurs ont calculé environ 64 %, ce modèle plus simple 85 %.",
+        "solved": "Le navigateur trouve l’état de repos en divisant 60 fois par deux l’intervalle où il se trouve. Il calcule le déroulement par pas d’une minute. Après 19,1 heures, les 2 L sont épuisés.",
+        "left_out": "Absents du modèle : le jour et la nuit, le soleil, le sable qui cède plus lentement sa dernière eau, les endroits secs, l’ouverture du couvercle et l’air qui monte ou descend le long du pot même sans vent. Le calcul est donc le moins sûr par vent faible."
+      },
+      "sweet": {
+        "trick": "Un vent chaud refroidit le pot, il ne le réchauffe pas. Il apporte certes plus de chaleur, mais il emporte aussi plus de vapeur, dans la même mesure. S’il n’y avait que l’air et pas de rayonnement, le vent ne compterait pas du tout : sa force figure des deux côtés et se simplifie.",
+        "equation": "Sans rayonnement, il ne reste que ceci. À gauche, de combien le pot est plus frais ; à droite, combien de vapeur il manque encore à l’air. Le vent n’apparaît plus.",
+        "numbers": "Mais le rayonnement des alentours chauds n’augmente pas avec le vent. Plus il souffle, moins ce rayonnement compte. Dans le désert de la page, le pot descend à 25,1 °C à 0,2 m/s et à 19,7 °C à 5 m/s. Cela coûte de l’eau : 6,1 au lieu de 1,5 L par jour.",
+        "caption": "Air à 38 °C, sec à gauche, humide à droite. Dans l’air sec, le pot est bien plus frais que l’air ; dans l’air humide, l’écart se referme. Le point est le désert de la page.",
+        "chill": "Le vent prend aussi de la chaleur à la peau sèche ; en hiver, on le sent :"
+      },
+      "symbols": {
+        "mdot": "eau qui s’évapore en une seconde",
+        "L": "chaleur nécessaire pour évaporer un kilogramme d’eau",
+        "h": "chaleur que le vent apporte à un mètre carré pour chaque degré",
+        "A": "surface mouillée, 0,43 m²",
+        "T": "température de l’air ; en kelvins dans le rayonnement",
+        "Tp": "température du pot ; en kelvins dans le rayonnement",
+        "eps": "à quel point l’argile rayonne, 0,775 sur 1 au plus",
+        "sigma": "constante du rayonnement, 5,67 · 10⁻⁸",
+        "hm": "à quelle vitesse l’air emporte la vapeur",
+        "rhos": "vapeur dans un mètre cube d’air saturé, selon la température",
+        "phi": "humidité de l’air, en fraction",
+        "rho": "masse volumique de l’air, 1,2",
+        "cp": "chaleur qui réchauffe un kilogramme d’air de 1 °C, 1007",
+        "Le": "nombre de Lewis : combien de fois la chaleur se répand plus vite dans l’air que la vapeur, 0,82",
+        "C": "chaleur qui réchauffe les pots et le sable de 1 °C",
+        "Cf": "chaleur qui réchauffe les légumes de 1 °C, 12,6 kJ",
+        "Tf": "température des légumes",
+        "t": "temps",
+        "Q": "chaleur venant du dehors",
+        "G": "chaleur entre légumes et pot pour chaque degré, 1,4",
+        "eta": "part du chemin parcourue",
+        "Tw": "température du thermomètre mouillé"
+      }
+    },
+    "checks": {
+      "cases": {
+        "claycooler": {
+          "wet": {
+            "title": "Le plus frais possible pour l’argile mouillée",
+            "setting": "Air à 32 °C avec 15 % d’humidité.",
+            "reads": "Wikipedia : par évaporation, un tel air peut être refroidi jusqu’à presque 16 °C.",
+            "why": "Vérifie le thermomètre mouillé, la limite du pot : 15,5 °C. La source arrondit ; 3,5 % sont admis."
+          },
+          "kharkiv": {
+            "title": "Un pot qu’on a mesuré",
+            "setting": "Air à 18 °C avec 55 % d’humidité, vent de 1 m/s, 0,8 L d’eau.",
+            "reads": "Luniachek et ses collègues (Kharkiv, 2017) : après cinq heures, leur pot était à 13,5 °C, soit 4,5 °C de moins que la pièce, et continuait de refroidir lentement.",
+            "why": "Vérifie l’état de repos avec une mesure : 4,5 °C. Cette proximité tient en partie à la chance : ils n’ont pas mesuré le courant d’air, mais l’ont estimé à 1 ± 0,7 m/s. Dans cet intervalle, le modèle donne 3,8 à 4,8 °C ; 16 % sont donc admis."
+          },
+          "water": {
+            "title": "L’eau d’une journée",
+            "setting": "Air à 31 °C avec 30 % d’humidité, vent de 1 m/s.",
+            "reads": "Rehman et ses collègues (2020) : dans leur calcul éprouvé, un double pot au Mali consomme 1,96 L par jour.",
+            "why": "Vérifie combien s’évapore : 1,77 L. L’air est au milieu de l’intervalle que la source donne pour l’un de ses pots ; elle ne donne pas son vent, 1 m/s est une hypothèse. 12 % sont admis."
+          },
+          "pot": {
+            "title": "Le pot dans le désert",
+            "setting": "Air à 38 °C avec 15 % d’humidité, vent de 0,5 m/s.",
+            "reads": "Rehman et ses collègues (2020), équations 4 et 5 et tableau 1 : combien s’évapore et comment est fait le pot. Churchill et Bernstein : combien de chaleur le vent apporte à un cylindre.",
+            "why": "Vérifie la réponse de la page : 23,1 °C.",
+            "step": "On cherche la température à laquelle la chaleur de l’eau qui s’évapore égale celle de l’air et du rayonnement. Par mètre carré, ce sont 137 W des deux côtés à 23,1 °C."
+          },
+          "litres": {
+            "title": "L’eau dans le désert",
+            "setting": "Air à 38 °C avec 15 % d’humidité, vent de 0,5 m/s.",
+            "reads": "Rehman et ses collègues (2020), équations 4 et 5 : combien s’évapore. Tableau 1 : la taille du pot.",
+            "why": "Vérifie le passage de la température à l’eau : 2,06 L par jour.",
+            "step": "À 23,1 °C, 0,0559 g s’évaporent chaque seconde sur un mètre carré. Fois 0,426 m² et 86 400 secondes, cela fait 2,06 kg, soit 2,06 L."
+          },
+          "store": {
+            "title": "Ce que stockent l’argile et le sable",
+            "setting": "Le pot de la page, sans légumes.",
+            "reads": "Rehman et ses collègues (2020), tableau 1 : rayon, hauteur, masse volumique et capacité thermique de chaque couche.",
+            "why": "Vérifie l’inertie du pot : 86,5 kJ pour 1 °C. La durée du refroidissement en dépend.",
+            "step": "Chaque couche est un cylindre sans le suivant vers l’intérieur. Pot intérieur 6,2 kJ, sable 41,4 kJ, pot extérieur 39,0 kJ, ensemble 86,5 kJ."
+          }
+        }
+      },
+      "symbols": {
+        "claycooler_mdot": "eau qui s’évapore en une seconde",
+        "claycooler_L": "chaleur nécessaire pour évaporer un kilogramme d’eau",
+        "claycooler_h": "chaleur que le vent apporte à un mètre carré pour chaque degré",
+        "claycooler_A": "surface mouillée, 0,43 m²",
+        "claycooler_T": "température de l’air ; en kelvins dans le rayonnement",
+        "claycooler_Tp": "température du pot ; en kelvins dans le rayonnement",
+        "claycooler_eps": "à quel point l’argile rayonne, 0,775 sur 1 au plus",
+        "claycooler_sigma": "constante du rayonnement, 5,67 · 10⁻⁸",
+        "claycooler_hm": "à quelle vitesse l’air emporte la vapeur",
+        "claycooler_rhos": "vapeur dans un mètre cube d’air saturé, selon la température",
+        "claycooler_phi": "humidité de l’air, en fraction",
+        "claycooler_Tw": "température du thermomètre mouillé",
+        "claycooler_C": "chaleur qui réchauffe les pots et le sable de 1 °C",
+        "claycooler_r": "vapeur par kilogramme d’air sec",
+        "claycooler_psat": "pression maximale de la vapeur à une température",
+        "claycooler_beta": "r augmente d’autant de vapeur quand l’air se refroidit de 1 °C : 0,402",
+        "claycooler_rhoi": "masse volumique d’une couche",
+        "claycooler_ci": "chaleur qui réchauffe un kilogramme de la couche de 1 °C",
+        "claycooler_Vi": "volume de la couche"
+      }
+    }
+  }
+}

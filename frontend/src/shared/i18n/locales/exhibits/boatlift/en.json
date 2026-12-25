@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "boatlift": {
+      "at": {
+        "wheel": "In Falkirk in Scotland a wheel lifts boats by 24 m, on their way from one canal to another. At each end of its arm hangs a trough full of water. As the wheel turns, one trough rises and the other sinks.",
+        "boat": "A boat sails into one of the troughs. Should that one not be heavier now? It is not. Both troughs weigh the same, with a boat or without.",
+        "page": "Here you choose the boats and see what the troughs weigh and what the motors must do. Wheel and troughs start with Falkirk's figures. The boats are made up."
+      },
+      "view_scene": "On the left a wheel with two troughs at the ends of its arm. On the right both troughs larger, with water, boat and weight",
+      "view_power": "Curve of the motors' power over the four minutes of a half-turn",
+      "view_trick": "Three bars of steel, water and boat: equally tall without a boat and with one that sailed in, taller with one lowered in",
+      "scene": {
+        "rising": "rising trough",
+        "sinking": "sinking trough",
+        "water": "water",
+        "boat": "boat",
+        "no_boat": "no boat"
+      },
+      "power": {
+        "axis": "The motors' power, kW",
+        "middle": "halfway round: {{kw}} kW",
+        "minutes": "minutes",
+        "caption": "Dashed: what friction takes in this model. Under zero the motors must brake."
+      },
+      "trick": {
+        "without": "no boat",
+        "open": "boat, gates open",
+        "shut": "boat, gates shut",
+        "steel": "trough",
+        "water": "water",
+        "boat": "boat",
+        "caption": "A boat of 20 t: sailed in through the open gate, it takes the place of water. Lowered in with the gates shut, it comes on top."
+      },
+      "play": {
+        "title": "Choose the boats",
+        "hint": "Make a boat heavier and watch the weight of the troughs. Then let the wheel turn. What changes when a crane lowers the boat in with the gates shut?",
+        "caption": "The wheel is a sketch and turns 30 times as fast here as in Falkirk. On the right the troughs, larger. Dashed: the level in the rising trough before a boat came.",
+        "gates": "How does the boat get in?",
+        "gates_open": "sails in, gate open",
+        "gates_shut": "crane, gates shut",
+        "rising_t": "Boat in the rising trough",
+        "sinking_t": "Boat in the sinking trough",
+        "extra": "More water in the sinking trough",
+        "extra_hint": "How much higher the water stands there than in the rising trough, equally laden. Below zero it stands lower. Marked: 37 mm, the limit in Falkirk.",
+        "area": "A trough's water surface",
+        "area_hint": "In Falkirk about 200 m². The drawing keeps its width.",
+        "height": "Rise",
+        "height_hint": "In Falkirk 24 m. Time and friction stay the same in this model.",
+        "tiles": {
+          "motor": "The motors' work, half a turn",
+          "mean": "Power on average",
+          "given": "What the difference in weight gives",
+          "lone": "Rising trough with no counterweight",
+          "boat": "Its boat alone, no friction",
+          "free": "Extra water that covers the friction"
+        },
+        "status": {
+          "equal": "Both troughs weigh the same, {{load}} t each. The motors overcome friction only: {{kwh}} kWh for half a turn.",
+          "harder": "The rising trough is {{more}} t heavier. The motors must lift that too: {{kwh}} kWh for half a turn.",
+          "helps": "The sinking trough is {{more}} t heavier and helps. That leaves the motors {{kwh}} kWh over the half-turn.",
+          "brakes": "The sinking trough is {{more}} t heavier. That gives more than friction takes: the motors must brake {{kwh}} kWh away."
+        }
+      },
+      "sweet": {
+        "trick": "A floating boat pushes aside as much water as it weighs itself. As it sails into the trough through the open gate, that much water flows out into the canal. Afterwards the trough weighs what it weighed before.",
+        "balance": "So the two troughs balance each other as long as their water stands equally high. The sinking one pulls the rising one up. What is left for the motors is mainly friction.",
+        "numbers": "With its water a trough weighs 300 t. Lifting it alone by 24 m would take 19.6 kWh. The wheel takes 1.5 kWh for half a turn, a thirteenth of that. It is little more than a crane without any friction would need for the boat of 20 t alone: 1.3 kWh."
+      },
+      "model": {
+        "intro": "As long as the gates are open, the water in the trough stands as high as in the canal, whether or not a boat lies in it.",
+        "open": "The boat pushes aside the volume V, and that water weighs as much as the boat (Archimedes). That much is missing from the trough, and the boat brings as much along. It cancels out.",
+        "open_numbers": "In Falkirk an empty trough weighs 50 t, and with it go 250 t of water on about 200 m², 1.25 m deep on average. With a boat of 20 t it is 230 t of water and 20 t of boat, 300 t in all as before.",
+        "shut": "If the gates are already shut when a crane lowers the boat in, nothing can flow out. The water rises by Δz, and the trough gets heavier by the whole boat.",
+        "shut_numbers": "A boat of 20 t raises the water on 200 m² by 10 cm, and the trough weighs 320 t. If it is the rising one, the motors need 2.81 kWh in this model instead of 1.5.",
+        "energy_intro": "What if the troughs are not equally heavy? The heavier one gives energy as it sinks, or costs some as it rises.",
+        "energy": "The motors do the work of friction, less what the sinking trough gives up in height beyond what the rising one takes. If it is lighter, Δm is negative and the work grows.",
+        "energy_numbers": "A centimetre of water on 200 m² weighs 2 t and brings 0.13 kWh over 24 m. In this model 11.5 cm more in the sinking trough would cover all of the friction.",
+        "real": "In Falkirk a control system keeps the levels equal to within 37 mm, says the English Wikipedia. Other sources give other limits. The wrong way round, 37 mm cost 0.48 kWh here. Peterborough in Canada makes use of the difference: the upper trough takes in about 30 cm more water, some 131 t. It sinks 19.8 m and raises the other one, without a motor. That gives 7.1 kWh.",
+        "ship": "Why a floating ship stays upright is shown by"
+      },
+      "computed": {
+        "even": "The wheel turns evenly. The troughs move on a circle, so they rise and sink fastest halfway round and not at all at the top and the bottom.",
+        "power": "What the motors do at each moment: always the same against friction, less the power of the heavier sinking trough. Added up over the half-turn it gives the work E.",
+        "assumed": "From the sources come the rise of 24 m, 50 t for each trough, 500 t of water and boats together, 22.5 kW and 1.5 kWh for half a turn. From these follow 240 s. We assume that the 1.5 kWh hold for equally heavy troughs, that they stand for friction alone, and that they stay the same whatever the load, the troughs' surface and the rise.",
+        "left_out": "Left out are starting and stopping, the gears that keep the troughs level, the canals' pumps, wind and sloshing water. The boats are drawn as boxes of 80 m². Their draught is only a sketch."
+      },
+      "symbols": {
+        "m": "mass of the boat",
+        "rho": "density of the water, 1000 kg/m³",
+        "V": "displaced volume",
+        "M": "mass of the trough with all in it",
+        "M0": "mass of the empty trough",
+        "A": "water surface of the trough",
+        "z": "depth of the water before the boat",
+        "dz": "difference in the water's level",
+        "E": "the motors' work in half a turn",
+        "ER": "work against friction, 1.5 kWh = 5.4 MJ",
+        "dm": "how much heavier the sinking trough is",
+        "g": "acceleration of free fall",
+        "h": "rise",
+        "P": "the motors' power",
+        "PR": "power against friction, 22.5 kW",
+        "T": "time of half a turn",
+        "t": "time since the start"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "boatlift_rho": "density of the water, 1000 kg/m³",
+        "boatlift_A": "water surface of the trough",
+        "boatlift_dz": "difference in the water's level",
+        "boatlift_dm": "how much heavier the sinking trough is",
+        "boatlift_E": "the motors' work in half a turn",
+        "boatlift_ER": "work against friction, 1.5 kWh = 5.4 MJ",
+        "boatlift_g": "acceleration of free fall",
+        "boatlift_h": "rise",
+        "boatlift_T": "time of half a turn",
+        "boatlift_PR": "power against friction, 22.5 kW",
+        "boatlift_m": "mass of the boat",
+        "boatlift_m12": "boats in the two troughs",
+        "boatlift_w12": "water in the two troughs"
+      },
+      "cases": {
+        "boatlift": {
+          "same_weight": {
+            "title": "Two boats, and still 500 t",
+            "setting": "A boat of 35 t in the rising trough, one of 10 t in the sinking one, sailed in through open gates.",
+            "reads": "The water and boats of both troughs always weigh 500 t together.",
+            "why": "Checks the main point: the boat takes the place of water of the same weight."
+          },
+          "centimetre": {
+            "title": "A centimetre of water: 2 t",
+            "setting": "The water stands 1 cm higher in the sinking trough, on 200 m².",
+            "reads": "In Falkirk a centimetre of water amounts to about two tonnes.",
+            "why": "Checks how sensitive the balance is to the level of the water."
+          },
+          "half_turn": {
+            "title": "Half a turn in 240 s",
+            "setting": "Both troughs equally heavy.",
+            "reads": "22.5 kW drive the wheel, and half a turn takes 1.5 kWh.",
+            "why": "Checks that the source's power and energy fit together. Another source gives about four minutes.",
+            "step": "Energy over power gives the time: 5,400,000 J / 22,500 W = 240 s."
+          },
+          "peterborough": {
+            "title": "Peterborough: 131 t drive the lift",
+            "setting": "Troughs of 429 m², the water in the sinking one 30.5 cm higher, a rise of 19.8 m.",
+            "reads": "A foot more of water in the upper trough weighs 130.6 t.",
+            "why": "Checks the same sum on another lift, one that runs on the difference. The source's dimensions are rounded."
+          },
+          "level_limit": {
+            "title": "37 mm the wrong way: 1.98 kWh",
+            "setting": "The water in the sinking trough stands 3.7 cm lower.",
+            "reads": "The control system keeps the levels equal to within 37 mm.",
+            "why": "Checks what a difference at the limit costs the motors.",
+            "step": "37 mm on 200 m² are 7400 kg. Raised by 24 m: 7400 · 9.80665 · 24 = 1.742 MJ, which is 0.484 kWh. Add the 1.5 kWh of friction."
+          },
+          "gates_shut": {
+            "title": "With the gates shut: 2.81 kWh",
+            "setting": "A crane lowers a boat of 20 t into the rising trough, the gates shut.",
+            "reads": "Sailing in, a boat displaces its own weight of water, which leaves the trough.",
+            "why": "Checks the reverse: if the water cannot leave, the boat counts in full.",
+            "step": "If nothing flows out, the trough is 20,000 kg heavier. 20,000 · 9.80665 · 24 = 4.707 MJ, which is 1.308 kWh. Add the 1.5 kWh of friction."
+          }
+        }
+      }
+    }
+  }
+}

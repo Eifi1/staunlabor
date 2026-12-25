@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "thermalbridge": {
+      "at": {
+        "wall": "Egy ház fala, felvágva: belül betonkövek, kívül téglák, közöttük üveggyapot. Bent 20 °C van, kint −5 °C.",
+        "gap": "Egy sáv az egész falon áthalad: a 20 cm vastag betonfödém. Ott nincs gyapot. Az ilyen helyet hőhídnak hívják. Tegyen a falba vastagabb gyapotot, vagy zárja be a rést. Melyikkel marad több hő a házban?",
+        "computed": "A falat kiszámítjuk: egy emelet magas, egy sávval. Az ablakok, a sarkok és a réseken átáramló levegő nem tartozik hozzá."
+      },
+      "view_wall": "A fal metszete, a hőmérsékletek színekkel: balra a szoba, jobbra a külső levegő, középen a sáv",
+      "view_help": "Három sáv: a fal hővesztesége most, 10 cm-rel több gyapottal és bezárt réssel",
+      "view_face": "A fal belső oldalának hőmérséklete a magasság mentén, a páratartalom két határával",
+      "view_loss": "A hőveszteség a gyapot vastagsága szerint, betonfödémmel és anélkül",
+      "scene": {
+        "room": "Szoba",
+        "outside": "Kint",
+        "strip": {
+          "wood": "Fa",
+          "concrete": "Beton",
+          "steel": "Acél"
+        }
+      },
+      "help": {
+        "now": "A fal, ahogy most áll",
+        "thicker": "10 cm-rel több gyapottal",
+        "closed": "Bezárt réssel",
+        "caption": "Egy méter fal hővesztesége egy emelet magasságban, wattban."
+      },
+      "face": {
+        "mould": "80% páratartalom:",
+        "dew": "Víz csapódik ki:",
+        "axis": "Magasság a sáv közepe fölött, m",
+        "caption": "Milyen meleg a fal belül. A felső szaggatott vonal alatt a szoba levegőjének a falnál 80%-nál nagyobb a páratartalma, az alsó alatt víz csapódik ki. Szürke: a sáv."
+      },
+      "loss": {
+        "gap": "betonfödémmel",
+        "closed": "rés nélkül",
+        "watts": "Watt",
+        "axis": "A gyapot vastagsága, cm",
+        "caption": "Egy méter fal vesztesége, ha kint −5 °C van. A két pont egy magasságban van: 40 cm gyapot a betonfödémmel, 10 cm rés nélkül."
+      },
+      "play": {
+        "title": "Gyapot vagy rés?",
+        "hint": "Tegyen hozzá gyapotot, vagy zárja be a rést. Figyelje a három sávot és a hideg helyet belül.",
+        "bridge": "Mi megy át a gyapoton?",
+        "bridges": {
+          "none": "Semmi",
+          "wood": "Fa",
+          "concrete": "Beton",
+          "steel": "Acél"
+        },
+        "more": "+{{cm}} cm gyapot",
+        "close": "Rés bezárása",
+        "caption": "A piros meleg, a kék hideg; két fehér vonal között 5 °C van. Balra a fal leghidegebb hőmérséklete áll. Narancssárga csík a falon: 80%-nál nagyobb páratartalom; kék csík: víz csapódik ki.",
+        "wool": "A gyapot vastagsága",
+        "width": "A sáv vastagsága",
+        "width_hint": "Egy betonfödém körülbelül 20 cm, egy acéllemez 1 cm, egy faoszlop 6 cm.",
+        "outside": "Levegő kint",
+        "inside": "Levegő a szobában",
+        "humidity": "Páratartalom a szobában",
+        "humidity_hint": "Relatív páratartalom a szoba közepén.",
+        "heat_tile": "Veszteség egy méter falon",
+        "strips_tile": "Az egyszerű összeg",
+        "face_share_tile": "A sáv felülete",
+        "heat_share_tile": "A sáv többletvesztesége",
+        "u_tile": "Az egész fal U-értéke",
+        "psi_tile": "ψ pótlék",
+        "plain_face_tile": "A fal a réstől távol",
+        "damp_tile": "Páratartalom a leghidegebb helyen",
+        "status": {
+          "none": "A gyapotban nincs rés. 10 cm-rel több belőle {{wool}} W-ot takarít meg.",
+          "better": "Itt a sáv jobban visszatartja a hőt, mint mellette a fal: nélküle {{more}} W-tal több veszne el. 10 cm-rel több gyapot {{wool}} W-ot takarít meg.",
+          "closing": "A rés bezárása {{closing}} W-ot takarít meg, 10 cm-rel több gyapot {{wool}} W-ot.",
+          "wool": "10 cm-rel több gyapot {{wool}} W-ot takarít meg, a rés bezárása {{closing}} W-ot.",
+          "wet": "A leghidegebb hely belül {{t}} °C-os: ott víz csapódik ki a szoba levegőjéből.",
+          "damp": "A leghidegebb hely belül {{t}} °C-os: ott a szoba levegőjének páratartalma 80% vagy több.",
+          "dry": "A leghidegebb hely belül {{t}} °C-os: ott a szoba levegőjének páratartalma 80% alatt van."
+        }
+      },
+      "model": {
+        "layers": "Minden réteg visszatartja a hőt, annál jobban, minél vastagabb és minél rosszabbul vezet. Ezt hővezetési ellenállásnak hívják. Az egymás mögötti rétegek ellenállása összeadódik. A két felületnél a levegőnek is van ellenállása.",
+        "sum": "A rés nélküli fal P vesztesége. U az U-érték: az összes ellenállás együttesének reciproka.",
+        "first": "10 cm gyapottal a teljes ellenállás 2,89 m²·K/W, ebből 2,5 a gyapoté. E fal egy métere egy 2,5 m-es emeleten 21,6 W-ot veszít. Gyapot nélkül 160,9 W lenne. Az első 10 cm tehát 139 W-ot takarít meg, a következő 10,0 W-ot, az utána következő 3,7 W-ot.",
+        "gap": "Ha a betonfödém áthalad a gyapoton, a veszteség 21,6-ról 44,9 W-ra nő. A sáv a felület 8%-át foglalja el, és a veszteség 52%-a miatta van. A rés bezárása 23,2 W-ot takarít meg, 10 cm-rel több gyapot 12,9 W-ot. Ez nem minden falra igaz: ha csak 5 cm vagy kevesebb gyapot van benne, 10 cm-rel több gyapot többet segít, mint a rés bezárása.",
+        "psi": "A szakemberek a rést pótlékként adják meg: a ψ (pszí) a többletveszteség a rés hosszának minden méterére és minden fok különbségre. A betonfödém ψ-je itt 0,93 W/(m·K).",
+        "sideways": "Ha a sávot és a falat külön számoljuk, majd összeadjuk, 37,1 W jön ki, vagyis túl kevés. A hő ugyanis oldalra is áramlik: a sáv melletti falból a sávba. Ezt mutatják a képen a vonalak, amelyek meghajlanak körülötte.",
+        "steel": "Acélnál látszik a legjobban. Egy 1 cm-es lemez a felület 0,4%-át foglalja el. Az egyszerű összeg szerint 1,3 W-ba kerül, a modellben 16,0 W-ba: ez a teljes veszteség 43%-a. A hőt mindkét oldalon a kövekből szedi össze. Egy 6 cm-es faoszlop ezzel szemben csak 0,5 W-ba kerül.",
+        "cold": "Ahol sok hő folyik el, ott belül hideg a fal: a betonfödém előtt 11,4 °C, tőle távol 18,9 °C. A hideg levegő kevesebb vízgőzt tud befogadni. A hideg helyen ezért ugyanannak a szobalevegőnek nagyobb a relatív páratartalma.",
+        "damp": "A páratartalom a falnál. A levegőben lévő gőz ugyanannyi marad; csak az függ a hőmérséklettől, hogy legfeljebb mennyit tud befogadni.",
+        "mould": "A 20 °C-os, 50%-os páratartalmú szobalevegő egy 12,6 °C-os felületnél éri el a 80%-ot; 9,3 °C-on víz csapódik ki. Az osztrák minisztérium penészről szóló útmutatója szerint ha a felületen 80% van, sok penészfaj megnőhet, ha ez hosszabb ideig tart. Hogy egy valódi falon nő-e penész, azt ez az oldal nem mondja meg.",
+        "thermal": "A hőképek kívülről és belülről is megmutatják az ilyen helyeket. Mit lát egy hőkamera, és mit nem:",
+        "thermos": "Hogyan zárható el a hő három útja egy palackban:",
+        "igloo": "Hogyan szigetel még a hó is:"
+      },
+      "computed": {
+        "grid": "A falat kis téglalapokra osztjuk, a sávnál és a rétegek határán finomabbakra. Mindegyikben azt a hőmérsékletet keressük, amely akkor áll be, ha sokáig egyformán hideg van.",
+        "balance": "Ekkor minden téglalapba annyi hő folyik be, amennyi kifolyik belőle. Az összeg a négy n szomszédra vonatkozik. A két felületnél a levegő lép a szomszéd helyébe.",
+        "solved": "Ez több száz egyenlet, minden téglalapra egy. A számítógép egyetlen menetben, behelyettesítéssel oldja meg őket, nem közelítéssel. Mivel a fal a sáv fölött és alatt ugyanolyan, elég a fele.",
+        "held": "Ugyanezt a módszert az ISO 10211 szabvány második próbaesetén ellenőriztük, egy szigetelésbe ágyazott kis alumíniumprofilon: mind a kilenc hőmérsékletet 0,1 °C-on belül, a méterenkénti 9,5 W hőáramot 0,1 W-on belül adja vissza.",
+        "left_out": "Feltételezzük, hogy minden 2,5 m-es emeleten egy sáv van, és a beton vezetőképessége 2,5 W/(m·K). A sáv itt a fal felületeinél véget ér. A valóságban a födém belül folytatódik, kívül gyakran erkélyként. Kimaradtak a sarkok, az ablakok, a huzat, a nap és a falban lévő víz is. Aki valóban megszakít egy födémet, annak továbbra is tartania kell; a résből valamennyi megmarad."
+      },
+      "sweet": {
+        "trick": "Mert a gyapot csak ott segít, ahol van. Ha több van belőle, kisebb lesz a gyapoton átmenő veszteség. Az azonban már amúgy is kicsi, a rés pedig megmarad.",
+        "slab": "Igaz, a betonfödém is hosszabb lesz, ha vastagabb a fal. De 10 cm beton csak annyira tartja vissza a hőt, mint 1,6 mm üveggyapot.",
+        "same": "Ezért veszít ez a fal a betonfödémmel és 40 cm gyapottal 21,6 W-ot, ugyanannyit, mint 10 cm gyapottal és rés nélkül.",
+        "thin": "Fordítva is igaz: ahol még alig van gyapot, ott először a gyapot segít. És minél jobban szigetelt egy ház, annál nagyobb lesz a rések része."
+      },
+      "symbols": {
+        "P": "a fal hővesztesége",
+        "U": "a rés nélküli fal U-értéke",
+        "A": "a fal felülete, egy méter hosszra 2,5 m²",
+        "Ti": "hőmérséklet a szobában",
+        "Te": "hőmérséklet kint",
+        "R": "a levegő ellenállása a falnál belül (0,13) és kívül (0,04)",
+        "d": "a k-adik réteg vastagsága",
+        "psi": "a rés pótléka",
+        "Pgap": "a réses fal vesztesége egy méter hosszra",
+        "phis": "relatív páratartalom a falnál",
+        "phi": "relatív páratartalom a szobában",
+        "es": "gőznyomás, amelynél a levegő telített",
+        "Ts": "a fal hőmérséklete belül",
+        "Tn": "a téglalap és n szomszédja hőmérséklete",
+        "G": "milyen jól jut a hő az n szomszédhoz, egy méter mélységre",
+        "b": "a közös oldal szélessége",
+        "h": "a téglalap és a szomszéd mérete, egyiktől a másik felé mérve",
+        "lambdan": "hővezetési tényező a téglalapban és a szomszédban",
+        "lambda": "a k-adik réteg hővezetési tényezője: betonkő 1,13, üveggyapot 0,04, tégla 0,77"
+      }
+    },
+    "checks": {
+      "cases": {
+        "thermalbridge": {
+          "cavity": {
+            "title": "Egy 5 cm gyapotos fal U-értéke",
+            "setting": "5 cm üveggyapot, rés nélkül.",
+            "reads": "Wikipédia, „Thermal transmittance”: a tégla, 5 cm üveggyapot és a betonkő együtt 1,64 m²·K/W, tehát 0,61 W/(m²·K).",
+            "why": "A rétegeket és a két felületet ellenőrzi. Ez a fal az oldal fala."
+          },
+          "mould": {
+            "title": "Hol éri el a levegő a 80%-ot",
+            "setting": "22 °C-os szoba, 50% páratartalom.",
+            "reads": "Az osztrák minisztérium penészről szóló útmutatója: egy 14,5 °C-os felületnél ez a levegő 80%-os.",
+            "why": "A falnál mért páratartalom képletét ellenőrzi. Ez a felső szaggatott vonal a hőmérsékletek képén."
+          },
+          "dew": {
+            "title": "Hol csapódik ki víz",
+            "setting": "22 °C-os szoba, 50% páratartalom.",
+            "reads": "Ugyanaz az útmutató: a harmatpont körülbelül 11 °C.",
+            "why": "Ugyanazt a képletet ellenőrzi 100%-nál. Ez az alsó szaggatott vonal."
+          },
+          "face": {
+            "title": "Milyen meleg a fal belül",
+            "setting": "5 cm üveggyapot, rés nélkül, 20 °C és −5 °C.",
+            "reads": "Az útmutató: Θsi = Θi − U·Rsi·(Θi − Θe). Wikipédia: 1,64 m²·K/W, ebből 0,13 a belső felületnél.",
+            "why": "Azt a hőmérsékletet ellenőrzi, amelyet a rács a felületen talál.",
+            "step": "A 25 fokból 1,64 részből 0,13 rész esik a felületre, ez 1,98 fok. 20 − 1,98 az 18,0 °C."
+          },
+          "plain": {
+            "title": "A rács rés nélkül",
+            "setting": "10 cm üveggyapot, rés nélkül, 20 °C és −5 °C.",
+            "reads": "Wikipédia: Φ = A·U·(T₁ − T₂), továbbá a rétegek ellenállása.",
+            "why": "Rés nélkül a rácsnak ugyanazt kell adnia, mint az egyszerű összegnek.",
+            "step": "Az ellenállások összege 2,89 m²·K/W. 2,5 m² szorozva 25 fokkal, osztva 2,89-dal, az 21,6 W."
+          },
+          "strips": {
+            "title": "Egy acéllemez az egyszerű összeggel",
+            "setting": "10 cm üveggyapot, 1 cm-es acéllemez, 20 °C és −5 °C.",
+            "reads": "Wikipédia, „R-value”: először minden rész U-értéke, aztán az átlag a felület szerint.",
+            "why": "Azt az egyszerű összeget ellenőrzi, amellyel az oldal a rácsát összeveti. A modellben a veszteség nagyobb, 37,7 W.",
+            "step": "Az acélon át: 0,13 + 0,006 + 0,04 = 0,176 m²·K/W; 0,01 m² osztva 0,176-tal, szorozva 25 fokkal, az 1,42 W. A többin át: 2,49 m² osztva 2,89-dal, szorozva 25 fokkal, az 21,55 W. Együtt 23,0 W."
+          }
+        }
+      },
+      "symbols": {
+        "thermalbridge_Ti": "hőmérséklet a szobában",
+        "thermalbridge_Te": "hőmérséklet kint",
+        "thermalbridge_Ri": "a levegő ellenállása a falnál belül, 0,13",
+        "thermalbridge_Re": "a levegő ellenállása a falnál kívül, 0,04",
+        "thermalbridge_RW": "a három réteg ellenállása",
+        "thermalbridge_phi": "relatív páratartalom a szobában",
+        "thermalbridge_es": "gőznyomás, amelynél a levegő telített",
+        "thermalbridge_U": "a fal U-értéke",
+        "thermalbridge_T80": "hőmérséklet, amelynél a levegő páratartalma 80%",
+        "thermalbridge_Td": "harmatpont",
+        "thermalbridge_Ts": "a fal hőmérséklete belül",
+        "thermalbridge_P": "egy méter fal hővesztesége",
+        "thermalbridge_A": "a fal felülete, 2,5",
+        "thermalbridge_UA1": "a sáv U-értéke és felülete",
+        "thermalbridge_UA2": "a fal többi részének U-értéke és felülete"
+      }
+    }
+  }
+}

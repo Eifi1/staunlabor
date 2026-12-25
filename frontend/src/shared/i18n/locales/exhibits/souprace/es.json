@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "souprace": {
+      "names": {
+        "ball": "Bola",
+        "cylinder": "Cilindro",
+        "ring": "Aro",
+        "can": "Lata"
+      },
+      "view_race": "Cuatro pistas en una rampa con una bola, un cilindro, un aro y una lata de sopa",
+      "view_energy": "Qué parte de la energía está en el avance al pie de la rampa, para cada uno de los cuatro",
+      "view_tie": "Tiempo de la lata con sopas más o menos espesas, frente a la bola, el cilindro y el aro",
+      "energy": {
+        "caption": "En color: la parte de la energía que está en el avance al pie de la rampa. El resto está en el giro. Con sopa líquida, una parte también se ha convertido en calor, y la barra sola no dice quién llega primero."
+      },
+      "tie": {
+        "up": "Tiempo hasta el pie de la rampa, s",
+        "along": "Viscosidad de la sopa, mm²/s",
+        "caption": "Más abajo es más rápido. Curva: la lata en 2 m de rampa a 10°, según la sopa. Círculos: aquí llega a la vez que la bola o el cilindro."
+      },
+      "at": {
+        "ramp": "En lo alto de una rampa hay una bola, un cilindro macizo, un aro y una lata de sopa. Los cuatro se sueltan en el mismo instante.",
+        "guess": "Primero adivine quién gana. Luego ponga otra sopa en la lata y déjelos rodar de nuevo."
+      },
+      "play": {
+        "title": "Soltar los cuatro",
+        "hint": "Adivine quién llega primero abajo e inicie la carrera. Después cambie lo que hay en la lata.",
+        "contents": "En la lata",
+        "contents_liquid": "Líquido",
+        "contents_solid": "Sólido",
+        "contents_free": "Nunca gira",
+        "viscosity": "Viscosidad de la sopa",
+        "viscosity_hint": "El agua tiene 1 mm²/s, el aceite de oliva unos 60 y la miel más de 1000. Aquí el caldo claro cuenta como agua.",
+        "steel": "Acero de la lata",
+        "steel_hint": "El acero siempre gira con la lata. Una lata real tiene unos 50 g. La sopa pesa 296 g.",
+        "angle": "Inclinación de la rampa",
+        "length": "Longitud de la rampa",
+        "size": "Radio de la bola, el cilindro y el aro",
+        "size_hint": "Pruébelo: los tiempos de los tres no cambian. Su peso tampoco importa.",
+        "caption": "La lata se ve de frente, como si su tapa fuera de vidrio. Los puntos flotan en la sopa y muestran cuánto gira con la lata. Cuerpos y pistas no están a la misma escala, y las pistas se dibujan más planas. La cuña de abajo muestra la inclinación real.",
+        "start_tile": "Lata al salir: aceleración frente a deslizarse libremente",
+        "foot_tile": "Lata al pie de la rampa",
+        "end_tile": "Lata cuando el contenido sigue el ritmo",
+        "grip_tile": "Agarre que necesita la rampa (coeficiente de rozamiento)",
+        "status": {
+          "guess": "Los cuatro están listos. ¿Qué cree: quién llega primero abajo?",
+          "rolling": "Están rodando.",
+          "down": "Abajo, por orden: {{places}}."
+        }
+      },
+      "sweet": {
+        "energy": "La rampa da a cada cuerpo la misma energía por kilogramo. Quien rueda tiene que repartirla: una parte lo hace avanzar, la otra se va en el giro. De los cuerpos sólidos, el más rápido es el que menos gasta en girar.",
+        "shape": "En el aro todo está en el borde, donde se mueve más deprisa. Solo le queda la mitad de la energía para avanzar. Al cilindro le queda el 67 %, a la bola el 71 %. En estos tres solo cuenta cómo está repartida la masa, no su tamaño ni su peso.",
+        "soup": "Una sopa líquida hace lo que ningún cuerpo sólido puede: se queda atrás en el giro. La lata rueda a su alrededor y casi solo gira el acero. Así, en el modelo, el 84 % de la energía va al avance y la lata gana incluso a la bola.",
+        "thick": "Cuanto más espesa es la sopa, antes la arrastra la pared. Así, la lata arranca deprisa y solo pierde su ventaja de velocidad por el camino: con 50 mm²/s, en el modelo, llega abajo antes que la bola, aunque allí ya rueda algo más despacio. En esta rampa, en el modelo, la lata queda detrás de la bola a partir de 79 mm²/s, y también detrás del cilindro a partir de 316 mm²/s. Al aro le gana siempre, incluso con la sopa congelada."
+      },
+      "model": {
+        "intro": "Al rodar, avance y giro van unidos. Para ir más deprisa hay que girar más deprisa. Por eso un cuerpo que rueda se comporta como si tuviera más masa de la que tiene.",
+        "roll": "Así acelera un cuerpo que rueda sin deslizar. β dice cuán afuera está su masa. La masa y el radio se cancelan.",
+        "betas": "Para la bola maciza β = 2/5, para el cilindro macizo 1/2, para el aro fino 1. En 2 m de rampa a 10° la bola tarda 1,81 s, el cilindro 1,88 s y el aro 2,17 s.",
+        "grip": "El giro viene del rozamiento con el suelo. El coeficiente de rozamiento debe ser al menos así de grande; si no, el cuerpo desliza.",
+        "slide": "Con un coeficiente de rozamiento de 0,5 el aro desliza a partir de 45°, el cilindro de 56° y la bola de 60°. La rampa llega aquí a 30°, y el modelo supone que agarra lo suficiente.",
+        "can": "La lata viene de un experimento de clase: 65 mm de ancho, pared de 38,5 g, dos tapas de 6,25 g cada una y 296 g de caldo. La pared gira como un aro, las tapas como discos.",
+        "ends": "Arriba: la sopa aún no gira y queda el 89 % de la aceleración sin giro alguno. Abajo: el contenido sigue el ritmo y queda el 64 %, como en una lata de contenido sólido.",
+        "liquid": "Entre medias, la pared roza la sopa. El movimiento avanza hacia dentro capa a capa, tanto más deprisa cuanto más espesa es la sopa. Junto a la pared, la sopa va tan deprisa como la lata.",
+        "spread": "Eso tarda más o menos R²/ν: con agua unos 18 minutos, con un aceite de 100 mm²/s 11 s. Con agua, la lata llega abajo en el modelo mucho antes, a los 1,66 s.",
+        "real": "Un caldo real no fluye con tanto orden. Según un cálculo de Supekar y Panchagnula, este flujo se vuelve inestable, con agua casi enseguida. Es probable que los remolinos arrastren entonces la sopa antes que en el modelo. Aun así, en las clases de Richard Bankhead en un college de EE. UU., la lata de caldo de pollo ganó con claridad a otras cuatro latas. Allí no rodó ninguna bola.",
+        "ramp_link": "Cómo una bola que rueda va cada vez más deprisa se oye aquí:",
+        "maxwell_link": "Y aquí casi toda la energía está en el giro:"
+      },
+      "computed": {
+        "closed": "La fuerza no cambia, así que bastan fórmulas cerradas, sin pasos de tiempo. Para los tres cuerpos sólidos el recorrido es a·t²/2. Para la lata con líquido se añade una suma.",
+        "sum": "La velocidad de la lata, hallada con la transformada de Laplace. Cada sumando es un patrón del flujo que se apaga con el tiempo. La segunda línea dice qué patrones hay. La página toma los cien primeros.",
+        "parts": "Esto aporta cada patrón. Al principio todos se cancelan justo, porque la lata está quieta.",
+        "left_out": "No se tienen en cuenta: los remolinos en la sopa, el rozamiento de la sopa con las tapas, una burbuja de aire en la lata, la resistencia a la rodadura y el aire. En el modelo nada desliza."
+      },
+      "symbols": {
+        "a": "aceleración",
+        "g": "aceleración de la gravedad, 9,81",
+        "alpha": "inclinación de la rampa",
+        "I": "momento de inercia: la resistencia a girar más deprisa",
+        "m": "masa del cuerpo",
+        "r": "radio del cuerpo",
+        "M": "masa de toda la lata",
+        "S": "inercia del acero: la pared más la mitad de las tapas",
+        "mf": "masa de la sopa",
+        "t": "tiempo",
+        "nu": "viscosidad cinemática de la sopa",
+        "R": "radio de la lata",
+        "beta": "cuán afuera está la masa",
+        "mu": "coeficiente de rozamiento entre cuerpo y rampa",
+        "a0": "aceleración de la lata al salir",
+        "aend": "aceleración cuando el contenido sigue el ritmo",
+        "u": "velocidad de la sopa alrededor del eje de la lata",
+        "rr": "distancia al eje de la lata",
+        "v": "velocidad de la lata",
+        "C": "ventaja de velocidad que la lata conserva al final",
+        "Ak": "aportación de un patrón del flujo",
+        "k": "número de un patrón: cuanto mayor, más fino",
+        "kappa": "la lata en comparación con la sopa",
+        "J": "funciones de Bessel: las formas de onda en un círculo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "souprace_a": "aceleración",
+        "souprace_g": "aceleración de la gravedad, 9,81",
+        "souprace_alpha": "inclinación de la rampa",
+        "souprace_I": "momento de inercia: la resistencia a girar más deprisa",
+        "souprace_m": "masa del cuerpo",
+        "souprace_r": "radio del cuerpo",
+        "souprace_M": "masa de toda la lata",
+        "souprace_S": "inercia del acero: la pared más la mitad de las tapas",
+        "souprace_mf": "masa de la sopa",
+        "souprace_t": "tiempo",
+        "souprace_nu": "viscosidad cinemática de la sopa",
+        "souprace_R": "radio de la lata",
+        "souprace_v": "velocidad al pie de la rampa",
+        "souprace_L": "longitud de la rampa",
+        "souprace_h": "altura de la rampa",
+        "souprace_me": "masa de una tapa, 6,25 g",
+        "souprace_ms": "masa de la pared, 38,5 g",
+        "souprace_pim": "masa del acero entre masa del líquido",
+        "souprace_x": "recorrido de la lata; con acento circunflejo, su transformada de Laplace",
+        "souprace_s": "variable de la transformada de Laplace",
+        "souprace_lambda": "ceros de la función de Bessel J₁"
+      },
+      "cases": {
+        "souprace": {
+          "ball": {
+            "title": "La bola: 2,206 m/s",
+            "setting": "La rampa de la página, 2 m a 10°.",
+            "reads": "Si un cuerpo rueda sin deslizar, su aceleración es la fuerza dividida por m + I/r². Para una bola maciza, I = 2/5 · m · r².",
+            "why": "Comprueba la velocidad de la bola al pie de la rampa. A mano: a = 1,216 m/s², v = √(2 · 1,216 · 2) = 2,206 m/s."
+          },
+          "ring": {
+            "title": "El aro: 1,845 m/s",
+            "setting": "La rampa de la página, 2 m a 10°.",
+            "reads": "La pared de una lata sin tapas rueda como un aro y llega abajo a √(g·h), sea cual sea su masa y su radio.",
+            "why": "Comprueba la velocidad del aro. La rampa tiene 0,347 m de altura, así que √(9,807 · 0,347) = 1,845 m/s."
+          },
+          "broth": {
+            "title": "Caldo que nunca gira: 1,331",
+            "setting": "La lata de la página, con un contenido que nunca gira.",
+            "reads": "El caldo es muy poco viscoso, así que se supone que no gira. El cuadrado de la velocidad es entonces 1,77 · g · h.",
+            "why": "Comprueba la lata de la página con la fuente de la que procede. A mano: (25 + 77 + 592)/(18,75 + 77 + 296) = 1,77; la raíz es 1,331."
+          },
+          "tomato": {
+            "title": "Sopa de tomate espesa: 1,134",
+            "setting": "La misma lata con 303 g de contenido sólido.",
+            "reads": "La sopa de tomate concentrada se trata como un cilindro sólido que gira con la lata. El cuadrado de la velocidad es 1,29 · g · h.",
+            "why": "Comprueba la lata con contenido sólido. A mano: (25 + 77 + 606)/(18,75 + 77 + 454,5) = 1,29; la raíz es 1,134."
+          },
+          "settled": {
+            "title": "Un contenido muy espeso: 63,6 % de la aceleración",
+            "setting": "Una lata con 51 g de acero solo en la pared y 296 g de un líquido de 100 000 mm²/s.",
+            "reads": "Un tubo lleno de líquido acaba con una aceleración constante. No depende de la viscosidad, solo de la relación de las masas.",
+            "why": "Comprueba la aceleración de la lata al pie de la rampa cuando el líquido sigue el ritmo. A mano: π_m = 51/296, así que 2,345/3,689 = 0,636."
+          },
+          "oil": {
+            "title": "Aceite en la lata: 1,827 s",
+            "setting": "La lata de la página con un líquido de 100 mm²/s.",
+            "reads": "La transformada de Laplace de la velocidad de giro, para un tubo sin tapas lleno de líquido.",
+            "why": "Comprueba la suma con la que calcula la página por un camino totalmente distinto.",
+            "step": "La fuente solo da la transformada, no el tiempo. Aquí se le añaden las dos tapas, se pasa de velocidad a recorrido y se invierte numéricamente. El tiempo se acota hasta que el recorrido es de 2 m."
+          }
+        }
+      }
+    }
+  }
+}

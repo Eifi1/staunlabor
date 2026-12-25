@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "ladder": {
+      "at": {
+        "ladder": "Une échelle de 5 m est appuyée contre un mur lisse. Vide, elle tient bien. Quelqu’un monte, rien ne se passe jusqu’au milieu, et un peu plus haut le pied se dérobe.",
+        "you": "Ici, vous faites monter quelqu’un. Vous choisissez la pente de l’échelle, l’adhérence du sol et le poids de la personne."
+      },
+      "view_scene": "Une échelle contre un mur vue de côté, quelqu’un y monte ; des traits marquent le milieu et l’endroit où elle glisse, une barre sous le pied le frottement nécessaire",
+      "view_chart": "Le coefficient de frottement nécessaire, du pied au sommet, pour cette échelle et pour une échelle posée à 1 pour 4",
+      "view_trick": "Le coefficient de frottement nécessaire pour l’échelle vide, pour 15 kg et pour 75 kg : les trois lignes se croisent au milieu",
+      "scene": {
+        "middle": "milieu",
+        "slips": "ici elle glisse",
+        "gauge": "il faut {{need}}, il y a {{floor}}",
+        "angle": "angle {{deg}}°",
+        "steep": "1 pour {{n}}"
+      },
+      "chart": {
+        "this": "cette échelle, {{deg}}°",
+        "rule": "la même échelle posée à 1 pour 4",
+        "floor": "le frottement que donne le sol",
+        "foot": "pied",
+        "middle": "milieu",
+        "top": "sommet",
+        "place": "où se tient la personne",
+        "caption": "Le frottement qu’il faut au pied selon l’endroit où se tient la personne. Là où la ligne dépasse ce que donne le sol, l’échelle glisse."
+      },
+      "trick": {
+        "need": "coefficient de frottement nécessaire",
+        "empty": "vide",
+        "foot": "pied",
+        "middle": "milieu",
+        "top": "sommet",
+        "caption": "La même échelle à 65°, vide et avec deux personnes de poids différents. Sous le milieu, il lui faut moins de frottement que vide, au-dessus davantage."
+      },
+      "play": {
+        "title": "Faites monter quelqu’un",
+        "hint": "Démarrez et regardez la barre sous le pied. Redressez ensuite l’échelle : la personne arrive-t-elle en haut ?",
+        "caption": "L’échelle et la personne sont dessinées à l’échelle. La barre montre le frottement nécessaire, le cadre celui qu’il y a. Le moment où l’échelle glisse est calculé ; sa glissade jusqu’au sol est seulement dessinée.",
+        "flat": "Couchée, 60°",
+        "rule": "1 pour 4",
+        "enough": "Assez raide",
+        "place": "Hauteur sur l’échelle",
+        "place_hint": "0 % est le pied, 100 % le sommet.",
+        "angle": "Angle avec le sol",
+        "angle_hint": "1 pour 4 fait environ 76°.",
+        "friction": "Coefficient de frottement du sol",
+        "friction_hint": "Le plus grand frottement divisé par le poids sur le pied. 0,3 est supposé ; un manuel donne 0,5 pour bois sur bois.",
+        "climber": "Personne",
+        "climber_hint": "À 0 kg, l’échelle est vide.",
+        "ladder": "Échelle",
+        "wall": "Coefficient de frottement du mur",
+        "wall_hint": "0 est un mur parfaitement lisse.",
+        "need": "Coefficient nécessaire",
+        "need_note": "avec la personne là où elle est",
+        "empty": "Échelle vide",
+        "empty_note": "coefficient de frottement nécessaire",
+        "limit": "Tient jusqu’à",
+        "limit_note": "{{m}} m le long de l’échelle",
+        "top": "Jusqu’en haut dès",
+        "top_note": "à cette pente, elle tient même au sommet",
+        "push": "Poussée sur le mur",
+        "push_note": "égale au frottement au pied",
+        "push_rough": "au moins autant pour qu’elle tienne",
+        "status": {
+          "empty_holds": "L’échelle vide tient : il lui faut {{need}}, le sol donne {{floor}}.",
+          "empty_slips": "Elle glisse même vide : il lui faut {{need}}, le sol ne donne que {{floor}}.",
+          "at_once": "Trop couchée pour ce sol : elle glisse dès que quelqu’un se tient ne serait-ce qu’au pied.",
+          "slipped": "Elle a glissé : au-dessus de {{limit}} % de la longueur, il faut au pied plus que les {{floor}} que donne le sol.",
+          "only_with": "Elle ne tient que parce que quelqu’un se trouve en bas. Vide, il lui faudrait {{empty}}, le sol donne {{floor}}. À {{limit}} %, elle glisse.",
+          "top": "Arrivée en haut. Elle tient : il faut {{need}}, il y a {{floor}}.",
+          "lower": "Elle tient, et mieux que vide : il lui faut {{need}} au lieu de {{empty}}.",
+          "upper": "Elle tient encore : il faut {{need}}, il y a {{floor}}. À {{limit}} %, elle glisse.",
+          "upper_safe": "Elle tient jusqu’en haut. Ici, il lui faut {{need}}, et il y a {{floor}}."
+        }
+      },
+      "sweet": {
+        "trick": "Une personne sur l’échelle fait deux choses : elle appuie le pied plus fort sur le sol, et elle appuie l’échelle contre le mur, qui repousse tout autant et cherche à chasser le pied. Le premier effet est le même sur chaque échelon. Le second grandit avec la hauteur. Exactement au milieu, ils se compensent : là, il faut à l’échelle autant de frottement que vide, quelle que soit la personne.",
+        "once": "Une échelle qui paraît solide en bas ne dit donc rien du haut. Et être plus léger aide peu : à 65° et avec un coefficient de 0,3, une personne de 40 kg arrive à 70 % de la longueur, une personne de 110 kg à 66 %. Dès qu’elle glisse, l’échelle se couche et il lui faut encore plus de frottement. Dans ce modèle, elle ne se rattrape plus.",
+        "rule": "Quelle pente lui faut-il donc ? Une pente telle que le sol suffise même avec quelqu’un tout en haut. Avec un coefficient de 0,3, c’est ici 71,9°. L’organisme britannique de sécurité au travail HSE donne la règle de 1 pour 4 : une part d’écart au mur pour quatre parts de hauteur. Dans le modèle au mur lisse, cela veut dire : peu importe qui monte, il ne faut jamais plus d’un quart, soit 0,25."
+      },
+      "model": {
+        "intro": "Le modèle prend une échelle droite et homogène contre un mur parfaitement lisse : le mur ne pousse qu’à l’horizontale. La personne est un poids en un point de l’échelle.",
+        "forces": "Le sol porte tout le poids. Le frottement au pied doit retenir la poussée du mur.",
+        "turning": "Autour du pied, deux moments s’équilibrent : le mur redresse l’échelle, les poids l’abaissent. La longueur L et l’accélération de la pesanteur g s’éliminent à la fin.",
+        "need": "Le coefficient de frottement nécessaire : l’endroit moyen de tout le poids sur l’échelle, divisé par la pente. Vide, s = ½. Quand la personne monte, s monte aussi.",
+        "furthest": "La personne arrive jusque-là si le sol offre le coefficient μ. À 65° et avec 0,3, c’est 67 % de la longueur, 3,36 m. Si le résultat dépasse 1, l’échelle tient jusqu’en haut.",
+        "top": "Voici la pente qu’il lui faut pour tenir même au sommet, ici au moins 71,9°.",
+        "measured": "Lors de mesures avec des personnes qui grimpaient, il fallait au pied en moyenne 73 à 77 % de frottement en plus quand l’échelle était à 65° au lieu de 75°. Le modèle dit 74 %.",
+        "to_overhang": "Une pile, elle aussi, tient juste jusqu’à une limite :",
+        "to_tablecloth": "Ce que le frottement ne réussit pas non plus :"
+      },
+      "computed": {
+        "smooth": "Avec le mur lisse, il y a trois équations pour trois forces inconnues. Tout sur cette page en découle, sans pas de temps.",
+        "rough": "Si le mur frotte aussi, il porte une partie du poids. Il y a alors quatre inconnues, et le partage n’est pas fixé. L’échelle peut tenir tant qu’il existe un partage que les deux frottements permettent. Le dernier est celui où le mur donne déjà tout ce qu’il peut.",
+        "helps": "Ici, le mur n’aide pas beaucoup : avec un coefficient de 0,5 au mur, la personne arrive à 65° à 73 % de la longueur au lieu de 67 %.",
+        "left_out": "Hors du modèle : les secousses de la montée, un corps qui se penche en arrière ou de côté, une échelle qui plie, un sol inégal, la bascule en arrière si elle est trop raide. Le vrai frottement varie avec l’humidité et la saleté. La page explique un équilibre et ne remplace pas le mode d’emploi d’une échelle."
+      },
+      "symbols": {
+        "N": "poussée du sol sur le pied",
+        "R": "frottement au pied",
+        "P": "poussée du mur",
+        "m": "masse de la personne",
+        "M": "masse de l’échelle",
+        "g": "accélération de la pesanteur",
+        "L": "longueur de l’échelle",
+        "alpha": "angle entre l’échelle et le sol",
+        "x": "place de la personne en part de la longueur, 0 au pied, 1 au sommet",
+        "need": "coefficient de frottement nécessaire au pied",
+        "s": "place de tout le poids en part de la longueur",
+        "tan": "pente : hauteur sur distance au mur",
+        "xmax": "place la plus haute où l’échelle tient encore",
+        "mu": "coefficient de frottement qu’offre le sol",
+        "muw": "coefficient de frottement au mur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ladder": {
+          "friction": {
+            "title": "Échelle de manuel : coefficient 0,377",
+            "setting": "Une échelle vide de 400 N à 53° contre un mur lisse.",
+            "reads": "Le coefficient de frottement qu’il faut au pied.",
+            "why": "Vérifie l’équilibre sur un exemple résolu d’un manuel."
+          },
+          "push": {
+            "title": "Échelle de manuel : 150,7 N au mur",
+            "setting": "La même échelle de 400 N à 53°.",
+            "reads": "La poussée de l’échelle sur le mur.",
+            "why": "Vérifie la force elle-même, pas seulement le rapport."
+          },
+          "wall": {
+            "title": "Mur rugueux : 0,15 au sol suffit",
+            "setting": "Une échelle vide à 70°, coefficient au mur 1,19.",
+            "reads": "Le coefficient qu’il faut encore au pied.",
+            "why": "Vérifie la formule avec frottement au mur. La source va dans l’autre sens, de 0,15 au sol vers la valeur du mur, et arrondit en route."
+          },
+          "flatter": {
+            "title": "Plus couchée : 75 % de frottement en plus",
+            "setting": "L’échelle à 65°, comparée à 75°.",
+            "reads": "De combien augmente le coefficient nécessaire.",
+            "why": "Compare le modèle à des mesures sur des personnes qui grimpent, qui ont donné 73 à 77 %."
+          },
+          "halfway": {
+            "title": "Sur le point de glisser : jusqu’au milieu",
+            "setting": "Une échelle à 60° qui, vide, tient tout juste. La personne est juste sous le milieu.",
+            "reads": "La place la plus haute où l’échelle tient encore, en part de la longueur.",
+            "why": "Vérifie l’idée centrale de la page. Dans la démonstration de la source, quelqu’un monte sur une telle échelle presque jusqu’au milieu.",
+            "step": "Vide, le poids est à s = ½, et cette échelle ne supporte pas plus. Avec la personne, s = ½ seulement à x = ½, pour toute masse."
+          },
+          "four": {
+            "title": "1 pour 4, personne au sommet : 0,229",
+            "setting": "L’échelle monte de quatre parts et s’écarte d’une ; 75 kg sont au sommet.",
+            "reads": "Le coefficient de frottement nécessaire.",
+            "why": "Vérifie que, dans le modèle, la règle de 1 pour 4 se contente de moins d’un quart.",
+            "step": "Avec tan α = 4, il reste un quart de (75 + 7,5)/90."
+          }
+        }
+      },
+      "symbols": {
+        "ladder_alpha": "angle avec le sol",
+        "ladder_need": "coefficient de frottement nécessaire au pied",
+        "ladder_push": "poussée sur le mur",
+        "ladder_weight": "poids de l’échelle",
+        "ladder_wall": "coefficient de frottement au mur",
+        "ladder_x": "place de la personne en part de la longueur",
+        "ladder_m": "masse de la personne",
+        "ladder_M": "masse de l’échelle"
+      }
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "experiments": {
+    "foehn": {
+      "at": {
+        "mountain": "A mountain in section, with air standing before it: 15 °C at the ground, −3 °C at 3000 m. The wind pushes air over the crest, and on the other side it sinks into the valley.",
+        "two": "There are two ways across. Either the air climbs from the valley floor and rains out. Or the low air stays in front of the mountain, and only air from high up crosses, without a drop of rain.",
+        "look": "Send both across and read the thermometer behind the mountain. Does it tell you which way the air came?"
+      },
+      "view_scene": "A mountain in section: air from the chosen height crosses the crest into the valley behind, with its temperature.",
+      "view_chart": "How much warmer the air arrives behind the mountain, over the height it comes from.",
+      "view_trick": "Temperature over height: air from the valley and air from high up on their way over the mountain.",
+      "scene": {
+        "wind": "Wind →",
+        "stays": "stays behind",
+        "before": "before the mountain",
+        "crest": "Crest",
+        "behind": "behind the mountain"
+      },
+      "chart": {
+        "drawn": "by sinking",
+        "rain": "by rain",
+        "axis": "Height the air comes from",
+        "caption": "How many kelvins warmer than before the mountain the air arrives: first colour by sinking, second by rain. The line stands at your height."
+      },
+      "trick": {
+        "from_valley": "from the valley: {{t}} °C",
+        "from_aloft": "from high up: {{t}} °C",
+        "standing": "standing air",
+        "axis": "Temperature (°C)",
+        "caption": "Temperature over height, for the air as you have set it. Dashed, the air standing before the mountain. Second colour: air from the valley floor, up and down again. First colour: air from the crest’s height, which only sinks."
+      },
+      "play": {
+        "title": "Air over the mountain",
+        "hint": "Choose the height the air comes from and send it over the mountain. What lies below stays in front of it.",
+        "from_valley": "From the valley",
+        "from_aloft": "From high up",
+        "caption": "The mountain in section. Tinted, the air that stays before the mountain; dashed, the way of the air that crosses, with its cloud and its rain. The heights are to scale, the width is not.",
+        "source": "Height the air comes from",
+        "source_hint": "The mark: 1800 m. In the computed course of a föhn without rain in the Swiss Rhine valley, most of the air came from higher than that (Miltenberger et al. 2016).",
+        "humidity": "Humidity before the mountain",
+        "humidity_hint": "The relative humidity of the standing air; the page takes it to be the same at every height.",
+        "lapse": "Cooling with height",
+        "lapse_hint": "How much colder the air standing before the mountain is with every kilometre up. The mark: 6 K, as between 15 °C at the ground and −3 °C at 3 km.",
+        "temp": "Temperature before the mountain",
+        "crest": "Height of the crest",
+        "crest_hint": "Above the two valleys, which lie at sea level here.",
+        "lee_tile": "Behind the mountain",
+        "warmer_tile": "Warmer than before it",
+        "drawn_tile": "of it by sinking",
+        "rain_k_tile": "of it by rain",
+        "rain_tile": "Rained out",
+        "lee_humidity_tile": "Humidity after",
+        "crest_tile": "On the crest",
+        "base_tile": "Cloud base",
+        "no_cloud": "no cloud",
+        "status": {
+          "ready": "The air stands ready at {{z}} m, {{t}} °C. Send it over the mountain.",
+          "coming": "The air comes towards the mountain at {{z}} m, {{t}} °C.",
+          "rising": "At {{z}} m: {{t}} °C. The air rises, expands and cools.",
+          "cloud": "At {{z}} m: {{t}} °C, in the cloud. It rains, and the air cools more slowly.",
+          "sinking": "At {{z}} m: {{t}} °C. The air sinks, is compressed and warms.",
+          "rained": "In the valley behind the mountain: {{t}} °C, {{warmer}} K warmer than before it. That is the heat from the rain.",
+          "drawn": "In the valley behind the mountain: {{t}} °C, {{warmer}} K warmer than before it, with no rain at all. It was enough that the air came from above.",
+          "both": "In the valley behind the mountain: {{t}} °C, {{warmer}} K warmer than before it: {{drawn}} K by sinking from high up, {{rain}} K by the rain.",
+          "same": "In the valley behind the mountain: {{t}} °C, as warm as before it. The air came from below and has lost nothing."
+        }
+      },
+      "model": {
+        "intro": "The model follows a parcel of air that exchanges no heat with its surroundings. As it sinks it comes under higher pressure, is compressed and warms, by 9.8 K a kilometre. As it rises it cools just as fast, as long as no cloud forms.",
+        "drawn": "The air standing before the mountain is also warmer below than above, but by less: here by 6 K a kilometre. So air that sinks from high up into the valley gains the difference with every kilometre. That is why it is warmer than the air that stayed below.",
+        "drawn_numbers": "That is 3.8 K a kilometre. From 3000 m, at −3 °C, the air arrives at 26.3 °C, 11.3 K warmer than the 15 °C before the mountain. Researchers call this the Austrian type of föhn.",
+        "rain_intro": "If the air comes from further down, it climbs first. It takes its water vapour along, and once it is cold enough a cloud forms.",
+        "base": "Cold air holds less vapour than warm air. The cloud begins where the air can hold only as much vapour as it brought along (the formula of August, Roche and Magnus).",
+        "moist": "In the cloud, vapour turns to water and gives its heat to the air. So the air cools more slowly than without a cloud.",
+        "sum": "The water rains out and the air sinks dry. Going down it warms faster than it cooled in the cloud, and that difference it keeps. Together with the sinking from high up, this is all the warming in the model.",
+        "rain_numbers": "From the valley floor, at 80 % humidity, the cloud begins at 429 m. In it the air cools by only 5.6 K a kilometre on average; on the crest it has −3.6 °C, and 4.3 g of water have rained out of each kilogram. It arrives in the valley at 25.7 °C, 10.7 K warmer than before the mountain. This is the Swiss type of föhn.",
+        "dry": "Down in the valley the air carries only the vapour left to it on the crest, but being warm it could carry far more. That is why the föhn is dry.",
+        "dry_numbers": "In the model the air from the valley ends at 21 % humidity, the air from 3000 m at 17 %. MeteoSwiss gives 30 to 40 % as usual for the typical föhn and 10 to 20 % for the föhn without rain.",
+        "found": "Which way counts for more in nature? Mostly the two work together. Steinacker puts the main warming in the Alps down to the sinking. In a föhn of November 2016, computed afterwards for six Alpine valleys, sinking mattered most for 57 % of the air parcels, and for 35 % it was the heat from the clouds (Jansing and Sprenger). It depends on the weather.",
+        "earth": "Where nature is more than the model: over the mountain, air also mixes with warmer air above it; in 3 of 15 cases on the Antarctic Peninsula that was the largest share (Elvidge and Renfrew). How much air stays before the mountain depends on the wind and on how the air is layered; here you set it. And why the warm, light air comes down into the valley at all and pushes out the cold air there, the model does not answer: that was long a main question of föhn research.",
+        "link_mountain": "Why rising air cools and how the cloud forms is shown more closely by:",
+        "link_front": "Air can also be lifted, and rain out, without a mountain:"
+      },
+      "computed": {
+        "system": "The air’s temperature over height follows a first-order differential equation. Without a cloud its solution is a straight line; in the cloud the cooling depends on temperature and pressure.",
+        "equation": "On the way up (↑) the air cools evenly as far as the cloud and more slowly above it; on the way down (↓) it warms evenly all the way.",
+        "solved": "The page finds the cloud base by 50 halvings and the way through the cloud with the classical Runge–Kutta method, in steps of at most 25 m. Steps ten times finer change the temperature on the crest by less than a millionth of a kelvin. The pressure is the standard atmosphere’s.",
+        "left_out": "Left out: mixing with other air, sun, snow and ice, rain that is blown over the crest and evaporates, and the wind itself. The sinking air is taken to be as warm as its surroundings; reckoned more exactly, it would arrive from 3000 m 0.7 K warmer."
+      },
+      "sweet": {
+        "trick": "The föhn is warm because it comes down. Sinking air warms by almost 10 K a kilometre, and it does so on both ways across. All that matters is that it was not too cold up there. Either it came from high up to begin with, or the rain left it some heat as it climbed.",
+        "numbers": "With the air as it is at the start, the thermometer hardly tells the way: 25.7 °C from the valley, 26.3 °C from high up, and never less than 24.7 °C in between. For the standing air gets colder with height about as slowly as air that climbs in the cloud. What shows the difference is the rain before the mountain. Set the humidity to 40 % and the two part: 19.1 °C from the valley, still 26.3 °C from high up."
+      },
+      "symbols": {
+        "TB": "temperature of the air where it comes from",
+        "T0": "temperature in the valley before the mountain",
+        "gamma": "cooling of the standing air with height",
+        "zB": "height the air comes from",
+        "dTd": "warming by sinking from high up",
+        "Gd": "cooling of rising and warming of sinking air without a cloud",
+        "g": "gravitational acceleration",
+        "cpd": "heat capacity of dry air",
+        "es": "saturation vapour pressure: the highest the air can hold",
+        "theta": "temperature in degrees Celsius",
+        "abc": "the formula’s constants: 610.94 Pa, 17.625 and 243.04 °C",
+        "rs": "vapour in saturated air, per kilogram of dry air",
+        "eps": "ratio of the gas constants of dry air and vapour, 0.622",
+        "p": "air pressure at the height in question",
+        "pB": "air pressure where the air comes from",
+        "zW": "height at which the cloud begins",
+        "phi": "relative humidity before the mountain",
+        "Gw": "cooling of air that climbs in the cloud",
+        "Lv": "heat of vaporization of water, 2501 kJ/kg",
+        "Rsd": "gas constant of dry air, 287 J/(kg·K)",
+        "Rsw": "gas constant of water vapour, 461.5 J/(kg·K)",
+        "T": "temperature of the air",
+        "dT": "how much warmer the air arrives behind the mountain than before it",
+        "dTr": "warming by the rain",
+        "zK": "height of the crest",
+        "phiL": "relative humidity in the valley behind the mountain",
+        "eL": "vapour pressure in the valley behind the mountain",
+        "TL": "temperature in the valley behind the mountain",
+        "rK": "vapour left to the air on the crest, per kilogram of dry air",
+        "p0": "air pressure in the valley, 101,325 Pa",
+        "z": "height"
+      }
+    },
+    "checks": {
+      "cases": {
+        "foehn": {
+          "aloft": {
+            "title": "From 3 km up: 12 K warmer",
+            "setting": "15 °C at the ground, −3 °C on the crest at 3000 m; the air comes from the crest’s height.",
+            "reads": "Steinacker (promet 2006, on MeteoSwiss’s site) draws the föhn without rain with example values: 15 °C before the mountain, −3 °C at 3 km, 27 °C behind it. Elvidge and Renfrew name the origin at greater height as the first of the known causes.",
+            "why": "Checks the sinking alone: the page finds 11.3 K instead of 12 K. The drawing reckons with a round 10 K a kilometre, the page with 9.77 K. Allowed are 7 %."
+          },
+          "poisson": {
+            "title": "The same, reckoned by the pressure",
+            "setting": "As above: air from 3000 m at −3 °C.",
+            "reads": "Wikipedia: the potential temperature θ = T (P₀/P)^0.286 stays the same in every motion without exchange of heat. The pressure follows from the standard atmosphere’s barometric formula.",
+            "why": "Checks the reckoning with a fixed 9.77 K a kilometre against a stricter one: by the pressure it is 12.0 K, on the page 11.3 K. Allowed are 7 %, since the page takes the sinking air to be as warm as its surroundings.",
+            "step": "No source writes the calculation so. At 3000 m the standard atmosphere’s pressure is 701.1 hPa. Brought to 1013.25 hPa, 270.15 K become 300.16 K by the formula, which is 27.0 °C, 12.0 K more than 15 °C."
+          },
+          "kilometre": {
+            "title": "A kilometre down: 3.8 K gained",
+            "setting": "A crest of 1000 m, the air comes from its height; the standing air is 6 K colder there than in the valley.",
+            "reads": "Wikipedia: air without a cloud cools by 9.8 °C a kilometre as it rises and warms as fast as it sinks.",
+            "why": "Checks the gain per kilometre: 9.8 K less the standing air’s 6 K is 3.8 K, the page finds 3.77 K. The difference is the source’s rounding."
+          },
+          "cloud": {
+            "title": "In the cloud: about 6 K a kilometre",
+            "setting": "Air from the valley floor, 15 °C and 80 %, over 3000 m.",
+            "reads": "German Wikipedia: in the cloud, rising air cools by only about 0.6 °C per 100 m.",
+            "why": "Checks the slower cooling: between the cloud base and the crest it is 5.6 K a kilometre on average on the page. The source says “about”; a tenth is allowed."
+          },
+          "rain": {
+            "title": "The heat from 4.3 g of rain: 10.7 K",
+            "setting": "Air from the valley floor, 15 °C and 80 %, over 3000 m.",
+            "reads": "German Wikipedia: the sinking air lacks the water that rained out, but keeps the heat it gave off as it condensed. The constants are in English Wikipedia.",
+            "why": "Checks the rain’s share against the energy: reckoned by hand it is 10.70 K, on the page 10.68 K. Allowed are 2 %, as the formula for the cloud contains small approximations.",
+            "step": "No source writes the calculation so. Heat, height and vapour together, c_pd·T + g·z + L·r, stay the same on the climb. On the crest the air is saturated; that fixes its temperature and so the vapour left to it. 4.29 g per kilogram are gone, and L·Δr/c_pd is 10.70 K."
+          },
+          "humidity": {
+            "title": "Föhn without rain: 10 to 20 % humidity",
+            "setting": "Air from 3000 m with 80 % humidity.",
+            "reads": "MeteoSwiss: in a typical föhn the humidity is usually 30 to 40 %; in a föhn without rain (anticyclonic) it can drop to 10 to 20 %, rarely lower still.",
+            "why": "Compares the dryness with experience: the page finds 16.6 %. Allowed is the source’s whole range, a third either way from its middle. The 80 % high up are an assumption of the page."
+          }
+        }
+      },
+      "symbols": {
+        "foehn_T0": "temperature in the valley before the mountain",
+        "foehn_TL": "temperature in the valley behind the mountain",
+        "foehn_TK": "temperature on the crest",
+        "foehn_dT": "how much warmer the air arrives behind the mountain than before it",
+        "foehn_p0": "air pressure in the valley, 101,325 Pa",
+        "foehn_pK": "air pressure on the crest",
+        "foehn_Gd": "cooling of rising and warming of sinking air without a cloud",
+        "foehn_gamma": "cooling of the standing air with height",
+        "foehn_zB": "height the air comes from",
+        "foehn_Gw": "mean cooling in the cloud",
+        "foehn_TW": "temperature where the cloud begins",
+        "foehn_zK": "height of the crest",
+        "foehn_zW": "height at which the cloud begins",
+        "foehn_cpd": "heat capacity of dry air",
+        "foehn_Lv": "heat of vaporization of water, 2501 kJ/kg",
+        "foehn_r0": "vapour of the air in the valley, per kilogram of dry air",
+        "foehn_rK": "vapour left to the air on the crest, per kilogram of dry air",
+        "foehn_g": "gravitational acceleration",
+        "foehn_phiL": "relative humidity in the valley behind the mountain",
+        "foehn_eL": "vapour pressure in the valley behind the mountain",
+        "foehn_es": "saturation vapour pressure: the highest the air can hold"
+      }
+    }
+  }
+}

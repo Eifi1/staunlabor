@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "reactionwheel": {
+      "at": {
+        "space": "Un télescope flotte dans l’espace et doit regarder une autre étoile. Il n’y a pas de sol, et presque pas d’air, contre quoi pousser. On aurait pu monter des propulseurs, mais leurs gaz pourraient salir la vue, écrit la NASA ; le télescope spatial Hubble tourne sans carburant.",
+        "wheel": "À l’intérieur se trouve une lourde roue avec un moteur. Quand le moteur entraîne la roue, il prend appui sur le télescope : la roue tourne dans un sens, le télescope dans l’autre. Hubble a quatre roues de ce genre, chacune large d’environ 60 cm et lourde de 45 kg avec son boîtier.",
+        "you": "Ici, vous tournez un télescope simplifié avec les chiffres de Hubble et une seule roue. Réglez l’angle, ou gardez une étoile en vue pendant que quelque chose pousse de l’extérieur."
+      },
+      "view_scene": "Le télescope avec la roue au milieu et l’étoile qu’il doit viser ; à côté, la vitesse de la roue, l’angle et le temps",
+      "view_course": "L’angle du télescope et la vitesse de la roue au fil du temps",
+      "view_torques": "La vitesse de la roue pendant la même rotation avec trois moteurs de force différente",
+      "play": {
+        "title": "Tournez le télescope",
+        "hint": "Une rotation commence et finit à l’arrêt : la roue accélère, le télescope tourne, la roue freine. Quand il garde une étoile en vue, quelque chose pousse de l’extérieur, et la roue doit l’absorber.",
+        "rpm_unit": "tr/min",
+        "scene_wheel": "Vitesse de la roue",
+        "scene_angle": "Angle du télescope",
+        "scene_time": "Temps écoulé",
+        "scene_lapse": "{{times}} fois plus vite",
+        "star": "Étoile",
+        "target": "Cible",
+        "scene": "Que doit faire le télescope ?",
+        "scene_turn": "Tourner",
+        "scene_hold": "Viser",
+        "caption_turn": "Au milieu, la roue avec un repère coloré. Elle est dessinée bien plus lente qu’en réalité, le télescope au contraire en accéléré. L’étoile pâle est celle qu’il visait au début.",
+        "caption_hold": "La flèche courbe est la poussée de l’extérieur, les deux traits le long du tube sont les barreaux magnétiques, colorés quand ils sont en marche. La roue est dessinée bien plus lente qu’en réalité.",
+        "angle": "Angle",
+        "angle_hint": "De combien le télescope doit tourner : positif dans le sens antihoraire, négatif dans le sens horaire.",
+        "torque": "Couple du moteur",
+        "torque_hint": "Le moteur entraîne la roue avec ce couple et pousse le télescope tout aussi fort. Sur Hubble, c’est 0,8 N·m par roue.",
+        "rods": "Barreaux magnétiques",
+        "rods_hint": "Ils poussent contre le champ magnétique de la Terre et enlèvent à la roue son élan, avec 0,34 N·m au plus. Le changement fait tout recommencer, la roue gardant sa vitesse du moment.",
+        "load": "Poussée extérieure",
+        "load_hint": "Pour Hubble, ce sont surtout la gravité, qui tire inégalement aux deux bouts, et le peu d’air qui reste : ensemble de 0 à 0,25 N·m. Ici, la poussée est toujours la même.",
+        "start": "Roue au début",
+        "start_hint": "La vitesse que la roue a déjà alors que le télescope est encore immobile. Positif veut dire antihoraire. Le modèle ne permet pas plus de 3000 tr/min.",
+        "wheel": "Inertie de la roue",
+        "wheel_hint": "Le moment d’inertie dit combien il est difficile de mettre un objet en rotation. Chaque roue de Hubble a 0,84 kg·m².",
+        "craft": "Inertie du télescope",
+        "craft_hint": "Un calcul de la NASA donne pour Hubble 86 868 kg·m² autour d’un axe en travers du tube. Autour de son grand axe, il tourne plus facilement.",
+        "turns_tile": "Tours de roue nécessaires",
+        "lasts_tile": "Rotation la plus rapide",
+        "peak_tile": "Vitesse maximale du télescope",
+        "per_minute": "°/min",
+        "extreme_tile": "Vitesse de la roue à ce moment",
+        "full_tile": "Roue pleine après",
+        "empty_tile": "Roue vide après",
+        "most_tile": "Élan que la roue peut contenir",
+        "ratio": "Tours de roue pour un tour du télescope",
+        "never": "on n’en arrive pas là",
+        "to_end": "À la fin",
+        "status": {
+          "blocked": "La roue tourne déjà à {{most}} tr/min et ne doit pas aller plus vite. Elle ne peut pas tourner le télescope dans ce sens, mais dans l’autre, oui.",
+          "still": "Pas d’angle, pas de rotation : réglez de combien le télescope doit tourner.",
+          "turning": "Après {{minutes}} minutes, le télescope est à {{angle}}°, et la roue fait {{rpm}} tr/min.",
+          "done": "{{angle}}° en {{minutes}} minutes. Pour cela, la roue a fait {{turns}} tours dans l’autre sens, et maintenant les deux sont immobiles.",
+          "done_spinning": "{{angle}}° en {{minutes}} minutes. Il a fallu {{turns}} tours de roue dans l’autre sens, comptés par rapport à ceux qu’elle aurait faits de toute façon. Le télescope est immobile, et la roue tourne comme au début.",
+          "level": "La roue garde sa vitesse ({{rpm}} tr/min), et le télescope vise toujours l’étoile.",
+          "loading": "Après {{minutes}} minutes, le télescope vise encore exactement l’étoile. La roue compense la poussée extérieure : elle fait maintenant {{rpm}} tr/min.",
+          "lost": "Depuis {{minutes}} minutes, la roue est à sa limite ({{most}} tr/min) et ne peut plus rien absorber. Le télescope s’est écarté de {{angle}}° de l’étoile.",
+          "unloading": "Après {{minutes}} minutes, les barreaux magnétiques ont amené la roue à {{rpm}} tr/min, et le télescope vise toujours l’étoile.",
+          "empty": "La roue est immobile, et le télescope vise l’étoile. Ce qui pousse de l’extérieur, les barreaux magnétiques l’absorbent maintenant."
+        }
+      },
+      "chart": {
+        "angle": "Angle du télescope",
+        "speed": "Vitesse de la roue, tr/min",
+        "time": "Temps jusqu’à",
+        "course_caption": "En haut, où pointe le télescope ; en bas, à quelle vitesse tourne la roue. Le trait vertical est l’instant de l’image du dessus.",
+        "torques_caption": "Trois rotations d’un quart de tour, avec tout le couple, la moitié et un quart. Les trois surfaces sont égales : chacune est le nombre de tours, 25 854."
+      },
+      "model": {
+        "kept": "Ce qui tourne a un moment cinétique : de l’élan en rond, d’autant plus grand que l’objet tourne vite et que sa masse est loin de l’axe. Il ne change que si quelque chose exerce un couple de l’extérieur. Si tout part de l’arrêt, la somme est nulle et le reste : ce que la roue reçoit dans un sens, le télescope le reçoit dans l’autre.",
+        "rates": "À chaque instant, le télescope tourne à l’inverse de la roue, plus lentement qu’elle dans le rapport des moments d’inertie.",
+        "turns": "Comme le rapport reste toujours le même, il vaut aussi pour les angles : voilà combien de tours il en coûte à la roue pour tourner le télescope d’un angle. Le temps n’y figure pas.",
+        "numbers": "Avec les chiffres de Hubble, 86 868 kg·m² contre 0,84 kg·m², cela fait 103 415 tours de roue pour un tour du télescope, et 25 854 pour un quart de tour.",
+        "duration": "La durée dépend du moteur : il accélère le télescope à α jusqu’à ce que la roue soit à sa limite ; puis le télescope tourne régulièrement, et à la fin il freine de la même façon. Pour de petits angles ou un moteur faible, la roue n’atteint pas sa limite, et la durée est 2·√(θ/α).",
+        "minutes": "Pour 90°, cela fait 14,1 minutes : 5,5 pour accélérer, 3,1 à vitesse constante, 5,5 pour freiner. La NASA écrit que Hubble va au plus aussi vite que l’aiguille des minutes d’une montre, environ 90° en 15 minutes. Seule la durée concorde : dans le modèle, le télescope atteint entre-temps 10,4° par minute, l’aiguille des minutes en fait 6. Ici, une seule roue est exactement sur l’axe ; sur Hubble, quatre roues inclinées se partagent chaque rotation.",
+        "outside": "Si le télescope doit garder une étoile en vue, il ne doit pas tourner, même quand quelque chose pousse de l’extérieur. Le moteur transmet la poussée à la roue : le télescope reste immobile, et la roue tourne de plus en plus vite.",
+        "fills": "La poussée extérieure s’accumule dans la roue jusqu’à sa vitesse maximale. On dit qu’elle est saturée. À partir de l’arrêt, avec 0,25 N·m, il faut 17,6 minutes.",
+        "rods": "Freiner simplement une roue pleine ne sert à rien : c’est alors le télescope qui tourne. L’élan doit partir vers l’extérieur. Pour cela, Hubble a quatre barreaux magnétiques qui poussent contre le champ magnétique de la Terre, avec au plus 0,34 N·m ensemble. Si 0,25 N·m continuent de pousser de l’extérieur, il reste 0,09 N·m dans le modèle, et la roue pleine est vide après 48,9 minutes.",
+        "to_swivel": "La même chose avec une roue de vélo dans les mains, sur une chaise tournante :",
+        "to_cat": "Sans aucune roue, rien qu’avec son propre corps :",
+        "to_rocket": "Qui veut avancer, et pas seulement tourner, doit jeter quelque chose :"
+      },
+      "computed": {
+        "system": "Trois grandeurs décrivent tout : l’angle du télescope, sa vitesse de rotation et celle de la roue. Le moteur agit sur les deux avec la même force et en sens opposé, la poussée extérieure sur le télescope seulement.",
+        "equations": "En tournant, m vaut d’abord +τ, puis zéro, puis −τ, et D est nul. En visant, le moteur choisit m = −D, et ω reste nul. Chaque tronçon a une accélération constante et se calcule sans pas de temps.",
+        "lost": "Une fois la roue à sa limite, télescope et roue tournent ensemble comme un seul corps, de plus en plus vite. Avec 0,25 N·m, cela fait 30° dix minutes plus tard.",
+        "sources": "Les chiffres viennent de trois travaux : le couple, la vitesse et le moment d’inertie de la roue d’une étude de 2023, le moment d’inertie du télescope d’une simulation de la NASA de 2005, le couple des barreaux magnétiques d’un rapport de 2008.",
+        "left_out": "Sont laissés de côté : le fait que Hubble a quatre roues inclinées et tourne autour de trois axes ; que la poussée extérieure varie sur chaque orbite ; que les barreaux magnétiques ne peuvent pousser qu’en travers du champ magnétique ; ainsi que le frottement et le tremblement des panneaux solaires."
+      },
+      "sweet": {
+        "count": "Le télescope prend appui sur sa propre roue. Seul compte donc le nombre de tours de la roue, pas leur vitesse : 25 854 tours font un quart de tour. Quand la roue s’arrête, le télescope s’arrête aussi, de lui-même et exactement là.",
+        "area": "Avec la moitié du couple, le même quart de tour dure 19,5 minutes au lieu de 14,1 ; avec un quart, 27,5. La roue va moins vite, mais fait autant de tours.",
+        "outside": "La roue ne peut que garder l’élan, pas le détruire. Si la poussée vient toujours du même côté, elle finit par être pleine, et seul aide alors ce qui agit vraiment sur l’extérieur : pour Hubble, le champ magnétique de la Terre."
+      },
+      "symbols": {
+        "I": "moment d’inertie du télescope sans la roue",
+        "J": "moment d’inertie de la roue",
+        "omega": "vitesse de rotation du télescope",
+        "Omega": "vitesse de rotation de la roue par rapport au télescope",
+        "N": "tours de la roue par rapport au télescope",
+        "theta": "angle dont tourne le télescope",
+        "T": "durée de toute la rotation",
+        "omax": "vitesse maximale du télescope, la roue étant à sa limite",
+        "alpha": "accélération de la rotation du télescope",
+        "tau": "couple du moteur",
+        "D": "couple extérieur",
+        "tfull": "temps jusqu’à ce que la roue, partie de l’arrêt, soit à sa limite",
+        "Omax": "vitesse de rotation maximale de la roue",
+        "m": "couple du moteur sur le télescope, avec son signe",
+        "t": "temps depuis le début"
+      }
+    },
+    "checks": {
+      "cases": {
+        "reactionwheel": {
+          "momentum": {
+            "title": "Une roue pleine : 264 N·m·s",
+            "setting": "Un quart de tour à 0,8 N·m, roue de 0,84 kg·m², 3000 tr/min au plus.",
+            "reads": "Le moment d’inertie de la roue multiplié par sa vitesse de rotation maximale.",
+            "why": "Vérifie la grandeur qui décide de tout le reste : la roue ne peut contenir plus d’élan. 0,84 kg·m² fois 314 rad/s font 264 N·m·s."
+          },
+          "turns": {
+            "title": "Un quart de tour : 25 854 tours",
+            "setting": "Un quart de tour à 0,8 N·m, télescope de 86 868 kg·m², roue de 0,84 kg·m².",
+            "reads": "Un quart fois la somme des moments d’inertie, divisé par celui de la roue.",
+            "why": "Vérifie le rapport entre roue et télescope. Les tours sont comptés par rapport au télescope, d’où la somme en haut.",
+            "step": "Les sources donnent le sens opposé en mots et les moments d’inertie en chiffres. Si le moment cinétique reste nul, I·ω = −J·(ω + Ω), et, additionnés au fil du temps, les angles sont dans le même rapport."
+          },
+          "minute_hand": {
+            "title": "Un quart de tour en 15 minutes environ",
+            "setting": "Un quart de tour à 0,8 N·m, télescope de 86 868 kg·m², roue de 0,84 kg·m², tout à l’arrêt au début.",
+            "reads": "L’angle divisé par la vitesse maximale, plus une fois le temps pour l’atteindre.",
+            "why": "Compare la durée à celle du vrai télescope : environ 15 minutes pour 90°, écrit la NASA ; dans le modèle, 14,1, soit 5,9 % de moins. La vitesse maximale ne concorde pas : 10,4° par minute dans le modèle, 6° pour l’aiguille des minutes, que la NASA donne comme limite. 10 % sont admis, car le chiffre est arrondi et Hubble a quatre roues inclinées au lieu d’une sur l’axe."
+          },
+          "gentle": {
+            "title": "Tourné en douceur : 27,5 minutes",
+            "setting": "Un quart de tour à 0,2 N·m, le reste comme au début.",
+            "reads": "Deux fois la racine de l’angle fois le moment d’inertie divisé par le couple.",
+            "why": "Vérifie la rotation où la roue n’atteint pas sa limite : elle ne monte qu’à 1878 tr/min.",
+            "step": "Aucune source lue ne donne cette formule. La moitié de la rotation a une accélération constante, θ/2 = α·(T/2)²/2 avec α = τ/I, et l’autre moitié en est l’image miroir."
+          },
+          "saturation": {
+            "title": "Pleine après 17,6 minutes",
+            "setting": "Une étoile est gardée en vue, 0,25 N·m poussent de l’extérieur, la roue part de l’arrêt, sans barreaux magnétiques.",
+            "reads": "Le moment cinétique que la roue peut contenir, divisé par le couple extérieur.",
+            "why": "Vérifie combien de temps une roue peut garder une étoile si la poussée vient toujours du même côté. 0,25 N·m est la valeur la plus haute de l’étude ; pour Hubble, elle varie.",
+            "step": "Les sources donnent le couple et disent que l’élan s’accumule dans la roue, mais pas de durée. Un couple constant D ajoute D chaque seconde ; ici, il est additionné seconde par seconde."
+          },
+          "unloading": {
+            "title": "Vide après 48,9 minutes",
+            "setting": "Une étoile est gardée en vue, la roue est pleine au début, 0,25 N·m poussent de l’extérieur, les barreaux magnétiques sont en marche.",
+            "reads": "Le moment cinétique complet, divisé par ce que les barreaux poussent de plus que la perturbation.",
+            "why": "Vérifie que l’élan ne repart que par quelque chose d’extérieur. Les 0,34 N·m sont le maximum des quatre barreaux ; selon leur position dans le champ magnétique, c’est moins.",
+            "step": "Les sources donnent les deux couples, mais pas de durée. Agissant l’un contre l’autre, ils laissent la différence U − D, qui enlève à la roue la même quantité chaque seconde."
+          }
+        }
+      },
+      "symbols": {
+        "reactionwheel_I": "moment d’inertie du télescope sans la roue",
+        "reactionwheel_J": "moment d’inertie de la roue",
+        "reactionwheel_N": "tours de la roue par rapport au télescope",
+        "reactionwheel_theta": "angle dont tourne le télescope",
+        "reactionwheel_T": "durée de toute la rotation",
+        "reactionwheel_omax": "vitesse maximale du télescope, la roue étant à sa limite",
+        "reactionwheel_tau": "couple du moteur",
+        "reactionwheel_D": "couple extérieur",
+        "reactionwheel_tfull": "temps jusqu’à ce que la roue, partie de l’arrêt, soit à sa limite",
+        "reactionwheel_Omax": "vitesse de rotation maximale de la roue",
+        "reactionwheel_H": "moment cinétique que la roue peut contenir au plus",
+        "reactionwheel_tempty": "temps jusqu’à ce que la roue pleine soit vide",
+        "reactionwheel_U": "couple maximal des quatre barreaux magnétiques ensemble"
+      }
+    }
+  }
+}

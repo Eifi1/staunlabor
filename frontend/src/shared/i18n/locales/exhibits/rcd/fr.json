@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "rcd": {
+      "at": {
+        "box": "Dans le tableau électrique, à côté des disjoncteurs, se trouve souvent un appareil plus large, muni d’un bouton de test. Il contient un anneau de fer que traversent les deux fils du circuit : celui qui va à l’appareil et celui qui en revient.",
+        "you": "Ici s’ouvre une dérivation pour le courant, par exemple à travers une personne vers la terre. Vous choisissez sa résistance. L’appareil le remarque-t-il, et à quelle vitesse doit-il agir ?"
+      },
+      "view_scene": "Deux fils vont du réseau à l’appareil à travers un interrupteur et un anneau de fer ; derrière l’anneau part une dérivation",
+      "view_wave": "En haut, les courants aller et retour dans l’anneau ; en bas, ce qui reste des deux, au fil du temps",
+      "view_zones": "Combien de temps chaque courant peut durer : la courbe c1, les paliers de l’appareil et le courant de la dérivation",
+      "scene": {
+        "ring": "Anneau de fer",
+        "out": "aller {{amps}} A",
+        "back": "retour {{amps}} A",
+        "load": "Appareil",
+        "trip": "Déclencheur",
+        "mains": "230 V",
+        "time": "{{ms}} ms",
+        "astray": "{{ma}} mA",
+        "ground": "vers la terre",
+        "wires": "d’un fil à l’autre"
+      },
+      "wave": {
+        "above": "Dans l’anneau, aller et retour, en A",
+        "below": "Ce qui reste, en mA",
+        "caption": "Le temps est indiqué en bas en millisecondes ; à 0 s’ouvre la dérivation. Le courant de retour compte à l’envers, car il traverse l’anneau dans l’autre sens. Le reste a en bas sa propre échelle, bien plus fine, qui s’adapte ; en tirets, le courant assigné de l’appareil."
+      },
+      "zones": {
+        "c1": "Courbe c1 : au-dessous, la fibrillation est improbable",
+        "steps": "Durée maximale permise à l’appareil de {{ma}} mA",
+        "along": "Courant dans la dérivation, en mA",
+        "caption": "Vers le haut, la durée ; les deux axes en puissances de dix. Le trait épais est votre courant, aussi longtemps qu’il peut passer au plus ; une flèche signifie que l’appareil n’est pas tenu de couper. La courbe vaut pour un courant alternatif de la main gauche aux pieds."
+      },
+      "compare": {
+        "view": "Deux barres : ce que chacun des deux appareils reçoit par rapport à son réglage",
+        "breaker": "Disjoncteur de 16 A",
+        "breaker_says": "{{amps}} A passent ; il doit supporter {{holds}} A une heure",
+        "ring": "Disjoncteur différentiel de 30 mA",
+        "ring_says": "Il manque {{ma}} mA ; dès {{rated}} mA il doit couper",
+        "caption": "Le même instant pour deux appareils : 10 A dans la charge, 230 mA vers la terre. Le trait est le repère de chacun, 18,1 A ou 30 mA ; les barres en sont des multiples."
+      },
+      "play": {
+        "title": "Ouvrir une dérivation",
+        "hint": "Laissez courir le temps : après deux oscillations, la dérivation s’ouvre. Changez ensuite sa résistance, l’appareil ou l’endroit où elle mène, et relancez le temps.",
+        "caption": "40 fois plus lent qu’en réalité. Les flèches montrent le courant à cet instant, les nombres sa valeur efficace. Quand du courant manque, l’anneau s’illumine ; son éclat n’est qu’indicatif. L’appareil prend ici tout le temps qui lui est permis.",
+        "path": "La dérivation mène",
+        "path_ground": "vers la terre",
+        "path_wires": "à l’autre fil",
+        "rated": "Courant assigné de l’appareil",
+        "load": "Courant dans l’appareil",
+        "load_hint": "Ce que demande l’appareil, en valeur efficace. Une bouilloire de 2300 W prend 10 A.",
+        "path_kohm": "Résistance de la dérivation",
+        "path_kohm_hint": "Tout ce qui se trouve sur la dérivation, pris ensemble. Plus il y en a, moins le courant l’emprunte.",
+        "out": "Aller",
+        "back": "Retour",
+        "missing": "Il manque",
+        "share": "Part manquante",
+        "limit": "Coupure au plus tard après",
+        "curve": "Sans coupure, à c1 après",
+        "status": {
+          "must_high": "Il manque {{missing}} mA. L’appareil doit avoir coupé après {{limit}} ms au plus. Sans lui, le courant atteindrait la courbe c1 après {{curve}} ms.",
+          "must_low": "Il manque {{missing}} mA. L’appareil doit avoir coupé après {{limit}} ms au plus. Même sans lui, ce courant n’atteindrait pas la courbe c1.",
+          "may_high": "Il manque {{missing}} mA, plus de la moitié de {{rated}} mA mais moins que le tout : l’appareil peut couper, sans y être tenu. S’il ne coupe pas, la courbe c1 est atteinte après {{curve}} ms.",
+          "may_low": "Il manque {{missing}} mA, plus de la moitié de {{rated}} mA mais moins que le tout : l’appareil peut couper, sans y être tenu. Ce courant n’atteint pas la courbe c1.",
+          "not_high": "Il manque {{missing}} mA, au plus la moitié de {{rated}} mA : l’appareil ne doit pas couper. Après {{curve}} ms, la courbe c1 est atteinte.",
+          "not_low": "Il manque {{missing}} mA, au plus la moitié de {{rated}} mA : l’appareil ne doit pas couper. Ce courant n’atteint pas la courbe c1.",
+          "blind_high": "Il revient autant qu’il part, rien ne manque à l’anneau : l’appareil ne coupe pas, bien que {{astray}} mA prennent la dérivation. Après {{curve}} ms, la courbe c1 est atteinte.",
+          "blind_low": "Il revient autant qu’il part, rien ne manque à l’anneau : l’appareil ne coupe pas, bien que {{astray}} mA prennent la dérivation. Ce courant n’atteint pas la courbe c1."
+        }
+      },
+      "model": {
+        "intro": "Dans un circuit, le courant ne se perd pas : autant il en va vers l’appareil par un fil, autant il en revient par l’autre. Le disjoncteur différentiel fait passer les deux dans le même anneau de fer. Comme ils le traversent en sens opposés, leurs champs magnétiques s’annulent dans le fer.",
+        "ring": "Tout autour de l’anneau ne compte que la somme des courants qui passent par son trou : aller moins retour, à chaque instant.",
+        "any_load": "Si 10 A passent par l’appareil et 230 mA par la dérivation vers la terre, 10,23 A traversent l’anneau à l’aller et 10 A au retour : il manque 2,2 %. Sans dérivation, il ne reste rien dans le modèle, pas plus à 16 A qu’à 1 A. C’est pourquoi le dispositif peut surveiller de si petits courants.",
+        "to_transformer": "Ce qui reste aimante le fer au rythme du réseau. Un enroulement autour de l’anneau en fait le courant qui déclenche l’appareil. C’est un transformateur :",
+        "astray": "Dans la dérivation passe ce que la tension du réseau pousse à travers sa résistance. Si elle mène à la terre, c’est exactement ce qui manque dans l’anneau.",
+        "resistance": "Le curseur commence à 1000 Ω. C’est ce que l’association BEAMA compte pour l’intérieur du corps ; la peau peut ajouter plusieurs milliers d’ohms, puis viennent les chaussures et le sol. Un rapport de la CEI de 1984 donne pour 220 V, de main à main ou de main à pied : au plus 1000 Ω pour 5 % des gens, au plus 1350 Ω pour la moitié.",
+        "times": "Voilà la durée maximale permise à un appareil sans retard intégré par la norme EN 61008-1. Jusqu’à la moitié de son courant assigné, il ne doit pas couper ; entre la moitié et le tout, il le peut. Entre deux paliers, la page prend le temps le plus long.",
+        "curve": "Le danger d’un courant dépend aussi de sa durée. Dans la fibrillation ventriculaire, les fibres du muscle cardiaque se contractent en désordre et le cœur ne pompe plus. Le rapport de la CEI trace une courbe, c1, au-dessous de laquelle c’est improbable : 500 mA pendant 10 ms, 50 mA pendant 1 s, 40 mA dès 3 s. Elle repose surtout sur des expériences avec des animaux. Dans ce calcul, 230 mA l’atteignent après 0,3 s environ ; un appareil de 30 mA doit avoir coupé après 0,04 s."
+      },
+      "computed": {
+        "closed": "Rien n’est calculé pas à pas : les courants sont des sinusoïdes de 50 Hz sous 230 V, les temps découlent des formules. Sauf pour les flèches et les ondes, toutes les valeurs sont efficaces ; la crête d’une onde est 1,41 fois plus haute.",
+        "between": "Entre deux points connus, la courbe c1 est ici droite lorsque les deux axes vont en puissances de dix. On en tire quand un courant l’atteint.",
+        "chosen": "Le rapport donne 500 mA à 10 ms, 400 mA à 100 ms, 50 mA à 1 s et 40 mA dès 3 s. Entre les deux, il parle seulement d’une courbe lisse. Nous avons lu sur sa figure 365 mA à 200 ms, 200 mA à 350 ms et 100 mA à 500 ms, à un dixième près environ.",
+        "left_out": "Sont laissés de côté : la peau, dont la résistance baisse pendant que le courant passe ; l’instant du battement où survient le choc ; les petits courants qui fuient vers la terre dans toute installation ; le courant continu, qu’un tel anneau ne remarque pas ; et l’arc entre les contacts.",
+        "to_mains": "Pourquoi le courant du réseau oscille cinquante fois par seconde :"
+      },
+      "sweet": {
+        "trick": "L’appareil ne remarque pas que quelqu’un touche le fil. Il remarque que du courant manque. Un disjoncteur ordinaire ne voit que ce qui part : 10,23 A au lieu de 10 A. Un modèle de 16 A doit supporter 18,1 A pendant une heure sans déclencher. Ici, il n’est pas trop lent : il n’a rien à remarquer, car il protège la ligne contre un courant trop fort. Dans l’anneau, en revanche, il reste 230 mA, plus de sept fois les 30 mA à partir desquels l’appareil doit couper.",
+        "thirty": "Pourquoi justement 30 mA ? Au-dessous de son courant assigné, un appareil n’est jamais tenu de couper, même après des heures. À 30 mA, cela reste sous les 40 mA où finit la courbe c1. Avec un appareil de 100 mA, près de 100 mA pourraient passer, et dans ce calcul ils atteignent c1 après une demi-seconde. Selon BEAMA, les appareils de 100 mA et plus protègent des incendies, mais pas complètement les personnes.",
+        "limits": "L’appareil n’empêche pas le choc : jusqu’à la coupure, tout le courant passe. Au-dessous de la courbe, la fibrillation est improbable, pas exclue. Et si la dérivation mène d’un fil à l’autre, tout le courant revient par l’anneau. Alors même une personne n’est pour lui qu’une charge comme une autre."
+      },
+      "symbols": {
+        "H": "champ magnétique dans le fer",
+        "s": "petit bout de chemin autour de l’anneau",
+        "i_out": "courant dans l’anneau vers l’appareil, à cet instant",
+        "i_back": "courant de retour dans l’anneau, à cet instant",
+        "t": "temps",
+        "missing": "courant manquant, valeur efficace",
+        "U": "tension du réseau, 230 V",
+        "R": "résistance de toute la dérivation",
+        "t_off": "temps jusqu’à la coupure",
+        "rated": "courant assigné de l’appareil, par exemple 30 mA",
+        "t_curve": "temps après lequel le courant atteint la courbe c1",
+        "I": "courant dans la dérivation",
+        "first": "le point connu précédent : temps et courant",
+        "second": "le point connu suivant : temps et courant",
+        "k": "part du chemin entre les deux points, de 0 à 1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rcd_i_out": "courant dans l’anneau vers l’appareil, à cet instant",
+        "rcd_i_back": "courant de retour dans l’anneau, à cet instant",
+        "rcd_missing": "courant manquant, valeur efficace",
+        "rcd_U": "tension du réseau, 230 V",
+        "rcd_R": "résistance de toute la dérivation",
+        "rcd_t_off": "temps jusqu’à la coupure",
+        "rcd_rated": "courant assigné de l’appareil, par exemple 30 mA",
+        "rcd_I_c1": "courant de la courbe c1 pour une durée"
+      },
+      "cases": {
+        "rcd": {
+          "body": {
+            "title": "Le courant à travers 1000 Ω : 230 mA",
+            "setting": "Dérivation vers la terre de 1,0 kΩ.",
+            "reads": "BEAMA : si quelqu’un touche la tension du réseau et la terre, le courant est de l’ordre de 230 mA ; l’intérieur du corps a environ 1000 Ω.",
+            "why": "Vérifie le courant dans la dérivation. À la main : 230 V divisés par 1000 Ω."
+          },
+          "fast": {
+            "title": "Cinq fois le nécessaire : 40 ms",
+            "setting": "Appareil de 30 mA, dérivation de 1,5 kΩ : il manque 153 mA.",
+            "reads": "BEAMA : à 150 mA, les appareils de 30 mA coupent en 40 ms au plus.",
+            "why": "Vérifie le plus court des trois paliers."
+          },
+          "half": {
+            "title": "Jusqu’à 15 mA, il ne coupe pas",
+            "setting": "Appareil de 30 mA, dérivation de 15,4 kΩ : il manque 14,9 mA, juste au-dessous de la limite.",
+            "reads": "Un appareil ne peut déclencher qu’au-dessus de la moitié de son courant assigné.",
+            "why": "Cherche le plus grand courant manquant auquel il ne doit pas couper."
+          },
+          "second": {
+            "title": "La courbe c1 à 50 mA : une seconde",
+            "setting": "Dérivation de 4,6 kΩ : 50 mA.",
+            "reads": "Le rapport CEI 479-1 de 1984 place la courbe à 50 mA pour 1 s.",
+            "why": "Vérifie quand un courant atteint la courbe."
+          },
+          "wires": {
+            "title": "D’un fil à l’autre : rien ne manque",
+            "setting": "Dérivation de 1,0 kΩ, d’un fil à l’autre.",
+            "reads": "Un tel appareil ne peut distinguer le courant à travers une personne de celui d’une charge.",
+            "why": "Vérifie la limite de l’appareil : courant manquant 0."
+          },
+          "sum": {
+            "title": "Ce qui reste dans l’anneau",
+            "setting": "10 A dans l’appareil, dérivation de 1,0 kΩ vers la terre.",
+            "reads": "L’appareil mesure la différence des courants dans les deux conducteurs ; si leur somme n’est pas nulle, du courant passe ailleurs.",
+            "why": "Vérifie les ondes du dessin : la valeur efficace de leur différence sur 400 instants d’une oscillation.",
+            "step": "À l’aller 10 A + 230 V/1000 Ω = 10,23 A, au retour 10 A. Il reste 0,23 A = 230 mA."
+          }
+        }
+      }
+    }
+  }
+}

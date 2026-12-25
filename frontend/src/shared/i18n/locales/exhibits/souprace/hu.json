@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "souprace": {
+      "names": {
+        "ball": "Golyó",
+        "cylinder": "Henger",
+        "ring": "Gyűrű",
+        "can": "Konzerv"
+      },
+      "view_race": "Négy pálya egy lejtőn golyóval, hengerrel, gyűrűvel és leveskonzervvel",
+      "view_energy": "Mennyi energia van a haladásban a lejtő alján, mind a négynél",
+      "view_tie": "A konzerv ideje különböző sűrűségű levesekkel, a golyóhoz, a hengerhez és a gyűrűhöz képest",
+      "energy": {
+        "caption": "Színes: az energia azon része, amely a lejtő alján a haladásban van. A többi a forgásban van. Folyékony levesnél egy része hővé is vált, és a sáv egymagában nem mondja meg, ki ér le elsőként."
+      },
+      "tie": {
+        "up": "Idő a lejtő aljáig, s",
+        "along": "A leves viszkozitása, mm²/s",
+        "caption": "Lejjebb a gyorsabb. Görbe: a konzerv 2 m hosszú, 10°-os lejtőn, a levestől függően. Körök: itt a golyóval vagy a hengerrel egyszerre ér le."
+      },
+      "at": {
+        "ramp": "Egy lejtő tetején egy golyó, egy tömör henger, egy gyűrű és egy leveskonzerv áll. Mind a négyet ugyanabban a pillanatban engedik el.",
+        "guess": "Először tippelje meg, ki nyer. Aztán töltsön más levest a konzervbe, és gurítsa le őket újra."
+      },
+      "play": {
+        "title": "Engedje el mind a négyet",
+        "hint": "Tippelje meg, ki ér le elsőként, és indítsa el a versenyt. Utána változtassa meg, mi van a konzervben.",
+        "contents": "A konzervben",
+        "contents_liquid": "Folyékony",
+        "contents_solid": "Szilárd",
+        "contents_free": "Sosem forog",
+        "viscosity": "A leves viszkozitása",
+        "viscosity_hint": "A vízé 1 mm²/s, az olívaolajé kb. 60, a mézé 1000 fölött van. A híg levest itt víznek vesszük.",
+        "steel": "A konzerv acélja",
+        "steel_hint": "Az acél mindig együtt forog. Egy igazi konzervben kb. 50 g van. A leves 296 g.",
+        "angle": "A lejtő dőlése",
+        "length": "A lejtő hossza",
+        "size": "A golyó, a henger és a gyűrű sugara",
+        "size_hint": "Próbálja ki: a három ideje nem változik. A súlyuk sem számít.",
+        "caption": "A konzervet a vége felől látja, mintha üvegből volna a fedele. A pontok a levesben úsznak, és mutatják, mennyire forog vele. A testek és a pályák nem azonos léptékűek, a pályák laposabbak is. A lenti ék mutatja a valódi dőlést.",
+        "start_tile": "Konzerv induláskor: gyorsulás a szabad csúszáshoz képest",
+        "foot_tile": "Konzerv a lejtő alján",
+        "end_tile": "Konzerv, ha a tartalma már lépést tart",
+        "grip_tile": "Ennyi tapadás kell a lejtőn (súrlódási együttható)",
+        "status": {
+          "guess": "Mind a négy készen áll. Mit gondol: ki ér le elsőként?",
+          "rolling": "Gurulnak.",
+          "down": "Lent, sorrendben: {{places}}."
+        }
+      },
+      "sweet": {
+        "energy": "A lejtő minden testnek kilogrammonként ugyanannyi energiát ad. Aki gurul, annak meg kell osztania: egy része előreviszi, a többi a forgásba megy. A szilárd testek közül az a leggyorsabb, amelyik a legkevesebbet adja a forgásnak.",
+        "shape": "A gyűrűnél minden a peremen van, ahol a leggyorsabban mozog. Csak az energia fele marad a haladásra. A hengernek 67 %, a golyónak 71 % marad. Ennél a háromnál csak a tömeg eloszlása számít, nem a méret vagy a súly.",
+        "soup": "A híg leves olyat tud, amit szilárd test nem: a forgásban egyszerűen lemarad. A konzerv körülötte gurul, és szinte csak az acél forog. Így a modellben az energia 84 %-a a haladásba megy, és a konzerv még a golyót is megveri.",
+        "thick": "Minél sűrűbb a leves, annál hamarabb viszi magával a fal. A konzerv tehát gyorsan indul, és csak útközben veszti el sebességelőnyét: 50 mm²/s-mal a modellben a golyó előtt ér le, pedig ott már valamivel lassabban gurul. Ezen a lejtőn a modellben a konzerv 79 mm²/s-tól lemarad a golyó mögött, 316 mm²/s-tól a henger mögött is. A gyűrűt mindig megveri, még fagyott levessel is."
+      },
+      "model": {
+        "intro": "Guruláskor a haladás és a forgás szorosan összetartozik. Aki gyorsulni akar, annak gyorsabban is kell forognia. Ezért egy guruló test úgy viselkedik, mintha nagyobb volna a tömege.",
+        "roll": "Ennyire gyorsul egy test, amely gurul és nem csúszik. A β azt mondja meg, milyen messze kint van a tömege. A tömeg és a sugár kiesik.",
+        "betas": "A tömör golyónál β = 2/5, a tömör hengernél 1/2, a vékony gyűrűnél 1. A 2 m hosszú, 10°-os lejtőn a golyónak 1,81 s, a hengernek 1,88 s, a gyűrűnek 2,17 s kell.",
+        "grip": "A forgást a talaj súrlódása adja. Legalább ekkora súrlódási együttható kell, különben a test csúszik.",
+        "slide": "0,5-es súrlódási együtthatónál a gyűrű 45°-tól, a henger 56°-tól, a golyó 60°-tól csúszik. A lejtő itt 30°-ig megy, és a modell feltételezi, hogy eléggé tapad.",
+        "can": "A konzerv egy iskolai kísérletből való: 65 mm széles, a palástja 38,5 g, két fedele egyenként 6,25 g, benne 296 g leves. A palást gyűrűként, a fedelek korongként forognak.",
+        "ends": "Fent: a leves még nem forog, a forgás nélküli gyorsulás 89 %-a marad meg. Lent: a tartalom lépést tart, és 64 % marad, mint a szilárd tartalmú konzervnél.",
+        "liquid": "A kettő között a fal dörzsöli a levest. A mozgás rétegről rétegre halad befelé, annál gyorsabban, minél sűrűbb a leves. A falnál a leves olyan gyors, mint a konzerv.",
+        "spread": "Ez nagyjából R²/ν ideig tart: vízzel kb. 18 percig, 100 mm²/s-os olajjal 11 s-ig. Vízzel a konzerv a modellben jóval előbb, 1,66 s után leér.",
+        "real": "Egy igazi húsleves nem áramlik ilyen rendezetten. Supekar és Panchagnula számítása szerint ez az áramlás instabillá válik, víznél szinte azonnal. Az örvények ekkor valószínűleg hamarabb magukkal viszik a levest, mint a modellben. Richard Bankhead óráin egy amerikai college-ban mégis a csirkehúsleves konzervje győzött, fölényesen, négy másik konzerv ellen. Golyó ott nem gurult.",
+        "ramp_link": "Hogy egy guruló golyó egyre gyorsabb, itt hallható:",
+        "maxwell_link": "Itt pedig szinte az összes energia a forgásban van:"
+      },
+      "computed": {
+        "closed": "Az erő állandó, ezért kész képletek is elegendők, időlépések nélkül. A három szilárd testnél az út a·t²/2. A folyadékos konzervnél egy összeg járul hozzá.",
+        "sum": "A konzerv sebessége, a Laplace-transzformációval meghatározva. Minden tag az áramlás egy mintázata, amely idővel elhal. A második sor mondja meg, milyen mintázatok vannak. Az oldal az első százat veszi.",
+        "parts": "Ennyivel járul hozzá minden mintázat. Az elején épp kioltják egymást, hiszen a konzerv áll.",
+        "left_out": "Kimaradt: a leves örvényei, a leves súrlódása a fedeleken, egy légbuborék a konzervben, a gördülési ellenállás és a levegő. Csúszás a modellben nincs."
+      },
+      "symbols": {
+        "a": "gyorsulás",
+        "g": "nehézségi gyorsulás, 9,81",
+        "alpha": "a lejtő dőlésszöge",
+        "I": "tehetetlenségi nyomaték: az ellenállás a gyorsabb forgással szemben",
+        "m": "a test tömege",
+        "r": "a test sugara",
+        "M": "a teljes konzerv tömege",
+        "S": "az acél tehetetlensége: a palást és a fedelek fele",
+        "mf": "a leves tömege",
+        "t": "idő",
+        "nu": "a leves kinematikai viszkozitása",
+        "R": "a konzerv sugara",
+        "beta": "milyen messze kint van a tömeg",
+        "mu": "a test és a lejtő közti súrlódási együttható",
+        "a0": "a konzerv gyorsulása induláskor",
+        "aend": "gyorsulás, ha a tartalom lépést tart",
+        "u": "a leves sebessége a konzerv tengelye körül",
+        "rr": "távolság a konzerv tengelyétől",
+        "v": "a konzerv sebessége",
+        "C": "sebességelőny, amelyet a konzerv végül megtart",
+        "Ak": "az áramlás egy mintázatának járuléka",
+        "k": "egy mintázat száma: minél nagyobb, annál finomabb",
+        "kappa": "a konzerv a leveshez viszonyítva",
+        "J": "Bessel-függvények: a hullámalakok egy körben"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "souprace_a": "gyorsulás",
+        "souprace_g": "nehézségi gyorsulás, 9,81",
+        "souprace_alpha": "a lejtő dőlésszöge",
+        "souprace_I": "tehetetlenségi nyomaték: az ellenállás a gyorsabb forgással szemben",
+        "souprace_m": "a test tömege",
+        "souprace_r": "a test sugara",
+        "souprace_M": "a teljes konzerv tömege",
+        "souprace_S": "az acél tehetetlensége: a palást és a fedelek fele",
+        "souprace_mf": "a leves tömege",
+        "souprace_t": "idő",
+        "souprace_nu": "a leves kinematikai viszkozitása",
+        "souprace_R": "a konzerv sugara",
+        "souprace_v": "sebesség a lejtő alján",
+        "souprace_L": "a lejtő hossza",
+        "souprace_h": "a lejtő magassága",
+        "souprace_me": "egy fedél tömege, 6,25 g",
+        "souprace_ms": "a palást tömege, 38,5 g",
+        "souprace_pim": "az acél tömege osztva a folyadék tömegével",
+        "souprace_x": "a konzerv útja, kalappal a Laplace-transzformáltja",
+        "souprace_s": "a Laplace-transzformáció változója",
+        "souprace_lambda": "a J₁ Bessel-függvény zérushelyei"
+      },
+      "cases": {
+        "souprace": {
+          "ball": {
+            "title": "A golyó: 2,206 m/s",
+            "setting": "Az oldal lejtője, 2 m, 10°.",
+            "reads": "Ha egy test csúszás nélkül gurul, a gyorsulása az erő osztva m + I/r²-tel. Tömör golyónál I = 2/5 · m · r².",
+            "why": "A golyó sebességét ellenőrzi a lejtő alján. Kézzel: a = 1,216 m/s², v = √(2 · 1,216 · 2) = 2,206 m/s."
+          },
+          "ring": {
+            "title": "A gyűrű: 1,845 m/s",
+            "setting": "Az oldal lejtője, 2 m, 10°.",
+            "reads": "Egy konzerv palástja fedelek nélkül gyűrűként gurul, és lent √(g·h) a sebessége, bármekkora a tömege és a sugara.",
+            "why": "A gyűrű sebességét ellenőrzi. A lejtő 0,347 m magas, tehát √(9,807 · 0,347) = 1,845 m/s."
+          },
+          "broth": {
+            "title": "Leves, amely sosem forog: 1,331",
+            "setting": "Az oldal konzervje, amelynek tartalma sosem forog.",
+            "reads": "A leves viszkozitása nagyon kicsi, ezért feltételezik, hogy nem forog. A sebesség négyzete ekkor 1,77 · g · h.",
+            "why": "Az oldal konzervjét ellenőrzi a forrással, ahonnan származik. Kézzel: (25 + 77 + 592)/(18,75 + 77 + 296) = 1,77, a gyöke 1,331."
+          },
+          "tomato": {
+            "title": "Sűrű paradicsomleves: 1,134",
+            "setting": "Ugyanez a konzerv 303 g szilárd tartalommal.",
+            "reads": "A sűrített paradicsomlevest a konzervvel együtt forgó szilárd hengerként kezelik. A sebesség négyzete 1,29 · g · h.",
+            "why": "A szilárd tartalmú konzervet ellenőrzi. Kézzel: (25 + 77 + 606)/(18,75 + 77 + 454,5) = 1,29, a gyöke 1,134."
+          },
+          "settled": {
+            "title": "Nagyon sűrű tartalom: a gyorsulás 63,6 %-a",
+            "setting": "Egy konzerv, amelynek 51 g acélja csak a palástban van, 296 g 100 000 mm²/s-os folyadékkal.",
+            "reads": "Egy folyadékkal teli cső végül állandó gyorsulást ér el. Ez nem a viszkozitástól függ, csak a tömegek arányától.",
+            "why": "A konzerv gyorsulását ellenőrzi a lejtő alján, amikor a folyadék már lépést tart. Kézzel: π_m = 51/296, tehát 2,345/3,689 = 0,636."
+          },
+          "oil": {
+            "title": "Olaj a konzervben: 1,827 s",
+            "setting": "Az oldal konzervje 100 mm²/s-os folyadékkal.",
+            "reads": "A forgási sebesség Laplace-transzformáltja egy fedelek nélküli, folyadékkal teli csőre.",
+            "why": "Az oldal által használt összeget ellenőrzi egy egészen más számítási úttal.",
+            "step": "A forrás csak a transzformáltat adja meg, időt nem. Itt hozzávesszük a két fedelet, a sebességről áttérünk az útra, és numerikusan visszaalakítjuk. Az időt addig szűkítjük, amíg az út 2 m nem lesz."
+          }
+        }
+      }
+    }
+  }
+}

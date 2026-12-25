@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "xraytube": {
+      "at": {
+        "tube": "Eine Röhre ohne Luft. Links glüht ein Draht und gibt Elektronen ab. Eine Spannung von vielen tausend Volt zieht sie nach rechts, bis sie auf ein Stück Metall prallen, die Anode.",
+        "picture": "Wo sie auftreffen, wird das Metall heiss. Ein kleiner Teil der Energie geht als Röntgenstrahlen weg. Nach unten treffen sie ein Aluminiumblech, dann einen Körperteil mit einem Knochen und zuletzt einen Film.",
+        "you": "Sie stellen die Spannung ein und wählen das Metall. Schauen Sie, welche Strahlen entstehen und wie sich der Knochen vom Fleisch abhebt."
+      },
+      "view_scene": "Eine Röntgenröhre von der Seite: Elektronen fliegen vom Glühdraht auf die schräge Anode, Strahlen gehen durch Filter und Körper auf den Film. Daneben das Bild von oben",
+      "view_chart": "Spektrum: Energie der Strahlen über der Energie des einzelnen Strahls, wie sie im Metall entstehen und hinter dem Filter",
+      "view_trick": "Spektren von Wolfram bei 60, 100 und 140 kV. Das Ende wandert mit der Spannung, die Linien bleiben stehen und fehlen bei 60 kV",
+      "view": {
+        "wire": "Glühdraht",
+        "anode": "Anode: {{metal}}",
+        "heat": "Wärme: {{heat}} J von 1000 J",
+        "rays": "Strahlen: {{rays}} J",
+        "filter": "{{mm}} mm Aluminium",
+        "limb": "Körper: {{cm}} cm",
+        "film": "Film",
+        "picture": "Das Bild",
+        "contrast": "Knochen: {{share}} % weniger"
+      },
+      "chart": {
+        "caption": "Linie: was im Metall entsteht. Gefüllt: was der Filter durchlässt. Jede Stufe ist 1 keV breit, ihre Höhe ist die Energie darin. Spitzen, die oben anstossen, sind abgeschnitten.",
+        "end": "Ende bei {{kev}} keV",
+        "line": "Linie {{kev}} keV",
+        "axis": "Energie eines Strahls, keV"
+      },
+      "play": {
+        "title": "Machen Sie Röntgenstrahlen",
+        "hint": "Stellen Sie die Spannung von 60 auf 100 kV. Was wandert im Spektrum, und was kommt neu dazu?",
+        "caption": "Nicht massstäblich, und viel mehr Strahlen als in Wirklichkeit pro Elektron. Wie viele im Filter, im Körper oder auf dem Film enden, folgt aus der Rechnung. Das Bild ist immer so belichtet, dass das Fleisch gleich dunkel ist.",
+        "metal": "Metall der Anode",
+        "voltage": "Spannung",
+        "voltage_hint": "So viele Kiloelektronenvolt (keV) hat jedes Elektron beim Aufprall. Für medizinische Bilder sind es etwa 20 bis 150 kV.",
+        "filter": "Aluminium im Strahl",
+        "filter_hint": "Das Blech hält vor allem die weichen Strahlen zurück, die mit wenig Energie.",
+        "limb": "Dicke des Körperteils",
+        "limb_hint": "1 cm davon ist Knochen. Markiert sind 5 und 20 cm.",
+        "of_1000": "von 1000 J",
+        "metals": {
+          "tungsten": "Wolfram",
+          "molybdenum": "Molybdän",
+          "copper": "Kupfer"
+        },
+        "status": {
+          "none": "{{metal}}: kein Strahl über {{end}} keV, und keine Linien aus der innersten Schale. Dafür müssten die Elektronen mehr als {{edge}} keV mitbringen.",
+          "barely": "{{metal}}: kein Strahl über {{end}} keV, und kaum Linien. Die Elektronen bringen nur wenig mehr mit als die nötigen {{edge}} keV.",
+          "lines": "{{metal}}: kein Strahl über {{end}} keV. Dazu Linien, die stärkste bei {{line}} keV, weil die Elektronen mehr als {{edge}} keV mitbringen.",
+          "rough": "{{metal}}: kein Strahl über {{end}} keV. Dazu Linien, die stärkste bei {{line}} keV. So weit über der Schwelle von {{edge}} keV ist ihre Stärke nur geschätzt."
+        },
+        "tiles": {
+          "heat": "Wärme",
+          "brake": "Bremsstrahlen",
+          "line": "Strahlen der Linien",
+          "line_rays": "Strahlen der Linien pro Million Elektronen",
+          "shortest": "Kürzeste Welle",
+          "mean": "Energie eines Strahls hinter dem Filter, im Mittel",
+          "filter": "Beim Körper kommen an",
+          "flesh": "Davon durch das Fleisch",
+          "contrast": "Hinter dem Knochen weniger"
+        }
+      },
+      "model": {
+        "intro": "Elektronen im Metall werden abgelenkt und gebremst, vor allem nahe an den Atomkernen. Was ein Elektron dabei verliert, kann als Strahl wegfliegen: Bremsstrahlung.",
+        "end": "Mehr Energie, als es mitbringt, kann ein Elektron nicht abgeben. Die Spannung setzt darum ein scharfes Ende. Je mehr Energie ein Strahl hat, desto kürzer ist seine Welle.",
+        "end_numbers": "Bei 100 kV hat jedes Elektron 100 keV, und keine Welle ist kürzer als 12.4 Pikometer. Ein Pikometer ist ein Billionstel Meter.",
+        "kramers": "Kramers’ Gesetz: Die Energie der Bremsstrahlen fällt in einer geraden Linie bis zum Ende ab. Zusammengezählt ist das ein Anteil, der mit der Spannung und mit der Zahl der Protonen im Atomkern wächst.",
+        "kramers_numbers": "Bei Wolfram und 100 kV werden von 1000 J in diesem Modell 7.4 J zu Bremsstrahlen und 0.16 J zu Linien. Gut 992 J sind Wärme. Das k der Regel, ein Millionstel pro Kilovolt, ist nur grob bekannt: Eine Messreihe in Los Alamos fand an Wolfram 0.22 bis 0.74 Millionstel.",
+        "knock": "Ein schnelles Elektron kann auch ein anderes aus der innersten Schale eines Atoms schlagen. Rückt eines von weiter aussen nach, fliegt die Differenz als Strahl weg. Sie ist für jedes Metall anders und immer gleich: eine Linie.",
+        "moseley": "Moseleys Gesetz für die stärkste Linie, die Kα heisst: Ihre Energie wächst mit dem Quadrat der Kernladungszahl, um eins vermindert.",
+        "moseley_numbers": "Für Kupfer gibt das 8.00 keV, gemessen sind 8.05. Bei Molybdän sind es 17.15 statt 17.48 keV, bei Wolfram 54.4 statt 59.3. Für schwere Atome ist die Formel zu einfach, darum zeichnet die Seite mit den gemessenen Werten.",
+        "lines": "So viele Strahlen gibt ein Elektron im Mittel für die Linien. Unter der Schwelle U_K sind es keine.",
+        "lines_numbers": "Für Wolfram liegt die Schwelle bei 69.5 kV. Bei 100 kV geben eine Million Elektronen 259 solche Strahlen. Die Formel ist für Wolfram bis zum Dreifachen der Schwelle geprüft. Dass N₀ = 0.00103 auch für die beiden anderen Metalle gilt, ist angenommen.",
+        "through": "Jeder Zentimeter nimmt aus Strahlen einer Energie denselben Anteil heraus. Weiche Strahlen verlieren viel mehr als harte.",
+        "filter_numbers": "Mit 2.5 mm Aluminium kommen bei 100 kV noch 42 % der Strahlenenergie beim Körper an. Der Anteil der Strahlen unter 30 keV sinkt dabei von 45 auf 11 %. Diese weichen Strahlen blieben sonst fast alle im Körper stecken: Sie belasten ihn und tragen nichts zum Bild bei.",
+        "contrast_numbers": "Knochen enthält viel Kalzium und schluckt mehr als Fleisch, am deutlichsten bei weichen Strahlen. Bei 5 cm Dicke und 50 kV kommt hinter dem Knochen 72 % weniger an, bei 100 kV noch 40 %. Dafür dringt mehr durch: bei 20 cm Dicke und 100 kV gut sechsmal so viel vom Strahl wie bei 50 kV. Wer ein Bild macht, wägt beides ab.",
+        "real": "In Wirklichkeit ist das Bild flauer als hier. Ein Teil der Strahlen wird im Körper nur abgelenkt und trifft den Film trotzdem, an der falschen Stelle. Das rechnet die Seite nicht mit, und auch keine Dosis.",
+        "photoeffect": "Umgekehrt geht es auch: Ein Lichtteilchen gibt seine Energie an ein Elektron ab.",
+        "bragg": "Die Linie von Kupfer macht Kristalle lesbar.",
+        "shielding": "Was Strahlung aufhält, zeigt eine andere Seite."
+      },
+      "computed": {
+        "system": "Eine Differentialgleichung genügt: Auf jedem Stück Weg verschwindet derselbe Anteil. Ihre Lösung ist für jede Energie eine Exponentialfunktion.",
+        "sum": "Die Strahlen werden nach ihrer Energie in Fächer von 1 keV sortiert. Jedes Fach geht für sich durch Aluminium, Fleisch und Knochen, dann wird zusammengezählt.",
+        "table": "Wie stark die Stoffe schwächen, steht in den Tabellen des amerikanischen Instituts NIST. Zwischen zwei Energien liest die Seite auf logarithmischen Skalen ab. Gezählt wird ab 5 keV. Weichere Strahlen gelten als in der Röhre stecken geblieben.",
+        "left_out": "Weggelassen sind die Strahlen, die das Metall selbst wieder schluckt, die weicheren Linien der zweiten Schale, das Schwanken der Spannung und die Richtung der Strahlen. Der Film zählt hier einfach die Energie."
+      },
+      "sweet": {
+        "trick": "Zwei Dinge entstehen auf einmal. Die Spannung bestimmt, wo das Spektrum endet. Das Metall bestimmt, wo die Linien stehen.",
+        "sixty": "Bei 60 kV reichen die Bremsstrahlen von Wolfram bis 60 keV, also über die Linie bei 59.3 keV hinaus. Trotzdem fehlt sie. Denn zuerst muss ein Elektron aus der innersten Schale ganz heraus, und das kostet 69.5 keV."
+      },
+      "trick": {
+        "caption": "Wolfram ohne Filter bei drei Spannungen, alle im selben Massstab, für gleich viele Elektronen. Gestrichelt: das Ende."
+      },
+      "symbols": {
+        "E": "Energie eines Strahls",
+        "e": "Ladung eines Elektrons",
+        "U": "Spannung der Röhre",
+        "lambda": "kürzeste Welle",
+        "h": "Plancksches Wirkungsquantum",
+        "c": "Lichtgeschwindigkeit",
+        "w": "Energie der Bremsstrahlen pro Elektron, in jedem keV des Spektrums",
+        "k": "Erfahrungswert, 0.000001 pro Kilovolt",
+        "Z": "Zahl der Protonen im Atomkern des Metalls",
+        "eta": "Anteil der Elektronenenergie, der zu Bremsstrahlen wird",
+        "EK": "Energie der stärksten Linie",
+        "ER": "Energie, die das Elektron im Wasserstoff bindet, 0.0136 keV",
+        "N": "Strahlen der Linien pro Elektron",
+        "N0": "Strahlen pro Elektron beim Doppelten der Schwelle",
+        "UK": "Schwelle: Spannung, ab der ein Elektron aus der innersten Schale fliegt",
+        "I": "was an Strahlen noch da ist",
+        "I0": "was am Anfang da ist",
+        "mu": "Schwächung pro Zentimeter, je nach Stoff und Energie",
+        "x": "Weg im Stoff",
+        "W": "Energie, die hinter dem Fleisch und hinter dem Knochen ankommt",
+        "Wi": "Energie im Fach i, wie sie im Metall entsteht",
+        "mus": "Schwächung in Aluminium, Fleisch und Knochen",
+        "a": "Dicke des Aluminiums",
+        "d": "Dicke des Körperteils",
+        "b": "Dicke des Knochens, 1 cm",
+        "C": "so viel weniger kommt hinter dem Knochen an"
+      }
+    },
+    "checks": {
+      "cases": {
+        "xraytube": {
+          "end": {
+            "title": "Bei 60 kV: keine Welle unter 21 pm",
+            "setting": "Wolfram bei 60 kV.",
+            "reads": "Das Gesetz von Duane und Hunt: Die kürzeste Welle folgt allein aus der Spannung.",
+            "why": "Prüft das scharfe Ende des Spektrums. Die Quelle rundet auf 21 pm, ihre Formel gibt 20.66."
+          },
+          "share": {
+            "title": "Von 1000 J werden 7.4 J zu Bremsstrahlen",
+            "setting": "Wolfram bei 100 kV.",
+            "reads": "Spannung mal Zahl der Protonen mal ein Millionstel.",
+            "why": "Prüft, wie wenig zu Strahlen wird. Die Quelle nennt die Regel selbst eine Näherung."
+          },
+          "nicholas": {
+            "title": "Gemessen bei 40 kV: 3.9 J von 1000 J",
+            "setting": "Wolfram bei 40 kV.",
+            "reads": "Der Anteil, den Nicholas 1930 aus Messungen von Rump bestimmte.",
+            "why": "Prüft die Faustregel an einer Messung. Sie gibt 2.96 J, rund ein Viertel weniger. Die Zahlen der Quellen für ihren Faktor gehen weit auseinander."
+          },
+          "moseley": {
+            "title": "Die Linie von Kupfer nach Moseley: 8.00 keV",
+            "setting": "Kupfer bei 40 kV, ohne Filter.",
+            "reads": "Moseleys Gesetz mit Z = 29 und der Bindungsenergie im Wasserstoff.",
+            "why": "Prüft die Formel, mit der man Elemente an ihren Linien ordnen konnte. Gemessen sind 8.05 keV."
+          },
+          "lines": {
+            "title": "259 Strahlen der Linien pro Million Elektronen",
+            "setting": "Wolfram bei 100 kV.",
+            "reads": "Storms Formel in alle Richtungen zusammengezählt und durch die Zahl der Elektronen geteilt.",
+            "why": "Prüft die Stärke der Linien über der Schwelle.",
+            "step": "Die Quelle zählt Strahlen pro Sekunde, Milliampere und Raumwinkel. Die Kugel hat 4π, und ein Milliampere sind 6.2415 · 10¹⁵ Elektronen pro Sekunde. Also 5.1 · 10¹¹ · 4π · (100/69.525 − 1)^1.67 / 6.2415 · 10¹⁵ = 0.000259 pro Elektron."
+          },
+          "shadow": {
+            "title": "Der Knochen im Bild: 62.5 % weniger",
+            "setting": "Wolfram bei 60 kV, 2.5 mm Aluminium, 5 cm Körper.",
+            "reads": "Kramers’ gerade Linie, geschwächt in Aluminium, Fleisch und Knochen, über alle Energien zusammengezählt.",
+            "why": "Prüft das Bild auf dem Film. Von Hand sind die Schritte hundertmal feiner als auf der Seite.",
+            "step": "Keine Quelle gibt diesen Wert an. Er folgt aus Kramers’ Linie und den Tabellen des NIST: Hinter dem Aluminium geht jede Energie einmal durch 5 cm Fleisch, einmal durch 4 cm Fleisch und 1 cm Knochen. Die Summe in Schritten von 0.01 keV gibt 62.48 % weniger."
+          }
+        }
+      },
+      "symbols": {
+        "xraytube_U": "Spannung der Röhre",
+        "xraytube_Z": "Zahl der Protonen im Atomkern des Metalls",
+        "xraytube_W": "Energie der Bremsstrahlen",
+        "xraytube_eta": "Anteil der Elektronenenergie, der zu Bremsstrahlen wird",
+        "xraytube_lambda": "kürzeste Welle",
+        "xraytube_E": "Energie der stärksten Linie",
+        "xraytube_N": "Strahlen der Linien pro Million Elektronen",
+        "xraytube_C": "Storms Konstante, 5.1 · 10¹¹ Strahlen pro Sekunde, Milliampere und Raumwinkel",
+        "xraytube_n": "Elektronen, die ein Milliampere pro Sekunde bringt",
+        "xraytube_UK": "Schwelle: Spannung, ab der ein Elektron aus der innersten Schale fliegt",
+        "xraytube_contrast": "so viel weniger kommt hinter dem Knochen an",
+        "xraytube_s": "Spektrum hinter dem Aluminium",
+        "xraytube_ray": "Energie eines Strahls",
+        "xraytube_mu": "Schwächung pro Zentimeter in Aluminium, Fleisch und Knochen"
+      }
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "boatlift": {
+      "at": {
+        "wheel": "A Falkirk, in Scozia, una ruota solleva le barche di 24 m, nel loro percorso da un canale all’altro. A ogni estremità del braccio è appesa una vasca piena d’acqua. Quando la ruota gira, una vasca sale e l’altra scende.",
+        "boat": "Una barca entra in una delle vasche. Non dovrebbe ora essere più pesante? Non lo è. Le due vasche pesano uguale, con o senza barca.",
+        "page": "Qui scegliete le barche e vedete quanto pesano le vasche e quanto devono fornire i motori. All’inizio la ruota e le vasche hanno i valori di Falkirk. Le barche sono inventate."
+      },
+      "view_scene": "A sinistra una ruota con due vasche alle estremità del braccio. A destra le due vasche ingrandite, con acqua, barca e peso",
+      "view_power": "Curva della potenza dei motori nei quattro minuti di mezzo giro",
+      "view_trick": "Tre colonne di acciaio, acqua e barca: alte uguali senza barca e con una barca entrata navigando, più alta con una calata dalla gru",
+      "scene": {
+        "rising": "vasca che sale",
+        "sinking": "vasca che scende",
+        "water": "acqua",
+        "boat": "barca",
+        "no_boat": "nessuna barca"
+      },
+      "power": {
+        "axis": "Potenza dei motori, kW",
+        "middle": "a metà del giro: {{kw}} kW",
+        "minutes": "minuti",
+        "caption": "Tratteggiato: ciò che l’attrito richiede in questo modello. Sotto lo zero i motori devono frenare."
+      },
+      "trick": {
+        "without": "senza barca",
+        "open": "porte aperte",
+        "shut": "porte chiuse",
+        "steel": "vasca",
+        "water": "acqua",
+        "boat": "barca",
+        "caption": "Una barca di 20 t: se entra dalla porta aperta, prende il posto dell’acqua. Se viene calata a porte chiuse, si aggiunge."
+      },
+      "play": {
+        "title": "Scegliete le barche",
+        "hint": "Rendete più pesante una barca e guardate il peso delle vasche. Poi fate girare la ruota. Che cosa cambia se una gru cala la barca a porte chiuse?",
+        "caption": "La ruota è uno schizzo e qui gira 30 volte più veloce che a Falkirk. A destra le vasche ingrandite. Tratteggiato: il livello della vasca che sale prima dell’arrivo di una barca.",
+        "gates": "Come entra la barca?",
+        "gates_open": "dalla porta aperta",
+        "gates_shut": "gru, porte chiuse",
+        "rising_t": "Barca nella vasca che sale",
+        "sinking_t": "Barca nella vasca che scende",
+        "extra": "Più acqua nella vasca che scende",
+        "extra_hint": "Di quanto l’acqua vi è più alta che nella vasca che sale, a pari carico. Sotto lo zero è più bassa. Segnato: 37 mm, il limite a Falkirk.",
+        "area": "Superficie d’acqua di una vasca",
+        "area_hint": "A Falkirk circa 200 m². Il disegno mantiene la sua larghezza.",
+        "height": "Altezza di sollevamento",
+        "height_hint": "A Falkirk 24 m. Tempo e attrito restano uguali in questo modello.",
+        "tiles": {
+          "motor": "Lavoro dei motori, mezzo giro",
+          "mean": "Potenza media",
+          "given": "Ciò che dà la differenza di peso",
+          "lone": "Vasca che sale senza contrappeso",
+          "boat": "Solo la sua barca, senza attrito",
+          "free": "Acqua in più che copre l’attrito"
+        },
+        "status": {
+          "equal": "Le due vasche pesano uguale, {{load}} t ciascuna. I motori vincono solo l’attrito: {{kwh}} kWh per mezzo giro.",
+          "harder": "La vasca che sale pesa {{more}} t in più. I motori devono sollevare anche quelle: {{kwh}} kWh per mezzo giro.",
+          "helps": "La vasca che scende pesa {{more}} t in più e aiuta. Ai motori restano {{kwh}} kWh per mezzo giro.",
+          "brakes": "La vasca che scende pesa {{more}} t in più. Questo dà più di quanto richieda l’attrito: i motori devono frenare {{kwh}} kWh."
+        }
+      },
+      "sweet": {
+        "trick": "Una barca che galleggia sposta tanta acqua quanto pesa essa stessa. Quando entra nella vasca dalla porta aperta, altrettanta acqua esce nel canale. Dopo, la vasca pesa quanto pesava prima.",
+        "balance": "Perciò le due vasche si equilibrano finché la loro acqua è alla stessa altezza. Quella che scende fa salire l’altra. Ai motori resta soprattutto l’attrito.",
+        "numbers": "Con la sua acqua una vasca pesa 300 t. Sollevarla da sola di 24 m costerebbe 19,6 kWh. La ruota richiede 1,5 kWh per mezzo giro, un tredicesimo. È poco più di quanto una gru senza attrito userebbe per la sola barca di 20 t: 1,3 kWh."
+      },
+      "model": {
+        "intro": "Finché le porte sono aperte, l’acqua nella vasca è alta quanto nel canale, che ci sia o no una barca.",
+        "open": "La barca sposta il volume V, e quell’acqua pesa quanto la barca (Archimede). Tanto manca nella vasca, e altrettanto porta la barca. Si semplifica.",
+        "open_numbers": "A Falkirk una vasca vuota pesa 50 t, più 250 t d’acqua su circa 200 m², profonda in media 1,25 m. Con una barca di 20 t sono 230 t d’acqua e 20 t di barca, di nuovo 300 t in tutto.",
+        "shut": "Se le porte sono già chiuse quando una gru cala la barca, nulla può uscire. L’acqua sale di Δz e la vasca diventa più pesante di tutta la barca.",
+        "shut_numbers": "Una barca di 20 t alza l’acqua di 10 cm su 200 m², e la vasca pesa 320 t. Se è quella che sale, in questo modello i motori richiedono 2,81 kWh invece di 1,5.",
+        "energy_intro": "E se le vasche non pesano uguale? La più pesante cede energia scendendo o ne costa salendo.",
+        "energy": "I motori compiono il lavoro dell’attrito, meno ciò che la vasca che scende cede in altezza oltre a quanto prende l’altra. Se è più leggera, Δm è negativa e il lavoro cresce.",
+        "energy_numbers": "Un centimetro d’acqua su 200 m² pesa 2 t e fornisce 0,13 kWh su 24 m. In questo modello 11,5 cm in più nella vasca che scende coprirebbero tutto l’attrito.",
+        "real": "A Falkirk un sistema di controllo mantiene uguali i livelli entro 37 mm, secondo la Wikipedia inglese. Altre fonti danno altri limiti. Nel verso sbagliato 37 mm costano qui 0,48 kWh. Peterborough, in Canada, sfrutta la differenza: la vasca in alto prende circa 30 cm d’acqua in più, circa 131 t. Scende di 19,8 m e fa salire l’altra, senza motore. Questo dà 7,1 kWh.",
+        "ship": "Perché una nave che galleggia resta dritta lo mostra"
+      },
+      "computed": {
+        "even": "La ruota gira in modo uniforme. Le vasche si muovono su un cerchio, perciò salgono e scendono più in fretta a metà del giro e per nulla in alto e in basso.",
+        "power": "Quanto forniscono i motori in ogni istante: sempre lo stesso contro l’attrito, meno la potenza della vasca più pesante che scende. Sommato su mezzo giro dà il lavoro E.",
+        "assumed": "Dalle fonti vengono l’altezza di 24 m, 50 t per vasca, 500 t d’acqua e barche in tutto, 22,5 kW e 1,5 kWh per mezzo giro. Ne seguono 240 s. Si suppone che questi 1,5 kWh valgano per vasche di peso uguale, che riguardino solo l’attrito e che non cambino con il carico, la superficie e l’altezza.",
+        "left_out": "Sono tralasciati avvio e arresto, gli ingranaggi che tengono orizzontali le vasche, le pompe dei canali, il vento e lo sciabordio. Le barche sono disegnate come casse di 80 m². Il loro pescaggio è solo uno schizzo."
+      },
+      "symbols": {
+        "m": "massa della barca",
+        "rho": "densità dell’acqua, 1000 kg/m³",
+        "V": "volume spostato",
+        "M": "massa della vasca con tutto il contenuto",
+        "M0": "massa della vasca vuota",
+        "A": "superficie d’acqua della vasca",
+        "z": "profondità dell’acqua prima della barca",
+        "dz": "differenza di livello dell’acqua",
+        "E": "lavoro dei motori in mezzo giro",
+        "ER": "lavoro contro l’attrito, 1,5 kWh = 5,4 MJ",
+        "dm": "di quanto è più pesante la vasca che scende",
+        "g": "accelerazione di gravità",
+        "h": "altezza di sollevamento",
+        "P": "potenza dei motori",
+        "PR": "potenza contro l’attrito, 22,5 kW",
+        "T": "durata di mezzo giro",
+        "t": "tempo dall’avvio"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "boatlift_rho": "densità dell’acqua, 1000 kg/m³",
+        "boatlift_A": "superficie d’acqua della vasca",
+        "boatlift_dz": "differenza di livello dell’acqua",
+        "boatlift_dm": "di quanto è più pesante la vasca che scende",
+        "boatlift_E": "lavoro dei motori in mezzo giro",
+        "boatlift_ER": "lavoro contro l’attrito, 1,5 kWh = 5,4 MJ",
+        "boatlift_g": "accelerazione di gravità",
+        "boatlift_h": "altezza di sollevamento",
+        "boatlift_T": "durata di mezzo giro",
+        "boatlift_PR": "potenza contro l’attrito, 22,5 kW",
+        "boatlift_m": "massa della barca",
+        "boatlift_m12": "barche nelle due vasche",
+        "boatlift_w12": "acqua nelle due vasche"
+      },
+      "cases": {
+        "boatlift": {
+          "same_weight": {
+            "title": "Due barche, e sempre 500 t",
+            "setting": "Una barca di 35 t nella vasca che sale, una di 10 t in quella che scende, entrate a porte aperte.",
+            "reads": "L’acqua e le barche delle due vasche pesano insieme sempre 500 t.",
+            "why": "Verifica il punto principale: la barca prende il posto di acqua dello stesso peso."
+          },
+          "centimetre": {
+            "title": "Un centimetro d’acqua: 2 t",
+            "setting": "L’acqua è 1 cm più alta nella vasca che scende, su 200 m².",
+            "reads": "A Falkirk un centimetro d’acqua corrisponde a circa due tonnellate.",
+            "why": "Verifica quanto l’equilibrio è sensibile al livello dell’acqua."
+          },
+          "half_turn": {
+            "title": "Mezzo giro in 240 s",
+            "setting": "Le due vasche di peso uguale.",
+            "reads": "22,5 kW muovono la ruota, mezzo giro costa 1,5 kWh.",
+            "why": "Verifica che la potenza e l’energia della fonte concordino. Un’altra fonte indica circa quattro minuti.",
+            "step": "Energia diviso potenza dà il tempo: 5 400 000 J / 22 500 W = 240 s."
+          },
+          "peterborough": {
+            "title": "Peterborough: 131 t muovono l’ascensore",
+            "setting": "Vasche di 429 m², l’acqua in quella che scende 30,5 cm più alta, 19,8 m di altezza.",
+            "reads": "Un piede d’acqua in più nella vasca in alto pesa 130,6 t.",
+            "why": "Verifica lo stesso calcolo su un altro ascensore, che funziona grazie alla differenza. Le misure della fonte sono arrotondate."
+          },
+          "level_limit": {
+            "title": "37 mm nel verso sbagliato: 1,98 kWh",
+            "setting": "L’acqua nella vasca che scende è 3,7 cm più bassa.",
+            "reads": "Il controllo mantiene i livelli uguali entro 37 mm.",
+            "why": "Verifica quanto costa ai motori una differenza al limite.",
+            "step": "37 mm su 200 m² sono 7400 kg. Sollevati di 24 m: 7400 · 9,80665 · 24 = 1,742 MJ, cioè 0,484 kWh. Più 1,5 kWh di attrito."
+          },
+          "gates_shut": {
+            "title": "A porte chiuse: 2,81 kWh",
+            "setting": "Una gru cala una barca di 20 t nella vasca che sale, a porte chiuse.",
+            "reads": "Entrando, una barca sposta acqua pari al proprio peso, che lascia la vasca.",
+            "why": "Verifica il caso contrario: se l’acqua non può uscire, la barca conta per intero.",
+            "step": "Se nulla esce, la vasca pesa 20 000 kg in più. 20 000 · 9,80665 · 24 = 4,707 MJ, cioè 1,308 kWh. Più 1,5 kWh di attrito."
+          }
+        }
+      }
+    }
+  }
+}

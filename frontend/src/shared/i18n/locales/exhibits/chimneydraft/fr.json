@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "chimneydraft": {
+      "at": {
+        "scene": "Un feu brûle dans la maison, sous une cheminée de huit mètres. Personne ne pompe, rien ne tourne, et pourtant de l’air frais entre sans cesse dans le feu en bas, et la fumée sort en haut.",
+        "page": "Ici, deux colonnes d’air de même hauteur se tiennent côte à côte : à gauche l’air du dehors, à droite celui de la cheminée. La plus légère monte. Choisissez la hauteur, la largeur et les températures, et voyez la force du tirage et la quantité d’air qui passe."
+      },
+      "view_scene": "À gauche, en pointillé, une colonne d’air extérieur ; à droite, une cheminée de même hauteur remplie d’air chaud ; entre les deux, une flèche dans le sens où l’air pousse",
+      "view_chart": "Tirage et quantité d’air selon la hauteur de la cheminée : le tirage monte en ligne droite, l’air de plus en plus lentement",
+      "view_heat": "Tirage et quantité d’air selon la température dans la cheminée : le tirage monte toujours, la quantité d’air a un maximum",
+      "play": {
+        "title": "Faites tirer la cheminée",
+        "hint": "« Hiver » : la cheminée d’une maison avec du feu ; « Été » : la même sans feu, un jour de chaleur. « Tour » a les dimensions de la tour solaire de Manzanares, en Espagne.",
+        "winter": "Hiver",
+        "summer": "Été",
+        "tower": "Tour",
+        "wall": "Paroi de la cheminée",
+        "soot": "Couverte de suie",
+        "sheet": "Tôle lisse",
+        "caption": "Plus il y a de points, plus l’air est dense. Hauteur et largeur ne sont pas à la même échelle, et l’air rapide est dessiné plus lent qu’il n’est. La colonne de gauche n’est là que pour comparer.",
+        "height": "Hauteur",
+        "height_hint": "Du feu à la bouche. Les repères : cheminée de maison, 8 m ; tour solaire, 194,6 m.",
+        "width": "Largeur",
+        "width_hint": "Mesurée à l’intérieur, ronde. Les repères : 20 cm et 10,16 m.",
+        "inside": "Température dedans",
+        "inside_hint": "La moyenne sur toute la hauteur. Les repères : 20 °C sans feu, 150 °C avec.",
+        "outside": "Température dehors",
+        "outside_hint": "Les repères : 5 °C et 30 °C.",
+        "losses": "Résistance sur le passage",
+        "losses_hint": "Tout sauf la paroi. 1 : passage libre, seul l’élan de l’air qui sort est perdu. 13 vaut avec un feu de charbon sur sa grille.",
+        "status": {
+          "still": "Aussi chaud dedans que dehors : les deux colonnes pèsent autant, rien ne tire.",
+          "up": "Ça tire : en bas, l’air extérieur pousse avec {{pa}} Pa de plus. L’air monte à {{v}} m/s, {{kg}} kg par minute.",
+          "down": "Ça tire à l’envers : il fait plus froid dedans, la colonne de la cheminée est plus lourde. L’air descend à {{v}} m/s, {{kg}} kg par minute.",
+          "best": "Le plus passerait à {{best}} °C ; on en est à {{share}} %."
+        },
+        "pull": "Tirage",
+        "speed": "Vitesse de l’air",
+        "flow": "Air dans la cheminée",
+        "best": "Meilleure température dedans",
+        "limit": "Au plus, à toute hauteur",
+        "wall_share": "Résistance de la paroi",
+        "weight": "{{kg}} kg par m²",
+        "outside_label": "Dehors {{c}} °C",
+        "inside_label": "Dedans {{c}} °C"
+      },
+      "chart": {
+        "pull": "Tirage",
+        "flow": "Air dans la cheminée",
+        "axis_share": "% de la plus haute valeur",
+        "axis_height": "Hauteur de la cheminée, m",
+        "caption": "Votre cheminée à toute hauteur, 100 % à 200 m ; les points sont votre hauteur. Deux fois plus haute, elle tire deux fois plus fort, mais laisse passer moins de deux fois plus d’air."
+      },
+      "heat": {
+        "pull": "Tirage",
+        "flow": "Air dans la cheminée",
+        "axis_share": "% de la plus haute valeur",
+        "axis_heat": "Température dedans, °C",
+        "caption": "Pour la cheminée réglée plus haut. En pointillé, la meilleure température : au-delà, ça tire plus fort, mais il passe moins d’air. Au-dessous de zéro, l’air descend."
+      },
+      "sweet": {
+        "trick": "L’astuce : rien n’aspire en haut. L’air froid du dehors pousse en bas, car sa colonne pèse plus lourd. Huit mètres d’air à 5 °C pèsent 10,2 kg sur chaque mètre carré, huit mètres à 150 °C seulement 6,7 kg.",
+        "numbers": "Sur l’ouverture de cette cheminée, cela fait 109 grammes d’écart. C’est assez pour pousser chaque minute 3,7 kg d’air à travers le feu. Chaque mètre de hauteur en ajoute autant : voilà pourquoi une haute cheminée tire plus fort.",
+        "heat": "Mais plus chaud n’est pas toujours mieux. L’air chaud monte plus vite, mais il est aussi moins dense. Par 5 °C dehors, il passe le plus d’air quand la cheminée est à 283 °C. À 800 °C, ce n’est plus que 88 % de cela."
+      },
+      "model": {
+        "intro": "Deux colonnes d’air de même hauteur reposent sur le même sol, l’une dehors, l’autre dans la cheminée. L’air chaud est moins dense, sa colonne pèse donc moins. En bas, où elles se rejoignent, la plus lourde pousse plus fort.",
+        "pull": "Le tirage est l’écart entre les deux poids sur un mètre carré. Il grandit au même pas que la hauteur.",
+        "pull_numbers": "Dans la cheminée de la maison, c’est 34 Pa, le poids de 3,5 kg sur un mètre carré. Avec 16 m de haut, ce serait 68 Pa.",
+        "way_intro": "Pour que l’air s’écoule, le tirage doit vaincre ce qui gêne : le feu, la paroi de la cheminée et l’inertie de l’air lui-même.",
+        "way": "Aller deux fois plus vite demande quatre fois plus de tirage. ζ réunit ce qui se perd au feu et à la sortie. La seconde partie est le frottement à la paroi : elle grandit avec la hauteur et reste faible dans les cheminées larges.",
+        "way_numbers": "Dans la cheminée de la maison, la paroi fait 13 % de la résistance. Deux fois plus large, 40 cm, elle laisse passer quatre fois plus d’air : 15,2 kg par minute.",
+        "speed": "Les deux équations ensemble donnent la vitesse. Dans une très haute cheminée, seule la paroi freine encore, et elle est aussi longue que la cheminée est haute. La hauteur s’élimine donc, et il reste une vitesse maximale.",
+        "speed_numbers": "La cheminée de la maison atteint 2,3 m/s. Avec 16 m, elle tirerait deux fois plus fort, mais il ne passerait qu’un tiers d’air en plus. Huit fois plus haute, avec 64 m, ce serait un peu plus du double. Dans ce modèle, elle ne dépasserait jamais 6,5 m/s.",
+        "best_intro": "Pour le feu, ce n’est pas la vitesse qui compte, mais combien de kilogrammes d’air arrivent.",
+        "best": "La masse est la densité fois la vitesse fois la surface. Elle est la plus grande quand l’air dedans est deux fois moins dense que dehors. Pour de l’air pur : deux fois plus chaud, compté en kelvins.",
+        "best_numbers": "Par 5 °C dehors, cela fait 283 °C. Le maximum est plat : à 150 °C, il en passe déjà 95 %, chauffer plus serait du gaspillage. Au XIXe siècle, l’ingénieur William Rankine comptait avec des fumées un peu plus lourdes que l’air et trouvait 318 °C par 10 °C dehors. Sa règle : assez chaud pour presque fondre du plomb.",
+        "summer": "S’il fait plus chaud dehors que dans la cheminée, tout s’inverse. Un jour d’été à 30 °C, l’air de la cheminée, à 20 °C, est le plus lourd. Ça tire vers le bas avec 3,1 Pa, et l’air descend à 0,59 m/s.",
+        "tower": "À qui construit assez haut, peu de chaleur suffit. À Manzanares, en Espagne, le soleil réchauffait l’air sous un grand toit de 17 °C au plus. Une tour de 194,6 m le tirait à travers une turbine à 12 m/s au plus. Le modèle donne 12,7 m/s si rien d’autre ne gêne.",
+        "to_balloon": "Le même air léger porte aussi une nacelle et ses passagers :",
+        "to_rijke": "Et ici, son propre tirage fait chanter un tube :"
+      },
+      "computed": {
+        "order": "La page calcule dans l’ordre : des températures les densités, de là le tirage, puis la vitesse et la quantité d’air. Ce sont des formules fermées, rien n’est calculé pas à pas.",
+        "density": "La densité de l’air sec au niveau de la mer, dedans comme dehors. Deux fois la température en kelvins donne la moitié de la densité.",
+        "assumed": "Les nombres de la résistance viennent des mesures de Péclet sur des feux de charbon, telles que Rankine les donne : 13 pour la grille et la sortie, λ = 0,048 pour des parois couvertes de suie. Pour la tôle lisse, λ = 0,019. Un feu de bois ou un poêle à clapet a d’autres valeurs, d’où le réglage. La hauteur, la largeur et les 150 °C de la cheminée de maison sont supposés.",
+        "left_out": "Hors du modèle : la fumée refroidit en montant, une très haute cheminée sur un petit feu tire donc moins bien qu’ici. Manquent aussi le vent sur la bouche, le combustible brûlé dans la fumée et une maison si étanche que l’air ne suit guère."
+      },
+      "symbols": {
+        "dp": "Tirage : l’écart entre les deux pressions en bas",
+        "g": "Accélération de la pesanteur, 9,81 m/s²",
+        "H": "Hauteur de la cheminée",
+        "rhoo": "Densité de l’air dehors",
+        "rhoi": "Densité de l’air dedans",
+        "v": "Vitesse de l’air dans la cheminée",
+        "zeta": "Résistance du feu et de la sortie",
+        "lambda": "Frottement de la paroi : suie 0,048, tôle lisse 0,019",
+        "D": "Largeur intérieure de la cheminée",
+        "Ti": "Température dedans, comptée depuis le zéro absolu",
+        "To": "Température dehors, comptée depuis le zéro absolu",
+        "p": "Pression de l’air au niveau de la mer, 101 325 Pa",
+        "vmax": "Vitesse qu’aucune hauteur ne dépasse",
+        "m": "Masse d’air par seconde",
+        "A": "Surface de l’ouverture",
+        "rho": "Densité de l’air",
+        "M": "Masse d’une mole d’air, 0,02896 kg/mol",
+        "R": "Constante des gaz, 8,314 J/(mol·K)",
+        "T": "Température, comptée depuis le zéro absolu"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "chimneydraft_dp": "Tirage : l’écart entre les deux pressions en bas",
+        "chimneydraft_g": "Accélération de la pesanteur, 9,81 m/s²",
+        "chimneydraft_H": "Hauteur de la cheminée",
+        "chimneydraft_rhoo": "Densité de l’air dehors",
+        "chimneydraft_rhoi": "Densité de l’air dedans",
+        "chimneydraft_v": "Vitesse de l’air dans la cheminée",
+        "chimneydraft_zeta": "Résistance du feu et de la sortie",
+        "chimneydraft_lambda": "Frottement de la paroi : suie 0,048, tôle lisse 0,019",
+        "chimneydraft_D": "Largeur intérieure de la cheminée",
+        "chimneydraft_Ti": "Température dedans, comptée depuis le zéro absolu",
+        "chimneydraft_To": "Température dehors, comptée depuis le zéro absolu",
+        "chimneydraft_p": "Pression de l’air au niveau de la mer, 101 325 Pa",
+        "chimneydraft_C": "Pesanteur fois masse molaire de l’air sur constante des gaz, 0,0342 K/m"
+      },
+      "cases": {
+        "chimneydraft": {
+          "inches": {
+            "title": "Une cheminée d’usine de 100 pieds : 0,67 pouce d’eau",
+            "setting": "30,48 m de haut, 260 °C dedans, 15,6 °C dehors. La largeur de 1,5 m ne joue pas sur le tirage.",
+            "reads": "Le tirage.",
+            "why": "Vérifie le tirage avec l’exemple du manuel d’un fabricant de chaudières. Son résultat fait 166,9 Pa, arrondi à deux chiffres ; la page donne 167,6 Pa."
+          },
+          "peclet": {
+            "title": "Cheminée de maison selon Péclet : 2,34 m/s",
+            "setting": "8 m de haut, 20 cm de large, suie, 150 °C dedans, 5 °C dehors, feu de charbon sur sa grille.",
+            "reads": "La vitesse de l’air.",
+            "why": "Vérifie la vitesse avec la formule de Péclet et ses propres nombres, telle que Rankine l’imprime. Là, des pieds et le quart de la largeur ; ici, des mètres et la largeur entière."
+          },
+          "tower": {
+            "title": "Tour solaire de Manzanares : 12 m/s mesurés",
+            "setting": "194,6 m de haut, 10,16 m de large, tôle lisse, 17 °C de plus dedans que dehors, rien d’autre sur le passage.",
+            "reads": "La vitesse de l’air.",
+            "why": "Vérifie la vitesse avec une mesure. La source donne « jusqu’à » 17 °C et « jusqu’à » 12 m/s, pas forcément au même moment. La page donne 12,7 m/s ; elle ignore le toit et la turbine, qui freinent aussi. Que les deux soient si proches tient en partie à la chance."
+          },
+          "summer": {
+            "title": "Été sans feu : 3,1 Pa vers le bas",
+            "setting": "La cheminée de maison, 20 °C dedans, 30 °C dehors.",
+            "reads": "Le tirage, avec son signe.",
+            "why": "Vérifie que le tirage s’inverse. La source arrondit sa constante à 0,0342 K/m, d’où le petit écart."
+          },
+          "best": {
+            "title": "Meilleure température par 10 °C dehors : 293 °C",
+            "setting": "La cheminée de maison par 10 °C dehors, l’intérieur déjà réglé à 293 °C.",
+            "reads": "La meilleure température dedans.",
+            "why": "Vérifie où passe le plus d’air. Rankine donne 318 °C pour les fumées, qu’il prend quatre centièmes plus lourdes que l’air.",
+            "step": "Chez Rankine, le gaz est alors deux fois moins dense que l’air extérieur. L’air devient deux fois moins dense quand sa température en kelvins double : 2 · 283,15 K = 566,3 K, soit 293 °C."
+          },
+          "duct": {
+            "title": "Conduit d’aération en hiver : 3,19 m/s",
+            "setting": "8 m de haut, 20 cm de large, tôle lisse, 20 °C dedans, −10 °C dehors, rien d’autre sur le passage.",
+            "reads": "La vitesse de l’air.",
+            "why": "Vérifie la vitesse sans feu, avec la seule chaleur d’une pièce. La source calcule un conduit de 3,5 m seulement dans la même maison et trouve 3,7 m/s.",
+            "step": "La formule de la source, le conduit aussi long que la colonne est haute : √(2 · 9,81 · 0,114 · 8 / (0,019 · 8 / 0,2 + 1)) = 3,19 m/s."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "neckercube": {
+      "at": {
+        "lines": "Un cube fait de douze traits pareils. Le carré en bas à gauche est devant, et le cube se trouve plus bas que vous. Ou bien c’est le carré en haut à droite, et vous le voyez d’en dessous. Pour la plupart de ceux qui regardent plus longtemps, l’image saute de l’un à l’autre, alors que rien ne change dans le dessin.",
+        "do": "Regardez pendant une minute et appuyez chaque fois que le cube bascule. En dessous, un modèle regarde le même dessin. Sur lui, vous pouvez régler ce qui reste caché dans la tête.",
+        "private": "Vos appuis restent sur cette page : rien n’est enregistré, rien n’est envoyé. La fréquence des bascules varie beaucoup d’une personne à l’autre, et cette page n’en conclut rien sur vous."
+      },
+      "view_cube": "Un cube de douze traits pareils, sans indice du carré qui est devant",
+      "view_model": "Quel cube le modèle voit en ce moment, et la dernière demi-minute de ses deux lectures",
+      "view_waits": "Combien de fois le modèle a attendu combien de temps avant la bascule suivante",
+      "view_yours": "Combien de fois vous avez attendu combien de temps avant la bascule suivante",
+      "view_causes": "Dix minutes du modèle en bandes : fatigue seule, secousses seules, les deux",
+      "model_view": {
+        "above": "d’en haut",
+        "below": "d’en bas",
+        "active": "activité des deux lectures",
+        "tired": "leur fatigue",
+        "ago": "il y a {{s}} s",
+        "now": "maintenant"
+      },
+      "waits": {
+        "count": "nombre, {{n}} attentes en tout",
+        "axis": "secondes jusqu’à la bascule suivante"
+      },
+      "causes": {
+        "fatigue": "fatigue seule",
+        "jolts": "secousses au hasard seules",
+        "both": "les deux",
+        "flips": "bascules : {{n}}",
+        "axis": "dix minutes",
+        "caption": "Trois passages du modèle avec les valeurs de départ de la page et les mêmes nombres au hasard. La couleur montre quel cube il voit. Dans les deux premières lignes, l’une des deux causes est coupée."
+      },
+      "run": {
+        "title": "Regarder une minute",
+        "hint": "À chaque bascule, appuyez sur la grande touche, la barre d’espace ou Entrée. Les attentes se comptent dès le premier appui.",
+        "start": "Commencer",
+        "stop": "Arrêter",
+        "pad": "Basculé !",
+        "task": "Consigne",
+        "task_look": "juste regarder",
+        "task_hold": "en retenir un",
+        "task_hurry": "basculer vite",
+        "left": "encore {{s}} s",
+        "caption": "Le dessin reste le même toute la minute. Ce qui bascule, bascule dans votre tête.",
+        "waits_caption": "Barres : vos attentes d’un appui à l’autre. Ligne : la loi gamma de même moyenne et de même dispersion. Si peu d’attentes n’en fixent la forme que grossièrement.",
+        "status": {
+          "idle": "Tout est prêt. Choisissez une consigne et appuyez sur « Commencer ».",
+          "on_look": "Regardez tranquillement, sans rien forcer, et appuyez à chaque bascule.",
+          "on_hold": "Essayez de retenir l’un des cubes, et appuyez quand il bascule malgré tout.",
+          "on_hurry": "Essayez de faire basculer le cube aussi souvent que possible, et appuyez chaque fois.",
+          "none": "Aucun appui pendant cette minute. Chez certains, le cube bascule rarement. Est-ce plus facile en imaginant devant un carré, puis l’autre ?",
+          "few": "Bascules pendant cette minute : {{n}}. Douze personnes avec la même consigne ont appuyé en moyenne {{people}} fois. Pour la répartition des attentes, il faut au moins {{needed}} appuis.",
+          "found": "{{n}} bascules, une toutes les {{mean}} s en moyenne. Douze personnes avec la même consigne ont appuyé en moyenne {{people}} fois en une minute."
+        }
+      },
+      "play": {
+        "title": "Un modèle regarde aussi",
+        "hint": "Deux lectures se retiennent l’une l’autre. Celle qu’on voit se fatigue, et des secousses au hasard ébranlent les deux. Mettez l’une ou l’autre cause à zéro.",
+        "again": "Nouveau hasard",
+        "caption": "En haut : le cube que le modèle voit en ce moment. Dessous, l’activité et la fatigue de chaque lecture durant la dernière demi-minute. La bande montre laquelle l’emportait.",
+        "waits_caption": "Barres : les attentes du modèle en dix minutes, la première laissée de côté. Ligne : la loi gamma de même moyenne et de même dispersion. Sans aucune dispersion, il n’y a pas de ligne.",
+        "fatigue": "Fatigue φ",
+        "fatigue_hint": "À quel point la fatigue affaiblit une lecture.",
+        "noise": "Secousses au hasard σ",
+        "noise_hint": "Avec quelle force le hasard ébranle les deux lectures.",
+        "grip": "Retenue mutuelle β",
+        "grip_hint": "Plus elle est forte, plus l’autre lecture a de peine à surgir.",
+        "recover_s": "Temps pour se fatiguer τₐ",
+        "recover_s_hint": "Avec quelle lenteur une lecture se fatigue et se repose.",
+        "mean_tile": "attente moyenne",
+        "scatter_tile": "dispersion",
+        "shape_tile": "forme α",
+        "shape_note": "1 : pur hasard, très grand : une horloge",
+        "likely_tile": "attente la plus fréquente selon la ligne",
+        "often_tile": "bascules par minute",
+        "own_tile": "attente sans secousses",
+        "own_never": "ne bascule pas sans secousses",
+        "status": {
+          "still": "Pendant les neuf minutes comptées, le modèle ne bascule jamais : il en reste à un cube.",
+          "seldom": "Le modèle bascule si rarement qu’on ne peut rien dire de ses attentes.",
+          "clock": "Le modèle bascule comme une horloge, toutes les {{mean}} s : la fatigue suffit à renverser chaque lecture, et aucun hasard ne s’en mêle.",
+          "needs": "Le modèle bascule en moyenne toutes les {{mean}} s, irrégulièrement, avec la forme {{shape}}. Sans les secousses au hasard, il en resterait à un cube.",
+          "both": "Le modèle bascule en moyenne toutes les {{mean}} s, avec la forme {{shape}}. Il basculerait aussi sans secousses, mais régulièrement, toutes les {{own}} s."
+        }
+      },
+      "model": {
+        "intro": "Un dessin est plat. Il ne dit pas à quelle profondeur se trouve un coin. Un second cube convient donc aux mêmes douze traits : l’avant et l’arrière y sont échangés, et on le voit de l’autre côté.",
+        "picture": "Un point du cube à la profondeur Z apparaît dans l’image décalé de c·Z vers la droite et de d·Z vers le haut. Le second cube tombe au même endroit avec la profondeur 1 − Z et le décalage inverse.",
+        "rivals": "C’est le cerveau qui décide lequel l’emporte. Le modèle de la page, simplifié par Pastukhov et d’autres en 2013 d’après Laing et Chow, donne à chaque lecture une activité et une fatigue.",
+        "active": "L’activité d’une lecture suit ce qui l’atteint : le dessin lui-même, moins la pression de l’autre lecture et sa propre fatigue, plus une secousse au hasard. Il en va de même pour la seconde, en échangeant les chiffres 1 et 2.",
+        "soft": "La fonction F en fait un nombre entre 0 et 1 : loin en dessous de zéro presque rien, loin au-dessus presque 1, et entre les deux un passage doux.",
+        "tired": "La fatigue suit lentement l’activité : elle croît tant que la lecture l’emporte et s’efface quand elle est retenue.",
+        "numbers": "Les valeurs de départ φ = 0,25, β = 1,75, I₀ = 0,5 et σ = 0,15 viennent de ce travail ; le temps pour se fatiguer, 3 s, est choisi ici. Avec elles, le modèle bascule en moyenne toutes les 4,8 s, les attentes se dispersent de 2,5 s et leur forme est 3,7. Avec d’autres nombres au hasard, la forme allait de 2,8 à 4,4 en huit passages.",
+        "waits": "On ne peut prédire quand viendra la bascule suivante, mais bien comment se répartissent de nombreuses attentes. On les décrit souvent par une loi gamma.",
+        "gamma": "Voilà avec quelle densité les attentes se placent autour de la durée t. La forme α décide de l’allure : à 1, les attentes courtes sont les plus fréquentes ; pour de grandes valeurs, toutes se pressent autour de la moyenne.",
+        "shape": "La forme et l’échelle découlent de la moyenne et de la dispersion des attentes. C’est ainsi que la page lit vos attentes et celles du modèle.",
+        "measured": "Au laboratoire, 20 personnes ont vu chaque cube 3,96 s en moyenne ; dans une autre étude, cinq observateurs 6,6 s, avec de grandes différences d’une personne à l’autre. Pour la forme, cette seconde étude a trouvé 3,7 ± 0,7 sur trois images réversibles différentes. Mais la loi gamma n’est qu’une description : chez 18 des 20 personnes, une autre courbe convenait mieux, la loi lognormale.",
+        "limits": "Le modèle traite les deux cubes de la même façon. Pas les gens : la plupart voient plus longtemps le cube situé plus bas qu’eux. Où l’on regarde, à quoi l’on fait attention et ce que l’on veut n’y figurent pas, et ses deux activités représentent des réseaux entiers de neurones."
+      },
+      "computed": {
+        "system": "Deux activités et deux fatigues donnent quatre équations couplées. Le navigateur les avance selon Euler par pas de 2 ms, un cinquième du temps le plus rapide du modèle. Les secousses au hasard s’oublient en 100 ms ; à chaque pas, elles sont mises à jour exactement.",
+        "jolt": "Après un pas, il reste de chaque secousse la part q, et du hasard neuf s’y ajoute, juste assez pour que la dispersion reste σ.",
+        "flip": "Le modèle est dit basculé dès que l’activité de la lecture jusque-là retenue dépasse l’autre d’un quart. On calcule dix minutes, et la première ne compte pas : le départ s’y fait encore sentir.",
+        "yours": "La page lit vos attentes de la même façon, d’un appui à l’autre. Ce qui précède le premier et suit le dernier est tronqué et ne compte pas. Une minute ne fixe pas la forme : si l’on coupe le passage du modèle en morceaux de 14 attentes, elle est inférieure à 3 dans l’un et supérieure à 6 dans un autre.",
+        "left_out": "N’est pas pris en compte qu’une attente dépend un peu des précédentes, que les bascules ralentissent souvent pendant les premières minutes, ni qu’il s’écoule du temps entre la bascule et l’appui."
+      },
+      "sweet": {
+        "trick": "Comme la profondeur manque au dessin, deux cubes conviennent aussi bien l’un que l’autre, et l’œil ne reçoit aucun indice. Dans le modèle, les deux lectures se retiennent l’une l’autre. L’une s’impose, se fatigue et devient ainsi plus facile à renverser. Une secousse au hasard suffit alors, et l’autre prend le relais. Avec les valeurs de départ, aucune des deux causes ne va loin seule : en dix minutes, le modèle ne bascule jamais avec la fatigue seule, 5 fois avec les secousses seules, 127 fois avec les deux.",
+        "why": "Cela ne prouve pas que la tête fonctionne ainsi. Les attentes plaident pour ce jeu à deux : si tout était pur hasard, les plus courtes seraient les plus fréquentes. Si une forte fatigue agissait seule, le cube basculerait comme une horloge. Les mesures se situent entre les deux. Mais les auteurs du modèle avertissent eux-mêmes que des mélanges très différents donnent la même forme.",
+        "will": "La volonté a son mot à dire, mais pas le dernier. Dans une étude, douze personnes ont appuyé en moyenne 14,75 fois en une minute en regardant simplement, et 23,67 fois en devant basculer le plus vite possible. Quand elles devaient retenir un cube, elles le voyaient plus longtemps d’affilée, 6,04 s au lieu de 4,12 en médiane, mais appuyaient encore 13,83 fois.",
+        "impossible": "Un dessin auquel on ne trouve d’abord aucun corps :",
+        "decay": "Attendre le pur hasard, où rien ne se fatigue :"
+      },
+      "symbols": {
+        "xy": "place du point dans l’image, en longueurs d’arête",
+        "XYZ": "place du point sur le cube, Z vers l’arrière, en longueurs d’arête",
+        "cd": "de combien le carré arrière est dessiné vers la droite et vers le haut, en longueurs d’arête",
+        "r1": "activité des deux lectures, de 0 à 1",
+        "a1": "fatigue des deux lectures, de 0 à 1",
+        "n1": "secousses au hasard sur les deux lectures",
+        "I0": "ce que le dessin donne à chaque lecture, 0,5",
+        "beta": "avec quelle force les lectures se retiennent",
+        "phi": "à quel point la fatigue affaiblit",
+        "F": "commutateur doux de 0 à 1",
+        "k": "largeur du passage doux, 0,1",
+        "tr": "avec quelle rapidité une activité suit, 0,01 s",
+        "ta": "temps pour se fatiguer et se reposer",
+        "tn": "combien de temps dure une secousse, 0,1 s",
+        "t": "temps",
+        "sigma": "dispersion des secousses",
+        "p": "densité des attentes",
+        "alpha": "forme de la loi gamma",
+        "theta": "échelle de la loi gamma",
+        "Gamma": "fonction gamma, la factorielle pour tout nombre : Γ(n) = (n − 1)!",
+        "m": "moyenne des attentes",
+        "s": "dispersion des attentes",
+        "n": "secousse maintenant et un pas plus tard",
+        "q": "part qui reste après un pas",
+        "dt": "longueur du pas, 0,002 s",
+        "xi": "nombre au hasard neuf tiré de la courbe en cloche de dispersion 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "neckercube": {
+          "still": {
+            "title": "Sans secousses : jamais de bascule",
+            "setting": "Les valeurs de départ, mais les secousses à zéro.",
+            "reads": "Combien de fois le modèle bascule en dix minutes.",
+            "why": "Vérifie que le modèle se trouve là où la source le dessine : dans la zone où, sans hasard, il en reste à une lecture."
+          },
+          "shape": {
+            "title": "La forme mesurée : 3,7",
+            "setting": "Les valeurs de départ de la page, son premier hasard.",
+            "reads": "La forme α des attentes.",
+            "why": "Compare le passage à ce qui a été mesuré sur trois images réversibles. On admet 19 %, le ± 0,7 de la source. Un accord aussi précis est de la chance : avec d’autres nombres au hasard, la forme allait de 2,8 à 4,4."
+          },
+          "mean": {
+            "title": "L’attente mesurée : 6,6 s",
+            "setting": "Les valeurs de départ de la page, son premier hasard.",
+            "reads": "La moyenne des attentes.",
+            "why": "Ne vérifie que l’ordre de grandeur. Les cinq observateurs différaient de 5 s, leur moyenne n’est donc connue qu’à 34 % près. Et le temps pour se fatiguer est choisi sur cette page."
+          },
+          "chance": {
+            "title": "Hasard seul : dispersion égale à la moyenne",
+            "setting": "La fatigue à zéro, les secousses à 0,2.",
+            "reads": "La dispersion des attentes divisée par leur moyenne.",
+            "why": "Où rien ne se fatigue, chaque instant est presque aussi bon qu’un autre pour basculer, et les attentes suivent à peu près une loi exponentielle. Avec quelque 75 attentes, le rapport est connu à 12 % près."
+          },
+          "peak": {
+            "title": "Le sommet de la ligne : 3,50 s",
+            "setting": "Les valeurs de départ de la page, son premier hasard.",
+            "reads": "Où la loi gamma est la plus haute.",
+            "why": "Vérifie la forme et l’échelle par la formule de la source : la moyenne moins le carré de la dispersion divisé par la moyenne. L’attente la plus fréquente est plus courte que la moyenne."
+          },
+          "twice": {
+            "title": "Se fatiguer deux fois plus lentement : facteur 2",
+            "setting": "La fatigue à 1, sans secousses, 8 s pour se fatiguer, comparé à 4 s.",
+            "reads": "L’attente à 8 s divisée par celle à 4 s.",
+            "why": "Vérifie que, sans hasard, c’est la fatigue qui donne la cadence. Il manque 2 %, car la bascule elle-même demande un peu de temps, qui ne grandit pas avec le reste. On admet 3 %.",
+            "step": "Dans l’équation de la fatigue, le temps n’apparaît que comme fraction de τₐ, et les activités suivent presque aussitôt. Si τₐ double, le même déroulement va deux fois moins vite, et chaque attente dure deux fois plus longtemps."
+          }
+        }
+      },
+      "symbols": {
+        "neckercube_N": "nombre de bascules en dix minutes",
+        "neckercube_sigma": "dispersion des secousses",
+        "neckercube_beta": "avec quelle force les lectures se retiennent",
+        "neckercube_phi": "à quel point la fatigue affaiblit",
+        "neckercube_alpha": "forme de la loi gamma",
+        "neckercube_m": "moyenne des attentes",
+        "neckercube_s": "dispersion des attentes",
+        "neckercube_theta": "échelle de la loi gamma",
+        "neckercube_ta": "temps pour se fatiguer et se reposer",
+        "neckercube_waits": "nombre d’attentes",
+        "neckercube_T": "chaque attente d’une bascule à l’autre",
+        "neckercube_tmax": "attente la plus fréquente selon la loi gamma",
+        "neckercube_own": "attente sans secousses"
+      }
+    }
+  }
+}

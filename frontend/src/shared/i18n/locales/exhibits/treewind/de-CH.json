@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "treewind": {
+      "at": {
+        "storm": "Ein Baum steht im Sturm. Der Wind drückt auf die Krone, und der Stamm wirkt wie ein 20 m langer Hebel, der an den Wurzeln zerrt. Schaut man genau hin, bleibt die Krone aber nicht, wie sie war: Zweige und Nadeln biegen sich nach hinten und legen sich aneinander.",
+        "page": "Hier steht derselbe Baum zweimal im selben Wind. Links bleibt die Krone starr, rechts faltet sie sich. Lassen Sie den Wind anwachsen: Wie viel länger hält der rechte Baum?"
+      },
+      "view_scene": "Zwei gleiche Bäume nebeneinander im Wind von links: Beim linken bleibt die Krone breit, beim rechten wird sie schmaler; wer über seiner Grenze ist, liegt am Boden",
+      "view_chart": "Last über dem Wind: Die Kurve des starren Baums steigt steiler und kreuzt die Grenze bei 85 km/h, die des nachgebenden erst bei 120 km/h",
+      "scene": {
+        "wind": "Wind {{kmh}} km/h",
+        "stiff": "Starre Krone",
+        "gives": "Krone gibt nach",
+        "stands": "steht, {{percent}} % der Grenze",
+        "snapped": "Stamm gebrochen",
+        "uprooted": "entwurzelt"
+      },
+      "chart": {
+        "axis": "Last am Stammfuss in kN m",
+        "foot": "Wind in km/h",
+        "limit": "so viel hält der Baum",
+        "stiff": "starr",
+        "gives": "gibt nach",
+        "caption": "Die Föhre vom Anfang, 25 m hoch und 30 cm dick. Wo eine Kurve die gestrichelte Linie kreuzt, fällt der Baum."
+      },
+      "play": {
+        "title": "Lassen Sie den Sturm kommen",
+        "hint": "Der Start-Knopf lässt den Wind anwachsen, der Regler hält ihn an. Senken Sie den Wind, so stehen beide Bäume wieder.",
+        "caption": "Beide Bäume sind gleich, nur die Kronen nicht. Die rechte ist so viel schmaler gezeichnet, wie ihr Widerstandsbeiwert gesunken ist. Stämme zu dick, Neigung nur angedeutet.",
+        "species": "Baum",
+        "pine": "Föhre",
+        "spruce": "Fichte",
+        "roots": "Wurzeln",
+        "shallow": "flach",
+        "deep": "tief",
+        "wind": "Wind an der Krone",
+        "wind_hint": "Gleichmässiger Wind, ohne Böen. Über 90 km/h ist nichts gemessen: Dort faltet sich die Krone im Modell nicht weiter.",
+        "height": "Höhe",
+        "diameter": "Stammdurchmesser",
+        "diameter_hint": "Auf Brusthöhe gemessen, 1.3 m über dem Boden. Nicht jede Mischung wächst im Wald: 35 m Höhe auf 15 cm fallen hier schon in leichtem Wind.",
+        "stands": "Nachgebender Baum steht bis",
+        "stiff_stands": "Starrer Baum steht bis",
+        "load": "Last am Fuss, nachgebend",
+        "stiff_load": "Last am Fuss, starr",
+        "snap": "Der Stamm hält",
+        "uproot": "Die Wurzeln halten",
+        "push": "Druck auf die Krone, nachgebend",
+        "drag": "Widerstandsbeiwert, nachgebend",
+        "area": "Kronenfläche in Ruhe",
+        "stem": "Masse des Stamms",
+        "status": {
+          "calm": "Windstille: Nichts drückt auf die Kronen.",
+          "same": "Bis 36 km/h faltet sich in diesem Modell keine Krone. Beide Bäume tragen gleich viel.",
+          "both_stand": "Beide Bäume stehen. Der nachgebende trägt {{percent}} % der Last des starren.",
+          "one_down": "Der starre Baum liegt, der nachgebende steht: Er trägt nur {{percent}} % der Last.",
+          "both_down": "Beide liegen. Der starre Baum stand bis {{stiff}} km/h, der nachgebende bis {{gives}} km/h.",
+          "thin": "Beide liegen: Dieser Stamm ist so dünn, dass er schon bei {{gives}} km/h bricht, bevor sich die Krone faltet."
+        }
+      },
+      "sweet": {
+        "answer": "Weil ihre Krone nachgibt. Sie faltet sich im Wind zusammen, bietet ihm weniger Fläche und lässt ihn leichter vorbei. Darum wächst der Druck langsamer als bei einem starren Ding. In diesem Modell läge eine 25 m hohe Föhre mit starrer Krone bei 85 km/h am Boden. Mit einer Krone, die nachgibt, steht sie im Modell bis 120 km/h.",
+        "gain": "Bei 90 km/h drückt der Wind auf die gefaltete Krone so stark, wie gut 210 kg wiegen, auf die starre wie gut 420 kg: halbe Last. Das bringt der Föhre rund 40 % mehr Wind, bis sie fällt. Die Fichte faltet sich weniger. Gleich hoch und gleich dick steht sie bis 85 statt 68 km/h.",
+        "real": "Fallen kann auch der nachgebende Baum. Für den Sturm Klaus, der 2009 Südwestfrankreich traf, sind unter 72 km/h keine Schäden vermerkt, über 151 km/h brach mehr als die Hälfte der Bäume. Gemeint sind Böen von einer Sekunde. Das Modell rechnet dagegen mit gleichmässigem Wind an der Krone. Böen und Schwingungen belasten einen Baum zusätzlich."
+      },
+      "model": {
+        "intro": "Der Wind drückt auf die Krone, der Stamm überträgt den Druck auf den Boden. Fällt der Baum, gibt entweder der Stamm nach oder die Wurzeln.",
+        "push": "Der Druck des Windes auf die Krone. Als Fläche zählt die Krone in Ruhe, als Raute gerechnet. Bliebe C gleich, brächte doppelter Wind den vierfachen Druck.",
+        "folds": "Die Krone gibt nach: Je stärker der Wind, desto kleiner der Widerstandsbeiwert. Für die Föhre ist n = 0.75, für die Fichte 0.51. Doppelter Wind, 86 statt 43 km/h, bringt der Föhre so nur den 2.4-fachen Druck.",
+        "measured": "Diese Werte stammen aus Versuchen im Windkanal und gelten von 36 bis 90 km/h. Darunter und darüber bleibt C im Modell stehen. Für die Fichte nimmt das Forstmodell ForestGALES dieselben Werte wie für die Sitkafichte, eine andere Art. In der Biologie heisst −n Vogel-Exponent. In einem anderen Versuch zeigten die Kronen junger Nadelbäume dem Wind bei 72 km/h 36 bis 54 % weniger Fläche (Rudnicki, Mitchell und Novak, 2004).",
+        "load": "Die Last am Stammfuss ist der Druck mal der Höhe der Kronenmitte. Dazu kommen 13.6 %, weil das Gewicht des geneigten Baums mitzieht.",
+        "limits": "Was der Baum hält. Der Stamm bricht, wenn die Spannung in seiner Aussenhaut die Festigkeit des grünen Holzes erreicht. Unten ist er gerade so viel dicker, dass die Spannung überall gleich ist. Was die Wurzeln halten, weiss man aus Versuchen, in denen Bäume mit der Seilwinde umgezogen wurden: Es wächst mit der Masse des Stamms.",
+        "which": "Die Festigkeit des Stamms wächst mit der dritten Potenz der Dicke, der Halt der Wurzeln langsamer. Darum brechen im Modell dünne Bäume, und dicke werden entwurzelt. Bei 25 m Höhe und flachen Wurzeln liegt die Grenze für die Föhre bei rund 25 cm, für die Fichte bei rund 28 cm."
+      },
+      "computed": {
+        "direct": "Hier braucht es keine Schritte in der Zeit: Der Wind ist gleichmässig, und die Last folgt ihm sofort. Gesucht ist der Wind, bei dem die Last gerade so gross ist wie das, was der Baum hält.",
+        "wind": "Die erste Zeile gilt für den starren Baum: Seine Last wächst mit dem Quadrat des Windes. Die zweite rechnet das auf den nachgebenden um, dessen Last nur mit u hoch 2 − n wächst. Die dritte tritt an ihre Stelle, wenn mehr als 90 km/h herauskommen. Bis 36 km/h sind beide gleich.",
+        "numbers": "Alle Zahlen zu Krone, Holz und Wurzeln stammen aus ForestGALES, dem Windrisiko-Modell der britischen Forstforschung. Die Föhre vom Anfang hat danach eine Krone von 4.3 m Breite und 9.2 m Tiefe, also 20 m² Fläche, und einen Stamm von 612 kg. Ihre Wurzeln halten 86 kN m, der Stamm 111 kN m. Sie würde also entwurzelt.",
+        "left_out": "Nicht gerechnet sind Böen und Schwingungen, Nachbarbäume, die Schutz geben, Fäulnis, nasser oder gefrorener Boden und Schnee. Auch dass Bäume an windigen Orten fester wurzeln, fehlt. Ob ein bestimmter Baum sicher steht, sagt diese Seite nicht."
+      },
+      "symbols": {
+        "F": "Druck des Windes auf die Krone",
+        "rho": "Dichte der Luft",
+        "C": "Widerstandsbeiwert der Krone",
+        "A": "Fläche der Krone in Ruhe",
+        "u": "Wind an der Krone",
+        "c": "Beiwert der Baumart, auf 1 m/s bezogen",
+        "n": "wie stark die Krone nachgibt",
+        "M": "Last am Stammfuss",
+        "w": "Zuschlag für das Gewicht des geneigten Baums, 1.136",
+        "a": "Höhe der Kronenmitte",
+        "MT": "was der Stamm hält, am Fuss",
+        "k": "was Äste und Knoten von der Festigkeit übrig lassen",
+        "sigma": "Festigkeit des grünen Holzes",
+        "d": "Stammdurchmesser auf Brusthöhe",
+        "MW": "was die Wurzeln halten",
+        "K": "Halt der Wurzeln je Kilogramm Stamm",
+        "m": "Masse des Stamms",
+        "us": "Wind, bis zu dem der starre Baum steht",
+        "umax": "Wind, bis zu dem der nachgebende Baum steht",
+        "u0": "Wind, ab dem sich die Krone faltet, 10 m/s",
+        "u1": "Wind, bis zu dem gemessen ist, 25 m/s",
+        "Mmax": "der kleinere Wert von Stamm und Wurzeln",
+        "M0": "Last bei 10 m/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "treewind": {
+          "vogel": {
+            "title": "Föhre im Windkanal: Exponent −0.72",
+            "setting": "Föhre, 25 m, 30 cm, Wind 65 km/h.",
+            "reads": "Um wie viel langsamer als mit dem Quadrat der Druck mit dem Wind wächst.",
+            "why": "Prüft das Falten der Krone. Der Wert steht in einer Übersicht von 2019, die Zahl der Seite in ForestGALES. Beide gehen auf Messungen von Mayhead (1973) zurück und liegen 4 % auseinander."
+          },
+          "half": {
+            "title": "Bei 90 km/h halbe Last",
+            "setting": "Föhre, 25 m, 30 cm, Wind 90 km/h.",
+            "reads": "Die Last der nachgebenden Krone, geteilt durch die der starren.",
+            "why": "Das ist der ganze Gewinn: Mehr bringt das Falten der Föhre in diesem Modell nicht.",
+            "step": "Beide Lasten unterscheiden sich nur im Widerstandsbeiwert. Er sinkt mit u hoch −0.75, vom Wert bei 10 m/s aus. Bei 25 m/s bleibt 2.5 hoch −0.75 = 0.503."
+          },
+          "snap": {
+            "title": "Der Stamm hält 111 kN m",
+            "setting": "Föhre, 25 m, 30 cm.",
+            "reads": "Die Last am Fuss, bei der der Stamm bricht.",
+            "why": "Prüft Holz und Dicke. Die Dicke zählt in der dritten Potenz: Ein Fehler dort fiele sofort auf.",
+            "step": "π/32 · 0.85 · 46 MPa · (0.3 m)³ = 103.6 kN m auf Brusthöhe. Dort ist der Hebel 1.3 m kürzer als am Boden. Auf den Fuss umgerechnet: 103.6 · 20.38/19.08 = 110.7 kN m."
+          },
+          "uproot": {
+            "title": "Die Wurzeln halten 86 kN m",
+            "setting": "Föhre, 25 m, 30 cm, flache Wurzeln.",
+            "reads": "Die Last am Fuss, bei der die Wurzeln nachgeben.",
+            "why": "Der kleinere der beiden Werte entscheidet: Diese Föhre wird entwurzelt, bevor der Stamm bricht.",
+            "step": "Das Volumen des Stamms ist 8.6·10⁻⁵ · 30^1.634 · 25^1.080 = 0.720 m³. Mal 850 kg/m³ sind das 612 kg, mal 140.1 N m/kg sind es 85.8 kN m."
+          },
+          "stiff": {
+            "title": "Starre Fichte: bis 68 km/h",
+            "setting": "Fichte, 25 m, 30 cm, flache Wurzeln, Wind 68 km/h.",
+            "reads": "Der Wind, bis zu dem die Fichte mit starrer Krone steht.",
+            "why": "Prüft Druck, Hebel und Grenze zusammen. Den Widerstand der Krone hat ForestGALES für die Sitkafichte; für die Fichte nimmt es denselben.",
+            "step": "Die Wurzeln halten 85.8 kN m. Bei 1 m/s ist die Last 0.5 · 1.136 · 1.2226 · 0.726 · 24.4 m² · 19.33 m = 238 N m, und sie wächst mit dem Quadrat. √(85 804/238) = 19.0 m/s oder 68 km/h."
+          },
+          "gives": {
+            "title": "Nachgebende Fichte: bis 85 km/h",
+            "setting": "Fichte, 25 m, 30 cm, flache Wurzeln, Wind 83 km/h.",
+            "reads": "Der Wind, bis zu dem die Fichte mit nachgebender Krone steht.",
+            "why": "Die Antwort der Seite, für den Baum, bei dem das Falten bis zuletzt wirkt. Auch das Falten (n = 0.51) ist das der Sitkafichte.",
+            "step": "Ab 10 m/s wächst die Last mit u hoch 1.49 statt mit u². Aus 19.0 m/s werden 10 · 1.90 hoch 2/1.49 = 23.7 m/s oder 85 km/h."
+          }
+        }
+      },
+      "symbols": {
+        "treewind_F": "Druck des Windes auf die Krone",
+        "treewind_u": "Wind an der Krone",
+        "treewind_V": "Vogel-Exponent",
+        "treewind_M": "Last am Stammfuss",
+        "treewind_Ms": "Last am Fuss des starren Baums",
+        "treewind_u0": "Wind, ab dem sich die Krone faltet, 10 m/s",
+        "treewind_n": "wie stark die Krone nachgibt",
+        "treewind_MT": "was der Stamm hält, am Fuss",
+        "treewind_k": "was Äste und Knoten von der Festigkeit übrig lassen",
+        "treewind_sigma": "Festigkeit des grünen Holzes",
+        "treewind_d": "Stammdurchmesser auf Brusthöhe",
+        "treewind_a": "Höhe der Kronenmitte",
+        "treewind_MW": "was die Wurzeln halten",
+        "treewind_K": "Halt der Wurzeln je Kilogramm Stamm",
+        "treewind_rhoH": "Dichte des grünen Holzes",
+        "treewind_VH": "Volumen des Stamms",
+        "treewind_us": "Wind, bis zu dem der starre Baum steht",
+        "treewind_w": "Zuschlag für das Gewicht des geneigten Baums, 1.136",
+        "treewind_rho": "Dichte der Luft",
+        "treewind_C0": "Widerstandsbeiwert der starren Krone",
+        "treewind_A": "Fläche der Krone in Ruhe",
+        "treewind_umax": "Wind, bis zu dem der nachgebende Baum steht"
+      }
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "iondrive": {
+      "at": {
+        "ships": "Dos naves iguales parten una junto a otra en el espacio vacío. Una lleva un motor químico, que quema su propelente. La otra lleva un motor iónico: carga eléctricamente los átomos del gas xenón y los lanza hacia atrás con una tensión alta. Los átomos cargados se llaman iones.",
+        "page": "La masa, el tanque y el motor iónico son los de la sonda Dawn, que partió en 2007 hacia Vesta y Ceres. El motor químico recibe la misma cantidad de propelente. Usted pone en marcha la carrera y cambia la tensión, la potencia y las masas."
+      },
+      "view_scene": "Dos naves en carrera; debajo, el empuje del motor iónico en hojas de papel",
+      "view_chart": "Gráfico: velocidad de ambas naves a lo largo de los días",
+      "view_trick": "Gráfico: empuje según la velocidad de escape con la misma potencia",
+      "scene": {
+        "day": "Día {{day}}",
+        "chemical": "Químico",
+        "ion": "Iónico",
+        "lane": "{{v}} km/s · {{s}} mill. km",
+        "unit": "mill. km",
+        "sheets": "Empuje {{mn}} mN, como {{n}} hojas de papel"
+      },
+      "play": {
+        "title": "Ponga en marcha la carrera",
+        "hint": "¿Qué día alcanza la nave iónica a la otra? Después cambie la tensión.",
+        "caption": "La escala crece con el camino de la nave que va delante; por eso esta se queda a la derecha. El color de la nave indica lo que queda en el tanque. Una hoja es papel de oficina A4 de 80 g/m² y pesa 5 g.",
+        "day": "Día",
+        "day_hint": "Desde la salida. La carrera dura al menos hasta que se vacía el tanque de xenón.",
+        "voltage": "Tensión",
+        "voltage_hint": "Acelera los iones. El motor de Dawn trabajaba a 1100 V con todo el empuje.",
+        "power": "Potencia eléctrica",
+        "power_hint": "Viene de células solares. Para el motor de Dawn, 2325 W era el nivel más alto.",
+        "xenon": "Propelente por nave",
+        "xenon_hint": "Xenón para el motor iónico y otros tantos kilogramos de propelente para el químico.",
+        "ship": "Nave sin propelente",
+        "ship_hint": "En Dawn, 793 kg: 1218 kg en el lanzamiento menos 425 kg de xenón.",
+        "dawn": "Como Dawn",
+        "slow": "Chorro lento",
+        "fast": "Chorro rápido",
+        "thrust_tile": "Empuje",
+        "ion_tile": "Velocidad de un ion",
+        "exhaust_tile": "Velocidad de escape, media",
+        "beam_tile": "Corriente del haz",
+        "flow_tile": "Xenón al día",
+        "burn_tile": "Tanque de xenón vacío el día",
+        "level_tile": "Igual de rápidas el día",
+        "end_tile": "Velocidad con el tanque vacío",
+        "need_tile": "Necesario con motor químico",
+        "status": {
+          "start": "Ambas naves están listas. El motor químico empuja con {{chemical}} N, {{times}} veces los {{mn}} mN del motor iónico.",
+          "behind": "El motor químico ardió solo {{min}} minutos. Su nave vuela a {{chemical}} km/s y va {{lead}} millones de km por delante. La nave iónica llega a {{v}} km/s y sigue acelerando.",
+          "faster": "La nave iónica ya es más rápida, {{v}} frente a {{chemical}} km/s. Pero todavía va {{lead}} millones de km por detrás. Alcanza a la otra hacia el día {{day}}.",
+          "faster_empty": "El tanque de xenón está vacío. La nave iónica sigue a {{v}} km/s, más rápida que la otra a {{chemical}} km/s. Aún va {{lead}} millones de km por detrás y la alcanza hacia el día {{day}}.",
+          "ahead": "La nave iónica va {{lead}} millones de km por delante, vuela a {{v}} km/s y sigue empujando. Ha gastado {{kg}} kg de xenón.",
+          "over": "El tanque de xenón está vacío. Con {{v}} km/s, la nave iónica es {{times}} veces tan rápida como la otra. Para esa velocidad, el motor químico habría necesitado {{need}} t de propelente."
+        }
+      },
+      "chart": {
+        "axis_speed": "Velocidad, km/s",
+        "axis_day": "Días desde la salida",
+        "caught": "alcanzada",
+        "chemical": "químico",
+        "ion": "iónico",
+        "caption": "El motor químico da toda su velocidad el primer día. El iónico añade un poco cada día, y cada vez algo más, porque la nave se aligera. Alcanza a la otra mucho después de haber igualado su velocidad."
+      },
+      "trick": {
+        "axis_thrust": "Empuje, mN",
+        "axis_exhaust": "Velocidad de escape, km/s",
+        "caption": "Siempre 2325 W, de 400 a 2500 V, en este modelo: cuanto más rápido el chorro, más débil el empuje."
+      },
+      "sweet": {
+        "fast": "Una nave se impulsa contra lo que lanza hacia atrás. Cuanto más rápido lanza, más velocidad gana con cada kilogramo. El motor químico lanza a unos 3 km/s; el iónico de Dawn, a 31 km/s de media. Por eso la nave iónica llega a ser diez veces más rápida con el mismo propelente. En el espacio vacío no cuenta al final con cuánta fuerza empuja un motor, sino a qué velocidad lanza.",
+        "weak": "El empuje es débil por la misma razón. Un chorro rápido cuesta mucha energía, y aquí esta viene de células solares, no del propelente. Con la misma potencia, un chorro más rápido empuja menos: 114 mN a 500 V, 68 mN a 2500 V. Con 500 V la nave iónica alcanza a la otra ya el día 311, pero solo llega a 8,9 km/s. Con 2500 V tarda hasta el día 538, pero acaba a 19,8 km/s.",
+        "earth": "Un motor iónico no puede despegar de la Tierra: su empuje no sostiene ni 10 gramos. Para los 489 N del motor químico, un haz de iones como este necesitaría unos 12 millones de vatios. También a Dawn tuvo que llevarla primero al espacio un cohete corriente."
+      },
+      "model": {
+        "intro": "En el motor, cada átomo de xenón pierde un electrón y queda con carga positiva. Entre dos rejillas finas hay una tensión que arrastra el ion hacia atrás. Un segundo haz vuelve a añadir los electrones; si no, la nave se cargaría y atraería de vuelta a los iones.",
+        "ion": "Así de rápido va un ion que ha caído a través de la tensión: toda la energía eléctrica se vuelve movimiento. A 1100 V son 40,2 km/s.",
+        "thrust": "El empuje es la masa de iones por segundo multiplicada por su velocidad. La corriente dice cuántos iones son, y la limita la potencia. El factor γ descuenta lo que pierde el haz porque se abre y porque algunos iones llevan carga doble.",
+        "exhaust": "En este modelo, cerca de una quinta parte del xenón se escapa sin haber sido nunca un ion. Por eso, para la nave solo cuenta una velocidad de escape media de 30,7 km/s.",
+        "fitted": "Dos números están ajustados: ε = 221 V y η = 0,796. Con ellos salen bien el empuje y el consumo del motor de Dawn en su nivel más alto, 92,7 mN y 3127 s en la tabla de la NASA. Los tomamos iguales en todas partes, también donde el motor nunca funcionó.",
+        "jet": "Lo mismo visto desde la energía: la potencia del chorro se reparte entre empuje y velocidad. El doble de rápido significa la mitad de fuerte.",
+        "rocket": "La ecuación del cohete dice cuánta velocidad ha ganado la nave cuando su masa ha bajado de m₀ a m. El empuje no aparece en ella. Aquí son 13,2 km/s; con el motor químico, 1,31 km/s.",
+        "dawn": "Hasta junio de 2018, la Dawn real había gastado unos 416 kg de xenón y con ello había cambiado su velocidad en casi 11,5 km/s, sumando todos los cambios. Para eso, el motor funcionó 51 250 horas, casi seis años. Con el mismo xenón, nuestro modelo llega a 12,8 km/s en 4,4 años, porque siempre tiene toda la potencia. Lejos del Sol, las células solares dan menos. Para 11,5 km/s, un motor químico habría necesitado en este modelo unas 33 toneladas de propelente.",
+        "to_staging": "Lo que exige la ecuación del cohete al despegar de la Tierra lo muestra",
+        "to_lightsail": "Sin ningún propelente empuja"
+      },
+      "computed": {
+        "way": "El consumo por segundo no cambia, así que la masa baja de manera uniforme. De la ecuación del cohete se obtiene entonces el camino en forma cerrada, sin pequeños pasos de tiempo. Con el tanque vacío, la nave sigue a la misma velocidad.",
+        "solved": "El día en que ambas van igual de rápido sale de la ecuación del cohete despejada: el día 196. El día del alcance se busca dividiendo por la mitad: el día 390. Ambas naves están entonces a 44 millones de kilómetros. El motor químico es el R-4D, que orientaba las naves Apolo, con 489 N y un impulso específico de 312 s, es decir, 3,06 km/s.",
+        "left_out": "Falta el Sol. Dawn necesitaba su empuje sobre todo para alejarse de él y frenar junto a Vesta y Ceres. Faltan también los paneles solares, que una nave química no tendría que cargar, el gas de maniobra y el desgaste de las rejillas. El modelo no comprueba si un motor puede dar tanta corriente a 400 V o soportar 2500 V."
+      },
+      "symbols": {
+        "vi": "velocidad de un ion",
+        "e": "carga de un ion, una carga elemental",
+        "V": "tensión entre las rejillas",
+        "M": "masa de un átomo de xenón",
+        "T": "empuje",
+        "gamma": "parte del empuje que queda, 0,958",
+        "I": "corriente de iones del haz",
+        "P": "potencia eléctrica del motor",
+        "eps": "coste de producir los iones, 221 V",
+        "ve": "velocidad de escape media",
+        "eta": "parte del xenón que sale como iones, 0,796",
+        "Ps": "potencia del chorro",
+        "v": "velocidad ganada",
+        "m0": "masa al principio, con el tanque lleno",
+        "m": "masa en el momento",
+        "s": "camino desde la salida",
+        "t": "tiempo desde la salida",
+        "mdot": "masa gastada por tiempo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "iondrive_vi": "velocidad de un ion",
+        "iondrive_e": "carga de un ion, una carga elemental",
+        "iondrive_V": "tensión entre las rejillas",
+        "iondrive_M": "masa de un átomo de xenón",
+        "iondrive_T": "empuje",
+        "iondrive_gamma": "parte del empuje que queda, 0,958",
+        "iondrive_I": "corriente de iones del haz",
+        "iondrive_P": "potencia eléctrica del motor",
+        "iondrive_eps": "coste de producir los iones, 221 V",
+        "iondrive_v": "velocidad ganada",
+        "iondrive_ve": "velocidad de escape media",
+        "iondrive_m0": "masa al principio, con el tanque lleno",
+        "iondrive_mdot": "masa gastada por tiempo",
+        "iondrive_t": "tiempo desde la salida",
+        "iondrive_vc": "velocidad de la nave química tras el encendido",
+        "iondrive_Isp": "impulso específico del motor químico",
+        "iondrive_g0": "gravedad estándar, 9,80665 m/s²",
+        "iondrive_m1": "masa con el tanque vacío"
+      },
+      "cases": {
+        "iondrive": {
+          "ion": {
+            "title": "Un ion a 1100 V: 40,2 km/s",
+            "setting": "El motor de Dawn a 1100 V.",
+            "reads": "La velocidad de un ion de xenón que ha caído a través de la tensión.",
+            "why": "De ahí sale lo ahorrador que es el motor. El manual escribe la misma fórmula con constantes redondeadas; por eso los valores difieren en un 0,04 %."
+          },
+          "nstar": {
+            "title": "El motor de Dawn: 92,7 mN",
+            "setting": "1100 V y 2325 W, el nivel más alto.",
+            "reads": "El empuje, comparado con la tabla del motor.",
+            "why": "La corriente de 1,76 A está ajustada; la fórmula del empuje, no. Acierta el valor con un 0,5 %."
+          },
+          "xips": {
+            "title": "Otro motor: 165 mN",
+            "setting": "1200 V y 3 A en el haz; para eso el modelo necesita 4263 W.",
+            "reads": "El empuje, comparado con el del motor XIPS de satélites de comunicaciones.",
+            "why": "Nada en el modelo está ajustado a este motor. Aun así, el empuje coincide con un 0,5 %."
+          },
+          "leg": {
+            "title": "Los primeros 270 días de Dawn: 1,81 km/s",
+            "setting": "Dawn con 1218 kg al salir, 270 días a todo empuje.",
+            "reads": "La velocidad ganada, comparada con el vuelo.",
+            "why": "Aquí el modelo debe acertar un vuelo real. También encaja el consumo: 70 kg en el modelo, menos de 72 kg en Dawn."
+          },
+          "chemical": {
+            "title": "La misma nave, química: 1,31 km/s",
+            "setting": "1218 kg, de ellos 425 kg de propelente, el primer día.",
+            "reads": "La velocidad de la nave química tras el encendido.",
+            "why": "Es la velocidad con la que se mide la nave iónica. Sale de la ecuación del cohete y del impulso específico del R-4D."
+          },
+          "level": {
+            "title": "Igual de rápidas el día 196",
+            "setting": "Ambas naves como Dawn, el día 196.",
+            "reads": "El día en que la nave iónica va tan rápido como la química.",
+            "why": "Desde ese día la nave iónica recorta distancia. Ninguna fuente lo da; lo derivamos de los dos motores.",
+            "step": "La ecuación del cohete despejada para la masa gastada: para 1,31 km/s deben haberse ido 51 kg de xenón. A 0,26 kg al día, eso tarda 196 días."
+          }
+        }
+      }
+    }
+  }
+}

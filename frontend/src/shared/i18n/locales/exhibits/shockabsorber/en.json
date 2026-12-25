@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "shockabsorber": {
+      "at": {
+        "car": "A car drives over a bump. You see a quarter of it: one wheel, the spring on top and the piece of body it carries. The shock absorber beside the spring is missing at first.",
+        "you": "Watch how long the body goes on swinging. Then fit a damper: a worn one, a good one, a very hard one. The bar on the right shows how firmly the tyre presses on the road.",
+        "real": "Our car is computed. Its mass, springs and damper are typical values for a large saloon from a set of lecture notes. The numbers say nothing about the state of a real car."
+      },
+      "view_scene": "A wheel on the road, above it spring and damper and a piece of car body, driving over a bump. On the right a bar for the load on the tyre",
+      "view_body": "How far the body is above and below its rest, for ten seconds",
+      "view_load": "How firmly the tyre presses on the road, the first second and a half",
+      "view_trick": "Two curves over the damping ratio: the shaking and the change of the tyre's load, with their least values in different places",
+      "scene": {
+        "body": "car body, 300 kg",
+        "time": "time: {{s}} s",
+        "height": "body: {{cm}} cm",
+        "load": "load on the tyre",
+        "air": "in the air",
+        "ground": "on the road"
+      },
+      "chart": {
+        "this": "with this damper",
+        "without": "without a damper",
+        "axis_time": "seconds since the foot of the bump",
+        "body_caption": "The body in centimetres above (+) and below (−) its rest.",
+        "load_caption": "The load on the tyre; 100 % is the load at rest. At 0 % the wheel is in the air."
+      },
+      "trick": {
+        "shake": "shaking, least at {{z}}",
+        "load": "change of load, least at {{z}}",
+        "usual": "grey: usual, 0.2 to 0.4",
+        "axis": "damping ratio",
+        "caption": "Rough road, the car from the start: each curve as a multiple of its own least value. What is higher than the picture is cut off at the top."
+      },
+      "play": {
+        "title": "Drive over the bump",
+        "hint": "Watch without a damper first, then with a good one. After that: what gets worse when the damper is very hard?",
+        "caption": "Wheel, road and movements to one scale; spring and damper are a sketch. Dashed: the body's rest. The bar ends at 400 %, the number below it runs on.",
+        "damper_choice": "Shock absorber",
+        "dampers": {
+          "none": "none",
+          "worn": "worn",
+          "good": "good",
+          "hard": "very hard"
+        },
+        "damper": "Damper",
+        "damper_hint": "Force at one metre a second between wheel and body. The mark, 1500, is the value from the lecture notes. “Worn” means a quarter of it here, our assumption.",
+        "spring": "Spring",
+        "spring_hint": "Force per metre of squeezing. 20 kN/m is the value from the lecture notes.",
+        "height": "Height of the bump",
+        "height_hint": "The bump is always 1 m long and rounded.",
+        "speed": "Speed",
+        "calm_tile": "Calm after (under a tenth of the bump's height)",
+        "calm_none": "not within 9 s",
+        "push_tile": "Strongest jolt to the body",
+        "least_tile": "Least load on the tyre",
+        "heat_tile": "Turned to heat in the damper",
+        "ratio_tile": "Damping ratio",
+        "body_tile": "Beat of the body",
+        "wheel_tile": "Beat of the wheel",
+        "shake_tile": "Rough road: shaking above the least possible",
+        "load_tile": "Rough road: change of load above the least possible",
+        "endless": "without a damper it grows without end",
+        "status": {
+          "none": "Without a damper the body is still swinging up and down after 10 seconds.",
+          "weak": "With so little damping the body needs more than 9 seconds to calm down.",
+          "calm": "After {{s}} s the body is calm.",
+          "air": "In these 10 seconds the wheel is in the air for {{s}} s in all.",
+          "ground": "The wheel stays on the road."
+        }
+      },
+      "sweet": {
+        "trick": "A shock absorber does not absorb the shock but the swinging after it. The shock is taken by the spring: it gives way, and the body follows slowly. But it only stores the energy and hands it back. The damper presses oil through narrow openings and turns it into heat.",
+        "jolt": "The damper even makes the single jolt harder, since it ties wheel and body together. Over the bump from the start it is, in this model, 4.5 m/s² without a damper, 9.1 with the good one and 12.8 with the very hard one. In return the body is calm after 0.7 s with the good one, after 3.1 s with the worn one, and not at all without.",
+        "compromise": "So how strong should it be? On a rough road there are two answers. For little shaking the damper may only be weak. For the tyre to press evenly on the road and grip well, it must be stronger.",
+        "numbers": "For this car the least shaking is at a damping ratio of 0.20, the steadiest load on the tyre at 0.42. The good damper, at 0.32, lies between: 6 % more shaking and 2 % more change of load than need be. With the worn one it is 19 and 63 %, with the very hard one 69 and 22 %.",
+        "limit": "The lecture notes give damping ratios of 0.2 to 0.4 for cars. That our two values lie almost exactly there also hangs on this one car and on the road assumed. With a softer or a harder spring they shift."
+      },
+      "model": {
+        "intro": "Two masses one above the other, with springs between: the body stands on the suspension spring, the wheel on its tyre, and that is a spring too, a much stiffer one.",
+        "beats": "The beat of the body and the beat of the wheel. For the body, spring and tyre one after the other act like a single, slightly softer spring. The wheel swings between the two. The formulas assume that the other mass does nothing meanwhile.",
+        "beat_numbers": "With the values from the start the body swings 1.2 times a second, once in 0.8 s, the wheel 12.3 times. A spring twice as stiff does not help: the body then swings 1.6 times a second and after 10 seconds still 3.3 cm far, with the softer one 3.0 cm.",
+        "ratio": "The damping ratio compares the damper with the one at which the body would just no longer swing to and fro. Naught means no damper. One means just no swinging any more.",
+        "ratio_numbers": "The good damper has 0.32, the worn one 0.08, the very hard one 1.08.",
+        "energy": "Where does the motion go? Over the bump from the start 245 J turn into heat in the good damper. Without a damper it is naught: the energy wanders to and fro between springs and masses. In this model the wheel then hops on and on and is in the air for 4.3 of 10 seconds. A real tyre damps a little itself, and its wheel would settle sooner.",
+        "rough_intro": "A rough road is not a single shock but a constant trembling of long and short waves. If one assumes that its slope changes quite at random, the mean shaking and the mean change of the load can be worked out directly.",
+        "rough": "J₁ is the mean acceleration of the body, J₂ the mean change of the load on the tyre. In both, c stands once below and once above: too little damping lets everything swing on, too much passes every unevenness on. Roughness and speed are in the factor left out.",
+        "best": "The damper with the least shaking. It grows with the stiffness of the spring: a harder spring wants a stronger damper.",
+        "best_numbers": "For the car from the start that is 908 N·s/m. The steadiest load on the tyre takes 1924 N·s/m, a good twice as much. With one fixed damper you cannot have both.",
+        "damper": "A whole tower is calmed in another way, with a heavy ball:",
+        "washboard": "Why some roads grow rough by themselves is shown by"
+      },
+      "computed": {
+        "pair": "At the top the body, in the middle the wheel, at the bottom the force S of spring and damper between them. It pushes one up and the other down just as hard. On the wheel the tyre acts too, pressing against the road. All distances count from rest.",
+        "air": "One condition is added: the tyre can press on the road but not pull at it. Where its load would become naught, the wheel lifts off.",
+        "steps": "The page works out 10 seconds in steps of 1 ms by the Runge–Kutta method, anew at every change. “Calm” means that the body stays closer to its rest than a tenth of the bump's height.",
+        "assumed": "From the lecture notes come 300 kg of body, 30 kg of wheel, 20 kN/m for the spring, 160 kN/m for the tyre and 1500 N·s/m for the damper. Assumed are the shape of the bump and that a worn damper still has a quarter of the force.",
+        "left_out": "Left out are the other three wheels, so pitching and rolling, friction, the damping in the tyre, the stops of the spring and the seat. Real dampers mostly brake harder as the spring stretches than as it is squeezed. The values for the rough road hold only as long as the wheel does not lift off."
+      },
+      "symbols": {
+        "fs": "beat of the body",
+        "fu": "beat of the wheel",
+        "K": "spring and tyre one after the other",
+        "k": "stiffness of the spring",
+        "kt": "stiffness of the tyre",
+        "ms": "mass of the body on this wheel",
+        "mu": "mass of the wheel",
+        "zeta": "damping ratio, no unit",
+        "c": "strength of the damper",
+        "J1": "mean acceleration of the body",
+        "J2": "mean change of the load on the tyre",
+        "M": "mass of body and wheel",
+        "A": "shorthand, does not depend on the damper",
+        "c1": "damper with the least shaking",
+        "xs": "height of the body above its rest",
+        "xu": "height of the wheel above its rest",
+        "y": "height of the road under the wheel",
+        "S": "force of spring and damper"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shockabsorber": {
+          "body": {
+            "title": "The body swings at 1.225 Hz",
+            "setting": "The car from the start with the good damper.",
+            "reads": "The formula of the lecture notes with spring and tyre in series; there 7.70 rad/s.",
+            "why": "Checks the beat in which the body goes on swinging."
+          },
+          "ratio": {
+            "title": "The good damper: damping ratio 0.325",
+            "setting": "Damper 1500 N·s/m, spring 20 kN/m.",
+            "reads": "The formula of the lecture notes; rounded to 0.32 there.",
+            "why": "Checks the damping ratio on which the comparison of the dampers rests."
+          },
+          "wheel": {
+            "title": "The wheel swings at 12.33 Hz",
+            "setting": "The car from the start with the good damper.",
+            "reads": "The formula of the lecture notes with spring and tyre side by side; they expect 11 to 13 Hz.",
+            "why": "Checks the beat of the wheel. The notes write 6000 rad/s as the result; that is the square, the root is 77.5."
+          },
+          "comfort": {
+            "title": "Least shaking at 908 N·s/m",
+            "setting": "Spring 20 kN/m, rough road; the slider stands at 900.",
+            "reads": "The formula of a master's thesis for the damper with the least acceleration.",
+            "why": "Checks one half of the compromise."
+          },
+          "grip": {
+            "title": "The steadiest load at 1924 N·s/m",
+            "setting": "Spring 20 kN/m, rough road; the slider stands at 1925.",
+            "reads": "The formula of the same thesis for the change of the load on the tyre.",
+            "why": "Checks the other half of the compromise.",
+            "step": "The thesis gives J₂ for every damper. J₂² has the form a/c + b·c, and that is least where c² = a/b."
+          },
+          "after": {
+            "title": "Half a second after the foot of the bump: 9.19 mm",
+            "setting": "Good damper, bump of 5 cm, 10 km/h; the body 0.5 s after the foot of the bump.",
+            "reads": "The thesis' transfer function from the road to the body.",
+            "why": "Checks the drive, which the page works out step by step, against the closed solution. The wheel stays on the road throughout.",
+            "step": "After the bump four parts of the swinging die away, one for each zero p of the denominator. How large each is follows from the integral of the bump with e^(−pt); their sum is the height of the body."
+          }
+        }
+      },
+      "symbols": {
+        "shockabsorber_fs": "beat of the body",
+        "shockabsorber_K": "spring and tyre one after the other",
+        "shockabsorber_ms": "mass of the body on this wheel",
+        "shockabsorber_k": "stiffness of the spring",
+        "shockabsorber_kt": "stiffness of the tyre",
+        "shockabsorber_zeta": "damping ratio, no unit",
+        "shockabsorber_c": "strength of the damper",
+        "shockabsorber_fu": "beat of the wheel",
+        "shockabsorber_mu": "mass of the wheel",
+        "shockabsorber_c1": "damper with the least shaking",
+        "shockabsorber_c2": "damper with the steadiest load on the tyre",
+        "shockabsorber_M": "mass of body and wheel",
+        "shockabsorber_A": "shorthand, does not depend on the damper",
+        "shockabsorber_xs": "height of the body above its rest",
+        "shockabsorber_t": "time since the foot of the bump",
+        "shockabsorber_p": "solutions of D(p) = 0, two each for body and wheel",
+        "shockabsorber_D": "denominator of the transfer function, D′ its derivative",
+        "shockabsorber_R": "the bump's share: integral of y·e^(−pt)"
+      }
+    }
+  }
+}

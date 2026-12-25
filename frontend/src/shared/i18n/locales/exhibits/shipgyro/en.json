@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "shipgyro": {
+      "at": {
+        "yacht": "A yacht lies at anchor. The waves come from the side and hardly reach the knee, but they come at the very beat at which the yacht rolls by itself. So it rolls hard. Below deck a heavy steel wheel spins, many times a second.",
+        "lock": "At first a brake holds the wheel's frame. The wheel spins, and it is no use. Let the brake go, and the wheel may tip forward and aft, and the roll grows small.",
+        "real": "Such devices can be bought for yachts. The liner Conte di Savoia, which first sailed in 1932, already had three large gyros against rolling. Our yacht is made up; the wheel has the figures of a device on sale."
+      },
+      "view_scene": "On the left the yacht from behind on the waves, heeled over, beside an upright line. On the right its wheel from the side in its frame, with a stop on either side",
+      "view_trace": "Two curves over the last 40 seconds: above, the yacht's roll, below, the wheel's tip with its stops",
+      "view_trick": "Two wheels with an arrow along the axle. Upright, none of the arrow lies along the yacht; tipped, more than half of it does",
+      "scene": {
+        "behind": "the yacht from behind",
+        "side": "the wheel, bow to the right",
+        "roll": "roll: {{deg}}°",
+        "tip": "tip: {{deg}}°",
+        "locked": "braked: does not tip",
+        "free": "may tip"
+      },
+      "trace": {
+        "roll": "roll of the yacht",
+        "tip": "tip of the wheel, its stops dashed",
+        "axis_time": "seconds",
+        "caption": "Above the yacht, below its wheel. Both swing in time with the waves."
+      },
+      "trick": {
+        "upright": "upright",
+        "tipped": "tipped by {{deg}}°",
+        "along": "along: {{n}} kN·m·s",
+        "axis": "Right is forward. In colour: the part along the yacht",
+        "caption": "The arrow stands for the wheel's angular momentum: it lies on the axle and keeps its length. When the wheel tips, part of it lies along the yacht."
+      },
+      "play": {
+        "title": "Let the wheel tip",
+        "hint": "First watch the yacht roll with its wheel held. Then let the wheel tip. After that: what happens in higher waves?",
+        "caption": "Yacht and waves are to one scale. The wheel is drawn larger and turns far more slowly here than in reality; time runs true. Just after it is let go it strikes its stops a few times.",
+        "let_go": "Let the wheel tip",
+        "lock": "Hold the wheel",
+        "height": "Wave height",
+        "height_hint": "From trough to crest.",
+        "period": "Wave period",
+        "period_hint": "The time from crest to crest. The yacht itself rolls there and back in 3.85 s.",
+        "brake": "Brake on the frame",
+        "brake_hint": "How strongly the brake slows the tipping while the frame is free. It does not slow the wheel's spin.",
+        "spin": "Speed of the wheel",
+        "spin_hint": "The model for it turns at 7600 revolutions a minute at most.",
+        "rpm": "rpm",
+        "locked_tile": "Roll with the wheel held",
+        "free_tile": "Roll with the wheel free",
+        "tip_tile": "Tip of the free wheel",
+        "needed_tile": "Tip that would hold the yacht quite still",
+        "needed_none": "no angle is enough",
+        "most_tile": "Highest wave the wheel could hold entirely",
+        "wave_tile": "Torque of the wave",
+        "rated_tile": "Torque of the wheel at 150° a second",
+        "length_tile": "Wavelength",
+        "status": {
+          "flat": "Without waves the yacht comes to rest.",
+          "still": "The wheel stands still, and tipping is no use: the roll settles at {{deg}}° to either side.",
+          "locked": "The frame is braked. The wheel spins, and yet the roll settles at {{deg}}° to either side.",
+          "helps": "With the wheel free the roll settles at {{deg}}° instead of {{before}}°.",
+          "same": "The free wheel changes almost nothing here: the roll settles at {{deg}}°.",
+          "worse": "The free wheel makes it worse here: the roll settles at {{deg}}° instead of {{before}}°.",
+          "tips": "The wheel tips by up to {{deg}}° forward and aft.",
+          "stops": "The wheel strikes its stops. While it leans on one, it does not help."
+        }
+      },
+      "sweet": {
+        "trick": "That the wheel is heavy and spins is not enough. It holds the yacht only when it is also free to give way. A spinning wheel answers at right angles: when the yacht heels to the side, the axle tips forward or aft.",
+        "back": "This tipping turns the axle once more, and once more the wheel answers at right angles. This time it pushes against the roll. The faster it tips, the harder it pushes. Hold the frame, and all that is gone: the yacht rolls as if there were no wheel.",
+        "numbers": "With the values at the start the yacht rolls 15.6° to either side with the wheel held, and 2.1° with the wheel free. For that the wheel tips 28° forward and aft. To hold the yacht quite still it would have to tip 34°. It would then take up exactly the push of every half wave, 15.7 kN·m·s.",
+        "limit": "The wheel cannot tip further than 60°, where there are stops. At this beat that is enough for waves of 31 cm at most. At 40 cm the yacht rolls more again, 5.3°, though with the wheel held it would be 31°."
+      },
+      "model": {
+        "intro": "A wave from the side tilts the water, and the yacht wants to stand at right angles to the water. That makes a torque that changes sides in time with the waves.",
+        "wave": "The wave's greatest torque is the one with which the yacht would right itself from a heel β, and β is the wave's steepest slope. In deep water the wavelength λ follows from the period alone.",
+        "wave_numbers": "Waves of 20 cm with a period of 3.85 s are 23 m long and at most 1.6° steep. They turn the yacht with up to 12.8 kN·m. Because they meet the yacht's own beat, the roll grows ten times as large as the slope: 15.6°.",
+        "hold_intro": "How much can the wheel set against that? When its axle tips by the angle α, the part K·sin α of its angular momentum K lies along the yacht. When that part changes, a torque acts on the roll.",
+        "hold": "This is how far the wheel would have to tip for the yacht to lie quite still: the part along the yacht then takes up all that the wave turns into it. The longer the wave turns one way, the more that is.",
+        "hold_numbers": "At full speed the wheel has 14 kN·m·s. Tipped by 34°, 7.8 kN·m·s of it lie along the yacht. From 34° aft to 34° forward that part changes by 15.7 kN·m·s, as much as the push of half a wave. Spun half as fast, the wheel holds waves only half as high.",
+        "brake": "The brake decides how well this works. Set loose (100 N·m·s), it leaves only 0.35° of roll in the waves at the start, and the wheel tips 33°. Set tight (5000 N·m·s), 6.7° are left and the wheel tips only 19°. Quite tight means no tipping and no help.",
+        "energy": "Where does the roll go? Into the brake. With the values at the start it takes up 86 % of the energy the waves put into the yacht, and it warms up. The water takes the rest.",
+        "stops": "Too loose is no good either. In waves of 30 cm and 5 s the yacht rolls 3.3° with the wheel held. Let go in the middle of the roll with the brake at 100 N·m·s, the wheel of this model strikes its stops again and again, and the roll grows to 7.4°. At 1000 N·m·s 2.1° are left. That is why real devices keep adjusting their brake in every swing.",
+        "ship": "Why a ship rights itself at all is shown by",
+        "gyroscope": "How a spinning wheel gives way sideways instead of falling, see at",
+        "damper": "A tall building is calmed in another way, with a heavy ball:"
+      },
+      "computed": {
+        "pair": "Above, the yacht's roll φ: inertia, damping in the water, righting, and against them the wave and the wheel. Below, the wheel's tip α, driven by the roll. The torque with which the wheel acts on the roll grows with the speed of the tipping, and gets smaller the further the wheel has already tipped.",
+        "source": "Both equations stand like this in a paper on gyros in small ships (Sathit and others, 2021). There the wave has two more, smaller parts, and the coefficients change with the heel. Here they are fixed.",
+        "locked": "With the wheel held only the first equation is left, and the roll can be worked out directly. When the wave meets the yacht's own beat, the first bracket is naught and only the damping limits the roll.",
+        "steps": "With the wheel free the page computes in steps of 5 ms by the Runge–Kutta method. The values “with the wheel free” hold for the last three waves of 100 s, after the wheel was let go in the middle of the roll. At a stop the frame stays put until the wheel pushes it back.",
+        "assumed": "From the maker of the model for it (Seakeeper 14) come the angular momentum, the speed, the 797 kg of the whole device and the stops at 60°. Assumed are the yacht (40 t, a metacentric height of 1.2 m, a radius of gyration of 2.1 m, 5 % of the critical damping) and the frame's inertia, righting and brake. The figures on this page hold for this model. They do not say how still a real yacht lies.",
+        "left_out": "Left out are the control of the brake, waves of several heights and lengths at once, the wheel's torque on pitch and yaw, and the weaker righting at large heels. Just after it is let go, the wheel tips faster here than a real device would allow."
+      },
+      "symbols": {
+        "tau0": "greatest torque of the wave on the yacht",
+        "m": "mass of the yacht",
+        "g": "gravitational acceleration",
+        "GM": "metacentric height: how strongly the yacht rights itself",
+        "beta": "steepest slope of the wave",
+        "H": "wave height",
+        "lambda": "wavelength",
+        "T": "wave period",
+        "K": "angular momentum of the wheel",
+        "alpha0": "greatest tip of the wheel",
+        "omega": "angular frequency of the wave, 2π/T",
+        "phi": "heel of the yacht",
+        "alpha": "tip of the wheel",
+        "I": "moment of inertia of the yacht with the water that swings along",
+        "B": "damping of the roll in the water",
+        "C": "righting torque per radian, m·g·GM",
+        "J": "moment of inertia of wheel and frame about the tipping axis",
+        "b": "brake on the frame",
+        "c": "righting of the frame by its weight",
+        "t": "time",
+        "phi0": "greatest heel with the wheel held"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shipgyro": {
+          "own_roll": {
+            "title": "The yacht rolls there and back in 3.85 s",
+            "setting": "The page's yacht: a metacentric height of 1.2 m, a radius of gyration of 2.1 m with the water.",
+            "reads": "The formula for a ship's roll period.",
+            "why": "Tests the yacht's own beat, which the waves meet at the start."
+          },
+          "no_wheel": {
+            "title": "Without a spinning wheel: 15.57°",
+            "setting": "Waves of 20 cm and 3.85 s; the wheel stands still.",
+            "reads": "The transfer function from the wave's torque to the roll, without a gyro.",
+            "why": "Tests the roll the page computes step by step against the closed formula."
+          },
+          "small_roll": {
+            "title": "Tiny waves: 0.100° left",
+            "setting": "Waves of 1 cm and 3.85 s, full speed, brake at 1000 N·m·s.",
+            "reads": "The transfer function from the wave's torque to the roll, with a gyro.",
+            "why": "Tests yacht and wheel together. The formula holds for small angles, hence the tiny wave. Without the wheel it would be 0.78°."
+          },
+          "small_tip": {
+            "title": "Tiny waves: the wheel tips 0.942°",
+            "setting": "Waves of 1 cm and 5 s, full speed, brake at 1000 N·m·s.",
+            "reads": "The transfer function from the wave's torque to the wheel's tip.",
+            "why": "Tests the tipping, and at another beat than the yacht's own."
+          },
+          "torque": {
+            "title": "About 37 kN·m at 150° a second",
+            "setting": "Full speed, the wheel upright.",
+            "reads": "A smaller device by the same maker has 4500 N·m·s and a torque of 11,780 N·m.",
+            "why": "Tests how the torque follows from the angular momentum and the speed of tipping. The page takes a round 150° a second.",
+            "step": "Torque over angular momentum gives the speed of tipping: 11,780/4500 = 2.618 a second, which is 150°. Times 14,000 N·m·s that gives 36,649 N·m."
+          },
+          "part_speed": {
+            "title": "Three quarters of the speed: 10,500 N·m·s",
+            "setting": "The wheel turns at 5700 revolutions a minute.",
+            "reads": "The maker states 14,000 N·m·s at 7600 revolutions and lets the device work from 5700.",
+            "why": "Tests how the angular momentum grows with the speed.",
+            "step": "The angular momentum grows in proportion to the speed: 14,000 · 5700/7600 = 10,500."
+          }
+        }
+      },
+      "symbols": {
+        "shipgyro_tau0": "greatest torque of the wave",
+        "shipgyro_omega": "angular frequency of the wave",
+        "shipgyro_I": "moment of inertia of the yacht with water",
+        "shipgyro_B": "damping of the roll",
+        "shipgyro_C": "righting torque per radian",
+        "shipgyro_K": "angular momentum of the wheel",
+        "shipgyro_J": "moment of inertia about the tipping axis",
+        "shipgyro_b": "brake on the frame",
+        "shipgyro_c": "righting of the frame",
+        "shipgyro_T": "roll period of the yacht",
+        "shipgyro_k": "radius of gyration with the water that swings along",
+        "shipgyro_g": "gravitational acceleration",
+        "shipgyro_GM": "metacentric height",
+        "shipgyro_phi0": "greatest heel of the yacht",
+        "shipgyro_alpha0": "greatest tip of the wheel",
+        "shipgyro_tau": "torque of the wheel",
+        "shipgyro_tau_small": "torque of the smaller device",
+        "shipgyro_K_small": "angular momentum of the smaller device",
+        "shipgyro_K1": "angular momentum at full speed",
+        "shipgyro_n": "speed",
+        "shipgyro_n1": "full speed"
+      }
+    }
+  }
+}

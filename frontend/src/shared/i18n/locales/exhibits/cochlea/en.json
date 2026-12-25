@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "cochlea": {
+      "at": {
+        "ear": "Deep in the ear lies the cochlea, a coiled passage full of liquid. Along it runs a band, the basilar membrane, and on that sits a row of some 3500 inner hair cells. They tell the brain where the band is moving.",
+        "unrolled": "Here the band is unrolled. Set a tone and watch how far its wave runs. The page makes no sound and does not test your hearing."
+      },
+      "view_membrane": "The band of the inner ear, unrolled: the tones' waves on top, the hair cells in the middle, the piano's keys at their places below",
+      "view_coil": "The same band rolled up into the cochlea, with one stroke per octave and the tones' places",
+      "view_trick": "Two curves over the frequency from 100 to 10,000 hertz: the width of one hearing filter in semitones and in millimetres",
+      "play": {
+        "title": "How far does the tone run?",
+        "hint": "Drag the tone from high to low, or go down octave by octave. Watch how far the hill moves each time.",
+        "lower": "Octave lower",
+        "amplifier": "The ear's amplifier (outer hair cells)",
+        "amplifier_on": "working",
+        "amplifier_off": "failed",
+        "tone": "Tone",
+        "second": "Second tone, higher by",
+        "semitones": "semitones",
+        "second_hint": "At 0 only one tone sounds. 12 semitones are an octave.",
+        "keys": "88 piano keys",
+        "window": "oval window (entrance)",
+        "tip": "tip of the cochlea",
+        "window_short": "oval window",
+        "caption": "Coloured: how far the band swings at every place in this model. Below a few thousand hertz the real ear works differently. The line is its shape at this moment, slowed down a great deal; every hill is drawn equally high. Dashed: the tone's place by the measured map. The bar below: how much of the band one hearing filter covers.",
+        "coil_caption": "This is how the band lies in the ear. Each stroke is an octave lower, starting from 20,000 Hz at the window. The dots are your tones.",
+        "place": "Place by the map, from the window",
+        "key": "Nearest piano key",
+        "filter_hz": "Width of the hearing filter",
+        "filter_mm": "On the band that is",
+        "periods": "Swings on the way to the hill",
+        "height": "Height against the ear with its amplifier",
+        "apart": "Between the two places",
+        "cells": "Inner hair cells in between",
+        "status": {
+          "one": "{{hz}} Hz moves the band most {{place}} mm behind the window.",
+          "far": "Two places, {{apart}} mm apart. That is {{filters}} filter widths: each tone has a stretch of its own.",
+          "near": "Two places, only {{apart}} mm apart. That is less than one filter width: their stretches overlap.",
+          "beyond": "The second tone would lie above 20,000 Hz, where the map ends. Only the first one sounds.",
+          "off": "Without the amplifier the first tone's hill is only {{height}}% as high in this model, and lies nearer the window."
+        }
+      },
+      "sweet": {
+        "answer": "The ear turns pitch into a place. The band is narrow and stiff at the window, wide and soft towards the tip. Every wave runs until the band suits its frequency; there it swings, and beyond that the wave ends. Which hair cells respond tells the brain how high the tone is.",
+        "piano": "So the piano's keys lie in the ear in their order, only not equally wide. The piano's top octave gets 4.8 mm, its lowest 1.1 mm. And before the highest key, right at the window, there are another 11 mm for tones no piano has.",
+        "semitones": "Width of one hearing filter, in semitones",
+        "millimetres": "The same width on the band, in millimetres",
+        "caption": "To the right: the frequency. Measured in semitones above, in millimetres of band below.",
+        "even": "Tones that sound together and lie too close fall into the same hearing filter. At 100 Hz a filter is some 6 semitones wide, at 1000 Hz a little over 2. That looks unfair, yet on the band it is almost the same piece: from 100 to 10,000 Hz some 0.8 to 1.05 mm everywhere, some 80 to 105 inner hair cells. That is why a major third far down on the piano shares one filter, and further up does not."
+      },
+      "model": {
+        "intro": "To every place on the band belongs a frequency. Donald Greenwood drew up this map from measurements on humans and many animals.",
+        "map": "This is the map for the human ear. Equal steps along the band are equal ratios of frequency; only for low tones does the −0.88 squeeze the octaves together.",
+        "octave": "Where the map is straight, from about 1000 Hz up, every octave takes almost the same room: 4.5 to 5 mm.",
+        "filter": "This is how wide the range is within which the ear does not cleanly separate two tones at once. The formula comes from listening tests with young people, at moderate loudness and from 100 to 10,000 Hz. Outside that the page simply carries on with it.",
+        "piece": "Divided by the slope of the map, the width in hertz becomes a piece of the band.",
+        "amplifier": "A living ear lends a hand: the outer hair cells swing along and take the friction off the wave. Without them the ear gets some 50 decibels less sensitive, a factor of over three hundred in the swing. This model only lowers the friction, and manages about a factor of ten.",
+        "finer": "Two tones one after the other are told apart much more finely than a filter is wide: between 1000 and 2000 Hz from about 3.6 Hz on. At 1000 Hz that is just over two hair cells on the map. So the brain compares the whole pattern. It also uses the timing of the nerve's impulses, which this page does not show.",
+        "links": "What gets lost inside one filter, and why some tones grate:"
+      },
+      "computed": {
+        "strips": "The model cuts the band into narrow strips. Each is an oscillator of its own with mass, springiness and friction, and only the liquid links it to the others. Its own frequency is the one the map gives for that place.",
+        "wave": "The difference in pressure between the two channels, above and below the band, obeys a wave equation. It is given at the window, and naught at the tip, where the channels meet.",
+        "number": "How tight the wave is depends on the strip. Far ahead of its place the tone is too low for the stiff strips, and the wave runs through. At r = 1 it gets slow, short and high. Beyond, it dies away without running on.",
+        "solved": "The page lays 1400 steps along the band and solves all equations at once, anew at every change. Because the strips are tuned to the map, the hill with the amplifier lies at most 0.2 mm before the map's place.",
+        "chosen": "Two numbers are chosen, not measured: κ so that a middling tone runs about two swings far, as in animals' ears, and the Q without the amplifier (2.25 instead of 20) so that the hill at 4000 Hz moves 2.5 mm towards the window. That is half an octave, the shift found after death or after very loud sound.",
+        "left_out": "For low tones, below a few thousand hertz, this picture is too simple: how the ear separates them so well is not yet understood. Also left out are the middle ear, the nerves, and that the amplifier lifts soft tones far more than loud ones."
+      },
+      "symbols": {
+        "f0": "frequency that belongs to the place x",
+        "x": "distance from the oval window",
+        "L": "length of the band, 35 mm",
+        "dx": "room for one octave",
+        "B": "width of the hearing filter",
+        "f": "frequency of the tone",
+        "b": "width of the filter on the band",
+        "p": "difference in pressure, 1 at the window",
+        "k": "wave number: how tight the wave is",
+        "kappa": "scale of the wave number, 1.5",
+        "r": "frequency of the place over that of the tone",
+        "Q": "quality: large where friction is small",
+        "i": "imaginary unit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cochlea": {
+          "implant": {
+            "title": "A cochlear implant, 25 mm in: 513 Hz",
+            "setting": "One tone of 513 Hz.",
+            "reads": "The implant ends 10 mm before the tip, so 25 mm behind the window.",
+            "why": "Checks the map on the source's own worked example, which rounds to whole hertz."
+          },
+          "erb": {
+            "title": "The hearing filter at 1000 Hz: 133 Hz",
+            "setting": "One tone of 1000 Hz.",
+            "reads": "The formula for the filter's width, at one kilohertz.",
+            "why": "Checks the width by which the page decides whether two tones share a filter."
+          },
+          "octave": {
+            "title": "An octave: 5 mm",
+            "setting": "4000 Hz and 12 semitones above, 8000 Hz.",
+            "reads": "This much band lies between the two places where the map is straight.",
+            "why": "Checks that equal steps in pitch take equal room. The rule leaves out the map's −0.88, which makes this octave 2.6% shorter.",
+            "step": "Without the −0.88 the map's frequency grows tenfold over L/2.1 millimetres. A doubling takes the share log₁₀ 2 of that."
+          },
+          "step": {
+            "title": "The least audible step: just over two hair cells",
+            "setting": "1000 Hz and a second tone 3.6 Hz above, which is 0.06 semitones.",
+            "reads": "3.6 Hz over the slope of the map, times 100 hair cells a millimetre.",
+            "why": "Checks the map and the hair cells together, on a tiny distance.",
+            "step": "The slope of the map at 1000 Hz is 2.1 · ln 10 / 35 mm · (1000 + 165.4 · 0.88) Hz = 158 Hz a millimetre. 3500 hair cells on 35 mm are 100 a millimetre."
+          },
+          "peak": {
+            "title": "The hill of 2000 Hz: at the map's place",
+            "setting": "One tone of 2000 Hz, the amplifier working.",
+            "reads": "The map, solved for the place.",
+            "why": "Checks the computed wave, not the map: the strips are tuned to it. By the source its hill lies slightly before the place, here by 0.14 mm."
+          },
+          "periods": {
+            "title": "Just over two swings to the hill",
+            "setting": "One tone of 1000 Hz, the amplifier working.",
+            "reads": "The wave number, summed from the window to the hill.",
+            "why": "Checks the solution of all the equations by a second way that needs no system of equations.",
+            "step": "By the source the wavelength at every place follows the band there. The swing grows as k to the power 3/2; as k is complex, that adds a little phase too."
+          }
+        }
+      },
+      "symbols": {
+        "cochlea_x": "distance from the oval window",
+        "cochlea_L": "length of the band, 35 mm",
+        "cochlea_f0": "frequency that belongs to the place x",
+        "cochlea_B": "width of the hearing filter",
+        "cochlea_F": "frequency of the tone in kilohertz",
+        "cochlea_dx": "room for one octave",
+        "cochlea_n": "inner hair cells between the two places",
+        "cochlea_N": "inner hair cells on the whole band",
+        "cochlea_df": "least audible difference",
+        "cochlea_f": "frequency of the tone",
+        "cochlea_m": "swings on the way to the hill",
+        "cochlea_k": "wave number",
+        "cochlea_xm": "place of the hill",
+        "cochlea_phi": "phase that the growing swing adds"
+      }
+    }
+  }
+}

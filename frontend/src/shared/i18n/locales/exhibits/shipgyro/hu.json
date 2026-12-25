@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "shipgyro": {
+      "at": {
+        "yacht": "Egy jacht horgonyon áll. A hullámok oldalról jönnek, és alig térdig érnek, de éppen abban az ütemben jönnek, amelyben a jacht magától billeg. Ezért erősen billeg. A fedélzet alatt nehéz acélkerék forog, másodpercenként sokszor.",
+        "lock": "Eleinte egy fék fogja a kerék keretét. A kerék forog, és ez semmit sem ér. Ha kioldja a féket, a kerék előre és hátra dőlhet, és a billegés kicsi lesz.",
+        "real": "Ilyen készülékeket jachtokhoz lehet kapni. Már a Conte di Savoia óceánjáróban is, amely 1932-ben futott ki először, három nagy pörgettyű dolgozott a billegés ellen. A mi jachtunk kitalált, a kerék egy kapható készülék adatait viseli."
+      },
+      "view_scene": "Balra a jacht hátulról a hullámokon, megdőlve, mellette függőleges vonal. Jobbra a kereke oldalról a keretében, mindkét oldalon ütközővel",
+      "view_trace": "Két görbe az utolsó 40 másodpercről: felül a jacht billegése, alul a kerék dőlése az ütközőivel",
+      "view_trick": "Két kerék, tengelyük mentén nyíllal. Az állónál a nyílból semmi sem esik a jacht hosszába, a megdőltnél több mint a fele",
+      "scene": {
+        "behind": "a jacht hátulról",
+        "side": "a kerék, az orr jobbra",
+        "roll": "billegés: {{deg}}°",
+        "tip": "dőlés: {{deg}}°",
+        "locked": "fékezve: nem dől",
+        "free": "dőlhet"
+      },
+      "trace": {
+        "roll": "a jacht billegése",
+        "tip": "a kerék dőlése, szaggatva az ütközők",
+        "axis_time": "másodperc",
+        "caption": "Felül a jacht, alul a kereke. Mindkettő a hullámok ütemében leng."
+      },
+      "trick": {
+        "upright": "áll",
+        "tipped": "{{deg}}°-kal megdőlt",
+        "along": "hosszában: {{n}} kN·m·s",
+        "axis": "Jobbra van az orr. Színesen: a jacht hosszába eső rész",
+        "caption": "A nyíl a kerék perdületét jelöli: a tengelyen fekszik, és a hossza nem változik. Ha a kerék megdől, egy része a jacht hosszába esik."
+      },
+      "play": {
+        "title": "Hagyja dőlni a kereket",
+        "hint": "Először nézze meg, hogyan billeg a jacht rögzített kerékkel. Aztán hagyja dőlni a kereket. Végül: mi történik magasabb hullámokban?",
+        "caption": "A jacht és a hullámok léptéke azonos. A kerék nagyobbra van rajzolva, és itt sokkal lassabban forog, mint a valóságban; az idő valódi. Közvetlenül az elengedés után néhányszor az ütközőknek csapódik.",
+        "let_go": "Hadd dőljön a kerék",
+        "lock": "Kerék rögzítése",
+        "height": "Hullámmagasság",
+        "height_hint": "Hullámvölgytől hullámhegyig.",
+        "period": "Hullámperiódus",
+        "period_hint": "Az idő hullámhegytől hullámhegyig. A jacht magától 3,85 s alatt billeg oda-vissza.",
+        "brake": "A keret fékje",
+        "brake_hint": "Mennyire lassítja a fék a dőlést, amíg a keret szabad. A kerék forgását nem fékezi.",
+        "spin": "A kerék fordulatszáma",
+        "spin_hint": "A mintául vett készülék legfeljebb 7600 fordulatot tesz meg percenként.",
+        "rpm": "ford./perc",
+        "locked_tile": "Billegés rögzített kerékkel",
+        "free_tile": "Billegés szabad kerékkel",
+        "tip_tile": "A szabad kerék dőlése",
+        "needed_tile": "Dőlés, amely teljesen nyugton tartaná a jachtot",
+        "needed_none": "nincs elég nagy szög",
+        "most_tile": "A legmagasabb hullám, amelyet a kerék teljesen ellensúlyozhatna",
+        "wave_tile": "A hullám forgatónyomatéka",
+        "rated_tile": "A kerék nyomatéka másodpercenként 150°-nál",
+        "length_tile": "Hullámhossz",
+        "status": {
+          "flat": "Hullámok nélkül a jacht megnyugszik.",
+          "still": "A kerék áll, a dőlés semmit sem ér: a billegés oldalanként {{deg}}°-nál állapodik meg.",
+          "locked": "A keret fékezve van. A kerék forog, a billegés mégis oldalanként {{deg}}°-nál állapodik meg.",
+          "helps": "Szabad kerékkel a billegés {{deg}}°-nál állapodik meg {{before}}° helyett.",
+          "same": "A szabad kerék itt szinte semmin sem változtat: a billegés {{deg}}°-nál állapodik meg.",
+          "worse": "A szabad kerék itt ront a helyzeten: a billegés {{deg}}°-nál állapodik meg {{before}}° helyett.",
+          "tips": "A kerék közben legfeljebb {{deg}}°-ot dől előre és hátra.",
+          "stops": "A kerék az ütközőinek csapódik. Amíg az egyiken fekszik, nem segít."
+        }
+      },
+      "sweet": {
+        "trick": "Nem elég, hogy a kerék nehéz és forog. Csak akkor tartja a jachtot, ha közben engedhet is. A forgó kerék derékszögben válaszol: ha a jacht oldalra dől, a tengely előre vagy hátra dől.",
+        "back": "Ez a dőlés újra elfordítja a tengelyt, és a kerék újra derékszögben válaszol. Ezúttal a billegés ellen nyom. Minél gyorsabban dől, annál erősebben nyom. Ha a keretet rögzítik, mindez elmarad, és a jacht úgy billeg, mint kerék nélkül.",
+        "numbers": "Az induló értékekkel a jacht rögzített kerékkel 15,6°-ot billeg oldalanként, szabad kerékkel 2,1°-ot. Ehhez a kerék 28°-ot dől előre és hátra. Hogy a jacht teljesen nyugton legyen, 34°-ot kellene dőlnie. Akkor éppen felvenné minden fél hullám lökését, 15,7 kN·m·s-ot.",
+        "limit": "60°-nál tovább a kerék nem dőlhet, ott ütközők vannak. Ebben az ütemben ez legfeljebb 31 cm-es hullámokhoz elég. 40 cm-nél a jacht ismét jobban billeg, 5,3°-ot, rögzített kerékkel viszont 31° lenne."
+      },
+      "model": {
+        "intro": "Az oldalról jövő hullám megdönti a vizet, a jacht pedig merőlegesen igyekszik állni a vízre. Így olyan forgatónyomaték keletkezik, amely a hullámok ütemében vált oldalt.",
+        "wave": "A hullám legnagyobb nyomatéka az, amellyel a jacht β dőlésből felegyenesedne, β pedig a hullám legnagyobb meredeksége. Mély vízben a λ hullámhossz egyedül a periódusból következik.",
+        "wave_numbers": "A 20 cm-es, 3,85 s periódusú hullám 23 m hosszú, és legfeljebb 1,6° meredek. Legfeljebb 12,8 kN·m nyomatékkal forgatja a jachtot. Mivel eltalálja a jacht saját ütemét, a billegés a meredekség tízszeresére nő: 15,6°.",
+        "hold_intro": "Mennyit tud ezzel szembeállítani a kerék? Ha a tengelye α szöggel megdől, K perdületéből K·sin α rész esik a jacht hosszába. Ha ez a rész változik, forgatónyomaték hat a billegésre.",
+        "hold": "Ennyire kellene a keréknek megdőlnie, hogy a jacht teljesen nyugton legyen: a jacht hosszába eső rész ekkor mindent felvesz, amit a hullám belevisz. Minél tovább forgat a hullám egy irányba, annál több ez.",
+        "hold_numbers": "Teljes fordulatszámon a kerék perdülete 14 kN·m·s. 34°-kal megdőlve ebből 7,8 kN·m·s esik a jacht hosszába. Hátrafelé 34°-tól előrefelé 34°-ig ez a rész 15,7 kN·m·s-mal változik, annyival, amennyi fél hullám lökése. Fele fordulatszámon a kerék csak fele olyan magas hullámokat tart meg.",
+        "brake": "A féken múlik, mennyire sikerül. Lazán állítva (100 N·m·s) az induló hullámokban csak 0,35° billegést hagy, a kerék pedig 33°-ot dől. Szorosan állítva (5000 N·m·s) 6,7° marad, és a kerék csak 19°-ot dől. Egészen szorosan: nincs dőlés, nincs segítség.",
+        "energy": "Hová lesz a billegés? A fékbe kerül. Az induló értékekkel a hullámok által a jachtnak adott energia 86 %-át a fék veszi fel, és felmelegszik tőle. A többit a víz viszi el.",
+        "stops": "A túl laza fék sem jó. 30 cm-es, 5 s-os hullámokban a jacht rögzített kerékkel 3,3°-ot billeg. Ha billegés közben, 100 N·m·s féknél engedik el, ebben a modellben a kerék újra meg újra az ütközőinek csapódik, és a billegés 7,4°-ra nő. 1000 N·m·s-nál 2,1° marad. Ezért a valódi készülékek minden lengésben utánaállítják a féket.",
+        "ship": "Hogy egy hajó egyáltalán miért egyenesedik fel, azt ez mutatja:",
+        "gyroscope": "Hogy egy forgó kerék hogyan tér ki oldalra, ahelyett hogy eldőlne, itt látható:",
+        "damper": "Egy magas házat másképp nyugtatnak meg, egy nehéz golyóval:"
+      },
+      "computed": {
+        "pair": "Felül a jacht φ billegése: tehetetlenség, csillapítás a vízben, felegyenesedés, velük szemben a hullám és a kerék. Alul a kerék α dőlése, amelyet a billegés hajt. A nyomaték, amellyel a kerék a billegésre hat, a dőlés gyorsaságával nő, és annál kisebb, minél jobban megdőlt már a kerék.",
+        "source": "A két egyenlet így szerepel egy kis hajók pörgettyűiről szóló dolgozatban (Sathit és mások, 2021). Ott a hullámnak még két további, kisebb része van, és az együtthatók a dőléssel változnak. Itt állandók.",
+        "locked": "Rögzített kerékkel csak az első egyenlet marad, és a billegés közvetlenül kiszámítható. Ha a hullám eltalálja a jacht saját ütemét, az első zárójel nulla, és csak a csillapítás korlátozza a billegést.",
+        "steps": "Szabad kerékkel az oldal 5 ms-os lépésekben, a Runge–Kutta-módszerrel számol. A „szabad kerékkel” kapott értékek 100 s utolsó három hullámára érvényesek, miután a kereket billegés közben elengedték. Az ütközőn a keret addig áll, amíg a kerék vissza nem nyomja.",
+        "assumed": "A mintául vett készülék (Seakeeper 14) gyártójától származik a perdület, a fordulatszám, az egész készülék 797 kg-ja és az ütközők 60°-a. Feltételezett a jacht (40 t, 1,2 m metacentrikus magasság, 2,1 m tehetetlenségi sugár, a kritikus csillapítás 5 %-a), valamint a keret tehetetlensége, visszatérítése és fékje. Az oldal számai erre a modellre érvényesek. Azt nem mondják meg, mennyire nyugodt egy valódi jacht.",
+        "left_out": "Kimaradt a fék szabályozása, az egyszerre többféle magasságú és hosszúságú hullám, a kerék nyomatéka a bólintásra és a legyezésre, valamint a nagy dőléseknél gyengébb felegyenesedés. Közvetlenül az elengedés után a kerék itt gyorsabban dől, mint ahogy egy valódi készülék engedné."
+      },
+      "symbols": {
+        "tau0": "a hullám legnagyobb nyomatéka a jachtra",
+        "m": "a jacht tömege",
+        "g": "nehézségi gyorsulás",
+        "GM": "metacentrikus magasság: milyen erősen egyenesedik fel a jacht",
+        "beta": "a hullám legnagyobb meredeksége",
+        "H": "hullámmagasság",
+        "lambda": "hullámhossz",
+        "T": "hullámperiódus",
+        "K": "a kerék perdülete",
+        "alpha0": "a kerék legnagyobb dőlése",
+        "omega": "a hullám körfrekvenciája, 2π/T",
+        "phi": "a jacht dőlése",
+        "alpha": "a kerék dőlése",
+        "I": "a jacht tehetetlenségi nyomatéka a vele lengő vízzel",
+        "B": "a billegés csillapítása a vízben",
+        "C": "felegyenesítő nyomaték radiánonként, m·g·GM",
+        "J": "a kerék és a keret tehetetlenségi nyomatéka a dőlés tengelyére",
+        "b": "a keret fékje",
+        "c": "a keret visszatérítése a súlya által",
+        "t": "idő",
+        "phi0": "a legnagyobb dőlés rögzített kerékkel"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shipgyro": {
+          "own_roll": {
+            "title": "A jacht 3,85 s alatt billeg oda-vissza",
+            "setting": "Az oldal jachtja: 1,2 m metacentrikus magasság, 2,1 m tehetetlenségi sugár a vízzel együtt.",
+            "reads": "A hajók billegési periódusának képlete.",
+            "why": "A jacht saját ütemét ellenőrzi, amelyet induláskor a hullámok eltalálnak."
+          },
+          "no_wheel": {
+            "title": "Forgó kerék nélkül: 15,57°",
+            "setting": "20 cm-es, 3,85 s-os hullámok, a kerék áll.",
+            "reads": "Az átviteli függvény a hullám nyomatékától a billegésig, pörgettyű nélkül.",
+            "why": "A lépésenként számított billegést veti össze a zárt képlettel."
+          },
+          "small_roll": {
+            "title": "Parányi hullámok: 0,100° marad",
+            "setting": "1 cm-es, 3,85 s-os hullámok, teljes fordulatszám, 1000 N·m·s fék.",
+            "reads": "Az átviteli függvény a hullám nyomatékától a billegésig, pörgettyűvel.",
+            "why": "A jachtot és a kereket együtt ellenőrzi. A képlet kis szögekre érvényes, ezért parányi a hullám. Kerék nélkül 0,78° lenne."
+          },
+          "small_tip": {
+            "title": "Parányi hullámok: a kerék 0,942°-ot dől",
+            "setting": "1 cm-es, 5 s-os hullámok, teljes fordulatszám, 1000 N·m·s fék.",
+            "reads": "Az átviteli függvény a hullám nyomatékától a kerék dőléséig.",
+            "why": "A dőlést ellenőrzi, mégpedig a jachtétól eltérő ütemben."
+          },
+          "torque": {
+            "title": "Körülbelül 37 kN·m másodpercenként 150°-nál",
+            "setting": "Teljes fordulatszám, a kerék tengelye függőleges.",
+            "reads": "Ugyanennek a gyártónak egy kisebb készüléke 4500 N·m·s perdületű és 11 780 N·m nyomatékú.",
+            "why": "Azt ellenőrzi, hogyan adódik a nyomaték a perdületből és a dőlés gyorsaságából. Az oldal kerek 150°-ot vesz másodpercenként.",
+            "step": "A nyomaték és a perdület hányadosa a dőlés gyorsasága: 11 780/4500 = 2,618 másodpercenként, azaz 150°. Szorozva 14 000 N·m·s-mal 36 649 N·m."
+          },
+          "part_speed": {
+            "title": "A fordulatszám háromnegyede: 10 500 N·m·s",
+            "setting": "A kerék percenként 5700 fordulatot tesz meg.",
+            "reads": "A gyártó 7600 fordulatnál 14 000 N·m·s-ot ad meg, és 5700-tól dolgoztatja a készüléket.",
+            "why": "Azt ellenőrzi, hogyan nő a perdület a fordulatszámmal.",
+            "step": "A perdület a fordulatszámmal arányosan nő: 14 000 · 5700/7600 = 10 500."
+          }
+        }
+      },
+      "symbols": {
+        "shipgyro_tau0": "a hullám legnagyobb nyomatéka",
+        "shipgyro_omega": "a hullám körfrekvenciája",
+        "shipgyro_I": "a jacht tehetetlenségi nyomatéka a vízzel",
+        "shipgyro_B": "a billegés csillapítása",
+        "shipgyro_C": "felegyenesítő nyomaték radiánonként",
+        "shipgyro_K": "a kerék perdülete",
+        "shipgyro_J": "tehetetlenségi nyomaték a dőlés tengelyére",
+        "shipgyro_b": "a keret fékje",
+        "shipgyro_c": "a keret visszatérítése",
+        "shipgyro_T": "a jacht billegési periódusa",
+        "shipgyro_k": "tehetetlenségi sugár a vele lengő vízzel",
+        "shipgyro_g": "nehézségi gyorsulás",
+        "shipgyro_GM": "metacentrikus magasság",
+        "shipgyro_phi0": "a jacht legnagyobb dőlése",
+        "shipgyro_alpha0": "a kerék legnagyobb dőlése",
+        "shipgyro_tau": "a kerék nyomatéka",
+        "shipgyro_tau_small": "a kisebb készülék nyomatéka",
+        "shipgyro_K_small": "a kisebb készülék perdülete",
+        "shipgyro_K1": "perdület teljes fordulatszámon",
+        "shipgyro_n": "fordulatszám",
+        "shipgyro_n1": "teljes fordulatszám"
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "diaper": {
+      "at": {
+        "story": "En un vaso se pone una cucharada de polvo blanco y luego agua. En segundos ya no se ve agua, solo un gel. Si se vuelca el vaso, se queda dentro. El polvo se llama poliacrilato de sodio y está en los pañales.",
+        "you": "Aquí usted añade sal y vuelca el vaso. Lo que el gel no puede retener cae en el recipiente. Debajo se ve lo que ocurre dentro del gel."
+      },
+      "view_glass": "Un vaso con gel y agua libre, debajo un recipiente",
+      "view_net": "Un trozo de la red del gel con sus cargas, sodio y sal",
+      "view_trick": "Tres líneas que bajan: cuanta más sal hay en el agua, menos absorbe un gramo de polvo",
+      "scene": {
+        "gel": "En el gel",
+        "free": "Libre"
+      },
+      "gels": {
+        "loose": "Floja",
+        "medium": "Media",
+        "tight": "Densa"
+      },
+      "net": {
+        "fixed": "Carga fija a la red",
+        "sodium": "Sodio que debe quedarse cerca",
+        "salt": "Sal común del agua",
+        "caption": "Un trozo de gel muy ampliado. El ancho de las mallas sigue el cálculo; el número de partículas es solo simbólico."
+      },
+      "trick": {
+        "up": "g de agua por g de polvo",
+        "along": "g de sal por litro",
+        "caption": "Lo que absorbe un gramo de polvo en agua abundante; la escala de la izquierda está comprimida. Líneas: el modelo. Puntos llenos: las mediciones con las que se ajustó la red. Puntos huecos: la línea ajustada a las demás mediciones. Rombo: su vaso."
+      },
+      "play": {
+        "title": "Vuelque el vaso",
+        "hint": "Vuelque primero el vaso con agua pura. Luego añada sal.",
+        "caption": "Se muestra el estado final tras hincharse. El modelo no calcula la rapidez.",
+        "gel": "¿Cuán densa es la red?",
+        "turn": "Volcar",
+        "upright": "Enderezar",
+        "add_salt": "Añadir sal",
+        "unsalt": "Agua pura",
+        "salt": "Sal en el agua",
+        "salt_hint": "Marcado: 9 g/L, como el agua salada que representa la orina en los ensayos, y 35 g/L, como en el mar.",
+        "powder": "Polvo",
+        "powder_hint": "Abajo se indica cuánto hace falta para que no salga nada.",
+        "water": "Agua en el vaso",
+        "per_gram": "Agua por gramo de polvo",
+        "per_gram_more": "toda el agua está en el gel",
+        "per_gram_full": "aquí no retiene más",
+        "least": "Basta con este polvo",
+        "least_note": "para que no salga nada",
+        "ions": "Empuje de los iones",
+        "mixing": "Empuje de la mezcla",
+        "pull": "Tirón de la red",
+        "pull_less": "más débil: aún absorbería agua",
+        "pull_even": "igual a los dos juntos",
+        "outside": "Sal en el agua libre",
+        "outside_none": "no hay agua libre",
+        "outside_note": "más que al principio: el gel rechaza la sal",
+        "status": {
+          "moving": "El vaso está girando.",
+          "up_held": "Los {{water}} mL de agua están todos en el gel.",
+          "up_free": "{{held}} mL están en el gel, {{free}} mL quedan libres encima.",
+          "up_drops": "Casi toda el agua está en el gel; solo quedan gotas libres.",
+          "over_held": "El vaso está boca abajo y no sale nada: el gel retiene los {{water}} mL.",
+          "over_free": "Han salido {{free}} mL. El gel retiene {{held}} mL.",
+          "over_drops": "Solo salen gotas, menos de un mililitro."
+        }
+      },
+      "model": {
+        "intro": "El polvo está hecho de cadenas largas, unidas entre sí aquí y allá: una red. En cada eslabón hay una carga negativa que no puede irse. A su lado nada un ion de sodio. Puede moverse, pero debe quedarse cerca, porque las cargas se atraen. Así hay más disuelto en el gel que fuera, y el agua entra.",
+        "charge": "Tantas cargas hay por litro de agua en el gel. Cuanta más agua contiene, más repartidas están. Solo se cuenta una cuarta parte: tantas actuaban en la medición que sigue el cálculo.",
+        "donnan": "La sal puede entrar y salir. Pero como en el gel ya hay sodio, entra menos. Es el equilibrio de Donnan.",
+        "push": "Lo que hay disuelto dentro de más que fuera empuja y ensancha el gel. En agua pura cada carga cuenta por entero. En agua muy salada las pocas cargas de la red apenas se notan.",
+        "push_numbers": "Con 2 g de polvo en 200 mL de agua pura, los iones empujan en este modelo con 66 kPa, unos dos tercios de la presión del aire. La red tira en contra con solo 11 kPa: absorbería mucha más agua.",
+        "pull_intro": "Sin las uniones, las cadenas se disolverían en el agua. La red, en cambio, solo se estira y tira hacia atrás como la goma.",
+        "pull": "El tirón de la red. La primera fracción es la de una goma; la segunda crece mucho cuando las cadenas están casi estiradas del todo.",
+        "rest": "El gel está en reposo cuando empuje y tirón son iguales. La pequeña parte de la mezcla se explica abajo, con el cálculo.",
+        "fitted": "La rigidez y la elasticidad de cada una de las tres redes salen de dos mediciones de un laboratorio de Karlsruhe, en agua desionizada y en agua con 10 g de sal por litro. Para otras cantidades de sal el modelo predice. Queda entonces entre un 10 % por debajo y un 21 % por encima de la línea medida.",
+        "to_osmosis": "El agua fluye hacia donde hay más disuelto. También lo muestra"
+      },
+      "symbols": {
+        "c": "cargas eficaces en el agua del gel",
+        "f": "parte de las cargas que actúa: 0,25",
+        "M": "masa de un mol de eslabones con sodio, 0,094",
+        "Q": "agua en el gel por gramo de polvo",
+        "ci": "sal en el agua del gel",
+        "ca": "sal en el agua de fuera",
+        "PiI": "empuje de los iones",
+        "R": "constante de los gases, 8,314",
+        "T": "temperatura, 298 (25 °C)",
+        "PiN": "tirón de la red",
+        "G": "rigidez de la red",
+        "J": "volumen del gel entre el del polvo seco",
+        "Jm": "lo mismo con las cadenas estiradas del todo",
+        "x": "estiramiento, como parte del máximo",
+        "PiM": "empuje de la mezcla",
+        "w": "agua en el gel",
+        "W": "toda el agua del vaso",
+        "c0": "sal en el agua antes de hincharse",
+        "VW": "volumen de un mol de agua, 0,018",
+        "phi": "parte de las cadenas en el volumen del gel, 1/J",
+        "chi": "cómo se avienen cadena y agua, 0,45 y 0,21"
+      },
+      "computed": {
+        "rest": "Solo se calcula el estado final. Para cada cantidad de agua en el gel se conocen empuje y tirón; dividiendo a la mitad, la página halla la cantidad en que son iguales. Si en el vaso no hay tanta agua, toda está en el gel y no sale nada.",
+        "balance": "En el vaso no se pierde sal. Como el gel rechaza una parte, el agua libre queda más salada que al principio.",
+        "mixing": "Cadenas y agua tienden a mezclarse incluso sin cargas. Este empuje según Flory y Huggins es pequeño en un gel muy hinchado y apreciable en uno poco hinchado.",
+        "left_out": "No están en el modelo: la rapidez con que se hincha el polvo; el calcio y el magnesio, que debilitan el gel mucho más que el sodio; el agua que queda entre los granos; cuán firme debe ser un gel para quedarse en el vaso; y la presión desde fuera."
+      },
+      "sweet": {
+        "trick": "Una esponja retiene agua en sus huecos, y se puede exprimir. Aquí el agua está entre las propias cadenas. Las cargas que no pueden irse la atraen, y la red impide que todo se deshaga.",
+        "salt": "La sal le quita al gel su ventaja. Si también fuera hay mucho disuelto, entra menos agua. En este modelo, 2 g de polvo con red floja retienen un vaso entero de agua pura, 200 mL. Con 9 g de sal por litro son solo 103 mL, y el resto sale.",
+        "nappy": "Por eso un pañal retiene tanto: dentro hay una red llena de cargas que atraen el agua. Una guía de clase de la Universidad Purdue da para un polvo así 800 veces su propio peso en agua destilada, 300 veces en agua del grifo y 60 veces en orina. El papel, el algodón, la esponja y la celulosa llegan como mucho a once veces, y con una presión moderada pierden la mayor parte.",
+        "limits": "Una red más densa absorbe menos, pero es más firme. En los pañales los granos suelen tener la red más densa por fuera que por dentro, para hincharse también bajo carga. Eso falta aquí. Además, la absorción varía mucho de un polvo a otro."
+      }
+    },
+    "checks": {
+      "cases": {
+        "diaper": {
+          "sea": {
+            "title": "Red floja en agua de mar: 27 g",
+            "setting": "0,2 g de polvo en 300 mL de agua con 35 g de sal por litro.",
+            "reads": "Cuántos gramos de agua absorbe un gramo de polvo.",
+            "why": "Compara la predicción con la línea medida, lejos de las mediciones con las que se ajustó la red. El modelo queda un 10 % por encima."
+          },
+          "thin": {
+            "title": "Red media, poca sal: 59 g",
+            "setting": "0,2 g de polvo en 300 mL de agua con 1 g de sal por litro.",
+            "reads": "Cuántos gramos de agua absorbe un gramo de polvo.",
+            "why": "Comprueba que ya un gramo de sal por litro cambia mucho: en agua pura eran 92 g. El modelo queda un 7 % por encima de la línea medida."
+          },
+          "tight": {
+            "title": "Red densa: solo 16 g",
+            "setting": "0,2 g de polvo en 300 mL de agua con 3 g de sal por litro.",
+            "reads": "Cuántos gramos de agua absorbe un gramo de polvo.",
+            "why": "Comprueba la red con cinco uniones por cada cien eslabones. El modelo queda un 6 % por encima de la línea medida."
+          },
+          "kept_out": {
+            "title": "El agua libre queda un 23 % más salada",
+            "setting": "8,1 g de polvo con red densa en 200 mL de agua con 10 g de sal por litro: más o menos tanto gel como agua libre.",
+            "reads": "Cuánto más salada está el agua libre que al principio.",
+            "why": "Comprueba que el gel rechaza la sal. Solo es independiente en parte: el laboratorio eligió la parte eficaz de las cargas para que concordara con sus mediciones de sal. Con las otras redes acierta menos: 13 en vez de 11 %, 7 en vez de 9 %."
+          },
+          "ions": {
+            "title": "Empuje de los iones en agua pura: 66 kPa",
+            "setting": "2 g de polvo con red floja en 200 mL de agua pura.",
+            "reads": "Con qué presión los iones ensanchan el gel.",
+            "why": "Calcula el empuje a mano. Sin sal fuera, de la fórmula solo queda la ley de van ’t Hoff.",
+            "step": "2 g entre 94 g/mol son 0,0213 mol de eslabones. Una cuarta parte en 0,2 L da 0,0266 mol/L. Por 8,314 y por 298,15 K son 65,9 kPa."
+          },
+          "least": {
+            "title": "Medio gramo retiene un vaso",
+            "setting": "0,54 g de polvo con red floja en 200 mL de agua pura.",
+            "reads": "Cuánto polvo basta justo para que no salga nada.",
+            "why": "Comprueba que el modelo reproduce la absorción medida con la que se ajustó. Para agua desionizada, no para agua del grifo.",
+            "step": "En la medición, un gramo absorbió 372,6 g de agua. 200 g entre 372,6 son 0,537 g."
+          }
+        }
+      },
+      "symbols": {
+        "diaper_Q": "agua en el gel por gramo de polvo",
+        "diaper_ca": "sal en el agua de fuera",
+        "diaper_c0": "sal en el agua antes de hincharse",
+        "diaper_R": "constante de los gases, 8,314",
+        "diaper_T": "temperatura, 298 (25 °C)",
+        "diaper_f": "parte de las cargas que actúa: 0,25",
+        "diaper_cc": "sal en el agua",
+        "diaper_S": "tanto más salada queda el agua libre",
+        "diaper_Pi": "empuje de los iones",
+        "diaper_m": "masa del polvo",
+        "diaper_M": "masa de un mol de eslabones con sodio",
+        "diaper_V": "volumen del agua",
+        "diaper_W": "agua en el vaso"
+      }
+    }
+  }
+}

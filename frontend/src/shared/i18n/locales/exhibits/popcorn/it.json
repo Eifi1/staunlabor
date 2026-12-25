@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "popcorn": {
+      "at": {
+        "kernel": "Un solo chicco di mais da popcorn sta nell’aria calda, disegnato in sezione. Nel suo amido c’è un po’ d’acqua, e tutt’intorno una buccia dura e a tenuta. A sinistra si vede quanto è caldo il chicco, a destra la pressione che c’è dentro.",
+        "play": "Scaldi il chicco finché la buccia cede. Poi provi con un chicco più secco, con aria meno calda o con una buccia incrinata."
+      },
+      "view_kernel": "Il chicco nell’aria calda, con la sua temperatura e la pressione all’interno; dopo lo scoppio, il fiocco",
+      "view_pressure": "La pressione del vapore secondo la temperatura, con il limite della buccia",
+      "view_growth": "Quanti chicchi riempirebbero il vapore già presente, il fiocco e tutta l’acqua fatta vapore",
+      "view_moisture": "A quale temperatura scoppia un chicco secondo la sua acqua, con cinque valori misurati",
+      "view": {
+        "hull": "buccia",
+        "kernel": "chicco",
+        "inside": "dentro"
+      },
+      "play": {
+        "title": "Finché la buccia cede",
+        "hint": "Un secondo qui mostra dieci secondi di riscaldamento. Ogni modifica al chicco o all’aria riparte da un chicco freddo.",
+        "skip": "Fino allo scoppio",
+        "hull": "Buccia",
+        "whole": "intera",
+        "cracked": "incrinata",
+        "seconds": "Tempo al caldo",
+        "moisture": "Acqua nel chicco",
+        "moisture_hint": "Grammi d’acqua in 100 g di chicchi. I fiocchi diventano più grandi intorno al 12–14 %.",
+        "air": "Aria calda",
+        "holds": "La buccia regge",
+        "holds_hint": "Tanto in più della pressione dell’aria fuori. In questo modello gli 8,8 bar si ricavano da chicchi misurati. Il fiocco disegnato non cambia con questo cursore.",
+        "inside_tile": "Pressione nel chicco",
+        "free_tile": "Vapore su acqua libera",
+        "pops_tile": "Scoppia a",
+        "when_tile": "Scoppia dopo",
+        "never": "non in cinque minuti",
+        "water_tile": "Acqua nel chicco prima dello scoppio",
+        "bound_tile": "Pressione di vapore rispetto all’acqua libera",
+        "caption": "In blu l’acqua e la sua pressione. Il tratto sulla colonna a destra mostra dove cede la buccia. Chicco e fiocco sono nella stessa scala; la grandezza del fiocco è misurata, non calcolata.",
+        "status": {
+          "cold": "Il vapore nel chicco non preme ancora più dell’aria fuori.",
+          "holds": "Più calda dell’acqua che bolle in una pentola aperta, eppure non bolle: la buccia non lascia uscire il vapore, e la pressione sale.",
+          "popped": "Scoppiato, a {{temp}} °C dopo {{seconds}} s. La pressione cala, l’acqua bolle di colpo e gonfia l’amido molle. Sono stati misurati fiocchi grandi circa {{times}} volte il chicco.",
+          "popped_dry": "Scoppiato, a {{temp}} °C dopo {{seconds}} s. Chicchi così secchi non sono stati misurati; è disegnato il fiocco del più secco misurato, circa {{times}} volte più grande.",
+          "shut": "Cinque minuti in aria a {{air}} °C, e il chicco è ancora chiuso: il vapore preme troppo poco per questa buccia.",
+          "cracked": "La buccia ha un’incrinatura. Dentro non può crescere la pressione.",
+          "leaks": "Il vapore esce dall’incrinatura. Dentro non preme più che fuori, e in questo modello il chicco non scoppia mai."
+        }
+      },
+      "chart": {
+        "along": "Temperatura in °C",
+        "up": "Pressione in bar",
+        "hull": "Qui cede la buccia",
+        "caption": "Più è caldo, più ripida sale la pressione. In blu: in questo chicco. Tratteggiato: sopra acqua libera in una pentola chiusa. Il punto è il chicco adesso; allo scoppio cade alla pressione dell’aria."
+      },
+      "growth": {
+        "one": "Il chicco",
+        "steam": "Vapore già presente (al massimo)",
+        "flake": "Il fiocco, misurato",
+        "water": "Tutta l’acqua del chicco come vapore",
+        "caption": "Quanti chicchi riempirebbe ciascuno, con il 13,5 % d’acqua. Il vapore presente non basta mai per il fiocco; l’acqua basterebbe dodici volte."
+      },
+      "moisture": {
+        "along": "Acqua in 100 g di chicchi, g",
+        "up": "Scoppia a °C",
+        "air": "Aria a 200 °C",
+        "caption": "In blu: il modello con una buccia per 8,8 bar. Punti: medie di chicchi misurati, le barre la loro dispersione (Wu e Schwartzberg, 1992). Dove la curva sta sopra la linea tratteggiata, il chicco resta chiuso in aria a 200 °C."
+      },
+      "model": {
+        "intro": "L’acqua bolle quando il suo vapore preme quanto ciò che grava su di essa. In una pentola aperta è l’aria, e succede a 100 °C. Nel chicco la buccia trattiene il vapore. Questo preme sull’acqua da cui proviene, che così non bolle nemmeno molto oltre i 100 °C.",
+        "free": "Così forte preme il vapore sopra acqua libera alla temperatura T: una formula di Wagner e Pruss, adattata a misure.",
+        "free_numbers": "A 100 °C è 1,0 bar, a 150 °C 4,8 bar e a 180 °C già 10,0 bar, dieci volte la pressione dell’aria.",
+        "bound": "Nel chicco l’acqua aderisce all’amido e preme un po’ meno. La quota a dipende da quanta acqua m c’è per 100 g di amido secco.",
+        "bound_numbers": "I due numeri sono adattati qui a cinque valori per 180 °C, tutti con al massimo 6,5 g d’acqua. Oltre, e ad altre temperature, la formula è un’ipotesi. Un chicco perde un po’ d’acqua già prima di scoppiare, in media il 19 % secondo le misure; il modello la toglie fin dall’inizio. Il chicco con il 13,5 % d’acqua arriva così al 91 % della pressione sopra acqua libera.",
+        "pop": "La buccia cede appena il vapore preme di Δp più dell’aria fuori. Da questa condizione segue la temperatura a cui scoppia il chicco.",
+        "pop_numbers": "Gli 8,8 bar non sono misurati. Sono la media di ciò che il modello dà per cinque partite di chicchi di umidità diversa, di cui Wu e Schwartzberg hanno misurato la temperatura di scoppio. Questo solo numero restituisce tutte e cinque le temperature entro un terzo della loro dispersione. I due autori calcolano con meno, da 6,6 a 7,2 bar, perché prendono una quota a più bassa.",
+        "growth_intro": "E da dove viene la schiuma? Sopra: quanto si espande il vapore già presente finché preme solo come l’aria, se non riceve calore. Sotto: quanto spazio servirebbe a tutta l’acqua del chicco come vapore a 100 °C.",
+        "growth": "Entrambi confrontati con il volume V₀ del chicco. Quinn, Hong e Both usano la formula in alto per tutto il fiocco; qui mostra che il solo vapore non basta.",
+        "growth_numbers": "Se tutto il chicco fosse pieno di vapore, crescerebbe 5,7 volte. L’acqua basta per 286 chicchi, e il fiocco misurato ne riempie 23. Chi attribuisce tutto al vapore già presente arriva, per un fiocco sessanta volte più grande, a 200 volte la pressione dell’aria, molto più di quanto sia possibile a 180 °C.",
+        "open": "A gonfiare il fiocco è dunque acqua che diventa vapore solo dopo lo scoppio. La maggior parte sfugge. Bollendo raffredda l’amido, che si solidifica; secondo Wu e Schwartzberg questo cede quasi tanto calore quanto ne serve all’acqua, e il chicco si raffredda solo di circa 6 °C.",
+        "geyser": "Dove altro l’acqua oltre i 100 °C non bolle finché la pressione non cala:"
+      },
+      "computed": {
+        "system": "Il chicco ha ovunque la stessa temperatura e si avvicina a quella dell’aria tanto più lentamente quanto più piccola è la differenza rimasta.",
+        "heating": "La legge di Newton del riscaldamento e la sua soluzione. La costante di tempo di 44 s è scelta perché un chicco in aria a 200 °C arrivi a 183,5 °C dopo 104 s, come in media 125 chicchi misurati.",
+        "solved": "La temperatura dello scoppio sta nell’esponente della formula della pressione e non si ricava direttamente. La pagina dimezza perciò sessanta volte l’intervallo da 100 a 370 °C. Per il chicco con il 13,5 % d’acqua risultano 183 °C, in aria a 200 °C dopo 103 s.",
+        "left_out": "Tralasciato: che l’amido deve prima ammorbidirsi e che le bucce molto umide sono più deboli; che scaldando piano il vapore sfugge dalla punta del chicco; l’aria nel chicco; che ogni chicco è un po’ diverso. Qui un’incrinatura lascia uscire tutta la pressione. In realtà è scoppiata ancora più della metà dei chicchi con un taglio, ma in fiocchi molto più piccoli. Come il fiocco prende forma, come salta e da dove viene il botto, il modello non lo dice."
+      },
+      "sweet": {
+        "trick": "Il chicco scoppia perché la sua acqua non può bollire finché la buccia è a tenuta. A poco più di 180 °C questa non regge più la pressione. Allora sull’acqua grava solo l’aria, e bolle dappertutto nell’amido molle nello stesso momento. A fare così grande il fiocco non è il vapore che c’era già, ma quello che si forma solo ora.",
+        "dry": "Un chicco secco deve scaldarsi di più, perché la sua poca acqua aderisce più saldamente all’amido e preme meno. In aria a 200 °C, in questo modello, resta chiuso quello che ha meno del 6,7 % d’acqua circa. Con il 5 % servirebbero 211 °C."
+      },
+      "symbols": {
+        "ps": "pressione del vapore sopra acqua libera",
+        "p0": "pressione dell’aria fuori, 101 325",
+        "dp": "quanto regge la buccia oltre la pressione dell’aria",
+        "m": "acqua nel chicco prima dello scoppio, per 100 g di amido secco",
+        "T": "temperatura",
+        "p": "pressione del vapore nel chicco",
+        "a": "quota della pressione sopra acqua libera (attività dell’acqua)",
+        "V": "volume del vapore dopo l’espansione",
+        "V0": "volume del chicco",
+        "VW": "volume di tutta l’acqua come vapore",
+        "gamma": "rapporto delle capacità termiche del vapore, 1,3",
+        "R": "costante dei gas, 8,314",
+        "M": "massa molare dell’acqua, 0,018",
+        "v0": "volume del chicco per massa di amido secco, 0,000752",
+        "pc": "pressione al punto critico dell’acqua, 22 064 000",
+        "Tc": "temperatura al punto critico, 647,096",
+        "ai": "sei numeri adattati e i loro esponenti",
+        "Tk": "temperatura del chicco",
+        "TL": "temperatura dell’aria",
+        "T0": "temperatura all’inizio, 25",
+        "t": "tempo al caldo",
+        "tau": "costante di tempo, 44"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "popcorn_ps": "pressione del vapore sopra acqua libera",
+        "popcorn_p0": "pressione dell’aria fuori, 101 325",
+        "popcorn_dp": "quanto regge la buccia oltre la pressione dell’aria",
+        "popcorn_m": "acqua nel chicco prima dello scoppio, per 100 g di amido secco",
+        "popcorn_T": "temperatura",
+        "popcorn_p": "pressione del vapore nel chicco",
+        "popcorn_a": "quota della pressione sopra acqua libera (attività dell’acqua)",
+        "popcorn_V": "volume del vapore dopo l’espansione",
+        "popcorn_V0": "volume del chicco",
+        "popcorn_VW": "volume di tutta l’acqua come vapore",
+        "popcorn_gamma": "rapporto delle capacità termiche del vapore, 1,3",
+        "popcorn_R": "costante dei gas, 8,314",
+        "popcorn_M": "massa molare dell’acqua, 0,018",
+        "popcorn_v0": "volume del chicco per massa di amido secco, 0,000752"
+      },
+      "cases": {
+        "popcorn": {
+          "free": {
+            "title": "Vapore a 180 °C: 10 bar",
+            "setting": "Aria a 180 °C, dopo cinque minuti.",
+            "reads": "Wu e Schwartzberg, 1992: la pressione di vapore dell’acqua a 180 °C è 1,0021 MPa.",
+            "why": "Verifica la pressione sopra acqua libera. Dopo cinque minuti al chicco mancano ancora 0,17 °C; perciò qui c’è 9,99 invece di 10,02 bar."
+          },
+          "bound": {
+            "title": "Acqua legata: 3,6 bar invece di 10",
+            "setting": "3,4 % d’acqua, aria a 180 °C, dopo cinque minuti.",
+            "reads": "Wu e Schwartzberg, tabella VI: con 2,83 g d’acqua per 100 g di amido secco l’attività dell’acqua è 0,36 e la pressione 0,3608 MPa.",
+            "why": "Verifica che poca acqua prema meno. Il valore è uno dei cinque a cui è adattata la formula; si verifica l’adattamento, non la misura."
+          },
+          "middle": {
+            "title": "Un chicco abbastanza umido: 184 °C",
+            "setting": "12,9 % d’acqua, cioè 14,8 g per 100 g a secco.",
+            "reads": "Wu e Schwartzberg, tabella I: in aria a 200 °C questi chicchi sono scoppiati a 184,3 ± 7,9 °C.",
+            "why": "Verifica la temperatura dello scoppio con una misura. Il modello dà 183,8 °C. Ma la resistenza della buccia è la media di cinque misure simili, e questa è una di esse."
+          },
+          "dry": {
+            "title": "Un chicco più secco: 189 °C",
+            "setting": "10,2 % d’acqua, cioè 11,4 g per 100 g a secco.",
+            "reads": "Wu e Schwartzberg, tabella I: i più secchi dei chicchi misurati sono scoppiati a 188,8 ± 4,5 °C.",
+            "why": "Verifica che un chicco più secco debba scaldarsi di più con la stessa buccia. Il modello dà 188,0 °C."
+          },
+          "steam": {
+            "title": "Solo vapore: 5,7 volte più grande",
+            "setting": "Una buccia per 8,8 bar; si verifica la barra del trucco.",
+            "reads": "Quinn, Hong e Both, equazione 3: il volume cresce come il rapporto delle pressioni elevato a 1/γ, con γ = 1,3 per il vapore acqueo.",
+            "why": "Verifica fin dove arriva al massimo il vapore già presente. 9,685 elevato a 1/1,3 è 5,74; i fiocchi misurati sono da 10 a 25 volte più grandi del chicco."
+          },
+          "water": {
+            "title": "Tutta l’acqua come vapore: 287 chicchi pieni",
+            "setting": "13,5 % d’acqua; si verifica la barra più bassa del trucco.",
+            "reads": "La legge dei gas p · V = (m/M) · R · T da Wikipedia, «Ideal gas law»; acqua e volume del chicco dalla tabella VI di Wu e Schwartzberg.",
+            "why": "Verifica che l’acqua possa dare vapore più che a sufficienza. La pagina calcola con medie arrotondate e arriva a 286.",
+            "step": "Per 1 g di amido secco ci sono 0,156 g d’acqua, di cui ne restano 0,127 g prima dello scoppio. Un grammo di vapore occupa 1,70 L a 100 °C, il chicco 0,752 mL per grammo secco. Ne risultano circa 287."
+          }
+        }
+      }
+    }
+  }
+}

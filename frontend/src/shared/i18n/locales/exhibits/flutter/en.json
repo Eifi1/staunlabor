@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "flutter": {
+      "at": {
+        "deck": "You see the deck of the old Tacoma Narrows Bridge in section, 11.9 m wide, on its hangers. A steady wind blows from the left. The deck has been given a small nudge and twists to and fro about its middle.",
+        "wind": "In a light wind it calms down. Above a certain strength each swing is a little larger than the last, though the wind blows neither in gusts nor in any beat.",
+        "real": "On 7 November 1940 the bridge in the US state of Washington twisted to and fro for about an hour in a wind of 68 km/h, then its middle broke away. It was only four months old. No people died, only a dog that had been left in a car on the bridge."
+      },
+      "view_scene": "The bridge deck in section between two hangers, tilted to one side, the wind from the left as arrows and swirls on the deck",
+      "view_trace": "The deck's tilt over the last four minutes, with the page's limits at 40° to either side",
+      "view_trick": "What the air feeds into the twist over the wind: below zero at first, then rising; the old bridge's curve crosses the damping at 30 km/h, that of a deck four times as stiff at 60 km/h",
+      "scene": {
+        "wind": "Wind {{kmh}} km/h",
+        "twist": "Swing {{deg}}°"
+      },
+      "trace": {
+        "axis_time": "minutes",
+        "caption": "The deck's tilt. Dashed: at 40° the page stops the growth."
+      },
+      "trick": {
+        "axis_share": "percent of the critical damping",
+        "axis_wind": "wind (km/h)",
+        "kmh": "{{n}} km/h",
+        "old": "air feeds in: old bridge",
+        "stiff": "air feeds in: four times as stiff",
+        "own": "the deck takes out: its damping",
+        "caption": "Above the dotted line the air feeds in more than the deck takes out, and the twist grows. Dashed: beyond the measurement, carried on with the last value."
+      },
+      "play": {
+        "title": "Wind on the bridge deck",
+        "hint": "It starts with that morning's wind. Turn it down until the deck calms. Where is the limit? And what does a stiffer deck change?",
+        "caption": "Deck and tilt are to scale; time runs five times as fast. The swirls are a sketch, and nothing is worked out from them. At 40° the page stops the growth, and it never lets the swing sink below half a degree.",
+        "ahead": "+1 minute",
+        "to_critical": "Wind at the limit",
+        "to_start": "7 November 1940",
+        "wind": "Wind",
+        "wind_hint": "Steady, across the bridge. Marks: the old bridge's limit and the wind of 7 November 1940.",
+        "stiffness": "Stiffness against twisting",
+        "stiffness_hint": "Compared with the old bridge. A deck four times as stiff swings twice as fast.",
+        "damping": "Damping of its own",
+        "damping_hint": "In percent of the damping at which the deck would no longer swing to and fro at all. For the old bridge 0.5 % is thought likely; it was not measured.",
+        "critical_tile": "Limit: from here on the twist grows",
+        "fed_tile": "Damping the air takes away (below zero: adds)",
+        "net_tile": "Damping that is left",
+        "reach_tile": "From 2° to 40° in",
+        "reach_none": "does not grow",
+        "beat_tile": "Beat of the twist",
+        "shed_tile": "Beat of the vortices behind the deck at rest",
+        "in_time_tile": "Wind in which both beats would be the same",
+        "status": {
+          "seconds": "{{n}} s",
+          "minutes": "{{n}} minutes",
+          "steady": "Right at the limit: the air feeds in as much as the deck takes out. The swing stays as it is.",
+          "grows": "The air feeds in more than the deck takes out: the swing doubles in {{time}}.",
+          "full": "40° is reached, about as far as the real bridge twisted. Here the page stops the growth; the equation knows no end.",
+          "dies": "The deck takes out more than the air feeds in: the swing halves in {{time}}.",
+          "brakes": "The air feeds in nothing, it even helps to brake: the swing halves in {{time}}.",
+          "calm": "The twist has died away, but for the half degree the page leaves.",
+          "beyond": "So strong a wind lies beyond the measurement; the page uses the last measured value."
+        }
+      },
+      "sweet": {
+        "trick": "So why did it fall? Because the wind no longer braked the twist but drove it. Every deck takes something out of its swings by friction, and a light wind helps it. Above the limit this turns round: now the air pushes with the motion, and since the twist itself decides when it pushes, the moment is always right. Each swing grows larger and gets more the next time. This is called flutter.",
+        "swirls": "How does the air do that? In a picture by the researcher A. Larsen, a swirl forms at the front edge each time the deck passes the level: above when the edge rises, below when it sinks. A swirl sucks. So it pulls the edge the way it is going anyway, and then drifts across the deck. If it gets across in less than one swing, it gives the twist more than it takes.",
+        "myth": "It is often said that the wind pushed the bridge in its own beat, in resonance. But the vortices that break away behind a deck at rest would have come about 0.85 times a second that morning, around four times as often as the twist. They would have kept time at 16 km/h, and by the measured curve the air in that wind even brakes the twist a little.",
+        "cure": "What helps? A stiffer deck swings faster, and the limit rises with it: four times as stiff, 60 instead of 30 km/h. For that morning's wind it would take a good five times in this model. Twice the damping brings only 37 km/h. The successor of 1950 got an open truss 10 m deep instead of the closed girders 2.4 m deep, and strips of grating in the roadway that let air through. Some newer bridges have a slot in the middle for this.",
+        "open": "Why did the twisting begin so suddenly? Until about 10 o'clock the bridge only swung up and down, and the wind hardly changed after that. The report on the collapse names a collar on the main cable that slipped. This model has nothing to say about it."
+      },
+      "model": {
+        "intro": "The page follows K. Yusuf Billah and Robert Scanlan, who showed in 1991 what many textbooks get wrong about this collapse. The deck can only twist about its middle. No force depends on the clock: the air acts like a second damping, and that one can change its sign.",
+        "growth": "This is how large the swing is after the time t. If the deck takes out more than the air feeds in, the exponent is negative and the twist dies away. If ζ_L is larger than ζ, it grows, without any beat from outside.",
+        "growth_numbers": "The old bridge twisted there and back in 5 s. At 68 km/h the air in this model feeds in 2.0 %, around four times what the assumed damping of 0.5 % takes out; this uses the curve's last measured value. Each swing is 10 % larger than the last, the swing doubles in 37 s and goes from 2° to 40° in 2.6 minutes. The edges then rise and sink by 3.8 m.",
+        "air": "What the air feeds in depends on how many deck widths the wind covers in one swing; that is v. The curve A₂* was measured in a wind tunnel on a section of the old deck. Below zero the air brakes, above it drives.",
+        "curve": "Up to v = 2.1 the air brakes, then the curve climbs steeply. It ends at v = 5.75, for the old bridge at 49 km/h. For stronger wind the page keeps the last value. That is an assumption; an older measurement goes on rising.",
+        "critical": "At the limit the air feeds in exactly as much as the damping takes out. The v_c for this is fixed by the damping. A stiffer deck, a larger κ, swings faster, and the wind must be stronger to get as far in one swing.",
+        "critical_numbers": "For the old bridge that gives 30 km/h. A model of the whole bridge began to flutter in the wind tunnel at what would be 26 km/h, and Larsen's picture gives 31 to 34 km/h.",
+        "vortex_intro": "And the vortices that often get the blame? Behind a deck at rest they break away by turns above and below, this often:",
+        "vortex": "Their beat grows with the wind and depends on the deck's depth, not on its twist. For this bridge S = 0.11 and D = 2.4 m.",
+        "vortex_numbers": "At 68 km/h that would be 0.85 a second, at 16 km/h just 0.2, as often as the twist. Such vortices did move the bridge, but in lighter winds and only up and down, and those waves stopped growing by themselves. They gave it the nickname “Galloping Gertie”.",
+        "street": "How vortices break away behind an obstacle is shown by",
+        "footbridge": "On a footbridge, too, damping turned into drive, there by people instead of wind:"
+      },
+      "computed": {
+        "motion": "On the left the deck's inertia, damping and restoring moment, on the right the moment of the air, all per metre of bridge. On the right stands only how fast the deck turns: at rest, the air does not start it. So the right side can be counted with the damping, and the solution is the formula for the swing, without steps in between.",
+        "source": "Inertia, width, beat, air density and curve are from the paper by Billah and Scanlan. Five points of the curve stand there in a table; the five below v = 3.2 are read off a drawing, to about 0.005. In between the page draws straight lines. A second coefficient, which only shifts the beat a little, is left out.",
+        "kept": "The stiffness slider keeps the deck's inertia, its share of damping and its shape. A really stiffer deck would have another shape and so another curve.",
+        "limits": "In the equation the twist grows without end. The page stops at 40° because the real bridge twisted about that far. On the model of the whole bridge the twist grew only to a fixed size between about 26 and 56 km/h, depending on the wind. This computation does not show that. The page always leaves half a degree, so that a stronger wind later finds something to work on.",
+        "left_out": "Left out are the deck's up and down, cables, hangers and towers, the gusts, and what broke in the end. The sliders say nothing about a bridge of today."
+      },
+      "symbols": {
+        "size": "swing to either side",
+        "size0": "swing at the start",
+        "zeta": "damping of the deck, as a share of the critical",
+        "zetaL": "what the air feeds in, as a share of the critical damping",
+        "omega": "angular frequency of the twist, 2π·n",
+        "t": "time",
+        "rho": "density of the air",
+        "B": "width of the deck",
+        "I": "moment of inertia of the deck per metre of bridge",
+        "A2": "measured coefficient of the air for the damping",
+        "v": "deck widths the wind covers in one swing",
+        "U": "wind speed",
+        "n": "frequency of the twist",
+        "Uc": "wind at the limit",
+        "vc": "value of v at the limit",
+        "kappa": "torsional stiffness of the deck per metre of bridge",
+        "fs": "frequency of the vortices behind the deck at rest",
+        "S": "Strouhal number of the deck",
+        "D": "depth of the deck",
+        "alpha": "tilt of the deck"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flutter": {
+          "critical": {
+            "title": "The old bridge flutters from 29.9 km/h",
+            "setting": "Damping 0.5 %, the old bridge's stiffness.",
+            "reads": "For 0.5 % the paper's table has a critical wind of 18.6 miles an hour.",
+            "why": "Tests the way from the damping over the measured curve to the limit. The table is rounded to three digits, hence the 0.4 % allowed."
+          },
+          "damped": {
+            "title": "Four times the damping: 49.2 km/h",
+            "setting": "Damping 2 %, the old bridge's stiffness.",
+            "reads": "The paper's table has 30.6 miles an hour for it.",
+            "why": "Tests the upper end of the measured curve. Again 0.4 % is allowed for the rounding."
+          },
+          "tunnel": {
+            "title": "In the wind tunnel the model fluttered from 25.6 km/h",
+            "setting": "Damping 0.5 %, as is thought likely for the old bridge.",
+            "reads": "A model of the whole bridge at 1:50 began to flutter at 3.3 feet a second. For the bridge that is 15.91 miles an hour.",
+            "why": "Holds the page to an independent measurement. It lies 17 % above; 20 % is allowed, since the damping is only an estimate and the other model was of the whole bridge."
+          },
+          "vortices": {
+            "title": "The vortices would come about once a second",
+            "setting": "Wind of 68 km/h, the deck at rest.",
+            "reads": "In a wind of 42 miles an hour the beat of the vortices is about 1 Hz, far from the bridge's 0.2 Hz.",
+            "why": "Tests that the vortices do not keep the twist's time. The source rounds, the page gets 0.85 Hz; 20 % is allowed."
+          },
+          "grown": {
+            "title": "After 100 seconds the deck stands at 13.26°",
+            "setting": "Wind of 68 km/h, the old bridge, a swing of 2° at the start.",
+            "reads": "The paper's equation of motion, worked out in small steps.",
+            "why": "Tests the formula with which the page moves time on against a computation by another hand.",
+            "step": "The equation is run with the paper's numbers and A₂* = 0.290 in 20,000 steps of 5 ms. After 100 s, twenty swings, 2° has become 6.6 times as large: 13.26°."
+          },
+          "stiffer": {
+            "title": "Four times as stiff: 60.0 km/h",
+            "setting": "Damping 0.5 %, four times the stiffness.",
+            "reads": "The frequency of a twisting swing grows with the root of the stiffness; the condition for flutter depends on the ratio of wind and frequency.",
+            "why": "Tests how the limit rises with the stiffness.",
+            "step": "Four times the stiffness gives twice the frequency, 0.4 Hz. The condition A₂* = 2Iζ/(ρB⁴) = 0.0723 leads, between two rows of the table, to v = 3.503. So U = 3.503 · 0.4 · 11.89 m = 16.66 m/s, which is 60.0 km/h."
+          }
+        }
+      },
+      "symbols": {
+        "flutter_Um": "wind in the wind tunnel",
+        "flutter_Uc": "wind at the limit",
+        "flutter_v": "deck widths the wind covers in one swing",
+        "flutter_n": "frequency of the twist",
+        "flutter_B": "width of the deck",
+        "flutter_A2": "measured coefficient of the air for the damping",
+        "flutter_I": "moment of inertia of the deck per metre of bridge",
+        "flutter_zeta": "damping of the deck, as a share of the critical",
+        "flutter_rho": "density of the air",
+        "flutter_fs": "frequency of the vortices behind the deck at rest",
+        "flutter_S": "Strouhal number of the deck",
+        "flutter_U": "wind speed",
+        "flutter_D": "depth of the deck",
+        "flutter_alpha": "tilt of the deck",
+        "flutter_omega": "angular frequency of the twist, 2π·n",
+        "flutter_kappa": "torsional stiffness of the deck per metre of bridge"
+      }
+    }
+  }
+}

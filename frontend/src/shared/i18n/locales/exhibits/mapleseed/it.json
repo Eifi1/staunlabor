@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "mapleseed": {
+      "at": {
+        "seed": "Un seme d’acero ha una noce pesante e una sola ala sottile. Lasciato andare, dapprima semplicemente cade. Dopo un istante comincia a girare, senza alcun motore, e da lì scende più o meno a passo d’uomo.",
+        "you": "Qui due semi uguali cadono dall’albero fianco a fianco. Uno gira. L’altro è solo immaginato: resta piatto e non gira. Lei sceglie il peso, l’ala, l’albero e il vento."
+      },
+      "view_scene": "Due semi cadono da un albero, uno gira, l’altro resta piatto; i loro percorsi fino a terra",
+      "view_wing": "Il seme dall’alto: il cerchio della punta e l’ala, spinta all’interno, frenata all’esterno",
+      "view_start": "La velocità di discesa dei due semi nei primi istanti dopo il rilascio",
+      "view_trick": "L’effetto rotante dell’aria lungo l’ala: all’interno spinge, all’esterno trattiene, le due aree sono uguali",
+      "scene": {
+        "time": "{{t}} s, mostrato ×{{pace}}",
+        "spinning": "in rotazione",
+        "flat": "piatto"
+      },
+      "wing": {
+        "drives": "all’interno l’aria spinge l’ala",
+        "holds": "all’esterno la trattiene",
+        "caption": "Vista dall’alto. Il cerchio è il percorso della punta dell’ala. Il suo centro è il baricentro, vicino alla noce."
+      },
+      "chart": {
+        "speed": "velocità di discesa, m/s",
+        "foot": "tempo dal rilascio, s",
+        "caption": "L’inizio della caduta. Dapprima i due cadono quasi allo stesso modo. Poi la rotazione fa presa e uno dei semi rallenta di nuovo."
+      },
+      "trick": {
+        "drives": "spinge",
+        "holds": "trattiene",
+        "up": "effetto rotante dell’aria",
+        "foot": "punto sull’ala, dall’asse (0) alla punta (100 %)",
+        "caption": "Le due aree sono uguali. Per questo la rotazione non accelera né rallenta."
+      },
+      "play": {
+        "title": "Lasci cadere due semi",
+        "hint": "Quale seme arriva più lontano? Poi renda l’albero molto basso: l’altezza basta ancora per mettersi a girare?",
+        "caption": "I semi sono disegnati molto più grandi del vero, e altezza e distanza hanno ciascuna la propria scala. La rotazione è disegnata uniforme e dieci volte più lenta.",
+        "natural": "Acero riccio",
+        "printed": "Copia stampata in 3D",
+        "time": "Tempo dal rilascio",
+        "time_hint": "Ferma la caduta e la sposta a mano.",
+        "mass": "Peso del seme",
+        "mass_hint": "Nel modello un seme più pesante scende nettamente più in fretta. I semi veri compensano una parte.",
+        "area": "Superficie del seme",
+        "area_hint": "Noce e ala insieme, viste dall’alto.",
+        "length": "Lunghezza del seme",
+        "length_hint": "A parità di superficie, in questo modello la lunghezza cambia solo la velocità di rotazione, non quella di discesa.",
+        "height": "Altezza dal suolo",
+        "wind": "Vento",
+        "wind_hint": "Uguale a ogni altezza.",
+        "sink": "Velocità di discesa, in rotazione",
+        "flat": "Velocità di discesa, piatto",
+        "turns": "Giri al secondo",
+        "tip": "Velocità della punta",
+        "settled": "Percorso fino alla rotazione regolare",
+        "settled_note": "prima, fino a {{v}} m/s",
+        "air": "Tempo in aria",
+        "drift": "Distanza col vento",
+        "flat_note": "piatto: {{v}} {{unit}}",
+        "circle": "Parte del cerchio coperta dal seme",
+        "status": {
+          "starting": "Dopo {{t}} s: {{v}} m/s e {{n}} giri al secondo. Il seme non si è ancora stabilizzato.",
+          "steady": "Il seme che gira scende a {{v}} m/s: a {{n}} giri al secondo l’aria regge il suo peso.",
+          "flat_down": "Il seme piatto ha toccato terra {{u}} s dopo la partenza. Quello che gira è ancora a {{h}} m di altezza.",
+          "first_down": "Il seme che gira è già a terra, quello piatto non ancora: da così in basso la rotazione è arrivata troppo tardi.",
+          "landed": "Il seme che gira è rimasto in aria {{t}} s ed è arrivato a {{m}} m, quello piatto {{u}} s e {{w}} m.",
+          "too_low": "Troppa poca altezza: il seme non è arrivato a una rotazione regolare. È rimasto in aria {{t}} s, quello piatto {{u}} s."
+        }
+      },
+      "sweet": {
+        "why": "Il seme gira perché il suo peso sta a un’estremità. Gira attorno al suo baricentro, che è vicino alla noce. Così quasi tutta l’ala sporge da un lato. Durante la caduta l’aria arriva dal basso. Non spinge l’ala solo verso l’alto, ma anche un po’ in avanti, e questo la trascina in tondo.",
+        "balance": "Eppure non gira sempre più in fretta. In questo modello l’aria spinge solo il 72 % interno dell’ala. Più in fuori l’ala è così veloce che l’aria la trattiene. Presto i due effetti si annullano e la rotazione resta uguale.",
+        "brake": "E la rotazione frena la caduta. La punta dell’ala incontra l’aria 2,7 volte più in fretta di quanto il seme scenda, e a pari angolo la spinta crescerebbe con il quadrato. In questo modello perciò la metà esterna regge il 78 % del peso. Una foglia piatta e ferma dovrebbe essere 2,3 volte più grande per frenare altrettanto.",
+        "tree": "Questo aiuta l’albero. In questo modello, da 18 m di altezza il seme che gira impiega 17 secondi, quello piatto 11. Con un vento di 3 m/s atterra a 44 m invece che a 29."
+      },
+      "model": {
+        "intro": "Quando il seme scende in modo regolare, l’aria lo regge: la sua forza verso l’alto è pari al peso. Quanto bene frena è riassunto in un solo numero, il fattore di discesa.",
+        "steady": "La velocità di discesa dipende dal peso per superficie. Il doppio del peso qui significa 1,41 volte più veloce. La formula è di Lentink e altri (2009). Per l’acero riccio si è trovato un fattore di discesa di circa 3.",
+        "wing": "Da dove viene il 3? Il modello taglia l’ala in strisce sottili. Ognuna incontra l’aria dal basso, perché il seme scende, e di fronte, perché gira.",
+        "speed": "Più la striscia è esterna, più veloce la investe l’aria.",
+        "forces": "La portanza agisce di traverso all’aria che arriva, la resistenza nella sua direzione. La portanza solleva la striscia e la tira in avanti; anche la resistenza la solleva, ma la trattiene.",
+        "zero": "Se la rotazione resta uguale, spinta e freno si annullano su tutta l’ala. Il punto in cui l’una diventa l’altro sta allora al 72 % del tragitto verso la punta.",
+        "fitted": "I numeri di portanza e resistenza, 0,88 e 0,49, non sono misurati. Sono scelti in modo che tornino due valori misurati: il fattore di discesa 3 e una punta circa 2,5 volte più veloce della caduta. Questo numero è arrotondato e vale per semi naturali e stampati insieme; l’acero riccio da solo dava 2,9. Il seme deve la sua grande portanza a un piccolo vortice che resta fermo sopra il bordo anteriore dell’ala. Lentink e altri lo hanno misurato su modelli ingranditi e confermato su semi veri.",
+        "real": "Alla misura, l’acero riccio scendeva a 1,10 ± 0,24 m/s e girava circa 13 volte al secondo. Il modello dà 1,07 m/s e 10,5 giri. Gira più lentamente soprattutto perché per la punta prende 2,5 invece di 2,9. In un punto i semi veri fanno meglio: caricati di cera, giravano più in fretta e più piatti. La regola trovata, una media su quattro specie di acero, dà per il doppio del peso solo 1,09 volte la velocità. A seconda della specie giravano ancora fino a 1,3–2,25 volte il loro peso.",
+        "drift": "Il vento porta con sé il seme finché è in aria. In media si è misurato l’87 % della velocità del vento, con un’ampia dispersione di ± 39 punti percentuali. Per il seme piatto la pagina assume lo stesso numero.",
+        "to_windturbine": "Anche una turbina eolica è fatta girare da ali investite di sbieco. Quanto può togliere al vento lo mostra:",
+        "to_parachute": "Lo stesso equilibrio tra aria e peso, con un paracadute:"
+      },
+      "computed": {
+        "steps": "La discesa regolare ha formule chiuse: le somme su tutte le strisce si calcolano esattamente. Solo l’inizio richiede piccoli passi di tempo, con la regola di Runge e Kutta. Velocità di discesa e rotazione cambiano insieme.",
+        "system": "Ciò che resta del peso accelera il seme; ciò che resta della spinta ne accelera la rotazione. Il momento d’inerzia segue dalla posizione del baricentro, al 28,5 % della lunghezza dall’estremità pesante: la pagina immagina la noce come un punto in fondo a un’ala uniforme.",
+        "start": "Così nel modello il seme cade dapprima fino a 1,69 m/s. Dopo 0,7 s e 0,86 m, velocità e rotazione si scostano al massimo del 5 % dai loro valori regolari. Si è osservata una transizione di circa 1 m. Nei primi istanti, quando l’aria investe l’ala di piatto, il modello è approssimativo.",
+        "flat": "Il seme piatto è una lastra di traverso all’aria. Il suo coefficiente di resistenza è 1,28, secondo una tabella della NASA. Un seme vero che non girasse non resterebbe così: è pesante a un’estremità e si rovescerebbe.",
+        "left_out": "Sono tralasciati il cono piatto che l’ala descrive girando, il modo in cui la sua inclinazione si regola da sé, la corrente discendente del seme come flusso a sé, e le raffiche e i vortici del vento."
+      },
+      "symbols": {
+        "v": "velocità di discesa",
+        "m": "massa del seme",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "rho": "densità dell’aria, 1,22 kg/m³",
+        "S": "superficie del seme",
+        "f": "fattore di discesa, circa 3",
+        "Omega": "velocità di rotazione in radianti",
+        "R": "distanza della punta dall’asse",
+        "Cw": "trascinamento del vento, 0,87",
+        "w": "velocità del vento",
+        "d": "distanza col vento",
+        "r": "distanza della striscia dall’asse",
+        "u": "velocità con cui l’aria investe la striscia",
+        "I": "momento d’inerzia del seme",
+        "T": "forza dell’aria verso l’alto",
+        "Q": "momento torcente dell’aria",
+        "t": "tempo",
+        "tf": "tempo in aria",
+        "c": "larghezza dell’ala del modello",
+        "CL": "coefficiente di portanza, 0,88",
+        "CD": "coefficiente di resistenza, 0,49",
+        "r0": "punto fino al quale l’aria spinge"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "mapleseed_v": "velocità di discesa",
+        "mapleseed_m": "massa del seme",
+        "mapleseed_g": "accelerazione di gravità, 9,81 m/s²",
+        "mapleseed_rho": "densità dell’aria, 1,22 kg/m³",
+        "mapleseed_S": "superficie del seme",
+        "mapleseed_f": "fattore di discesa, circa 3",
+        "mapleseed_Omega": "velocità di rotazione in radianti",
+        "mapleseed_R": "distanza della punta dall’asse",
+        "mapleseed_Cw": "trascinamento del vento, 0,87",
+        "mapleseed_w": "velocità del vento",
+        "mapleseed_d": "distanza col vento",
+        "mapleseed_h": "altezza dal suolo",
+        "mapleseed_z": "distanza di caduta fino alla discesa regolare",
+        "mapleseed_n": "giri al secondo",
+        "mapleseed_s": "punto sull’ala: 0 all’asse, 1 alla punta",
+        "mapleseed_s0": "punto fino al quale l’aria spinge",
+        "mapleseed_Cp": "coefficiente di resistenza della lastra, 1,28",
+        "mapleseed_q": "peso per superficie"
+      },
+      "cases": {
+        "mapleseed": {
+          "sink": {
+            "title": "Acero riccio: 1,07 m/s",
+            "setting": "102,4 mg, 4,81 cm², cioè 2,09 N/m².",
+            "reads": "La velocità di discesa secondo la formula di Lentink, con il fattore di discesa 3.",
+            "why": "Verifica la discesa regolare. Si sono misurati 1,10 ± 0,24 m/s."
+          },
+          "printed": {
+            "title": "Il seme stampato: 14,9 giri al secondo",
+            "setting": "183,6 mg, 5,66 cm², lungo 5 cm.",
+            "reads": "I giri dalla velocità della punta; confrontati con la misura, 93,7 ± 14,4 rad/s.",
+            "why": "Verifica la rotazione su un altro seme, più pesante. È ammessa la dispersione della misura, il 15 %."
+          },
+          "drift": {
+            "title": "Dall’albero: a 44 m",
+            "setting": "Acero riccio da 18 m di altezza, vento di 3 m/s.",
+            "reads": "La distanza come durata della caduta per l’87 % del vento.",
+            "why": "Verifica tempo e distanza. La formula fa scendere il seme regolarmente fin dall’inizio, il modello lo fa partire da fermo. Perciò è ammesso l’1 %."
+          },
+          "start": {
+            "title": "Fino alla rotazione regolare: circa 1 m",
+            "setting": "Acero riccio da 18 m di altezza, lasciato da fermo.",
+            "reads": "Il percorso dopo il quale velocità e rotazione sono regolari entro il 5 %; confrontato con l’osservazione.",
+            "why": "Verifica l’inizio della caduta. «Circa 1 m» è un’indicazione approssimativa, e il 5 % è una nostra scelta. Perciò è ammesso il 25 %."
+          },
+          "balance": {
+            "title": "Spinta fino al 72 % dell’ala",
+            "setting": "Acero riccio, la punta 2,5 volte più veloce della caduta.",
+            "reads": "Il punto in cui la spinta diventa freno, sommato su 20 000 strisce.",
+            "why": "Verifica che la rotazione si mantenga davvero: spinta e freno devono annullarsi.",
+            "step": "Ogni striscia fa girare con s · u · (C_L − C_D · 2,5 s), dove u è la velocità dell’aria in quel punto. La somma su tutte le strisce deve essere zero. Questo fissa il rapporto tra C_L e C_D e quindi il punto s₀ in cui la parentesi è zero."
+          },
+          "flat": {
+            "title": "Piatto e senza girare: 1,64 m/s",
+            "setting": "Acero riccio, 102,4 mg, 4,8 cm².",
+            "reads": "La velocità di discesa di una lastra di traverso all’aria, pesante e grande come il seme.",
+            "why": "Verifica il confronto con cui la pagina misura quanto vale la rotazione.",
+            "step": "Nella discesa regolare la forza dell’aria sulla lastra, ½ · ρ · v² · S · 1,28, è pari al peso m · g. Risolta per v, dà la formula."
+          }
+        }
+      }
+    }
+  }
+}

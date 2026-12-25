@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "fogmirror": {
+      "at": {
+        "glasses": "Unas gafas entran del frío a una habitación a 21 °C. Hace un momento estaban claras y ahora no se ve nada. A los pocos minutos vuelven a estar claras por sí solas.",
+        "air": "El agua sale del aire de la habitación. Allí es invisible y no moja nada. Solo junto al cristal frío deja de caber en el aire.",
+        "computed": "El cristal y el aire están calculados. Lo denso que se dibuja el vaho es solo una ilustración."
+      },
+      "view_scene": "A la izquierda, el cristal con su vaho; a la derecha, cuánta agua puede contener el aire a cada temperatura, con la habitación, el cristal y el aire exterior",
+      "view_course": "La temperatura del cristal a lo largo del tiempo, con el punto de rocío",
+      "view_life": "Cuánto tiempo siguen empañadas unas gafas según la humedad de la habitación",
+      "scene": {
+        "film": "{{n}} g de agua por m²",
+        "room": "interior",
+        "outside": "exterior",
+        "glass": "cristal",
+        "axis": "temperatura",
+        "wet": "demasiada agua"
+      },
+      "course": {
+        "axis": "minutos",
+        "dew": "punto de rocío",
+        "caption": "Así se calienta el cristal. En grueso y en color: mientras tiene agua encima. A trazos: el punto de rocío de la habitación."
+      },
+      "life": {
+        "axis": "humedad en la habitación, %",
+        "minutes": "min",
+        "caption": "Cuánto tiempo siguen empañadas unas gafas a 0 °C en una habitación a 21 °C, según el modelo. El punto: 50 % de humedad."
+      },
+      "play": {
+        "title": "El cristal entra en la habitación",
+        "hint": "Inicie el recorrido y fíjese en el punto de rocío. Luego ventile la habitación y vuelva a probar.",
+        "preset": {
+          "cold": "Gafas que vienen del frío",
+          "shower": "Espejo tras la ducha",
+          "air": "Ventilar"
+        },
+        "humidity": "Humedad en la habitación",
+        "humidity_hint": "Parte del máximo de agua que puede contener el aire de la habitación.",
+        "surface": "Cristal al principio",
+        "surface_hint": "Lo frías que están las gafas o el espejo cuando empieza el recorrido.",
+        "room": "Aire de la habitación",
+        "minutes": "Tiempo desde el principio",
+        "minutes_hint": "Cada recorrido se comprime en 20 segundos.",
+        "outside": "Aire exterior",
+        "outside_pct": "Humedad exterior",
+        "outside_hint": "Solo cuenta para ventilar.",
+        "caption": "A la derecha, el aire que está bajo la curva lleva su agua; por encima hay demasiada. Desde la habitación, la línea va hacia la izquierda hasta el anillo de la curva: es el punto de rocío. Si el cristal está aún más frío, el trazo grueso muestra lo que el aire no puede contener allí. A trazos: el aire exterior llevado a la temperatura de la habitación.",
+        "dew_tile": "Punto de rocío en la habitación",
+        "at_glass_tile": "El mismo aire, tan frío como el cristal",
+        "film_tile": "Agua en el cristal",
+        "peak_tile": "Máximo de agua",
+        "clear_tile": "Claro de nuevo tras",
+        "never_wet": "no se empaña",
+        "not_yet": "no antes del final del recorrido",
+        "water_tile": "Agua en el aire de la habitación",
+        "outside_tile": "Agua en el aire exterior",
+        "aired_tile": "Humedad después de ventilar",
+        "over": "más de lo que puede contener",
+        "status": {
+          "fogging": "{{t}} °C: el cristal está más frío que el punto de rocío, {{dew}} °C. Se empaña, hasta ahora con {{film}} g de agua por metro cuadrado.",
+          "drying": "{{t}} °C: el cristal ha alcanzado el punto de rocío, {{dew}} °C, y se seca. Aún quedan {{film}} g de agua por metro cuadrado.",
+          "dry": "{{t}} °C: el cristal vuelve a estar claro; el vaho desapareció a los {{clear}} minutos.",
+          "clear": "{{t}} °C: el cristal sigue claro. El punto de rocío es {{dew}} °C, y el cristal nunca está más frío."
+        },
+        "airing": {
+          "dries": "Ventilar seca: el aire exterior, llevado a {{room}} °C, tiene una humedad del {{aired}} %.",
+          "same": "Ventilar no cambia nada: el aire exterior, llevado a {{room}} °C, tiene también una humedad del {{aired}} %.",
+          "wets": "Ventilar humedece la habitación: el aire exterior, llevado a {{room}} °C, tiene una humedad del {{aired}} %.",
+          "drips": "Ventilar moja la habitación: el aire exterior trae más agua de la que puede contener el aire a {{room}} °C."
+        }
+      },
+      "model": {
+        "intro": "Cuanto más caliente está el aire, más vapor de agua puede contener. Si se enfría el aire de una habitación, su agua sigue siendo la misma, pero cabe cada vez menos. En el punto de rocío ya no cabe más: 100 % de humedad. Sobre todo lo que está aún más frío se deposita agua.",
+        "holds": "Esta es la máxima cantidad de agua que contiene un kilogramo de aire seco. Los números son los de la fórmula de Magnus, una aproximación a valores medidos.",
+        "holds_numbers": "A 0 °C son 3,8 g; a 21 °C, 15,6 g, cuatro veces más. Con un 50 % de humedad, el aire de la habitación lleva 7,7 g. Junto a un cristal a 0 °C, el mismo aire tendría una humedad del 203 %.",
+        "dew": "El punto de rocío: la temperatura a la que el aire puede contener justo el agua que ya lleva.",
+        "dew_numbers": "Para 21 °C y 50 % resultan 10,2 °C. Con un 70 % son ya 15,3 °C; con un 30 %, solo 2,8 °C. Por eso, en una habitación se empaña primero lo más frío.",
+        "settles": "Así de rápido se deposita el agua. Lo que cuenta es cuánta agua más hay en el aire de la habitación de la que podría contener el aire junto al cristal. Si hay menos, j es negativa y el vaho se seca.",
+        "warms": "Así se calienta el cristal: por el aire, por la radiación térmica de la habitación y por el agua, que cede calor al depositarse.",
+        "warms_numbers": "Con las gafas a 0 °C, el agua aporta al principio casi una quinta parte del calor. En el modelo, el punto de rocío se alcanza a los 114 segundos. Entonces hay más agua que nunca en el cristal, 1,1 g por metro cuadrado: como película lisa, una milésima de milímetro de espesor. En las dos caras de dos lentes de 5 cm de diámetro son en total 9 miligramos.",
+        "airing": "El aire exterior conserva su agua al calentarse. Por eso su humedad baja en la misma medida en que crece lo que cabe en él.",
+        "airing_numbers": "El aire de invierno a 0 °C y 80 % se queda en un 20 % en una habitación a 21 °C. Su punto de rocío está entonces por debajo de 0 °C, y las gafas que vienen de fuera siguen claras. Sin ventilar, en el modelo se empañan a partir del 25 % de humedad."
+      },
+      "computed": {
+        "system": "El ordenador avanza segundo a segundo, con el espejo en pasos de 10 segundos, con el método de Runge-Kutta. Sigue la temperatura y el agua hasta que el cristal está seco, como máximo una hora con las gafas y cuatro con el espejo.",
+        "plate": "Lo bien que el aire en reposo lleva calor a una placa vertical lo dice una fórmula que resume mediciones. A los cristales pequeños les llega mejor que a los grandes.",
+        "plate_numbers": "Para una lente son 5,3 W por metro cuadrado y grado; para un espejo, 2,7; ambos calculados para una diferencia de 10 grados y luego fijos. La radiación térmica añade 5,4. Se suponen una lente de vidrio de 5 cm de alto y 2 mm de espesor y un espejo de 60 cm de alto y 4 mm de espesor que no pierde calor por detrás.",
+        "dry": "Sin vaho, el cristal se acerca a la temperatura de la habitación, y la diferencia disminuye siempre en la misma proporción.",
+        "left_out": "No se tienen en cuenta el aliento, la cara caliente ni las corrientes de aire, que acelerarían tanto el empañado como el secado. En realidad el agua está en gotitas sobre el cristal y puede escurrir. Por debajo de 0 °C puede helarse en escarcha; aquí sigue líquida. El aire de la habitación conserva siempre la misma humedad, y se ventila del todo. Por eso los minutos son una orientación, no una medición. En un experimento con lentes reales, las de policarbonato se aclararon antes que las del plástico CR39, y estas antes que las de vidrio."
+      },
+      "sweet": {
+        "trick": "Porque están más frías que el punto de rocío del aire de la habitación. Justo en el cristal, el aire se enfría tanto que ya no puede contener su agua. Tres pasos más allá, el mismo aire está seco.",
+        "turn": "En el modelo, el vaho es más denso justo cuando el cristal alcanza el punto de rocío. Desde entonces se seca, aunque nadie lo limpie. Cuanto más húmeda es la habitación, más tarda: 54 segundos con un 30 % de humedad, algo más de 4 minutos con un 50 %, casi 10 con un 70 %.",
+        "mirror": "Al espejo del baño le pasa lo mismo. Tras la ducha, con 24 °C y 90 %, el punto de rocío está en 22,3 °C. Un espejo a 20 °C se empaña; uno a 23 °C sigue claro.",
+        "airing": "En invierno ventilar ayuda, porque el aire frío contiene poca agua. En verano, en un sótano fresco puede ser al revés: el aire a 28 °C y 60 % trae más agua de la que puede contener el aire a 15 °C. La Agencia Federal de Medio Ambiente de Alemania aconseja no ventilar los sótanos en verano de día, sino de noche o en las horas frescas de la mañana.",
+        "links": "Más sobre el tema: el aire que se enfría al subir hasta formar una nube, el sudor que no se seca en el aire húmedo y el punto frío de la pared:"
+      },
+      "symbols": {
+        "ws": "máximo de agua que contiene el aire a la temperatura T",
+        "w": "agua en el aire de la habitación",
+        "es": "presión del vapor de agua en aire saturado",
+        "p": "presión del aire, 101 325",
+        "T": "temperatura; en las fórmulas del balance, la del cristal",
+        "Td": "punto de rocío",
+        "gamma": "valor intermedio",
+        "phi": "humedad en la habitación, como fracción: 50 % es 0,5",
+        "TR": "temperatura en la habitación",
+        "j": "agua que se deposita; negativa: la que se seca",
+        "h": "transmisión de calor por el aire",
+        "hs": "transmisión de calor por radiación, 5,4",
+        "cp": "capacidad calorífica del aire, 1003,5",
+        "C": "capacidad calorífica del cristal por superficie: gafas 2100, espejo 8400",
+        "L": "calor que cede el vapor de agua al depositarse, 2 501 000",
+        "t": "tiempo",
+        "phiA": "humedad exterior, como fracción",
+        "phiN": "humedad en la habitación ventilada, como fracción",
+        "TA": "temperatura exterior",
+        "k": "conductividad térmica del aire, 0,02514",
+        "H": "altura del cristal",
+        "Ra": "número de Rayleigh: con qué fuerza mueve el aire la diferencia de temperatura",
+        "Pr": "número de Prandtl del aire, 0,7309",
+        "T0": "temperatura del cristal al principio",
+        "tau": "constante de tiempo: gafas 196, espejo 1035"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fogmirror": {
+          "warm": {
+            "title": "Punto de rocío en una habitación húmeda",
+            "setting": "22 °C y 70 % de humedad en la habitación.",
+            "reads": "Wikipedia: con 22 °C y 70 %, el punto de rocío es de unos 16 °C.",
+            "why": "Comprueba el punto de rocío, del que depende todo en esta página."
+          },
+          "cool": {
+            "title": "Punto de rocío en una habitación fresca y seca",
+            "setting": "18 °C y 40 % de humedad en la habitación.",
+            "reads": "Wikipedia: con 18 °C y 40 %, el punto de rocío ronda los 4 °C.",
+            "why": "Comprueba el punto de rocío en el extremo inferior de lo que se da en las viviendas."
+          },
+          "aired": {
+            "title": "Aire de invierno en la habitación caliente",
+            "setting": "20 °C en la habitación; fuera, 0 °C y 80 %.",
+            "reads": "Tabla de las aseguradoras alemanas en Wikipedia: 3,9 g/m³ a 0 °C y 80 %, 17,3 g/m³ a 20 °C y 100 %.",
+            "why": "Comprueba la ventilación con una tabla que no procede de la fórmula de Magnus de esta página.",
+            "step": "Al calentarse, el aire se dilata: 3,9 g/m³ pasan a ser 3,9 · 273,15/293,15 = 3,63 g/m³. Divididos entre 17,3 son un 21,0 %."
+          },
+          "warming": {
+            "title": "Un cristal que no se empaña",
+            "setting": "Gafas a 0 °C, 21 °C y 19 % en la habitación, a los 100 segundos.",
+            "reads": "Wikipedia: la fórmula de la placa vertical; el vidrio absorbe 2,1 J por centímetro cúbico y grado.",
+            "why": "Comprueba con qué rapidez se calienta el cristal seco.",
+            "step": "2 mm de vidrio con dos caras son 2100 J por metro cuadrado y grado. Divididos entre 5,30 + 5,43 = 10,72 W por metro cuadrado y grado dan 195,8 s. A los 100 s son 21 · (1 − e^(−100/195,8)) = 8,4 °C."
+          },
+          "film": {
+            "title": "El máximo de agua en las gafas",
+            "setting": "Gafas a 0 °C, 21 °C y 50 % en la habitación, justo antes de que el cristal alcance el punto de rocío.",
+            "reads": "Wikipedia: la fórmula de Magnus, la placa vertical, la capacidad calorífica del vidrio; el calor y el vapor de agua atraviesan el aire casi con la misma facilidad.",
+            "why": "Comprueba el cálculo conjunto de la temperatura y el agua.",
+            "step": "Un segundo programa avanza con otros pasos, más finos, de 0,05 s, y solo necesita los números de las fuentes. Encuentra como máximo 1,137 g/m²."
+          },
+          "gone": {
+            "title": "Cuándo vuelven a estar claras las gafas",
+            "setting": "Gafas a 0 °C, 21 °C y 50 % en la habitación, justo antes de que desaparezca la última agua.",
+            "reads": "Las mismas fuentes que para el máximo de agua en las gafas.",
+            "why": "Comprueba el secado hasta el final.",
+            "step": "El segundo programa sigue calculando hasta que no queda agua. Eso ocurre a los 253,4 s."
+          }
+        }
+      },
+      "symbols": {
+        "fogmirror_Td": "punto de rocío",
+        "fogmirror_gamma": "valor intermedio",
+        "fogmirror_phi": "humedad en la habitación, como fracción: 50 % es 0,5",
+        "fogmirror_TR": "temperatura en la habitación",
+        "fogmirror_phiN": "humedad en la habitación ventilada, como fracción",
+        "fogmirror_tau": "constante de tiempo: gafas 196, espejo 1035",
+        "fogmirror_t": "tiempo",
+        "fogmirror_T": "temperatura; en las fórmulas del balance, la del cristal",
+        "fogmirror_C": "capacidad calorífica del cristal por superficie: gafas 2100, espejo 8400",
+        "fogmirror_h": "transmisión de calor por el aire",
+        "fogmirror_hs": "transmisión de calor por radiación, 5,4",
+        "fogmirror_j": "agua que se deposita; negativa: la que se seca",
+        "fogmirror_w": "agua en el aire de la habitación",
+        "fogmirror_ws": "máximo de agua que contiene el aire a la temperatura T",
+        "fogmirror_L": "calor que cede el vapor de agua al depositarse, 2 501 000",
+        "fogmirror_cp": "capacidad calorífica del aire, 1003,5",
+        "fogmirror_rhoA": "agua por metro cúbico de aire a 0 °C y 80 %, 3,9",
+        "fogmirror_rhoS": "agua por metro cúbico de aire saturado a 20 °C, 17,3",
+        "fogmirror_mmax": "máximo de agua en el cristal",
+        "fogmirror_TRk": "temperatura en la habitación, 293,15",
+        "fogmirror_TAk": "temperatura exterior, 273,15",
+        "fogmirror_tg": "tiempo hasta que el cristal vuelve a estar claro",
+        "fogmirror_tT": "tiempo hasta que el cristal alcanza el punto de rocío"
+      }
+    }
+  }
+}

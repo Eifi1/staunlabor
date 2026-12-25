@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "fogmirror": {
+      "at": {
+        "glasses": "Des lunettes passent du froid à une pièce à 21 °C. À l’instant elles étaient claires, maintenant on ne voit plus rien. Quelques minutes plus tard, elles sont redevenues claires toutes seules.",
+        "air": "L’eau vient de l’air de la pièce. Elle y est invisible et rien n’est mouillé. C’est seulement contre le verre froid qu’elle n’a plus de place dans l’air.",
+        "computed": "Le verre et l’air sont calculés. L’épaisseur de la buée dessinée n’est qu’une illustration."
+      },
+      "view_scene": "À gauche, le verre et sa buée ; à droite, l’eau que l’air peut contenir à chaque température, avec la pièce, le verre et l’air extérieur",
+      "view_course": "La température du verre au fil du temps, avec le point de rosée",
+      "view_life": "Combien de temps des lunettes restent embuées, selon l’humidité de la pièce",
+      "scene": {
+        "film": "{{n}} g d’eau par m²",
+        "room": "pièce",
+        "outside": "dehors",
+        "glass": "verre",
+        "axis": "température",
+        "wet": "trop d’eau"
+      },
+      "course": {
+        "axis": "minutes",
+        "dew": "point de rosée",
+        "caption": "Comment le verre se réchauffe. En épais et en couleur : tant qu’il porte de l’eau. En tirets : le point de rosée de la pièce."
+      },
+      "life": {
+        "axis": "humidité dans la pièce, %",
+        "minutes": "min",
+        "caption": "Combien de temps des lunettes à 0 °C restent embuées dans une pièce à 21 °C, selon le modèle. Le point : 50 % d’humidité."
+      },
+      "play": {
+        "title": "Le verre entre dans la pièce",
+        "hint": "Lancez le déroulement et observez le point de rosée. Aérez ensuite la pièce et recommencez.",
+        "preset": {
+          "cold": "Lunettes venant du froid",
+          "shower": "Miroir après la douche",
+          "air": "Aérer la pièce"
+        },
+        "humidity": "Humidité dans la pièce",
+        "humidity_hint": "Part du maximum d’eau que l’air de la pièce peut contenir.",
+        "surface": "Verre au départ",
+        "surface_hint": "La température des lunettes ou du miroir quand le déroulement commence.",
+        "room": "Air de la pièce",
+        "minutes": "Temps depuis le départ",
+        "minutes_hint": "Chaque déroulement est ramené à 20 secondes.",
+        "outside": "Air extérieur",
+        "outside_pct": "Humidité extérieure",
+        "outside_hint": "Ne compte que pour l’aération.",
+        "caption": "À droite, sous la courbe, l’air porte son eau ; au-dessus, il y en a trop. Depuis la pièce, la ligne va vers la gauche jusqu’à l’anneau sur la courbe : c’est le point de rosée. Si le verre est encore plus froid, le trait épais montre ce que l’air ne peut pas y contenir. En tirets : l’air extérieur amené à la température de la pièce.",
+        "dew_tile": "Point de rosée dans la pièce",
+        "at_glass_tile": "Le même air, aussi froid que le verre",
+        "film_tile": "Eau sur le verre",
+        "peak_tile": "Maximum d’eau",
+        "clear_tile": "De nouveau clair après",
+        "never_wet": "pas de buée",
+        "not_yet": "pas avant la fin du déroulement",
+        "water_tile": "Eau dans l’air de la pièce",
+        "outside_tile": "Eau dans l’air extérieur",
+        "aired_tile": "Humidité après aération",
+        "over": "plus qu’il ne peut contenir",
+        "status": {
+          "fogging": "{{t}} °C : le verre est plus froid que le point de rosée, {{dew}} °C. Il s’embue, jusqu’ici avec {{film}} g d’eau par mètre carré.",
+          "drying": "{{t}} °C : le verre a atteint le point de rosée, {{dew}} °C, et il sèche. Il reste {{film}} g d’eau par mètre carré.",
+          "dry": "{{t}} °C : le verre est de nouveau clair ; la buée avait disparu après {{clear}} minutes.",
+          "clear": "{{t}} °C : le verre reste clair. Le point de rosée est à {{dew}} °C, et le verre n’est jamais plus froid."
+        },
+        "airing": {
+          "dries": "Aérer assèche : amené à {{room}} °C, l’air extérieur a une humidité de {{aired}} %.",
+          "same": "Aérer ne change rien : amené à {{room}} °C, l’air extérieur a lui aussi une humidité de {{aired}} %.",
+          "wets": "Aérer rend la pièce plus humide : amené à {{room}} °C, l’air extérieur a une humidité de {{aired}} %.",
+          "drips": "Aérer mouille la pièce : l’air extérieur apporte plus d’eau que l’air à {{room}} °C ne peut en contenir."
+        }
+      },
+      "model": {
+        "intro": "Plus l’air est chaud, plus il peut contenir de vapeur d’eau. Si l’on refroidit l’air d’une pièce, son eau reste la même, mais la place diminue. Au point de rosée, il n’y en a plus : 100 % d’humidité. Sur tout ce qui est encore plus froid, de l’eau se dépose.",
+        "holds": "Voici le maximum d’eau que contient un kilogramme d’air sec. Les nombres sont ceux de la formule de Magnus, une approximation de valeurs mesurées.",
+        "holds_numbers": "À 0 °C, c’est 3,8 g ; à 21 °C, 15,6 g, quatre fois plus. Avec 50 % d’humidité, l’air de la pièce en porte 7,7 g. Contre un verre à 0 °C, le même air aurait une humidité de 203 %.",
+        "dew": "Le point de rosée : la température à laquelle l’air peut contenir exactement l’eau qu’il porte déjà.",
+        "dew_numbers": "Pour 21 °C et 50 %, cela donne 10,2 °C. À 70 %, c’est déjà 15,3 °C ; à 30 %, seulement 2,8 °C. Dans une pièce, c’est donc l’objet le plus froid qui s’embue en premier.",
+        "settles": "La vitesse à laquelle l’eau se dépose. Ce qui compte, c’est combien l’air de la pièce porte d’eau en plus de ce que l’air contre le verre pourrait contenir. S’il en porte moins, j devient négatif et la buée sèche.",
+        "warms": "Comment le verre se réchauffe : par l’air, par le rayonnement thermique de la pièce et par l’eau, qui cède de la chaleur en se déposant.",
+        "warms_numbers": "Pour les lunettes à 0 °C, l’eau fournit au départ presque un cinquième de la chaleur. Dans le modèle, le point de rosée est atteint après 114 secondes. C’est alors que le verre porte le plus d’eau, 1,1 g par mètre carré : en film lisse, un millième de millimètre d’épaisseur. Sur les deux faces de deux verres de 5 cm de diamètre, cela fait 9 milligrammes en tout.",
+        "airing": "L’air extérieur garde son eau en se réchauffant. Son humidité baisse donc dans la mesure même où la place pour l’eau augmente.",
+        "airing_numbers": "L’air d’hiver à 0 °C et 80 % n’a plus que 20 % d’humidité dans une pièce à 21 °C. Son point de rosée est alors en dessous de 0 °C, et les lunettes venues du dehors restent claires. Sans aération, elles s’embuent dans le modèle à partir de 25 % d’humidité."
+      },
+      "computed": {
+        "system": "L’ordinateur avance seconde par seconde, par pas de 10 secondes pour le miroir, avec la méthode de Runge-Kutta. Il suit la température et l’eau jusqu’à ce que le verre soit sec, une heure au plus pour les lunettes et quatre pour le miroir.",
+        "plate": "Une formule qui résume des mesures dit comment l’air au repos apporte de la chaleur à une plaque verticale. Les petits verres en reçoivent plus facilement que les grands.",
+        "plate_numbers": "Pour un verre de lunettes, c’est 5,3 W par mètre carré et par degré, pour un miroir 2,7, tous deux calculés pour un écart de 10 degrés puis gardés fixes. Le rayonnement thermique ajoute 5,4. Nous supposons des lunettes en verre, de 5 cm de haut et 2 mm d’épaisseur, et un miroir de 60 cm de haut et 4 mm d’épaisseur qui ne perd pas de chaleur à l’arrière.",
+        "dry": "Sans buée, le verre se rapproche de la température de la pièce, et l’écart diminue toujours dans la même proportion.",
+        "left_out": "Laissés de côté : l’haleine, le visage chaud et tout courant d’air, qui accélérerait la formation de la buée comme le séchage. En réalité, l’eau est en gouttelettes sur le verre et peut couler. En dessous de 0 °C, elle peut geler en givre ; ici, elle reste liquide. L’air de la pièce garde toujours la même humidité, et l’aération est complète. Les minutes sont donc un repère, pas une mesure. Dans une expérience avec de vrais verres de lunettes, ceux en polycarbonate sont redevenus clairs plus vite que ceux en plastique CR39, et ceux-ci plus vite que le verre."
+      },
+      "sweet": {
+        "trick": "Parce qu’elles sont plus froides que le point de rosée de l’air de la pièce. Juste contre le verre, l’air se refroidit tant qu’il ne peut plus contenir son eau. Trois pas plus loin, le même air est sec.",
+        "turn": "Dans le modèle, la buée est la plus épaisse au moment précis où le verre atteint le point de rosée. À partir de là, elle sèche, sans que personne n’essuie. Plus la pièce est humide, plus c’est long : 54 secondes à 30 % d’humidité, un peu plus de 4 minutes à 50 %, presque 10 à 70 %.",
+        "mirror": "Il en va de même du miroir de la salle de bains. Après la douche, à 24 °C et 90 %, le point de rosée est à 22,3 °C. Un miroir à 20 °C s’embue, un miroir à 23 °C reste clair.",
+        "airing": "En hiver, aérer aide, car l’air froid contient peu d’eau. En été, ce peut être l’inverse dans une cave fraîche : l’air à 28 °C et 60 % apporte plus d’eau que l’air à 15 °C ne peut en contenir. L’Agence allemande de l’environnement conseille d’aérer les caves en été non pas le jour, mais la nuit ou aux heures fraîches du matin.",
+        "links": "Pour continuer : l’air qui se refroidit en montant jusqu’à former un nuage, la sueur qui ne sèche pas dans l’air humide et l’endroit froid du mur :"
+      },
+      "symbols": {
+        "ws": "maximum d’eau que contient l’air à la température T",
+        "w": "eau dans l’air de la pièce",
+        "es": "pression de la vapeur d’eau dans l’air saturé",
+        "p": "pression de l’air, 101 325",
+        "T": "température ; dans les formules du bilan, celle du verre",
+        "Td": "point de rosée",
+        "gamma": "valeur intermédiaire",
+        "phi": "humidité dans la pièce, en fraction : 50 % font 0,5",
+        "TR": "température dans la pièce",
+        "j": "eau qui se dépose ; négative : celle qui sèche",
+        "h": "transfert de chaleur par l’air",
+        "hs": "transfert de chaleur par rayonnement, 5,4",
+        "cp": "capacité thermique de l’air, 1003,5",
+        "C": "capacité thermique du verre par surface : lunettes 2100, miroir 8400",
+        "L": "chaleur que cède la vapeur d’eau en se déposant, 2 501 000",
+        "t": "temps",
+        "phiA": "humidité extérieure, en fraction",
+        "phiN": "humidité dans la pièce aérée, en fraction",
+        "TA": "température extérieure",
+        "k": "conductivité thermique de l’air, 0,02514",
+        "H": "hauteur du verre",
+        "Ra": "nombre de Rayleigh : avec quelle force l’écart de température met l’air en mouvement",
+        "Pr": "nombre de Prandtl de l’air, 0,7309",
+        "T0": "température du verre au départ",
+        "tau": "constante de temps : lunettes 196, miroir 1035"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fogmirror": {
+          "warm": {
+            "title": "Point de rosée dans une pièce humide",
+            "setting": "22 °C et 70 % d’humidité dans la pièce.",
+            "reads": "Wikipédia : à 22 °C et 70 %, le point de rosée est d’environ 16 °C.",
+            "why": "Vérifie le point de rosée, dont tout dépend sur cette page."
+          },
+          "cool": {
+            "title": "Point de rosée dans une pièce fraîche et sèche",
+            "setting": "18 °C et 40 % d’humidité dans la pièce.",
+            "reads": "Wikipédia : à 18 °C et 40 %, le point de rosée est autour de 4 °C.",
+            "why": "Vérifie le point de rosée vers le bas de ce que connaissent les logements."
+          },
+          "aired": {
+            "title": "L’air d’hiver dans la pièce chaude",
+            "setting": "20 °C dans la pièce ; dehors, 0 °C et 80 %.",
+            "reads": "Tableau des assureurs allemands sur Wikipédia : 3,9 g/m³ à 0 °C et 80 %, 17,3 g/m³ à 20 °C et 100 %.",
+            "why": "Vérifie l’aération avec un tableau qui ne vient pas de la formule de Magnus de cette page.",
+            "step": "L’air se dilate en se réchauffant : 3,9 g/m³ deviennent 3,9 · 273,15/293,15 = 3,63 g/m³. Divisés par 17,3, cela fait 21,0 %."
+          },
+          "warming": {
+            "title": "Un verre qui ne s’embue pas",
+            "setting": "Lunettes à 0 °C, 21 °C et 19 % dans la pièce, après 100 secondes.",
+            "reads": "Wikipédia : la formule de la plaque verticale ; le verre absorbe 2,1 J par centimètre cube et par degré.",
+            "why": "Vérifie à quelle vitesse le verre sec se réchauffe.",
+            "step": "2 mm de verre à deux faces font 2100 J par mètre carré et par degré. Divisés par 5,30 + 5,43 = 10,72 W par mètre carré et par degré, cela donne 195,8 s. Après 100 s, il fait 21 · (1 − e^(−100/195,8)) = 8,4 °C."
+          },
+          "film": {
+            "title": "Le maximum d’eau sur les lunettes",
+            "setting": "Lunettes à 0 °C, 21 °C et 50 % dans la pièce, juste avant que le verre atteigne le point de rosée.",
+            "reads": "Wikipédia : la formule de Magnus, la plaque verticale, la capacité thermique du verre ; la chaleur et la vapeur d’eau traversent l’air presque aussi facilement l’une que l’autre.",
+            "why": "Vérifie ensemble le calcul de la température et de l’eau.",
+            "step": "Un second programme avance par d’autres pas, plus fins, de 0,05 s, et n’a besoin que des nombres des sources. Il trouve au plus 1,137 g/m²."
+          },
+          "gone": {
+            "title": "Quand les lunettes redeviennent claires",
+            "setting": "Lunettes à 0 °C, 21 °C et 50 % dans la pièce, juste avant que la dernière eau disparaisse.",
+            "reads": "Les mêmes sources que pour le maximum d’eau sur les lunettes.",
+            "why": "Vérifie le séchage jusqu’au bout.",
+            "step": "Le second programme continue jusqu’à ce qu’il n’y ait plus d’eau. C’est le cas après 253,4 s."
+          }
+        }
+      },
+      "symbols": {
+        "fogmirror_Td": "point de rosée",
+        "fogmirror_gamma": "valeur intermédiaire",
+        "fogmirror_phi": "humidité dans la pièce, en fraction : 50 % font 0,5",
+        "fogmirror_TR": "température dans la pièce",
+        "fogmirror_phiN": "humidité dans la pièce aérée, en fraction",
+        "fogmirror_tau": "constante de temps : lunettes 196, miroir 1035",
+        "fogmirror_t": "temps",
+        "fogmirror_T": "température ; dans les formules du bilan, celle du verre",
+        "fogmirror_C": "capacité thermique du verre par surface : lunettes 2100, miroir 8400",
+        "fogmirror_h": "transfert de chaleur par l’air",
+        "fogmirror_hs": "transfert de chaleur par rayonnement, 5,4",
+        "fogmirror_j": "eau qui se dépose ; négative : celle qui sèche",
+        "fogmirror_w": "eau dans l’air de la pièce",
+        "fogmirror_ws": "maximum d’eau que contient l’air à la température T",
+        "fogmirror_L": "chaleur que cède la vapeur d’eau en se déposant, 2 501 000",
+        "fogmirror_cp": "capacité thermique de l’air, 1003,5",
+        "fogmirror_rhoA": "eau par mètre cube d’air à 0 °C et 80 %, 3,9",
+        "fogmirror_rhoS": "eau par mètre cube d’air saturé à 20 °C, 17,3",
+        "fogmirror_mmax": "maximum d’eau sur le verre",
+        "fogmirror_TRk": "température dans la pièce, 293,15",
+        "fogmirror_TAk": "température extérieure, 273,15",
+        "fogmirror_tg": "temps jusqu’à ce que le verre soit de nouveau clair",
+        "fogmirror_tT": "temps jusqu’à ce que le verre atteigne le point de rosée"
+      }
+    }
+  }
+}

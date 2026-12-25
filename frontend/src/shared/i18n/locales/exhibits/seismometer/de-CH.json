@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "seismometer": {
+      "at": {
+        "instrument": "In einem Rahmen hängt ein Gewicht an einer weichen Feder. Am Gewicht sitzt ein Stift, am Rahmen ein Papier. Wackelt der Boden, wackelt der Rahmen mit, und der Stift zeichnet eine Linie auf das Papier. Nach diesem Prinzip arbeiten Seismografen bis heute, nur meist ohne Papier.",
+        "page": "Hier schwingt der Boden zuerst zweimal pro Sekunde auf und ab. Schauen Sie auf das Gewicht und die gestrichelte Linie. Machen Sie den Boden dann langsamer, oder bewegen Sie ihn selbst."
+      },
+      "view_scene": "Ein Rahmen auf schwingendem Boden, darin ein Gewicht an einer Feder mit einem Stift und ein Papier mit seiner Linie",
+      "view_strip": "Der Weg des Bodens und die Linie des Stifts in den letzten 12 Sekunden",
+      "view_chart": "Wie viel vom Weg des Bodens auf dem Papier steht und wie viel die Masse mitgeht, je nach Takt des Bodens",
+      "view_trick": "Bei schnellem Boden stimmt der Weg auf dem Papier, bei langsamem die Beschleunigung",
+      "scene": {
+        "mass": "Masse: {{mm}} mm",
+        "floor": "Boden: {{mm}} mm",
+        "caption": "Die gestrichelte Linie bewegt sich nicht mit, sie zeigt die Höhe der ruhenden Masse. Steigt der Boden, steigt das Papier mit, und der Stift zeichnet nach unten. Weiter als 18 mm kommt er nicht, dort endet das Papier."
+      },
+      "strip": {
+        "floor": "Weg des Bodens",
+        "written": "Linie des Stifts, umgedreht",
+        "ago": "vor {{s}} s",
+        "now": "jetzt",
+        "caption": "Der dicke Strich ist der Boden, der dünne die Linie vom Papier, oben und unten vertauscht. Liegen beide aufeinander, hat das Gerät richtig gemessen."
+      },
+      "chart": {
+        "title": "Anteil am Weg des Bodens, eingependelt",
+        "paper": "auf dem Papier",
+        "mass": "Bewegung der Masse",
+        "push": "als Beschleunigung gelesen",
+        "own": "eigener Takt",
+        "foot": "Takt des Bodens, in Sekunden",
+        "foot_trick": "Takt des Bodens, geteilt durch den eigenen Takt",
+        "caption": "Links schwingt der Boden schnell, rechts langsam. Bei 1 stimmt das Papier genau. Rechts vom eigenen Takt der Masse steht immer weniger darauf, denn die Masse geht mit."
+      },
+      "play": {
+        "title": "Lassen Sie den Boden wackeln",
+        "hint": "Stellen Sie den Takt des Bodens auf 10 s, und schauen Sie, was die Masse tut. Oder ziehen Sie den Boden in der Zeichnung selbst auf und ab. «Ruck» hebt ihn plötzlich an.",
+        "jerk": "Ruck",
+        "shake": "Wer bewegt den Boden?",
+        "wave": "er schwingt",
+        "hand": "Ihre Hand",
+        "ground": "Takt des Bodens",
+        "ground_hint": "So lange dauert ein Auf und Ab des Bodens.",
+        "amplitude": "Weg des Bodens",
+        "amplitude_hint": "So weit geht der Boden aus der Mitte nach oben und nach unten.",
+        "height": "Höhe des Bodens",
+        "height_hint": "Wohin Ihre Hand den Boden stellt. Er folgt mit höchstens 100 mm pro Sekunde.",
+        "own": "Eigener Takt der Masse",
+        "own_hint": "So lange braucht die Masse an ihrer Feder für eine Schwingung, wenn man sie anstösst. Länger heisst weichere Feder oder mehr Masse.",
+        "damping": "Dämpfung",
+        "damping_hint": "Wie stark der Dämpfer unter der Masse bremst. Ab 100 % schwingt sie nach einem Stoss nicht mehr hin und her.",
+        "written": "Papier, eingependelt",
+        "mass": "Masse, eingependelt",
+        "accel": "Grösste Beschleunigung des Bodens",
+        "next": "Nach einem Stoss: nächster Ausschlag",
+        "string": "Schnurpendel mit demselben Takt",
+        "status": {
+          "true": "Eingependelt schreibt der Stift den Weg des Bodens auf 5 % genau oder besser: ±{{written}} mm für ±{{floor}} mm. Die Masse selbst bewegt sich um ±{{mass}} mm.",
+          "more": "Der Stift schreibt zu viel: eingependelt ±{{written}} mm für ±{{floor}} mm. Bei so wenig Dämpfung schaukelt dieser Takt die Masse auf, sie bewegt sich um ±{{mass}} mm.",
+          "less": "Der Stift schreibt zu wenig: eingependelt ±{{written}} mm für ±{{floor}} mm. Die Masse geht mit dem Boden mit, um ±{{mass}} mm.",
+          "off": "Der Stift stösst an den Rand des Papiers. Eingependelt müsste er ±{{written}} mm schreiben, für ±{{floor}} mm am Boden: Die Masse schaukelt sich auf, um ±{{mass}} mm.",
+          "hand": "Jetzt bewegt Ihre Hand den Boden. Schnelle Bewegungen schreibt der Stift auf. Halten Sie den Boden auf neuer Höhe still, kehrt er mit der Zeit zu seiner Nulllinie zurück, als wäre nichts gewesen."
+        }
+      },
+      "model": {
+        "intro": "Der Rahmen steht auf dem Boden, also bewegt er sich mit. Die Masse hängt an einer Feder und will wegen ihrer Trägheit bleiben, wo sie ist. Der Stift kann nur schreiben, wie weit beide auseinander sind. Die Zahlen hier gelten für das Gerät vom Anfang, mit 5 s und 70 % Dämpfung.",
+        "motion": "z sagt, wie weit der Boden höher steht als die Masse, von der Ruhelage aus gemessen. Das ist die Linie auf dem Papier. Angetrieben wird sie von der Beschleunigung des Bodens, Feder und Dämpfer holen sie zurück.",
+        "settled": "So gross wird die Linie, wenn der Boden gleichmässig schwingt. Zweimal pro Sekunde ist zehnmal so schnell wie die Masse von selbst: Dann stehen für 5 mm auch 5.0 mm auf dem Papier. Bei 10 s sind es noch 1.2 mm.",
+        "mass": "Ganz still steht auch die Masse nicht. Bei zwei Schwingungen pro Sekunde bewegt sie sich noch um 0.7 mm, also 14 % vom Weg des Bodens. Daran ist vor allem der Dämpfer schuld, der sie mitzieht. Bei 10 s sind es 5.9 mm, mehr als der Boden selbst.",
+        "slow": "Schwingt der Boden viel langsamer als die Masse, vereinfacht sich die Gleichung. Dann zeigt das Papier nicht mehr den Weg, sondern die Beschleunigung des Bodens. Je steifer die Feder, desto kleiner die Linie.",
+        "damping": "Warum bremst man die Masse überhaupt? Mit nur 5 % Dämpfung stünde sie bei schnellem Boden stiller, sie bewegte sich um 0.07 mm. Aber im eigenen Takt würde sie zehnmal so weit schwingen wie der Boden, und nach jedem Stoss schwänge sie lange nach.",
+        "swings": "So gross ist nach einem Stoss jeder Ausschlag im Vergleich zum vorigen auf der anderen Seite. Bei 70 % Dämpfung bleiben 4.6 %, bei 5 % noch 85 %. Ab 100 % schwingt die Masse nicht mehr hin und her.",
+        "real": "Moderne Seismometer haben weder Papier noch Stift. Viele halten die Masse mit einer elektrischen Kraft fast unbeweglich im Gehäuse und messen, wie viel Kraft es dafür braucht. Meist stehen drei davon beieinander: für auf und ab, Nord-Süd und Ost-West."
+      },
+      "computed": {
+        "lines": "Der Weg des Bodens wird alle 0.002 s festgehalten, dazwischen läuft er auf einer Geraden. Auf einer Geraden beschleunigt der Boden nicht, also schwingt die Masse gegenüber dem Rahmen frei. Dafür gibt es eine genaue Lösung.",
+        "step": "Ein Schritt: aus Abstand und Geschwindigkeit am Anfang werden jene am Ende. Über 100 % Dämpfung treten cosh und sinh an die Stelle von cos und sin.",
+        "exact": "An jeder Ecke der Geraden springt nur die Geschwindigkeit des Bodens, nie jene der Masse. So lässt sich jede Bewegung rechnen, auch die Ihrer Hand. Nach einem Ruck von 5 mm zeichnet der Stift beim Gerät vom Anfang 4.8 mm, schlägt auf der anderen Seite 1.05 mm aus und ist nach 4.2 s auf 0.05 mm genau zurück.",
+        "left_out": "Nicht im Modell sind: die Reibung des Stifts, das Gewicht der Feder und ein Boden, der sich neigt. Eine Neigung kann ein waagrechter Seismograf kaum von einer Beschleunigung unterscheiden. Am Rand des Papiers bleibt der Stift in der Zeichnung stehen, die Rechnung läuft weiter."
+      },
+      "sweet": {
+        "answer": "Wie misst man einen wackelnden Boden, wenn alles mitwackelt? Man hängt etwas so locker auf, dass es fast nicht mitkommt. Gegenüber dieser Masse sieht man dann, wie sich der Boden bewegt.",
+        "limit": "Locker genug ist die Masse aber nur für Bewegungen, die schneller sind als ihr eigener Takt. Einem langsamen Boden folgt sie, und auf dem Papier bleibt wenig. Einen Boden, der sich hebt und oben bleibt, vergisst der Stift ganz.",
+        "two": "Dafür kann dasselbe Gerät zweierlei, hier mit 70 % Dämpfung. Ist der Boden fünfmal schneller als die Masse, stimmt auf dem Papier der Weg. Ist er fünfmal langsamer, stehen vom Weg nur noch 4 % darauf, aber die Linie zeigt nun die Beschleunigung, und zwar richtig.",
+        "gate": "Sollen auch langsame Erdbebenwellen aufs Papier kommen, muss die Masse noch langsamer sein. Ein Pendel an einer Schnur wäre für 5 s schon 6.2 m lang und für 20 s rund 100 m. Viele Seismografen hängen die Masse darum wie ein Gartentor an eine fast senkrechte Achse. Mit 30 cm Länge und 0.2 Grad Neigung schwingt es so langsam wie das Pendel von 100 m.",
+        "quake": "Was sich aus den Linien mehrerer Seismografen herauslesen lässt:",
+        "house": "Ein ganzes Haus, das so locker steht wie diese Masse:"
+      },
+      "trick": {
+        "caption": "Mit 70 % Dämpfung. Links ist der Boden schneller als die Masse, dort stimmt der Weg. Rechts ist er langsamer, dort stimmt die Beschleunigung. Beide Kurven sind Spiegelbilder."
+      },
+      "symbols": {
+        "z": "Linie auf dem Papier: Boden minus Masse",
+        "xdd": "Beschleunigung des Bodens",
+        "omega0": "Kreisfrequenz der Masse an ihrer Feder",
+        "T0": "eigener Takt der Masse",
+        "T": "Takt des Bodens",
+        "h": "Dämpfung, 1 heisst 100 %",
+        "Z": "grösster Ausschlag auf dem Papier",
+        "X": "grösster Weg des Bodens",
+        "Y": "grösster Weg der Masse",
+        "r": "wievielmal schneller der Boden schwingt als die Masse von selbst",
+        "q": "ein Ausschlag, geteilt durch den vorigen auf der anderen Seite",
+        "z01": "Linie auf dem Papier am Anfang und am Ende des Schritts",
+        "w01": "Geschwindigkeit des Bodens gegenüber der Masse am Anfang und am Ende",
+        "tau": "Dauer eines Schritts, 0.002 s",
+        "E": "Rest nach der Dämpfung eines Schritts",
+        "C": "Abkürzung für den Kosinus",
+        "S": "Abkürzung für den Sinus, geteilt durch die Kreisfrequenz",
+        "omegad": "Kreisfrequenz der gedämpften Masse"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "seismometer_xdd": "Beschleunigung des Bodens",
+        "seismometer_omega0": "Kreisfrequenz der Masse an ihrer Feder",
+        "seismometer_T0": "eigener Takt der Masse",
+        "seismometer_T": "Takt des Bodens",
+        "seismometer_h": "Dämpfung, 1 heisst 100 %",
+        "seismometer_Z": "grösster Ausschlag auf dem Papier",
+        "seismometer_X": "grösster Weg des Bodens",
+        "seismometer_Y": "grösster Weg der Masse",
+        "seismometer_q": "ein Ausschlag, geteilt durch den vorigen auf der anderen Seite",
+        "seismometer_omega": "Kreisfrequenz des Bodens",
+        "seismometer_j": "imaginäre Einheit, j² = −1",
+        "seismometer_M": "die Masse am Stift",
+        "seismometer_D": "Kraft des Dämpfers pro Geschwindigkeit",
+        "seismometer_dz": "Ausschlag auf dem Papier",
+        "seismometer_l": "Länge der Pendelschnur",
+        "seismometer_g": "Fallbeschleunigung"
+      },
+      "cases": {
+        "seismometer": {
+          "fast": {
+            "title": "Schneller Boden: 5.0 mm für 5 mm",
+            "setting": "Der Boden schwingt zweimal pro Sekunde um 5 mm, die Masse von selbst in 5 s, mit 70 % Dämpfung.",
+            "reads": "Der grösste Ausschlag auf dem Papier.",
+            "why": "Prüft an der Formel des Handbuchs, dass das Papier einen schnellen Boden richtig zeigt. Die Quelle rechnet mit komplexen Zahlen, die Seite ohne."
+          },
+          "mass": {
+            "title": "Die Masse bewegt sich um 0.70 mm",
+            "setting": "Der Boden schwingt zweimal pro Sekunde um 5 mm, die Masse von selbst in 5 s, mit 70 % Dämpfung.",
+            "reads": "Der grösste Weg der Masse, vom Raum aus gesehen.",
+            "why": "Prüft, wie still die Masse wirklich steht. Es sind 14 % vom Weg des Bodens.",
+            "step": "Das Handbuch gibt die Bewegung der Masse gegenüber dem Boden an. Zählt man den Weg des Bodens dazu, erhält man den Weg der Masse im Raum: Y = X + Z, als komplexe Zahlen addiert."
+          },
+          "corner": {
+            "title": "Im eigenen Takt: zehnmal zu viel",
+            "setting": "Boden und Masse haben beide einen Takt von 5 s, der Boden geht um 1 mm, die Dämpfung ist 5 %.",
+            "reads": "Der Ausschlag auf dem Papier, geteilt durch den Weg des Bodens.",
+            "why": "Prüft, was ohne kräftige Dämpfung geschieht. Im eigenen Takt zählt nur noch der Dämpfer."
+          },
+          "slow": {
+            "title": "Langsamer Boden: das Papier zeigt die Beschleunigung",
+            "setting": "Der Boden geht in 10 s einmal um 10 mm auf und ab, die Masse schwingt von selbst in 0.5 s, mit 70 % Dämpfung.",
+            "reads": "Der Ausschlag auf dem Papier, mit der Formel in die Beschleunigung des Bodens umgerechnet.",
+            "why": "Prüft die zweite Lesart des Papiers. Die Formel gilt nur für langsame Bewegungen, darum ist ein Zehntausendstel Abweichung erlaubt."
+          },
+          "halfwave": {
+            "title": "Nach einem Ruck: jeder Ausschlag 4.3 % des vorigen",
+            "setting": "Der Boden hebt sich mit einem Ruck um 5 mm und bleibt oben. Die Dämpfung ist 71 %, genau 1 durch die Wurzel aus 2.",
+            "reads": "Der dritte Umkehrpunkt des Stifts, geteilt durch den zweiten.",
+            "why": "Prüft die Rechnung in Schritten, mit der die Seite auch Ihrer Hand folgt. Abgelesen wird alle 0.002 s, daher die kleine Abweichung."
+          },
+          "string": {
+            "title": "2 s brauchen 1 m Schnur",
+            "setting": "Der eigene Takt der Masse ist 2 s.",
+            "reads": "Die Länge des Schnurpendels mit demselben Takt.",
+            "why": "Prüft, warum langsame Seismografen keine einfachen Pendel sind. Die Quelle sagt «fast 2 Sekunden» für 1 m, darum ist 1 % erlaubt."
+          }
+        }
+      }
+    }
+  }
+}

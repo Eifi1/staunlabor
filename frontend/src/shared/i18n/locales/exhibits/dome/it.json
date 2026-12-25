@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "dome": {
+      "at": {
+        "dome": "Una cupola di pietre, posate anello su anello, con i giunti a secco. Porta soltanto il proprio peso. In alto regge come da sola, in basso si aprono crepe.",
+        "you": "Lei sceglie fin dove scende la cupola, quanto è spessa e se in alto ha un foro. Il colore di ogni anello di pietre mostra se è compresso o tirato. Con cerchi di ferro la tiene insieme."
+      },
+      "view_scene": "Una cupola di pietra vista da fuori, ogni anello colorato a seconda che sia compresso o tirato",
+      "view_section": "La cupola in sezione con il suo spessore, colorata secondo compressione e trazione, con l’angolo dove comincia la trazione",
+      "view_trick": "Sopra: la spinta verso l’esterno dalla sommità al piede. Sotto: la forza nell’anello, prima compressione, poi trazione",
+      "scene": {
+        "pressed": "anello compresso",
+        "pulled": "anello tirato",
+        "radius": "raggio {{m}} m"
+      },
+      "trick": {
+        "push": "spinta verso l’esterno",
+        "ring": "forza nell’anello di pietre",
+        "pressed": "compresso",
+        "pulled": "tirato",
+        "crown": "sommità",
+        "foot": "piede",
+        "caption": "Dalla sommità, a sinistra, al piede di una semisfera di spessore uniforme, a destra. Finché la spinta cresce gli anelli sono compressi; dove cala sono tirati."
+      },
+      "play": {
+        "title": "Costruisca la cupola",
+        "hint": "Faccia scendere meno la cupola: da dove in poi non si spacca più? E che cosa ne trattiene allora il bordo?",
+        "caption": "La cupola è disegnata sempre alla stessa grandezza. Le crepe stanno dove questo modello trova trazione; sono disegnate troppo larghe.",
+        "section_caption": "La cupola in sezione, lo spessore in scala. Sulla linea tratteggiata l’anello non è né compresso né tirato.",
+        "half": "Semisfera",
+        "flat": "Calotta piatta",
+        "holed": "Con foro, sottile in alto",
+        "rings": "Che cosa regge la cupola?",
+        "rings_stone": "Solo pietre",
+        "rings_iron": "Cerchi di ferro",
+        "foot": "Piede della cupola",
+        "foot_hint": "Come angolo dalla sommità, misurato al centro della sfera. 90° è una semisfera.",
+        "hole": "Bordo del foro",
+        "hole_hint": "Come angolo dalla sommità. A 0° la cupola è chiusa in alto.",
+        "top_m": "Spessore in alto",
+        "top_m_hint": "Alla sommità o al bordo del foro. Da lì lo spessore cambia uniformemente fino al piede.",
+        "base_m": "Spessore al piede",
+        "base_m_hint": "Renda uguali i due spessori e li raddoppi: la trazione al piede non cambia.",
+        "radius": "Raggio",
+        "radius_hint": "Fino a metà dello spessore. Una cupola grande il doppio al piede è tirata il doppio.",
+        "density": "Densità della pietra",
+        "density_hint": "Uguale dappertutto. Si assumono 2000 kg/m³.",
+        "change": "La trazione comincia a",
+        "change_note": "dalla sommità",
+        "change_none": "da nessuna parte, tutto compresso",
+        "at_top": "Anello più alto",
+        "at_foot": "Anello più basso",
+        "is_pressed": "compresso",
+        "is_pulled": "tirato",
+        "iron": "Trazione per i cerchi",
+        "iron_note": "in tutto; come {{t}} t appese",
+        "edge": "Di cui al bordo",
+        "edge_note": "perché il bordo spinge in fuori",
+        "weight": "Peso della cupola",
+        "status": {
+          "pressed_stone": "Ogni anello di pietre è compresso, nessuno si spacca. Ma il bordo spinge in fuori: un muro o un cerchio deve trattenerlo.",
+          "pressed_iron": "Ogni anello di pietre è compresso. Il cerchio di ferro al piede trattiene il bordo, con una trazione di {{kn}} kN.",
+          "pulled_stone": "Sotto i {{deg}}° gli anelli di pietre vengono tirati. I giunti a secco non reggono: la cupola si spacca.",
+          "pulled_iron": "Sotto i {{deg}}° i cerchi di ferro reggono ciò che le pietre non possono: {{kn}} kN di trazione in tutto."
+        }
+      },
+      "sweet": {
+        "lean": "Una cupola è fatta di anelli. In alto le pietre sono quasi distese e vorrebbero cadere verso l’interno. Così s’incuneano: ogni anello preme contro sé stesso e regge. Per questo una cupola, a differenza di un arco, non ha bisogno di una chiave di volta. Anche attorno a un foro l’anello più alto regge.",
+        "steep": "Ma le pietre inclinate spingono anche in fuori sull’anello sottostante. Questa spinta cresce fino a 51,8° dalla sommità. Più in basso la parete si fa ripida, e una parete ripida può spingere ben poco in fuori; al piede della semisfera è verticale. Perciò gli anelli inferiori devono assorbire la spinta dall’alto. Così vengono tirati.",
+        "thick": "Costruire ovunque più spesso non aiuta: il doppio della pietra porta il doppio del carico. Al piede di questa semisfera di 10 m di raggio la trazione resta di 196 kPa, e i cerchi di ferro dovrebbero reggere 589 invece di 294 kN. Aiuta alleggerire la parte alta: con 25 cm di spessore in alto, 1 m al piede e un foro fino a 15° restano 131 kPa. Una calotta piatta fino a 45° non si spacca da nessuna parte. Ma al bordo le serve quasi lo stesso cerchio, per 287 kN."
+      },
+      "model": {
+        "intro": "Il modello considera la cupola un guscio sottile, una parte di sfera. Porta soltanto il proprio peso. Compressione e trazione agiscono dentro il guscio, che non si flette. Bastano tre equilibri: lungo il pendio, attraverso il guscio e verso l’esterno.",
+        "slope": "Lungo il pendio: ciò che sta sopra un anello poggia su di esso. N è la compressione su ogni metro del suo giro. Cresce verso il piede se la cupola è chiusa in alto e ha ovunque lo stesso spessore.",
+        "ring": "Attraverso il guscio: il peso preme l’anello verso l’interno, la compressione N solleva il guscio curvo verso l’esterno. L’anello porta ciò che manca. Se H è negativa è compresso, se H è positiva è tirato.",
+        "change": "Dove H è zero la compressione diventa trazione. Con spessore uniforme e senza foro ciò non dipende né dalla grandezza né dalla pietra. Un foro o una sommità sottile spostano il punto più in basso.",
+        "pull": "Il modello calcola come se gli anelli reggessero qualsiasi trazione. I giunti a secco non ne reggono nessuna. Dove H è positiva si aprono dunque, se nient’altro tiene insieme la cupola.",
+        "foot": "La trazione al piede di una semisfera chiusa e di spessore uniforme. Lo spessore si semplifica, contano solo densità e raggio. 100 kPa sono circa il peso di 10 t su ogni metro quadrato.",
+        "outward": "Ecco quanto sarebbe tirato un solo cerchio che assorbisse da solo la spinta della cupola sopra di sé. R cresce finché gli anelli di pietre sono compressi e cala dove sono tirati. Il suo valore massimo è quindi la trazione che tutti i cerchi di ferro devono reggere insieme.",
+        "cracked": "Le crepe non sono la fine. Dividono la parte bassa in spicchi che si appoggiano l’uno all’altro come archi. Può restare in piedi se la cupola è abbastanza spessa e il piede è trattenuto; questo modello non dice quando. I costruttori cinsero le cupole con catene o le puntellarono dall’esterno.",
+        "pantheon": "Il Pantheon di Roma copre 43,3 m senza ferro nel calcestruzzo. La sua cupola ha un foro in alto e lì è spessa 1,2 m, al piede 6,4 m. Ha crepe lo stesso. Salgono a circa 57° dal piede, più in alto della trazione nella semisfera di questo modello, che finisce 38° sopra il piede. Secondo un calcolo del 2018, il ritiro del calcestruzzo durante la presa e il suo peso bastano a spiegarle. Non esclude altre cause.",
+        "to_arch": "Un arco non ha anelli che lo tengano. Come sta in piedi lo stesso:",
+        "to_truss": "Compressione e trazione, distribuite su aste diritte:"
+      },
+      "computed": {
+        "closed": "Nulla va calcolato passo per passo: lo spessore cambia uniformemente con l’angolo, e il peso sopra ogni anello ha allora una formula chiusa.",
+        "weight": "Il peso dal bordo del foro fino all’anello all’angolo φ.",
+        "solved": "Il punto in cui la compressione diventa trazione si cerca dimezzando, in 60 passi. Lì R assume il valore massimo. Se nessun anello è tirato, conta solo il bordo.",
+        "left_out": "Non sono nel modello: la flessione di un guscio spesso, il muro sotto il piede, ciò che accade dopo la fessurazione, vento, gelo, terremoti, il ritiro del calcestruzzo, pietre che si schiacciano o scivolano e una lanterna sul foro."
+      },
+      "symbols": {
+        "N": "compressione lungo il pendio, per metro di giro",
+        "W": "peso della cupola sopra l’anello",
+        "a": "raggio della sfera",
+        "phi": "angolo dell’anello dalla sommità",
+        "H": "forza lungo l’anello, per metro di pendio, positiva se trazione",
+        "rho": "densità della pietra",
+        "g": "accelerazione di gravità",
+        "t": "spessore della cupola all’anello",
+        "sigma": "trazione al piede, per superficie",
+        "R": "trazione in un cerchio che regge da solo",
+        "t0": "spessore in alto",
+        "phi0": "angolo dalla sommità al bordo del foro",
+        "beta": "aumento dello spessore con l’angolo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dome_phi": "angolo dell’anello dalla sommità",
+        "dome_H": "forza lungo l’anello, per metro di pendio, positiva se trazione",
+        "dome_t": "spessore della cupola all’anello",
+        "dome_rho": "densità della pietra",
+        "dome_g": "accelerazione di gravità",
+        "dome_a": "raggio della sfera",
+        "dome_R": "trazione in un cerchio che regge da solo",
+        "dome_N": "compressione lungo il pendio, per metro di giro",
+        "dome_phi0": "angolo dalla sommità al bordo del foro",
+        "dome_gamma": "peso di un metro cubo"
+      },
+      "cases": {
+        "dome": {
+          "change": {
+            "title": "La trazione comincia a 51°49′",
+            "setting": "Una semisfera chiusa, ovunque dello stesso spessore.",
+            "reads": "L’angolo dalla sommità in cui l’anello non è né compresso né tirato.",
+            "why": "Verifica il punto in cui la compressione diventa trazione. La fonte arrotonda ai minuti d’arco interi."
+          },
+          "foot": {
+            "title": "Trazione al piede: 196 kPa",
+            "setting": "Una semisfera chiusa di 10 m di raggio, di 2000 kg/m³.",
+            "reads": "La trazione lungo l’anello più basso, divisa per lo spessore.",
+            "why": "Verifica che lo spessore si semplifichi. La fonte dà N₂ = pR, con il peso p di un metro quadrato di guscio."
+          },
+          "concrete": {
+            "title": "Cupola di calcestruzzo fino a 60°: 12,5 kN al metro",
+            "setting": "Raggio 10 m, spessore 30 cm, 2549 kg/m³; il piede è a 60° dalla sommità.",
+            "reads": "La trazione lungo l’anello più basso, per metro di pendio.",
+            "why": "Confronta con un esercizio dell’Università di Tecnologia ed Economia di Budapest. Il riquadro mostra la stessa trazione per superficie: 42 kPa."
+          },
+          "edge_ring": {
+            "title": "Cerchio al bordo: 216,5 kN",
+            "setting": "La stessa cupola di calcestruzzo fino a 60°, sostenuta al bordo solo in verticale.",
+            "reads": "La trazione in un cerchio che assorbe la spinta del bordo in fuori.",
+            "why": "Verifica la spinta verso l’esterno. È il valore «Di cui al bordo»; la fonte arrotonda al decimo."
+          },
+          "hole": {
+            "title": "Un foro sposta la trazione a 60°",
+            "setting": "La stessa semisfera con un foro fino a 29,0° dalla sommità, dove il coseno è ⅞.",
+            "reads": "L’angolo dalla sommità in cui comincia la trazione.",
+            "why": "Verifica il foro con un caso che si può calcolare a mano.",
+            "step": "Sopra l’anello c’è solo la parte dal foro in poi: nel peso compare cos φ₀ − cos φ al posto di 1 − cos φ. H = 0 richiede allora cos φ₀ = cos φ·(2 − cos²φ). Con cos φ = ½ si ottiene ⅞."
+          },
+          "iron": {
+            "title": "Ferro per la semisfera: 294 kN",
+            "setting": "Una semisfera chiusa di 10 m di raggio, spessa 50 cm, di 2000 kg/m³.",
+            "reads": "La trazione che tutti i cerchi di ferro reggono insieme.",
+            "why": "Verifica il valore massimo di R con una formula che non richiede alcuna ricerca.",
+            "step": "Nel punto di passaggio H = 0, quindi N = ϱ·g·t·a·cos φ e R = ϱ·g·t·a²·cos²φ·sen φ. Lì cos φ = (√5 − 1)/2 e sen²φ = 1 − cos²φ = cos φ. Così cos²φ·sen φ diventa la potenza 5/2 di cos φ."
+          }
+        }
+      }
+    }
+  }
+}
