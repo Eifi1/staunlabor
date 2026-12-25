@@ -173,10 +173,12 @@ describe("the translation review", () => {
       routes: { "get /translations/reviews": { locales: ["fr"], areas: null, reviews: [] } },
       initialEntries: ["/translations?q=account.admin"],
     });
-    expect(await screen.findByText("Administration", {}, { timeout: 5000 })).toBeInTheDocument();
+    // The review reads two languages whole, a file per exhibit: 1290 imports, some
+    // seconds alone and longer beside the rest of the suite (2026-12-25).
+    expect(await screen.findByText("Administration", {}, { timeout: 60_000 })).toBeInTheDocument();
     expect(screen.getByText("Verwaltung")).toBeInTheDocument();
     // Under the kit's lead, the site's sentence: a suggestion is sent under CC BY 4.0.
     const escaped = en.account.contributions.translations.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     expect(screen.getByText(new RegExp(escaped))).toBeInTheDocument();
-  });
+  }, 90_000);
 });
