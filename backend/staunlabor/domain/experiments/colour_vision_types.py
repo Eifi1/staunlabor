@@ -124,7 +124,7 @@ class Setup:
     seed: int = 6
     #: Of the X chromosomes, the share with a fault of the L and of the M kind.
     l_share: float = KINDS[0] + KINDS[1]
-    m_share: float = KINDS[2] + KINDS[3]
+    m_share: float = round(KINDS[2] + KINDS[3], 3)
 
     def __post_init__(self) -> None:
         if self.eye not in LACKS:

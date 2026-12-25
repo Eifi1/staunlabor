@@ -28557,7 +28557,7 @@ def _flicker_cases(out: dict[str, Any]) -> None:
     lamps += [e.Lamp(40.0, 7.0, 0.3, False)]
     eye = [(retina, rate) for retina in (3.0, 100.0, 1e4, 3e5) for rate in (0.5, 5.0, 10.0, 24.0, 60.0, 150.0, 2000.0)]
     out["flicker"] = {
-        "constants": {name: getattr(e, name) for name in "RATE_HZ LUMINANCE SWING GAZE_DEG_S".split()},
+        "constants": {name: getattr(e, name) for name in ["RATE_HZ", "LUMINANCE", "SWING", "GAZE_DEG_S"]},
         "lamps": [{"lamp": asdict(lamp), "figures": asdict(e.figures(lamp))} for lamp in lamps],
         "eye": [{"retina": i, "rate": f, "sensitivity": e.contrast_sensitivity(i, f)} for i, f in eye],
         "jumps": [[v, f, e.spacing_deg(v, f)] for v in (50.0, 450.0, 700.0) for f in (10.0, 100.0, 2000.0)],

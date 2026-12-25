@@ -71,7 +71,7 @@ describe("springs alone will not do", () => {
     await scene();
     setSlider(P.damper, "100");
     await says(S.weak, fill(S.air, "0.12"));
-    for (const name of Object.values(P.dampers)) expect(screen.getByRole("radio", { name })).not.toBeChecked();
+    for (const name of Object.values<string>(P.dampers)) expect(screen.getByRole("radio", { name })).not.toBeChecked();
   });
 
   it("keeps the wheel on the road at a slow drive", async () => {

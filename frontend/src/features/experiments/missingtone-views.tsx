@@ -301,7 +301,7 @@ function pitchStretches(): string[] {
 export function ShiftChart() {
   const { t } = useTranslation();
   const hue = useChartHue();
-  const stretches = useMemo(pitchStretches, []);
+  const stretches = useMemo(() => pitchStretches(), []);
   return (
     <svg
       viewBox={`0 0 ${SHIFT.width} ${SHIFT.height}`}

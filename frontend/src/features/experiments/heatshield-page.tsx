@@ -128,7 +128,7 @@ function FlightReadout({ body, shown }: { body: Body; shown: HeatshieldFigures }
   const n = (value: number, digits: number) => formatNumber(value, digits, locale);
   const heat = shown.peak_w_m2 / 1e6;
   const wall = n(celsius(shown.wall_k), 0);
-  const ends = {
+  const ends: Record<string, string> = {
     slow: { km: n(shown.end_m / 1000, 0) },
     ground: { v: n(shown.end_m_s, 0) },
     out: { v: n(shown.end_m_s / 1000, 1) },

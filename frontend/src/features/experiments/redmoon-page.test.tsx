@@ -106,7 +106,7 @@ describe("every sunset on the moon", () => {
     press("Start again");
     await said(S.out);
     page.unmount();
-    renderWithProviders(<RedmoonPreview />);
+    renderWithProviders(<RedmoonPreview paused />);
     await moon();
     expect(screen.queryByRole("slider")).toBeNull();
     expect(screen.queryByRole("button")).toBeNull();

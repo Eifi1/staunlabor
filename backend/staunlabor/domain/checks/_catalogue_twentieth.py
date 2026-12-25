@@ -5,108 +5,110 @@ import and its line here, not there.
 
 from __future__ import annotations
 
-from staunlabor.domain.checks import Case
-from staunlabor.domain.checks import analemma
-from staunlabor.domain.checks import aurora
-from staunlabor.domain.checks import balloon
-from staunlabor.domain.checks import bayestest
-from staunlabor.domain.checks import betadecay
-from staunlabor.domain.checks import boatlift
-from staunlabor.domain.checks import boatwalk
-from staunlabor.domain.checks import chimneydraft
-from staunlabor.domain.checks import chimneyfall
-from staunlabor.domain.checks import chocolate
-from staunlabor.domain.checks import claycooler
-from staunlabor.domain.checks import climbingrope
-from staunlabor.domain.checks import cochlea
-from staunlabor.domain.checks import cocktail
-from staunlabor.domain.checks import coffeespill
-from staunlabor.domain.checks import colourblind
-from staunlabor.domain.checks import compton
-from staunlabor.domain.checks import condensate
-from staunlabor.domain.checks import countercurrent
-from staunlabor.domain.checks import crane
-from staunlabor.domain.checks import crown
-from staunlabor.domain.checks import cueball
-from staunlabor.domain.checks import curling
+from staunlabor.domain.checks import (
+    Case,
+    analemma,
+    aurora,
+    balloon,
+    bayestest,
+    betadecay,
+    boatlift,
+    boatwalk,
+    chimneydraft,
+    chimneyfall,
+    chocolate,
+    claycooler,
+    climbingrope,
+    cochlea,
+    cocktail,
+    coffeespill,
+    colourblind,
+    compton,
+    condensate,
+    countercurrent,
+    crane,
+    crown,
+    cueball,
+    curling,
+    darkadapt,
+    darkroom,
+    defib,
+    diaper,
+    domains,
+    dome,
+    dunes,
+    editdistance,
+    firehose,
+    flashlag,
+    flicker,
+    fluteholes,
+    flutter,
+    fmradio,
+    foehn,
+    fogmirror,
+    forceplate,
+    freekick,
+    frisbee,
+    geostation,
+    gravitypendulum,
+    haircurl,
+    heatshield,
+    iondrive,
+    ketchup,
+    knots,
+    ladder,
+    lakefreeze,
+    machbands,
+    magiceye,
+    mapleseed,
+    missingtone,
+    moonlanding,
+    neckercube,
+    nightsound,
+    oceanacid,
+    oklo,
+    pagerank,
+    pelton,
+    penguins,
+    pianostretch,
+    pisa,
+    pistolshrimp,
+    popcorn,
+    pressurecooker,
+    quantumdice,
+    radiodish,
+    rcd,
+    reactionwheel,
+    redmoon,
+    rightangle,
+    ruin,
+    seismometer,
+    sevendigits,
+    shipgyro,
+    shockabsorber,
+    silo,
+    singingsand,
+    smokealarm,
+    softener,
+    solder,
+    soundbeam,
+    souprace,
+    spaceelevator,
+    spacejunk,
+    standup,
+    steel,
+    stoneskip,
+    superglue,
+    thermalbridge,
+    treewind,
+    vformation,
+    vinyl,
+    vulcanise,
+    whipcrack,
+    whitedwarf,
+    xraytube,
+)
 
-from staunlabor.domain.checks import darkadapt
-from staunlabor.domain.checks import darkroom
-from staunlabor.domain.checks import defib
-from staunlabor.domain.checks import diaper
-from staunlabor.domain.checks import domains
-from staunlabor.domain.checks import dome
-from staunlabor.domain.checks import dunes
-from staunlabor.domain.checks import editdistance
-from staunlabor.domain.checks import firehose
-from staunlabor.domain.checks import flashlag
-from staunlabor.domain.checks import flicker
-from staunlabor.domain.checks import fluteholes
-from staunlabor.domain.checks import flutter
-from staunlabor.domain.checks import fmradio
-from staunlabor.domain.checks import foehn
-from staunlabor.domain.checks import fogmirror
-from staunlabor.domain.checks import forceplate
-from staunlabor.domain.checks import freekick
-from staunlabor.domain.checks import frisbee
-from staunlabor.domain.checks import geostation
-from staunlabor.domain.checks import gravitypendulum
-from staunlabor.domain.checks import haircurl
-from staunlabor.domain.checks import heatshield
-from staunlabor.domain.checks import iondrive
-from staunlabor.domain.checks import ketchup
-from staunlabor.domain.checks import knots
-from staunlabor.domain.checks import ladder
-from staunlabor.domain.checks import lakefreeze
-from staunlabor.domain.checks import machbands
-from staunlabor.domain.checks import magiceye
-from staunlabor.domain.checks import mapleseed
-from staunlabor.domain.checks import missingtone
-from staunlabor.domain.checks import moonlanding
-from staunlabor.domain.checks import neckercube
-from staunlabor.domain.checks import nightsound
-from staunlabor.domain.checks import oceanacid
-from staunlabor.domain.checks import oklo
-from staunlabor.domain.checks import pagerank
-from staunlabor.domain.checks import pelton
-from staunlabor.domain.checks import penguins
-from staunlabor.domain.checks import pianostretch
-from staunlabor.domain.checks import pisa
-from staunlabor.domain.checks import pistolshrimp
-from staunlabor.domain.checks import popcorn
-from staunlabor.domain.checks import pressurecooker
-from staunlabor.domain.checks import quantumdice
-from staunlabor.domain.checks import radiodish
-from staunlabor.domain.checks import rcd
-from staunlabor.domain.checks import reactionwheel
-from staunlabor.domain.checks import redmoon
-from staunlabor.domain.checks import rightangle
-from staunlabor.domain.checks import ruin
-from staunlabor.domain.checks import seismometer
-from staunlabor.domain.checks import sevendigits
-from staunlabor.domain.checks import shipgyro
-from staunlabor.domain.checks import shockabsorber
-from staunlabor.domain.checks import silo
-from staunlabor.domain.checks import singingsand
-from staunlabor.domain.checks import smokealarm
-from staunlabor.domain.checks import solder
-from staunlabor.domain.checks import softener
-from staunlabor.domain.checks import soundbeam
-from staunlabor.domain.checks import souprace
-from staunlabor.domain.checks import spaceelevator
-from staunlabor.domain.checks import spacejunk
-from staunlabor.domain.checks import standup
-from staunlabor.domain.checks import steel
-from staunlabor.domain.checks import stoneskip
-from staunlabor.domain.checks import superglue
-from staunlabor.domain.checks import thermalbridge
-from staunlabor.domain.checks import treewind
-from staunlabor.domain.checks import vformation
-from staunlabor.domain.checks import vinyl
-from staunlabor.domain.checks import vulcanise
-from staunlabor.domain.checks import whipcrack
-from staunlabor.domain.checks import whitedwarf
-from staunlabor.domain.checks import xraytube
 # The twentieth series' cases: `from staunlabor.domain.checks import <id>`, a line each.
 
 TWENTIETH_CASES: dict[str, tuple[Case, ...]] = {

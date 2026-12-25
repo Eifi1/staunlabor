@@ -483,6 +483,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "flutter",
         "xraytube",
         "betadecay",
+        "steel",
         "oklo",
         "lakefreeze",
         "oceanacid",

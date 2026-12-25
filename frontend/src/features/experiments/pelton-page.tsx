@@ -202,7 +202,7 @@ function PeltonPlay({ wheel, onWheel }: { wheel: Wheel; onWheel: (next: Wheel) =
       hint={p("play.hint")}
       actions={
         <>
-          <RunPauseButton running={running} onToggle={() => setRunning((r) => !r)} />
+          <RunPauseButton running={running} onRunningChange={setRunning} />
           <Button variant="secondary" size="sm" onClick={() => onWheel({ ...wheel, speed_pct: BEST_PCT })}>
             {p("play.half")}
           </Button>
