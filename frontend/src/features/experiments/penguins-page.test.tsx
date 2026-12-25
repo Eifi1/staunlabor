@@ -56,6 +56,7 @@ describe("warm in the crowd", () => {
     expect(legends()).toHaveLength(10);
     expect(status()).toContain(START);
     expect(screen.getByText(P.play.wait_none)).toBeInTheDocument();
+    expect(screen.getByText(P.play.loss_note)).toBeInTheDocument();
   });
 
   it("has had everybody at the edge after one round, and starts again", async () => {
@@ -80,6 +81,7 @@ describe("warm in the crowd", () => {
     await scene();
     press(P.play.no_wind);
     expect(screen.getByRole("button", { name: P.play.no_wind })).toBeDisabled();
+    expect(screen.getByText(P.play.loss_note_calm)).toBeInTheDocument();
     press(P.play.round);
     expect(status()).toContain(fill(S.calm, { turn: "60", inside: "33", most: "24" }));
   });

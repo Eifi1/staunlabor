@@ -103,6 +103,7 @@ def test_the_head_changes_the_speeds_and_not_the_share():
 
 def test_without_a_load_the_wheel_runs_as_fast_as_the_jet_twice_the_best_speed():
     assert engine.figures(HALF).free_ratio == 2.0
+    assert f"{engine.figures(replace(PAGE, speed_pct=engine.PRACTICE_PCT)).free_ratio:.1f}" == "2.2"
     # ABB's runaway speed over the rated one.
     assert f"{800 / engine.GRID_RPM:.1f}" == "1.9"
 
@@ -144,4 +145,5 @@ def test_the_six_checks_hold_and_say_what_their_words_say():
     assert f"{found['jet'].measured:.2f}" == "191.46"
     assert f"{found['brings'].measured / 1e6:.1f}" == "91.6"
     assert f"{found['brings'].setting['jet_mm']:.1f}" == "182.3"
-    assert f"{found['free'].expected:.2f}" == "1.87" and found["free"].measured == 2.0
+    assert f"{found['free'].expected:.2f}" == "1.87" and f"{found['free'].measured:.2f}" == "2.17"
+    assert f"{100 * found['free'].deviation:.0f}" == "16"

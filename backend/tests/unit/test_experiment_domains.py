@@ -102,6 +102,14 @@ def test_the_nail_forgets_the_detour_but_did_change_on_it():
     assert to(SOFT, back, -0.5, 1.0) == before
 
 
+def test_a_detour_below_where_the_ride_began_is_not_forgotten():
+    for nail in (SOFT, STEEL):
+        there = to(nail, new(nail), 0, 1)
+        for within in (0.5, 0):
+            assert to(nail, there, 1, within, 1) == there
+        assert to(nail, there, 1, -1, 1) != there
+
+
 def test_the_grip_moves_every_jump_and_changes_none():
     full = (-1,) * 1728
     soft = drive(SOFT, own_fields(SOFT), full, -FAR, FAR)[1]

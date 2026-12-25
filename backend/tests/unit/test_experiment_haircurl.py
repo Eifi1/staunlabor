@@ -96,6 +96,8 @@ def test_where_the_hair_turns_soft():
     assert fig(65).soft_c == pytest.approx(56, abs=0.5)
     assert fig(82).soft_c == pytest.approx(34, abs=0.5)
     assert fig(wet=True).soft_c == pytest.approx(2, abs=0.5)
+    # Another paper has the soaked hair's below 0 °C; soft in a room it is by both.
+    assert "When wet, the glass transition temperature is below 0°C" in checks.CASES[5].sources[2].quote
     # Soft at a room's 20 °C from about 20 % of water on.
     assert hb.soft_c(20) > 20 > hb.soft_c(21)
     # Air at 82 % leaves the hair glassy at 20 °C: the model's curl there opens slowly, not at once.

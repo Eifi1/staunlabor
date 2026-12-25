@@ -32,7 +32,7 @@
         "wait": "Rest since shaking",
         "wait_hint": "How long the ketchup stood before it was turned over. How quickly it sets again is assumed: with a time constant of 1 minute.",
         "rest": "Strength at rest",
-        "rest_hint": "What pull fully rested ketchup stands. 20 kinds off the shelf lay between 25 and 65 Pa, 45 Pa on average.",
+        "rest_hint": "What pull fully rested ketchup stands. 20 kinds off the shelf, measured at 23 and 45 °C, lay between 25 and 65 Pa, 45 Pa on average.",
         "weight": "Pull of the weight",
         "needs": "Needed to start",
         "least": "Smallest jolt that frees it",
@@ -52,12 +52,12 @@
           "stops": "The jolt frees the ketchup, but the weight alone, {{weight}} Pa, does not keep it flowing: with the jolt it is over again.",
           "loose": "The jolt, {{jolted}} Pa, has loosened the ketchup, and now its weight is enough.",
           "comes": "The ketchup comes by itself: its weight pulls with {{weight}} Pa, {{start}} Pa are needed.",
-          "speed": "It runs at {{speed}} mm/s, and after {{time}} the tube is empty.",
+          "speed": "In the model it runs at {{speed}} mm/s, and after {{time}} the tube is empty.",
           "creeps": "But it only creeps: even after a day the tube would not be empty."
         }
       },
       "chart": {
-        "caption": "How fast the ketchup flows at your tilt, by the tube's width: dashed only once it is loose, solid by itself. At the dotted limit it leaps from standstill to that speed. The dot is your tube.",
+        "caption": "How fast the ketchup flows at your tilt, by the tube's width: dashed only once it is loose, solid by itself. At the dotted limit it leaps, in the model, from standstill to that speed. The dot is your tube.",
         "up": "mm/s, each step ten times",
         "along": "tube width in mm"
       },
@@ -74,13 +74,13 @@
         "numbers": "In the tube of 14 mm the weight pulls with 39.5 Pa. Rested ketchup stands 45 Pa here, so it stays. With a jolt of 1 g it is 79.0 Pa.",
         "law": "Herschel and Bulkley's flow law for ketchup that already flows. Below τ₀ it stands still. Above it the resistance grows much more slowly than the speed, for n is small: the faster it is sheared, the thinner it is.",
         "measured": "In 1988 Ha and Choi measured ketchup that they had freeze-dried and stirred up again, with 33 % solids at 30 °C: τ₀ = 8.544 Pa, K = 22.5047 Pa·sⁿ, n = 0.2131, up to a shear rate of 210 a second. The page reckons with these values once the ketchup flows. In the 14 mm tube its 39.5 Pa are then plenty: it runs at 3.4 mm/s.",
-        "two": "So it takes more to start flowing than to keep flowing. In Prague 20 ketchups off the shelf stood between 25 and 65 Pa at rest before they gave way. The framework breaks as it flows and grows together again as it stands; there, after a few minutes, it was as before. This behaviour is called thixotropy.",
-        "back": "How much pull it takes once the ketchup has stood for t minutes. That the strength comes back in this way, and that T is one minute, is the page's assumption; measured is only “after a few minutes”. With it, shaken ketchup still comes by itself for 1.9 minutes in the 14 mm tube.",
+        "two": "So it takes more to start flowing than to keep flowing. In Prague 20 ketchups off the shelf stood between 25 and 65 Pa at rest before they gave way. The framework breaks as it flows and grows together again as it stands; there, after a few minutes, the stiffness under small deformations was as before. This behaviour is called thixotropy.",
+        "back": "How much pull it takes once the ketchup has stood for t minutes. That the strength comes back in this way, and that T is one minute, is the page's assumption; measured is only that the stiffness was back after a few minutes, not the strength. With it, shaken ketchup still comes by itself for 1.9 minutes in the 14 mm tube.",
         "others": "Toothpaste and paint are such soft solids too: they stay on the brush and on the wall until one squeezes or spreads them.",
         "links": "Other things that seem solid and then give way, or the other way round:"
       },
       "computed": {
-        "system": "While the ketchup rests, the page compares two numbers: the pull at the wall and the pull it stands after its time at rest. If the pull is enough, even only during the jolt, the flow law holds from then on. From it follows the speed at every distance from the middle, and from that the mean.",
+        "system": "While the ketchup rests, the page compares two numbers: the pull at the wall and the pull it stands after its time at rest. If the pull is enough, even only during the jolt, the flow law holds from then on. From it follows the speed at every distance from the middle, and from that the mean. As soon as the wall gives way, all the ketchup in the tube counts as loosened. In reality the break begins at the wall and spreads inwards; close to the limit the ketchup would therefore run much more slowly at first.",
         "speed": "The mean speed in the tube. Inside, where the pull lies below τ₀, a core slides as one piece; its share of the radius is φ, 22 % in the tube of 14 mm.",
         "assembled": "The page's ketchup is put together: rest and flow were measured on different ketchups, the density, 1150 kg/m³, is that of the American grade “Fancy”. A single ketchup may turn out differently.",
         "left_out": "Left out: the bottle with its narrow neck and the air that must get in and holds a full one back even more; that ketchup can slip on smooth walls; the film that stays on the wall; the pull of the piece already hanging out and the surface tension; the short run-up to full speed. How much comes out during the jolt itself the page does not say."
@@ -152,21 +152,21 @@
           },
           "widest": {
             "title": "The widest tube that 45 Pa hold: 15.96 mm",
-            "setting": "Ketchup of average strength, rested for an hour, mouth down.",
-            "reads": "20 ketchups off the shelf gave way at rest at 45 Pa on average, the softest at 25, the stiffest at 65 Pa.",
+            "setting": "Ketchup of average strength, rested for ten minutes, mouth down.",
+            "reads": "20 ketchups off the shelf, measured at 23 and 45 °C, gave way at rest at 45 Pa on average; the lowest value was 25, the highest 65 Pa.",
             "why": "Checks from which width on the page's ketchup comes by itself. By hand: 4 · 45/(1150 · 9.81) = 0.01596 m.",
             "step": "No source gives the width. The weight per length, ρ·g·π·D²/4, hangs on the circumference π·D; their ratio is the pull ρ·g·D/4. It reaches τ_s at D = 4·τ_s/(ρ·g)."
           },
           "jolt": {
             "title": "The stiffest ketchup in the 10 mm tube: a jolt of 1.305 g",
             "setting": "A narrow tube of 10 mm with ketchup that stands 65 Pa; the jolt is set to 1 g and is not enough.",
-            "reads": "The stiffest of 20 ketchups off the shelf gave way at rest only at 65 Pa.",
+            "reads": "The highest value of 20 ketchups off the shelf at rest, measured at 23 and 45 °C, was 65 Pa.",
             "why": "Checks the smallest jolt that frees it. By hand: the weight gives 1150 · 9.81 · 0.010/4 = 28.20 Pa; 65/28.20 = 2.305 weights, one of them its own.",
             "step": "No source works out the jolt. Along the tube it acts like an extra weight of a times its own: ρ·g·(1 + a)·D/4 = τ_s, solved for a."
           },
           "tilt": {
             "title": "The 20 mm tube lets go at 52.9°",
-            "setting": "A tube of 20 mm with ketchup of average strength, rested for an hour.",
+            "setting": "A tube of 20 mm with ketchup of average strength, rested for ten minutes.",
             "reads": "A rheologist's advice: open the bottle, tilt it and increase the angle until the sauce begins to flow.",
             "why": "Checks at which tilt the page's ketchup starts to flow. By hand: sin α = 45/56.41 = 0.798, so α = 52.9°.",
             "step": "The source names no angle. Along the tilted tube only the share sin α of the weight pulls: ρ·g·sin α·D/4 = τ_s."

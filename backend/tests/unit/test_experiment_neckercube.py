@@ -21,8 +21,10 @@ STETZA = {"people": 20, "mean_s": 3.96, "scatter_s": 2.93, "lognormal": 18}
 #: Pastukhov et al. 2013: observers at the Necker cube, their mean wait and how far they differ, s; the gamma shape.
 OBSERVERS, OBSERVED_S, OBSERVED_APART_S = 5, 6.6, 5.0
 SHAPE, SHAPE_APART = 3.7, 0.7
-#: Polgári et al. 2020: the median wait with the liked cube, s, when just looking and when holding on to it.
+#: Polgári et al. 2020: the median wait with the cube each one saw for longer anyway, s, when just looking and when
+#: holding on to it; and with the other cube.
 LIKED_S = {"look": 4.12, "hold": 6.04}
+OTHER_S = {"look": 2.94, "hold": 2.54}
 
 
 @lru_cache(maxsize=64)
@@ -216,6 +218,7 @@ def test_what_the_page_quotes_from_the_studies() -> None:
     assert engine.LOOK_S == 60
     # Trying to hold on kept the liked cube longer, though it flipped about as often.
     assert LIKED_S["hold"] > LIKED_S["look"]
+    assert all(OTHER_S[task] < LIKED_S[task] for task in LIKED_S)
     assert (LIKED_S["look"], LIKED_S["hold"]) == (4.12, 6.04)
     assert (STETZA["people"], STETZA["mean_s"], STETZA["lognormal"]) == (20, 3.96, 18)
     assert (OBSERVERS, OBSERVED_S, OBSERVED_APART_S) == (5, 6.6, 5.0)

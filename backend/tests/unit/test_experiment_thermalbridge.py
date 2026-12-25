@@ -26,6 +26,9 @@ SAID = words_of("en")["experiments"]["thermalbridge"]
 #: ISO 10211, test case 2 (as SimScale and QuickField print it, read on 2026-12-25): °C at the points A to I, W/m.
 ISO_POINTS = {"A": 7.1, "B": 0.8, "C": 7.9, "D": 6.3, "E": 0.8, "F": 16.4, "G": 16.3, "H": 16.8, "I": 18.3}
 ISO_HEAT = 9.5
+#: The Austrian mould guide (2019): "Für Schimmelwachstum genügt eine relative Luftfeuchte von 70–80 % an der Oberfläche
+#: des Materials, wenn diese über längere Zeit einwirkt."
+MOULD_FROM_TO = (70, 80)
 
 SLAB = engine.Wall()
 PLAIN = engine.Wall(bridge="none")
@@ -65,6 +68,20 @@ def test_a_plate_of_steel_as_thin_as_a_finger():
     assert f"{f.strips_w - f.closed_w:.1f}" == "1.3" and f"{f.coldest_c:.1f}" == "9.8"
     # A wooden post is hardly a gap.
     assert f"{of(WOOD).closing_saves_w:.1f}" == "0.5"
+
+
+def test_the_strip_takes_heat_from_the_wall_inside_and_gives_it_back_outside():
+    """Beside the strip the blocks are warmer than it, layer by layer, and the bricks colder."""
+    for wall in (STEEL, SLAB):
+        shown = engine.field(wall)
+        strip, beside = shown.celsius[engine.STRIP_CELLS - 1], shown.celsius[engine.STRIP_CELLS]
+        warmer = [(b - a) * wide for a, b, wide in zip(strip, beside, shown.across, strict=True)]
+        assert sum(warmer[: engine.LEAF_CELLS]) > 0 > sum(warmer[-engine.LEAF_CELLS :])
+
+
+def test_the_guide_s_humidity_for_mould_stands_in_the_page_s_words():
+    low, high = MOULD_FROM_TO
+    assert high == engine.MOULD_PERCENT and f"{low} to {high} %" in SAID["model"]["mould"]
 
 
 def test_without_wool_a_wooden_post_keeps_warmer_than_the_wall():
@@ -207,8 +224,8 @@ def test_the_figures_stand_in_the_page_s_words():
     for number in (
         "44.9",
         "21.6",
-        "23.2",
-        "12.9",
+        "23 W",
+        "13 W",
         "52 %",
         "8 %",
         "0.4 %",

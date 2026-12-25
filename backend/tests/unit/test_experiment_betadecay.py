@@ -9,8 +9,10 @@ with the molecule's 57 %; the recoil of 3.4 eV; the end cut by the neutrino's ma
 
 from __future__ import annotations
 
+import json
 import math
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 
@@ -21,6 +23,11 @@ pytestmark = pytest.mark.unit
 
 PAGE = beta_spectrum.Decay()
 TRITIUM = beta_spectrum.Decay(nucleus="tritium")
+LOCALES = Path(__file__).resolve().parents[3] / "frontend/src/shared/i18n/locales/exhibits/betadecay"
+#: Alekseev and others 2020 fitted radium E's shape from here on, keV: "the energy range 120 − 1175 keV".
+SHAPE_FROM_KEV = 120
+#: KATRIN 2025: the neutrino's mass is below this, eV, at this confidence, %.
+KATRIN_EV, KATRIN_SURE = 0.45, 90
 
 
 def test_radium_e_gives_off_1161_kev_and_the_electron_gets_314_of_them_on_average():
@@ -98,7 +105,20 @@ def test_three_of_ten_million_million_electrons_lie_in_the_last_electronvolt():
     assert f"{0.57 * share:.0e}" == "2e-13"
     # A neutrino of more than an electronvolt leaves none there.
     assert betadecay_figures(replace(TRITIUM, mass_ev=1.0)).last_ev == 0
-    assert betadecay_figures(replace(TRITIUM, mass_ev=0.45)).last_ev < share
+    assert betadecay_figures(replace(TRITIUM, mass_ev=KATRIN_EV)).last_ev < share
+
+
+@pytest.mark.parametrize("code", ["de-CH", "en", "es", "fr", "it", "hu", "zh"])
+def test_the_words_have_the_range_of_the_measured_shape_and_katrin_s_limit(code: str):
+    page = json.loads((LOCALES / f"{code}.json").read_text(encoding="utf-8"))["experiments"]["betadecay"]
+    limit = str(KATRIN_EV).replace(".", ",") if code in ("es", "fr", "it", "hu") else str(KATRIN_EV)
+    assert f"{SHAPE_FROM_KEV} keV" in page["computed"]["sources"]
+    assert f"{limit} eV" in page["play"]["mass_hint"] and f"{KATRIN_SURE} %" in page["play"]["mass_hint"]
+
+
+def test_tritium_s_electrons_are_the_slowest_of_the_four():
+    means = {n: betadecay_figures(beta_spectrum.Decay(nucleus=n)).mean_kev for n in beta_spectrum.NUCLEI}
+    assert min(means, key=means.__getitem__) == "tritium"
 
 
 def test_the_recoil_left_out_is_3_4_ev_for_tritium():

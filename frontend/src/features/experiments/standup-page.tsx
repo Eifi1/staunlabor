@@ -37,6 +37,8 @@ const PREVIEW = { tried: 1.1, leant: 2.2, risen: 4.4, loop: 6.5, lean: 46 } as c
 const SWING = { lean_deg: 30, speed_m_s: 0.4 } as const;
 
 const clamp = (v: number, [lo, hi]: readonly [number, number]) => Math.min(hi, Math.max(lo, v));
+/** The speed that is enough, up to the slider's next step: rounded to the nearest, the figure shown could be too little. */
+const enoughSpeed = (needed: number) => Math.max(0, Math.ceil(100 * needed - 1e-9) / 100);
 /** From 0 to 1, slow at both ends. */
 const eased = (share: number) => {
   const u = clamp(share, [0, 1]);
@@ -128,7 +130,7 @@ function Status({ setup, now }: { setup: Setup; now: StandupFigures }) {
         away: n(100 * Math.abs(now.ahead_m), 1),
         lean: n(now.needed_deg ?? 0, 0),
         speed: n(setup.speed_m_s, 2),
-        needed: n(now.needed_m_s, 2),
+        needed: n(enoughSpeed(now.needed_m_s), 2),
       })}
     </p>
   );
@@ -247,7 +249,13 @@ function Tiles({ now }: { now: StandupFigures }) {
           unit: "°",
           note: now.needed_deg === null ? p("needed_none") : p("needed_note"),
         },
-        { key: "needed_speed", label: p("needed_speed"), value: now.needed_m_s, digits: 2, unit: "m/s" },
+        {
+          key: "needed_speed",
+          label: p("needed_speed"),
+          value: enoughSpeed(now.needed_m_s),
+          digits: 2,
+          unit: "m/s",
+        },
         { key: "knee", label: p("knee"), value: now.knee_nm, digits: 0, unit: "N·m", note: p("joint_note") },
         { key: "hip", label: p("hip"), value: now.hip_nm, digits: 0, unit: "N·m", note: p("joint_note") },
         { key: "sum", label: p("sum"), value: now.sum_nm, digits: 0, unit: "N·m", note: p("sum_note") },

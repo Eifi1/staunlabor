@@ -57,9 +57,10 @@ _QUARTER = Source(
     "basic physics: the energy stored in a spring (which is what the rope is) is proportional to the square of the force.",
 )
 _STATIC = Source(
-    cite="UIAA 110, “Static Ropes”, version 2.1 (2026), 5.3",
+    cite="UIAA 110, “Static Ropes”, version 2.1 (2026), 5.3 and 6.6",
     url="https://www.theuiaa.org/documents/safety-standards/UIAA_110_StaticRopes_v2.pdf",
-    quote="the maximum elongation shall not exceed 2,5 % at a load of 150 kg.",
+    quote="the maximum elongation shall not exceed 2,5 % at a load of 150 kg. … Elongation is measured with a 50 kg "
+    "preload. … Increase the load to 150 kg, wait a minimum of 2 min. Then measure length.",
 )
 
 
@@ -89,9 +90,10 @@ def _ratio(setup: engine.Setup) -> float:
 
 
 def _static_kn() -> float:
-    """The lowest point found by halving from the energy alone, with the rope's stiffness from the standard's 2.5 %."""
+    """The lowest point found by halving from the energy alone, the rope's stiffness from the standard's 2.5 % for the load
+    beyond the preload."""
     weight = 80 * 9.80665
-    spring = 150 * 9.80665 / 0.025 / 2.6
+    spring = (150 - 50) * 9.80665 / 0.025 / 2.6
     low, high = 0.0, 2.6
     for _ in range(60):
         middle = (low + high) / 2
@@ -156,7 +158,7 @@ CASES: tuple[Case, ...] = (
     Case(
         key="static",
         unit="kN",
-        # 13.6 kN.
+        # 11.2 kN.
         expected=_static_kn,
         measured=lambda: engine.figures(_STATIC_TEST).left.peak_kn,
         tolerance=1e-6,

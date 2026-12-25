@@ -56,7 +56,7 @@
         "flow": "Levegő a kéményen át",
         "axis_share": "a legnagyobb érték %-ában",
         "axis_heat": "Hőmérséklet bent, °C",
-        "caption": "A fent beállított kéményre. A pontozott vonal a legjobb hőmérséklet: fölötte erősebben húz, mégis kevesebb levegő jut át. Nulla alatt a levegő süllyed."
+        "caption": "A fent beállított kéményre. A pontozott vonal a legjobb hőmérséklet: fölötte erősebben húz, mégis kevesebb levegő jut át. Ahol a görbék 0 % alatt vannak, ott bent hidegebb van, mint kint, és a levegő süllyed."
       },
       "sweet": {
         "trick": "A trükk: fölül semmi sem szív. A kinti hideg levegő nyom be alul, mert az oszlopa nehezebb. Nyolc méter 5 °C-os levegő 10,2 kg-ot nyom minden négyzetméterre, nyolc méter 150 °C-os csak 6,7 kg-ot.",
@@ -76,14 +76,14 @@
         "best": "A tömeg sűrűség szorozva sebességgel és területtel. Akkor a legnagyobb, ha a benti levegő fele olyan sűrű, mint a kinti. Tiszta levegőnél ez kelvinben mérve kétszeres hőmérséklet.",
         "best_numbers": "Ha kint 5 °C van, ez 283 °C. A maximum lapos: már 150 °C-on átjut a 95 %-a, a többi elpazarolt hő volna. William Rankine mérnök a 19. században a levegőnél kicsit nehezebb füstgázzal számolt, és 10 °C-os külső levegőnél 318 °C-ot kapott. A szabálya: olyan forró, hogy az ólom majdnem megolvadjon.",
         "summer": "Ha kint melegebb van, mint a kéményben, minden megfordul. Egy 30 °C-os nyári napon a 20 °C-os kéményben lévő levegő a nehezebb. A huzat 3,1 Pa-lal lefelé húz, a levegő 0,59 m/s-mal süllyed.",
-        "tower": "Aki elég magasra épít, annak kevés meleg is elég. A spanyolországi Manzanaresben a nap egy nagy tető alatt legfeljebb 17 °C-kal melegítette fel a levegőt. Egy 194,6 m-es torony ezt legfeljebb 12 m/s-mal húzta át egy turbinán. A modell 12,7 m/s-ot ad, ha más nincs útban.",
+        "tower": "Aki elég magasra épít, annak kevés meleg is elég. A spanyolországi Manzanaresben a nap egy nagy tető alatt legfeljebb 17 °C-kal melegítette fel a levegőt. Egy 194,6 m-es torony húzta fölfelé, a forrás egyik helye szerint legfeljebb 12, a másik szerint legfeljebb 15 m/s-mal. A modell 12,7 m/s-ot ad, ha más nincs útban.",
         "to_balloon": "Ugyanez a könnyű levegő egy kosárnyi embert is megtart:",
         "to_rijke": "Itt pedig a saját huzata szólaltat meg egy csövet:"
       },
       "computed": {
         "order": "Az oldal sorban számol: a hőmérsékletekből a sűrűségeket, azokból a huzatot, majd a sebességet és a levegő mennyiségét. Mind zárt képlet, semmit sem léptet időben.",
         "density": "A száraz levegő sűrűsége tengerszinten, bent és kint egyaránt. Kelvinben kétszeres hőmérséklet fele akkora sűrűséget ad.",
-        "assumed": "Az ellenállás számai Péclet széntüzeken végzett méréseiből valók, ahogy Rankine közli őket: 13 a rostélyra és a kilépésre, λ = 0,048 a kormos falra. Sima lemezre λ = 0,019. A fatűz vagy a csappantyús kályha értéke más, ezért van a csúszka. A házi kémény magassága, szélessége és 150 °C-a feltevés.",
+        "assumed": "Az ellenállás számai Péclet-től valók, ahogy Rankine közli őket: 12 a rostélyra, széntüzeken mérve, ehhez 1 a kilépésre; a kormos falra a λ = 0,048 az ő becslése. Sima lemezre λ = 0,019. A fatűz vagy a csappantyús kályha értéke más, ezért van a csúszka. A házi kémény magassága, szélessége és 150 °C-a feltevés.",
         "left_out": "Nincs a modellben: a füst fölfelé haladva hűl, ezért egy nagyon magas kémény kis tűz fölött rosszabbul húz, mint itt. Hiányzik a kémény szája fölött fújó szél, a füstben lévő elégett tüzelő, és az a ház is, amely olyan légtömör, hogy alig jut be levegő."
       },
       "symbols": {
@@ -139,10 +139,10 @@
             "why": "A sebességet Péclet képletével veti össze, a saját számaival, ahogy Rankine közli. Ott láb és a szélesség negyede szerepel, itt méter és a teljes szélesség."
           },
           "tower": {
-            "title": "A manzanaresi naptorony: 12 m/s mérve",
+            "title": "A manzanaresi naptorony: 12–15 m/s",
             "setting": "194,6 m magas, 10,16 m széles, sima lemez, bent 17 °C-kal melegebb, más nincs útban.",
             "reads": "A levegő sebességét.",
-            "why": "A sebességet méréssel veti össze. A forrás „legfeljebb” 17 °C-ot és „legfeljebb” 12 m/s-ot ír, nem feltétlenül egyszerre. Az oldal 12,7 m/s-ot ad; a tetőt és a turbinát, amelyek szintén fékeznek, nem ismeri. Hogy a kettő ilyen közel van, részben szerencse."
+            "why": "A sebességet a valódi létesítményről közölt adatokkal veti össze. A forrás az egyik helyen „legfeljebb” 12, egy másikon legfeljebb 15 m/s-ot ír, és „legfeljebb” 17 °C-ot, nem feltétlenül egyszerre. Az összevetés alapja a közép, 13,5 m/s; a tűrés mindkettőig elér. Az oldal 12,7 m/s-ot ad. A tetőt és a turbinát, amelyek szintén fékeznek, nem ismeri; hogy a kettő közé esik, részben szerencse."
           },
           "summer": {
             "title": "Nyár tűz nélkül: 3,1 Pa lefelé",

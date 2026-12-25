@@ -14,11 +14,17 @@ the jolt in multiples of ``g``. The density is 1.15 times water's, the grade "Fa
 8.544 Pa, 22.5047 Pa·sⁿ, 0.2131. Integrated over the tube (arXiv:2410.07214, eqs. 50 to 53) it gives a core that moves
 as one piece, ``R_p/R = τ₀/τ_w``, and the mean speed.
 
-**The rested ketchup.** Left standing it holds more: 20 ketchups off the shelf took 25 to 65 Pa, 45 Pa on average,
-before they gave way (static yield stress; Panovská and others, Czech J. Food Sci. 27 (2009) 165). So one ketchup is put
-together here from two measurements of different ones. A push of at least that much breaks its structure; from then on
-the flow curve holds. Standing again, the structure comes back, "after a few minutes" by the same paper; the model lets
-it return exponentially with a time constant of one minute (:func:`start_pa`), an **assumption**.
+**The rested ketchup.** Left standing it holds more: 20 ketchups off the shelf, each measured at 23 and at 45 °C (40
+results), took 25 to 65 Pa, 45 Pa on average, before they gave way (static yield stress; Panovská and others, Czech J.
+Food Sci. 27 (2009) 165). So one ketchup is put together here from two measurements of different ones. Standing again,
+the structure comes back: in the same paper's oscillation test both moduli, the stiffness under small strains, were at
+their starting values "after a few minutes". The strength's return was not measured; that it follows the stiffness,
+exponentially with a time constant of one minute (:func:`start_pa`), is an **assumption**.
+
+**All at once, another assumption.** Once the push at the wall reaches the strength, **all** the ketchup in the tube
+counts as loosened and the flow curve holds for it. In reality the break begins at the wall, where the pull is greatest,
+and spreads inwards. After the page's jolt that hardly matters; at the width where the ketchup just comes by itself, only
+a thin layer at the wall would be loose at first, and the leap from standstill to 8.7 mm/s is the model's.
 
 **What it leaves out.** A real bottle: its wide body pushes on the neck, and air must get in past the ketchup, which
 holds a full bottle back longer than this open tube. Ketchup slipping along a smooth wall (the measurements were made so

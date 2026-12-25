@@ -371,7 +371,7 @@ export function RopesChart({ setup }: { setup: Setup }) {
         <text x={ROPES.left + 6} y={y(ROPES.limit) - 5}>
           {c("limit")}
         </text>
-        <text x={x(0.72)} y={y(9.8)} textAnchor="end">
+        <text x={x(0.72)} y={y(8.7)} textAnchor="end">
           {c("static")}
         </text>
         <text x={ROPES.right - 4} y={y(6)} textAnchor="end">

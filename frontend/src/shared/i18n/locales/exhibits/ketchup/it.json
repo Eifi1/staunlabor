@@ -32,7 +32,7 @@
         "wait": "Riposo da quando è stato agitato",
         "wait_hint": "Per quanto tempo il ketchup è rimasto fermo prima di essere capovolto. La rapidità con cui si rassoda è ipotizzata: una costante di tempo di 1 minuto.",
         "rest": "Tenuta a riposo",
-        "rest_hint": "Quale tiro sopporta un ketchup del tutto riposato. 20 ketchup in commercio stavano tra 25 e 65 Pa, in media 45 Pa.",
+        "rest_hint": "Quale tiro sopporta un ketchup del tutto riposato. 20 ketchup in commercio, misurati a 23 e 45 °C, stavano tra 25 e 65 Pa, in media 45 Pa.",
         "weight": "Tiro del peso",
         "needs": "Necessario per partire",
         "least": "Scossa minima che lo libera",
@@ -52,12 +52,12 @@
           "stops": "La scossa libera il ketchup, ma il solo peso, {{weight}} Pa, non lo tiene in moto: finita la scossa, è finita.",
           "loose": "La scossa, {{jolted}} Pa, ha sciolto il ketchup, e ora basta il suo peso.",
           "comes": "Il ketchup esce da solo: il suo peso tira con {{weight}} Pa, ne servono {{start}} Pa.",
-          "speed": "Scorre a {{speed}} mm/s, e dopo {{time}} il tubo è vuoto.",
+          "speed": "Nel modello scorre a {{speed}} mm/s, e dopo {{time}} il tubo è vuoto.",
           "creeps": "Ma striscia appena: nemmeno dopo un giorno il tubo sarebbe vuoto."
         }
       },
       "chart": {
-        "caption": "Quanto veloce scorre il ketchup alla Sua inclinazione, secondo la larghezza del tubo: tratteggiato solo se è sciolto, continuo da sé. Al limite punteggiato salta da fermo a quella velocità. Il punto è il Suo tubo.",
+        "caption": "Quanto veloce scorre il ketchup alla Sua inclinazione, secondo la larghezza del tubo: tratteggiato solo se è sciolto, continuo da sé. Al limite punteggiato, nel modello, salta da fermo a quella velocità. Il punto è il Suo tubo.",
         "up": "mm/s, ogni passo dieci volte tanto",
         "along": "larghezza del tubo in mm"
       },
@@ -74,13 +74,13 @@
         "numbers": "Nel tubo da 14 mm il peso tira con 39,5 Pa. Il ketchup riposato qui sopporta 45 Pa, quindi resta. Con una scossa di 1 g sono 79,0 Pa.",
         "law": "La legge di flusso di Herschel e Bulkley per il ketchup che già scorre. Sotto τ₀ sta fermo. Sopra, la resistenza cresce molto più lentamente della velocità, perché n è piccolo: più in fretta lo si taglia, più è fluido.",
         "measured": "Nel 1988 Ha e Choi misurarono un ketchup liofilizzato e poi reidratato, con il 33 % di sostanza secca a 30 °C: τ₀ = 8,544 Pa, K = 22,5047 Pa·sⁿ, n = 0,2131, fino a una velocità di taglio di 210 al secondo. La pagina calcola con questi valori appena il ketchup scorre. Nel tubo da 14 mm i suoi 39,5 Pa allora bastano: scorre a 3,4 mm/s.",
-        "two": "Per partire serve dunque più che per continuare. A Praga 20 ketchup in commercio hanno sopportato a riposo tra 25 e 65 Pa prima di cedere. L’impalcatura si rompe scorrendo e si riforma stando ferma; lì, dopo qualche minuto, era come prima. Questo comportamento si chiama tissotropia.",
-        "back": "Quanto tiro serve quando il ketchup è rimasto fermo t minuti. Che la tenuta torni così e che T sia un minuto lo suppone la pagina; misurato è solo «dopo qualche minuto». Nel tubo da 14 mm il ketchup agitato esce allora da solo ancora per 1,9 minuti.",
+        "two": "Per partire serve dunque più che per continuare. A Praga 20 ketchup in commercio hanno sopportato a riposo tra 25 e 65 Pa prima di cedere. L’impalcatura si rompe scorrendo e si riforma stando ferma; lì, dopo qualche minuto, la rigidità per piccole deformazioni era come prima. Questo comportamento si chiama tissotropia.",
+        "back": "Quanto tiro serve quando il ketchup è rimasto fermo t minuti. Che la tenuta torni così e che T sia un minuto lo suppone la pagina; è misurato solo che la rigidità era tornata dopo qualche minuto, non la tenuta. Nel tubo da 14 mm il ketchup agitato esce allora da solo ancora per 1,9 minuti.",
         "others": "Anche il dentifricio e la vernice sono solidi molli di questo tipo: restano sullo spazzolino e sulla parete finché non li si preme o li si stende.",
         "links": "Altre cose che sembrano solide e poi cedono, o viceversa:"
       },
       "computed": {
-        "system": "Finché il ketchup riposa, la pagina confronta due numeri: il tiro alla parete e quello che sopporta dopo il suo riposo. Se il tiro basta, anche solo durante la scossa, da lì vale la legge di flusso. Ne segue la velocità a ogni distanza dal centro e quindi quella media.",
+        "system": "Finché il ketchup riposa, la pagina confronta due numeri: il tiro alla parete e quello che sopporta dopo il suo riposo. Se il tiro basta, anche solo durante la scossa, da lì vale la legge di flusso. Ne segue la velocità a ogni distanza dal centro e quindi quella media. Appena la parete cede, tutto il ketchup nel tubo conta come sciolto. In realtà la rottura comincia alla parete e avanza verso l’interno; vicino al limite scorrerebbe perciò dapprima molto più lentamente.",
         "speed": "La velocità media nel tubo. All’interno, dove il tiro è sotto τ₀, un nucleo scivola in un pezzo solo; la sua quota del raggio è φ, il 22 % nel tubo da 14 mm.",
         "assembled": "Il ketchup della pagina è composto: riposo e flusso sono stati misurati su ketchup diversi e la densità, 1150 kg/m³, è quella della categoria americana «Fancy». Un singolo ketchup può comportarsi diversamente.",
         "left_out": "Tralasciati: la bottiglia con il collo stretto e l’aria che deve entrare e che trattiene ancora di più una bottiglia piena; il fatto che il ketchup può slittare su pareti lisce; il velo che resta sulla parete; il tiro della parte che già pende fuori e la tensione superficiale; il breve avvio fino alla piena velocità. Quanto esce durante la scossa stessa, la pagina non lo dice."
@@ -135,7 +135,7 @@
           "curve": {
             "title": "Alla fine della misura: 210 al secondo",
             "setting": "Un tubo da 27,97 mm, bocca in basso; alla sua parete il peso tira con 78,87 Pa.",
-            "reads": "Per un ketchup al 33 % a 30 °C, fino a 210 al secondo, sono stati misurati un indice di flusso di 0,2131, una consistenza di 22,5047 Pa·sⁿ e una soglia di scorrimento di 8,544 Pa.",
+            "reads": "Per un ketchup al 33 % a 30 °C, fino a una velocità di taglio di 210 al secondo, sono stati misurati un indice di flusso di 0,2131, una consistenza di 22,5047 Pa·sⁿ e una soglia di scorrimento di 8,544 Pa.",
             "why": "Verifica la legge di flusso della pagina alla parete del tubo. A mano: 8,544 Pa + 22,5047 Pa · 210^0,2131 = 78,87 Pa; quel tiro deve dare 210 al secondo."
           },
           "core": {
@@ -152,21 +152,21 @@
           },
           "widest": {
             "title": "Il tubo più largo tenuto da 45 Pa: 15,96 mm",
-            "setting": "Ketchup di tenuta media, riposato un’ora, bocca in basso.",
-            "reads": "20 ketchup in commercio hanno ceduto a riposo in media a 45 Pa, il più molle a 25, il più sodo a 65 Pa.",
+            "setting": "Ketchup di tenuta media, riposato dieci minuti, bocca in basso.",
+            "reads": "20 ketchup in commercio, misurati a 23 e 45 °C, hanno ceduto a riposo in media a 45 Pa; il valore più basso era 25, il più alto 65 Pa.",
             "why": "Verifica da quale larghezza in poi il ketchup della pagina esce da solo. A mano: 4 · 45/(1150 · 9,81) = 0,01596 m.",
             "step": "Nessuna fonte dà la larghezza. Il peso per lunghezza, ρ·g·π·D²/4, è appeso alla circonferenza π·D; il loro rapporto è il tiro ρ·g·D/4. Raggiunge τ_s a D = 4·τ_s/(ρ·g)."
           },
           "jolt": {
             "title": "Il ketchup più sodo nel tubo da 10 mm: una scossa di 1,305 g",
             "setting": "Un tubo stretto da 10 mm con ketchup che sopporta 65 Pa; la scossa è a 1 g e non basta.",
-            "reads": "Il più sodo di 20 ketchup in commercio ha ceduto a riposo solo a 65 Pa.",
+            "reads": "Il valore più alto di 20 ketchup in commercio a riposo, misurati a 23 e 45 °C, era di 65 Pa.",
             "why": "Verifica la scossa minima che lo libera. A mano: il peso dà 1150 · 9,81 · 0,010/4 = 28,20 Pa; 65/28,20 = 2,305 pesi, uno dei quali è il proprio.",
             "step": "Nessuna fonte calcola la scossa. Lungo il tubo agisce come un peso in più pari ad a volte il proprio: ρ·g·(1 + a)·D/4 = τ_s, risolta per a."
           },
           "tilt": {
             "title": "Il tubo da 20 mm cede a 52,9°",
-            "setting": "Un tubo da 20 mm con ketchup di tenuta media, riposato un’ora.",
+            "setting": "Un tubo da 20 mm con ketchup di tenuta media, riposato dieci minuti.",
             "reads": "Il consiglio di un reologo: aprire la bottiglia, inclinarla e aumentare l’angolo finché la salsa comincia a scorrere.",
             "why": "Verifica a quale inclinazione parte il ketchup della pagina. A mano: sin α = 45/56,41 = 0,798, quindi α = 52,9°.",
             "step": "La fonte non indica alcun angolo. Lungo il tubo inclinato tira solo la quota sin α del peso: ρ·g·sin α·D/4 = τ_s."

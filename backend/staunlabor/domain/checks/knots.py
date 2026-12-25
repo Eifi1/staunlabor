@@ -24,7 +24,8 @@ _TURN = Source(
     cite="Wikipedia, “Reef knot”, §Physical analysis",
     url="https://en.wikipedia.org/wiki/Reef_knot",
     quote="An approximate physical analysis predicts that a reef knot will hold if 2μe^(μπ) ≥ 1, where μ is the relevant "
-    "coefficient of friction. This inequality holds if μ ≳ 0.24.",
+    "coefficient of friction. This inequality holds if μ ≳ 0.24. Experiments show that the critical value of μ is "
+    "actually somewhat lower.",
 )
 _GRANNY = Source(cite=f"{_CITE}, table 1, µc", url=_PAPER, quote="granny knot Eq.(19) 4 1.6π − 2π 0.24 − 0.26")
 _TIGHT = Source(

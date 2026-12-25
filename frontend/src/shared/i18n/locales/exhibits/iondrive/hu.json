@@ -75,7 +75,7 @@
         "thrust": "A tolóerő az ionok másodpercenkénti tömege szorozva a sebességükkel. Az áram azt mondja meg, hány ion van, és a teljesítmény korlátozza. A γ tényező levonja, amit a sugár azért veszít, mert szétterül, és mert néhány ion kétszeres töltésű.",
         "exhaust": "Ebben a modellben a xenon mintegy ötöde úgy szökik el, hogy sosem volt ion. Ezért a hajó számára átlagosan csak 30,7 km/s kiáramlási sebesség számít.",
         "fitted": "Két szám illesztett: ε = 221 V és η = 0,796. Ezekkel kijön a Dawn hajtóművének tolóereje és fogyasztása a legmagasabb fokozaton, a NASA táblázatában 92,7 mN és 3127 s. Mindenütt ugyanakkorának vesszük őket, ott is, ahol a hajtómű sosem működött.",
-        "jet": "Ugyanez az energia felől nézve: a sugár teljesítménye a tolóerő és a sebesség között oszlik meg. Kétszer olyan gyors annyit jelent: fele olyan erős.",
+        "jet": "Ugyanez az energia felől nézve: Pₛ a sugár hasznos teljesítménye, itt 1414 W. Az áram és a feszültség szorzata 1936 W volna; a többi nem segíti a tolóerőt, mert a sugár széttart, és a xenon egy része lassan távozik. Azonos hasznos teljesítménynél kétszer olyan gyors annyit jelent: fele olyan erős.",
         "rocket": "A rakétaegyenlet megmondja, mennyi sebességet nyert a hajó, miközben tömege m₀-ról m-re csökkent. A tolóerő nem szerepel benne. Itt 13,2 km/s jön ki, a kémiai hajtóművel 1,31 km/s.",
         "dawn": "Az igazi Dawn 2018 júniusáig mintegy 416 kg xenont használt el, és ezzel összesen közel 11,5 km/s-mal változtatta meg a sebességét. Ehhez a hajtómű 51 250 órát működött, majdnem hat évet. Ugyanennyi xenonnal a modellünk 4,4 év alatt 12,8 km/s-ra jut, mert mindig teljes teljesítménye van. A Naptól távol a napelemek kevesebbet adnak. A 11,5 km/s-hoz egy kémiai hajtóműnek ebben a modellben mintegy 33 tonna hajtóanyag kellett volna.",
         "to_staging": "Hogy mit követel a rakétaegyenlet a Földről való induláskor, megmutatja:",
@@ -84,7 +84,7 @@
       "computed": {
         "way": "A másodpercenkénti fogyasztás állandó, így a tömeg egyenletesen csökken. Az út ekkor zárt alakban következik a rakétaegyenletből, kis időlépések nélkül. Ha a tartály kiürült, a hajó változatlan sebességgel repül tovább.",
         "solved": "Azt a napot, amikor mindkettő egyforma gyors, az átrendezett rakétaegyenlet adja: a 196. nap. Az utolérés napját felezéssel keresi az oldal: a 390. nap. Ekkor mindkét hajó 44 millió kilométerre jár. A kémiai hajtómű az R-4D, amely az Apollo űrhajók helyzetét szabályozta, 489 N tolóerővel és 312 s fajlagos impulzussal, azaz 3,06 km/s-mal.",
-        "left_out": "A Nap kimaradt. A Dawnnak főleg arra kellett a tolóerő, hogy eltávolodjon tőle, és lefékezzen a Vestánál és a Ceresnél. Hiányoznak a napelemek is, amelyeket egy kémiai hajónak nem kellene cipelnie, továbbá a kormányzáshoz való gáz és a rácsok kopása. Hogy egy hajtómű 400 V-nál bír-e ennyi áramot, vagy kibír-e 2500 V-ot, azt a modell nem vizsgálja."
+        "left_out": "A Nap kimaradt. A Dawnnak főleg arra kellett a tolóerő, hogy eltávolodjon tőle, és lefékezzen a Vestánál és a Ceresnél. Hiányoznak a napelemek is, amelyeket egy kémiai hajónak nem kellene cipelnie, továbbá a kis kormányfúvókák üzemanyaga (a Dawnnál hidrazin) és a rácsok kopása. Hogy egy hajtómű 400 V-nál bír-e ennyi áramot, vagy kibír-e 2500 V-ot, azt a modell nem vizsgálja."
       },
       "symbols": {
         "vi": "egy ion sebessége",
@@ -98,7 +98,7 @@
         "eps": "az ionok előállításának ára, 221 V",
         "ve": "átlagos kiáramlási sebesség",
         "eta": "a xenon ionként távozó hányada, 0,796",
-        "Ps": "a sugár teljesítménye",
+        "Ps": "a sugár hasznos teljesítménye, T·vₑ/2",
         "v": "a nyert sebesség",
         "m0": "tömeg az elején, tele tartállyal",
         "m": "tömeg az adott pillanatban",
@@ -149,9 +149,9 @@
             "why": "A modellben semmit sem illesztettünk ehhez a hajtóműhöz. A tolóerő mégis 0,5 %-ra egyezik."
           },
           "leg": {
-            "title": "A Dawn első 270 napja: 1,81 km/s",
+            "title": "A Dawn első 270 napja tolóerővel: 1,81 km/s",
             "setting": "A Dawn 1218 kg-mal induláskor, 270 nap teljes tolóerővel.",
-            "reads": "A nyert sebesség, összevetve a repüléssel.",
+            "reads": "A nyert sebesség, összevetve a repüléssel. A hajtómű 270 napon át működött, az első repülési szakasz 85%-ában.",
             "why": "Itt a modellnek egy valódi repülést kell eltalálnia. A fogyasztás is egyezik: 70 kg a modellben, 72 kg-nál kevesebb a Dawnnál."
           },
           "chemical": {

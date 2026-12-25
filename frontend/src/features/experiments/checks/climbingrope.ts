@@ -23,7 +23,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [F, m, g, M, h, L],
   },
   static: {
-    tex: String.raw`\begin{aligned} M &= \frac{150\,\text{kg} \cdot g}{0.025} \\ F &= mg + \sqrt{(mg)^2 + 2\,mg\,M\,\tfrac{h}{L}} \end{aligned}`,
+    tex: String.raw`\begin{aligned} M &= \frac{100\,\text{kg} \cdot g}{0.025} \\ F &= mg + \sqrt{(mg)^2 + 2\,mg\,M\,\tfrac{h}{L}} \end{aligned}`,
     symbols: [M, g, F, m, h, L],
   },
   braking: {

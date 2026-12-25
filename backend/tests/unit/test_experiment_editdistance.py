@@ -101,7 +101,9 @@ def test_place_by_place_one_missing_letter_shifts_all_that_follow():
 
 
 def test_two_letters_that_changed_places_count_two():
-    assert apart("TEH", "THE") == 2
+    assert all(apart("TEH", "THE", keys) == 2 for keys in engine.KEYS)
+    # On keys that touch the two changes are halves.
+    assert (apart("ER", "RE"), apart("ER", "RE", "qwerty")) == (2, 1)
 
 
 def test_the_nearest_word_is_not_always_the_one_meant():

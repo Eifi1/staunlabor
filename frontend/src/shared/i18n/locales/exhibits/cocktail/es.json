@@ -23,7 +23,7 @@
         "around": "dirección del ruido (0° = delante)",
         "pitch": "altura del tono, Hz",
         "around_caption": "Si el ruido está en la dirección de la voz, o en su lugar simétrico, con delante y detrás cambiados, la ganancia es nula. Donde la curva pasa por encima de la línea a trazos, los dos oídos oyen el tono.",
-        "pitch_caption": "La curva es lo máximo que da el modelo sin eco. Los círculos son las medias de los tres oyentes de Hirsh con auriculares. El punto lleno es su ajuste."
+        "pitch_caption": "La curva es lo máximo que da el modelo sin eco. Los círculos son las medias de los tres oyentes de Hirsh con auriculares. El punto lleno es su ajuste. Se midió frente al mismo tono, igual en ambos oídos."
       },
       "play": {
         "title": "Siga la voz",
@@ -62,7 +62,7 @@
         }
       },
       "sweet": {
-        "two": "El ruido llega a los dos oídos con un retardo; la voz, con otro. Si el cerebro desplaza el sonido de un oído hasta que el ruido coincide en ambos, puede restar uno del otro. El ruido desaparece. La voz no coincide después del desplazamiento, así que algo de ella queda.",
+        "two": "Según una teoría de 1963 ocurre así: el ruido llega a los dos oídos con un retardo; la voz, con otro. Si el cerebro desplaza el sonido de un oído hasta que el ruido coincide en ambos, puede restar uno del otro. La mayor parte del ruido desaparece. La voz no coincide después del desplazamiento, así que algo de ella queda.",
         "minus": "Los dos oídos después del desplazamiento: el ruido n es igual en ambos, la voz s llega a uno un poco más tarde. Al restar uno del otro, n desaparece.",
         "where": "Eso solo funciona si la voz y el ruido tienen retardos distintos. Si ambos están delante, la voz también desaparece. Lo mismo ocurre si el ruido está justo detrás: también entonces ambos retardos son nulos. Con la voz delante y el ruido a 60°, un tono de 500 Hz puede ser en este modelo 9,6 dB más débil que para un oído. Es como si el ruido tuviera solo una novena parte de su potencia.",
         "voice": "Así pues, se sigue una voz entre muchas aprovechando que viene de otro lugar. Eso no es todo. La cabeza protege un oído de parte del ruido, y también ayudan la altura de la voz, el sentido de las palabras y la atención. La página calcula solo la comparación."
@@ -70,10 +70,10 @@
       "model": {
         "intro": "La teoría se llama igualación y cancelación; Nathaniel Durlach la propuso en 1963. Dice qué resulta, no en qué lugar del cerebro ocurre. Eso no se sabe.",
         "phase": "Lo que cuenta es cuánto están desplazadas entre sí, de un oído al otro, las oscilaciones de la voz y del ruido. Lo mejor es media oscilación, 180°. Las oscilaciones enteras no cuentan.",
-        "gain": "Cuántos decibelios más débil puede ser el tono con dos oídos que con uno. Arriba está lo que queda de la voz, abajo lo que queda del ruido. Un resultado negativo cuenta como cero: aquí un segundo oído nunca perjudica.",
+        "gain": "Cuántos decibelios más débil puede ser el tono con dos oídos que con uno. Arriba está lo que queda de la voz, abajo lo que queda del ruido. Un resultado negativo cuenta como cero: en el modelo un segundo oído nunca perjudica. Hirsh, en cambio, midió una pérdida cuando también el tono era igual en ambos oídos.",
         "why_k": "Si los oídos pudieran hacerse coincidir con exactitud, k sería 1 y un ruido sin eco desaparecería del todo. Pero no son tan exactos.",
         "errors": "La teoría da a cada oído dos errores al azar: 0,25 de la intensidad y 105 millonésimas de segundo. Para tonos agudos eso es una gran parte de una oscilación. Por eso k crece deprisa y la ganancia se pierde.",
-        "measured": "Ira Hirsh midió el efecto en 1948 con tres oyentes con auriculares. El ruido era igual en ambos oídos y el tono estaba invertido en uno. Eso aportó 13,6 dB a 200 Hz, 10,8 dB a 500 Hz y 7,6 dB a 1000 Hz. El modelo da 14,1, 10,7 y 6,1 dB. A 100 Hz se equivoca mucho: 14,9 dB en vez de 5,5. En tonos agudos aún se midieron unos 2,5 dB, donde el modelo no da casi nada.",
+        "measured": "Ira Hirsh midió el efecto en 1948 con tres oyentes con auriculares. El ruido era igual en ambos oídos y el tono estaba invertido en uno. Comparado con el mismo tono igual en ambos oídos, eso aportó 13,6 dB a 200 Hz, 10,8 dB a 500 Hz y 7,6 dB a 1000 Hz. El modelo da 14,1, 10,7 y 6,1 dB. La teoría equipara «igual en ambos oídos» y «un solo oído». Pero para los oyentes de Hirsh el tono en un solo oído era más fácil de oír: frente a él, invertirlo aportó solo 5,3, 5,2 y 5,5 dB. A 100 Hz se equivoca mucho: 14,9 dB en vez de 5,5. En tonos agudos aún se midieron unos 2,5 dB, donde el modelo no da casi nada.",
         "speech": "El habla se compone de muchas alturas, y las agudas ganan poco. Para el habla, la comparación de los oídos aporta hasta unos 4 dB. En un estudio con 45 oyentes, dos voces molestas, llevadas de delante a 30° a cada lado, podían ser de media 5,6 dB más fuertes; ahí está incluido todo lo que ayuda.",
         "to_locate": "Cómo los dos oídos sacan una dirección del mismo retardo:",
         "to_masking": "Por qué un sonido fuerte oculta uno débil:",
@@ -81,7 +81,7 @@
       },
       "computed": {
         "steps": "Los retardos son los de un tono constante alrededor de una esfera rígida del tamaño de una cabeza, con un oído a cada lado. De ellos se sigue el desfase y, con las fórmulas de arriba, la ganancia. Nada se calcula por pasos de tiempo.",
-        "level": "La intensidad se cuenta desde el tono que un oído apenas oye. Para el sonido son 15,8 dB por encima del nivel del ruido en un hercio, como en la medición de Hirsh a 500 Hz. La página usa ese valor para cualquier altura.",
+        "level": "La intensidad se cuenta desde el tono que un oído apenas oye. Para el sonido son 15,8 dB por encima del nivel del ruido en un hercio, el valor de Hirsh a 500 Hz para ruido y tono iguales en ambos oídos. Como la teoría, la página lo toma como límite de un solo oído, y lo usa para cualquier altura.",
         "drawn": "En el dibujo, el tono a 0 dB es tan fuerte como el ruido cercano a su altura. Es una regla aproximada de lo que un oído aún puede separar.",
         "left_out": "Se dejan fuera la sombra de la cabeza y las diferencias de intensidad entre los oídos, el habla real, la atención y lo distintas que son las personas. El eco solo hace aquí que el ruido se parezca menos en ambos oídos. No emborrona la voz."
       },
@@ -119,19 +119,19 @@
           "low": {
             "title": "Tono invertido a 200 Hz: 13,6 dB",
             "setting": "Auriculares, el ruido igual en ambos oídos, el tono invertido en uno, 200 Hz.",
-            "reads": "La ganancia del segundo oído; comparada con los oyentes de Hirsh, 74,0 menos 60,4 dB.",
+            "reads": "La ganancia del segundo oído; comparada con los oyentes de Hirsh, 74,0 dB para el mismo tono igual en ambos oídos, menos 60,4 dB para el invertido.",
             "why": "Comprueba la teoría con personas. Las ganancias de los tres oyentes estaban entre 11,8 y 14,8 dB, por eso se admite un 10 %."
           },
           "middle": {
             "title": "Tono invertido a 500 Hz: 10,8 dB",
             "setting": "Como antes, con 500 Hz.",
-            "reads": "La ganancia; comparada con los oyentes de Hirsh, 74,9 menos 64,1 dB.",
+            "reads": "La ganancia; comparada con los oyentes de Hirsh, 74,9 dB para el mismo tono igual en ambos oídos, menos 64,1 dB para el invertido.",
             "why": "Comprueba la altura con la que empieza la página. Los oyentes estaban entre 10,2 y 11,2 dB; se admite de nuevo un 10 %."
           },
           "higher": {
             "title": "Tono invertido a 1000 Hz: 7,6 dB",
             "setting": "Como antes, con 1000 Hz.",
-            "reads": "La ganancia; comparada con los oyentes de Hirsh, 74,2 menos 66,6 dB.",
+            "reads": "La ganancia; comparada con los oyentes de Hirsh, 74,2 dB para el mismo tono igual en ambos oídos, menos 66,6 dB para el invertido.",
             "why": "Comprueba lo deprisa que baja la ganancia. El modelo da 6,1 dB, una quinta parte de menos; los oyentes estaban entre 6,0 y 9,0 dB. Por eso se admite un 20 %."
           },
           "behind": {

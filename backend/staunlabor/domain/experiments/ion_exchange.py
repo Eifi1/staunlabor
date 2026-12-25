@@ -11,15 +11,16 @@ its share of the charges in the water, ``y/(1 − y)² = K·(Q/C)·x/(1 − x)²
 (US patent 8,663,476, equation 3, which gives ``K`` as 3 "for typical mixed water", 5 for calcium alone and 2 for magnesium).
 ``Q`` is what the beads hold, ``C`` what the water carries, both in eq/L. One lime ion trades against two sodium ions, so the
 balance hangs on ``C``: in tap water ``Q/C`` is in the hundreds and the beads take nearly every lime ion; in brine it is
-about one, and little of the liking is left.
+about one, and little of the liking is left. It would turn round at 6 eq/L, 351 g of salt a litre, more than water holds.
 
 **The column** (:func:`pour`). :data:`CELLS` slices of beads, each in balance with the water that passes it:
 ``(Q·V/N)·dy_i/dL = C·(x_{i−1} − x_i)``, stepped explicitly, each step no longer than the stiffest slice allows. The mixing
 within a slice stands for all that blurs a real front; the number of slices is chosen, not measured. Tap water is taken to
 carry hardness alone (``x = 1``), brine no hardness at all (``x = 0``).
 
-**What it leaves out.** The time the ions need to wander into the beads: real softeners reach about 1.1 eq/L with 240 g of
-salt for a litre of beads (the same patent), this model 1.9. The water standing between the beads and its own ions; sodium
+**What it leaves out.** The time the ions need to wander into the beads, probably one reason why this model reaches 1.9 eq/L with
+240 g of salt for a litre of beads and the softeners of oil fields' steam plants, for very salty water, about 1.1 on average
+(the same patent, which gives no reason). The water standing between the beads and its own ions; sodium
 already in the tap water; the salt's own lime; the activity of the ions, which makes ``K`` drift in strong brine; the swelling
 of the beads, back-washing and rinsing, flow against the direction of the water, iron, germs.
 """

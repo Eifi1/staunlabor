@@ -18,6 +18,8 @@ MUG = sloshing_cup.Walk()
 NARROW = replace(MUG, across_cm=5.0)
 BOWL = replace(MUG, across_cm=25.0)
 FOAM = replace(MUG, dying=2.93)
+#: The same vessel without foam, 1/s: Han (2016) has the first in his text, the second under his Fig. 11.
+HAN_BARE = (1.025, 2.23)
 SMOOTH = replace(MUG, second_mm=0.0)
 
 
@@ -55,8 +57,15 @@ def test_without_the_second_beat_with_foam_or_in_a_narrow_cup_nothing_spills():
     assert smooth.second_mm == 0 and f"{smooth.most_mm:.1f}" == "2.7"
     assert f"{foam.most_mm:.0f}" == "6" and f"{narrow.most_mm:.0f}" == "3"
     assert f"{narrow.slosh_hz:.1f}" == "4.3"
-    # Han's wave dies away four times faster under the foam: 2.93 against 0.67.
-    assert f"{FOAM.dying / MUG.dying:.1f}" == "4.4"
+
+
+def test_part_of_the_foams_damping_is_the_flat_vessels():
+    # Without foam Han's flat vessel already damps more than his cup, so the button exaggerates what foam does.
+    assert [f"{bare:.1f}" for bare in HAN_BARE] == ["1.0", "2.2"]
+    waves = [coffeespill_figures(replace(MUG, dying=bare)) for bare in HAN_BARE]
+    assert all(MUG.dying < bare < FOAM.dying for bare in HAN_BARE)
+    assert [f"{f.most_mm:.0f}" for f in waves] == ["13", "7"]
+    assert all(f.spill_s is None for f in waves)
 
 
 def test_a_wide_bowl_swings_once_with_every_step_and_spills_at_the_second():
@@ -78,6 +87,14 @@ def test_less_coffee_keeps_the_beat_and_only_lowers_it_under_the_rim():
     less = coffeespill_figures(replace(MUG, depth_cm=6.0))
     assert f"{less.slosh_hz:.1f}" == "3.3" and f"{less.most_mm:.0f}" == "16"
     assert less.rim_mm == pytest.approx(35.0) and less.spill_s is None
+
+
+def test_shallow_coffee_swings_slower_and_in_the_wide_bowl_soon():
+    def hz(cup: sloshing_cup.Walk, depth: float) -> str:
+        return f"{sloshing_cup.slosh_hz(replace(cup, depth_cm=depth)):.2f}"
+
+    assert [hz(MUG, d) for d in (8.0, 4.0, 2.0, 1.0)] == ["3.34", "3.25", "2.83", "2.17"]
+    assert [hz(BOWL, d) for d in (8.0, 4.0, 2.0, 1.0)] == ["1.74", "1.39", "1.02", "0.73"]
 
 
 def test_a_start_from_rest_can_spill_what_the_settled_wave_would_not():

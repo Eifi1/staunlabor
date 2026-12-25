@@ -13,13 +13,18 @@ to the grown shape, the matrix around them to the shape it dried in. The matrix 
 slowly (physical aging): ``λ = t_A·ln(1 + t/t_A)``, their equation 13, so only ``t/t_A`` counts.
 
 **The curl** (:func:`kept`). Where the two pulls balance, ``S = (k + P)/(k + 1)``, with ``k`` the matrix's stiffness in filaments'
-and ``P`` the share of the rod's curvature that the filaments themselves have taken on. With ``P = 0`` this is their equation 8;
+and ``P`` the share of the rod's curvature that the filaments themselves have taken on: they pull, the sulphur
+bridges fix the shape they pull to, and a perm resets part of these. With ``P = 0`` this is their equation 8;
 the perm's ``P`` is **our addition**. It is 0.63: thioglycollic acid, 0.3 mol/l, left a recovery of 0.37, measured on loops in
 water (Wortmann and Kure, J. Soc. Cosmet. Chem. 41, 123–139, 1990, Table II).
 
 **Water.** In water the matrix relaxes very fast, "yields effectively ΔB=0", so ``k = 0``: the water's curl is gone, the perm's is
 ``P``. Why, says the temperature at which the matrix turns soft (:func:`soft_c`): Fox's equation between 144 °C for dry hair
 (Wortmann et al., Biopolymers 81, 371–375, 2006) and 136 K for water, the traditional value, which is disputed.
+For soaked hair that gives 2 °C; another paper says below 0 °C (J. Cosmet. Sci. 62 (2), 2011, p. 144).
+
+**How far it is measured.** The authors themselves call their curves for very long times model calculations; the three years
+of this page's clock are extrapolated.
 
 **What it leaves out.** Weight, twist and neighbouring hairs; heat; hair that is curly by nature; a humidity that changes while
 the curl hangs; what the perm does to the matrix (it is taken as unchanged); air below 15 or above 82 per cent, where nothing

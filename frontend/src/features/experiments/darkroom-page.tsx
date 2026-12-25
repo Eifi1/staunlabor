@@ -30,6 +30,8 @@ import { useExperimentsDefaults } from "./use-experiments";
 
 /** How long the developer takes on the screen, in seconds. */
 const DEVELOP_S = 2;
+/** Below this share of ready grains, even in the moon, the film holds next to no picture. */
+const FAINT = 0.01;
 /** The preview's round in seconds: the film as exposed, the negative developed, the print developed, once more. */
 const PREVIEW = { latent: 1, negative: 5, round: 9 } as const;
 
@@ -98,9 +100,10 @@ function Status({ film, stage, shown }: { film: Film; stage: Stage; shown: Darkr
   const locale = useLocale();
   const n = (v: number) => formatNumber(v, 1, locale);
   const [moon, wall] = stage === "print" ? [shown.moon_print, shown.wall_print] : [shown.moon, shown.wall];
+  const told = stage === "latent" && shown.moon < FAINT ? "faint" : stage;
   return (
     <p className="text-sm font-medium text-primary" role="status">
-      {t(`experiments.darkroom.play.status.${stage}`, {
+      {t(`experiments.darkroom.play.status.${told}`, {
         atoms: n(shown.atoms),
         needed: String(film.threshold),
         moon: n(100 * moon),

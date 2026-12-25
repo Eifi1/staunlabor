@@ -37,6 +37,7 @@ const CHANGES = {
   mug: {},
   narrow: { across_cm: 5 },
   bowl: { across_cm: 25 },
+  // Han's value from a flat vessel, which damped at 1.025 or 2.23 without foam: `play.dying_hint` says so.
   foam: { dying: 2.93 },
   smooth: { second_mm: 0 },
 } as const;

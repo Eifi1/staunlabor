@@ -11,8 +11,8 @@
 
 const G = 9.80665;
 
-/** The static rope: what 150 kg stretch by 2.5 %. */
-export const STATIC_KN = (150 * G) / 0.025 / 1000;
+/** The static rope: what 100 kg more, from a preload of 50 to 150 kg, stretch by 2.5 %. */
+export const STATIC_KN = (100 * G) / 0.025 / 1000;
 /** The standard's drop: the weight, the fall and the rope. */
 export const TEST_KG = 80;
 export const TEST_FALL_M = 4.6;

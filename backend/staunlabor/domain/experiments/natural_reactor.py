@@ -93,6 +93,9 @@ _HALVINGS = 100
 
 @dataclass(frozen=True)
 class Seam:
+    """The seam looked at. Water and foreign matter start at Lamoreaux and Torgerson's rough estimate for Oklo, "fH is
+    about 3, with β = 2" (below their equation 2): three hydrogen atoms are 1.5 water molecules. Both are uncertain."""
+
     #: How long ago, 10⁶ years.
     age_myr: float = 2000.0
     #: Water molecules to one uranium atom while the pores are full.

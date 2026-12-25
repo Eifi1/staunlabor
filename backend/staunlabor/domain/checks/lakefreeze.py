@@ -26,8 +26,9 @@ _MIXING = Source(
     cite="Wikipedia, “Properties of water”, §Density of water and ice",
     url=_PROPERTIES,
     quote="if water were most dense at the freezing point, then in winter the cooling at the surface would lead to "
-    "convective mixing. … As it is, the inversion of the density curve leads to a stable layering for surface "
-    "temperatures below 4 °C, and with the layer of ice that floats on top insulating the water below",
+    "convective mixing. Once 0 °C is reached, the water body would freeze from the bottom up, and all life in it would "
+    "be killed. … As it is, the inversion of the density curve leads to a stable layering for surface temperatures below "
+    "4 °C, and with the layer of ice that floats on top insulating the water below",
 )
 _HEAT = Source(
     cite="Wikipedia, “Properties of water”, §Heat capacity and heats of vaporization and fusion",

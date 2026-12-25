@@ -24,6 +24,14 @@ def test_a_boat_that_comes_in_through_open_gates_changes_no_weight():
         assert shown.motor_kwh == pytest.approx(1.5, abs=1e-9)
 
 
+def test_the_model_s_water_is_shallower_than_the_draught_boats_may_have_at_falkirk():
+    # German Wikipedia: "eine für Boote nutzbare Größe von 21,33 m Länge, 6 m Breite, 1,37 m Tiefgang".
+    assert engine.DEPTH_M == 250.0 / PAGE.area_m2 == 1.25
+    assert engine.DEPTH_M < 1.37
+    # The English article's gondola, 21.3 m by 6.5 m, would hold the 250 t deeper.
+    assert f"{21.3 * 6.5:.0f}" == "138" and f"{250 / (21.3 * 6.5):.1f}" == "1.8"
+
+
 def test_with_equal_troughs_the_motors_bring_the_friction_alone():
     shown = engine.figures(PAGE)
     assert engine.HALF_TURN_S == 240.0

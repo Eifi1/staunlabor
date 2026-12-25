@@ -128,7 +128,8 @@ function statusKey({ sheet, calm, jolts }: Play, pacemaker: boolean): string {
   const last = jolts.at(-1);
   if (last !== undefined && (sheet.steps - last) * STEP < FRESH) return "jolt";
   if (calm) return pacemaker ? "beat" : "last";
-  return last === undefined ? "whirl" : "left";
+  if (last !== undefined) return "left";
+  return pacemaker ? "whirl" : "whirl_off";
 }
 
 /** What the reader is told: the whirl, the jolt, what is left of it, the silence, the beat. */

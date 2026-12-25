@@ -121,6 +121,9 @@ def test_the_figures_the_texts_state():
     one, three, soft, dense = (figures(Rubber(b)) for b in (1.0, 3.0, 14.0, 168.0))
     assert [round(100 * figures(Rubber(b)).share) for b in (0.6, 1.0)] == [31, 80]
     assert round(100 * three.share, 1) == 99.7
+    # Joining takes about a bridge a chain once almost all chains hang together, and less before.
+    joining = [b * (1 - (1 - share(b)) ** 2) - loops(b) for b in (0.6, 1.0, 3.0)]
+    assert [round(j, 2) for j in joining] == [0.31, 0.80, 1.00]
     assert [round(100 * f.closing) for f in (one, three, soft)] == [16, 67, 93]
     assert (round(soft.units), round(dense.units)) == (101, 8)
     assert (round(soft.limit, 1), round(dense.limit, 1)) == (6.8, 2.0)

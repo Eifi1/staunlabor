@@ -8,8 +8,10 @@ the refusals; and the checks' figures held to their words.
 
 from __future__ import annotations
 
+import json
 import math
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 
@@ -20,6 +22,11 @@ pytestmark = pytest.mark.unit
 
 PAGE = engine.Chimney()
 TOWER = engine.Chimney(194.6, 10.16, 37.0, 20.0, 1.0, "sheet")
+LOCALES = Path(__file__).resolve().parents[3] / "frontend/src/shared/i18n/locales/exhibits/chimneydraft"
+#: Schlaich and Schiel on Manzanares, m/s: "the wind speed up to 12", and "can attain a maximum of 15".
+REPORTED_M_S = (12, 15)
+#: Rankine's formula of Péclet's: the grate, "according to the experiments of Peclet", and the leaving air.
+GRATE, LEAVING = 12, 1
 
 
 def test_eight_metres_of_warm_air_weigh_3_5_kg_less_on_a_square_metre():
@@ -123,6 +130,17 @@ def test_as_warm_inside_as_outside_nothing_moves():
 def test_the_solar_tower_reaches_12_7_m_s_on_17_degrees():
     assert TOWER.inside_c - TOWER.outside_c == 17.0 and TOWER.diameter_m == 2 * 5.08
     assert f"{engine.speed_m_s(TOWER):.1f}" == "12.7"
+    assert REPORTED_M_S[0] < engine.speed_m_s(TOWER) < REPORTED_M_S[1]
+
+
+@pytest.mark.parametrize("code", ["de-CH", "en", "es", "fr", "it", "hu", "zh"])
+def test_the_words_have_both_of_the_source_s_speeds_and_the_grate_s_share(code: str):
+    words = json.loads((LOCALES / f"{code}.json").read_text(encoding="utf-8"))["experiments"]
+    case = words["checks"]["cases"]["chimneydraft"]["tower"]
+    for text in (words["chimneydraft"]["model"]["tower"], case["title"], case["why"]):
+        assert all(str(speed) in text for speed in REPORTED_M_S)
+    assert PAGE.losses == GRATE + LEAVING
+    assert str(GRATE) in words["chimneydraft"]["computed"]["assumed"]
 
 
 def test_the_constants_are_the_ones_the_page_names():
@@ -156,11 +174,13 @@ def test_the_checks_hold_and_say_these_figures():
     assert shown == {
         "inches": ("166.9", "167.6"),
         "peclet": ("2.341", "2.341"),
-        "tower": ("12", "12.74"),
+        "tower": ("13.5", "12.74"),
         "summer": ("-3.12", "-3.116"),
         "best": ("293.1", "293.1"),
         "duct": ("3.188", "3.188"),
     }
+    tower = found["tower"]
+    assert all(abs(speed / tower.expected - 1) <= tower.tolerance for speed in REPORTED_M_S)
     assert [key for key, r in found.items() if r.derived] == ["best", "duct"]
     assert f"{found['duct'].expected:.2f}" == "3.19" and f"{found['peclet'].expected:.2f}" == "2.34"
     assert f"{found['inches'].setting['height_m']:.2f}" == "30.48"

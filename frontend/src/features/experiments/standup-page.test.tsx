@@ -74,6 +74,11 @@ describe("getting up from a chair", () => {
     expect(status()).toContain(fill(S.swing, { away: "4.5", speed: "0.40" }));
     setSlider(X.play.speed, 0.1);
     expect(status()).toContain(fill(S.back_swing, { away: "4.5", needed: "0.18", speed: "0.10" }));
+    // 0.4426 m/s are needed: shown rounded up, for 0.44 are too little.
+    setSlider(X.play.lean, 0);
+    setSlider(X.play.shins, 25);
+    setSlider(X.play.speed, 0.44);
+    expect(status()).toContain(fill(S.back_swing, { away: "11.7", needed: "0.45", speed: "0.44" }));
     setSlider(X.play.lean, 60);
     setSlider(X.play.shins, 35);
     setSlider(X.play.speed, 0.8);

@@ -47,10 +47,24 @@ def test_it_does_not_begin_slowly_at_16_mm_it_comes_at_9_mm_a_second():
     assert f"{at(wait_min=60.0).widest_mm:.0f}" == "16"
     assert not at(diameter_mm=15.9).comes and at(diameter_mm=16.0).comes
     assert f"{1000 * at(diameter_mm=16.0).speed_m_s:.1f}" == "8.7"
-    # The softest and the stiffest of the 20 ketchups.
+    # The lowest and the highest value of the 20 ketchups, at 23 and at 45 °C.
     assert f"{at(rest_pa=25.0).widest_mm:.0f}" == "9" and f"{at(rest_pa=65.0).widest_mm:.0f}" == "23"
     # Twice as wide as the page's tube: 12 cm in a third of a second.
     assert f"{at(diameter_mm=28.0).empty_s:.2f}" == "0.34"
+
+
+def test_if_only_what_the_wall_s_pull_had_broken_flowed_the_leap_at_the_limit_would_be_small():
+    """The page counts all the ketchup as loosened at once and says that the break really begins at the wall, so that near
+    the limit it would run "much more slowly at first": the flow summed over the rings alone that bore 45 Pa."""
+
+    def loosened(mm: float, broke_pa: float) -> float:
+        stress, steps = e.wall_pa(mm, 1.0), 20_000
+        rings = ((k + 0.5) / steps for k in range(steps))
+        return mm / 2 * sum(r * r * e.shear_per_s(stress * r) / steps for r in rings if broke_pa * r >= 45.0)
+
+    # 16 mm, coming by itself: 0.2 mm/s where the page has 8.7. 14 mm after the page's jolt: no difference.
+    assert f"{loosened(16.0, e.wall_pa(16.0, 1.0)):.1f}" == "0.2"
+    assert loosened(14.0, e.wall_pa(14.0, 2.0)) == pytest.approx(1000 * at().speed_m_s, rel=0.01)
 
 
 def test_twice_the_push_makes_the_ketchup_52_times_as_fast_and_a_syrup_twice():
@@ -123,6 +137,8 @@ def test_the_six_checks_hold_and_their_figures_are_the_ones_their_words_state():
     for r in found.values():
         assert r.deviation <= r.tolerance, r.key
     assert [r.derived for r in found.values()] == [False, False, False, True, True, True]
+    # "Set it up" stays within the page's slider, which ends at ten minutes.
+    assert all(r.setting["wait_min"] == 10.0 for r in found.values())
     said = {"core": ".4f", "speed": ".2f", "widest": ".2f", "jolt": ".3f", "tilt": ".1f"}
     assert {key: format(found[key].expected, digits) for key, digits in said.items()} == {
         "core": "0.1515",

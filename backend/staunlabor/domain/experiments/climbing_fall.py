@@ -12,8 +12,8 @@ only the fall factor ``f = h/L`` is left in it. The stretch ``x = F·L/M`` grows
 takes (:func:`brake_s`, from the spring's motion): the deeper fall brings more momentum and takes longer to stop.
 
 **The ropes.** The climbing rope is MIT's; in the drop of the standard (80 kg, 4.6 m on 2.6 m of rope, factor 1.77) the
-model has it pull with 9.0 kN, where the standard allows 12 kN (Petzl) and 40 % of stretch (BMC). The static rope just
-meets UIAA 110: 2.5 % at 150 kg, pulled slowly. A climbing rope is stiffer in a fall than when pulled slowly, so the
+model has it pull with 9.0 kN (other summaries of the standard give 4.8 m on 2.8 m), where the standard allows 12 kN (Petzl) and 40 % of stretch (BMC). The static rope just
+meets UIAA 110: 2.5 % more at 150 kg than at the 50 kg it is measured from, pulled slowly. A climbing rope is stiffer in a fall than when pulled slowly, so the
 static rope's pull here is rather too small.
 
 **What it leaves out.** The body, the harness and the knot, which give; the rope slipping in the belayer's hands or
@@ -29,8 +29,8 @@ from dataclasses import dataclass
 
 from staunlabor.domain.experiments.constants import G
 
-#: The static rope: what 150 kg stretch by 2.5 %, in kilonewtons for its whole length.
-STATIC_KN = 150 * G / 0.025 / 1000
+#: The static rope: what 100 kg more, from a preload of 50 to 150 kg, stretch by 2.5 %, in kilonewtons for its whole length.
+STATIC_KN = 100 * G / 0.025 / 1000
 #: The standard's drop: the weight, the fall and the rope.
 TEST_KG = 80.0
 TEST_FALL_M = 4.6

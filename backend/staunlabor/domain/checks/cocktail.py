@@ -1,5 +1,5 @@
 """One voice in the crowd, checked: how much weaker a tone turned over in one ear may be, against what Hirsh's three
-listeners heard at 200, 500 and 1000 Hz; a voice in front and a noise right behind, whose delays are the same; the noise
+listeners heard at 200, 500 and 1000 Hz, against the same tone alike in both ears; a voice in front and a noise right behind, whose delays are the same; the noise
 of a room so full of echo that both ears have nothing of it in common; and how well two inexactly lined up ears cancel,
 averaged over the errors themselves (derived).
 
@@ -26,7 +26,7 @@ _TABLE = Source(
     cite=f"{_HIRSH}, table I",
     url=_HIRSH_URL,
     quote="Thresholds of pure tones masked by white noise (59.1 db S.P.L. per cycle). … Frequency of tone 100 200 500 "
-    "1000 2000 5000 … [tone 0, noise 0] S.P.L. 74.9 74.0 74.9 74.2 75.9 81.3 … [tone 180, noise 0] S.P.L. 69.4 60.4 "
+    "1000 2000 5000 … [tone Mon., noise 0] S.P.L. 73.2 65.7 69.3 72.1 74.4 80.4 … [tone 0, noise 0] S.P.L. 74.9 74.0 74.9 74.2 75.9 81.3 … [tone 180, noise 0] S.P.L. 69.4 60.4 "
     "64.1 66.6 73.4 78.7",
 )
 _GAIN = Source(

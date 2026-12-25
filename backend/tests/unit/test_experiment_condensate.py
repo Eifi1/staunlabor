@@ -7,8 +7,10 @@ what ordinary atoms would do, the room in the higher states, the picture's blur,
 from __future__ import annotations
 
 import itertools
+import json
 import math
 from dataclasses import astuple, replace
+from pathlib import Path
 
 import pytest
 
@@ -18,6 +20,19 @@ from staunlabor.domain.experiments import bose_einstein_gas as e
 pytestmark = pytest.mark.unit
 
 PAGE = e.Gas()
+LOCALES = Path(__file__).resolve().parents[3] / "frontend/src/shared/i18n/locales/exhibits/condensate"
+#: Anderson and others 1995: "2000 atoms" in the end, and the axial width "about a factor of 2 larger" than without
+#: repulsion, in words.
+LEFT_ATOMS = 2000
+TWICE = {
+    "de-CH": "doppelt so breit",
+    "en": "twice as wide",
+    "es": "doble de ancho",
+    "fr": "deux fois plus large",
+    "it": "il doppio",
+    "hu": "kétszer olyan széles",
+    "zh": "两倍",
+}
 
 
 def at(nk: float, **changes: float) -> e.GasFigures:
@@ -46,6 +61,13 @@ def test_the_onset_is_sudden():
     # From 300 to 260 nK, a seventh colder: seven atoms, then over 8000.
     assert f"{at(300).ground:.0f}" == "7"
     assert 8500 < at(260).ground < 8700
+
+
+def test_only_a_few_share_the_state_just_below_the_onset_and_most_at_three_quarters_of_it():
+    assert at(280).share < 0.03
+    assert at(225).share < 0.5 < at(220).share
+    # The cloud starts not even half a millionth of a degree above absolute zero.
+    assert PAGE.temperature_nk < 500
 
 
 def test_the_room_in_the_higher_states_shrinks_with_the_cube():
@@ -174,9 +196,15 @@ def test_the_checks_hold_and_say_how_near():
     assert f"{by_key['wave'].expected():.3f}" == "0.454"
 
 
+@pytest.mark.parametrize("code", ["de-CH", "en", "es", "fr", "it", "hu", "zh"])
+def test_the_words_have_the_first_condensate_s_atoms_and_width(code: str):
+    page = json.loads((LOCALES / f"{code}.json").read_text(encoding="utf-8"))["experiments"]["condensate"]
+    assert str(LEFT_ATOMS) in page["model"]["measured"] and "170" in page["model"]["measured"]
+    assert TWICE[code] in page["model"]["real"]
+
+
 def test_the_first_condensate_s_figures_are_the_source_s():
-    """Anderson and others 1995: about 170 nK (abstract), 2000 atoms in the end, the peak twice as wide along the
-    trap's axis as without repulsion; Dalfovo and others: repulsion lowers the onset by some 4 per cent."""
+    """Anderson and others 1995: about 170 nK (abstract)."""
     assert "170 nanokelvin" in checks._FIRST.quote and "(1995)" in checks._FIRST.cite
     # The reckoning as the page describes it: thirty times the heat, 48 halvings, sixty bells.
     assert (e.CUT, e.HALVINGS, e.TERMS) == (30, 48, 60)

@@ -68,6 +68,7 @@ def test_the_counterweight_shifts_the_range_but_cannot_shrink_it():
     assert (f"{none.empty_tm:.0f}", f"{none.full_tm:.0f}") == ("81", "166")
     assert (f"{even.empty_tm:.0f}", f"{even.full_tm:.0f}") == ("1", "85")
     for f in (none, even, sheet):
+        # 84.49: the ends, each rounded, differ by 84 or 85, so the page says "about" and "rounded".
         assert f"{f.full_tm - f.empty_tm:.0f}" == "84"
     # The largest pull is halved.
     assert sheet.full_tm / even.full_tm == pytest.approx(0.5, rel=1e-12)

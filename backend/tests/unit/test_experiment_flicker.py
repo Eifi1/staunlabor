@@ -20,6 +20,8 @@ LOCALES = Path(__file__).resolve().parents[3] / "frontend/src/shared/i18n/locale
 LUMINANCES = [0.5 * 10 ** (k / 10) for k in range(51)]
 #: Of the 27 people Kang and others asked, those who saw no row of images at 1000 Hz and were left out.
 ASKED, SAW_NONE = 27, 6
+#: Davis and others' ten people: where flicker ended on an even surface, and for half of them with a sharp edge, Hz.
+EVEN_HZ, EDGE_HZ = 65, 500
 
 
 def limit(luminance: float, **change: object) -> float:
@@ -65,6 +67,9 @@ def test_at_48_flashes_the_bright_lamp_flickers_and_the_dim_one_does_not():
 def test_the_mains_lamp_ripples_an_eighteenth_of_what_is_seen():
     assert 1 / figures(replace(PAGE, rate_hz=100)).ripple == pytest.approx(18, abs=0.5)
     corner = engine.corner_hz(trolands(200))
+    # One smoothing stage hardly touches a slow swing; the whole eye holds it back.
+    assert through(1, corner) > 0.99
+    assert contrast_sensitivity(trolands(200), 1) < contrast_sensitivity(trolands(200), 10) / 3
     assert corner == pytest.approx(16.4, abs=0.05)
     assert 1 / through(100, corner) == pytest.approx(6.2, abs=0.05)
     assert through(100, corner) ** 4 < 1 / 1000
@@ -155,6 +160,7 @@ def test_the_checks_hold_and_are_what_their_words_say():
     assert held["slope"].measured == pytest.approx(15.35, abs=0.005)
     assert held["retina"].measured == pytest.approx(4.51, abs=0.005)
     assert held["projector"].measured == pytest.approx(59.6, abs=0.05)
+    assert held["projector"].expected == EVEN_HZ
     assert held["projector"].deviation == pytest.approx(0.08, abs=0.005)
     assert held["hard"].measured == pytest.approx(1.273, abs=0.0005)
     assert held["mains"].measured == pytest.approx(0.056, abs=0.0005)
@@ -170,10 +176,11 @@ def test_the_words_carry_these_figures_in_every_language(code):
     words = own["flicker"]
     stated = {
         card["summary"]: ("59", "43"),
+        words["play"]["luminance_hint"]: ("200", "20"),
         words["sweet"]["stages"]: ("100", "1/1000"),
         words["sweet"]["light"]: ("2", "20", "200", "28", "43", "59", "15", "67"),
         words["sweet"]["jump"]: ("1000", "21", "27"),
-        words["model"]["real"]: ("65", "90", "100"),
+        words["model"]["real"]: (str(EVEN_HZ), str(EDGE_HZ), "90", "100"),
         words["model"]["corner"]: (f"16{mark}4", f"18{mark}5"),
     }
     for text, wanted in stated.items():

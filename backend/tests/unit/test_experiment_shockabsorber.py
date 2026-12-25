@@ -3,7 +3,8 @@
 Every figure in the page's sentences is asserted here: the large saloon's 300 and 30 kg, 20,000 and 160,000 N/m and
 1500 N·s/m; its beats of 1.2 and 12.3 Hz, 0.8 s for one bounce; without a damper 3.0 cm up and down after ten seconds,
 no heat at all, the wheel 4.3 of 10 s off the road; with a good one calm after 0.7 s, a worn one 3.1 s, 245 J of heat;
-the jolt, which the damper makes harder, 4.5, 9.1 and 12.8 m/s²; the stiffer spring that bounces as long; on a rough
+the jolt over that bump, which the damper makes harder, 4.5, 9.1 and 12.8 m/s², and softer, 7.0 instead of 8.2, at
+10 km/h on the stiffest spring; the stiffer spring that bounces as long; on a rough
 road the least shaking at 0.20, the least change of load at 0.42, and what the four dampers cost against both. Beside
 them: the two closed forms against their own integrals over the frequency, the undamped drive's energy, a wheel that
 never pulls on the road, the drive's step, the refusals and the checks.
@@ -62,10 +63,16 @@ def test_a_good_damper_calms_the_body_in_0_7_s_a_worn_one_in_3_1():
     assert f"{good.ratio:.2f}" == "0.32" and f"{worn.ratio:.2f}" == "0.08" and f"{hard.ratio:.2f}" == "1.08"
 
 
-def test_the_damper_makes_the_jolt_itself_harder_not_softer():
+def test_over_the_bump_from_the_start_the_damper_makes_the_jolt_harder_not_softer():
     pushes = [_driven(damper_nsm=c)[0].push_ms2 for c in (0.0, WORN, GOOD, HARD)]
     assert [f"{p:.1f}" for p in pushes] == ["4.5", "5.1", "9.1", "12.8"]
     assert pushes == sorted(pushes)
+
+
+def test_driven_slowly_on_the_stiffest_spring_the_good_damper_makes_the_jolt_softer():
+    stiffest = engine.SPRINGS_NM[1]
+    pushes = [_driven(damper_nsm=c, speed_kmh=10.0, spring_nm=stiffest)[0].push_ms2 for c in (0.0, GOOD)]
+    assert [f"{p:.1f}" for p in pushes] == ["8.2", "7.0"]
 
 
 def test_a_stiffer_spring_bounces_faster_and_just_as_long():

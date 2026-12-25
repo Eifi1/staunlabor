@@ -22,6 +22,8 @@ pytestmark = pytest.mark.unit
 
 PAGE = geese.Flock()
 PAIR = replace(PAGE, geese=2)
+#: Hainsworth's median gap between the wing tips of 55 filmed Canada geese, the chart's dashed line.
+MEDIAN_GAP_CM = 19.8
 
 
 def percent(share: float) -> str:
@@ -139,6 +141,7 @@ def test_the_air_sinks_behind_the_wing_and_rises_beside_it():
 def test_the_sources_figures_the_page_quotes():
     """Hainsworth's 36 % at the median gap of 19.8 cm, Cutts and Speakman's 14 % and 2.4 %: theirs, worked out with another
     model. The page's own mean lies near the first, which it does not call a proof."""
+    assert abs(100 * PAGE.gap_m - MEDIAN_GAP_CM) < 0.5
     assert abs(0.36 - vformation_figures(PAGE).mean) < 0.05
     # 2.4 % of the total for 14 % of the induced part: there it is about a sixth of the whole.
     assert round(0.14 / 0.024) == 6

@@ -23,7 +23,7 @@
         "around": "direction du bruit (0° = devant)",
         "pitch": "hauteur du son, Hz",
         "around_caption": "Si le bruit est dans la direction de la voix, ou à sa place en miroir, devant et derrière échangés, le gain est nul. Là où la courbe passe au-dessus des tirets, les deux oreilles entendent le son.",
-        "pitch_caption": "La courbe est le maximum que donne le modèle sans écho. Les cercles sont les moyennes des trois auditeurs de Hirsh, au casque. Le point plein est votre réglage."
+        "pitch_caption": "La courbe est le maximum que donne le modèle sans écho. Les cercles sont les moyennes des trois auditeurs de Hirsh, au casque. Le point plein est votre réglage. La mesure est faite par rapport au même son, identique dans les deux oreilles."
       },
       "play": {
         "title": "Suivez la voix",
@@ -62,7 +62,7 @@
         }
       },
       "sweet": {
-        "two": "Le bruit arrive aux deux oreilles avec un certain retard, la voix avec un autre. Si le cerveau décale le son d’une oreille jusqu’à ce que le bruit coïncide des deux côtés, il peut soustraire l’un de l’autre. Le bruit disparaît. La voix ne coïncide pas après le décalage, il en reste donc quelque chose.",
+        "two": "Selon une théorie de 1963, cela se passe ainsi : le bruit arrive aux deux oreilles avec un certain retard, la voix avec un autre. Si le cerveau décale le son d’une oreille jusqu’à ce que le bruit coïncide des deux côtés, il peut soustraire l’un de l’autre. Le bruit disparaît en grande partie. La voix ne coïncide pas après le décalage, il en reste donc quelque chose.",
         "minus": "Les deux oreilles après le décalage : le bruit n est le même dans les deux, la voix s arrive un peu plus tard dans l’une. Si l’on soustrait l’une de l’autre, n disparaît.",
         "where": "Cela ne marche que si la voix et le bruit ont des retards différents. Si les deux sont devant, la voix disparaît aussi. Il en va de même si le bruit est exactement derrière : là aussi, les deux retards sont nuls. Avec la voix devant et le bruit à 60°, un son de 500 Hz peut être dans ce modèle 9,6 dB plus faible que pour une oreille. C’est comme si le bruit n’avait plus qu’un neuvième de sa puissance.",
         "voice": "On suit donc une voix parmi beaucoup d’autres en profitant de ce qu’elle vient d’ailleurs. Ce n’est pas tout. La tête protège une oreille d’une partie du bruit, et la hauteur de la voix, le sens des mots et l’attention aident aussi. La page ne calcule que la comparaison."
@@ -70,10 +70,10 @@
       "model": {
         "intro": "La théorie s’appelle égalisation et annulation ; Nathaniel Durlach l’a proposée en 1963. Elle dit ce qui en résulte, non où cela se passe dans le cerveau. On ne le sait pas.",
         "phase": "Ce qui compte, c’est de combien les oscillations de la voix et du bruit sont décalées l’une par rapport à l’autre entre les oreilles. Le mieux est une demi-oscillation, 180°. Les oscillations entières ne comptent pas.",
-        "gain": "De combien de décibels le son peut être plus faible avec deux oreilles qu’avec une. En haut se trouve ce qui reste de la voix, en bas ce qui reste du bruit. Un résultat négatif compte pour zéro : ici, une seconde oreille ne nuit jamais.",
+        "gain": "De combien de décibels le son peut être plus faible avec deux oreilles qu’avec une. En haut se trouve ce qui reste de la voix, en bas ce qui reste du bruit. Un résultat négatif compte pour zéro : dans le modèle, une seconde oreille ne nuit jamais. Hirsh a pourtant mesuré une perte quand le son aussi était le même dans les deux oreilles.",
         "why_k": "Si les oreilles se superposaient exactement, k vaudrait 1 et un bruit sans écho disparaîtrait tout à fait. Mais elles ne sont pas si exactes.",
         "errors": "La théorie donne à chaque oreille deux erreurs au hasard : 0,25 de la force et 105 millionièmes de seconde. Pour les sons aigus, c’est une grande partie d’une oscillation. C’est pourquoi k croît vite et le gain se perd.",
-        "measured": "Ira Hirsh a mesuré l’effet en 1948 sur trois auditeurs au casque. Le bruit était le même dans les deux oreilles, le son inversé dans l’une. Cela a apporté 13,6 dB à 200 Hz, 10,8 dB à 500 Hz et 7,6 dB à 1000 Hz. Le modèle donne 14,1, 10,7 et 6,1 dB. À 100 Hz, il se trompe beaucoup : 14,9 dB au lieu de 5,5. Pour les sons aigus, on a encore mesuré environ 2,5 dB, là où le modèle n’a presque plus rien.",
+        "measured": "Ira Hirsh a mesuré l’effet en 1948 sur trois auditeurs au casque. Le bruit était le même dans les deux oreilles, le son inversé dans l’une. Par rapport au même son, identique dans les deux oreilles, cela a apporté 13,6 dB à 200 Hz, 10,8 dB à 500 Hz et 7,6 dB à 1000 Hz. Le modèle donne 14,1, 10,7 et 6,1 dB. La théorie met sur le même plan « identique dans les deux oreilles » et « une seule oreille ». Pour les auditeurs de Hirsh, le son dans une seule oreille était pourtant plus facile à entendre : par rapport à lui, l’inversion n’a apporté que 5,3, 5,2 et 5,5 dB. À 100 Hz, il se trompe beaucoup : 14,9 dB au lieu de 5,5. Pour les sons aigus, on a encore mesuré environ 2,5 dB, là où le modèle n’a presque plus rien.",
         "speech": "La parole est faite de nombreuses hauteurs, et les aiguës gagnent peu. Pour la parole, la comparaison des oreilles apporte jusqu’à 4 dB environ. Dans une étude avec 45 auditeurs, deux voix gênantes, déplacées de devant à 30° de chaque côté, pouvaient être en moyenne 5,6 dB plus fortes ; tout ce qui aide y est compris.",
         "to_locate": "Comment les deux oreilles tirent une direction du même retard :",
         "to_masking": "Pourquoi un son fort en cache un faible :",
@@ -81,7 +81,7 @@
       },
       "computed": {
         "steps": "Les retards sont ceux d’un son continu autour d’une boule rigide de la taille d’une tête, avec une oreille de chaque côté. Il en découle le décalage et, par les formules ci-dessus, le gain. Rien n’est calculé pas à pas dans le temps.",
-        "level": "La force se compte à partir du son qu’une oreille entend tout juste. Pour le son émis, c’est 15,8 dB au-dessus du niveau du bruit dans un hertz, comme dans la mesure de Hirsh à 500 Hz. La page prend cette valeur pour toutes les hauteurs.",
+        "level": "La force se compte à partir du son qu’une oreille entend tout juste. Pour le son émis, c’est 15,8 dB au-dessus du niveau du bruit dans un hertz, la valeur de Hirsh à 500 Hz pour un bruit et un son identiques dans les deux oreilles. Comme la théorie, la page la prend pour limite d’une seule oreille, et cela à toutes les hauteurs.",
         "drawn": "Dans le dessin, le son à 0 dB est aussi fort que le bruit proche de sa hauteur. C’est une règle approximative pour ce qu’une oreille peut encore séparer.",
         "left_out": "Sont laissés de côté l’ombre de la tête et les différences de force entre les oreilles, la vraie parole, l’attention et les différences entre les personnes. L’écho rend ici seulement le bruit moins pareil aux deux oreilles. Il ne brouille pas la voix."
       },
@@ -119,19 +119,19 @@
           "low": {
             "title": "Son inversé à 200 Hz : 13,6 dB",
             "setting": "Casque, le bruit pareil aux deux oreilles, le son inversé dans l’une, 200 Hz.",
-            "reads": "Le gain de la seconde oreille ; comparé aux auditeurs de Hirsh, 74,0 moins 60,4 dB.",
+            "reads": "Le gain de la seconde oreille ; comparé aux auditeurs de Hirsh, 74,0 dB pour le même son identique dans les deux oreilles, moins 60,4 dB pour le son inversé.",
             "why": "Vérifie la théorie sur des personnes. Les gains des trois auditeurs allaient de 11,8 à 14,8 dB, on admet donc 10 %."
           },
           "middle": {
             "title": "Son inversé à 500 Hz : 10,8 dB",
             "setting": "Comme avant, à 500 Hz.",
-            "reads": "Le gain ; comparé aux auditeurs de Hirsh, 74,9 moins 64,1 dB.",
+            "reads": "Le gain ; comparé aux auditeurs de Hirsh, 74,9 dB pour le même son identique dans les deux oreilles, moins 64,1 dB pour le son inversé.",
             "why": "Vérifie la hauteur avec laquelle la page commence. Les auditeurs allaient de 10,2 à 11,2 dB ; on admet de nouveau 10 %."
           },
           "higher": {
             "title": "Son inversé à 1000 Hz : 7,6 dB",
             "setting": "Comme avant, à 1000 Hz.",
-            "reads": "Le gain ; comparé aux auditeurs de Hirsh, 74,2 moins 66,6 dB.",
+            "reads": "Le gain ; comparé aux auditeurs de Hirsh, 74,2 dB pour le même son identique dans les deux oreilles, moins 66,6 dB pour le son inversé.",
             "why": "Vérifie à quelle vitesse le gain baisse. Le modèle donne 6,1 dB, un cinquième de moins ; les auditeurs allaient de 6,0 à 9,0 dB. On admet donc 20 %."
           },
           "behind": {

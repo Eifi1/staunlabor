@@ -24,6 +24,8 @@ HIRSH = {
     1000: ((-41.2, -49.0), (-26.0, -32.0), (-31.2, -40.2)),
 }
 SAME = (74.9, 74.0, 74.9, 74.2, 75.9, 81.3)
+#: The tone in one ear only, the noise still in both (condition 1).
+ONE_EAR = (73.2, 65.7, 69.3, 72.1, 74.4, 80.4)
 FLIPPED = (69.4, 60.4, 64.1, 66.6, 73.4, 78.7)
 NOISE_DB = 59.1
 #: Bronkhorst (2015), after Bronkhorst and Plomp (1988): what the comparison of the ears brings speech at most, dB.
@@ -62,6 +64,13 @@ def test_hirsh_measured_5_5_13_6_10_8_and_7_6_db_and_about_2_5_for_high_tones():
     assert [hz for hz, _ in engine.MEASURED] == [100, 200, 500, 1000, 2000, 5000]
 
 
+def test_against_the_tone_in_one_ear_the_flipped_one_gained_only_5_3_5_2_and_5_5_db():
+    assert [round(one - other, 1) for one, other in zip(ONE_EAR, FLIPPED, strict=True)][1:4] == [5.3, 5.2, 5.5]
+    # The same tone in both ears was heard worse than in one, a loss the theory does not have.
+    assert [round(same - one, 1) for same, one in zip(SAME, ONE_EAR, strict=True)][1:4] == [8.3, 5.6, 2.1]
+    assert engine.gain_db(500, 0, 1.0) == 0
+
+
 @pytest.mark.parametrize(("pitch", "least", "most"), [(200, 11.8, 14.8), (500, 10.2, 11.2), (1000, 6.0, 9.0)])
 def test_his_three_listeners_lay_between_these(pitch: int, least: float, most: float):
     gains = [round(same - other, 1) for same, other in HIRSH[pitch]]
@@ -74,6 +83,7 @@ def test_at_1000_hz_the_model_gives_a_fifth_too_little():
 
 
 def test_the_sound_is_set_by_the_threshold_15_8_db_above_the_noise_in_one_hertz():
+    # Noise and tone the same in both ears; the page takes it as one ear's limit, which Hirsh found 5.6 dB lower.
     assert pytest.approx(SAME[2] - NOISE_DB) == engine.JUST_HEARD_DB
 
 

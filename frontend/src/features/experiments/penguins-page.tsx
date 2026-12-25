@@ -78,6 +78,9 @@ export function PenguinsPreview({ paused }: PreviewProps) {
   return start ? <PenguinsPlay start={start} preview paused={paused} /> : <PreviewPending />;
 }
 
+/** Below this wind the loss in still air depends on how far the grid reaches (the engine's docstring), and the tile says so. */
+const GRID_SHOWS = 0.5;
+
 /** Which of the status lines holds. */
 function statusKind(huddle: Huddle, moving: boolean, shown: HuddleFigures): string {
   if (huddle.turn === 0) return "start";
@@ -146,7 +149,7 @@ function Sliders({ setup, onChange }: { setup: Setup; onChange: (next: Partial<S
   );
 }
 
-function Tiles({ shown }: { shown: HuddleFigures }) {
+function Tiles({ shown, wind }: { shown: HuddleFigures; wind: number }) {
   const { t } = useTranslation();
   const locale = useLocale();
   const n = (v: number, digits: number) => formatNumber(v, digits, locale);
@@ -172,7 +175,14 @@ function Tiles({ shown }: { shown: HuddleFigures }) {
               ? p("wait_none")
               : p("wait_note", { spread: n(100 * shown.spread, 0), chance: n(100 * shown.chance, 0) }),
         },
-        { key: "loss", label: p("loss"), value: 100 * shown.loss, digits: 1, unit: "%", note: p("loss_note") },
+        {
+          key: "loss",
+          label: p("loss"),
+          value: 100 * shown.loss,
+          digits: 1,
+          unit: "%",
+          note: p(wind < GRID_SHOWS ? "loss_note_calm" : "loss_note"),
+        },
         {
           key: "open",
           label: p("open"),
@@ -335,7 +345,7 @@ function PenguinsPlay({ start, preview = false, paused = false }: { start: Setup
         <div className={SIDE.column}>
           <Status huddle={huddle} moving={moving} shown={shown} />
           <Sliders setup={setup} onChange={(next) => restart({ ...setup, ...next })} />
-          <Tiles shown={shown} />
+          <Tiles shown={shown} wind={setup.wind} />
         </div>
       </div>
     </WidgetCard>

@@ -11,12 +11,13 @@ there of it, both in proportion to the degrees below: ``dS/dt = g·(T_m − T)·
 ``m·(T − T_m)·S``. In the solid, ``U`` turns into ``V`` with a time of one day. ``rebuilt`` counts what took that way.
 The temperature runs towards the bath's as a body's in air does, ``T = B + (T₀ − B)·e^(−t/τ)``.
 
-**What is measured and what is ours.** The day fits two measurements: after 24 hours at rest at 23 °C forms IV and V
-stood side by side, after 4 days at 20 °C all was V (the same paper). Every other rate is **chosen**, so that the shares
+**What is measured and what is ours.** The day is chosen to fit two measurements on two materials roughly: **refined** cocoa
+butter stood in forms IV and V after 24 hours at rest at 23 °C, chocolate (90 % cocoa, first an hour at 5 °C) in V after 4
+days at 20 °C (the same paper; its unrefined cocoa butter was in form VI after that one day already). Every other rate is **chosen**, so that the shares
 come out as the sources tell them: tempering ends with some 1 to 3 % of seeds in half an hour (Wikipedia, "Tempered
 chocolate"), and chocolate left to itself sets in the quick forms. Stirring is one factor on both start and growth.
 
-**Left out:** forms I to III each by itself, and VI, which comes only after long storage; the heat set free as the fat
+**Left out:** forms I to III each by itself, and VI altogether; the heat set free as the fat
 sets; sugar, cocoa and milk fat; the part of cocoa butter that stays liquid at room temperature; hardness and gloss,
 which hang on the size of the crystals and on cracks as well as on their form.
 
@@ -43,7 +44,7 @@ START_QUICK = 0.005
 START_FIVE = 1e-6
 #: Melting, per minute and degree above. Chosen.
 MELTING = 2.0
-#: The quick forms turn into V within this time, minutes: a day.
+#: The quick forms turn into V within this time, minutes: a day. Chosen to fit two measurements roughly.
 TURN_MIN = 1440.0
 #: Where the chocolate starts, °C, all of it liquid.
 START_C = 45.0

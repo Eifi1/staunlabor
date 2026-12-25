@@ -71,8 +71,8 @@ describe("the disc that does not tip over", () => {
     press(X.play.no_spin);
     setSlider(X.play.nose, 15);
     expect(status()).toContain(fill(S.over, { deg: "78", m: "17.4" }));
-    // Slower it rears up past upside down, where its pitch jumps from 180° to −180°.
-    setSlider(X.play.speed, 11);
+    // Slower, at 11 m/s, it rears up past upside down, where its pitch jumps from 180° to −180°.
+    setSlider(X.play.speed, 39.6);
     expect(status()).toContain(fill(S.over, { deg: "177", m: "8.2" }));
   });
 

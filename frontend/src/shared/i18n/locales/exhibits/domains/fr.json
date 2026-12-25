@@ -69,7 +69,7 @@
       "model": {
         "intro": "Pierre-Ernest Weiss a proposé en 1906 que le fer se compose de tels domaines. Le modèle présenté est celui de Sethna, Dahmen et Myers : une grille de domaines, chacun avec son pôle nord à droite (+1) ou à gauche (−1). Trois choses poussent sur lui.",
         "push": "La poussée sur un domaine : le champ de la bobine, chacun des quatre voisins avec J dans sa direction (moins au bord) et un champ propre qui représente les saletés et les défauts du lieu.",
-        "turn": "Un domaine ne bascule que lorsque la poussée contre lui atteint la retenue K, vers la droite ou vers la gauche. Entre les deux, il reste comme il est. C’est pourquoi le clou se souvient d’un champ déjà disparu.",
+        "turn": "Un domaine ne bascule que lorsque la poussée contre lui atteint la retenue K, vers la droite ou vers la gauche. Entre les deux, il reste comme il est. Dans le fer doux, K est nul et seuls les voisins le maintiennent dans la direction commune : il reste 91 % quand le champ fort a disparu. Dans l’acier s’y ajoute la retenue.",
         "avalanche": "Un domaine qui bascule pousse désormais ses voisins dans la nouvelle direction. Certains basculent aussi et en entraînent d’autres : une avalanche. De plein gauche à plein droite, le clou doux du départ a besoin de 313 sauts de ce genre ; au plus grand, 94 domaines basculent.",
         "dirt": "Ce sont les défauts qui décident de la taille des sauts. Avec un fer presque propre (0,3), les 1728 domaines basculent en un seul saut dans le modèle. Avec énormément de défauts (4), il y a 827 sauts, et aucun n’entraîne plus de 19 domaines.",
         "grip": "La retenue K est notre ajout et représente l’acier dur, qui tient ferme ses domaines. Elle décale chaque saut d’exactement K et n’en change aucun : avec K = 1,5, il faut un champ contraire de 2,53 au lieu de 1,03 pour en retourner la moitié.",
@@ -82,7 +82,7 @@
       "computed": {
         "system": "Le champ n’avance pas par pas fixes, mais va droit à la valeur où le prochain domaine cède.",
         "next": "Le champ du prochain saut en allant vers la droite : le plus petit auquel bascule l’un des domaines qui pointent à gauche. On essaie ensuite ses voisins, puis les leurs, jusqu’au calme.",
-        "order": "L’ordre dans lequel on traite une avalanche est sans importance. Et quand le champ revient d’un détour à sa plus haute valeur jusque-là, chaque domaine pointe exactement comme avant.",
+        "order": "L’ordre dans lequel on traite une avalanche est sans importance. Et quand le champ revient d’un détour à sa plus haute valeur jusque-là, chaque domaine pointe exactement comme avant, à condition que le détour ne soit pas descendu sous la valeur où le trajet a commencé.",
         "shake": "Un coup donne un instant à chaque domaine un champ au hasard, d’une dispersion de 2 ; puis le clou se calme sans ce champ. Au chauffage, chaque direction est tirée au sort, puis le clou se calme dans le champ de la bobine. Les deux sont supposés.",
         "full": "La pleine aimantation du fer à température ambiante : la mesure de Crangle et Goodman (1971) multipliée par la masse volumique.",
         "left_out": "Sont laissés de côté le champ propre du clou, plus de deux directions, les parois mobiles, l’agitation de la chaleur et les courants de Foucault. Les champs sont des nombres du modèle, pas des mesures."

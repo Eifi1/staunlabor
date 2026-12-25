@@ -10,7 +10,8 @@ weighs ``m`` more.
 **The wheel** is the Falkirk Wheel's in numbers (Wikipedia, "Falkirk Wheel"): 24 m of rise; two gondolas of 50 t, which
 "always carry a combined weight of 500 tonnes … of water and boats"; 22.5 kW for its motors and 1.5 kWh for a half-turn,
 so 240 s ("etwa vier Minuten", German Wikipedia). A trough's water covers "rund 200 m²" (German Wikipedia), so the 250 t
-stand 1.25 m deep: a mean depth, worked out here.
+stand 1.25 m deep: the page's own rough figure. The real water must be deeper, since the same article allows boats 1.37 m
+of draught, and the English one's gondola, 21.3 m by 6.5 m, has 138 m², on which 250 t stand 1.8 m deep.
 
 **The half-turn** (:func:`figures`, :func:`power_kw`). Turned evenly, a trough's height goes as ``h/2·(1 − cos θ)``. If
 the sinking trough is ``Δm`` heavier it gives ``W = Δm·g·h`` over the half-turn, and at each moment

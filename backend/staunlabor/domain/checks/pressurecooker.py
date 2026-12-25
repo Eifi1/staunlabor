@@ -211,7 +211,7 @@ CASES: tuple[Case, ...] = (
         unit="min",
         expected=lambda: 17.0,
         measured=lambda: engine.figures(engine.Cooker(edge_cm=3.0, height_m=_height_for(99.5))).open.done_min,
-        # The paper reckoned by hand from ten places and by trapezia; the engine comes to 16.25 min.
+        # The paper reckoned ten places in the cube by computer and summed by trapezia; the engine comes to 16.25 min.
         tolerance=0.05,
         sources=(_CUBES, _PLACE, _LAW),
         setting=_setting(edge_cm=3.0, height_m=_height_for(99.5)),

@@ -68,7 +68,23 @@ def test_the_curves_meet_the_measured_points_as_the_text_says() -> None:
     assert max(abs(engine.speed("hastenrath", h) / c - 1) for h, c in engine.HASTENRATH) == pytest.approx(
         0.19, abs=0.005
     )
-    assert max(h for h, _ in engine.FINKEL + engine.HASTENRATH) == 7
+    # "The two counts reach up to 7 m and up to 5.5 m."
+    assert max(h for h, _ in engine.FINKEL) == 7
+    assert max(h for h, _ in engine.HASTENRATH) == 5.5
+
+
+def test_hastenrath_s_own_count_of_finkel_s_years_was_lower() -> None:
+    # The black triangle at 3 m in the paper's figure 8, 15.4 m a year; the page says "about 15", and Finkel's "17 to 18".
+    assert round(15.4) == 15
+    finkel = sorted(c for h, c in engine.FINKEL if h == 3)
+    assert [round(c) for c in finkel] == [17, 18]
+    assert [round(1 - 15.4 / c, 2) for c in finkel] == [0.09, 0.15]
+
+
+def test_no_dune_is_lower_than_the_metre_below_which_none_lasts() -> None:
+    # "They are never lower than, say, 1 m in mature dunes regions" (the paper, 2.2).
+    assert min(h for h, _ in engine.FINKEL + engine.HASTENRATH) == 1
+    assert engine.HEIGHT_M[0] > 1
 
 
 def test_the_shapes_are_the_paper_s_averages() -> None:

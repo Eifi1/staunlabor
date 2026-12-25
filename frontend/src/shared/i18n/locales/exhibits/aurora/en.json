@@ -3,7 +3,7 @@
     "aurora": {
       "at": {
         "look": "On the left stands an aurora by height, from 90 to 400 km. Electrons fall into the air from above and set it glowing. Below, the curtain is green, above it is red. Both colours come from the same substance: single atoms of oxygen.",
-        "why": "An excited oxygen atom does not shine at once. For the green light it waits three quarters of a second on average, for the red more than two minutes. If another particle strikes it first, the energy is lost without light. Low down the air is so dense that hardly an atom has two minutes’ peace. So only the green remains there.",
+        "why": "An excited oxygen atom does not shine at once. For the green light it waits three quarters of a second on average, for the red more than two minutes. If a hit takes its energy first, it stays dark. Most hits do the green state no harm, the red one is far easier to upset. Low down the air is so dense that the red state hardly ever lasts until it shines. So only the green remains there.",
         "stop": "Move the height and look on the right how many atoms in a hundred get to shine. Then stop the electrons: which colour goes out first?"
       },
       "view_scene": "An aurora by height, green below and red above, beside it a hundred excited oxygen atoms for each colour, filled those that shine",
@@ -18,7 +18,7 @@
         "red": "red, half of them from {{km}} km",
         "axis_share": "of 100 excited atoms shine",
         "axis_height": "Height in km",
-        "caption": "Drawn through the green, dashed the red. The dot stands where half the red atoms shine before they are struck."
+        "caption": "Drawn through the green, dashed the red. The dot stands where half the red atoms shine before a hit takes their energy."
       },
       "sweet": {
         "trick": "The colour tells how much peace an atom had. At 110 km a particle that takes the green state’s energy strikes after 30 s on average. By then the atom has long shone. The red state loses it to a hit after only 16 thousandths of a second: of ten thousand atoms about one shines. At 300 km that takes 167 s, and more than half shine red.",
@@ -41,7 +41,7 @@
         "balance": "N falls at the rate a. Z gets what N loses, and itself loses at the rate g.",
         "solved": "So much green is left after the time t if everything was in balance before. The red has only one store and simply falls exponentially. At 114 km less than a hundredth of the green is left after 5 s. At 285 km 38 % of the red still remains after a minute.",
         "sources": "The air is the U.S. Standard Atmosphere of 1976, at 21 heights from its table, joined in between by straight lines in the logarithm. The rates of shining come from NIST, the losses from an article by Chiang and others (2018) and from the computer model GLOW. We could not read Fang’s article; its numbers stand in the software package eppaurora. The numbers for the detour by way of nitrogen are given by Whiter and others (2022) and Llewellyn and others (1999).",
-        "left_out": "Left out are the blue and red light of nitrogen, which gives strong auroras a violet hem below, and further sources of the green that count mostly low down. Also, every green flash leaves an atom in the red state; that is not counted. Real electrons have many energies at once, and the air over the poles is not always the Standard Atmosphere."
+        "left_out": "Left out are the blue and red light of nitrogen, which gives strong auroras a violet hem below, and further sources of both colours: oxygen ions that catch an electron, for one, feed both. Also, every green flash leaves an atom in the red state; that is not counted. Real electrons have many energies at once, and the air over the poles is not always the Standard Atmosphere."
       },
       "symbols": {
         "P": "share of the excited atoms that shine",
@@ -80,7 +80,7 @@
           "fast": "fast ones"
         },
         "height": "Height",
-        "height_hint": "Here you look how often an atom is struck. The marks stand at 110 and 300 km.",
+        "height_hint": "Here you look how soon a hit takes an atom’s energy. The marks stand at 110 and 300 km.",
         "fast": "Energy of the fast ones",
         "fast_hint": "More energy gets deeper. The slow electrons always have 0.2 keV. With “both” each kind brings half the energy.",
         "off": "Time since the stop",
@@ -93,7 +93,7 @@
         "pairs": "Ion pairs per keV",
         "caption": "The colours are as bright as the model makes them there; what is faint is raised so that the red can be seen. On the right each circle is an excited atom.",
         "status": {
-          "wait": "At {{km}} km an atom in the green state is struck after {{green}}, one in the red state after {{red}}. So {{green_share}} of the green ones and {{red_share}} of the red ones get to shine.",
+          "wait": "At {{km}} km a hit takes the energy from the green state after {{green}} on average, from the red one after {{red}}. So {{green_share}} of the green atoms and {{red_share}} of the red ones get to shine.",
           "off": "{{s}} s after the stop, what is left here of the green light: {{green}}, of the red: {{red}}."
         }
       }
@@ -115,17 +115,17 @@
             "step": "The rates added up give 0.007475 a second. One divided by the sum is the mean waiting time, 133.8 s."
           },
           "green_hit": {
-            "title": "At 100 km: a hit after 9.03 s",
+            "title": "At 100 km: energy lost after 9.03 s",
             "setting": "100 km up, a row of the Standard Atmosphere.",
             "reads": "The number of particles from the table, the loss coefficients from the GLOW model.",
-            "why": "Checks why green is possible low down: it waits less long than the next hit takes.",
+            "why": "Checks why green is possible low down: it mostly shines before a hit takes its energy.",
             "step": "At 195.08 K it is 4.298·10¹¹ · 2·10⁻¹⁴ = 0.0086 a second by atoms and 2.151·10¹² · 4.75·10⁻¹⁴ = 0.1021 by molecules. One over the sum is 9.03 s."
           },
           "red_hit": {
-            "title": "At 250 km: a hit after 47.6 s",
+            "title": "At 250 km: energy lost after 47.6 s",
             "setting": "250 km up, a row of the Standard Atmosphere.",
             "reads": "The number of particles from the table, the loss coefficients from an article of 2018.",
-            "why": "Checks why red needs height: even here the hit often comes before the light.",
+            "why": "Checks why red needs height: even here a hit often takes the energy before the light comes.",
             "step": "At 941.3 K it is 0.01082 a second by nitrogen, 0.00077 by oxygen molecules and 0.00941 by oxygen atoms. One over the sum is 47.6 s."
           },
           "warm": {
@@ -145,7 +145,7 @@
       "symbols": {
         "aurora_tau": "mean wait until the light",
         "aurora_A": "rate of shining, all lines together",
-        "aurora_t": "time until the hit, on average",
+        "aurora_t": "time until a hit takes the energy, on average",
         "aurora_k": "loss coefficient for the gas in question",
         "aurora_n": "particles in a cubic centimetre",
         "aurora_T": "temperature of the air",

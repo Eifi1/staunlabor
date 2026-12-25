@@ -35,6 +35,11 @@ _KHARKIV = Source(
     "is 18.0◦ C. After 5 hours the system temperature is equal to 13.5◦ C. Further, the temperature slowly decreases, "
     "approximately following an exponential law.",
 )
+_THEIR_POT = Source(
+    cite="O. Luniachek, R. Timchenko, O. Golubov, “Cooling jug physics”, arXiv:1710.00667 (2017), caption of figure 7",
+    url="https://arxiv.org/abs/1710.00667",
+    quote="Outer pot: Height 40cm, Diameter - 18cm, Thickness - 6mm. We used 10 kg of sand and 0.8 litres of water.",
+)
 _ROOM_WIND = Source(
     cite="O. Luniachek, R. Timchenko, O. Golubov, “Cooling jug physics”, arXiv:1710.00667 (2017), table 1 and its text",
     url="https://arxiv.org/abs/1710.00667",
@@ -159,7 +164,7 @@ CASES: tuple[Case, ...] = (
         measured=lambda: engine.figures(_IN_KHARKIV).drop_k,
         # Between 0.3 and 1.7 m/s, the paper's own range of draughts, the model's drop runs from 3.8 to 4.8 K.
         tolerance=0.16,
-        sources=(_KHARKIV, _ROOM_WIND),
+        sources=(_KHARKIV, _ROOM_WIND, _THEIR_POT),
         setting=asdict(_IN_KHARKIV),
     ),
     Case(

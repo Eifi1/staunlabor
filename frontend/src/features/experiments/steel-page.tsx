@@ -33,8 +33,12 @@ import { useExperimentsDefaults } from "./use-experiments";
 /** How long the film of a cooling takes, whatever it took, and how long the preview then shows the cold blade, s. */
 const FILM_S = 8;
 const HOLD_S = 3;
-/** The thick bar: its middle comes too late, and only its skin gets hard. */
+/** The thick plate: its middle comes too late, and only its skin gets hard. */
 const THICK: Blade = { medium: "water", thickness_mm: 25 };
+/** Up to so much pearlite in the middle the blade is called hard right through. */
+const HARD_THROUGH = 0.1;
+/** Up to this share of the way to the middle the hard layer is called a skin. */
+const SKIN = 0.25;
 
 type Say = (key: string, o?: Record<string, string>) => string;
 
@@ -85,10 +89,10 @@ export function SteelPage() {
 }
 
 let thick: History | null = null;
-/** The thick bar's cooling, reckoned once, for the overview's card. */
+/** The thick plate's cooling, reckoned once, for the overview's card. */
 const thickWhole = (): History => (thick ??= history(THICK));
 
-/** The thick bar cold, then cooling in water, again and again, for the overview. */
+/** The thick plate cold, then cooling in water, again and again, for the overview. */
 export function SteelPreview({ paused }: PreviewProps) {
   const defaults = useExperimentsDefaults();
   const { running } = useRunning({ preview: true, paused });
@@ -100,12 +104,16 @@ export function SteelPreview({ paused }: PreviewProps) {
   return <CutView blade={THICK} whole={whole} step={stepAt(into < 0 ? null : into)} shown={figures(THICK, whole)} />;
 }
 
-/** What the reader is told of the cold blade: hard throughout, a hard skin only, or too slow. */
-function statusOf(p: Say, shown: SteelFigures, locale: string): string {
+/** What the reader is told of the cold blade: hard throughout, partly, outside or as a skin only, or too slow. */
+function statusOf(p: Say, blade: Blade, shown: SteelFigures, locale: string): string {
   const [middle, face] = [shown.hrc[0], shown.hrc[LAYERS]].map((hrc) => formatNumber(hrc, 0, locale));
-  if (shown.pearlite[0] < 0.5) return p("status.hard", { middle, face });
-  if (shown.hard_mm > 0) return p("status.skin", { middle, face, mm: formatNumber(shown.hard_mm, 1, locale) });
-  return p("status.soft", { middle, share: formatNumber(100 * shown.pearlite[0], 0, locale) });
+  const share = formatNumber(100 * shown.pearlite[0], 0, locale);
+  const mm = formatNumber(shown.hard_mm, 1, locale);
+  if (shown.pearlite[0] < HARD_THROUGH) return p("status.hard", { middle, face });
+  if (shown.pearlite[0] < 0.5) return p("status.part", { middle, face, share });
+  if (shown.hard_mm > (SKIN * blade.thickness_mm) / 2) return p("status.deep", { middle, face, mm, share });
+  if (shown.hard_mm > 0) return p("status.skin", { middle, face, mm });
+  return p("status.soft", { middle, share });
 }
 
 function SteelTiles({ shown }: { shown: SteelFigures }) {
@@ -203,7 +211,7 @@ function SteelPlay({ start }: { start: SteelRequest }) {
             </Button>
           </div>
           <p className="min-h-16 text-sm font-medium text-primary" role="status">
-            {cooling ? p("status.cooling") : statusOf(p, shown, locale)}
+            {cooling ? p("status.cooling") : statusOf(p, blade, shown, locale)}
           </p>
         </div>
         <div className={`${SIDE.views} mx-auto w-full max-w-2xl`}>

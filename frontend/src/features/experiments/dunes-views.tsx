@@ -220,12 +220,17 @@ export function ChaseView({ chase, years, look }: { chase: Chase; years: number;
 /** The chart: its frame, px, its axes' ends and marks. */
 const CHART = { width: 320, height: 240, left: 28, right: 310, top: 42, base: 204 } as const;
 const AXES = { x: 16, y: 36, ticksX: [0, 5, 10, 15], ticksY: [0, 10, 20, 30] } as const;
-/** The heights, m, between which dunes were measured, and where the curves end. */
-const DRAWN = { from: 1, measured: 7, to: 15 } as const;
+/** The heights, m, between which the curves are drawn. */
+const DRAWN = { from: 1, to: 15 } as const;
 const POINTS: Record<Wind, typeof FINKEL> = { finkel: FINKEL, hastenrath: HASTENRATH };
+/** The lowest and the highest dunes of a count, m: beyond them its curve is dashed. */
+const measured = (wind: Wind) => {
+  const heights = POINTS[wind].map(([height]) => height);
+  return { from: Math.min(...heights), to: Math.max(...heights) };
+};
 const WIND_HUES: Record<Wind, number> = { finkel: 0, hastenrath: 1 };
 
-/** Speed against height, measured and by the formula, for the two counts of years; dashed where nothing was measured. */
+/** Speed against height, measured and by the formula, for the two counts of years; dashed outside each count's own heights. */
 export function SpeedChart() {
   const { t } = useTranslation();
   const locale = useLocale();
@@ -248,8 +253,9 @@ export function SpeedChart() {
       <line x1={CHART.left} y1={CHART.top} x2={CHART.left} y2={CHART.base} stroke="currentColor" />
       {(["finkel", "hastenrath"] as const).map((wind, k) => (
         <g key={wind} stroke={hue(WIND_HUES[wind])} fill="none" strokeWidth={1.8}>
-          <polyline points={curve(wind, DRAWN.from, DRAWN.measured)} />
-          <polyline points={curve(wind, DRAWN.measured, DRAWN.to)} strokeDasharray="5 4" />
+          <polyline points={curve(wind, measured(wind).from, measured(wind).to)} />
+          <polyline points={curve(wind, DRAWN.from, measured(wind).from)} strokeDasharray="5 4" />
+          <polyline points={curve(wind, measured(wind).to, DRAWN.to)} strokeDasharray="5 4" />
           <g fill={hue(WIND_HUES[wind])} stroke="none">
             {POINTS[wind].map(([height, pace]) => (
               <circle key={`${height} ${pace}`} cx={p1(x(height))} cy={p1(y(pace))} r={2.8} />

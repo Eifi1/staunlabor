@@ -50,6 +50,14 @@ def test_at_its_own_period_a_hardly_damped_mass_writes_ten_times_the_floor() -> 
     assert max(engine.response(0.05 * k, 5.0, 0.7).paper for k in range(4, 201)) < 1.001
 
 
+def test_a_swing_as_large_as_the_floors_can_still_be_another_way() -> None:
+    """The size within 5 %, yet the pen up to 1.4 and 2 times the floor's way off it: the page's status ``late``."""
+    for ground_s, damping, off in ((5.0, 0.5, 1.41), (7.0, 0.05, 2.03)):
+        settled = engine.response(ground_s, 5.0, damping)
+        assert settled.paper == pytest.approx(1, abs=0.05)
+        assert settled.mass == pytest.approx(off, abs=0.005)
+
+
 def test_too_much_on_the_paper_needs_less_than_1_over_root_2_of_damping() -> None:
     for damping in (math.sqrt(0.5), 0.8, 1.0, 1.5):
         assert max(engine.response(0.05 * k, 5.0, damping).paper for k in range(4, 201)) <= 1 + 1e-12

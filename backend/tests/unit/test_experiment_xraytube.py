@@ -88,6 +88,8 @@ def test_the_lines_come_only_above_the_threshold_259_rays_a_million_electrons_at
     assert 0 < figures(replace(PAGE, voltage_kv=70.0)).line_rays < 1
     # At twice the threshold the bracket is one: N₀, a ray a thousand electrons.
     assert f"{engine.lines_made(replace(PAGE, voltage_kv=2 * edge)):.5f}" == "0.00103"
+    # Storm's abstract: the formula "agrees with calculation for U0<3"; his calculation, no measurement.
+    assert "agrees with Storm’s calculation" in MODEL["lines_numbers"]
     # Storm's formula is his up to three times the threshold.
     assert not any(figures(replace(PAGE, voltage_kv=v)).rough for v in (20.0, 150.0))
     assert not figures(engine.Setup("molybdenum", 59.0)).rough and figures(engine.Setup("molybdenum", 61.0)).rough
@@ -109,6 +111,7 @@ def test_2_5_mm_of_aluminium_leave_42_percent_and_take_the_soft_rays():
 
     assert (f"{100 * soft('made'):.0f}", f"{100 * soft('filtered'):.0f}") == ("45", "11")
     assert "42% of the rays" in MODEL["filter_numbers"] and "45 to 11%" in MODEL["filter_numbers"]
+    assert "share of that energy in rays below 30 keV" in MODEL["filter_numbers"]
     # "Almost all" of them would stay in the body: of what the unfiltered beam has below 30 keV, 5 cm let 2 % through.
     bare = [c for c in engine.channels(replace(PAGE, filter_mm=0.0)) if c.kev < 30]
     assert sum(c.flesh for c in bare) / sum(c.filtered for c in bare) < 0.03

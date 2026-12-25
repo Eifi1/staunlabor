@@ -75,6 +75,16 @@ describe("four atoms of silver", () => {
     await waitFor(() => expect(status()).toBe(fill(M.play.status.latent, { atoms: "2.0", moon: "86.5", needed: "1" })));
   });
 
+  it("says that there is next to nothing to develop after too little light", async () => {
+    renderWithProviders(<DarkroomPage />);
+    await film();
+    // On a logarithmic track the value is typed.
+    const box = screen.getByRole("textbox", { name: new RegExp(`^${M.play.light}`) });
+    fireEvent.change(box, { target: { value: "0.1" } });
+    fireEvent.blur(box);
+    await waitFor(() => expect(status()).toBe(fill(M.play.status.faint, { needed: "4" })));
+  });
+
   it("puts a new film in, not yet developed", async () => {
     renderWithProviders(<DarkroomPage />);
     await film();

@@ -33,8 +33,10 @@ domain gives way; that one turns, presses on its neighbours, some of them turn
 too, until all is quiet: one jump. Then the field moves on. Because every
 neighbour presses the same way, the order in which they turn does not matter
 (the "no passing" rule: Sethna et al., Phys. Rev. Lett. 70, 3347, 1993), and a
-field that goes back and comes again to where it was finds the nail exactly as
-it left it, domain by domain, the return-point memory of the same paper.
+field that goes back and comes again to its highest value finds the nail exactly
+as it left it, domain by domain, the return-point memory of the same paper. That
+holds only while the detour stays within the range already travelled: a new nail
+taken from 0 to 1, back to −1 and to 1 again is another nail.
 
 **A blow** (:func:`struck`). A hammer shakes the walls loose; the model shakes
 every domain once with a random field of standard deviation ``BLOW``, lets the

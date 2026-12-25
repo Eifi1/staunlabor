@@ -23,9 +23,9 @@ foot, and the loop closes: ``θ_a = (1 − ε)/(1 − ε·(1 − φ))``, the blo
 body's being one, and ``θ_v = (1 − φ)·θ_a`` as it leaves. The loss is ``C·(T_a − T_v)``.
 
 **What is known and what assumed.** 40 °C in the body (104 °F, Ehrlich and others, "Temperature Regulation and Behavior",
-Stanford), 1.06 g/ml of blood (Wikipedia, "Blood") and 3.5 J/(g K), animal tissue's. **Assumed**: 5 ml of blood a minute
+Stanford), 1.06 g/ml of blood (Wikipedia, "Blood") and 3.5 J/(g K), animal tissue's, taken for blood. **Assumed**: 5 ml of blood a minute
 for both feet together, 3 W/K between the vessels and 0.4 W/K between feet and ground; no source read gives them for a duck.
-Mallards' feet were measured to lose 0.42 kcal an hour between 0 and 20 °C (Kilgore and Schmidt-Nielsen, Condor 77, 475,
+Mallards' feet were measured to lose 0.42 kcal an hour in water of 0 to 20 °C (Kilgore and Schmidt-Nielsen, Condor 77, 475,
 1975, its abstract); the model at its start loses about twice that, and meets it with 7.4 W/K or 3.2 ml a minute.
 
 **What it leaves out.** What the leg loses on the way, the surface veins that go round the exchanger, the pulse and the

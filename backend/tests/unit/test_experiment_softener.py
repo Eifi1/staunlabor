@@ -21,6 +21,10 @@ from staunlabor.domain.experiments import ion_exchange as e
 pytestmark = pytest.mark.unit
 
 PAGE = e.Softener()
+#: Wikipedia, "Sodium chloride (data page)": saturated at 20 °C, a share of the weight; g/cm³ at 20 and 22 % of salt.
+SATURATED, AT_20, AT_22 = 0.2641, 1.1478, 1.164
+#: SVGW leaflet W10 027, table 2: where the six classes of hardness meet, °fH.
+CLASSES_FH = (7, 15, 25, 32, 42)
 FRESH = (0.0,) * e.CELLS
 FULL = (1.0,) * e.CELLS
 
@@ -90,14 +94,34 @@ def test_the_beads_like_lime_far_less_in_brine():
     brine = PAGE.brine_g_l / e.SALT_G
     assert f"{e.CAPACITY_EQ_L / brine:.1f}" == "1.2" and f"{brine:.2f}" == "1.71"
     assert f"{brine / e.tap_eq_l(PAGE):.0f}" == "285"
-    # It never quite turns round on the slider: 6 eq/L, 351 g/L, is where it would.
+    # It never turns round: that would be at 6 eq/L, 351 g/L, and a litre of saturated brine holds about 317 g.
     assert e.beads_share(0.5, 6.0) == pytest.approx(0.5, rel=1e-12)
     assert f"{6 * e.SALT_G:.0f}" == "351"
+    # The density at saturation, along the straight line from 20 to 22 %.
+    dense = AT_22 + (100 * SATURATED - 22) * (AT_22 - AT_20) / 2
+    assert f"{1000 * dense * SATURATED:.0f}" == "317"
     assert e.figures(replace(PAGE, brine_g_l=300.0)).brine_liking > 0.5
 
 
+def test_the_hardness_slider_reaches_all_six_swiss_classes():
+    assert len(CLASSES_FH) + 1 == 6
+    for hardness in (5.0, *CLASSES_FH, 60.0):
+        assert replace(PAGE, hardness_fh=float(hardness)).hardness_fh == hardness
+
+
+def test_the_first_salt_does_the_most_if_there_is_plenty_and_every_gram_the_same_if_there_is_little():
+    def tenths(salt_g: float) -> list[float]:
+        beads = e.brine_run(replace(PAGE, salt_g=salt_g), FULL).beads
+        return [_held(beads[k]) - _held(beads[k + 12]) for k in range(0, e.PARTS, 12)]
+
+    plenty = tenths(100.0)
+    assert plenty[-1] < 0.15 * plenty[0]
+    little = tenths(20.0)
+    assert little == pytest.approx([little[0]] * 10, rel=1e-3)
+
+
 def test_real_softeners_reach_less_than_the_model():
-    """The patent: 240 g of salt for a litre of beads, about 1.1 eq of hardness; the model 1.9."""
+    """The patent, for steam plants in oil extraction, on average: 240 g of salt for a litre of beads, about 1.1 eq of hardness; the model 1.9."""
     model = 2 * e.figures(replace(PAGE, resin_l=1.0, salt_g=240.0)).freed
     assert f"{model:.1f}" == "1.9"
 

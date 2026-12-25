@@ -28,7 +28,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   free: {
-    tex: String.raw`\frac{v}{u} = 2, \qquad \frac{800}{428.6} = 1.87`,
+    tex: String.raw`\frac{v}{u} = \frac{1}{0.46} = 2.17, \qquad \frac{800}{428.6} = 1.87`,
     symbols: [JET, BUCKET],
   },
   board: {

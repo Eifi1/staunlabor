@@ -81,6 +81,10 @@ describe("noise one does not hear", () => {
     setSlider(X.play.strength, 100);
     await waitFor(() => expect(status()).toContain("neither wins"), { timeout: 60_000 });
     expect(screen.getByText(X.play.turn_all_note)).toBeInTheDocument();
+    // Just above, the model has no clear winner yet.
+    setSlider(X.play.strength, 119);
+    await says("6.9 dB in the height");
+    expect(status()).toContain("neither wins");
     setSlider(X.play.strength, 120);
     await says(S.other);
   }, 180_000);

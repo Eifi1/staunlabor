@@ -75,7 +75,7 @@
         "thrust": "La poussée est la masse d’ions par seconde multipliée par leur vitesse. Le courant dit combien il y a d’ions, et la puissance le limite. Le facteur γ retranche ce que le faisceau perd parce qu’il s’élargit et que certains ions portent une double charge.",
         "exhaust": "Dans ce modèle, environ un cinquième du xénon s’échappe sans jamais avoir été un ion. Pour le vaisseau ne compte donc qu’une vitesse d’éjection moyenne de 30,7 km/s.",
         "fitted": "Deux nombres sont ajustés : ε = 221 V et η = 0,796. Ils donnent la poussée et la consommation du moteur de Dawn à son niveau le plus haut, 92,7 mN et 3127 s dans le tableau de la NASA. Nous les supposons les mêmes partout, même là où le moteur n’a jamais tourné.",
-        "jet": "La même chose vue du côté de l’énergie : la puissance du jet se partage entre poussée et vitesse. Deux fois plus vite, c’est deux fois moins fort.",
+        "jet": "La même chose vue du côté de l’énergie : Pₛ est la puissance utile du jet, ici 1414 W. Courant fois tension donneraient 1936 W ; le reste ne sert pas à la poussée, car le faisceau s’élargit et un peu de xénon sort lentement. À puissance utile égale, deux fois plus vite, c’est deux fois moins fort.",
         "rocket": "L’équation des fusées dit combien de vitesse le vaisseau a gagné quand sa masse est passée de m₀ à m. La poussée n’y figure pas. On obtient ici 13,2 km/s, et 1,31 km/s avec le moteur chimique.",
         "dawn": "Jusqu’en juin 2018, la vraie Dawn avait consommé environ 416 kg de xénon et changé ainsi sa vitesse de près de 11,5 km/s, tous les changements additionnés. Pour cela, le moteur a tourné 51 250 heures, presque six ans. Avec autant de xénon, notre modèle arrive à 12,8 km/s en 4,4 ans, car il a toujours la pleine puissance. Loin du Soleil, les cellules solaires donnent moins. Pour 11,5 km/s, un moteur chimique aurait eu besoin dans ce modèle d’environ 33 tonnes d’ergol.",
         "to_staging": "Ce qu’exige l’équation des fusées au départ de la Terre, voyez",
@@ -84,7 +84,7 @@
       "computed": {
         "way": "La consommation par seconde reste la même, la masse baisse donc régulièrement. Le chemin découle alors de l’équation des fusées sous forme fermée, sans petits pas de temps. Le réservoir vide, le vaisseau continue à la même vitesse.",
         "solved": "Le jour où les deux vont aussi vite vient de l’équation des fusées retournée : le jour 196. Celui du rattrapage se cherche par dichotomie : le jour 390. Les deux vaisseaux sont alors à 44 millions de kilomètres. Le moteur chimique est le R-4D, qui orientait les vaisseaux Apollo, avec 489 N et une impulsion spécifique de 312 s, soit 3,06 km/s.",
-        "left_out": "Le Soleil est laissé de côté. Dawn avait surtout besoin de sa poussée pour s’en éloigner et freiner près de Vesta et de Cérès. Manquent aussi les panneaux solaires, qu’un vaisseau chimique n’aurait pas à emporter, le gaz de pilotage et l’usure des grilles. Le modèle ne vérifie pas si un moteur peut fournir autant de courant à 400 V ou supporter 2500 V."
+        "left_out": "Le Soleil est laissé de côté. Dawn avait surtout besoin de sa poussée pour s’en éloigner et freiner près de Vesta et de Cérès. Manquent aussi les panneaux solaires, qu’un vaisseau chimique n’aurait pas à emporter, le carburant des petits propulseurs de pilotage (de l’hydrazine pour Dawn) et l’usure des grilles. Le modèle ne vérifie pas si un moteur peut fournir autant de courant à 400 V ou supporter 2500 V."
       },
       "symbols": {
         "vi": "vitesse d’un ion",
@@ -98,7 +98,7 @@
         "eps": "coût de la production des ions, 221 V",
         "ve": "vitesse d’éjection moyenne",
         "eta": "part du xénon qui sort sous forme d’ions, 0,796",
-        "Ps": "puissance du jet",
+        "Ps": "puissance utile du jet, T·vₑ/2",
         "v": "vitesse gagnée",
         "m0": "masse au départ, réservoir plein",
         "m": "masse à l’instant",
@@ -149,9 +149,9 @@
             "why": "Rien dans le modèle n’est ajusté à ce moteur. La poussée concorde pourtant à 0,5 % près."
           },
           "leg": {
-            "title": "Les 270 premiers jours de Dawn : 1,81 km/s",
+            "title": "Les 270 premiers jours de poussée de Dawn : 1,81 km/s",
             "setting": "Dawn avec 1218 kg au départ, 270 jours à pleine poussée.",
-            "reads": "La vitesse gagnée, comparée au vol.",
+            "reads": "La vitesse gagnée, comparée au vol. Le moteur a fonctionné 270 jours, soit 85 % de la première phase du vol.",
             "why": "Ici, le modèle doit retrouver un vol réel. La consommation concorde aussi : 70 kg dans le modèle, moins de 72 kg pour Dawn."
           },
           "chemical": {

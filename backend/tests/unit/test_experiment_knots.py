@@ -18,6 +18,8 @@ REEF = engine.figures(engine.Setup())
 GRANNY = engine.figures(engine.Setup("granny"))
 #: B. Crowell, "The physics of knots", lightandmatter.com, his table: nylon's friction coefficient.
 NYLON, NYLON_ERROR = 0.22, 0.05
+#: The same table's Dyneema, printed with a question mark (".05-.08?"); in his trials neither knot held in it.
+DYNEEMA = (0.05, 0.08)
 
 
 def of(knot: str, tight: float = 0.0, friction: float = 0.22, **more: float) -> engine.KnotFigures:
@@ -41,6 +43,10 @@ def test_the_thresholds_are_those_the_page_names() -> None:
     assert [round(of(k, 1.0).threshold, 2) for k in engine.KNOTS] == [0.20, 0.24]
     # Within the error of the measured coefficient both knots may hold or slip.
     assert NYLON - NYLON_ERROR < REEF.threshold < GRANNY.threshold < NYLON + NYLON_ERROR
+
+
+def test_in_dyneema_neither_knot_holds_however_tight() -> None:
+    assert not any(of(knot, 1.0, friction).holds for knot in engine.KNOTS for friction in DYNEEMA)
 
 
 def test_the_rope_is_bent_by_1_3_turns_in_the_reef_knot_and_by_0_8_in_the_granny_knot() -> None:

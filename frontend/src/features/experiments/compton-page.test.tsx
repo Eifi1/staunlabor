@@ -85,6 +85,8 @@ describe("the light that bounces like a ball", () => {
     pick(X.play.green);
     expect(status()).toContain(said(S.held, { share: "0.000441", energy: "9.94 µeV", needed: "11.3 eV" }));
     expect(screen.getByText(X.play.too_weak)).toBeInTheDocument();
+    // The lengthening, its share and the wavelength after are a free electron's.
+    expect(screen.getAllByText(X.play.free_only)).toHaveLength(3);
     typeIn(X.play.angle, "0");
     expect(status()).toContain(S.straight);
     expect(screen.getByText(X.play.untouched)).toBeInTheDocument();

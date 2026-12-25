@@ -3,7 +3,7 @@
     "aurora": {
       "at": {
         "look": "A sinistra c’è un’aurora secondo la quota, da 90 a 400 km. Dall’alto cadono elettroni e fanno brillare l’aria. In basso la cortina è verde, in alto è rossa. I due colori vengono dalla stessa sostanza: singoli atomi di ossigeno.",
-        "why": "Un atomo di ossigeno eccitato non brilla subito. Fino alla luce verde aspetta in media tre quarti di secondo, fino a quella rossa più di due minuti. Se prima lo urta un’altra particella, l’energia va persa senza luce. In basso l’aria è così densa che quasi nessun atomo ha due minuti di quiete. Perciò lì resta solo il verde.",
+        "why": "Un atomo di ossigeno eccitato non brilla subito. Fino alla luce verde aspetta in media tre quarti di secondo, fino a quella rossa più di due minuti. Se prima un urto gli toglie l’energia, resta buio. Allo stato verde la maggior parte degli urti non fa nulla; quello rosso è molto più sensibile. In basso l’aria è così densa che lo stato rosso non resiste quasi mai fino a brillare. Perciò lì resta solo il verde.",
         "stop": "Sposti la quota e guardi a destra quanti atomi su cento arrivano a brillare. Poi fermi gli elettroni: quale colore si spegne per primo?"
       },
       "view_scene": "Un’aurora secondo la quota, verde in basso e rossa in alto, e accanto cento atomi di ossigeno eccitati per colore, pieni quelli che brillano",
@@ -18,7 +18,7 @@
         "red": "rosso, la metà da {{km}} km",
         "axis_share": "su 100 atomi eccitati brillano",
         "axis_height": "Quota in km",
-        "caption": "A linea continua il verde, tratteggiato il rosso. Il punto sta dove la metà degli atomi rossi brilla prima di essere urtata."
+        "caption": "A linea continua il verde, tratteggiato il rosso. Il punto sta dove la metà degli atomi rossi brilla prima che un urto le tolga l’energia."
       },
       "sweet": {
         "trick": "Il colore rivela quanta quiete ha avuto un atomo. A 110 km una particella che toglie l’energia allo stato verde arriva in media dopo 30 s. L’atomo ha già brillato da un pezzo. Allo stato rosso la toglie un urto dopo appena 16 millesimi di secondo: su diecimila atomi ne brilla circa uno. A 300 km ci vogliono 167 s, e più della metà brilla in rosso.",
@@ -41,7 +41,7 @@
         "balance": "N diminuisce con il tasso a. Z riceve ciò che N perde e perde a sua volta con il tasso g.",
         "solved": "Tanto verde resta dopo il tempo t se prima tutto era in equilibrio. Il rosso ha una sola riserva e cala semplicemente in modo esponenziale. A 114 km dopo 5 s resta meno di un centesimo del verde. A 285 km dopo un minuto resta ancora il 38 % del rosso.",
         "sources": "L’aria è quella della U.S. Standard Atmosphere del 1976, a 21 quote della sua tabella, unite da rette nel logaritmo. I tassi di emissione vengono dal NIST, le perdite da un articolo di Chiang e altri (2018) e dal modello al computer GLOW. Non abbiamo potuto leggere l’articolo di Fang; i suoi numeri si trovano nel pacchetto software eppaurora. I numeri del giro attraverso l’azoto li danno Whiter e altri (2022) e Llewellyn e altri (1999).",
-        "left_out": "Sono tralasciate la luce blu e rossa dell’azoto, che orla di viola il basso delle aurore forti, e altre sorgenti del verde, che contano soprattutto in basso. Inoltre ogni lampo verde lascia un atomo nello stato rosso; non è contato. Gli elettroni veri hanno molte energie insieme, e l’aria sopra i poli non è sempre quella dell’atmosfera standard."
+        "left_out": "Sono tralasciate la luce blu e rossa dell’azoto, che orla di viola il basso delle aurore forti, e altre sorgenti dei due colori: gli ioni di ossigeno che catturano un elettrone, per esempio, li alimentano entrambi. Inoltre ogni lampo verde lascia un atomo nello stato rosso; non è contato. Gli elettroni veri hanno molte energie insieme, e l’aria sopra i poli non è sempre quella dell’atmosfera standard."
       },
       "symbols": {
         "P": "parte degli atomi eccitati che brillano",
@@ -80,7 +80,7 @@
           "fast": "veloci"
         },
         "height": "Quota",
-        "height_hint": "Qui si guarda quanto spesso un atomo viene urtato. I segni stanno a 110 e 300 km.",
+        "height_hint": "Qui si guarda quanto presto un urto toglie l’energia a un atomo. I segni stanno a 110 e 300 km.",
         "fast": "Energia dei veloci",
         "fast_hint": "Con più energia arrivano più in basso. Gli elettroni lenti hanno sempre 0,2 keV. Con «entrambi» ogni tipo porta metà dell’energia.",
         "off": "Tempo dall’arresto",
@@ -93,7 +93,7 @@
         "pairs": "Coppie di ioni per keV",
         "caption": "I colori sono brillanti quanto li dà il modello in quel punto; ciò che è debole è rialzato perché si veda il rosso. A destra ogni cerchio è un atomo eccitato.",
         "status": {
-          "wait": "A {{km}} km un atomo nello stato verde viene urtato dopo {{green}}, uno nello stato rosso dopo {{red}}. Così arrivano a brillare {{green_share}} dei verdi e {{red_share}} dei rossi.",
+          "wait": "A {{km}} km un urto toglie l’energia allo stato verde in media dopo {{green}}, a quello rosso dopo {{red}}. Così arrivano a brillare {{green_share}} degli atomi verdi e {{red_share}} dei rossi.",
           "off": "{{s}} s dopo l’arresto qui resta della luce verde: {{green}}, della rossa: {{red}}."
         }
       }
@@ -115,17 +115,17 @@
             "step": "I tassi sommati danno 0,007475 al secondo. Uno diviso per la somma è l’attesa media, 133,8 s."
           },
           "green_hit": {
-            "title": "A 100 km: un urto dopo 9,03 s",
+            "title": "A 100 km: energia persa dopo 9,03 s",
             "setting": "A 100 km di quota, una riga dell’atmosfera standard.",
             "reads": "Il numero di particelle viene dalla tabella, i coefficienti di perdita dal modello GLOW.",
-            "why": "Verifica perché il verde è possibile in basso: aspetta meno di quanto tarda il prossimo urto.",
+            "why": "Verifica perché il verde è possibile in basso: di solito brilla prima che un urto gli tolga l’energia.",
             "step": "A 195,08 K sono 4,298·10¹¹ · 2·10⁻¹⁴ = 0,0086 al secondo per gli atomi e 2,151·10¹² · 4,75·10⁻¹⁴ = 0,1021 per le molecole. Uno diviso per la somma dà 9,03 s."
           },
           "red_hit": {
-            "title": "A 250 km: un urto dopo 47,6 s",
+            "title": "A 250 km: energia persa dopo 47,6 s",
             "setting": "A 250 km di quota, una riga dell’atmosfera standard.",
             "reads": "Il numero di particelle viene dalla tabella, i coefficienti di perdita da un articolo del 2018.",
-            "why": "Verifica perché il rosso ha bisogno di quota: anche qui l’urto arriva spesso prima della luce.",
+            "why": "Verifica perché il rosso ha bisogno di quota: anche qui un urto toglie spesso l’energia prima della luce.",
             "step": "A 941,3 K sono 0,01082 al secondo per l’azoto, 0,00077 per le molecole di ossigeno e 0,00941 per gli atomi di ossigeno. Uno diviso per la somma dà 47,6 s."
           },
           "warm": {
@@ -145,7 +145,7 @@
       "symbols": {
         "aurora_tau": "attesa media fino alla luce",
         "aurora_A": "tasso di emissione, tutte le righe insieme",
-        "aurora_t": "tempo fino all’urto, in media",
+        "aurora_t": "tempo finché un urto toglie l’energia, in media",
         "aurora_k": "coefficiente di perdita del gas in questione",
         "aurora_n": "particelle in un centimetro cubo",
         "aurora_T": "temperatura dell’aria",

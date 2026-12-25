@@ -90,6 +90,7 @@ describe("the jolt that stops the chaos", () => {
     renderWithProviders(<DefibPage />);
     await tissue();
     pick(D.play.pacemaker_off);
+    await says(S.whirl_off);
     press(D.play.strike);
     passSeconds(6);
     await says(S.flat);

@@ -36,6 +36,8 @@ const FROM_S = 0.052;
 const WAYS = ["height", "beat"] as const;
 /** So many decibels short of the formula's lead, the beat's reading breaks down. */
 const BROKEN_DB = 3;
+/** The second station's strengths, from the first to below the second, at which neither tune clearly wins the beat. */
+const EVEN = [0.95, 1.2] as const;
 
 const clamp = (v: number, [lo, hi]: readonly [number, number]) => Math.min(hi, Math.max(lo, v));
 
@@ -81,7 +83,7 @@ export function FmradioPreview({ paused }: PreviewProps) {
 /** Which sentence holds: how clear both are, whether the beat has lost its lead, and which station one hears. */
 function statusKind({ kind, strength }: Broadcast, { height_db, beat_db, gain_db }: RadioFigures) {
   if (height_db === null || beat_db === null) return "none";
-  if (kind === "station") return strength < 1 ? "station" : strength > 1 ? "other" : "tie";
+  if (kind === "station") return strength < EVEN[0] ? "station" : strength < EVEN[1] ? "tie" : "other";
   return beat_db - height_db < gain_db - BROKEN_DB ? "broken" : "clear";
 }
 

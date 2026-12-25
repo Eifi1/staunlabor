@@ -3,7 +3,7 @@
     "aurora": {
       "at": {
         "look": "À gauche se dresse une aurore selon l’altitude, de 90 à 400 km. Des électrons tombent d’en haut et font briller l’air. En bas, le rideau est vert, en haut il est rouge. Les deux couleurs viennent de la même matière : des atomes d’oxygène isolés.",
-        "why": "Un atome d’oxygène excité ne brille pas tout de suite. Jusqu’à la lumière verte, il attend en moyenne trois quarts de seconde ; jusqu’à la rouge, plus de deux minutes. Si une autre particule le heurte avant, l’énergie se perd sans lumière. En bas, l’air est si dense que presque aucun atome n’a deux minutes de calme. Il n’y reste donc que le vert.",
+        "why": "Un atome d’oxygène excité ne brille pas tout de suite. Jusqu’à la lumière verte, il attend en moyenne trois quarts de seconde ; jusqu’à la rouge, plus de deux minutes. Si un choc lui prend son énergie avant, il reste sombre. La plupart des chocs ne font rien à l’état vert ; le rouge est bien plus sensible. En bas, l’air est si dense que l’état rouge ne tient presque jamais jusqu’à briller. Il n’y reste donc que le vert.",
         "stop": "Déplacez l’altitude et regardez à droite combien d’atomes sur cent arrivent à briller. Puis arrêtez les électrons : quelle couleur s’éteint la première ?"
       },
       "view_scene": "Une aurore selon l’altitude, verte en bas et rouge en haut, et à côté cent atomes d’oxygène excités par couleur, pleins ceux qui brillent",
@@ -18,7 +18,7 @@
         "red": "rouge, la moitié dès {{km}} km",
         "axis_share": "sur 100 atomes excités, brillent",
         "axis_height": "Altitude en km",
-        "caption": "En trait plein le vert, en tirets le rouge. Le point se trouve là où la moitié des atomes rouges brille avant d’être heurtée."
+        "caption": "En trait plein le vert, en tirets le rouge. Le point se trouve là où la moitié des atomes rouges brille avant qu’un choc ne lui prenne son énergie."
       },
       "sweet": {
         "trick": "La couleur révèle combien de calme un atome a eu. À 110 km, une particule qui prend son énergie à l’état vert arrive en moyenne après 30 s. L’atome a alors brillé depuis longtemps. À l’état rouge, un choc la prend en 16 millièmes de seconde déjà : sur dix mille atomes, un seul environ brille. À 300 km, cela demande 167 s, et plus de la moitié brille en rouge.",
@@ -41,7 +41,7 @@
         "balance": "N diminue au taux a. Z reçoit ce que N perd et perd lui-même au taux g.",
         "solved": "Voilà le vert qui reste après le temps t si tout était en équilibre avant. Le rouge n’a qu’une réserve et décroît simplement de façon exponentielle. À 114 km, il reste après 5 s moins d’un centième du vert. À 285 km, il reste encore 38 % du rouge après une minute.",
         "sources": "L’air est celui de l’U.S. Standard Atmosphere de 1976, à 21 altitudes de sa table, reliées par des droites dans le logarithme. Les taux d’émission viennent du NIST, les pertes d’un article de Chiang et d’autres (2018) et du modèle informatique GLOW. Nous n’avons pas pu lire l’article de Fang ; ses nombres se trouvent dans le logiciel eppaurora. Les nombres du détour par l’azote sont donnés par Whiter et d’autres (2022) et par Llewellyn et d’autres (1999).",
-        "left_out": "On a laissé de côté la lumière bleue et rouge de l’azote, qui borde de violet le bas des aurores fortes, et d’autres sources du vert, qui comptent surtout en bas. De plus, chaque éclat vert laisse un atome dans l’état rouge ; ce n’est pas compté. Les vrais électrons ont beaucoup d’énergies à la fois, et l’air au-dessus des pôles n’est pas toujours celui de l’atmosphère standard."
+        "left_out": "On a laissé de côté la lumière bleue et rouge de l’azote, qui borde de violet le bas des aurores fortes, et d’autres sources des deux couleurs : les ions d’oxygène qui captent un électron, par exemple, nourrissent les deux. De plus, chaque éclat vert laisse un atome dans l’état rouge ; ce n’est pas compté. Les vrais électrons ont beaucoup d’énergies à la fois, et l’air au-dessus des pôles n’est pas toujours celui de l’atmosphère standard."
       },
       "symbols": {
         "P": "part des atomes excités qui brillent",
@@ -80,7 +80,7 @@
           "fast": "rapides"
         },
         "height": "Altitude",
-        "height_hint": "Ici, vous regardez à quelle fréquence un atome est heurté. Les repères sont à 110 et 300 km.",
+        "height_hint": "Ici, vous regardez au bout de combien de temps un choc prend son énergie à un atome. Les repères sont à 110 et 300 km.",
         "fast": "Énergie des rapides",
         "fast_hint": "Avec plus d’énergie, ils vont plus bas. Les électrons lents ont toujours 0,2 keV. Avec « les deux », chaque sorte apporte la moitié de l’énergie.",
         "off": "Temps depuis l’arrêt",
@@ -93,7 +93,7 @@
         "pairs": "Paires d’ions par keV",
         "caption": "Les couleurs sont aussi vives que le modèle les donne à cet endroit ; ce qui est faible est rehaussé pour que l’on voie le rouge. À droite, chaque cercle est un atome excité.",
         "status": {
-          "wait": "À {{km}} km, un atome dans l’état vert est heurté après {{green}}, un atome dans l’état rouge après {{red}}. Ainsi, {{green_share}} des verts et {{red_share}} des rouges arrivent à briller.",
+          "wait": "À {{km}} km, un choc prend son énergie à l’état vert après {{green}} en moyenne, à l’état rouge après {{red}}. Ainsi, {{green_share}} des atomes verts et {{red_share}} des rouges arrivent à briller.",
           "off": "{{s}} s après l’arrêt, il reste ici de la lumière verte : {{green}}, de la rouge : {{red}}."
         }
       }
@@ -115,17 +115,17 @@
             "step": "La somme des taux vaut 0,007475 par seconde. Un divisé par cette somme est le temps d’attente moyen, 133,8 s."
           },
           "green_hit": {
-            "title": "À 100 km : un choc après 9,03 s",
+            "title": "À 100 km : énergie perdue après 9,03 s",
             "setting": "À 100 km d’altitude, une ligne de l’atmosphère standard.",
             "reads": "Le nombre de particules vient de la table, les coefficients de perte du modèle GLOW.",
-            "why": "Vérifie pourquoi le vert est possible en bas : il attend moins longtemps que le prochain choc.",
+            "why": "Vérifie pourquoi le vert est possible en bas : il brille le plus souvent avant qu’un choc ne lui prenne son énergie.",
             "step": "À 195,08 K, cela fait 4,298·10¹¹ · 2·10⁻¹⁴ = 0,0086 par seconde par les atomes et 2,151·10¹² · 4,75·10⁻¹⁴ = 0,1021 par les molécules. Un divisé par la somme donne 9,03 s."
           },
           "red_hit": {
-            "title": "À 250 km : un choc après 47,6 s",
+            "title": "À 250 km : énergie perdue après 47,6 s",
             "setting": "À 250 km d’altitude, une ligne de l’atmosphère standard.",
             "reads": "Le nombre de particules vient de la table, les coefficients de perte d’un article de 2018.",
-            "why": "Vérifie pourquoi le rouge a besoin d’altitude : même ici, le choc vient souvent avant la lumière.",
+            "why": "Vérifie pourquoi le rouge a besoin d’altitude : même ici, un choc prend souvent l’énergie avant la lumière.",
             "step": "À 941,3 K, cela fait 0,01082 par seconde par l’azote, 0,00077 par les molécules d’oxygène et 0,00941 par les atomes d’oxygène. Un divisé par la somme donne 47,6 s."
           },
           "warm": {
@@ -145,7 +145,7 @@
       "symbols": {
         "aurora_tau": "attente moyenne jusqu’à la lumière",
         "aurora_A": "taux d’émission, toutes les raies ensemble",
-        "aurora_t": "temps jusqu’au choc, en moyenne",
+        "aurora_t": "temps jusqu’à ce qu’un choc prenne l’énergie, en moyenne",
         "aurora_k": "coefficient de perte du gaz concerné",
         "aurora_n": "particules dans un centimètre cube",
         "aurora_T": "température de l’air",

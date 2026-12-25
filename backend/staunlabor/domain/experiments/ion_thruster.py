@@ -19,7 +19,7 @@ propellant as the ion engine has xenon.
 
 **What it leaves out.** The Sun and its pull, which is where most of Dawn's push went: it climbed away from the Sun and came to
 rest beside Vesta and Ceres. The sunlight that grows weak on the way out, so that the engine must be throttled. The solar
-panels' weight, which a chemical ship would not need, and the gas kept back for steering. Whether the grids can pass so much
+panels' weight, which a chemical ship would not need, and the fuel of the small steering thrusters (Dawn's burnt hydrazine). Whether the grids can pass so much
 current at a low voltage (the space charge) and stand a high one, and how long they last.
 """
 

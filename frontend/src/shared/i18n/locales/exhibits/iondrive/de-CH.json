@@ -46,7 +46,7 @@
           "start": "Beide Schiffe stehen bereit. Das chemische Triebwerk schiebt mit {{chemical}} N, das ist {{times}}-mal so stark wie die {{mn}} mN des Ionentriebwerks.",
           "behind": "Das chemische Triebwerk brannte nur {{min}} Minuten. Sein Schiff fliegt {{chemical}} km/s und liegt {{lead}} Mio. km vorn. Das Ionenschiff ist bei {{v}} km/s und wird immer schneller.",
           "faster": "Das Ionenschiff ist jetzt schneller, {{v}} gegen {{chemical}} km/s. Es liegt aber noch {{lead}} Mio. km zurück. Um den Tag {{day}} holt es das andere ein.",
-          "faster_empty": "Der Xenontank ist leer. Das Ionenschiff fliegt mit {{v}} km/s weiter und ist schneller als das andere mit {{chemical}} km/s. Es liegt noch {{lead}} Mio. km zurück und holt um den Tag {{day}} auf.",
+          "faster_empty": "Der Xenontank ist leer. Das Ionenschiff fliegt mit {{v}} km/s weiter und ist schneller als das andere mit {{chemical}} km/s. Es liegt noch {{lead}} Mio. km zurück und holt es um den Tag {{day}} ein.",
           "ahead": "Das Ionenschiff liegt {{lead}} Mio. km vorn, fliegt {{v}} km/s und schiebt noch immer. Es hat {{kg}} kg Xenon verbraucht.",
           "over": "Der Xenontank ist leer. Mit {{v}} km/s ist das Ionenschiff {{times}}-mal so schnell wie das andere. Für dieses Tempo hätte das chemische Triebwerk {{need}} t Treibstoff gebraucht."
         }
@@ -75,7 +75,7 @@
         "thrust": "Der Schub ist die Masse der Ionen pro Sekunde mal ihr Tempo. Der Strom sagt, wie viele Ionen es sind, und wird von der Leistung begrenzt. Der Faktor γ zieht ab, was der Strahl verliert, weil er auseinanderläuft und einige Ionen doppelt geladen sind.",
         "exhaust": "Etwa ein Fünftel des Xenons entweicht in diesem Modell, ohne je ein Ion gewesen zu sein. Darum zählt für das Schiff im Mittel nur ein Ausströmtempo von 30.7 km/s.",
         "fitted": "Zwei Zahlen sind angepasst: ε = 221 V und η = 0.796. Damit stimmen Schub und Verbrauch von Dawns Triebwerk auf seiner höchsten Stufe, 92.7 mN und 3127 s in der Tabelle der NASA. Wir nehmen sie überall gleich an, auch dort, wo das Triebwerk nie lief.",
-        "jet": "Dasselbe, von der Energie her gesehen: Was an Leistung im Strahl steckt, teilt sich auf Schub und Tempo auf. Doppelt so schnell heisst halb so stark.",
+        "jet": "Dasselbe, von der Energie her gesehen: Pₛ ist die nutzbare Leistung im Strahl, hier 1414 W. Strom mal Spannung wären 1936 W; der Rest nützt dem Schub nicht, weil der Strahl auseinanderläuft und etwas Xenon langsam entweicht. Bei gleicher nutzbarer Leistung heisst doppelt so schnell halb so stark.",
         "rocket": "Die Raketengleichung sagt, wie viel Tempo das Schiff gewonnen hat, wenn seine Masse von m₀ auf m gesunken ist. Der Schub kommt darin nicht vor. Hier werden es 13.2 km/s, mit dem chemischen Triebwerk 1.31 km/s.",
         "dawn": "Die echte Dawn hatte bis Juni 2018 rund 416 kg Xenon verbraucht und damit ihr Tempo zusammengezählt um fast 11.5 km/s verändert. Das Triebwerk lief dafür 51 250 Stunden, fast sechs Jahre. Unser Modell kommt mit gleich viel Xenon auf 12.8 km/s in 4.4 Jahren, weil es immer volle Leistung hat. Weit weg von der Sonne liefern Solarzellen weniger. Ein chemisches Triebwerk hätte für 11.5 km/s in diesem Modell rund 33 Tonnen Treibstoff gebraucht.",
         "to_staging": "Was die Raketengleichung beim Start von der Erde verlangt, zeigt",
@@ -84,7 +84,7 @@
       "computed": {
         "way": "Der Verbrauch pro Sekunde bleibt gleich, die Masse sinkt also gleichmässig. Aus der Raketengleichung folgt dann der Weg in geschlossener Form, ohne kleine Zeitschritte. Ist der Tank leer, fliegt das Schiff mit gleichem Tempo weiter.",
         "solved": "Den Tag, an dem beide gleich schnell sind, gibt die umgestellte Raketengleichung: Tag 196. Den Tag des Einholens sucht die Seite durch Halbieren: Tag 390. Beide Schiffe sind dann 44 Millionen Kilometer weit. Das chemische Triebwerk ist das R-4D, das in den Apollo-Raumschiffen die Lage regelte, mit 489 N und 312 s spezifischem Impuls, also 3.06 km/s.",
-        "left_out": "Weggelassen ist die Sonne. Dawn brauchte ihren Schub vor allem, um von ihr wegzusteigen und bei Vesta und Ceres abzubremsen. Auch die Solarzellen fehlen, die ein chemisches Schiff nicht mitschleppen müsste, ebenso das Gas zum Steuern und die Abnutzung der Gitter. Ob ein Triebwerk bei 400 V so viel Strom schafft oder 2500 V aushält, prüft das Modell nicht."
+        "left_out": "Weggelassen ist die Sonne. Dawn brauchte ihren Schub vor allem, um von ihr wegzusteigen und bei Vesta und Ceres abzubremsen. Auch die Solarzellen fehlen, die ein chemisches Schiff nicht mitschleppen müsste, ebenso der Treibstoff der kleinen Steuerdüsen (bei Dawn Hydrazin) und die Abnutzung der Gitter. Ob ein Triebwerk bei 400 V so viel Strom schafft oder 2500 V aushält, prüft das Modell nicht."
       },
       "symbols": {
         "vi": "Tempo eines Ions",
@@ -98,7 +98,7 @@
         "eps": "Aufwand, um die Ionen zu machen, 221 V",
         "ve": "mittleres Ausströmtempo",
         "eta": "Anteil des Xenons, der als Ionen austritt, 0.796",
-        "Ps": "Leistung im Strahl",
+        "Ps": "nutzbare Leistung im Strahl, T·vₑ/2",
         "v": "gewonnenes Tempo",
         "m0": "Masse am Anfang, mit vollem Tank",
         "m": "Masse im Moment",
@@ -149,9 +149,9 @@
             "why": "An dieses Triebwerk ist im Modell nichts angepasst. Trotzdem stimmt der Schub auf 0.5 %."
           },
           "leg": {
-            "title": "Dawns erste 270 Tage: 1.81 km/s",
+            "title": "Dawns erste 270 Tage mit Schub: 1.81 km/s",
             "setting": "Dawn mit 1218 kg am Start, 270 Tage voller Schub.",
-            "reads": "Das gewonnene Tempo, verglichen mit dem Flug.",
+            "reads": "Das gewonnene Tempo, verglichen mit dem Flug. Das Triebwerk lief an 270 Tagen, 85 % der ersten Flugphase.",
             "why": "Hier muss das Modell einen echten Flug treffen. Auch der Verbrauch passt: 70 kg im Modell, weniger als 72 kg bei Dawn."
           },
           "chemical": {

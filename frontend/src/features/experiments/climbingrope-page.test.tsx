@@ -43,7 +43,7 @@ describe("not how far, but how much rope", () => {
     press(P.factor);
     expect(await screen.findByText(START)).toBeInTheDocument();
     press(P.static);
-    expect(await screen.findByText(fill(P.status.same, { kn: "9.41", factor: "0.80" }))).toBeInTheDocument();
+    expect(await screen.findByText(fill(P.status.same, { kn: "7.85", factor: "0.80" }))).toBeInTheDocument();
     press(P.climbing);
     expect(await screen.findByText(START)).toBeInTheDocument();
   });

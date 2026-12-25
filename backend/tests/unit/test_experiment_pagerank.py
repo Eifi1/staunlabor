@@ -136,6 +136,11 @@ def test_one_link_from_a_page_taken_in_lets_the_farm_multiply_again():
     assert f"{100 * bare.shares[J]:.1f}" == "3.7"
 
 
+def test_what_enters_counts_the_new_starts_on_the_shop_too():
+    for homes, entering in (((), 0.15 / 18), ((J,), 0.15), ((A, J), 0.075)):
+        assert t.figures(t.Web(homes=homes)).entering == pytest.approx(entering)
+
+
 def test_giving_only_the_ten_a_vote_leaves_the_shop_its_own():
     web = t.Web(homes=tuple(range(10)))
     assert _percent(web)[J] == "5.4" and t.figures(web).place == 7

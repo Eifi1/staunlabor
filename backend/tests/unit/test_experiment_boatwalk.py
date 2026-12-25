@@ -58,7 +58,11 @@ def test_linear_drag_brings_the_boat_back_to_exactly_where_it_began():
     for m in boatwalk_run(s)[::50]:
         u = engine.walk(s, m.t_s)[1]
         assert 150 * m.speed_ms + 70 * u + b * m.boat_m == pytest.approx(0, abs=1e-9)
-    # Any strength does, only the time changes; it never comes past the start.
+    # The stronger the drag, the less far the boat slides and the less is left after two minutes.
+    runs = [walked(water="linear", drag_n=drag) for drag in (0.2, 2.0, 20.0)]
+    assert [f"{-100 * r.boat_m:.0f}" for r in runs] == ["98", "94", "66"]
+    assert -runs[0].last_m > -runs[1].last_m > -runs[2].last_m
+    # Any strength brings it back; it never comes past the start.
     for drag in (0.2, 2.0, 20.0):
         path = boatwalk_run(replace(s, drag_n=drag))
         assert max(m.boat_m for m in path) < 1e-12

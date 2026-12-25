@@ -4,7 +4,9 @@
 the wind brings over the crest, ``q`` cubic metres a year for each metre of width, therefore moves it ``c = q/H`` (Bagnold's
 argument, as Andreotti and Claudin tell it, arXiv cond-mat/0201105). Over low dunes the wind carries less; measured on
 barchans in southern Peru, ``c = Q/(H₀ + H)`` holds (Andreotti, Claudin and Douady, arXiv cond-mat/0201103, equation 1), with
-``Q`` and ``H₀`` from two counts of years. So the model's ``q`` is ``Q·H/(H₀ + H)``.
+``Q`` and ``H₀`` from two counts of years. So the model's ``q`` is ``Q·H/(H₀ + H)``. The same
+figure has a third count, Hastenrath's own of 1955 to 1958, with a line of its own: at 3 m some 15 m a year against Finkel's
+17 to 18. The page names it and does not draw it.
 
 **The shape.** Length, width and horns grow with the height as the same paper's averages from Peru do; the slip face stands at
 34° (Kok and others 2012, arXiv 1201.4353). The smooth line of the back (:func:`crossing`) is the page's drawing. The dune
@@ -21,7 +23,7 @@ ratio (reviewed by Kok and others 2012), a barchan's volume going with its width
 and giving its neighbours nothing: the thought experiment of Andreotti and Claudin.
 
 Left out: how the wind starts the grains and how it flows round a dune; sand that arrives from upwind and is lost from the
-horns, so growing and shrinking; changing winds, ripples; the least size of a dune, some metre, below which it blows away.
+horns, so growing and shrinking; changing winds, ripples; the least size of a dune, about a metre ("never lower than, say, 1 m", the same paper), below which it blows away.
 """
 
 from __future__ import annotations

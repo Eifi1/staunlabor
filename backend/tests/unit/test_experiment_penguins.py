@@ -3,8 +3,10 @@ that arrives at the grid's rim, a bird alone loses what a disc in a sheet would;
 the check cases against the engine.
 """
 
+import json
 import math
 from functools import cache
+from pathlib import Path
 
 import pytest
 
@@ -12,6 +14,10 @@ from staunlabor.domain.checks import penguins as checks
 from staunlabor.domain.experiments import penguin_huddle as e
 
 PAGE = e.Setup()
+LOCALES = Path(__file__).resolve().parents[3] / "frontend/src/shared/i18n/locales/exhibits/penguins"
+#: Waters et al.: "a length-to-thickness ratio of approximately 8" at the Péclet number expected outdoors; Gilbert et al.
+#: 2006: "eight individually marked emperor penguins". One number for both, in words.
+EIGHT = {"de-CH": "acht", "en": "eight", "es": "ocho", "fr": "huit", "it": "otto", "hu": "nyolc", "zh": "八"}
 
 
 @cache
@@ -174,6 +180,13 @@ def test_the_long_runs_set_down_are_the_engines_own() -> None:
     assert list(e.LONG_STILL) == shares(ran(0))
     assert list(e.LONG_WIND) == shares(ran(e.LONG_TURNS))
     assert list(e.LONG_CALM) == shares(ran(e.LONG_TURNS, wind=0.0))
+
+
+@pytest.mark.parametrize("code", ["de-CH", "en", "es", "fr", "it", "hu", "zh"])
+def test_the_words_have_the_papers_eight_times_as_long_and_the_eight_birds(code: str) -> None:
+    page = json.loads((LOCALES / f"{code}.json").read_text(encoding="utf-8"))["experiments"]["penguins"]
+    assert EIGHT[code] in page["computed"]["compared"]
+    assert EIGHT[code] in page["model"]["real"]
 
 
 # ── the books and the bounds ─────────────────────────────────────────────────

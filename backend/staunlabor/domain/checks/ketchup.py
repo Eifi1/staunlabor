@@ -1,12 +1,15 @@
 """First nothing, then all of it, checked: the flow curve at the end of its measurement, 210 a second (Ha and Choi); the
 core that moves as one piece and the mean speed in a tube of 20 mm (Sanfins, Ramos and Naiff's formulas); and, derived,
-the widest tube that holds ketchup of 45 Pa, the jolt the stiffest of 20 ketchups needs in a tube of 10 mm, and the
-tilt at which a tube of 20 mm lets go.
+the widest tube that holds ketchup of 45 Pa, the jolt that ketchup of 65 Pa, the highest value measured on 20 of them,
+needs in a tube of 10 mm, and the tilt at which a tube of 20 mm lets go.
 
 Read on 2026-12-25. Of Ha and Choi only the abstract, which has the three values; the paper of Panovská and others in
 full. No source has the widest tube, the jolt or the tilt: they follow from the push at the wall. The rested ketchup and
 the flowing one are different ketchups, measured in different laboratories; the page says so. How fast the structure
 comes back is assumed and is no case here.
+
+The three derived cases are set to ten minutes of rest, the most the page's slider gives. By then the assumed return is
+short of the full strength by e^(-10) of the gap, under a ten-thousandth of the result; hence their tolerance.
 """
 
 from __future__ import annotations
@@ -54,7 +57,8 @@ _REST = Source(
     "commercial tomato ketchups”, Czech Journal of Food Sciences 27 (2009) 165, table 3 (mean, minimum, maximum, "
     "standard deviation)",
     url="https://cjfs.agriculturejournals.cz/pdfs/cjf/2009/03/04.pdf",
-    quote="Static yield stress (Pa) 45 25 65 11",
+    quote="The samples were then analysed both at 23°C and 45°C (a total of 40 results). […] Static yield stress (Pa) "
+    "45 25 65 11",
 )
 _TILT = Source(
     cite="N. Hannink, “This branch of physics explains why ketchup's hard to pour”, Futurity (2016), quoting "
@@ -67,6 +71,8 @@ _TILT = Source(
 #: The sources' numbers, written out again by hand, not taken from the engine; g as the page takes it.
 _TAU0, _K, _N = 8.544, 22.5047, 0.2131
 _WEIGHT = 1150.0 * 9.81
+#: What ten minutes of rest leave open, see above.
+_RESTED = 1e-4
 #: Where the flow curve's measurement ends, Pa, and the tube whose wall has that stress, mm.
 _END_PA = _TAU0 + _K * 210.0**_N
 _END_MM = 1000 * 4 * _END_PA / _WEIGHT
@@ -83,12 +89,12 @@ def _mean_speed() -> float:
 
 
 def _setting(**values: float) -> dict[str, float | str]:
-    """What the page's "Set it up" sets: the page's tube, its ketchup rested for an hour, and what the case changes."""
+    """What the page's "Set it up" sets: the page's tube, its ketchup rested for ten minutes, and what the case changes."""
     out: dict[str, float | str] = {
         "diameter_mm": 14.0,
         "tilt_deg": 90.0,
         "rest_pa": 45.0,
-        "wait_min": 60.0,
+        "wait_min": 10.0,
         "jolt_g": 1.0,
     }
     out.update(values)
@@ -136,7 +142,7 @@ CASES: tuple[Case, ...] = (
         # D = 4 · 45 / (1150 · 9.81) = 15.955 mm.
         expected=lambda: 1000 * 4 * 45.0 / _WEIGHT,
         measured=lambda: _at().widest_mm or 0.0,
-        tolerance=1e-9,
+        tolerance=_RESTED,
         sources=(_WALL, _REST, _DENSITY),
         derived=True,
         setting=_setting(),
@@ -147,7 +153,7 @@ CASES: tuple[Case, ...] = (
         # 65 Pa against 28.20 Pa in a tube of 10 mm: 2.305 weights, one of them its own.
         expected=lambda: 65.0 / (_WEIGHT * 0.005 / 2) - 1,
         measured=lambda: _at(diameter_mm=10.0, rest_pa=65.0).least_jolt_g,
-        tolerance=1e-9,
+        tolerance=_RESTED,
         sources=(_WALL, _REST, _DENSITY),
         derived=True,
         setting=_setting(diameter_mm=10.0, rest_pa=65.0),
@@ -158,7 +164,7 @@ CASES: tuple[Case, ...] = (
         # sin α = 45/56.41: 52.92 degrees.
         expected=lambda: math.degrees(math.asin(45.0 / _AT_20)),
         measured=lambda: _at(diameter_mm=20.0).steepest_deg or 0.0,
-        tolerance=1e-9,
+        tolerance=_RESTED,
         sources=(_WALL, _REST, _TILT),
         derived=True,
         setting=_setting(diameter_mm=20.0),

@@ -66,6 +66,17 @@ describe("the mass that stays put", () => {
     await says(fill(S.off, { written: "50.0", floor: "5.0", mass: "50.2" }));
   });
 
+  it("does not call a line true that is as large as the floor's way but shifted in time", async () => {
+    renderWithProviders(<SeismometerPage />);
+    await scene();
+    setSlider(T.play.ground, "5");
+    setSlider(T.play.damping, "50");
+    await says(fill(S.late, { written: "5.0", floor: "5.0", mass: "7.1" }));
+    setSlider(T.play.ground, "7");
+    setSlider(T.play.damping, "5");
+    await says(fill(S.late, { written: "5.2", floor: "5.0", mass: "10.1" }));
+  });
+
   it("gives the floor to the hand with a jerk, and back to its swing", async () => {
     renderWithProviders(<SeismometerPage />);
     await scene();

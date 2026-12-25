@@ -1,6 +1,6 @@
 """A chimney's draught, checked: the pull of a hundred-foot stack against the 0.67 inches of water a boiler maker's book
 works out; the speed in the page's chimney against Péclet's formula as Rankine prints it; the speed in the solar tower of
-Manzanares against the one measured there; the pull that turns round in summer against Wikipedia's formula; and, derived,
+Manzanares against the 12 and the 15 m/s its engineers report; the pull that turns round in summer against Wikipedia's formula; and, derived,
 the best temperature for air from Rankine's half density, and the speed in a sheet-metal duct from the Engineering
 ToolBox's formula.
 
@@ -94,6 +94,11 @@ _MEASURED = Source(
     url=_URL_SCHLAICH,
     quote="the measured temperature rise at Manzanares was up to 17°K and the wind speed up to 12 meters per second",
 )
+_ATTAINED = Source(
+    cite=f"{_CITE_SCHLAICH}, §IV",
+    url=_URL_SCHLAICH,
+    quote="Vertical wind velocity is 2.5 m/sec on start-up and can attain a maximum of 15 m/sec",
+)
 _STACK = Source(
     cite="Wikipedia, “Stack effect”, §Cause",
     url="https://en.wikipedia.org/wiki/Stack_effect",
@@ -161,11 +166,12 @@ CASES: tuple[Case, ...] = (
     Case(
         key="tower",
         unit="m/s",
-        expected=lambda: 12.0,
+        # The middle of the source's two maxima, 12 and 15 m/s.
+        expected=lambda: (12.0 + 15.0) / 2,
         measured=lambda: engine.figures(_MANZANARES).speed_m_s,
-        # 12.7 m/s against two "up to": the collector's and the turbine's resistance are not known to the model.
-        tolerance=0.1,
-        sources=(_TOWER, _MEASURED),
+        # Reaches to both maxima, 1.5 of 13.5; the collector's and the turbine's resistance are not known to the model.
+        tolerance=0.112,
+        sources=(_TOWER, _MEASURED, _ATTAINED),
         setting=_setting(height_m=194.6, diameter_m=10.16, inside_c=37.0, outside_c=20.0, losses=1.0, wall="sheet"),
     ),
     Case(

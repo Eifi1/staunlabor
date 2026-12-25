@@ -56,7 +56,7 @@
         "flow": "Air dans la cheminée",
         "axis_share": "% de la plus haute valeur",
         "axis_heat": "Température dedans, °C",
-        "caption": "Pour la cheminée réglée plus haut. En pointillé, la meilleure température : au-delà, ça tire plus fort, mais il passe moins d’air. Au-dessous de zéro, l’air descend."
+        "caption": "Pour la cheminée réglée plus haut. En pointillé, la meilleure température : au-delà, ça tire plus fort, mais il passe moins d’air. Là où les courbes passent sous 0 %, il fait plus froid dedans que dehors, et l’air descend."
       },
       "sweet": {
         "trick": "L’astuce : rien n’aspire en haut. L’air froid du dehors pousse en bas, car sa colonne pèse plus lourd. Huit mètres d’air à 5 °C pèsent 10,2 kg sur chaque mètre carré, huit mètres à 150 °C seulement 6,7 kg.",
@@ -76,14 +76,14 @@
         "best": "La masse est la densité fois la vitesse fois la surface. Elle est la plus grande quand l’air dedans est deux fois moins dense que dehors. Pour de l’air pur : deux fois plus chaud, compté en kelvins.",
         "best_numbers": "Par 5 °C dehors, cela fait 283 °C. Le maximum est plat : à 150 °C, il en passe déjà 95 %, chauffer plus serait du gaspillage. Au XIXe siècle, l’ingénieur William Rankine comptait avec des fumées un peu plus lourdes que l’air et trouvait 318 °C par 10 °C dehors. Sa règle : assez chaud pour presque fondre du plomb.",
         "summer": "S’il fait plus chaud dehors que dans la cheminée, tout s’inverse. Un jour d’été à 30 °C, l’air de la cheminée, à 20 °C, est le plus lourd. Ça tire vers le bas avec 3,1 Pa, et l’air descend à 0,59 m/s.",
-        "tower": "À qui construit assez haut, peu de chaleur suffit. À Manzanares, en Espagne, le soleil réchauffait l’air sous un grand toit de 17 °C au plus. Une tour de 194,6 m le tirait à travers une turbine à 12 m/s au plus. Le modèle donne 12,7 m/s si rien d’autre ne gêne.",
+        "tower": "À qui construit assez haut, peu de chaleur suffit. À Manzanares, en Espagne, le soleil réchauffait l’air sous un grand toit de 17 °C au plus. Une tour de 194,6 m le tirait vers le haut, à 12 ou à 15 m/s au plus selon le passage de la source. Le modèle donne 12,7 m/s si rien d’autre ne gêne.",
         "to_balloon": "Le même air léger porte aussi une nacelle et ses passagers :",
         "to_rijke": "Et ici, son propre tirage fait chanter un tube :"
       },
       "computed": {
         "order": "La page calcule dans l’ordre : des températures les densités, de là le tirage, puis la vitesse et la quantité d’air. Ce sont des formules fermées, rien n’est calculé pas à pas.",
         "density": "La densité de l’air sec au niveau de la mer, dedans comme dehors. Deux fois la température en kelvins donne la moitié de la densité.",
-        "assumed": "Les nombres de la résistance viennent des mesures de Péclet sur des feux de charbon, telles que Rankine les donne : 13 pour la grille et la sortie, λ = 0,048 pour des parois couvertes de suie. Pour la tôle lisse, λ = 0,019. Un feu de bois ou un poêle à clapet a d’autres valeurs, d’où le réglage. La hauteur, la largeur et les 150 °C de la cheminée de maison sont supposés.",
+        "assumed": "Les nombres de la résistance viennent de Péclet, tels que Rankine les donne : 12 pour la grille, mesuré sur des feux de charbon, plus 1 pour la sortie ; λ = 0,048 pour des parois couvertes de suie est une estimation de sa part. Pour la tôle lisse, λ = 0,019. Un feu de bois ou un poêle à clapet a d’autres valeurs, d’où le réglage. La hauteur, la largeur et les 150 °C de la cheminée de maison sont supposés.",
         "left_out": "Hors du modèle : la fumée refroidit en montant, une très haute cheminée sur un petit feu tire donc moins bien qu’ici. Manquent aussi le vent sur la bouche, le combustible brûlé dans la fumée et une maison si étanche que l’air ne suit guère."
       },
       "symbols": {
@@ -139,10 +139,10 @@
             "why": "Vérifie la vitesse avec la formule de Péclet et ses propres nombres, telle que Rankine l’imprime. Là, des pieds et le quart de la largeur ; ici, des mètres et la largeur entière."
           },
           "tower": {
-            "title": "Tour solaire de Manzanares : 12 m/s mesurés",
+            "title": "Tour solaire de Manzanares : 12 à 15 m/s",
             "setting": "194,6 m de haut, 10,16 m de large, tôle lisse, 17 °C de plus dedans que dehors, rien d’autre sur le passage.",
             "reads": "La vitesse de l’air.",
-            "why": "Vérifie la vitesse avec une mesure. La source donne « jusqu’à » 17 °C et « jusqu’à » 12 m/s, pas forcément au même moment. La page donne 12,7 m/s ; elle ignore le toit et la turbine, qui freinent aussi. Que les deux soient si proches tient en partie à la chance."
+            "why": "Vérifie la vitesse avec ce qui est rapporté de l’installation réelle. La source donne « jusqu’à » 12 m/s à un endroit et 15 m/s au plus à un autre, et « jusqu’à » 17 °C, pas forcément au même moment. On compare au milieu, 13,5 m/s ; la tolérance va jusqu’aux deux. La page donne 12,7 m/s. Elle ignore le toit et la turbine, qui freinent aussi ; qu’elle tombe entre les deux tient en partie à la chance."
           },
           "summer": {
             "title": "Été sans feu : 3,1 Pa vers le bas",

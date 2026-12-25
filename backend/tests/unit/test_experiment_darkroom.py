@@ -3,7 +3,7 @@
 Every figure in the page's catalogue sentences is asserted here: eight atoms a grain in the moon and 95.8 % of the grains
 developed, four on the wall and 56.7 %; the print the other way round, 1.5 and 35.4 %, the sky almost black; 21 billion silver ions in a cube of
 1 µm and a gain of 5.2 billion; half of the grains at 3.67 atoms; a quarter of the light for twice the edge, 25 times less
-for the coarsest film than for the finest; 9.5 % and four in a million at a tenth of an atom; density 1.30 at most, a
+for the coarsest film than for the finest; 9.5 % and four in a million at a tenth of an atom, for a good five times the light; density 1.30 at most, a
 twentieth of the light; the steepest rise 2.34, flatter with one atom and with mixed grains; the grains drawn; the
 refusals; and the checks' figures held to their words.
 """
@@ -82,6 +82,18 @@ def test_a_tenth_of_an_atom_blackens_every_tenth_grain_at_a_threshold_of_one_and
     assert engine.STRAY == 0.1
     assert f"{100 * darkroom_figures(replace(PAGE, threshold=1)).stray:.1f}" == "9.5"
     assert f"{1e6 * darkroom_figures(PAGE).stray:.0f}" == "4"
+    # The price: a good five times the light until half of the grains have enough, whatever their size.
+    for grain in engine.GRAIN_UM:
+        four, one = (darkroom_figures(replace(PAGE, grain_um=grain, threshold=n)).half_um2 for n in (4, 1))
+        assert f"{four / one:.1f}" == "5.3"
+
+
+def test_with_too_little_light_fewer_than_one_grain_in_a_hundred_is_ready_even_in_the_moon():
+    f = darkroom_figures(replace(PAGE, light_um2=engine.LIGHT_UM2[0]))
+    assert f.wall < f.moon < 1e-5
+    # The page's line for that names several atoms: with a threshold of one it is never told.
+    least = replace(PAGE, light_um2=engine.LIGHT_UM2[0], grain_um=engine.GRAIN_UM[0], threshold=1)
+    assert darkroom_figures(least).moon > 0.01
 
 
 def test_the_blackest_film_lets_a_twentieth_of_the_light_through():

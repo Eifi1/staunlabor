@@ -26,8 +26,9 @@ from tests.unit.written_files import words_of
 
 PAGE = Setup()
 STATIC = replace(PAGE, stiffness_kn=STATIC_KN)
-#: What a climbing rope may do in the standard's first drop (Petzl, BMC), and how far one may stretch under 80 kg (BMC).
-LIMIT_KN, LIMIT_STRETCH, SLOW_STRETCH = 12, 0.40, 0.08
+#: What a climbing rope may do in the standard's first drop (Petzl, BMC), and how far one may stretch when the load rises
+#: from 5 to 80 kg (Edelrid's summary of EN 892).
+LIMIT_KN, LIMIT_STRETCH, SLOW_STRETCH = 12, 0.40, 0.10
 SETUPS = [PAGE, STATIC, Setup(1.0, 0.0, 40.0, 80.0, 120.0, 20.0), Setup(2.6, 4.6, 40.0, 2.0, 40.0, 80.0)]
 
 
@@ -90,11 +91,11 @@ def test_more_rope_for_the_same_fall_pulls_less():
     assert (more.factor, round(more.peak_kn, 2)) == (0.2, 3.64)
 
 
-def test_a_static_rope_pulls_half_as_hard_again():
+def test_a_static_rope_pulls_a_quarter_harder():
     still, stretchy = figures(STATIC).right, figures(PAGE).right
-    assert pytest.approx(58.8, abs=0.05) == STATIC_KN
-    assert (round(still.peak_kn, 2), round(still.stretch_m, 1)) == (9.41, 3.2)
-    assert still.peak_kn / stretchy.peak_kn == pytest.approx(1.5, abs=0.02)
+    assert pytest.approx(39.2, abs=0.05) == STATIC_KN
+    assert (round(still.peak_kn, 2), round(still.stretch_m, 1)) == (7.85, 4.0)
+    assert still.peak_kn / stretchy.peak_kn == pytest.approx(1.25, abs=0.02)
 
 
 def test_the_pull_grows_more_slowly_than_the_factor():
@@ -106,14 +107,14 @@ def test_the_standards_drop():
     assert (TEST_KG, round(TEST_FALL_M / TEST_ROPE_M, 2)) == (80, 1.77)
     page, static = figures(PAGE), figures(STATIC)
     assert (round(page.test_kn, 1), round(100 * page.test_stretch)) == (9.0, 37)
-    assert page.test_kn < LIMIT_KN < static.test_kn
+    assert page.test_kn < LIMIT_KN and page.test_kn < static.test_kn
     assert page.test_stretch < LIMIT_STRETCH
-    assert static.test_kn == pytest.approx(13.6, abs=0.05)
+    assert static.test_kn == pytest.approx(11.2, abs=0.05)
 
 
 def test_a_rope_is_stiffer_in_a_fall_than_when_pulled_slowly():
-    slowly = 80 * G / SLOW_STRETCH / 1000
-    assert slowly == pytest.approx(9.8, abs=0.05)
+    slowly = (80 - 5) * G / SLOW_STRETCH / 1000
+    assert slowly == pytest.approx(7.4, abs=0.05)
     assert slowly < PAGE.stiffness_kn
     assert pytest.approx(102, abs=0.1) == 1000 / G, "a kilonewton is what a good 100 kg weigh"
 
@@ -143,7 +144,7 @@ def test_the_check_cases_figures_in_the_texts():
     values = {case.key: (case.expected(), case.measured()) for case in CASES}
     assert values["generic"][1] == pytest.approx(3.19, abs=0.005)
     assert values["quarter"][1] == pytest.approx(0.55, abs=0.005)
-    assert values["static"][0] == pytest.approx(13.6, abs=0.05)
+    assert values["static"][0] == pytest.approx(11.2, abs=0.05)
     assert values["braking"][0] == pytest.approx(0.442, abs=0.0005)
     feet = {case.key: case.setting for case in CASES}["same"]
     assert [round(feet[k], 2) for k in ("left_fall_m", "left_rope_m")] == [0.61, 1.22]
@@ -162,12 +163,12 @@ def test_the_texts_state_these_figures_in_every_language(language, comma):
             assert (number.replace(".", ",") if comma else number) in text, f"{language}: {number}"
 
     stated(words["sweet"]["trick"], "0.8", "6.33")
-    stated(words["sweet"]["stretch"], "5.3", "3.2", "9.41")
+    stated(words["sweet"]["stretch"], "5.3", "4.0", "7.85")
     stated(words["sweet"]["deep"], "64", "32")
     stated(words["model"]["numbers"], "0.8", "6.33", "0.2", "3.64")
     stated(words["model"]["root"], "9.50", "5.19", "0.5")
     stated(words["model"]["momentum_numbers"], "1417", "709", "0.44", "0.22")
     stated(words["model"]["test"], "4.6", "2.6", "1.77", "12", "40", "9.0", "37")
-    stated(words["model"]["static"], "2.5", "150", "58.8", "13.6")
-    stated(words["model"]["slow"], "8", "9.8", "24")
-    stated(words["play"]["stiffness_hint"], "24", "58.8")
+    stated(words["model"]["static"], "2.5", "50", "150", "39.2", "11.2", "9.0")
+    stated(words["model"]["slow"], "10", "80", "7.4", "24")
+    stated(words["play"]["stiffness_hint"], "24", "39.2")

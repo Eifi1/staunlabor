@@ -3,7 +3,7 @@
 Every figure in the page's catalogue sentences is asserted here: the person's 66 kg and 1.76 m, the centre of mass 15 cm
 behind the heels with a straight back, the 46 degrees that are enough with the shins 20 degrees forward, 24 at 30, none
 with the shins upright; 49 with other published mass shares; the 0.57 m/s without any lean; the joints' 110 N·m, all
-in the knee when upright, 62 and 49 at 46 degrees; what a load, its place and a higher seat change; the studies' measured
+in the knee when upright, 61 and 49 at 46 degrees; what a load, its place and a higher seat change; the studies' measured
 figures beside the model's; the drawn way up; the refusals; and the checks' figures held to their words.
 """
 
@@ -30,6 +30,21 @@ def test_the_body_is_66_kg_and_1_76_m_tall():
     tall = chair.ANKLE_HEIGHT_M + chair.SHANK_M + chair.THIGH_M + 0.827
     assert f"{tall:.2f}" == "1.76"
     assert f"{100 * chair.TRUNK_KG / chair.BODY_KG:.0f}" == "68"
+
+
+def test_an_ordinary_chair_with_the_feet_about_under_the_knees_allows_no_slow_rise_with_a_straight_back():
+    for shin, seat in itertools.product((0.0, 10.0, 20.0), (40.0, 45.0, 50.0)):
+        assert standup_figures(chair.Setup(shin_deg=shin, seat_cm=seat)).verdict == "back"
+    # The condition is needed: a high seat with the feet drawn well back lets it.
+    assert standup_figures(chair.Setup(shin_deg=33.0, seat_cm=60.0)).verdict == "up"
+
+
+def test_the_needed_speed_shown_is_rounded_up_so_that_typing_it_is_enough():
+    """What the page does (``enoughSpeed``): 0.4426 m/s shown as 0.44 would still be too little."""
+    s = replace(PAGE, shin_deg=25.0)
+    assert f"{standup_figures(s).needed_m_s:.4f}" == "0.4426"
+    assert standup_figures(replace(s, speed_m_s=0.44)).verdict == "back"
+    assert standup_figures(replace(s, speed_m_s=0.45)).verdict == "up"
 
 
 def test_with_a_straight_back_the_centre_lies_15_cm_behind_the_heels_and_nobody_gets_up():

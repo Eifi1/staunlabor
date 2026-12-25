@@ -181,7 +181,7 @@ def test_the_six_checks_hold_and_are_what_their_words_state():
     assert f"{found['red'].measured:.2f}" == "10.22" and f"{10 ** (0.4 * 0.8):.0f}" == "2"
     # Green and blue lie further off Mallama's table B.1, 15.44 and 22.24, than red.
     middle = engine.light_at(CLEAR, 0)
-    assert [f"{-2.5 * math.log10(engine.at_nm(middle, nm)):.1f}" for nm in (550, 450)] == ["13.4", "19.6"]
+    assert [f"{-2.5 * math.log10(engine.at_nm(middle, nm)):.1f}" for nm in (550, 440)] == ["13.4", "20.7"]
     said = " ".join(source.quote for source in found["red"].sources)
     assert "22.24 [Green] 15.44 [Red] 11.02" in said
     assert found["airless"].measured == 0

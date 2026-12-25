@@ -11,13 +11,18 @@ tone's and the noise's phase between the ears and ``ρ`` the noise's coherence, 
 have in common (Culling, Lavandier and Jelfs 2009, eq. 3; in the Auditory Modeling Toolbox as
 ``bmld``). ``k`` is above 1 because the ears do not line up exactly: each is off by 0.25 of the loudness
 and by 105 µs of the time, at random, so ``k = (1 + 0.25²)·exp((2πf·105 µs)²)`` (:func:`jitter`). Below
-naught the gain counts as naught: listening with two ears never makes it worse.
+naught the gain counts as naught: in the model listening with two ears never makes it worse.
 
 **The delays** are those of a steady tone round a rigid ball with an ear at each end of a diameter,
 the page ``locate``'s exact solution (:func:`sound_location.tone`), the noise's at the tone's pitch.
 Directions are degrees clockwise from the nose, seen from above. In headphones (``flipped``) there is no
 head: the noise is the same in both ears and the tone is turned over in one, ``Δφ = 180°``, Hirsh's
 experiment of 1948.
+
+**One ear, and the same in both.** With noise and tone the same in both ears the theory gains nothing, so it
+sets that case equal to one ear alone. Hirsh's gains are measured against that case, not against one ear: his
+listeners heard a tone in one ear only (the noise in both) already 8.3, 5.6 and 2.1 dB lower at 200, 500 and
+1000 Hz, his "interaural inhibition", so against it the flipped tone gained only 5.3, 5.2 and 5.5 dB.
 
 **The level** is counted from the weakest tone one ear alone just hears in this noise, naught decibels.
 So the gain says at once how far below that both ears still hear it.
@@ -41,9 +46,10 @@ from staunlabor.domain.experiments import sound_location
 OFF_LEVEL = 0.25
 OFF_US = 105.0
 #: How far above the noise's level in one hertz a tone of 500 Hz must lie to be just heard with the same
-#: noise and the same tone in both ears, dB (Hirsh 1948, table I: 74.9 against 59.1). The page's sound is made by it.
+#: noise and the same tone in both ears, dB (Hirsh 1948, table I: 74.9 against 59.1; with the tone in one ear 69.3).
+#: The page's sound takes it as one ear's limit, as the theory does.
 JUST_HEARD_DB = 15.8
-#: Hirsh's gains, the same noise in both ears and the tone turned over in one: pitch, Hz, and dB (his table I, the
+#: Hirsh's gains, the same noise in both ears, the tone turned over in one against alike in both: pitch, Hz, and dB (his table I, the
 #: means of three listeners: condition 3 less condition 6).
 MEASURED = ((100.0, 5.5), (200.0, 13.6), (500.0, 10.8), (1000.0, 7.6), (2000.0, 2.5), (5000.0, 2.6))
 

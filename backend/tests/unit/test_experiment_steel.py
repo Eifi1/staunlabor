@@ -33,6 +33,9 @@ from tests.unit.written_files import words_of
 
 PAGE = Blade()
 THICK = Blade("water", 25.0)
+#: What the texts take from a source: the heat at which steel turns a light straw, °C (Wikipedia, "Tempering (metallurgy)":
+#: "Light-straw – 205 °C").
+STRAW_C = 205
 OIL, AIR, FURNACE = Blade("oil"), Blade("air"), Blade("furnace")
 
 
@@ -163,12 +166,20 @@ def test_the_blade_of_four_millimetres_as_the_page_tells_it():
     assert len(f.hrc) == 13
 
 
-def test_the_thick_bar_gets_a_hard_skin_only():
+def test_the_thick_plate_gets_a_hard_skin_only():
     f = figures(THICK)
     assert (round(f.hrc[LAYERS]), round(f.hrc[0]), round(f.hard_mm, 1)) == (61, 41, 1.3)
     assert temp_c(THICK, 1.0, 9.0) == pytest.approx(325, abs=5)
     assert temp_c(THICK, 0.0, 9.0) == pytest.approx(710, abs=5)
     assert all(b <= a + 1e-9 for a, b in pairwise(f.pearlite))
+
+
+def test_just_past_half_pearlite_the_middle_is_as_hard_as_just_before():
+    """What the page's status rests on: neither "hard right through" before nor "a skin" after."""
+    before, after = figures(Blade("water", 16.4)), figures(Blade("water", 16.6))
+    assert [round(100 * f.pearlite[0]) for f in (before, after)] == [49, 51]
+    assert [round(f.hrc[0]) for f in (before, after)] == [55, 55]
+    assert (round(after.hrc[LAYERS]), round(after.hard_mm, 1)) == (61, 4.0)
 
 
 @pytest.mark.parametrize(("medium", "half_mm"), [("water", 16.5), ("oil", 5.4)])
@@ -254,5 +265,7 @@ def test_the_texts_state_these_figures_in_every_language(language, comma):
     stated(words["model"]["snap"], "199")
     stated(words["model"]["left"], "14", "6", "10")
     stated(words["model"]["scale"], "64", "15", "32.5", "400")
+    stated(words["model"]["temper"], str(STRAW_C))
     stated(words["computed"]["numbers"], "5000", "1100", "70", "1925", "13", "280")
     stated(words["play"]["status"]["soft"], "64")
+    stated(words["play"]["status"]["part"], "64")

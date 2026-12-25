@@ -40,10 +40,12 @@ _YOUNG = Source(
     cite="L. H. Sloot, M. Millard, C. Werner, K. Mombaur, “Slow but Steady: Similar Sit-to-Stand Balance at Seat-Off in "
     "Older vs. Younger Adults”, Frontiers in Sports and Active Living 2 (2020)",
     url="https://doi.org/10.3389/fspor.2020.548174",
-    quote="nearly all of the younger participants began seat-off with their COMGP outside of their BOS (−4.0 [3.2] cm … "
-    "with 32.1 [5.2] compared to 39.9 [9.6] cm/s at seat-off … Both young and older adults kept the FPE well within the "
-    "BOS between seat-off and standing, with the older adults maintaining larger dynamic balance margins than younger "
-    "adults (7.9 [1.8] vs. 5.7 [1.4] cm p = 0.006) at seat-off",
+    quote="We define the functional BOS as the convex polygon that contains the area in which a participant can place "
+    "at least half their body weight while keeping their feet flat on the ground … nearly all of the younger "
+    "participants began seat-off with their COMGP outside of their BOS (−4.0 [3.2] cm … with 32.1 [5.2] compared "
+    "to 39.9 [9.6] cm/s at seat-off … Both young and older adults kept the FPE well within the BOS between seat-"
+    "off and standing, with the older adults maintaining larger dynamic balance margins than younger adults (7.9 "
+    "[1.8] vs. 5.7 [1.4] cm p = 0.006) at seat-off",
 )
 _SWING = Source(
     cite="A. L. Hof, M. G. J. Gazendam, W. E. Sinke, “The condition for dynamic stability”, Journal of Biomechanics 38 "
@@ -70,7 +72,8 @@ _CARRY = engine.Setup(lean_deg=20.0, load_kg=10.0, load_at="hands")
 
 def _young() -> engine.Setup:
     """The page's person leaning so far that the centre lies 4.0 cm behind the heels, moving on at 39.9 cm/s: the study
-    does not give its people's lean."""
+    does not give its people's lean. It measures from the rear edge of a functional base of support, the area flat feet can
+    bear on, inside the sole; the heels are put at that edge, since the study's text gives no distance between the two."""
     behind = engine.figures(_START).ahead_m
     return engine.Setup(lean_deg=math.degrees(math.asin((-0.040 - behind) / (44.75 * 0.309 / 66))), speed_m_s=0.399)
 

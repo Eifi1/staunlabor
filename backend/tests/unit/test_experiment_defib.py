@@ -1,6 +1,9 @@
 """The defibrillator (``defib``): every figure the page, its checks and its section in the docs state, from the engine: the
 sheet that whirls on by itself, the jolt that silences it and the one that does not, the pacemaker that takes over, or
-is not there; and the capacitor behind the jolt."""
+is not there; and the capacitor behind the jolt.
+
+One figure stands elsewhere: that the sheet, left alone, falls silent after 817 time units takes this engine most of a
+minute, so ``simulate.test.ts`` asserts it of the port, which is held to this engine."""
 
 from __future__ import annotations
 
@@ -17,6 +20,9 @@ pytestmark = pytest.mark.unit
 
 UNIT = 40
 """Steps in a time unit."""
+
+CHEST_OHM = (25.0, 180.0)
+"""Philips, "SMART Biphasic": what a chest's resistance typically ranges between."""
 
 
 @pytest.fixture(scope="module")
@@ -88,6 +94,12 @@ def test_at_60_percent_a_hundredth_is_left_and_it_grows_to_a_fifth_of_the_sheet(
     assert f"{100 * d.excited(weak):.0f}" == "21"
 
 
+def test_at_another_moment_60_percent_can_be_enough(whirl):
+    sheet = copy.deepcopy(whirl)
+    d.advance(sheet, 5 * UNIT, True)
+    assert _silent_after(_jolted(sheet, 0.6), 19) == 4.5
+
+
 def test_after_the_silence_the_pacemaker_beats_and_without_it_nothing_does(whirl):
     paced = _jolted(whirl, 0.8)
     alone = copy.deepcopy(paced)
@@ -154,6 +166,7 @@ def test_the_jolt_s_electricity():
     assert f"{f.voltage_v:.0f}" == "1732" and f"{f.peak_a:.1f}" == "21.7" and f.tau_ms == 8.0
     assert f"{f.left_v:.0f}" == "386"
     assert f"{f.delivered_j:.1f}" == "142.5" and f"{100 * f.delivered:.0f}" == "95"
+    assert CHEST_OHM[0] < d.Jolt().resistance_ohm < CHEST_OHM[1]
     # Twice the resistance: half the current, and a fifth of the energy stays behind.
     double = d.figures(d.Jolt(resistance_ohm=160.0))
     assert double.peak_a == pytest.approx(f.peak_a / 2, rel=1e-12)

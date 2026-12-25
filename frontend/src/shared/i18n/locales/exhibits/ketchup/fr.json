@@ -32,7 +32,7 @@
         "wait": "Repos depuis l’agitation",
         "wait_hint": "Combien de temps le ketchup a reposé avant d’être retourné. La vitesse à laquelle il reprend est supposée : une constante de temps de 1 minute.",
         "rest": "Tenue au repos",
-        "rest_hint": "Quelle traction supporte un ketchup bien reposé. 20 ketchups du commerce allaient de 25 à 65 Pa, 45 Pa en moyenne.",
+        "rest_hint": "Quelle traction supporte un ketchup bien reposé. 20 ketchups du commerce, mesurés à 23 et 45 °C, allaient de 25 à 65 Pa, 45 Pa en moyenne.",
         "weight": "Traction du poids",
         "needs": "Nécessaire pour démarrer",
         "least": "Plus petite secousse qui libère",
@@ -52,12 +52,12 @@
           "stops": "La secousse libère le ketchup, mais le poids seul, {{weight}} Pa, ne l’entretient pas : la secousse finie, tout s’arrête.",
           "loose": "La secousse, {{jolted}} Pa, a libéré le ketchup, et maintenant son poids suffit.",
           "comes": "Le ketchup vient tout seul : son poids tire avec {{weight}} Pa, il en faut {{start}} Pa.",
-          "speed": "Il coule à {{speed}} mm/s, et après {{time}} le tube est vide.",
+          "speed": "Dans le modèle, il coule à {{speed}} mm/s, et après {{time}} le tube est vide.",
           "creeps": "Mais il ne fait que ramper : même après un jour, le tube ne serait pas vide."
         }
       },
       "chart": {
-        "caption": "À quelle vitesse le ketchup coule à votre inclinaison, selon la largeur du tube : en tirets, seulement une fois libéré ; en trait plein, tout seul. À la limite pointillée, il passe d’un bond de l’arrêt à cette vitesse. Le point est votre tube.",
+        "caption": "À quelle vitesse le ketchup coule à votre inclinaison, selon la largeur du tube : en tirets, seulement une fois libéré ; en trait plein, tout seul. À la limite pointillée, dans le modèle, il passe d’un bond de l’arrêt à cette vitesse. Le point est votre tube.",
         "up": "mm/s, chaque pas dix fois plus",
         "along": "largeur du tube en mm"
       },
@@ -74,13 +74,13 @@
         "numbers": "Dans le tube de 14 mm, le poids tire avec 39,5 Pa. Le ketchup reposé supporte ici 45 Pa, donc il reste. Avec une secousse de 1 g, on arrive à 79,0 Pa.",
         "law": "La loi d’écoulement de Herschel et Bulkley pour un ketchup qui coule déjà. Sous τ₀, il est arrêté. Au-dessus, la résistance croît bien plus lentement que la vitesse, car n est petit : plus on le cisaille vite, plus il est fluide.",
         "measured": "En 1988, Ha et Choi ont mesuré un ketchup lyophilisé puis réhydraté, à 33 % de matière sèche, à 30 °C : τ₀ = 8,544 Pa, K = 22,5047 Pa·sⁿ, n = 0,2131, jusqu’à un taux de cisaillement de 210 par seconde. La page calcule avec ces valeurs dès que le ketchup coule. Dans le tube de 14 mm, ses 39,5 Pa suffisent alors largement : il coule à 3,4 mm/s.",
-        "two": "Il faut donc plus pour démarrer que pour continuer. À Prague, 20 ketchups du commerce ont supporté au repos entre 25 et 65 Pa avant de céder. La charpente se brise en coulant et se reforme au repos ; là-bas, après quelques minutes, elle était comme avant. Ce comportement s’appelle la thixotropie.",
-        "back": "Quelle traction il faut quand le ketchup a reposé t minutes. Que la tenue revienne ainsi et que T soit une minute, la page le suppose ; on n’a mesuré que « après quelques minutes ». Dans le tube de 14 mm, un ketchup agité vient alors tout seul pendant encore 1,9 minute.",
+        "two": "Il faut donc plus pour démarrer que pour continuer. À Prague, 20 ketchups du commerce ont supporté au repos entre 25 et 65 Pa avant de céder. La charpente se brise en coulant et se reforme au repos ; là-bas, après quelques minutes, la rigidité sous de petites déformations était comme avant. Ce comportement s’appelle la thixotropie.",
+        "back": "Quelle traction il faut quand le ketchup a reposé t minutes. Que la tenue revienne ainsi et que T soit une minute, la page le suppose ; on a seulement mesuré que la rigidité était revenue après quelques minutes, pas la tenue. Dans le tube de 14 mm, un ketchup agité vient alors tout seul pendant encore 1,9 minute.",
         "others": "Le dentifrice et la peinture sont aussi de tels solides mous : ils restent sur la brosse et au mur jusqu’à ce qu’on les presse ou les étale.",
         "links": "D’autres choses qui semblent solides puis cèdent, ou l’inverse :"
       },
       "computed": {
-        "system": "Tant que le ketchup repose, la page compare deux nombres : la traction à la paroi et celle qu’il supporte après son temps de repos. Si la traction suffit, ne serait-ce que pendant la secousse, la loi d’écoulement vaut ensuite. Elle donne la vitesse à chaque distance du centre, puis la moyenne.",
+        "system": "Tant que le ketchup repose, la page compare deux nombres : la traction à la paroi et celle qu’il supporte après son temps de repos. Si la traction suffit, ne serait-ce que pendant la secousse, la loi d’écoulement vaut ensuite. Elle donne la vitesse à chaque distance du centre, puis la moyenne. Dès que la paroi cède, tout le ketchup du tube est compté comme libéré. En réalité, la rupture commence à la paroi et gagne vers l’intérieur ; près de la limite, il coulerait donc d’abord bien plus lentement.",
         "speed": "La vitesse moyenne dans le tube. À l’intérieur, là où la traction est sous τ₀, un cœur glisse d’un seul bloc ; sa part du rayon est φ, 22 % dans le tube de 14 mm.",
         "assembled": "Le ketchup de la page est composé : le repos et l’écoulement ont été mesurés sur des ketchups différents, et la masse volumique, 1150 kg/m³, est celle de la catégorie américaine « Fancy ». Un ketchup donné peut se comporter autrement.",
         "left_out": "Laissés de côté : la bouteille avec son goulot étroit et l’air qui doit entrer, ce qui retient encore plus une bouteille pleine ; le glissement possible du ketchup sur des parois lisses ; le film qui reste à la paroi ; la traction de la partie qui pend déjà et la tension superficielle ; le bref élan jusqu’à la pleine vitesse. Ce qui sort pendant la secousse elle-même, la page ne le dit pas."
@@ -135,7 +135,7 @@
           "curve": {
             "title": "À la fin de la mesure : 210 par seconde",
             "setting": "Un tube de 27,97 mm, l’embouchure en bas ; à sa paroi, le poids tire avec 78,87 Pa.",
-            "reads": "Pour un ketchup à 33 % à 30 °C, jusqu’à 210 par seconde, on a mesuré un indice d’écoulement de 0,2131, une consistance de 22,5047 Pa·sⁿ et un seuil d’écoulement de 8,544 Pa.",
+            "reads": "Pour un ketchup à 33 % à 30 °C, jusqu’à un taux de cisaillement de 210 par seconde, on a mesuré un indice d’écoulement de 0,2131, une consistance de 22,5047 Pa·sⁿ et un seuil d’écoulement de 8,544 Pa.",
             "why": "Vérifie la loi d’écoulement de la page à la paroi du tube. À la main : 8,544 Pa + 22,5047 Pa · 210^0,2131 = 78,87 Pa ; cette traction doit donner 210 par seconde."
           },
           "core": {
@@ -152,21 +152,21 @@
           },
           "widest": {
             "title": "Le tube le plus large que tiennent 45 Pa : 15,96 mm",
-            "setting": "Un ketchup de tenue moyenne, reposé une heure, l’embouchure en bas.",
-            "reads": "20 ketchups du commerce ont cédé au repos à 45 Pa en moyenne, le plus mou à 25, le plus ferme à 65 Pa.",
+            "setting": "Un ketchup de tenue moyenne, reposé dix minutes, l’embouchure en bas.",
+            "reads": "20 ketchups du commerce, mesurés à 23 et 45 °C, ont cédé au repos à 45 Pa en moyenne ; la valeur la plus basse était 25, la plus haute 65 Pa.",
             "why": "Vérifie à partir de quelle largeur le ketchup de la page vient tout seul. À la main : 4 · 45/(1150 · 9,81) = 0,01596 m.",
             "step": "Aucune source ne donne la largeur. Le poids par longueur, ρ·g·π·D²/4, est suspendu au pourtour π·D ; leur rapport est la traction ρ·g·D/4. Elle atteint τ_s à D = 4·τ_s/(ρ·g)."
           },
           "jolt": {
             "title": "Le ketchup le plus ferme dans le tube de 10 mm : une secousse de 1,305 g",
             "setting": "Un tube étroit de 10 mm avec un ketchup qui supporte 65 Pa ; la secousse est réglée sur 1 g et ne suffit pas.",
-            "reads": "Le plus ferme de 20 ketchups du commerce n’a cédé au repos qu’à 65 Pa.",
+            "reads": "La valeur la plus haute de 20 ketchups du commerce au repos, mesurés à 23 et 45 °C, était de 65 Pa.",
             "why": "Vérifie la plus petite secousse qui libère. À la main : le poids donne 1150 · 9,81 · 0,010/4 = 28,20 Pa ; 65/28,20 = 2,305 poids, dont le sien propre.",
             "step": "Aucune source ne calcule la secousse. Le long du tube, elle agit comme un poids supplémentaire de a fois le sien : ρ·g·(1 + a)·D/4 = τ_s, résolu pour a."
           },
           "tilt": {
             "title": "Le tube de 20 mm lâche à 52,9°",
-            "setting": "Un tube de 20 mm avec un ketchup de tenue moyenne, reposé une heure.",
+            "setting": "Un tube de 20 mm avec un ketchup de tenue moyenne, reposé dix minutes.",
             "reads": "Le conseil d’un rhéologue : ouvrir la bouteille, l’incliner et augmenter l’angle jusqu’à ce que la sauce commence à couler.",
             "why": "Vérifie à quelle inclinaison le ketchup de la page démarre. À la main : sin α = 45/56,41 = 0,798, donc α = 52,9°.",
             "step": "La source ne donne pas d’angle. Le long du tube incliné, seule la part sin α du poids tire : ρ·g·sin α·D/4 = τ_s."

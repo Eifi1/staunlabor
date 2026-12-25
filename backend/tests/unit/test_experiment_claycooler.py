@@ -15,16 +15,29 @@ import pytest
 from staunlabor.domain.checks import results
 from staunlabor.domain.experiments import evaporative_cooler as cooler
 from staunlabor.domain.experiments.wet_bulb import latent_j_kg
+from tests.unit.written_files import words_of
 
 pytestmark = pytest.mark.unit
 
 PAGE = cooler.Setup()
+SAID = words_of("en")["experiments"]["claycooler"]
 DAMP = replace(PAGE, air_c=30.0, humidity_pct=85.0)
 MILD = replace(PAGE, air_c=30.0, humidity_pct=40.0)
 
 #: Verploegen et al.'s Mali report (MIT D-Lab 2018), the summary's table: a pot-in-pot's average cooling, °C, in air under
 #: 40 % humidity and daily averages of 29 to 37 °C.
 MALI_K = 6.7
+MALI_HUMIDITY_PCT = 40
+MALI_AIR_C = (29, 37)
+#: The same report: "not suitable for items that require sustained temperatures below 20 °C (medicine, meat, and dairy
+#: products)".
+NOT_BELOW_C = 20
+#: Rehman et al. (2020): "72% of the previously achieved temperature drop was lost using a dry cloth".
+DRY_CLOTH_PCT = 72
+#: Luniachek et al. (2017), figure 7: their outer pot's height and diameter, m.
+KHARKIV_POT_M = (0.40, 0.18)
+#: Force 3 of the Beaufort scale, a gentle breeze, m/s (Wikipedia, "Beaufort scale").
+GENTLE_BREEZE_M_S = (3.4, 5.4)
 #: Rehman et al. (2020), figure 10, read off: the share their pot-in-pot reaches at 1 m/s.
 THEIR_SHARE = 0.64
 
@@ -108,6 +121,30 @@ def test_real_pots_cool_less_than_the_model():
     assert f"{f.drop_k:.1f}" == "11.2" and f.drop_k > MALI_K
     share = cooler.figures(replace(PAGE, wind_m_s=1.0)).share
     assert f"{100 * share:.0f}" == "85" and share > THEIR_SHARE
+
+
+def test_the_sources_figures_stand_in_the_page_s_sentences():
+    model = SAID["model"]
+    assert f"{MALI_K} °C" in model["measured"] and f"less than {MALI_HUMIDITY_PCT} % humidity" in model["measured"]
+    assert f"{MALI_AIR_C[0]} to {MALI_AIR_C[1]} °C" in model["measured"]
+    assert f"{DRY_CLOTH_PCT} % of the cooling is lost" in model["cloth"]
+    assert f"must stay below {NOT_BELOW_C} °C" in model["milk"]
+
+
+def test_the_strongest_wind_is_a_gentle_breeze():
+    assert GENTLE_BREEZE_M_S[0] <= cooler.WIND_M_S[1] <= GENTLE_BREEZE_M_S[1]
+    assert "5 m/s is a gentle breeze outside (force 3)" in SAID["play"]["wind_hint"]
+
+
+def test_the_pot_of_kharkiv_was_narrower_and_taller_than_the_page_s():
+    radius, height = cooler.OUTER_M
+    assert KHARKIV_POT_M[0] > height and KHARKIV_POT_M[1] < 2 * radius
+
+
+def test_little_water_is_gone_before_the_vegetables_are_cold():
+    """Why the status says "as long as the sand is wet"."""
+    film = cooler.track(replace(PAGE, water_l=0.5))
+    assert film.dry_h is not None and f"{film.dry_h:.1f} {film.coldest_c:.1f}" == "3.0 31.2"
 
 
 def test_the_pot_s_own_numbers_are_those_of_the_legends():

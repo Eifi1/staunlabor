@@ -29,6 +29,17 @@ NIST = (182.2, 62.13, 18.91, 96.59)
 #: freeze that its sources give, °C.
 LIQUIDUS = {20: (280,), 30: (255, 257), 40: (238, 247), 50: (212, 216), 60: (188, 190), 70: (193,)}
 
+#: English Wikipedia's "RoHS" (read on 2026-12-25): since when the EU restricts lead, in each language's words.
+RESTRICTED = {
+    "de-CH": "Juli 2006",
+    "en": "July 2006",
+    "es": "julio de 2006",
+    "fr": "juillet 2006",
+    "it": "luglio 2006",
+    "hu": "2006 júliusa",
+    "zh": "2006 年 7 月",
+}
+
 
 def at(tin: float, seconds: float = 0.0) -> engine.SolderFigures:
     return solder_figures(engine.Alloy(tin, seconds))
@@ -160,6 +171,18 @@ def test_the_solder_without_lead_lies_between():
     assert f"{engine.LEAD_FREE_C:.0f}" == "217"
     assert f"{at(100).begins_c - engine.LEAD_FREE_C:.0f}" == "15"
     assert f"{engine.LEAD_FREE_C - engine.eutectic().celsius:.0f}" == "35"
+
+
+@pytest.mark.parametrize("code", RESTRICTED)
+def test_the_texts_say_since_when_lead_is_restricted(code):
+    assert RESTRICTED[code] in words_of(code)["experiments"]["solder"]["sweet"]["lead_free"]
+
+
+def test_only_the_right_mixture_stays_liquid_below_tins_melting_point():
+    # The page opens with 40 %, which begins to freeze above it: hence "in the right proportion".
+    assert at(40).begins_c > at(100).begins_c > at(42).begins_c
+    # Lead's crystals are mostly lead, not almost pure.
+    assert at(40).first == "lead" and f"{engine.eutectic().lead_tin:.0f}" == "19"
 
 
 def test_every_step_of_the_slider_gives_figures():

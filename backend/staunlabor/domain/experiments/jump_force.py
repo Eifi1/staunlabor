@@ -8,7 +8,8 @@ standing.
 
 **The curve** (a model of N. P. Linthorne, "Analysis of standing vertical jumps using a force platform", *American Journal
 of Physics* 69 (2001), 1198–1204, figure 2; ``f = F/(m·g)``). *Letting go*: ``f`` falls on half a cosine wave from 1 to the
-least reading ``l`` in ``T₁``. *Braking*: it rises on half a cosine wave to the greatest reading ``p`` in ``T₂``, and there
+least reading ``l`` in ``T₁``. *Braking*: it rises on half a cosine wave to the greatest reading ``p`` in ``T₂`` (the body
+sinks ever faster until ``f`` passes 1, and only from there is it slowed; the page calls the part catching oneself); at its end
 the body is at its lowest, at rest (in the figure "the ground reaction force is close to maximum" there). *Pushing*:
 ``f = p·(1 − s⁵)`` in ``T₃``; the fifth power is ours, chosen so that the fall is as late and steep as in the figure. The
 visitor sets ``l``, ``p`` and how deep the body dips; the times follow. The feet leave the ground where the centre is

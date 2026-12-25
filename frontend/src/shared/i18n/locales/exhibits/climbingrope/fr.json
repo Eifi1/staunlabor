@@ -32,7 +32,7 @@
         "right_rope": "Corde à droite",
         "rope_hint": "Longueur de corde entre la masse et le point fixe, mesurée sans allongement. Si la corde devient trop courte pour la chute, la page réduit aussi la chute.",
         "stiffness": "Raideur de la corde",
-        "stiffness_hint": "La force qui, dans le modèle, doublerait la longueur de la corde. Repères : 24 kN pour une corde d’escalade, 58,8 kN pour une corde statique.",
+        "stiffness_hint": "La force qui, dans le modèle, doublerait la longueur de la corde. Repères : 24 kN pour une corde d’escalade, 39,2 kN pour une corde statique.",
         "mass": "Masse suspendue",
         "mass_hint": "La même des deux côtés. Dans l’essai normalisé des cordes à simple, la masse est de 80 kg.",
         "left_pull": "Traction maximale à gauche",
@@ -71,7 +71,7 @@
       },
       "sweet": {
         "trick": "Imaginez la corde découpée en mètres. Tous tirent sur la même masse et s’allongent autant, ils se partagent donc la chute. À gauche, 4 m se répartissent sur 5 morceaux, à droite 16 m sur 20. Chaque morceau reçoit 0,8 m et ne voit pas de différence. Les deux cordes tirent donc à 6,33 kN, environ huit fois plus que lorsque la masse pend immobile.",
-        "stretch": "Pour cela, la corde doit s’allonger : il lui faut de la distance pour arrêter la masse en douceur. Dans le modèle, la longue corde d’escalade s’allonge de 5,3 m. Une corde statique ne céderait que de 3,2 m dans la même chute et tirerait à 9,41 kN, environ une fois et demie plus fort.",
+        "stretch": "Pour cela, la corde doit s’allonger : il lui faut de la distance pour arrêter la masse en douceur. Dans le modèle, la longue corde d’escalade s’allonge de 5,3 m. Une corde statique ne céderait que de 4,0 m dans la même chute et tirerait à 7,85 kN, environ un quart plus fort.",
         "deep": "Seule la traction de la corde est la même. La grande chute est deux fois plus rapide, 64 au lieu de 32 km/h, et aucune corde n’aide celui qui heurte le rocher en chemin."
       },
       "model": {
@@ -82,9 +82,9 @@
         "root": "La traction croît moins vite que le facteur. Du facteur maximal, 2, à 0,5, soit le quart, elle passe de 9,50 à 5,19 kN, donc seulement à la moitié environ. Et même sans chute libre, à f = 0, la corde tire avec le double du poids si celui-ci s’y suspend d’un coup.",
         "momentum": "À gauche, la quantité de mouvement avec laquelle la masse tombe dans la corde, masse fois vitesse. La corde doit l’enlever entièrement : par la traction Z, pour ce qui dépasse le poids, additionnée sur le temps T.",
         "momentum_numbers": "La grande chute apporte deux fois plus de quantité de mouvement, 1417 au lieu de 709 kg·m/s. La longue corde a deux fois plus de temps, 0,44 au lieu de 0,22 s. La même traction suffit donc.",
-        "test": "Les cordes d’escalade sont testées par une chute sévère : 80 kg tombent de 4,6 m sur 2,6 m de corde, facteur 1,77. La première fois, la corde peut tirer à 12 kN au plus et s’allonger de 40 % au plus. Dans le modèle, la corde d’escalade de la page atteint 9,0 kN et 37 %.",
-        "static": "Une corde statique doit peu s’allonger, par exemple pour qu’on y remonte sans rebondir : 2,5 % au plus sous 150 kg. Cela donne pour M au moins 58,8 kN. Dans le même essai, elle tirerait dans le modèle à 13,6 kN, plus que ce qui est permis à une corde d’escalade.",
-        "slow": "Ces 2,5 % sont mesurés lentement. Dans une chute, une corde est plus raide : une corde d’escalade qui s’allonge des 8 % permis sous 80 kg ne donnerait, tirée lentement, que 9,8 kN pour M au lieu de 24 kN. Dans une chute, la corde statique tire donc sans doute encore plus fort que calculé ici.",
+        "test": "Les cordes d’escalade sont testées par une chute sévère : 80 kg tombent de 4,6 m sur 2,6 m de corde, facteur 1,77 (d’après Wikipédia ; d’autres sources donnent des longueurs un peu différentes). La première fois, la corde peut tirer à 12 kN au plus et s’allonger de 40 % au plus. Dans le modèle, la corde d’escalade de la page atteint 9,0 kN et 37 %.",
+        "static": "Une corde statique doit peu s’allonger, par exemple pour qu’on y remonte sans rebondir : de 2,5 % au plus quand la charge passe de 50 à 150 kg. Pour ces 100 kg de plus, M vaut 39,2 kN ou davantage. Dans le même essai, elle tirerait dans le modèle à 11,2 kN, la corde d’escalade de la page à 9,0 kN.",
+        "slow": "Ces 2,5 % sont mesurés lentement. Dans une chute, une corde est plus raide : une corde d’escalade qui s’allonge des 10 % permis quand la charge passe de 5 à 80 kg ne donnerait, tirée lentement, que 7,4 kN pour M au lieu de 24 kN. Dans une chute, la corde statique tire donc sans doute encore plus fort que calculé ici.",
         "real": "En escalade, les forces sont le plus souvent plus petites que dans cet essai : les corps cèdent, le baudrier se déforme, la corde glisse dans l’appareil d’assurage. Si elle glisse, la hauteur de chute compte aussi. Le frottement dans les mousquetons agit à l’inverse, car seule une partie de la corde s’allonge alors pleinement. Nous n’avons pas trouvé de chutes mesurées de même facteur et de hauteurs différentes ; qu’elles tirent aussi fort, c’est le modèle qui le dit.",
         "bungee": "Une corde qui s’allonge bien plus et renvoie :",
         "egg": "Un œuf survit aussi s’il a de la distance pour s’arrêter :"
@@ -148,11 +148,11 @@
             "why": "Vérifie comment la traction croît avec le facteur. La règle approchée néglige le poids, que les deux cordes portent de toute façon ; la page trouve donc 0,55 au lieu de 0,5."
           },
           "static": {
-            "title": "La corde statique dans l’essai des cordes d’escalade : 13,6 kN",
-            "setting": "80 kg, à gauche 4,6 m de chute sur 2,6 m de corde, à droite 46 m sur 26 m, raideur 58,8 kN.",
-            "reads": "UIAA 110 : 2,5 % d’allongement au plus à 150 kg. Wikipédia : la chute d’essai et l’énergie au point le plus bas.",
-            "why": "Vérifie qu’une corde qui s’allonge peu tire plus fort que les 12 kN fixés pour les cordes d’escalade.",
-            "step": "De 2,5 % à 150 kg, on tire M = 58,8 kN. On cherche alors, par soixante dichotomies, le point le plus bas où l’énergie perdue par la masse égale celle de la corde. L’allongement en ce point, multiplié par M sur L, donne 13,6 kN."
+            "title": "La corde statique dans l’essai des cordes d’escalade : 11,2 kN",
+            "setting": "80 kg, à gauche 4,6 m de chute sur 2,6 m de corde, à droite 46 m sur 26 m, raideur 39,2 kN.",
+            "reads": "UIAA 110 : 2,5 % d’allongement au plus à 150 kg, mesuré à partir d’une précharge de 50 kg. Wikipédia : la chute d’essai et l’énergie au point le plus bas.",
+            "why": "Vérifie la traction d’une corde qui s’allonge peu. La corde d’escalade de la page atteint 9,0 kN dans la même chute.",
+            "step": "De 50 à 150 kg, il y a 100 kg de plus ; s’ils allongent la corde de 2,5 %, M = 39,2 kN. On cherche alors, par soixante dichotomies, le point le plus bas où l’énergie perdue par la masse égale celle de la corde. L’allongement en ce point, multiplié par M sur L, donne 11,2 kN."
           },
           "braking": {
             "title": "Quatre fois plus de corde : 0,44 s pour s’arrêter",

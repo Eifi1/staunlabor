@@ -23,7 +23,8 @@ CIE's curves as HyperPhysics lists them.
 remaining opsin acts like a steady light: ``T = (1 + k·O)^n`` with ``n`` = 0.9 for the rods, ``k`` so that a fifth of the
 opsin raises it 3.5 powers of ten (Lamb and Pugh's Figure 10). The cones never get below 3.7 powers of ten and stand at
 5 after a total bleach (their Figure 6); between, the same law with ``n`` = 1 is this module's assumption. Above the
-cones' floor no one has measured the rods here, and the model counts them out. The better of the two sees.
+cones' floor the cones hide the rods in the measurements used here, and the model counts the rods out. The better of the
+two sees.
 
 **What it leaves out.** The seconds to a minute for which a lamp dazzles whatever it bleaches; the pupil's own part; the
 background of a real night sky; the place on the retina, the size and the duration of what is looked at; age and

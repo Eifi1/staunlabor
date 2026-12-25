@@ -1,7 +1,7 @@
 /**
  * The steady light's page against a mocked engine whose answer is the real engine's (`src/test/experiments.ts`): the
  * drawings, every equation explained; the lamp that flickers at 30 Hz, on the edge at its limit and steady at 100; the
- * dimmer lamp that is steady at 48; the small swing seen at no rate; the images a jumping gaze lays side by side; the
+ * film, steady at 48 on a dim screen; the small swing seen at no rate; the images a jumping gaze lays side by side; the
  * check cases' "Set it up"; and the preview.
  */
 import { beforeEach, describe, expect, it } from "vitest";
@@ -57,13 +57,13 @@ describe("the light that holds still", () => {
     expect(screen.getByText(fill(X.chart.above, { n: "100" }))).toBeInTheDocument();
   });
 
-  it("flickers at 48 Hz while it is bright and holds still ten times dimmer", async () => {
+  it("shows each frame of a film twice on a dim screen and is steady; as bright as a monitor it flickers", async () => {
     renderWithProviders(<FlickerPage />);
     await scene();
     press(X.play.twice);
-    expect(status()).toContain(fill(S.flickers, { rate: "48", ripple: "2.78", limit: "59" }));
-    type(`${X.play.luminance} (cd/m²)`, "20");
     expect(status()).toContain(fill(S.steady, { rate: "48", ripple: "0.59", limit: "43" }));
+    type(`${X.play.luminance} (cd/m²)`, "200");
+    expect(status()).toContain(fill(S.flickers, { rate: "48", ripple: "2.78", limit: "59" }));
   });
 
   it("is seen at no rate where the light is dim and hardly swings", async () => {

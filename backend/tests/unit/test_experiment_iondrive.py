@@ -51,6 +51,9 @@ def test_the_push_is_that_of_nearly_two_sheets_of_office_paper() -> None:
     assert F.thrust_n * 1000 == pytest.approx(92, abs=0.5)
     assert F.sheets == pytest.approx(1.9, abs=0.05)
     assert pytest.approx(5.0, abs=0.02) == e.SHEET_KG * 1000
+    # The jet's useful power, and the beam's current times its voltage.
+    assert F.thrust_n * F.exhaust_m_s / 2 == pytest.approx(1414, abs=0.5)
+    assert F.beam_a * DAWN.voltage_v == pytest.approx(1936, abs=0.5)
     # NASA's 91 mN.
     assert F.thrust_n == pytest.approx(0.091, rel=0.02)
     assert F.flow_kg_s * 1e6 == pytest.approx(3.0, abs=0.05)
@@ -90,6 +93,9 @@ def test_the_first_270_days_are_dawns() -> None:
     now = e.moment(DAWN, ION, 270 * DAY)
     assert now.speed_m_s == pytest.approx(1810, rel=0.01)
     assert now.used_kg == pytest.approx(70, abs=0.5)
+    # They were the days with the engine on, not the first 270 of the flight.
+    leg = next(case for case in CASES if case.key == "leg")
+    assert "270 days, or 85% of this phase, using its thrusters" in leg.sources[0].quote
 
 
 def test_the_chemical_push_with_an_ion_beam_takes_twelve_megawatts() -> None:

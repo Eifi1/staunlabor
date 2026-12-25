@@ -1,7 +1,7 @@
 /**
  * The quenched blade's page against a mocked engine whose answer is the real engine's
  * (`src/test/experiments.ts`): the drawings, every equation explained; the thin blade hard
- * right through at the start, the thick bar with a hard skin only, the furnace's soft one;
+ * right through at the start, the thick plate with a hard skin only, the furnace's soft one, and what lies between;
  * the film and its way out; the check cases' "Set it up"; the preview.
  */
 import { beforeEach, describe, expect, it } from "vitest";
@@ -31,7 +31,7 @@ describe("hard by quenching", () => {
     expect(await screen.findByText(START)).toBeInTheDocument();
   });
 
-  it("gives a thick bar a hard skin only", async () => {
+  it("gives a thick plate a hard skin only", async () => {
     renderWithProviders(<SteelPage />);
     await scene();
     press(P.thick);
@@ -39,6 +39,22 @@ describe("hard by quenching", () => {
     expect(await screen.findByText(fill(P.status.skin, { middle: "41", face: "61", mm: "1.3" }))).toBeInTheDocument();
     press(P.thin);
     expect(await screen.findByText(START)).toBeInTheDocument();
+  });
+
+  it("calls a blade neither hard right through nor a skin where its middle is half pearlite", async () => {
+    renderWithProviders(<SteelPage />);
+    await scene();
+    pick(S.media.water);
+    setSlider(P.thickness, 16.4);
+    const part = fill(P.status.part, { middle: "55", face: "61", share: "49" });
+    expect(await screen.findByText(part)).toBeInTheDocument();
+    setSlider(P.thickness, 16.6);
+    const deep = fill(P.status.deep, { middle: "55", face: "61", share: "51", mm: "4.0" });
+    expect(await screen.findByText(deep)).toBeInTheDocument();
+    pick(S.media.oil);
+    setSlider(P.thickness, 4);
+    const oil = fill(P.status.part, { middle: "59", face: "59", share: "30" });
+    expect(await screen.findByText(oil)).toBeInTheDocument();
   });
 
   it("leaves the blade soft in the furnace, whatever its thickness", async () => {
@@ -73,7 +89,7 @@ describe("hard by quenching", () => {
     expect(screen.getByRole("radio", { name: S.media.air })).toBeChecked();
   });
 
-  it("previews the thick bar, without a control", async () => {
+  it("previews the thick plate, without a control", async () => {
     renderWithProviders(<SteelPreview paused />);
     expect(await scene()).toBeInTheDocument();
     expect(screen.queryAllByRole("button")).toHaveLength(0);

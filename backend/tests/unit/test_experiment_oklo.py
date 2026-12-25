@@ -29,6 +29,8 @@ FULL = engine.ON_MIN / 2
 
 def test_the_page_starts_two_billion_years_ago_with_water_in_the_pores() -> None:
     assert (PAGE.age_myr, PAGE.water, PAGE.poison_b) == (2000.0, 1.5, 2.0)
+    # Lamoreaux and Torgerson's estimate for Oklo: "fH is about 3, with β = 2".
+    assert (2 * PAGE.water, PAGE.poison_b) == (3.0, 2.0)
     f = figures(PAGE, FULL)
     assert f.stage == "ticks" and f.runs
     assert f"{f.k:.2f}" == "1.17" and f"{100 * f.k:.0f}" == "117"

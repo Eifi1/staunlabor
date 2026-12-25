@@ -39,8 +39,13 @@ const SAMPLES = 750;
 const STRIP_S = SAMPLES * SAMPLE_S;
 /** A frame counts for this much at most, s: a tab that slept does not catch up. */
 const LONGEST_FRAME_S = 0.1;
-/** Within this share of the floor's way the pen is called true. */
+/** Within this share of the floor's swing the pen's is called as large. */
 const TRUE_TO = 0.05;
+/**
+ * The pen is off the floor by the mass's own movement: from this share of the floor's way on, a swing of the right size
+ * comes so much earlier or later that the strip's two lines do not lie on each other.
+ */
+const LATE_FROM = 0.5;
 const TICKS_S = [0.2, 0.5, 1, 2, 5, 10] as const;
 const ON_CHART = ["paper", "mass"] as const;
 
@@ -121,7 +126,8 @@ function useStatus(setup: Setup, shown: SeismoFigures): string {
   const locale = useLocale();
   if (setup.shake === "hand") return t("experiments.seismometer.play.status.hand");
   const { paper, written_mm, mass_mm } = shown;
-  const kind = written_mm > PAPER_MM ? "off" : paper > 1 + TRUE_TO ? "more" : paper < 1 - TRUE_TO ? "less" : "true";
+  const sized = mass_mm > LATE_FROM * setup.amplitude_mm ? "late" : "true";
+  const kind = written_mm > PAPER_MM ? "off" : paper > 1 + TRUE_TO ? "more" : paper < 1 - TRUE_TO ? "less" : sized;
   const mm = (v: number) => formatNumber(v, digitsOf(v), locale);
   return t(`experiments.seismometer.play.status.${kind}`, {
     written: mm(written_mm),

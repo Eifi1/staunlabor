@@ -323,7 +323,7 @@ export function MomentumChart({ start }: { start: Setup }) {
               />
             )}
             <text x={x} y={high - 7} fontSize={11} fontWeight={600} textAnchor="middle" className="fill-current">
-              {`${by < 0 ? "−" : "+"}${formatNumber(Math.abs(by), 0, locale)} N·s`}
+              {`${by < 0 ? "−" : "+"}${formatNumber(Math.abs(by), 1, locale)} N·s`}
             </text>
             <text x={x} y={BARS.height - 12} fontSize={11} textAnchor="middle" className="fill-current">
               {t(`experiments.forceplate.bars.${key}`)}

@@ -32,7 +32,7 @@
         "right_rope": "Cuerda a la derecha",
         "rope_hint": "Cuánta cuerda hay entre el peso y el punto fijo, medida sin estirar. Si la cuerda queda corta para la caída, la página acorta también la caída.",
         "stiffness": "Rigidez de la cuerda",
-        "stiffness_hint": "La fuerza que en el modelo estiraría la cuerda hasta el doble de su longitud. Marcas: 24 kN para una cuerda de escalada, 58,8 kN para una estática.",
+        "stiffness_hint": "La fuerza que en el modelo estiraría la cuerda hasta el doble de su longitud. Marcas: 24 kN para una cuerda de escalada, 39,2 kN para una estática.",
         "mass": "Masa del peso",
         "mass_hint": "Igual en ambos lados. En el ensayo normalizado de cuerdas simples el peso tiene 80 kg.",
         "left_pull": "Tirón máximo, izquierda",
@@ -71,7 +71,7 @@
       },
       "sweet": {
         "trick": "Imagine la cuerda cortada en metros. Todos tiran del mismo peso y se estiran por igual, así que se reparten la caída. A la izquierda se reparten 4 m entre 5 trozos; a la derecha, 16 m entre 20. A cada trozo le tocan 0,8 m y no nota diferencia. Por eso ambas cuerdas tiran con 6,33 kN, unas ocho veces más que con el peso en reposo.",
-        "stretch": "Para ello la cuerda tiene que estirarse: necesita recorrido para frenar el peso con suavidad. En el modelo, la cuerda larga de escalada se estira 5,3 m. Una cuerda estática cedería solo 3,2 m en la misma caída y tiraría con 9,41 kN, cerca de una vez y media más.",
+        "stretch": "Para ello la cuerda tiene que estirarse: necesita recorrido para frenar el peso con suavidad. En el modelo, la cuerda larga de escalada se estira 5,3 m. Una cuerda estática cedería solo 4,0 m en la misma caída y tiraría con 7,85 kN, cerca de un cuarto más.",
         "deep": "Solo el tirón de la cuerda es igual. La caída larga es el doble de rápida, 64 en vez de 32 km/h, y a quien choca con la roca por el camino no le ayuda ninguna cuerda."
       },
       "model": {
@@ -82,9 +82,9 @@
         "root": "El tirón crece más despacio que el factor. Del factor máximo, 2, a 0,5, la cuarta parte, baja de 9,50 a 5,19 kN, solo a cerca de la mitad. E incluso sin caída libre, con f = 0, la cuerda tira con el doble del peso si este se cuelga de golpe.",
         "momentum": "A la izquierda está el ímpetu con el que el peso cae en la cuerda, masa por velocidad. La cuerda debe quitárselo todo: con el tirón Z, en lo que supera al peso, sumado durante el tiempo T.",
         "momentum_numbers": "La caída larga trae el doble de ímpetu, 1417 en vez de 709 kg·m/s. La cuerda larga dispone del doble de tiempo, 0,44 en vez de 0,22 s. Así basta el mismo tirón.",
-        "test": "Las cuerdas de escalada se ensayan con una caída dura: 80 kg caen 4,6 m con 2,6 m de cuerda, factor 1,77. La primera vez la cuerda puede tirar con 12 kN como máximo y estirarse un 40 % como máximo. En el modelo, la cuerda de escalada de la página llega a 9,0 kN y 37 %.",
-        "static": "Una cuerda estática debe estirarse poco, por ejemplo para poder subir por ella sin rebotes: un 2,5 % como máximo con 150 kg. Eso da para M al menos 58,8 kN. En el mismo ensayo tiraría en el modelo con 13,6 kN, más de lo que se permite a una cuerda de escalada.",
-        "slow": "Ese 2,5 % se mide despacio. En una caída la cuerda es más rígida: una cuerda de escalada que se estira el 8 % permitido con 80 kg daría, tirando despacio, solo 9,8 kN para M en vez de 24 kN. Así que en una caída la cuerda estática probablemente tire aún más de lo calculado aquí.",
+        "test": "Las cuerdas de escalada se ensayan con una caída dura: 80 kg caen 4,6 m con 2,6 m de cuerda, factor 1,77 (según Wikipedia; otras fuentes dan longitudes algo distintas). La primera vez la cuerda puede tirar con 12 kN como máximo y estirarse un 40 % como máximo. En el modelo, la cuerda de escalada de la página llega a 9,0 kN y 37 %.",
+        "static": "Una cuerda estática debe estirarse poco, por ejemplo para poder subir por ella sin rebotes: un 2,5 % como máximo cuando la carga pasa de 50 a 150 kg. Para esos 100 kg más, M resulta de 39,2 kN o más. En el mismo ensayo tiraría en el modelo con 11,2 kN, y la cuerda de escalada de la página con 9,0 kN.",
+        "slow": "Ese 2,5 % se mide despacio. En una caída la cuerda es más rígida: una cuerda de escalada que se estira el 10 % permitido cuando la carga pasa de 5 a 80 kg daría, tirando despacio, solo 7,4 kN para M en vez de 24 kN. Así que en una caída la cuerda estática probablemente tire aún más de lo calculado aquí.",
         "real": "Al escalar, las fuerzas suelen ser menores que en este ensayo: los cuerpos ceden, el arnés se deforma, la cuerda desliza por el aparato de seguro. Si desliza, cuenta también la profundidad de la caída. El rozamiento en los mosquetones actúa al revés, pues entonces solo una parte de la cuerda se estira del todo. No hemos encontrado caídas medidas con el mismo factor y distinta profundidad; que tiran igual lo dice el modelo.",
         "bungee": "Una cuerda que se estira mucho más y rebota:",
         "egg": "También un huevo sobrevive si tiene recorrido para frenar:"
@@ -148,11 +148,11 @@
             "why": "Comprueba cómo crece el tirón con el factor. La regla práctica omite el peso, que ambas cuerdas sostienen de todos modos; por eso la página da 0,55 en vez de 0,5."
           },
           "static": {
-            "title": "La cuerda estática en el ensayo de las de escalada: 13,6 kN",
-            "setting": "80 kg, izquierda 4,6 m de caída con 2,6 m de cuerda, derecha 46 m con 26 m, rigidez 58,8 kN.",
-            "reads": "UIAA 110: como máximo un 2,5 % de estiramiento con 150 kg. Wikipedia: la caída de ensayo y la energía en el punto más bajo.",
-            "why": "Comprueba que una cuerda que se estira poco tira con más de los 12 kN que rigen para las de escalada.",
-            "step": "De un 2,5 % con 150 kg sale M = 58,8 kN. Con ello se busca, dividiendo por la mitad sesenta veces, el punto más bajo en el que la energía perdida por el peso iguala la de la cuerda. El estiramiento allí, por M entre L, da 13,6 kN."
+            "title": "La cuerda estática en el ensayo de las de escalada: 11,2 kN",
+            "setting": "80 kg, izquierda 4,6 m de caída con 2,6 m de cuerda, derecha 46 m con 26 m, rigidez 39,2 kN.",
+            "reads": "UIAA 110: como máximo un 2,5 % de estiramiento con 150 kg, medido desde una precarga de 50 kg. Wikipedia: la caída de ensayo y la energía en el punto más bajo.",
+            "why": "Comprueba el tirón de una cuerda que se estira poco. La cuerda de escalada de la página llega a 9,0 kN en la misma caída.",
+            "step": "De 50 a 150 kg hay 100 kg más; si estiran la cuerda un 2,5 %, M = 39,2 kN. Con ello se busca, dividiendo por la mitad sesenta veces, el punto más bajo en el que la energía perdida por el peso iguala la de la cuerda. El estiramiento allí, por M entre L, da 11,2 kN."
           },
           "braking": {
             "title": "Cuatro veces más cuerda: 0,44 s para frenar",

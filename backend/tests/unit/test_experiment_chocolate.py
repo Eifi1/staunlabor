@@ -118,10 +118,10 @@ def test_the_measured_stiffness_is_half() -> None:
     assert pytest.approx(0.5, abs=0.02) == SET_AGAIN / AS_BOUGHT
 
 
-def test_after_one_day_near_23_degrees_both_kinds_stand_side_by_side() -> None:
+def test_after_one_day_both_kinds_stand_side_by_side_as_in_refined_cocoa_butter_at_23_degrees() -> None:
     left = math.exp(-24 * 60 / engine.TURN_MIN)
     assert 0.3 < left < 0.4
-    # And after four: 98 % form V.
+    # And after four: 98 % form V, as in the chocolate kept at 20 °C, another material.
     assert percent(1 - math.exp(-engine.STORE_MIN / engine.TURN_MIN)) == 98
 
 

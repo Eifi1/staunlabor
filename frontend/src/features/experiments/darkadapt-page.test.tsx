@@ -65,7 +65,7 @@ describe("half an hour in the dark", () => {
     expect(status()).toContain(rods("25.0", "6"));
   });
 
-  it("dazzles while the lamp shines, loses two cats to white and none to red", async () => {
+  it("computes no cats while the lamp shines, loses two cats to white and none to red", async () => {
     renderWithProviders(<DarkadaptPage />);
     await scene();
     setSlider(X.play.minute, 30.5);

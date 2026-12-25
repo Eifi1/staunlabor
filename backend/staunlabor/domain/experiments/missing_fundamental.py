@@ -28,7 +28,8 @@ count for more than high ones (dominance), that the slope of the shift is a litt
 steeper than the model's (the second effect), and that listeners differ: with few
 partials some hear the partials instead of the common note. With two or three high
 partials of a low note the model itself goes astray and answers with a pitch far above
-it; nothing says an ear does.
+it; nothing says an ear does. How hearing really finds the pitch is still debated; for some
+sounds the autocorrelation gives a pitch nobody hears, or none where one is heard.
 """
 
 from __future__ import annotations

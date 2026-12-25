@@ -24,7 +24,9 @@ share of what one bird alone would lose in the same wind.
 small steps that run through a real huddle every 30 to 60 seconds (Zitterbart et al. 2011) and stir its inside; gusts and
 a wind that turns; that it grows too warm inside and huddles break up; what a turn lasts in minutes. A layer of air
 thinner than a bird is not resolved: beyond ``w`` of 4 the huddle no longer grows longer with the wind as the paper's does,
-so the page stops there. The walk's own cost is naught.
+so the page stops there. In still air the steady loss depends on where the air is held cold: a grid of 100 by 61 cells
+gives 60 birds 4.1 instead of 5.6 per cent of a lone bird's loss, and the page says so below ``w`` of 0.5; from 0.5 on the
+two grids are within 8 per cent of each other. The walk's own cost is naught.
 """
 
 from __future__ import annotations

@@ -5,9 +5,10 @@ The page's one idea is the height the air sets out from. If all of it climbs
 from the windward valley, it rains out on the way and comes down with the
 rain's heat (the "Swiss" type, the page ``mountain`` follows that one parcel);
 if the low air stays blocked before the mountain, only air from high up crosses
-and is drawn down, with no rain at all (the "Austrian" type). Most föhns are a
-mixture (Steinacker, *promet* 32, 2006, on MeteoSwiss's site), and the page's
-slider goes from the one to the other.
+and is drawn down, with no rain at all (the "Austrian" type). In many cases
+the two are mixed, the main warming the sinking's and the rain's share small
+(Steinacker, *promet* 32, 2006, on MeteoSwiss's site); the page's slider goes
+from the one to the other.
 
 **The standing air** (:class:`Crossing`). The windward air cools with height by
 ``γ``, the reader's number, 6 K a kilometre to begin with: Steinacker's sketch has

@@ -79,6 +79,7 @@ function HaircurlLoop({ start, paused = false }: { start: Curl } & Pick<PreviewM
 /** The air, the time on the rod and the time since. */
 function Sliders({ curl, onChange }: { curl: Curl; onChange: (next: Partial<Curl>) => void }) {
   const { t } = useTranslation();
+  const locale = useLocale();
   const p = (key: string) => t(`experiments.haircurl.play.${key}`);
   return (
     <>
@@ -118,6 +119,8 @@ function Sliders({ curl, onChange }: { curl: Curl; onChange: (next: Partial<Curl
         hint={p("time_hint")}
         onChange={(v) => onChange({ time_s: clamp(v * 3600, TIME_S) })}
       />
+      {/* Hours run from 0.003 to 27 778: the same time once more in a unit one can read. */}
+      <p className="text-caption text-muted">= {timeSpan(curl.time_s, locale).text}</p>
     </>
   );
 }

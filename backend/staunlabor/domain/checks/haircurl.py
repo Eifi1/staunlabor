@@ -1,5 +1,6 @@
 """Curls that hate water, checked: what a curl keeps right after its release and after three years at 65 per cent humidity,
-against Wortmann, Stapels and Chandra (2010); after three years in damp air against the straight line they fit; when a curl is
+against Wortmann, Stapels and Chandra (2010), whose two values are calculated from their fitted ``K`` and ``τ`` by the same
+equations, so that these cases check the port of their model and not hair; after three years in damp air against the straight line they fit; when a curl is
 down to half, a perm in dry air and where the hair turns soft, worked out another way (the last four derived).
 
 All sources were read on 2026-12-25; of the paper on the glass transition only the abstract (Europe PMC). There is no time
@@ -57,7 +58,8 @@ _WATER = Source(
 _DRYING = Source(
     cite="“Thermal styling: Efficacy, convenience, damage tradeoffs”, Journal of Cosmetic Science 62 (2), 2011, p. 144",
     url="https://library.scconline.org/v062n02/60",
-    quote="As the fiber dries, the transition temperature increases, passing through room temperature and slowly rising to 50° "
+    quote="When wet, the glass transition temperature is below 0°C, and so the fiber acts like a viscoelastic fluid. "
+    "As the fiber dries, the transition temperature increases, passing through room temperature and slowly rising to 50° "
     "or even 100°C, depending on the relative humidity.",
 )
 

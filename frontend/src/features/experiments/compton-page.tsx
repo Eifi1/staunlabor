@@ -128,14 +128,16 @@ function ComptonTiles({ shown }: { shown: ComptonFigures }) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.compton.play.${key}`);
   const energy = (key: string, ev: number, note?: string) => ({ key, label: p(key), ...energyIn(ev), note });
+  // Bound in an atom the electron is held: the wave then stays as it is, and these are a free electron's figures.
+  const free = shown.outcome === "held" ? p("free_only") : undefined;
   const percent = 100 * shown.longer;
   const speed = (shown.electron_c * LIGHT_M_S) / 1000;
   return (
     <Figures
       tiles={[
-        { key: "shift", label: p("shift"), value: shown.shift_pm, digits: 2, unit: "pm" },
-        { key: "longer", label: p("longer"), value: percent, digits: decimals(percent), unit: "%" },
-        { key: "out", label: p("out"), value: shown.out_pm, digits: 2, unit: "pm" },
+        { key: "shift", label: p("shift"), value: shown.shift_pm, digits: 2, unit: "pm", note: free },
+        { key: "longer", label: p("longer"), value: percent, digits: decimals(percent), unit: "%", note: free },
+        { key: "out", label: p("out"), value: shown.out_pm, digits: 2, unit: "pm", note: free },
         energy("in_ev", shown.in_ev),
         energy("out_ev", shown.out_ev),
         energy("kick_ev", shown.kick_ev, shown.outcome === "held" ? p("too_weak") : undefined),

@@ -39,18 +39,19 @@ export function ChocolateModel() {
   const [V, U, L] = [symbol("V", "V"), symbol("U", "U"), symbol("L", "L")];
   const [T, five, time] = [symbol("T", "T", "°C"), symbol(T_FIVE, "TV", "°C"), symbol("t", "t", "min")];
   const g = symbol("g", "g", PACE);
+  const turning = symbol("t_w", "tw", "min");
   return (
     <>
       <p>{p("model.intro")}</p>
       <Equation
-        tex={String.raw`\begin{gathered} \frac{\mathrm{d}V}{\mathrm{d}t} = g\,(T_\mathrm{V} - T)\,(n_\mathrm{V} + V)\,L \\[4pt] L = 1 - U - V \end{gathered}`}
+        tex={String.raw`\begin{gathered} \frac{\mathrm{d}V}{\mathrm{d}t} = g\,(T_\mathrm{V} - T)\,(n_\mathrm{V} + V)\,L + \frac{U}{t_w} \\[4pt] L = 1 - U - V \end{gathered}`}
         reads={p("model.five")}
-        symbols={[V, time, g, five, T, symbol(String.raw`n_\mathrm{V}`, "nV"), L, U]}
+        symbols={[V, time, g, five, T, symbol(String.raw`n_\mathrm{V}`, "nV"), L, U, turning]}
       />
       <Equation
         tex={String.raw`\frac{\mathrm{d}U}{\mathrm{d}t} = g\,(T_U - T)\,(n_U + U)\,L - \frac{U}{t_w}`}
         reads={p("model.quick")}
-        symbols={[U, time, g, symbol("T_U", "TU", "°C"), T, symbol("n_U", "nU"), L, symbol("t_w", "tw", "min")]}
+        symbols={[U, time, g, symbol("T_U", "TU", "°C"), T, symbol("n_U", "nU"), L, turning]}
       />
       <p>{p("model.numbers")}</p>
       <Equation

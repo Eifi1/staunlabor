@@ -1,5 +1,5 @@
 """When a light holds still, checked: the model's rise of the limit with the light and the light on the retina, by the
-papers' own figures; the limit of ten people before a projector; and three sums by hand: the hard swing against the
+papers' own figures; the limit of ten people before a projector's even light; and three sums by hand: the hard swing against the
 soft one, a lamp's ripple at 100 Hz, and the images a jumping gaze lays side by side.
 
 Read on 2026-12-25: the three papers from Europe PMC's full texts, the square wave from Wikipedia's wikitext.
@@ -50,7 +50,9 @@ _DAVIS = Source(
     "7861, Results and Methods",
     url="https://doi.org/10.1038/srep07861",
     quote="When the modulated light source is spatially uniform, we obtain a contrast sensitivity curve that matches that "
-    "reported in most textbooks and articles. Sensitivity drops to zero near 65 Hz. … The modulated light has a "
+    "reported in most textbooks and articles. Sensitivity drops to zero near 65 Hz. However, when the modulated "
+    "light source contains a spatial high frequency edge, all viewers saw flicker artifacts over 200 Hz … For the median "
+    "viewer, flicker artifacts disappear only over 500 Hz … The modulated light has a "
     "measured luminance of 2 cd/m2 in the “black” state and 470 cd/m2 in the “bright” state. The average luminance is "
     "thus 236 cd/m2, similar to many commercial displays.",
 )

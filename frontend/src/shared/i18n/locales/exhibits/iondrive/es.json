@@ -75,7 +75,7 @@
         "thrust": "El empuje es la masa de iones por segundo multiplicada por su velocidad. La corriente dice cuántos iones son, y la limita la potencia. El factor γ descuenta lo que pierde el haz porque se abre y porque algunos iones llevan carga doble.",
         "exhaust": "En este modelo, cerca de una quinta parte del xenón se escapa sin haber sido nunca un ion. Por eso, para la nave solo cuenta una velocidad de escape media de 30,7 km/s.",
         "fitted": "Dos números están ajustados: ε = 221 V y η = 0,796. Con ellos salen bien el empuje y el consumo del motor de Dawn en su nivel más alto, 92,7 mN y 3127 s en la tabla de la NASA. Los tomamos iguales en todas partes, también donde el motor nunca funcionó.",
-        "jet": "Lo mismo visto desde la energía: la potencia del chorro se reparte entre empuje y velocidad. El doble de rápido significa la mitad de fuerte.",
+        "jet": "Lo mismo visto desde la energía: Pₛ es la potencia útil del chorro, aquí 1414 W. Corriente por tensión serían 1936 W; el resto no sirve al empuje, porque el haz se abre y algo de xenón sale despacio. Con la misma potencia útil, el doble de rápido significa la mitad de fuerte.",
         "rocket": "La ecuación del cohete dice cuánta velocidad ha ganado la nave cuando su masa ha bajado de m₀ a m. El empuje no aparece en ella. Aquí son 13,2 km/s; con el motor químico, 1,31 km/s.",
         "dawn": "Hasta junio de 2018, la Dawn real había gastado unos 416 kg de xenón y con ello había cambiado su velocidad en casi 11,5 km/s, sumando todos los cambios. Para eso, el motor funcionó 51 250 horas, casi seis años. Con el mismo xenón, nuestro modelo llega a 12,8 km/s en 4,4 años, porque siempre tiene toda la potencia. Lejos del Sol, las células solares dan menos. Para 11,5 km/s, un motor químico habría necesitado en este modelo unas 33 toneladas de propelente.",
         "to_staging": "Lo que exige la ecuación del cohete al despegar de la Tierra lo muestra",
@@ -84,7 +84,7 @@
       "computed": {
         "way": "El consumo por segundo no cambia, así que la masa baja de manera uniforme. De la ecuación del cohete se obtiene entonces el camino en forma cerrada, sin pequeños pasos de tiempo. Con el tanque vacío, la nave sigue a la misma velocidad.",
         "solved": "El día en que ambas van igual de rápido sale de la ecuación del cohete despejada: el día 196. El día del alcance se busca dividiendo por la mitad: el día 390. Ambas naves están entonces a 44 millones de kilómetros. El motor químico es el R-4D, que orientaba las naves Apolo, con 489 N y un impulso específico de 312 s, es decir, 3,06 km/s.",
-        "left_out": "Falta el Sol. Dawn necesitaba su empuje sobre todo para alejarse de él y frenar junto a Vesta y Ceres. Faltan también los paneles solares, que una nave química no tendría que cargar, el gas de maniobra y el desgaste de las rejillas. El modelo no comprueba si un motor puede dar tanta corriente a 400 V o soportar 2500 V."
+        "left_out": "Falta el Sol. Dawn necesitaba su empuje sobre todo para alejarse de él y frenar junto a Vesta y Ceres. Faltan también los paneles solares, que una nave química no tendría que cargar, el combustible de los pequeños propulsores de maniobra (hidracina en Dawn) y el desgaste de las rejillas. El modelo no comprueba si un motor puede dar tanta corriente a 400 V o soportar 2500 V."
       },
       "symbols": {
         "vi": "velocidad de un ion",
@@ -98,7 +98,7 @@
         "eps": "coste de producir los iones, 221 V",
         "ve": "velocidad de escape media",
         "eta": "parte del xenón que sale como iones, 0,796",
-        "Ps": "potencia del chorro",
+        "Ps": "potencia útil del chorro, T·vₑ/2",
         "v": "velocidad ganada",
         "m0": "masa al principio, con el tanque lleno",
         "m": "masa en el momento",
@@ -149,9 +149,9 @@
             "why": "Nada en el modelo está ajustado a este motor. Aun así, el empuje coincide con un 0,5 %."
           },
           "leg": {
-            "title": "Los primeros 270 días de Dawn: 1,81 km/s",
+            "title": "Los primeros 270 días de empuje de Dawn: 1,81 km/s",
             "setting": "Dawn con 1218 kg al salir, 270 días a todo empuje.",
-            "reads": "La velocidad ganada, comparada con el vuelo.",
+            "reads": "La velocidad ganada, comparada con el vuelo. El motor funcionó 270 días, el 85 % de la primera fase del vuelo.",
             "why": "Aquí el modelo debe acertar un vuelo real. También encaja el consumo: 70 kg en el modelo, menos de 72 kg en Dawn."
           },
           "chemical": {

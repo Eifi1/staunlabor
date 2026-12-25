@@ -30,12 +30,15 @@ import { useExperimentsDefaults } from "./use-experiments";
 
 /** How fast the gaze jumps at the start, °/s: a wide jump's peak, as measured (448.95 °/s). */
 const JUMP_DEG_S = 450;
-/** The rates worth a button: a film's frames, each shown twice, and a lamp on the mains, which has two swings a wave. */
-const RATES = [
-  ["film", 24],
-  ["twice", 48],
-  ["mains", 100],
-] as const;
+/**
+ * The lamps worth a button: a film's frames, each shown twice, on a cinema's screen, which is far dimmer than a monitor
+ * (20 cd/m² on average, the page's choice); and a lamp on the mains, which has two swings a wave.
+ */
+const LAMPS: readonly (readonly [string, Partial<Lamp>])[] = [
+  ["film", { rate_hz: 24, luminance: 20 }],
+  ["twice", { rate_hz: 48, luminance: 20 }],
+  ["mains", { rate_hz: 100 }],
+];
 /** A ripple this near the just visible one is on the edge. */
 const EDGE = 0.02;
 
@@ -111,7 +114,7 @@ function Status({ lamp, now }: { lamp: Lamp; now: FlickerFigures }) {
   );
 }
 
-/** How the lamp swings, and rates worth trying, the limit's own among them. */
+/** How the lamp swings, and lamps worth trying, the limit's own among them. */
 function Choices({
   lamp,
   limit,
@@ -137,8 +140,8 @@ function Choices({
         ]}
       />
       <div className="flex flex-wrap gap-2">
-        {RATES.map(([key, rate]) => (
-          <Button key={key} variant="secondary" size="sm" onClick={() => onChange({ rate_hz: rate })}>
+        {LAMPS.map(([key, next]) => (
+          <Button key={key} variant="secondary" size="sm" onClick={() => onChange(next)}>
             {p(key)}
           </Button>
         ))}

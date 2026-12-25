@@ -87,7 +87,7 @@ function Curtain({ sky }: { sky: Sky }) {
   );
 }
 
-/** A hundred excited atoms at the height looked at: filled those that shine before they are struck. */
+/** A hundred excited atoms at the height looked at: filled those that shine before a hit takes their energy. */
 function Atoms({ shining, colour, y }: { shining: number; colour: string; y: number }) {
   return (
     <g>
@@ -171,7 +171,7 @@ const CHART = { width: 340, height: 196, left: 38, right: 328, top: 30, base: 15
 const HUES = { green: 2, red: 4 } as const;
 
 /**
- * The trick: of a hundred excited atoms, how many shine before they are struck, by height. Green's line (drawn through) is
+ * The trick: of a hundred excited atoms, how many shine before a hit takes their energy, by height. Green's line (drawn through) is
  * near the top everywhere, red's (dashed) climbs only where the air is thin; the mark stands where half the red ones shine.
  */
 export function ShareChart() {

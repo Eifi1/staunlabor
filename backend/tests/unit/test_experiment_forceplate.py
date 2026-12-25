@@ -48,7 +48,17 @@ def test_the_jump_is_37_cm_high_and_0_55_s_long():
     assert f"{f.takeoff_m_s:.2f}" == "2.71" and f"{f.push_ns:.0f}" == "189"
     assert f"{100 * f.height_m:.1f}" == "37.3" and f"{f.flight_s:.2f}" == "0.55"
     assert f"{f.contact_s:.2f}" == "0.66" and f"{f.total_s:.1f}" == "2.5"
-    assert f.flight_ns == pytest.approx(-f.push_ns - f.landing_ns) and f"{f.flight_ns:.0f}" == "-379"
+    assert f.flight_ns == pytest.approx(-f.push_ns - f.landing_ns) and f"{f.flight_ns:.1f}" == "-378.8"
+    assert f"{f.push_ns:.1f}" == f"{f.landing_ns:.1f}" == "189.4"
+
+
+def test_the_body_is_slowed_only_once_the_reading_is_above_the_weight():
+    t = jump_force.times(PAGE)
+    down = [jump_force.moment(PAGE, t.dip_s + t.brake_s * k / 1000) for k in range(1000)]
+    assert {m.part for m in down} == {"brake"}
+    fastest = min(range(1000), key=lambda k: down[k].speed_m_s)
+    assert 0 < fastest < 999 and down[fastest].share == pytest.approx(1.0, abs=0.01)
+    assert all(m.share < 1 for m in down[: fastest - 1]) and all(m.share > 1 for m in down[fastest + 2 :])
 
 
 def test_half_the_dip_gives_23_cm_and_less_force_22():
