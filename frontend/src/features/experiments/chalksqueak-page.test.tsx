@@ -55,7 +55,7 @@ describe("the chalk that squeaks", () => {
     for (const name of [X.view_chart, X.view_trick]) expect(screen.getByRole("img", { name })).toBeInTheDocument();
     // Two in the model, three in how it is computed, six check cases.
     expect(legends()).toHaveLength(11);
-    expect(status()).toContain(filled(S.squeak, { hz: "1888", v: "0.26" }));
+    expect(status()).toContain(filled(S.squeak, { hz: "1,888", v: "0.26" }));
   });
 
   it("falls silent when it is dragged, broken in half or moved faster", async () => {
@@ -103,7 +103,7 @@ describe("the chalk that squeaks", () => {
     const buttons = await screen.findAllByRole("button", { name: E.checks.set_up });
     expect(buttons).toHaveLength(6);
     act(() => fireEvent.click(buttons[3]));
-    expect(status()).toContain(filled(S.squeak, { hz: "1546", v: "0.26" }));
+    expect(status()).toContain(filled(S.squeak, { hz: "1,546", v: "0.26" }));
     act(() => fireEvent.click(buttons[5]));
     expect(status()).toContain(S.wedged);
   });

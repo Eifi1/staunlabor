@@ -116,9 +116,16 @@ def _struve_h1(x: float) -> float:
     return 2 * x / math.pi * total * step / 3
 
 
+def _resistance(ka: float) -> float:
+    """``1 − J₁(2ka)/ka`` by Poisson's integral for ``J₁``, a sum of positive terms: the difference itself loses its digits where
+    ``ka`` is small, and with them the small gain by aiming."""
+    angles = [(i + 0.5) * math.pi / TURN_STEPS for i in range(TURN_STEPS)]
+    return 4 * sum((math.sin(ka * math.cos(angle)) * math.sin(angle)) ** 2 for angle in angles) / TURN_STEPS
+
+
 def _piston(ka: float) -> tuple[float, float]:
     """The air's load on a piston in a wall: resistance and reactance over ``ρc``."""
-    return 1 - _bessel_j1(2 * ka) / ka, _struve_h1(2 * ka) / ka
+    return _resistance(ka), _struve_h1(2 * ka) / ka
 
 
 def beam(radius_m: float, pitch_hz: float, angle_deg: float) -> float:

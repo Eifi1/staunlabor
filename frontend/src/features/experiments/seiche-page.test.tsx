@@ -90,8 +90,9 @@ describe("the lake that rocks", () => {
     choose(X.play.two);
     expect(status()).toContain(fill(S.two, { period: "31 min" }));
     choose(X.play.wind);
-    typeIn(X.play.length, "km", "144.6");
-    expect(status()).toContain(fill(S.wind, { period: "125 min", tilt: "12.7 cm" }));
+    // The field takes whole kilometres.
+    typeIn(X.play.length, "km", "145");
+    expect(status()).toContain(fill(S.wind, { period: "125 min", tilt: "12.8 cm" }));
   });
 
   it("sets up the check cases, each with its lake and its start", async () => {

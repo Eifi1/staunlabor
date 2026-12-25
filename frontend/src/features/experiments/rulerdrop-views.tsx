@@ -78,7 +78,8 @@ function Ruler({
               stroke={INK}
               strokeWidth={0.8}
             />
-            {cm > 0 && cm % every === 0 && (
+            {/* None at the wood's far end or the drawing's top: an edge would cut the figure in two. */}
+            {cm > 0 && cm * 10 < length && y > 6 && cm % every === 0 && (
               <text x={x + width / 2 - 4} y={y + 4} fontSize={11} textAnchor="end" fill={INK}>
                 {cm}
               </text>

@@ -17,7 +17,9 @@ const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line);
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const scene = () => screen.findByRole("img", { name: X.view_scene });
-const status = () => screen.getByRole("status").textContent;
+// The page's own line: the frame has a second status region, empty and for screen readers only.
+const status = () =>
+  screen.getAllByRole("status").find((element) => element.className.includes("text-primary"))?.textContent;
 const inner = (time: string) => fill(X.scene.inner, { time });
 
 beforeEach(() => {
@@ -87,6 +89,15 @@ describe("the clock in the head runs late", () => {
     setSlider(P.day, "21");
     expect(screen.getByText(inner("11:58"))).toBeInTheDocument();
     expect(screen.getByText(inner("12:01"))).toBeInTheDocument();
+  });
+
+  it("lets a day be typed while the days run: they stand once the reader is in the field", async () => {
+    renderWithProviders(<JetlagPage />);
+    await scene();
+    press("Start");
+    expect(screen.getByRole("button", { name: /pause/i })).toBeInTheDocument();
+    act(() => screen.getByRole("textbox", { name: `${P.day} (d)` }).focus());
+    expect(screen.queryByRole("button", { name: /pause/i })).not.toBeInTheDocument();
   });
 
   it("starts the days for a reader who asks for them, and sets a check case up", async () => {

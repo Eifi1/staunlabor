@@ -114,6 +114,7 @@ function Choices({
   now,
   total,
   onTime,
+  onHold,
 }: {
   start: Bottle;
   onStart: (next: Bottle) => void;
@@ -122,6 +123,7 @@ function Choices({
   now: number;
   total: number;
   onTime: (t: number) => void;
+  onHold: () => void;
 }) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.glugging.play.${key}`);
@@ -140,17 +142,20 @@ function Choices({
         ))}
       </div>
       <SpeedToggle speeds={SPEEDS} value={speed} onChange={onSpeed} />
-      <SliderField
-        label={p("time")}
-        unit="s"
-        value={now}
-        min={0}
-        max={total}
-        step={total / 200}
-        digits={1}
-        hint={p("time_hint")}
-        onChange={(v) => onTime(clamp(v, [0, total]))}
-      />
+      {/* The clock moves this one: it stands once the reader is in the field, or it would type over him. */}
+      <div onFocus={onHold}>
+        <SliderField
+          label={p("time")}
+          unit="s"
+          value={now}
+          min={0}
+          max={total}
+          step={total / 200}
+          digits={1}
+          hint={p("time_hint")}
+          onChange={(v) => onTime(clamp(v, [0, total]))}
+        />
+      </div>
     </div>
   );
 }
@@ -307,6 +312,7 @@ function GluggingPlay({ start, preview = false, paused = false }: { start: Bottl
             onSpeed={setSpeed}
             now={now}
             total={total}
+            onHold={() => setRunning(false)}
             onTime={(v) => {
               setRunning(false);
               setClock(v);

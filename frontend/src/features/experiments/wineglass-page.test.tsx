@@ -14,6 +14,8 @@ const W = E.wineglass;
 const S = W.play.status;
 const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replaceAll(`{{${key}}}`, value), line);
+/** An expected text as the search by text reads the page's: its no-break spaces as plain ones. */
+const plain = (text: string) => text.replaceAll("\u00a0", " ");
 const status = () =>
   screen
     .getAllByRole("status")
@@ -50,7 +52,7 @@ describe("the wine that climbs its glass", () => {
     await scene();
     expect(status()).toContain(fill(S.climbs, { v: "0.68" }));
     expect(screen.getByRole("img", { name: W.view_chart })).toBeInTheDocument();
-    expect(screen.getByText(fill(W.chart.best, { pct: "10.5" }))).toBeInTheDocument();
+    expect(screen.getByText(plain(fill(W.chart.best, { pct: "10.5" })))).toBeInTheDocument();
     // Three in the model, two in how it is computed, six check cases.
     expect(legends()).toHaveLength(11);
   });

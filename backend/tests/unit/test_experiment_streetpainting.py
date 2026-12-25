@@ -26,6 +26,11 @@ def _corners(patches: list[engine.Patch], face: str) -> list[tuple[float, float]
     return [corner for patch in patches if patch.face == face for corner in patch.corners]
 
 
+def _painting(p: Painting) -> list[engine.Patch]:
+    """What lies on the pavement: what the true thing covers for an eye at the painter's own spot."""
+    return engine.real(replace(p, aside_m=0.0, back_m=0.0, viewer_m=p.eye_m))
+
+
 def _direction(eye: tuple[float, float, float], point: tuple[float, float, float]) -> tuple[float, ...]:
     way = [b - a for a, b in zip(eye, point, strict=True)]
     length = math.hypot(*way)
@@ -39,10 +44,10 @@ def test_the_pit_is_painted_smaller_than_it_is_and_inside_its_rim() -> None:
     assert f.far_width_m == pytest.approx(1.11, abs=0.005)
     assert f.floor_limit_m == pytest.approx(1.6)
     # The floor's far edge lies 2.46 m from the painter's spot: 46 cm of floor painted for 2 m.
-    ends = [y for _, y in _corners(engine.painting(PAGE), "level")]
+    ends = [y for _, y in _corners(_painting(PAGE), "level")]
     assert max(ends) == pytest.approx(2.46, abs=0.005) and min(ends) == pytest.approx(2.0)
     for size in (0.2, 1.0, 4.0):
-        for patch in engine.painting(replace(PAGE, size_m=size)):
+        for patch in _painting(replace(PAGE, size_m=size)):
             assert all(-0.9 - 1e-12 <= x <= 0.9 + 1e-12 and 2 - 1e-12 <= y <= 4 + 1e-12 for x, y in patch.corners)
 
 
@@ -65,11 +70,11 @@ def test_every_upright_edge_is_painted_as_a_line_to_the_spot_under_the_eye() -> 
 
 
 def test_the_floor_is_hidden_from_the_depth_the_page_names() -> None:
-    assert _corners(engine.painting(replace(PAGE, size_m=1.59)), "level")
-    assert not _corners(engine.painting(replace(PAGE, size_m=1.61)), "level")
+    assert _corners(_painting(replace(PAGE, size_m=1.59)), "level")
+    assert not _corners(_painting(replace(PAGE, size_m=1.61)), "level")
     assert figures(replace(PAGE, size_m=1.61)).far_width_m is None
     # Beyond it the painted walls cover the same, however deep the pit: only the bands' edges on them differ.
-    two, four = (engine.painting(replace(PAGE, size_m=size)) for size in (2.0, 4.0))
+    two, four = (_painting(replace(PAGE, size_m=size)) for size in (2.0, 4.0))
     assert two != four
     for face in ("back", "left", "right"):
         for axis in (0, 1):
@@ -80,11 +85,11 @@ def test_the_floor_is_hidden_from_the_depth_the_page_names() -> None:
 
 def test_from_the_painters_spot_the_painting_and_the_true_thing_cover_the_same() -> None:
     for p in (PAGE, BLOCK, replace(PAGE, size_m=4.0, near_m=1.0, eye_m=2.0, viewer_m=2.0)):
-        assert engine.painting(p) == engine.real(p)
+        assert _painting(p) == engine.real(p)
         f = figures(p)
         assert f.lean_deg == pytest.approx(0, abs=1e-9) and f.shift_m == pytest.approx(0, abs=1e-12)
         assert f.read_size_m == pytest.approx(p.size_m)
-    assert engine.painting(PAGE) != engine.real(replace(PAGE, aside_m=0.1))
+    assert _painting(PAGE) != engine.real(replace(PAGE, aside_m=0.1))
 
 
 def test_the_true_thing_shows_the_sides_the_onlooker_stands_before() -> None:

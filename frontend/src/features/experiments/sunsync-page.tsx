@@ -46,6 +46,9 @@ const LATITUDES = [-80, 80] as const;
 /** The preview starts in its seventh month, so that the months gone by are seen. */
 const PREVIEW_FROM = 210;
 
+/** What is naught as it is shown stands without a minus: -6e-17 would read "−0.00". */
+const orNaught = (v: number, digits: number) => (Math.abs(v) < 0.5 * 10 ** -digits ? 0 : v);
+
 const clamp = (v: number, [lo, hi]: readonly [number, number]) => Math.min(hi, Math.max(lo, v));
 
 /** The page's words, and a number in the reader's language. */
@@ -216,9 +219,9 @@ function SunsyncTiles({ shown }: { shown: OrbitFigures }) {
   return (
     <Figures
       tiles={[
-        { key: "node", label: p("node_tile"), value: shown.node_deg_day, digits: 2, unit: "°/d" },
-        { key: "slip", label: p("slip_tile"), value: shown.slip_min_day, digits: 2, unit: "min" },
-        { key: "year", label: p("year_tile"), value: shown.slip_h_year, digits: 1, unit: "h" },
+        { key: "node", label: p("node_tile"), value: orNaught(shown.node_deg_day, 2), digits: 2, unit: "°/d" },
+        { key: "slip", label: p("slip_tile"), value: orNaught(shown.slip_min_day, 2), digits: 2, unit: "min" },
+        { key: "year", label: p("year_tile"), value: orNaught(shown.slip_h_year, 1), digits: 1, unit: "h" },
         {
           key: "sync",
           label: p("sync_tile"),

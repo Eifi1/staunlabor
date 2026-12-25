@@ -82,7 +82,7 @@ function WeightEquation() {
   const s = useWords("symbols");
   return (
     <Equation
-      tex={String.raw`\begin{gathered} W = 20 \lg \frac{R(f)}{R(1000)} \\ R = \frac{12194^2 f^4}{(f^2 + 20.6^2)\,N\,(f^2 + 12194^2)} \\ N^2 = (f^2 + 107.7^2) \\ {} \cdot (f^2 + 737.9^2) \end{gathered}`}
+      tex={String.raw`\begin{gathered} W = 20 \lg \frac{R(f)}{R(1000)} \\ R = \frac{12194^2 f^4}{(f^2 + 20.6^2)\,N} \\ {} \cdot \frac{1}{f^2 + 12194^2} \\ N^2 = (f^2 + 107.7^2) \\ {} \cdot (f^2 + 737.9^2) \end{gathered}`}
       reads={m("weight")}
       symbols={[
         { tex: "W", meaning: s("W"), unit: "dB" },

@@ -8,7 +8,7 @@ const G = { tex: "g", key: "bowlinghook_g", unit: "m/s²" };
 
 export const CHECKS = exhibitChecks(cases, {
   slip: {
-    tex: String.raw`\begin{aligned} u_0 &= \sqrt{(v_x - r\omega_y)^2 + (v_y + r\omega_x)^2} \\ v_y &= 8\ \text{m/s}, \quad v_x = 0 \\ \omega_x &= \omega_y = -30\ \text{rad/s} \end{aligned}`,
+    tex: String.raw`\begin{aligned} u_0^2 &= (v_x - r\omega_y)^2 \\ &\quad + (v_y + r\omega_x)^2 \\ v_y &= 8\ \text{m/s}, \quad v_x = 0 \\ \omega_x &= \omega_y = -30\ \text{rad/s} \end{aligned}`,
     symbols: [
       U,
       { tex: "v_x,\\ v_y", key: "bowlinghook_vxy", unit: "m/s" },

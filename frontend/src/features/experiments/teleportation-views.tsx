@@ -144,6 +144,8 @@ const ONE_X = 62;
 const TWO_X = 162;
 const THREE_X = 448;
 const SMALL_R = 34;
+/** The pair at the start, small enough to stand with its names between the two laboratories. */
+const PAIR = { two: 246, three: 314, r: 26 };
 const BIG_R = 46;
 
 const between = (from: number, to: number, share: number) => from + (to - from) * share;
@@ -243,8 +245,10 @@ export function SceneView({
   const s = (key: string, o?: Record<string, string>) => t(`experiments.teleportation.scene.${key}`, o);
   const { step, part } = moment;
   const bringing = step === "bring";
-  const twoX = bringing ? between(234, TWO_X, part) : TWO_X;
-  const threeX = bringing ? between(326, THREE_X, part) : THREE_X;
+  const twoX = bringing ? between(PAIR.two, TWO_X, part) : TWO_X;
+  const threeX = bringing ? between(PAIR.three, THREE_X, part) : THREE_X;
+  const twoR = bringing ? between(PAIR.r, SMALL_R, part) : SMALL_R;
+  const threeR = bringing ? between(PAIR.r, BIG_R, part) : BIG_R;
   const turning = step === "turn" && sending.phone === "call";
   const told = (turning || step === "answer") && sending.phone === "call";
   const labs = [
@@ -278,9 +282,9 @@ export function SceneView({
       ))}
       {/* What is entangled with what: first the pair, after the measurement the two atoms here. */}
       <line
-        x1={bringing ? twoX + SMALL_R : ONE_X + SMALL_R}
+        x1={bringing ? twoX + twoR : ONE_X + SMALL_R}
         y1={SCENE.row}
-        x2={bringing ? threeX - SMALL_R : TWO_X - SMALL_R}
+        x2={bringing ? threeX - threeR : TWO_X - SMALL_R}
         y2={SCENE.row}
         stroke={hue(PAIR_HUE)}
         strokeWidth={4}
@@ -293,11 +297,11 @@ export function SceneView({
         colour={hue(HERE_HUE)}
         arrows={bringing ? [arrow(sending.tilt_deg, sending.turn_deg)] : []}
       />
-      <AtomBall x={twoX} y={SCENE.row} r={SMALL_R} colour={hue(PAIR_HUE)} arrows={[]} />
+      <AtomBall x={twoX} y={SCENE.row} r={twoR} colour={hue(PAIR_HUE)} arrows={[]} />
       <AtomBall
         x={threeX}
         y={SCENE.row}
-        r={bringing ? between(SMALL_R, BIG_R, part) : BIG_R}
+        r={threeR}
         colour={hue(THERE_HUE)}
         arrows={thereArrows(sending, shown, moment, atom.result)}
         axis={turning ? AXES[TURN_KEYS[atom.result]] : null}

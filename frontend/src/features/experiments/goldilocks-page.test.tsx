@@ -15,9 +15,10 @@ type Place = keyof typeof P.place;
 type Water = keyof typeof P.water;
 const says = (place: Place, water: Water, celsius: string) =>
   `${P.place[place]} ${P.water[water].replace("{{celsius}}", celsius)}`;
-/** The page's only status, its minus sign and its spaces as plain ones. */
+/** Its minus sign and its spaces as plain ones. */
 const plain = (text: string) => text.replaceAll("−", "-").replaceAll(/\s/g, " ");
-const status = () => plain(screen.getByRole("status").textContent ?? "");
+/** What the page tells the reader: its first status; the tiles' own live region follows it. */
+const status = () => plain(screen.getAllByRole("status")[0].textContent ?? "");
 /** Types a value into a slider's field: on a logarithmic track the slider's own place is no distance. */
 const type = (label: string, unit: string, value: string) => {
   const field = screen.getByRole("textbox", { name: `${label} (${unit})` });

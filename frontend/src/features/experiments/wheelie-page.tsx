@@ -336,7 +336,12 @@ function WheeliePlay({ start, preview = false, paused = false }: { start: Wheeli
       hint={p("play.hint")}
       actions={
         <>
-          <RunPauseButton running={running} onRunningChange={go} disabled={push === 0} />
+          <RunPauseButton
+            running={running}
+            started={clock > 0 && clock < end}
+            onRunningChange={go}
+            disabled={push === 0}
+          />
           <RestartButton onClick={() => setClock(0)} onRunningChange={setRunning} />
         </>
       }

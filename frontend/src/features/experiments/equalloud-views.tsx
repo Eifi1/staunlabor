@@ -70,12 +70,12 @@ function Grid() {
       {TICKS_DB.map((db) => (
         <Fragment key={db}>
           <line x1={left} y1={dbY(db)} x2={right} y2={dbY(db)} stroke="currentColor" opacity={0.14} />
-          <text x={left - 6} y={dbY(db) + 4} textAnchor="end">
+          <text x={left - 10} y={dbY(db) + 4} textAnchor="end">
             {formatNumber(db, 0, locale)}
           </text>
         </Fragment>
       ))}
-      <text x={left - 6} y={top - 12} textAnchor="end">
+      <text x={left - 10} y={top - 12} textAnchor="end">
         dB
       </text>
       {TICKS_HZ.map((hz) => (
@@ -231,7 +231,7 @@ export function KnobChart() {
         {[20, 40, 60, 80].map((phon) => (
           <Fragment key={phon}>
             <line x1={left} y1={phonY(phon)} x2={right} y2={phonY(phon)} stroke="currentColor" opacity={0.14} />
-            <text x={left - 6} y={phonY(phon) + 4} textAnchor="end">
+            <text x={left - 10} y={phonY(phon) + 4} textAnchor="end">
               {phon}
             </text>
           </Fragment>

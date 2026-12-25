@@ -142,8 +142,8 @@ export function VoltChart({ ride, shown }: { ride: Ride; shown: DynamoFigures })
     run.map((p) => `${x(p.speed).toFixed(1)},${y(p[key]).toFixed(1)}`).join(" ");
   const legend = [
     { key: "set", at: CHART.left, colour: hue(LAMP_HUE), dash: undefined, width: 3 },
-    { key: "bare", at: CHART.left + 82, colour: hue(PULL_HUE), dash: "5 3", width: 1.8 },
-    { key: "rated", at: CHART.left + 226, colour: "currentColor", dash: "1.5 3", width: 1.5 },
+    { key: "bare", at: CHART.left + 92, colour: hue(PULL_HUE), dash: "5 3", width: 1.8 },
+    { key: "rated", at: CHART.left + 236, colour: "currentColor", dash: "1.5 3", width: 1.5 },
   ];
   return (
     <svg

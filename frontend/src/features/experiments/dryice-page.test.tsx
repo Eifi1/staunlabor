@@ -16,7 +16,9 @@ const P = X.play;
 const S = P.status;
 /** A minus as either sign, spaces as plain ones: how the number is spelt is `formatNumber`'s. */
 const plain = (text: string) => text.replaceAll(/\s/g, " ").replaceAll("−", "-");
-const status = () => plain(screen.getByRole("status").textContent ?? "");
+/** The page's own line; the tiles bring status regions of theirs, empty while nothing loads. */
+const status = () =>
+  plain(screen.getAllByRole("status").find((element) => element.className.includes("text-primary"))?.textContent ?? "");
 const says = (line: string, at = "") => plain(line.replace("{{at}}", at));
 const scene = () => screen.findByRole("img", { name: X.view_scene });
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));

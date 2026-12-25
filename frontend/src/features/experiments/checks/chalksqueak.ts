@@ -37,7 +37,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   slow: {
-    tex: String.raw`\begin{gathered} f = \frac{1}{t_1 + t_2}, \quad t_1 = \frac{2\,\Delta F}{k\,v} \\[4pt] t_2 = 2\left(\pi - \arctan\frac{\Delta F}{v\sqrt{k\,m}}\right)\sqrt{\frac{m}{k}} \end{gathered}`,
+    tex: String.raw`\begin{gathered} f = \frac{1}{t_1 + t_2}, \quad t_1 = \frac{2\,\Delta F}{k\,v} \\[4pt] t_2 = 2\,\sqrt{\frac{m}{k}}\,\Big(\pi \\ {} - \arctan\frac{\Delta F}{v\sqrt{k\,m}}\Big) \end{gathered}`,
     symbols: [TONE, STICKS, SLIPS, DROP, SPEED, SPRING, MASS],
   },
   line: {

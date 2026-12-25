@@ -29,7 +29,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   spring: {
-    tex: String.raw`\begin{gathered} T = 2\pi\sqrt{\frac{\rho\,z\,(h + m)}{\gamma\,p_0}} \\[4pt] m = \left(\frac{D}{d}\right)^{2}\left(l + \frac{\pi d}{4}\right) \\[4pt] z = h = 0.08\ \text{m}, \quad l = 0.025\ \text{m} \\ D = 0.0625\ \text{m} \\ d = 0.0216\ \text{m} \end{gathered}`,
+    tex: String.raw`\begin{gathered} T = 2\pi\sqrt{\frac{\rho\,z\,(h + m)}{\gamma\,p_0}} \\[4pt] m = \left(\frac{D}{d}\right)^{2}\left(l + \frac{\pi d}{4}\right) \\[4pt] z = h = 0.08\ \text{m} \\ l = 0.025\ \text{m} \\ D = 0.0625\ \text{m} \\ d = 0.0216\ \text{m} \end{gathered}`,
     symbols: [
       PERIOD,
       WATER,

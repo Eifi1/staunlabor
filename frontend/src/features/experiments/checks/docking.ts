@@ -18,7 +18,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "h", key: "docking_h", unit: "m" }, DV, N, { tex: "t", key: "docking_t", unit: "s" }],
   },
   behind: {
-    tex: String.raw`\begin{aligned} s &= -L + \frac{\Delta v}{n}\,(4\sin nt - 3nt) \\ nt &= 2\pi: \quad s = -L - \frac{6\pi\,\Delta v}{n} \end{aligned}`,
+    tex: String.raw`\begin{aligned} s &= -L \\ &\quad + \frac{\Delta v}{n}\,(4\sin nt - 3nt) \\ nt &= 2\pi: \\ s &= -L - \frac{6\pi\,\Delta v}{n} \end{aligned}`,
     symbols: [S, L, DV, N, { tex: "t", key: "docking_t", unit: "s" }],
   },
   phasing: {

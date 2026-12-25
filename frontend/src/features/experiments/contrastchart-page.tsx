@@ -221,7 +221,7 @@ function ContrastchartPlay({ setup, onSetup }: { setup: Setup; onSetup: (next: S
       hint={p("hint")}
       actions={
         <>
-          <Button size="sm" onClick={() => change({ distance_cm: FAR_CM })}>
+          <Button variant="secondary" size="sm" onClick={() => change({ distance_cm: FAR_CM })}>
             {p("far")}
           </Button>
           <Button variant="secondary" size="sm" onClick={() => change({ distance_cm: NEAR_CM })}>

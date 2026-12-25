@@ -102,7 +102,7 @@ export function SingersFormantComputed() {
         ]}
       />
       <Equation
-        tex={String.raw`L_{\min} = L_V - \max_n \left[L_n - O(f_n)\right]`}
+        tex={String.raw`\begin{aligned} L_{\min} &= L_V \\ &\quad - \max_n \left[L_n - O(f_n)\right] \end{aligned}`}
         reads={m("needed")}
         symbols={[
           { tex: String.raw`L_{\min}`, meaning: s("Lmin"), unit: "dB" },

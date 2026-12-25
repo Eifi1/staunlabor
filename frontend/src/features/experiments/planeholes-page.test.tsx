@@ -18,7 +18,8 @@ const fill = (text: string, values: Record<string, string>) =>
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const pick = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
 const scene = () => screen.findByRole("img", { name: X.view_scene });
-const status = () => screen.getByRole("status");
+/** The page's own line; the kit's tiles keep an empty live region beside it. */
+const status = () => screen.getAllByRole("status").find((element) => element.textContent !== "")!;
 /** The first fleet, seed 2: 56 and 109 holes in 35 and 45 square feet. */
 const FIRST = fill(P.status.back, { back: "336", sent: "400", engines: "17", fuselage: "26" });
 

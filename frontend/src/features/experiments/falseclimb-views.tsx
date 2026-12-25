@@ -175,7 +175,7 @@ function Axes({
             stroke="currentColor"
             strokeOpacity={v === 0 ? 0.6 : 0.2}
           />
-          <text x={PLOT.left - 5} y={y(v) + 3} textAnchor="end">
+          <text x={PLOT.left - 9} y={y(v) + 3} textAnchor="end">
             {`${written(v, 0, locale)}°`}
           </text>
         </g>

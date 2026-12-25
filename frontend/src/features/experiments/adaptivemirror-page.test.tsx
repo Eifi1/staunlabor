@@ -73,8 +73,8 @@ describe("the mirror that wobbles", () => {
     await scene();
     setSlider(X.play.across, 2);
     expect(status()).toContain(fill(S.blurred, { n: "10" }));
-    // For the infrared and for visible light.
-    expect(screen.getAllByText(fill(X.play.under, { n: "10" }))).toHaveLength(2);
+    // For the infrared and for visible light; the query reads the locale's fixed space as a plain one.
+    expect(screen.getAllByText(fill(X.play.under, { n: "10" }).replaceAll(/\s/g, " "))).toHaveLength(2);
   });
 
   it("sets up the slow mirror of the third example", async () => {

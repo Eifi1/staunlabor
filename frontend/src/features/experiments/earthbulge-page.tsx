@@ -161,6 +161,7 @@ function EarthbulgeSliders({ ball, onChange }: { ball: Ball; onChange: (change: 
       />
       <SliderField
         label={p("density")}
+        readoutClassName="w-36"
         unit="kg/m³"
         value={ball.density}
         min={DENSITY[0]}

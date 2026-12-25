@@ -19,6 +19,8 @@ const AIR_HUE = 3;
 const SCENE = { width: 560, height: 336, crack: 60, ear: 500, left: 60, right: 540 };
 const LAKE = { surface: 70, water: 114, arc: 24, ice: 4, perCm: 0.4 };
 const PITCH = { top: 150, bottom: 300, low: 50, high: 3000, ticks: [100, 200, 500, 1000, 2000] };
+/** Keeps the words readable where the line of the moment runs through them. */
+const HALO = { stroke: "var(--bg-surface-2)", strokeWidth: 5, paintOrder: "stroke", strokeLinejoin: "round" } as const;
 /** The time axis runs on this much past the bang. */
 const PAST = 1.08;
 /** The tones shown on the ice, from the first to the last, and the curve's points. */
@@ -60,13 +62,13 @@ function Lake({ crack, now }: { crack: Crack; now: number }) {
       <line x1={0} y1={surface} x2={SCENE.width} y2={surface} stroke="currentColor" />
       <path d={`M${SCENE.crack} ${surface - 6} l-4 6 l7 5 l-5 6`} fill="none" stroke="currentColor" strokeWidth={2} />
       <circle cx={SCENE.ear} cy={surface - 14} r={6} className="fill-current" />
-      <text x={SCENE.crack} y={34} fontSize={12} textAnchor="middle" className="fill-current">
+      <text x={SCENE.crack} y={34} fontSize={16} textAnchor="middle" className="fill-current">
         {s("crack")}
       </text>
-      <text x={SCENE.ear} y={34} fontSize={12} textAnchor="middle" className="fill-current">
+      <text x={SCENE.ear} y={34} fontSize={16} textAnchor="middle" className="fill-current">
         {s("you")}
       </text>
-      <text x={(SCENE.crack + SCENE.ear) / 2} y={water - 7} fontSize={12} textAnchor="middle" className="fill-current">
+      <text x={(SCENE.crack + SCENE.ear) / 2} y={water - 7} fontSize={16} textAnchor="middle" className="fill-current">
         {s("lake", {
           m: formatNumber(crack.distance_m, 0, locale),
           cm: formatNumber(crack.thickness_cm, 1, locale),
@@ -110,25 +112,25 @@ function Pitch({ crack, now }: { crack: Crack; now: number }) {
   const { top, bottom } = PITCH;
   return (
     <g>
-      <text x={SCENE.left} y={top - 9} fontSize={12} className="fill-current">
+      <text x={SCENE.left} y={top - 9} fontSize={16} className="fill-current">
         {s("pitch")}
       </text>
-      <text x={SCENE.right} y={top - 9} fontSize={12} textAnchor="end" className="fill-current">
+      <text x={SCENE.right} y={top - 9} fontSize={16} textAnchor="end" className="fill-current">
         {`${formatNumber(now, crack.distance_m < 100 ? 3 : 2, locale)} s`}
       </text>
       <line x1={SCENE.left} y1={top} x2={SCENE.left} y2={bottom} stroke="currentColor" />
       <line x1={SCENE.left} y1={bottom} x2={SCENE.right} y2={bottom} stroke="currentColor" />
       {PITCH.ticks.map((hz) => (
-        <text key={hz} x={SCENE.left - 6} y={pitchY(hz) + 4} fontSize={11} textAnchor="end" className="fill-current">
+        <text key={hz} x={SCENE.left - 6} y={pitchY(hz) + 5} fontSize={14} textAnchor="end" className="fill-current">
           {formatNumber(hz, 0, locale)}
         </text>
       ))}
       {ticks.map((time) => (
-        <text key={time} x={x(time)} y={bottom + 14} fontSize={11} textAnchor="middle" className="fill-current">
+        <text key={time} x={x(time)} y={bottom + 16} fontSize={14} textAnchor="middle" className="fill-current">
           {formatNumber(time, digits, locale)}
         </text>
       ))}
-      <text x={SCENE.right} y={SCENE.height - 5} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={SCENE.right} y={SCENE.height - 5} fontSize={14} textAnchor="end" className="fill-current">
         {s("time")}
       </text>
       <polyline
@@ -149,20 +151,20 @@ function Pitch({ crack, now }: { crack: Crack; now: number }) {
         strokeWidth={now >= f.air_s ? 5 : 2}
       />
       <line x1={x(now)} y1={top} x2={x(now)} y2={bottom} stroke="currentColor" strokeDasharray="3 4" />
-      <text x={x(markS) + 9} y={pitchY(markHz) - 2} fontSize={12} className="fill-current">
+      <text x={x(markS) + 9} y={pitchY(markHz) - 4} fontSize={16} className="fill-current" {...HALO}>
         {s("whistle")}
       </text>
       <text
         x={x((f.tone_s + f.air_s) / 2)}
         y={pitchY(f.tone_hz) - 8}
-        fontSize={12}
+        fontSize={16}
         fontWeight={600}
         textAnchor="middle"
         className="fill-current"
       >
         {s("tone", { hz: formatNumber(f.tone_hz, 0, locale) })}
       </text>
-      <text x={x(f.air_s) - 7} y={top + 11} fontSize={12} textAnchor="end" className="fill-current">
+      <text x={x(f.air_s) - 7} y={top + 14} fontSize={16} textAnchor="end" className="fill-current">
         {s("bang")}
       </text>
     </g>
@@ -213,12 +215,12 @@ export function ToneChart() {
       <line x1={CHART.left} y1={CHART.base} x2={CHART.right} y2={CHART.base} stroke="currentColor" />
       <line x1={CHART.left} y1={CHART.top} x2={CHART.left} y2={CHART.base} stroke="currentColor" />
       {[100, 200, 400, 800].map((hz) => (
-        <text key={hz} x={CHART.left - 4} y={y(hz) + 3} fontSize={9} textAnchor="end" className="fill-current">
+        <text key={hz} x={CHART.left - 4} y={y(hz) + 3} fontSize={10} textAnchor="end" className="fill-current">
           {formatNumber(hz, 0, locale)}
         </text>
       ))}
       {[0, 10, 20, 30, 40, 50].map((cm) => (
-        <text key={cm} x={x(cm)} y={CHART.base + 13} fontSize={9} textAnchor="middle" className="fill-current">
+        <text key={cm} x={x(cm)} y={CHART.base + 13} fontSize={10} textAnchor="middle" className="fill-current">
           {formatNumber(cm, 0, locale)}
         </text>
       ))}
@@ -231,16 +233,16 @@ export function ToneChart() {
       {HOLES.map(([lake, cm, hz]) => (
         <circle key={`${lake} ${cm}`} cx={x(cm)} cy={y(hz)} r={3.5} fill={hue(AIR_HUE)} stroke="currentColor" />
       ))}
-      <text x={x(27)} y={y(170)} fontSize={9} className="fill-current">
+      <text x={x(27)} y={y(170)} fontSize={10} className="fill-current">
         {c("holes")}
       </text>
-      <text x={x(8)} y={y(520)} fontSize={9} className="fill-current">
+      <text x={x(8)} y={y(520)} fontSize={10} className="fill-current">
         {c("model")}
       </text>
-      <text x={4} y={13} fontSize={9} className="fill-current">
+      <text x={4} y={13} fontSize={10} className="fill-current">
         {c("tone")}
       </text>
-      <text x={CHART.right} y={CHART.height - 8} fontSize={9} textAnchor="end" className="fill-current">
+      <text x={CHART.right} y={CHART.height - 8} fontSize={10} textAnchor="end" className="fill-current">
         {c("thickness")}
       </text>
     </svg>

@@ -43,7 +43,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   spread: {
-    tex: String.raw`\sigma = s\,\sqrt{\frac{c^2 - 1}{12}} = 60\ \text{ms}\cdot\sqrt{\frac{899}{12}}`,
+    tex: String.raw`\begin{aligned} \sigma &= s\,\sqrt{\frac{c^2 - 1}{12}} \\ &= 60\ \text{ms}\cdot\sqrt{\frac{899}{12}} \end{aligned}`,
     symbols: [
       { tex: String.raw`\sigma`, key: "findred_sigma", unit: "ms" },
       { tex: "s", key: "findred_s", unit: "ms" },

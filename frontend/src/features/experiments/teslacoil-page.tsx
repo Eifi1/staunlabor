@@ -264,20 +264,23 @@ function TeslacoilPlay({
           </figure>
         </div>
         <div className={SIDE.column}>
-          <SliderField
-            label={p("time")}
-            unit="µs"
-            value={clock}
-            min={0}
-            max={SPAN_US}
-            step={0.1}
-            digits={1}
-            hint={p("time_hint")}
-            onChange={(v) => {
-              setRunning(false);
-              setClock(clamp(v, [0, SPAN_US]));
-            }}
-          />
+          {/* The clock moves this one: it stands once the reader is in the field, or it would type over him. */}
+          <div onFocus={() => setRunning(false)}>
+            <SliderField
+              label={p("time")}
+              unit="µs"
+              value={clock}
+              min={0}
+              max={SPAN_US}
+              step={0.1}
+              digits={1}
+              hint={p("time_hint")}
+              onChange={(v) => {
+                setRunning(false);
+                setClock(clamp(v, [0, SPAN_US]));
+              }}
+            />
+          </div>
           <BuildSliders build={build} onBuild={onBuild} />
           <p className="text-sm font-medium text-primary" role="status">
             {statusOf(t, build, shown, run, locale)}

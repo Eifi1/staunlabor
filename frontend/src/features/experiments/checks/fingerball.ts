@@ -23,7 +23,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   page: {
-    tex: String.raw`\begin{aligned} \Omega_{\min} &= \frac{\sqrt{c\,g\,(r + b)}}{2\pi\,r} \\ c &= \frac{4\,(1 + k)}{k^2} = 15,\ \ k = \tfrac23 \end{aligned}`,
+    tex: String.raw`\begin{aligned} \Omega_{\min} &= \frac{\sqrt{c\,g\,(r + b)}}{2\pi\,r} \\ c &= \frac{4\,(1 + k)}{k^2} = 15 \\ k &= \tfrac23 \end{aligned}`,
     symbols: [SPIN, { tex: "c", key: "fingerball_c" }, { tex: "k", key: "fingerball_k" }, GRAVITY, BALL, TIP],
   },
   back: {

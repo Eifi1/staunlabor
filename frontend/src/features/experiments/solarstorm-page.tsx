@@ -132,6 +132,7 @@ function SolarstormSliders({ storm, onChange }: { storm: Storm; onChange: (chang
       />
       <SliderField
         label={p("ground")}
+        readoutClassName="w-36"
         unit="Ω·m"
         value={storm.ground_ohm_m}
         min={GROUND_OHM_M[0]}

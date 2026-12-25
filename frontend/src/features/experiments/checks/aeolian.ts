@@ -17,7 +17,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [TONE, REYNOLDS, WIND, THICK],
   },
   own: {
-    tex: String.raw`\begin{gathered} f_1 = \frac{1}{2L}\sqrt{\frac{T}{\mu}} \\[4pt] T = 29.39\ \text{kN}, \quad \mu = 1.021\ \text{kg/m} \end{gathered}`,
+    tex: String.raw`\begin{gathered} f_1 = \frac{1}{2L}\sqrt{\frac{T}{\mu}} \\[4pt] T = 29.39\ \text{kN} \\ \mu = 1.021\ \text{kg/m} \end{gathered}`,
     symbols: [
       { tex: "f_1", key: "aeolian_f1", unit: "Hz" },
       LENGTH,

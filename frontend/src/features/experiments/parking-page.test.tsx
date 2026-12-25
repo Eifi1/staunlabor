@@ -15,7 +15,10 @@ import { ParkingPage, ParkingPreview } from "./parking-page";
 const X = E.parking;
 const P = X.play;
 const fill = (line: string, values: Record<string, string>) =>
-  Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line);
+  Object.entries(values)
+    .reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line)
+    // The testing library reads a non-breaking space on the page as a plain one.
+    .replaceAll("\u00a0", " ");
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const pick = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
 const scene = () => screen.findByRole("img", { name: X.view_scene });

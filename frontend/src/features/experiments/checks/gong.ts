@@ -47,7 +47,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   balance: {
-    tex: String.raw`\begin{gathered} W = \int_0^{t} \Big(P\,v - 2\gamma M \sum_k \dot q_k^2\Big)\,\mathrm{d}s \end{gathered}`,
+    tex: String.raw`\begin{gathered} W = \int_0^{t} \Big(P\,v \\ {} - 2\gamma M \sum_k \dot q_k^2\Big)\,\mathrm{d}s \end{gathered}`,
     symbols: [
       { tex: "W", key: "gong_W", unit: "J" },
       { tex: "P", key: "gong_P", unit: "N" },

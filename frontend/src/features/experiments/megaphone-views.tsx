@@ -177,7 +177,11 @@ function Axes({ up, heights, title }: { up: readonly [number, number]; heights: 
       {PITCH_MARKS.map((hz) => (
         <g key={hz}>
           <line x1={chartX(hz)} y1={CHART.base} x2={chartX(hz)} y2={CHART.base + 4} stroke="currentColor" />
-          <text x={chartX(hz)} y={CHART.base + 15} textAnchor="middle">
+          <text
+            x={hz === PITCH_HZ[1] ? CHART.right + 6 : chartX(hz)}
+            y={CHART.base + 15}
+            textAnchor={hz === PITCH_HZ[1] ? "end" : "middle"}
+          >
             {hz}
           </text>
         </g>

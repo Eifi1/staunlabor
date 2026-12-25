@@ -25,7 +25,7 @@ import { STAGE, VIEW_FRAME } from "./stage";
 /** The scene in its own units: the seasons as a fixed ring, the calendar as a ring that turns in it. */
 const SCENE = { width: 400, height: 350, cx: 200, cy: 166 };
 const RING = { outer: 150, seasons: 116, months: 76, names: 96, dot: 133, spring: 159 };
-const SEASON_HUE: Record<Season, number> = { spring: 2, summer: 3, autumn: 1, winter: 0 };
+const SEASON_HUE: Record<Season, number> = { spring: 0, summer: 3, autumn: 1, winter: 2 };
 /** Where each season's name stands, outside its quarter of the ring. */
 const CORNER: Record<Season, { x: number; y: number; anchor: "start" | "end" }> = {
   spring: { x: 12, y: 24, anchor: "start" },

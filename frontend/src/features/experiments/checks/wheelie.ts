@@ -43,7 +43,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   turning: {
-    tex: String.raw`\begin{gathered} \tfrac12\,(k^2 + r^2)\,\omega^2 = a\,b - g\,(r - h) \\ r^2 = b^2 + h^2, \quad k = 0.5\ \text{m} \\ a = 11\ \text{m/s}^2, \quad b = h = 0.7\ \text{m} \end{gathered}`,
+    tex: String.raw`\begin{gathered} \tfrac12\,(k^2 + r^2)\,\omega^2 \\ {} = a\,b - g\,(r - h) \\ r^2 = b^2 + h^2 \\ k = 0.5\ \text{m}, \quad a = 11\ \text{m/s}^2 \\ b = h = 0.7\ \text{m} \end{gathered}`,
     symbols: [
       { tex: String.raw`\omega`, key: "wheelie_omega", unit: "rad/s" },
       { tex: "k", key: "wheelie_k", unit: "m" },

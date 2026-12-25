@@ -13,8 +13,11 @@ import { MaxwelldemonPage, MaxwelldemonPreview } from "./maxwelldemon-page";
 
 const X = E.maxwelldemon;
 const P = X.play;
+/** The words with their values, the no-break spaces as plain ones: so the search by text reads the page's. */
 const fill = (line: string, values: Record<string, string>) =>
-  Object.entries(values).reduce((text, [key, value]) => text.replaceAll(`{{${key}}}`, value), line);
+  Object.entries(values)
+    .reduce((text, [key, value]) => text.replaceAll(`{{${key}}}`, value), line)
+    .replaceAll("\u00a0", " ");
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const pick = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
 const scene = () => screen.findByRole("img", { name: X.view_scene });

@@ -14,7 +14,9 @@ const P = X.play;
 const S = P.status;
 /** A sentence of the page or of the locale, its spaces as plain ones. */
 const plain = (text: string) => text.replaceAll(/\s/g, " ");
-const status = () => plain(screen.getByRole("status").textContent ?? "");
+// The page's own line: the frame has a second status region, empty and for screen readers only.
+const status = () =>
+  plain(screen.getAllByRole("status").find((element) => element.className.includes("text-primary"))?.textContent ?? "");
 const says = (line: string, values: Record<string, string> = {}) =>
   plain(Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line));
 /** Types a value into a slider's field. */

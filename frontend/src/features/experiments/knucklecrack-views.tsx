@@ -212,7 +212,7 @@ export function PullChart({ joint, now }: { joint: Joint; now: KnuckleFigures })
             stroke="currentColor"
             strokeOpacity={mm ? 0.2 : 1}
           />
-          <text x={CHART.left - 6} y={y(mm) + 3} fontSize={10} textAnchor="end" className="fill-current">
+          <text x={CHART.left - 9} y={y(mm) + 3} fontSize={10} textAnchor="end" className="fill-current">
             {mm}
           </text>
         </g>

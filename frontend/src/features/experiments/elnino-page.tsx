@@ -96,27 +96,32 @@ function SeaSliders({
   onSea,
   year,
   onYear,
+  onHold,
 }: {
   sea: Sea;
   onSea: (next: Sea) => void;
   year: number;
   onYear: (next: number) => void;
+  onHold: () => void;
 }) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.elnino.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("year")}
-        unit={p("year_unit")}
-        value={year}
-        min={0}
-        max={YEARS}
-        step={0.1}
-        digits={1}
-        hint={p("year_hint")}
-        onChange={(v) => onYear(clamp(v, [0, YEARS]))}
-      />
+      {/* The clock moves this one: it stands once the reader is in the field, or it would type over him. */}
+      <div onFocus={onHold}>
+        <SliderField
+          label={p("year")}
+          unit={p("year_unit")}
+          value={year}
+          min={0}
+          max={YEARS}
+          step={0.1}
+          digits={1}
+          hint={p("year_hint")}
+          onChange={(v) => onYear(clamp(v, [0, YEARS]))}
+        />
+      </div>
       <SliderField
         label={p("shore")}
         unit="km"
@@ -252,7 +257,7 @@ function ElninoPlay({
           </figure>
         </div>
         <div className={SIDE.column}>
-          <SeaSliders sea={sea} onSea={onSea} year={year} onYear={setYear} />
+          <SeaSliders sea={sea} onSea={onSea} year={year} onYear={setYear} onHold={() => setRunning(false)} />
           <p className="text-sm font-medium text-primary" role="status">
             {p(`status.${state}`)}
           </p>

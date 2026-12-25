@@ -196,7 +196,7 @@ export function BowlView({
       <clipPath id={clip}>
         <rect width={PICTURE.width} height={PICTURE.height} rx={6} />
       </clipPath>
-      <text x={left} y={title} fontSize={14} className="fill-current">
+      <text x={left} y={title} fontSize={16} className="fill-current">
         {broken || gone ? s("no_drops") : s("drops", { um: micrometres(size, locale) })}
       </text>
       <g transform={`translate(${left},${top})`}>
@@ -207,7 +207,7 @@ export function BowlView({
       </g>
       {settled && (
         <>
-          <text x={GLASS.x} y={title} fontSize={14} fontWeight={600} textAnchor="middle" className="fill-current">
+          <text x={GLASS.x} y={title} fontSize={16} fontWeight={600} textAnchor="middle" className="fill-current">
             {s(now.state)}
           </text>
           <Glass state={now.state} share={now.share} />

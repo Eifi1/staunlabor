@@ -90,13 +90,13 @@ export function PassView({ trip, shown, place }: { trip: Pass; shown: PassFigure
         stroke="currentColor"
         strokeWidth={2}
       />
-      <text x={middle} y={valley - 2} fontSize={14} textAnchor="middle" className="fill-current">
+      <text x={middle} y={valley - 2} fontSize={16} textAnchor="middle" className="fill-current">
         {`${n(trip.height_m, 0)} m · ${n(trip.grade_pct, 1)} %`}
       </text>
       <g transform={`translate(${x(place).toFixed(1)} ${road.toFixed(1)}) rotate(${lean.toFixed(1)})`}>
         <Car colour={hue(BACK_HUE)} />
       </g>
-      <text x={left} y={full - 9} fontSize={14} className="fill-current">
+      <text x={left} y={full - 9} fontSize={16} className="fill-current">
         {t("experiments.recuperation.play.charge")}
       </text>
       <line x1={left} y1={full} x2={right} y2={full} stroke="currentColor" strokeDasharray="4 4" />
@@ -104,10 +104,10 @@ export function PassView({ trip, shown, place }: { trip: Pass; shown: PassFigure
       <polyline points={line(whole)} fill="none" stroke={hue(BACK_HUE)} strokeWidth={2} strokeOpacity={0.4} />
       <polyline points={line(driven)} fill="none" stroke={hue(BACK_HUE)} strokeWidth={4} strokeLinejoin="round" />
       <circle cx={x(place)} cy={y(now)} r={6} fill={hue(BACK_HUE)} stroke="currentColor" />
-      <text x={middle} y={y(-shown.up_kwh) + 22} fontSize={15} textAnchor="middle" className="fill-current">
+      <text x={middle} y={y(-shown.up_kwh) + 22} fontSize={16} textAnchor="middle" className="fill-current">
         {`${n(-shown.up_kwh, 1)} kWh`}
       </text>
-      <text x={SCENE.width - 6} y={end + 26} fontSize={15} textAnchor="end" className="fill-current">
+      <text x={SCENE.width - 6} y={end + 26} fontSize={16} textAnchor="end" className="fill-current">
         {`${n(-shown.net_kwh, 1)} kWh`}
       </text>
     </svg>

@@ -15,8 +15,8 @@ floor of its true size that gives this very picture is then ``T* = T·h*/h`` dee
 effects for pictures on a wall ("The Effects of Viewpoint on the Virtual Space of Pictures", NASA, N90-22932): a shift
 along the picture shears the space behind it, a nearer eye compresses it.
 
-:func:`painting` is what lies on the pavement, :func:`real` what a true pit or block would cover of it for the eye that has
-moved: the page draws both through the same eye.
+:func:`real` is what a true pit or block covers of the pavement for the onlooker's eye. For an eye at the painter's own
+spot that is what is painted: the page draws both through the same eye.
 
 **What it leaves out.** What a person makes of the picture: the second eye, the moving head, the slabs' joints and the
 shade all say how things lie, and the model holds none of them. The eye is a point, the paint has no thickness.
@@ -180,11 +180,6 @@ def _patches(p: Painting, foot: Flat, eye_m: float) -> list[Patch]:
         if _area(corners) > 1e-9:
             patches.append(Patch(name, tuple(corners)))
     return patches
-
-
-def painting(p: Painting) -> list[Patch]:
-    """What lies on the pavement, for the painter's eye."""
-    return _patches(p, (0.0, 0.0), p.eye_m)
 
 
 def real(p: Painting) -> list[Patch]:

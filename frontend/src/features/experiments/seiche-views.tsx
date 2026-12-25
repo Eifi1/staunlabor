@@ -58,7 +58,7 @@ const NODES: Record<Swing, readonly number[]> = { wind: [0.5], one: [0.5], two: 
 function WindArrows({ words, colour }: { words: string; colour: string }) {
   return (
     <g>
-      <text x={280} y={18} fontSize={13} textAnchor="middle" className="fill-current">
+      <text x={280} y={18} fontSize={15} textAnchor="middle" className="fill-current">
         {words}
       </text>
       {[180, 260, 340].map((x) => (
@@ -123,7 +123,7 @@ export function LakeView({
             strokeOpacity={0.5}
             strokeDasharray="2 4"
           />
-          <text x={x(share)} y={60} fontSize={13} textAnchor="middle" className="fill-current">
+          <text x={x(share)} y={60} fontSize={15} textAnchor="middle" className="fill-current">
             {p("node")}
           </text>
         </g>
@@ -140,7 +140,7 @@ export function LakeView({
       {held && lake.swing === "wind" && (
         <WindArrows words={p("wind", { speed: n(lake.wind_m_s, 0) })} colour={hue(OTHER_HUE)} />
       )}
-      <g fontSize={13} className="fill-current">
+      <g fontSize={15} className="fill-current">
         <text x={8} y={18}>
           {held ? waiting : p("clock", { hours: n(hours, 1) })}
         </text>

@@ -19,7 +19,7 @@ export const CHECKS = exhibitChecks(cases, {
   },
   julian: apart("365.25"),
   reform: {
-    tex: String.raw`\begin{gathered} -d = 365 \cdot 1257 + L - 1257\,T \\ L = 314\ \text{d} \end{gathered}`,
+    tex: String.raw`\begin{gathered} -d = 365 \cdot 1257 \\ {} + L - 1257\,T \\ L = 314\ \text{d} \end{gathered}`,
     symbols: [D, { tex: "L", key: "leapyear_L", unit: "d" }, T],
   },
   gregorian: apart("365.2425"),

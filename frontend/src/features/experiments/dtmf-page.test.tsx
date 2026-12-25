@@ -23,6 +23,12 @@ const says = (line: string, values: Record<string, string> = {}) =>
   );
 const button = (name: string) => screen.getByRole("button", { name });
 const press = (name: string) => act(() => fireEvent.click(button(name)));
+/** Types a listening time: on its logarithmic track the slider's own place is no time. */
+const listenFor = (ms: string) => {
+  const field = screen.getByRole("textbox", { name: `${P.listen} (ms)` });
+  fireEvent.change(field, { target: { value: ms } });
+  fireEvent.blur(field);
+};
 const scene = () => screen.findByRole("img", { name: T.view_scene });
 
 const motion = (reduced: boolean) =>
@@ -73,7 +79,7 @@ describe("the keys with two tones", () => {
     await scene();
     setSlider(P.noise, "10");
     await says(S.rival, { share: "53.7" });
-    setSlider(P.listen, "100");
+    listenFor("100");
     await says(S.right, { key: "5" });
   });
 
@@ -81,12 +87,12 @@ describe("the keys with two tones", () => {
     renderWithProviders(<DtmfPage />);
     await scene();
     setSlider(P.noise, "-30");
-    setSlider(P.listen, "6");
+    listenFor("6");
     await says(S.rival, { share: "82.1" });
     setSlider(P.off, "1.5");
-    setSlider(P.listen, "50");
+    listenFor("50");
     await says(S.faint);
-    setSlider(P.listen, "25.6");
+    listenFor("25.6");
     await says(S.right, { key: "5" });
   });
 

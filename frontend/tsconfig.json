@@ -41,5 +41,9 @@
     }
   },
   "include": ["src"],
+  // The ports' test reads every engine case, two million lines of JSON whose types
+  // took this project to 6.3 GB with 745 exhibits (4.3 without): a project of its own
+  // (tsconfig.simulate.json), which `npm run typecheck` checks in a second process.
+  "exclude": ["src/features/experiments/simulate/simulate.test.ts", "src/test/engine-cases.ts"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

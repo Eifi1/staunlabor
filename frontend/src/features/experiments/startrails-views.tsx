@@ -362,7 +362,7 @@ export function LatitudeView() {
       <text x={x + tangent * sin + 6} y={y + tangent * cos + 2} {...word}>
         {d("horizon")}
       </text>
-      <text x={cx + r + 6} y={cy + 20} {...word}>
+      <text x={cx + r + 6} y={cy + 27} {...word}>
         {d("equator")}
       </text>
     </svg>

@@ -258,7 +258,7 @@ function Axes({
       {ys.map((v) => (
         <g key={v}>
           <line x1={left} y1={y(v)} x2={right} y2={y(v)} stroke="currentColor" strokeOpacity={v === 0 ? 0.7 : 0.2} />
-          <text x={left - 5} y={y(v) + 3} textAnchor="end">
+          <text x={left - 9} y={y(v) + 3} textAnchor="end">
             {`${written(v)}${unit}`}
           </text>
         </g>

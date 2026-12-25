@@ -247,7 +247,7 @@ function Axes({ x, y, across, up }: { x: string; y: string; across: [number, str
         </text>
       ))}
       {up.map(([at, word]) => (
-        <text key={word} x={CHART.left - 4} y={at + 3} textAnchor="end">
+        <text key={word} x={CHART.left - 8} y={at + 3} textAnchor="end">
           {word}
         </text>
       ))}

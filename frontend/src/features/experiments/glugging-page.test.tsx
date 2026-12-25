@@ -43,7 +43,7 @@ describe("the bottle that glugs", () => {
     expect(status()).toContain(S.both);
     setSlider(X.play.time, 5);
     expect(status()).toContain(fill(S.swirled_empty, { swirl: "2.6" }));
-    expect(screen.getByText(fill(X.scene.empty, { s: "2.6" }))).toBeInTheDocument();
+    expect(screen.getByText(fill(X.scene.empty, { s: "2.6" }).replace("\u00a0", " "))).toBeInTheDocument();
     setSlider(X.play.time, 9);
     expect(status()).toContain(fill(S.end_faster, { swirl: "2.6", glug: "8.5", times: "3.2" }));
   });

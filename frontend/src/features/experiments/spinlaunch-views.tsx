@@ -139,7 +139,7 @@ function Sky({
   const locale = useLocale();
   const hue = useChartHue();
   const s = (key: string) => t(`experiments.spinlaunch.scene.${key}`);
-  const kilometres = (m: number) => `${formatNumber(m / 1000, 0, locale)} km`;
+  const kilometres = (m: number, digits = 0) => `${formatNumber(m / 1000, digits, locale)} km`;
   const most = Math.max(free.top_m, 1.1 * SPACE_M);
   const wide = Math.max(free.along_m[free.along_m.length - 1], 20_000);
   const x = (m: number) => SKY.left + (m / wide) * (SKY.right - SKY.left);
@@ -156,11 +156,11 @@ function Sky({
       <polyline points={way(free)} fill="none" stroke={hue(FREE_HUE)} strokeWidth={1.5} />
       <polyline points={way(flight)} fill="none" stroke={hue(AIR_HUE)} strokeWidth={3} />
       {clock > SPIN_S && <circle cx={x(along)} cy={y(height)} r={6} className="fill-current" />}
-      <g fontSize={14} className="fill-current">
+      <g fontSize={16} className="fill-current">
         <line x1={SKY.left} y1={15} x2={SKY.left + 18} y2={15} stroke={hue(AIR_HUE)} strokeWidth={3} />
-        <text x={SKY.left + 24} y={20}>{`${s("air")} ${kilometres(shown.top_m)}`}</text>
+        <text x={SKY.left + 24} y={20}>{`${s("air")} ${kilometres(shown.top_m, 1)}`}</text>
         <line x1={SKY.left} y1={35} x2={SKY.left + 18} y2={35} stroke={hue(FREE_HUE)} strokeWidth={1.5} />
-        <text x={SKY.left + 24} y={40}>{`${s("free")} ${kilometres(free.top_m)}`}</text>
+        <text x={SKY.left + 24} y={40}>{`${s("free")} ${kilometres(free.top_m, 1)}`}</text>
         <text x={SKY.left - 5} y={y(SPACE_M) + 5} textAnchor="end">
           {kilometres(SPACE_M)}
         </text>
@@ -200,7 +200,7 @@ export function SlingView({
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
       <Chamber sling={sling} shown={shown} clock={clock} />
-      <text x={ROOM.x} y={288} fontSize={14} textAnchor="middle" className="fill-current">
+      <text x={ROOM.x} y={288} fontSize={16} textAnchor="middle" className="fill-current">
         {`${n(sling.arm_m, 0)} m · ${n(shown.turns_s, 1)}/s · ${n(shown.load_g, 0)} g`}
       </text>
       <Sky flight={flight} free={free} shown={shown} clock={clock} />

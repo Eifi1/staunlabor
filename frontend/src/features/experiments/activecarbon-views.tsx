@@ -24,7 +24,7 @@ const PITCH = { left: 150, top: 24, width: 180, height: (180 * 68) / 105 };
 const PORES = { left: 356, top: 24, width: 192, height: 116, perNm: 20, edge: 16 };
 /** The dye's molecule as drawn, nm: its length (Lawtae and Tangsathitkulchai 2021) and a flat ring's thickness; its place, px. */
 const MOLECULE = { long: 1.45, thick: 0.35, place: 32 };
-const CURVE = { left: 190, right: 546, top: 186, bottom: 300, points: 64, room: 136 };
+const CURVE = { left: 190, right: 546, top: 186, bottom: 300, points: 64, room: 156 };
 
 /** A round step that cuts `span` into four to ten parts. */
 function roundStep(span: number): number {
@@ -52,7 +52,7 @@ function Bed({ filter, layers, out }: { filter: Filter; layers: number[]; out: n
   const high = BED.height / BED.layers;
   return (
     <g>
-      <text x={middle} y={14} fontSize={12} textAnchor="middle" className="fill-current">
+      <text x={middle} y={14} fontSize={14} textAnchor="middle" className="fill-current">
         {s("in")}
       </text>
       <rect x={BED.left} y={22} width={BED.width} height={BED.top - 22} fill={hue(DYE_HUE)} fillOpacity={blue} />
@@ -107,7 +107,7 @@ function Bed({ filter, layers, out }: { filter: Filter; layers: number[]; out: n
         stroke="currentColor"
         strokeWidth={1.5}
       />
-      <text x={middle} y={326} fontSize={12} textAnchor="middle" className="fill-current">
+      <text x={middle} y={326} fontSize={14} textAnchor="middle" className="fill-current">
         {s("out")}
       </text>
     </g>
@@ -124,7 +124,7 @@ function Pitch({ pitches }: { pitches: number }) {
   const box = { deep: (width * 16.5) / 105, high: (height * 40.3) / 68 };
   return (
     <g>
-      <text x={left} y={14} fontSize={12} className="fill-current">
+      <text x={left} y={14} fontSize={14} className="fill-current">
         {t("experiments.activecarbon.scene.pitches", { n })}
       </text>
       <rect
@@ -171,7 +171,7 @@ function Pores({ filter, f, taken }: { filter: Filter; f: FilterFigures; taken: 
   const covered = f.cover * taken;
   return (
     <g>
-      <text x={left} y={14} fontSize={12} className="fill-current">
+      <text x={left} y={14} fontSize={14} className="fill-current">
         {t("experiments.activecarbon.scene.pores", {
           nm: formatNumber(filter.pore_nm, digitsFor(filter.pore_nm), locale),
         })}
@@ -206,7 +206,7 @@ function Pores({ filter, f, taken }: { filter: Filter; f: FilterFigures; taken: 
               )),
       )}
       <line x1={left} y1={foot + 12} x2={left + 2 * perNm} y2={foot + 12} stroke="currentColor" strokeWidth={2} />
-      <text x={left + 2 * perNm + 6} y={foot + 16} fontSize={11} className="fill-current">
+      <text x={left + 2 * perNm + 6} y={foot + 16} fontSize={13} className="fill-current">
         {`${formatNumber(2, 0, locale)} nm`}
       </text>
     </g>
@@ -236,31 +236,31 @@ function Curve({ filter, f, filled, out }: { filter: Filter; f: FilterFigures; f
   const litres = (v: number) => formatNumber(v, digitsFor(span), locale);
   return (
     <g>
-      <text x={left} y={top - 10} fontSize={12} className="fill-current">
+      <text x={left} y={top - 10} fontSize={14} className="fill-current">
         {s("blue")}
       </text>
-      <text x={right} y={top - 10} fontSize={12} fontWeight={600} textAnchor="end" className="fill-current">
+      <text x={right} y={top - 10} fontSize={14} fontWeight={600} textAnchor="end" className="fill-current">
         {`${litres(now)} L`}
       </text>
       <line x1={left} y1={top} x2={left} y2={bottom} stroke="currentColor" />
       <line x1={left} y1={bottom} x2={right} y2={bottom} stroke="currentColor" />
       {[0, 0.5, 1].map((share) => (
-        <text key={share} x={left - 5} y={y(share) + 4} fontSize={11} textAnchor="end" className="fill-current">
+        <text key={share} x={left - 5} y={y(share) + 4} fontSize={13} textAnchor="end" className="fill-current">
           {formatNumber(100 * share, 0, locale)}
         </text>
       ))}
       {ticks.map((at) => (
-        <text key={at} x={x(at)} y={bottom + 14} fontSize={11} textAnchor="middle" className="fill-current">
+        <text key={at} x={x(at)} y={bottom + 14} fontSize={13} textAnchor="middle" className="fill-current">
           {formatNumber(at, digits, locale)}
         </text>
       ))}
-      <text x={right} y={SCENE.height - 5} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={right} y={SCENE.height - 5} fontSize={13} textAnchor="end" className="fill-current">
         {s("water")}
       </text>
       {x(f.clean_l) - left > CURVE.room && (
         <>
           <line x1={x(f.clean_l)} y1={top} x2={x(f.clean_l)} y2={bottom} stroke="currentColor" strokeOpacity={0.4} />
-          <text x={x(f.clean_l) - 6} y={top + 14} fontSize={12} textAnchor="end" className="fill-current">
+          <text x={x(f.clean_l) - 6} y={top + 14} fontSize={14} textAnchor="end" className="fill-current">
             {s("clean", { l: formatNumber(f.clean_l, digitsFor(f.clean_l), locale) })}
           </text>
         </>
@@ -324,7 +324,14 @@ export function LayerChart() {
         </text>
       ))}
       {[0, 500, 1000, 1500, 2000].map((m2) => (
-        <text key={m2} x={x(m2)} y={CHART.base + 13} fontSize={9} textAnchor="middle" className="fill-current">
+        <text
+          key={m2}
+          x={x(m2)}
+          y={CHART.base + 13}
+          fontSize={9}
+          textAnchor={m2 === CHART.m2 ? "end" : "middle"}
+          className="fill-current"
+        >
           {formatNumber(m2, 0, locale)}
         </text>
       ))}
@@ -332,7 +339,7 @@ export function LayerChart() {
       {CARBONS.map(([m2, mg]) => (
         <circle key={m2} cx={x(m2)} cy={y(mg)} r={3.5} fill={hue(PITCH_HUE)} stroke="currentColor" />
       ))}
-      <text x={x(850)} y={y(720)} fontSize={9} textAnchor="end" className="fill-current">
+      <text x={x(1200)} y={y(790)} fontSize={9} textAnchor="end" className="fill-current">
         {c("carbons")}
       </text>
       <text x={x(1080)} y={y(330)} fontSize={9} className="fill-current">

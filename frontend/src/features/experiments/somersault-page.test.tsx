@@ -64,7 +64,8 @@ describe("the tucked somersault", () => {
     act(() => fireEvent.click(screen.getByRole("radio", { name: M.drawing.straight })));
     await says(fill(S.feet, { turns: "0.99" }));
     expect(screen.getByRole("button", { name: M.play.aim })).toBeDisabled();
-    expect(screen.getByText(M.play.open_straight)).toBeInTheDocument();
+    // The slider's hint is the name of its "?".
+    expect(screen.getByRole("button", { name: M.play.open_straight })).toBeInTheDocument();
   });
 
   it("sets up the check cases, the piked dive among them", async () => {

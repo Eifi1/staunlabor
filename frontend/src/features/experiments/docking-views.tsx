@@ -100,7 +100,7 @@ function Edges({ laps, metres }: { laps: number; metres: number }) {
   const kilometres = length >= 1000;
   const foot = height - 14;
   return (
-    <g fontSize={12} className="fill-current">
+    <g fontSize={13} className="fill-current">
       <text x={14} y={22}>
         {t("experiments.docking.drawing.flight")}
       </text>
@@ -177,7 +177,7 @@ export function SceneView({
       ))}
       <Station at={[stationX, stationY]} />
       <Ship at={[shipX, shipY]} flame={last && seconds - last.at_s < FLAME * lap ? last : null} />
-      <g fontSize={12} textAnchor="middle" className="fill-current" {...HALO}>
+      <g fontSize={13} textAnchor="middle" className="fill-current" {...HALO}>
         {Math.min(Math.hypot(shipX - startX, shipY - startY), stationX - startX) > 48 && (
           <text x={startX} y={startY + (startAbove ? -11 : 20)}>
             {t("experiments.docking.drawing.start")}
@@ -239,7 +239,7 @@ export function StartChart({ approach }: { approach: Approach }) {
         strokeDasharray="7 4"
       />
       <circle cx={x(even)} cy={y(0)} r={4} fill="var(--bg-surface-2)" stroke="currentColor" strokeWidth={1.5} />
-      <g fontSize={11} className="fill-current">
+      <g fontSize={13} className="fill-current">
         {[600, 300, 0, -300, -600].map((metres) => (
           <text key={metres} x={left - 6} y={y(metres) + 4} textAnchor="end">
             {formatNumber(metres, 0, locale)}

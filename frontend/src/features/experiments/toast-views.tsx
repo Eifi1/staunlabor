@@ -188,17 +188,17 @@ export function TumbleView({
       />
       <FarView toast={toast} fallen={fallen} at={at} t={now} />
       {landed && (
-        <text x={8} y={20} fontSize={14} fontWeight={600} className="fill-current">
+        <text x={8} y={20} fontSize={15} fontWeight={600} className="fill-current">
           {s(`landed_${landedKey(fallen)}`)}
         </text>
       )}
-      <text x={SCENE.width - 8} y={20} fontSize={13} textAnchor="end" className="fill-current">
+      <text x={SCENE.width - 8} y={20} fontSize={15} textAnchor="end" className="fill-current">
         {s("now", { s: formatNumber(now, 2, locale), turn: formatNumber(degrees(at.angle), 0, locale) })}
       </text>
-      <text x={8} y={SCENE.height - 10} fontSize={13} className="fill-current">
+      <text x={8} y={SCENE.height - 10} fontSize={15} className="fill-current">
         {s("near")}
       </text>
-      <text x={FAR.left} y={SCENE.height - 10} fontSize={13} className="fill-current">
+      <text x={FAR.left} y={SCENE.height - 10} fontSize={15} className="fill-current">
         {s("table", { cm: formatNumber(toast.height_cm, 0, locale) })}
       </text>
     </svg>

@@ -213,7 +213,13 @@ export function LengthChart({ storm, shown }: { storm: Storm; shown: StormFigure
       {[0, 250, 500, 750, 1000].map((km) => (
         <g key={km}>
           <line x1={x(km)} y1={base} x2={x(km)} y2={base + 3} stroke="currentColor" />
-          <text x={x(km)} y={base + 14} fontSize={10} textAnchor="middle" className="fill-current">
+          <text
+            x={x(km)}
+            y={base + 14}
+            fontSize={10}
+            textAnchor={km === 1000 ? "end" : "middle"}
+            className="fill-current"
+          >
             {formatNumber(km, 0, locale)}
           </text>
         </g>

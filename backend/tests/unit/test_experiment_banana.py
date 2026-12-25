@@ -2,14 +2,13 @@
 
 Every figure in the page's catalogue sentences is asserted here: 31.5 decays a second in a gram of potassium, 0.42 g and
 13 a second in a banana, 126 g, 15 mg of potassium-40 and 3972 a second in a person of 70 kg; one atom in 8600; the 170 µSv a
-year of the body's own potassium; the surplus's 87 seconds and 0.47 nSv, and what 30 days would make of them; the
-clock's minute against chance; the refusals; and the checks' figures held to their words.
+year of the body's own potassium; the surplus's 87 seconds and 0.47 nSv, and what 30 days would make of them;
+the refusals; and the checks' figures held to their words.
 """
 
 from __future__ import annotations
 
 import math
-import statistics
 
 import pytest
 
@@ -107,19 +106,6 @@ def test_the_ladder_s_doses_stay_on_its_scale_at_the_sliders_ends():
     assert 1e-5 < least < most < 1e6
 
 
-def test_the_clock_draws_the_same_minute_again_and_scatters_as_chance_does():
-    rate = banana_figures(PAGE).plate_bq
-    first = banana_dose.decays(rate)
-    assert first == banana_dose.decays(rate, banana_dose.SEED)
-    assert first != banana_dose.decays(rate, banana_dose.SEED + 1)
-    assert list(first) == sorted(first) and first[0] > 0 and first[-1] <= 60
-    counts = [len(banana_dose.decays(rate, seed)) for seed in range(400)]
-    mean = 60 * rate
-    assert statistics.fmean(counts) == pytest.approx(mean, abs=4 * math.sqrt(mean / 400))
-    # Poisson: the variance is the mean, to within four of its own scatters.
-    assert statistics.variance(counts) / mean == pytest.approx(1, abs=4 * math.sqrt(2 / 400))
-
-
 def test_the_engine_refuses_what_the_page_cannot_set():
     for change, words in (
         ({"mass_g": 79.0}, "a banana's flesh in g is 80 to 200"),
@@ -134,12 +120,6 @@ def test_the_engine_refuses_what_the_page_cannot_set():
             banana_dose.Meal(**change)
     with pytest.raises(ValueError, match="naught or more"):
         banana_dose.excess_bq(PAGE, -1.0)
-    for rate in (0.0, 1001.0, math.inf):
-        with pytest.raises(ValueError, match="above 0 and at most 1000"):
-            banana_dose.decays(rate)
-    for seed in (-1, 2**32, True):
-        with pytest.raises(ValueError, match="a seed is a whole number"):
-            banana_dose.decays(1.0, seed)
 
 
 def test_the_six_checks_hold():

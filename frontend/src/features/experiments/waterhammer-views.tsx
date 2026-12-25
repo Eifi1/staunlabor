@@ -96,13 +96,16 @@ function PipeBody({ pipe, run, f, at }: SceneProps) {
       )}
       {ARROWS.map((i) => {
         const half = (clamp(flow[i] / pipe.speed_m_s, -1.3, 1.3) * ARROW) / 2;
-        if (Math.abs(half) < 1) return <circle key={i} cx={nodeX(i)} cy={PIPE.arrows} r={2} className="fill-current" />;
+        if (Math.abs(half) < 1.5)
+          return <circle key={i} cx={nodeX(i)} cy={PIPE.arrows} r={2} className="fill-current" />;
         const x = nodeX(i);
         const head = Math.sign(half) * Math.min(5, Math.abs(half));
+        // The head shrinks with the arrow: a full one on a short shaft reads as a bracket.
+        const wing = Math.min(4, Math.abs(half));
         return (
           <path
             key={i}
-            d={`M${x - half} ${PIPE.arrows} H${x + half} m${-head} -4 l${head} 4 l${-head} 4`}
+            d={`M${x - half} ${PIPE.arrows} H${x + half} m${-head} ${-wing} l${head} ${wing} l${-head} ${wing}`}
             fill="none"
             stroke="currentColor"
             strokeWidth={1.5}
@@ -124,10 +127,10 @@ function Profile({ pipe, run, f, at }: SceneProps) {
     t(`experiments.waterhammer.scene.${key}`, { bar: formatNumber(bar, 1, locale) });
   return (
     <g>
-      <text x={6} y={17} fontSize={12} className="fill-current">
+      <text x={6} y={17} fontSize={15} className="fill-current">
         {s("main", pipe.main_bar)}
       </text>
-      <text x={SCENE.width - 8} y={17} fontSize={12} fontWeight={600} textAnchor="end" className="fill-current">
+      <text x={SCENE.width - 8} y={17} fontSize={15} fontWeight={600} textAnchor="end" className="fill-current">
         {s("tap", run.bar[at][REACHES])}
       </text>
       <line
@@ -186,27 +189,27 @@ function Trace({ pipe, run, f, at }: SceneProps) {
         fill="currentColor"
         fillOpacity={0.12}
       />
-      <text x={6} y={top - 10} fontSize={12} className="fill-current">
+      <text x={6} y={top - 10} fontSize={15} className="fill-current">
         {t("experiments.waterhammer.scene.pressure")}
       </text>
-      <text x={right} y={top - 10} fontSize={12} textAnchor="end" className="fill-current">
+      <text x={right} y={top - 10} fontSize={15} textAnchor="end" className="fill-current">
         {`${formatNumber(at * run.step_ms, 0, locale)} ms`}
       </text>
       <path d={`M${left} ${top} V${bottom} H${right}`} fill="none" stroke="currentColor" />
       {bars.map((bar) => (
         <g key={bar}>
           <line x1={left} y1={y(bar)} x2={right} y2={y(bar)} stroke="currentColor" strokeOpacity={0.2} />
-          <text x={left - 5} y={y(bar) + 4} fontSize={11} textAnchor="end" className="fill-current">
+          <text x={left - 5} y={y(bar) + 4} fontSize={14} textAnchor="end" className="fill-current">
             {formatNumber(bar, digits(barStep), locale)}
           </text>
         </g>
       ))}
       {times.map((ms) => (
-        <text key={ms} x={x(ms)} y={bottom + 14} fontSize={11} textAnchor="middle" className="fill-current">
+        <text key={ms} x={x(ms)} y={bottom + 14} fontSize={14} textAnchor="middle" className="fill-current">
           {formatNumber(ms, digits(msStep), locale)}
         </text>
       ))}
-      <text x={right} y={SCENE.height - 6} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={right} y={SCENE.height - 6} fontSize={14} textAnchor="end" className="fill-current">
         {t("experiments.waterhammer.scene.time")}
       </text>
       <polyline

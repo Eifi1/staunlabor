@@ -16,13 +16,13 @@ const PULSE_HUE = 2;
 const READING_HUE = 3;
 
 /** The scene in its own units. The trace's time runs so that an echo stands right under the place it comes from. */
-const SCENE = { width: 560, height: 334, left: 60, end: 500, right: 540 };
+const SCENE = { width: 560, height: 338, left: 60, end: 500, right: 540 };
 const GROUND = { surface: 46, cable: 98, bottom: 144, tall: 22, half: 4 };
 const TRACE = { top: 166, zero: 246, bottom: 300, tall: 30 };
 /** Points along the cable and along the trace. */
 const POINTS = { cable: 440, trace: 1000 };
 /** A label's middle stays this far from the drawing's sides. */
-const LABEL_HALF = 96;
+const LABEL_HALF = 110;
 
 const clamp = (v: number, low: number, high: number) => Math.min(high, Math.max(low, v));
 const labelX = (x: number) => clamp(x, LABEL_HALF, SCENE.width - LABEL_HALF);
@@ -79,11 +79,11 @@ function Ground({ line, f }: { line: Line; f: CableFigures }) {
         fillOpacity={0.45}
       />
       <rect x={14} y={cable - 14} width={28} height={28} rx={3} fill="none" stroke="currentColor" strokeWidth={2} />
-      <text x={6} y={cable - 20} fontSize={11} className="fill-current">
+      <text x={6} y={cable - 20} fontSize={14} className="fill-current">
         {s("device")}
       </text>
       <FaultSign kind={line.kind} x={at} />
-      <text x={labelX(at)} y={bottom - 8} fontSize={12} textAnchor="middle" className="fill-current">
+      <text x={labelX(at)} y={bottom - 8} fontSize={15} textAnchor="middle" className="fill-current">
         {s(line.kind, line.kind === "sound" ? line.length_m : line.place_m)}
       </text>
       {!isLost(f.echo) && (
@@ -92,7 +92,7 @@ function Ground({ line, f }: { line: Line; f: CableFigures }) {
           <text
             x={labelX(dig)}
             y={surface - 17}
-            fontSize={12}
+            fontSize={15}
             fontWeight={600}
             textAnchor="middle"
             className="fill-current"
@@ -138,10 +138,10 @@ function Trace({ line, f, now }: { line: Line; f: CableFigures; now: number }) {
   const { top, zero, bottom } = TRACE;
   return (
     <g>
-      <text x={SCENE.left} y={top - 7} fontSize={12} className="fill-current">
+      <text x={SCENE.left} y={top - 7} fontSize={15} className="fill-current">
         {t("experiments.cableecho.scene.voltage")}
       </text>
-      <text x={SCENE.right} y={top - 7} fontSize={12} textAnchor="end" className="fill-current">
+      <text x={SCENE.right} y={top - 7} fontSize={15} textAnchor="end" className="fill-current">
         {`${formatNumber(now, 1, locale)} µs`}
       </text>
       <line x1={SCENE.left} y1={top} x2={SCENE.left} y2={bottom} stroke="currentColor" />
@@ -157,11 +157,11 @@ function Trace({ line, f, now }: { line: Line; f: CableFigures; now: number }) {
         strokeDasharray="3 4"
       />
       {ticks.map((us) => (
-        <text key={us} x={x(us)} y={bottom + 14} fontSize={11} textAnchor="middle" className="fill-current">
+        <text key={us} x={x(us)} y={bottom + 15} fontSize={14} textAnchor="middle" className="fill-current">
           {formatNumber(us, digits, locale)}
         </text>
       ))}
-      <text x={SCENE.right} y={SCENE.height - 5} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={SCENE.right} y={SCENE.height - 5} fontSize={14} textAnchor="end" className="fill-current">
         {t("experiments.cableecho.scene.time")}
       </text>
       <polyline

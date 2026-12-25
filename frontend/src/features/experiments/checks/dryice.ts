@@ -29,7 +29,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   volume: {
-    tex: String.raw`\begin{gathered}V = m\,v \\ m = 1\ \text{kg},\quad v = 0.54367\ \text{m}^3/\text{kg}\end{gathered}`,
+    tex: String.raw`\begin{gathered}V = m\,v \\ m = 1\ \text{kg} \\ v = 0.54367\ \text{m}^3/\text{kg}\end{gathered}`,
     symbols: [
       { tex: "V", key: "dryice_V", unit: "m³" },
       { tex: "m", key: "dryice_m", unit: "kg" },

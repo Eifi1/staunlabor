@@ -29350,7 +29350,7 @@ describe("the port of the holes one does not see (planeholes)", () => {
   const page = c.fleets[0].fleet as planeholes.Fleet;
 
   it("has the engine's means for every fleet, on its constants", () => {
-    expectEngineConstants([planeholes], c.constants, ["ARMOUR", "ARMOURS"]);
+    expectEngineConstants([planeholes], c.constants, ["ARMOURS"]);
     for (const { fleet, figures } of c.fleets) {
       expect(differences(figures, planeholes.figures(fleet as planeholes.Fleet)), JSON.stringify(fleet)).toEqual([]);
     }
@@ -29399,12 +29399,18 @@ describe("the port of the banana's dose (banana)", () => {
     }
   });
 
-  it("draws the same decays from the same seed", () => {
-    for (const { rate, seed, times } of c.decays) {
-      const port = banana.decays(rate, seed);
-      expect(port, `${rate} a second, seed ${seed}`).toHaveLength(times.length);
-      times.forEach((time, k) => expect(port[k]).toBeCloseTo(time, 9));
-    }
+  it("draws the same minute from the same seed, and scatters as chance does", () => {
+    const rate = banana.figures(page).plate_bq;
+    const first = banana.decays(rate);
+    expect(first).toEqual(banana.decays(rate, banana.SEED));
+    expect(first).not.toEqual(banana.decays(rate, banana.SEED + 1));
+    expect(first.every((time, k) => time > (first[k - 1] ?? 0) && time <= banana.MINUTE_S)).toBe(true);
+    const counts = Array.from({ length: 400 }, (_, seed) => banana.decays(rate, seed).length);
+    const mean = counts.reduce((sum, count) => sum + count, 0) / 400;
+    const spread = counts.reduce((sum, count) => sum + (count - mean) ** 2, 0) / 399;
+    // Poisson: the mean is rate times time and the variance is the mean, each to within four of its own scatters.
+    expect(Math.abs(mean - 60 * rate)).toBeLessThan(4 * Math.sqrt((60 * rate) / 400));
+    expect(Math.abs(spread / (60 * rate) - 1)).toBeLessThan(4 * Math.sqrt(2 / 400));
   });
 
   it("refuses what the engine refuses", () => {

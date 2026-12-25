@@ -20,8 +20,8 @@ So the page's dose for one banana is some two hundred times smaller than the usu
 time assumed. The surplus's decays are ``E₀·τ/ln 2``, and the body's own potassium has as many in ``t = (E₀/A)·τ/ln 2``: the dose's
 factor drops out of that time.
 
-**The clock** (:func:`decays`). Atoms that know nothing of each other: each wait is ``−ln(1 − u)/A``, drawn from a seed
-(Mulberry32). A minute of the banana, and of a hundredth of the person, is drawn on the page.
+**The clock** is the browser's alone (`simulate/banana.ts`): it draws one minute's single decays from a seed, each wait
+``−ln(1 − u)/A``, for the ``A`` reckoned here. No figure of the page's prose comes from it.
 
 **What it leaves out.** Carbon-14 and the rest of what a body holds, the traces of other radioactive atoms in a banana,
 the part of the gamma rays that leaves the body, the way through stomach and gut, and that the body stows a part of the
@@ -31,7 +31,6 @@ surplus in its cells for hours before it goes. Children, whose share of potassiu
 from __future__ import annotations
 
 import math
-from collections.abc import Iterator
 from dataclasses import dataclass
 
 #: Potassium-40: its half-life in years and its share of all potassium atoms (LNHB), its mass and potassium's (CIAAW).
@@ -67,13 +66,6 @@ MASS_G = (80.0, 200.0)
 COUNT = (1, 6)
 PERSON_KG = (40.0, 120.0)
 HALF_H = (1.0, 720.0)
-
-#: The clock on the page runs a minute, from this seed first.
-MINUTE_S = 60.0
-SEED = 40
-#: The fastest ticking :func:`decays` draws, a second.
-FASTEST_S = 1000.0
-_MASK = 0xFFFFFFFF
 
 
 @dataclass(frozen=True)
@@ -123,7 +115,8 @@ def excess_bq(meal: Meal, hours: float) -> float:
 
 def figures(meal: Meal) -> BananaFigures:
     """The page's numbers for one meal."""
-    plate_bq = _plate_g(meal) * BQ_PER_G
+    # What was on the plate is the surplus as it begins: taken up whole.
+    plate_bq = excess_bq(meal, 0.0)
     body_g = meal.person_kg * 1000 * IN_BODY
     body_bq = body_g * BQ_PER_G
     own_year = USV_A_PER_BQ_KG * body_bq / meal.person_kg
@@ -143,31 +136,5 @@ def figures(meal: Meal) -> BananaFigures:
     )
 
 
-def decays(rate_s: float, seed: int = SEED) -> tuple[float, ...]:
-    """When atoms decay within a minute at a mean ``rate_s`` a second: each wait is ``−ln(1 − u)/rate``."""
-    if not (math.isfinite(rate_s) and 0 < rate_s <= FASTEST_S):
-        raise ValueError(f"the decays a second are above 0 and at most {FASTEST_S:g}")
-    if isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed <= _MASK:
-        raise ValueError("a seed is a whole number from 0 to 2³² − 1")
-    out: list[float] = []
-    now = 0.0
-    for u in _draws(seed):
-        now -= math.log(1 - u) / rate_s
-        if now > MINUTE_S:
-            break
-        out.append(now)
-    return tuple(out)
-
-
 def _plate_g(meal: Meal) -> float:
     return meal.count * meal.mass_g * IN_BANANA
-
-
-def _draws(seed: int) -> Iterator[float]:
-    """Mulberry32 from ``seed``, draws in ``[0, 1)``: the browser's bit for bit."""
-    state = seed
-    while True:
-        state = (state + 0x6D2B79F5) & _MASK
-        t = ((state ^ (state >> 15)) * (state | 1)) & _MASK
-        t ^= (t + (((t ^ (t >> 7)) * (t | 61)) & _MASK)) & _MASK
-        yield ((t ^ (t >> 14)) & _MASK) / 4294967296

@@ -68,6 +68,8 @@ describe("the funnel in front of a mouth", () => {
     type(`${X.play.length_cm} (cm)`, "100");
     type(`${X.play.pitch_hz} (Hz)`, "2522");
     expect(document.body.textContent).toContain(X.play.why.narrow);
+    // A short one, whose wave is long: 100 cm of it let 4 dB more of such a tone out, 20 cm a quarter of a decibel.
+    type(`${X.play.length_cm} (cm)`, "20");
     type(`${X.play.pitch_hz} (Hz)`, "100");
     expect(document.body.textContent).toContain(fill(X.play.why.little, { wave: "3.43" }));
   });

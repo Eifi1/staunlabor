@@ -19,7 +19,7 @@ export function WindowglassModel() {
     <>
       <p>{m("intro")}</p>
       <Equation
-        tex={String.raw`\log_{10} \eta = -2.5835 + \frac{4331.63}{\vartheta - 247.639}`}
+        tex={String.raw`\begin{aligned} \log_{10} \eta &= -2.5835 \\ &\quad + \frac{4331.63}{\vartheta - 247.639} \end{aligned}`}
         reads={m("melt")}
         symbols={[eta, { tex: String.raw`\vartheta`, meaning: s("theta"), unit: "°C" }]}
       />

@@ -59,7 +59,7 @@ export function TeslacoilComputed() {
     <>
       <p>{c("circuits")}</p>
       <Equation
-        tex={String.raw`\begin{gathered} L_1 q_1'' + M q_2'' + R_1 q_1' + \frac{q_1}{C_1} = 0 \\[4pt] L_2 q_2'' + M q_1'' + R_2 q_2' + \frac{q_2}{C_2} = 0 \\[4pt] M = k\sqrt{L_1 L_2} \end{gathered}`}
+        tex={String.raw`\begin{gathered} L_1 q_1'' + M q_2'' + R_1 q_1' + \frac{q_1}{C_1} = 0 \\[10pt] L_2 q_2'' + M q_1'' + R_2 q_2' + \frac{q_2}{C_2} = 0 \\[4pt] M = k\sqrt{L_1 L_2} \end{gathered}`}
         reads={c("equations")}
         symbols={[
           { tex: "q_1, q_2", meaning: s("q"), unit: "C" },
@@ -71,7 +71,7 @@ export function TeslacoilComputed() {
         ]}
       />
       <Equation
-        tex={String.raw`\begin{gathered} f_\pm = \frac{f}{\sqrt{1 \mp k}} \\[4pt] T = \frac{1}{2\,(f_+ - f_-)} \end{gathered}`}
+        tex={String.raw`\begin{gathered} f_\pm = \frac{f}{\sqrt{1 \mp k}} \\[10pt] T = \frac{1}{2\,(f_+ - f_-)} \end{gathered}`}
         reads={c("split")}
         symbols={[
           { tex: String.raw`f_\pm`, meaning: s("fpm"), unit: "Hz" },
@@ -81,7 +81,7 @@ export function TeslacoilComputed() {
         ]}
       />
       <Equation
-        tex={String.raw`\begin{gathered} \frac{V}{V_2} \le \frac{1}{\sqrt{1 + (\delta/2k)^2}} \\[4pt] \delta = \frac{f_1}{f_2} - \frac{f_2}{f_1} \end{gathered}`}
+        tex={String.raw`\begin{gathered} \frac{V}{V_2} \le \frac{1}{\sqrt{1 + (\delta/2k)^2}} \\[10pt] \delta = \frac{f_1}{f_2} - \frac{f_2}{f_1} \end{gathered}`}
         reads={c("detuned")}
         symbols={[
           { tex: "V", meaning: s("V"), unit: "V" },

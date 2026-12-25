@@ -25,7 +25,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [OUT, LOAD, WAVE_NUMBER, MOUTH, BESSEL, STRUVE],
   },
   cone: {
-    tex: String.raw`\begin{gathered} ${SHARE}, \quad z = \mathrm{i}k\,\frac{N}{D} \\[4pt] N = z_2 k h l \cos kL \\ {} + (\mathrm{i}k h l - z_2 h) \sin kL \\[4pt] D = [\mathrm{i}k l - z_2 (1 + k^2 h l)] \sin kL \\ {} + (\mathrm{i}k^2 h l + z_2 k L) \cos kL \end{gathered}`,
+    tex: String.raw`\begin{gathered} ${SHARE}, \quad z = \mathrm{i}k\,\frac{N}{D} \\[4pt] N = z_2 k h l \cos kL \\ {} + (\mathrm{i}k h l - z_2 h) \sin kL \\[4pt] D = [\mathrm{i}k l \\ {} - z_2 (1 + k^2 h l)] \sin kL \\ {} + (\mathrm{i}k^2 h l + z_2 k L) \cos kL \end{gathered}`,
     symbols: [OUT, LOAD, WIDE, WAVE_NUMBER, TIP, FAR, LENGTH],
   },
   flared: {

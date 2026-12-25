@@ -159,7 +159,7 @@ function Foot({ from, to, kerb, gap }: { from: number; to: number; kerb: number;
   const locale = useLocale();
   const y = kerb + 14;
   return (
-    <g fontSize={12} className="fill-current">
+    <g fontSize={14} className="fill-current">
       <path
         d={`M${from.toFixed(1)},${y - 5} v10 M${to.toFixed(1)},${y - 5} v10 M${from.toFixed(1)},${y} H${to.toFixed(1)}`}
         fill="none"
@@ -217,7 +217,7 @@ export function SceneView({ parking: p, ends, share }: { parking: Parking; ends:
         strokeDasharray="5 3"
       />
       <Foot from={from} to={to} kerb={kerb} gap={p.gap_m} />
-      <text x={12} y={19} fontSize={12} className="fill-current">
+      <text x={12} y={20} fontSize={14} className="fill-current">
         {t(`experiments.parking.drawing.${steered === 1 ? "to_kerb" : "to_road"}`)}
       </text>
     </svg>
@@ -234,7 +234,7 @@ function Span({ from, to, metres }: { from: number; to: number; metres: number }
   const locale = useLocale();
   const y = 262;
   return (
-    <g className="fill-current" fontSize={12} textAnchor="middle">
+    <g className="fill-current" fontSize={15} textAnchor="middle">
       <path
         d={`M${from.toFixed(1)},${y - 5} v10 M${to.toFixed(1)},${y - 5} v10 M${from.toFixed(1)},${y} H${to.toFixed(1)}`}
         fill="none"
@@ -285,8 +285,8 @@ export function TrickView({ parking: p }: { parking: Parking }) {
       <circle cx={cx} cy={cy} r={4} className="fill-current" />
       <circle cx={ax} cy={ay} r={4.5} fill={ink} />
       <circle cx={gx} cy={gy} r={4.5} fill={ink} />
-      <g fontSize={13} className="fill-current" {...HALO}>
-        <text x={cx + 12} y={cy - 3} fontSize={12}>
+      <g fontSize={15} className="fill-current" {...HALO}>
+        <text x={cx + 12} y={cy - 1}>
           {t("experiments.parking.drawing.centre")}
         </text>
         <text x={cx - 8} y={(cy + TRICK.line) / 2 - 10} textAnchor="end">

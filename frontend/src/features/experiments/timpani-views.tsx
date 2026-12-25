@@ -27,6 +27,9 @@ const UP_HUE = 4;
 const DOWN_HUE = 2;
 const AIR_HUE = 1;
 
+/** Words on a line stay readable: the ground behind them, drawn first. */
+const HALO = { paintOrder: "stroke", stroke: "var(--bg-surface-2)", strokeWidth: 3 } as const;
+
 /** The scene in its own units: the drum from the side, `scale` units a centimetre, and the six discs under it. */
 const SCENE = { width: 320, height: 236, cx: 160, head: 46, scale: 1.3, lift: 9 };
 const DISC = { left: 30, step: 52, y: 186, r: 21 };
@@ -231,13 +234,15 @@ export function AirChart({ drum }: { drum: Drum }) {
       aria-label={t("experiments.timpani.view_trick")}
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
+      {/* The head's own weight under the bars and their figures, one of which stands right on it. */}
+      <line x1={AIR.left} y1={own} x2={AIR.right} y2={own} stroke="currentColor" strokeDasharray="5 3" />
       {MODES.slice(1).map((m, i) => {
         const x = 50 + 55 * i;
         const top = AIR.base - shown.air_kg_m2[m] * AIR.perKg;
         return (
           <g key={m}>
             <rect x={x - 14} y={top} width={28} height={AIR.base - top} fill={hue(AIR_HUE)} />
-            <text x={x} y={top - 4} fontSize={10} textAnchor="middle" className="fill-current">
+            <text x={x} y={top - 4} fontSize={10} textAnchor="middle" className="fill-current" {...HALO}>
               {formatNumber(shown.air_kg_m2[m], 2, locale)}
             </text>
             <text x={x} y={AIR.base + 14} fontSize={11} textAnchor="middle" className="fill-current">
@@ -247,7 +252,6 @@ export function AirChart({ drum }: { drum: Drum }) {
         );
       })}
       <line x1={AIR.left} y1={AIR.base} x2={AIR.right} y2={AIR.base} stroke="currentColor" />
-      <line x1={AIR.left} y1={own} x2={AIR.right} y2={own} stroke="currentColor" strokeDasharray="5 3" />
       <text x={AIR.right} y={own - 6} fontSize={10} textAnchor="end" className="fill-current">
         {t("experiments.timpani.trick_head", { kg: formatNumber(DENSITY_KG_M2, 2, locale) })}
       </text>

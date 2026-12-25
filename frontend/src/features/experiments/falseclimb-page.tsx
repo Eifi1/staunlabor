@@ -236,7 +236,8 @@ function FalseclimbPlay({ start }: { start: Flight }) {
   const p = (key: string) => t(`experiments.falseclimb.play.${key}`);
   const { running, setRunning } = useRunning({ initially: false });
   const [flight, setFlight] = useState<Flight>(start);
-  const [clock, setClock] = useState(0);
+  // The page opens at the end of the push, as after every change: what the status tells of is then what is drawn.
+  const [clock, setClock] = useState(start.push_s);
   // Whether the clock stands where a run has brought it, not where a changed setting has put it.
   const [ran, setRan] = useState(false);
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);

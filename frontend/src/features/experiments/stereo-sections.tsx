@@ -93,7 +93,7 @@ export function StereoComputed() {
     <>
       <p>{m("steps")}</p>
       <Equation
-        tex={String.raw`\begin{aligned} p_R &= g_R\cos\omega(t + \tau) + g_L\cos\omega(t - \tau) \\ p_L &= g_R\cos\omega(t - \tau) + g_L\cos\omega(t + \tau) \end{aligned}`}
+        tex={String.raw`\begin{aligned} p_R &= g_R\cos\omega(t + \tau) \\ &\quad + g_L\cos\omega(t - \tau) \\[4pt] p_L &= g_R\cos\omega(t - \tau) \\ &\quad + g_L\cos\omega(t + \tau) \end{aligned}`}
         reads={m("sum")}
         symbols={[
           { tex: String.raw`p_L,\ p_R`, meaning: s("p") },

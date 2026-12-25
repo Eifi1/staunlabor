@@ -14,8 +14,11 @@ import { RubblepilePage, RubblepilePreview } from "./rubblepile-page";
 
 const X = E.rubblepile;
 const P = X.play;
+/** The words with their values, the no-break spaces as plain ones: so the search by text reads the page's. */
 const fill = (line: string, values: Record<string, string>) =>
-  Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line);
+  Object.entries(values)
+    .reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line)
+    .replaceAll("\u00a0", " ");
 const stays = (times: string) => fill(P.status.stay, { times });
 const rises = (highest: string, back: string) => fill(P.status.rise, { highest, back });
 /** Types a value into a slider's field: on a logarithmic track the slider's own place is no hour and no metre. */

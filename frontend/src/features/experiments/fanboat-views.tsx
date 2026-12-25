@@ -249,7 +249,7 @@ export function CartView({ cart, shown, clock }: { cart: Cart; shown: CartFigure
 }
 
 /** The chart in its own units: the whole push up and down. */
-const CHART = { width: 330, height: 206, left: 46, right: 314, top: 12, base: 168 };
+const CHART = { width: 330, height: 206, left: 50, right: 314, top: 12, base: 168 };
 const POINTS = 40;
 
 /** What is left of the fan's push over how far the sail turns the air: this sail's curve and the most there could be. */
@@ -281,7 +281,7 @@ export function TurnChart({ cart, shown }: { cart: Cart; shown: CartFigures }) {
         {t("experiments.fanboat.chart.most")}
       </text>
       {[-1, -0.5, 0, 0.5, 1].map((share) => (
-        <text key={share} x={CHART.left - 5} y={y(share) + 4} fontSize={10} textAnchor="end" className="fill-current">
+        <text key={share} x={CHART.left - 9} y={y(share) + 4} fontSize={10} textAnchor="end" className="fill-current">
           {`${formatNumber(100 * share, 0, locale)} %`}
         </text>
       ))}

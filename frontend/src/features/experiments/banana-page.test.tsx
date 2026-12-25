@@ -17,7 +17,8 @@ const fill = (text: string, values: Record<string, string>) =>
   Object.entries(values).reduce((filled, [key, value]) => filled.replace(`{{${key}}}`, value), text);
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const scene = () => screen.findByRole("img", { name: X.view_scene });
-const status = () => screen.getByRole("status");
+/** The page's own line; the tiles bring status regions of theirs, empty while nothing loads. */
+const status = () => screen.getAllByRole("status").find((element) => element.className.includes("text-primary"))!;
 
 beforeEach(() => {
   mockExperiments();

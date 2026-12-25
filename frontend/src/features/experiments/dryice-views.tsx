@@ -191,19 +191,27 @@ function Diagram({ setup }: { setup: Setup }) {
       ))}
       <path d={`M${left},${top} V${foot} H${right}`} fill="none" stroke="currentColor" />
       {[0.1, 1, 10, 70].map((bar) => (
-        <text key={bar} x={left - 5} y={yOf(bar) + 3.5} fontSize={10} textAnchor="end" className="fill-current">
+        <text key={bar} x={left - 5} y={yOf(bar) + 3.5} fontSize={12} textAnchor="end" className="fill-current">
           {formatNumber(bar, bar < 1 ? 1 : 0, locale)}
         </text>
       ))}
-      <text x={left - 5} y={top - 9} fontSize={10} textAnchor="end" className="fill-current">
+      <text x={left - 5} y={top - 9} fontSize={12} textAnchor="end" className="fill-current">
         bar
       </text>
       {[-120, -80, -40, 0].map((celsius) => (
-        <text key={celsius} x={xOf(celsius)} y={foot + 14} fontSize={10} textAnchor="middle" className="fill-current">
+        // The first one stands right of the corner, clear of the pressure's lowest figure.
+        <text
+          key={celsius}
+          x={celsius === -120 ? left - 3 : xOf(celsius)}
+          y={foot + 14}
+          fontSize={12}
+          textAnchor={celsius === -120 ? "start" : "middle"}
+          className="fill-current"
+        >
           {formatNumber(celsius, 0, locale)}
         </text>
       ))}
-      <text x={right} y={foot + 14} fontSize={10} textAnchor="end" className="fill-current">
+      <text x={right} y={foot + 14} fontSize={12} textAnchor="end" className="fill-current">
         °C
       </text>
       <line x1={left} y1={y} x2={right} y2={y} stroke="currentColor" strokeDasharray="4 4" data-testid="way" />
@@ -215,7 +223,7 @@ function Diagram({ setup }: { setup: Setup }) {
         ))}
       </g>
       <circle cx={xOf(TRIPLE[0])} cy={yOf(TRIPLE[1])} r={3.5} fill="var(--bg-surface-2)" stroke="currentColor" />
-      <text x={xOf(TRIPLE[0]) + 10} y={yOf(TRIPLE[1]) + 15} fontSize={10} className="fill-current" style={HALO}>
+      <text x={xOf(TRIPLE[0]) + 10} y={yOf(TRIPLE[1]) + 15} fontSize={12} className="fill-current" style={HALO}>
         {`${formatNumber(TRIPLE[1], 2, locale)} bar`}
       </text>
       <circle cx={xOf(setup.celsius)} cy={y} r={5.5} className="fill-current" data-testid="state" />
@@ -278,13 +286,13 @@ export function LadderView() {
             fill={hue(HUES.liquid)}
             fillOpacity={0.6}
           />
-          <text x={ladderX(bar) - 5} y={y + 12} fontSize={10} textAnchor="end" className="fill-current">
+          <text x={ladderX(bar) - 5} y={y + 12} fontSize={12} textAnchor="end" className="fill-current">
             {`${formatNumber(bar, digits, locale)}`}
           </text>
         </g>
       ))}
       <line x1={air} y1={22} x2={air} y2={LADDER.foot} stroke="currentColor" strokeWidth={2} strokeDasharray="5 3" />
-      <text x={air} y={16} fontSize={11} textAnchor="middle" className="fill-current">
+      <text x={air} y={16} fontSize={12} textAnchor="middle" className="fill-current">
         {w("air")}
       </text>
       <path d={`M${LADDER.left},${LADDER.foot} H${ladderX(100)}`} stroke="currentColor" />
@@ -293,7 +301,7 @@ export function LadderView() {
           key={bar}
           x={ladderX(bar)}
           y={LADDER.foot + 15}
-          fontSize={10}
+          fontSize={12}
           textAnchor={i === 0 ? "start" : i === 5 ? "end" : "middle"}
           className="fill-current"
         >

@@ -361,7 +361,7 @@ function EinsteindehaasPlay({
   const shown = useMemo(() => figures(rod), [rod]);
   const status = useStatus(rod, run, timed, stopped, shown);
 
-  useFrameLoop(running, (dt) => setRun(swingOn(rod, run, dt, timed)));
+  useFrameLoop(running, (dt) => setRun((was) => swingOn(rod, was, dt, timed)));
 
   /** Another rod hangs still at first: the old one's swing means nothing on its scale. */
   const hang = (next: Rod) => {

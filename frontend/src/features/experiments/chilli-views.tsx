@@ -56,7 +56,7 @@ function Thermometer({ mouth, now }: { mouth: Mouth; now: ChilliFigures }) {
           <text
             x={TUBE.x - TUBE.half - 12}
             y={tubeY(celsius) + 4}
-            fontSize={12}
+            fontSize={14}
             textAnchor="end"
             className="fill-current"
           >

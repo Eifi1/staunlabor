@@ -52541,7 +52541,7 @@ lesson on first-order equations.
 **The model** (`domain/experiments/banana_dose.py`). `A = ln 2/T·N` for the potassium on the plate (358 mg in 100 g) and in the person (0.18 % of an
 adult). UNSCEAR's rounded factor, 0.003 mSv a year per Bq/kg, for the dose of both. What is eaten is taken up whole and leaves with one half-time,
 `E = E₀·2^(−t/τ)`. So its dose is that of the body's own potassium in `t* = (E₀/A)·τ/ln 2`, in which the dose's factor cancels. The decays of a minute are
-drawn from a seed (Mulberry32). No route, no time loop.
+drawn from a seed (Mulberry32) by the browser alone, at the rate the engine reckons. No route, no time loop.
 
 **What checking found** (read on 2026-12-25). **The row's fifteen decays** hold for half a gram of potassium; the USDA's medium banana has 0.42 g and
 13. **The usual "banana dose" of 0.1 µSv** (EPA, RadTown) assumes that the atoms stay for 30 days; Wikipedia's own criticism says that the surplus
@@ -52566,8 +52566,8 @@ hours, children.
 **Its checks** (six, `domain/checks/banana.py`). Sourced: `potassium40`, 2.6·10⁸ Bq/kg (the page 2.64); `half_gram`, 15.5 Bq (15.8); `person`, 3850 Bq (3972);
 `own_year`, 165 µSv (170.2); `thirty_days`, 5.02 nSv/Bq (5.08). Derived: `hours`, 87.06 s.
 
-**Checked by** `tests/unit/test_experiment_banana.py` (13 tests); `banana-page.test.tsx` (6 tests) and three tests in `simulate.test.ts` are written, not yet
-run; the port was held to the engine's cases with node (no difference).
+**Checked by** `tests/unit/test_experiment_banana.py`, `banana-page.test.tsx` and three tests in `simulate.test.ts`: the port against the engine's cases, and
+the drawn minute, which is the browser's alone, against chance.
 
 **Joins the experiment of the day** on `TWENTYFIRST_SERIES`, with the twenty-first series.
 

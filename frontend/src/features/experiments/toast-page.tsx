@@ -173,7 +173,8 @@ function Choices({
         step={total / 200}
         digits={2}
         hint={p("time_hint")}
-        onChange={(v) => onTime(clamp(v, [0, total]))}
+        // Rounding can leave the slider's last stop one step short of the floor, and the slice would never land.
+        onChange={(v) => onTime(v > total * 0.994 ? total : clamp(v, [0, total]))}
       />
     </div>
   );

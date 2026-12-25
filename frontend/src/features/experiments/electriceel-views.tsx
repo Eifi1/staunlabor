@@ -202,18 +202,18 @@ export function SceneView({ eel, shown, phase }: { eel: Eel; shown: EelFigures; 
       <Fish line={line} eel={eel} />
       <Pole at={beside(line, 0.88, 0)} sign="+" />
       <Pole at={on(line, 0)} sign="−" />
-      <g fontSize={12} className="fill-current">
+      <g fontSize={14} className="fill-current">
         <text x={10} y={18}>
           {w("open", { v: written(shown.open_v, "V", locale) })}
         </text>
-        <text x={10} y={35}>
+        <text x={10} y={36}>
           {w("left", { v: written(shown.eel_v, "V", locale) })}
         </text>
         <text x={SCENE.width - 10} y={18} textAnchor="end">
           {w("current", { a: written(shown.current_a, "A", locale) })}
         </text>
         {arm && (
-          <text x={SCENE.width - 10} y={35} textAnchor="end">
+          <text x={SCENE.width - 10} y={36} textAnchor="end">
             {w("arm", { a: written(shown.target_a, "A", locale) })}
           </text>
         )}

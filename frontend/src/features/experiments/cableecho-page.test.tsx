@@ -13,6 +13,8 @@ const X = E.cableecho;
 const S = X.play.status;
 const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replaceAll(`{{${key}}}`, value), line);
+/** An expected text as the search by text reads the page's: its no-break spaces as plain ones. */
+const plain = (text: string) => text.replaceAll("\u00a0", " ");
 const status = () =>
   screen
     .getAllByRole("status")
@@ -33,7 +35,7 @@ describe("where the cable is broken", () => {
     // Three in the model, one in how it is computed, one in the trick, six check cases.
     expect(legends()).toHaveLength(11);
     expect(status()).toContain(fill(S.open, { us: "12.0", percent: "49", m: "1,025" }));
-    expect(screen.getByText(fill(X.scene.open, { m: "1,025" }))).toBeInTheDocument();
+    expect(screen.getByText(plain(fill(X.scene.open, { m: "1,025" })))).toBeInTheDocument();
   });
 
   it("tells a short, a joint, a leak and a sound cable apart", async () => {
@@ -57,8 +59,8 @@ describe("where the cable is broken", () => {
     await scene();
     setSlider(X.play.set_factor, 0.6);
     expect(status()).toContain(fill(S.too_far, { off: "54" }));
-    expect(screen.getByText(fill(X.scene.shows, { m: "1,079" }))).toBeInTheDocument();
-    expect(screen.getByText(fill(X.play.far_note, { sum: "3,158", length: "3,000" }))).toBeInTheDocument();
+    expect(screen.getByText(plain(fill(X.scene.shows, { m: "1,079" })))).toBeInTheDocument();
+    expect(screen.getByText(plain(fill(X.play.far_note, { sum: "3,158", length: "3,000" })))).toBeInTheDocument();
     setSlider(X.play.set_factor, 0.5);
     expect(status()).toContain(S.too_near.split("{{")[0]);
   });

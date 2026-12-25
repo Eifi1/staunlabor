@@ -2,7 +2,8 @@
  * How radioactive a banana is, in the browser: a line-for-line port of
  * `backend/staunlabor/domain/experiments/banana_dose.py` — the decays a second of the potassium on the plate and in the
  * person, the dose of the body's own potassium and of the surplus until it is gone, the surplus so many hours after the
- * meal, and the moments of single decays from a seed — held to it by `simulate.test.ts`.
+ * meal — held to it by `simulate.test.ts`. The moments of single decays, drawn from a seed, are this file's alone: they
+ * only draw the engine's mean rate, and the same test holds them to chance.
  *
  * Why here: the sliders, the clock and the drawing follow at once. Closed forms, no time loop. Not ported: the page's
  * start, which comes with the defaults. A change to the model is made in Python first.

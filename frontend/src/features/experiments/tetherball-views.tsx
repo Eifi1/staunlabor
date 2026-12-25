@@ -62,8 +62,8 @@ function Half({ setup, shown, seconds, way }: { setup: Setup; shown: TetherballF
         r={SCENE.cord}
         fill="none"
         stroke="currentColor"
-        strokeOpacity={0.3}
-        strokeDasharray="3 5"
+        strokeOpacity={0.6}
+        strokeDasharray="4 5"
       />
       <polyline points={trail.join(" ")} fill="none" stroke={colour} strokeOpacity={0.45} strokeWidth={3} />
       {way === "pole" ? (
@@ -254,7 +254,8 @@ export function AngleView() {
             <text x={x - 24} y={y + 17} fontSize={10} textAnchor="middle" className="fill-current">
               {word("pull")}
             </text>
-            <text x={x + 5 - path * inward} y={tip[1] + 4} fontSize={10} className="fill-current">
+            {/* On the inner side: to the right of the pole's path a longer word leaves the drawing. */}
+            <text x={tip[0] - 9} y={tip[1] + 4} fontSize={10} textAnchor="end" className="fill-current">
               {word("path")}
             </text>
             <text x={x - 16} y={y - 9} fontSize={10} textAnchor="end" className="fill-current">

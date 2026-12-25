@@ -86,8 +86,18 @@ function struveH1(x: number): number {
   return (((2 * x) / Math.PI) * total * step) / 3;
 }
 
+/** `1 − J₁(2ka)/ka` by Poisson's integral for `J₁`, a sum of positive terms: the difference loses its digits at a small `ka`. */
+function resistanceOf(ka: number): number {
+  let total = 0;
+  for (let i = 0; i < TURN_STEPS; i++) {
+    const angle = ((i + 0.5) * Math.PI) / TURN_STEPS;
+    total += (Math.sin(ka * Math.cos(angle)) * Math.sin(angle)) ** 2;
+  }
+  return (4 * total) / TURN_STEPS;
+}
+
 /** The air's load on a piston in a wall: resistance and reactance over `ρc`. */
-const piston = (ka: number): [number, number] => [1 - besselJ1(2 * ka) / ka, struveH1(2 * ka) / ka];
+const piston = (ka: number): [number, number] => [resistanceOf(ka), struveH1(2 * ka) / ka];
 
 /** The pressure at an angle over that straight ahead; its sign turns from one side lobe to the next. */
 export function beam(radiusM: number, pitchHz: number, angleDeg: number): number {

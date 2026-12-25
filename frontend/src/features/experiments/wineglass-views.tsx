@@ -196,6 +196,8 @@ export function GlassView({ glass, shown, t: now }: { glass: Glass; shown: WineF
   const moment = course(glass, now);
   const s = (key: string, o?: Record<string, string>) => t(`experiments.wineglass.scene.${key}`, o);
   const n = (v: number, digits: number) => formatNumber(v, digits, locale);
+  // Under the lid the film runs off: then there is none left, and no skin with a speed.
+  const dry = glass.covered && moment.height_mm === 0;
   return (
     <svg
       viewBox={`0 0 ${SCENE.width} ${SCENE.height}`}
@@ -229,7 +231,7 @@ export function GlassView({ glass, shown, t: now }: { glass: Glass; shown: WineF
         strokeOpacity={0.4}
         strokeDasharray="3 4"
       />
-      <Cut glass={glass} dry={glass.covered && moment.height_mm === 0} />
+      <Cut glass={glass} dry={dry} />
       <text x={WALL.left} y={22} fontSize={13} className="fill-current">
         {s("now", { s: n(now, 0), mm: n(moment.height_mm, 1) })}
       </text>
@@ -241,9 +243,11 @@ export function GlassView({ glass, shown, t: now }: { glass: Glass; shown: WineF
       <text x={WALL.left} y={SCENE.height - 11} fontSize={13} className="fill-current">
         {s("front")}
       </text>
-      <text x={SCENE.parting + 10} y={22} fontSize={13} className="fill-current">
-        {s("skin", { v: n(shown.skin_mm_s, 1) })}
-      </text>
+      {!dry && (
+        <text x={SCENE.parting + 10} y={22} fontSize={13} className="fill-current">
+          {s("skin", { v: n(shown.skin_mm_s, 1) })}
+        </text>
+      )}
       <text x={SCENE.parting + 10} y={SCENE.height - 11} fontSize={13} className="fill-current">
         {s("cut", { um: n(glass.film_um, 0) })}
       </text>

@@ -76,7 +76,8 @@ describe("speeding up or climbing", () => {
     renderWithProviders(<FalseclimbPage />);
     const view = await flight();
     const nose = (deg: string) => filled(X.scene.nose, { deg });
-    expect(view).not.toHaveTextContent(nose("11.4"));
+    // The page opens there too, so that the drawing shows what the status says.
+    expect(view).toHaveTextContent(nose("11.4"));
     typeIn(`${X.play.push} (s)`, "8");
     expect(view).toHaveTextContent("8.0 s");
     expect(view).toHaveTextContent(nose("11.3"));

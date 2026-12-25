@@ -31,6 +31,9 @@ const FOREIGN_HUE = 1;
 /** Dislocations are told a square micrometre: 10¹² a square metre is one. */
 export const PER_UM2 = 1e12;
 
+/** Words on a line stay readable: the ground behind them, drawn first. */
+const HALO = { paintOrder: "stroke", stroke: "var(--bg-surface-2)", strokeWidth: 3 } as const;
+
 /** The raft in its own units: the lower rows' first bubble, a bubble's width and radius, the rows' distance. */
 const SCENE = { width: 560, height: 236, x: 22, y: 146, wide: 20, r: 9.3, row: 17.32 } as const;
 const LOWER = 26;
@@ -254,6 +257,7 @@ export function PushChart({ raft, shown }: { raft: Raft; shown: RaftFigures }) {
           fontWeight={600}
           textAnchor={late ? "end" : "start"}
           className="fill-current"
+          {...HALO}
         >
           {`${formatNumber(shown.needed_percent, 2, locale)}\u00a0%`}
         </text>
@@ -318,7 +322,7 @@ export function CopperChart({ perM2 }: { perM2: number }) {
         nameAcross={c("axis_density")}
         nameUp={c("axis_strength")}
       />
-      <text x={right - 3} y={y(MEASURED_PA.least) - 4} fontSize={9} textAnchor="end" className="fill-current">
+      <text x={right - 3} y={y(1e6) - 4} fontSize={9} textAnchor="end" className="fill-current">
         {c("measured")}
       </text>
       <line
@@ -348,6 +352,7 @@ export function CopperChart({ perM2 }: { perM2: number }) {
         fontWeight={600}
         textAnchor={early ? "start" : "end"}
         className="fill-current"
+        {...HALO}
       >
         {`${formatNumber(value, digits, locale)}\u00a0${unit}`}
       </text>

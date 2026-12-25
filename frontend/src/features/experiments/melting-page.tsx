@@ -180,6 +180,7 @@ function MeltingControls({ play, onHeat }: { play: Play; onHeat: (heat: number) 
       <SliderField
         label={p("heat")}
         unit="kJ/(mol·ns)"
+        readoutClassName="w-44"
         value={play.setup.heat_kj_mol_ns}
         min={HEAT[0]}
         max={HEAT[1]}
@@ -244,7 +245,7 @@ function MeltingPlay({ start, preview = false, paused = false }: { start: Setup 
             onRunningChange={setRunning}
           />
           <Button variant="secondary" size="sm" onClick={() => setPlay((current) => onward(current, SKIP))}>
-            {p("skip", { ns: formatNumber(0.1, 1, locale) })}
+            {p("skip", { time: formatNumber(0.1, 1, locale) })}
           </Button>
         </>
       }

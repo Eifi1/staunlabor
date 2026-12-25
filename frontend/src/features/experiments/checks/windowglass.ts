@@ -4,7 +4,7 @@ import cases from "./windowglass.json";
 const ETA = { tex: String.raw`\eta`, key: "windowglass_eta", unit: "Pa·s" };
 const THETA = { tex: String.raw`\vartheta`, key: "windowglass_theta", unit: "°C" };
 const PRESSURE = { tex: "p", key: "windowglass_p", unit: "Pa" };
-const MELT = String.raw`\log_{10} \eta = -2.5835 + \frac{4331.63}{\vartheta - 247.639}`;
+const MELT = String.raw`\begin{aligned} \log_{10} \eta &= -2.5835 \\ &\quad + \frac{4331.63}{\vartheta - 247.639} \end{aligned}`;
 
 export const CHECKS = exhibitChecks(cases, {
   liquid_700: { tex: MELT, symbols: [ETA, THETA] },

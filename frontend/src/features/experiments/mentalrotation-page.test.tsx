@@ -13,6 +13,8 @@ import { PRACTICE, session } from "./simulate/mentalrotation";
 
 const X = E.mentalrotation;
 const S = X.play.status;
+/** The run's own line; the kit's tiles keep an empty live region beside it. */
+const status = () => screen.getAllByRole("status").find((element) => element.textContent !== "")!;
 const filled = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line);
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
@@ -58,7 +60,7 @@ describe("turning in the head", () => {
     }
     // Two in the model, three in how it is computed, six check cases.
     expect(legends()).toHaveLength(11);
-    expect(screen.getByRole("status")).toHaveTextContent(X.run.status.idle);
+    expect(status()).toHaveTextContent(X.run.status.idle);
     expect(screen.getByText(S.ready)).toBeInTheDocument();
     expect(screen.queryByRole("img", { name: X.view_times })).not.toBeInTheDocument();
   });
@@ -89,7 +91,7 @@ describe("turning in the head", () => {
       });
     }
     const told = filled(X.run.status.turns, { rate: "60", slow: "60", fast: "60" });
-    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(told), { timeout: 60_000 });
+    await waitFor(() => expect(status()).toHaveTextContent(told), { timeout: 60_000 });
     const chart = screen.getByRole("img", { name: X.view_times });
     expect(within(chart).getAllByTestId("same")).toHaveLength(12);
     expect(within(chart).getAllByTestId("mirrored")).toHaveLength(11);
@@ -101,9 +103,9 @@ describe("turning in the head", () => {
     await run();
     press(X.run.start);
     expect(await screen.findByRole("button", { name: `1 ${X.run.same}` })).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent(X.run.status.running);
+    expect(status()).toHaveTextContent(X.run.status.running);
     press(X.run.stop);
-    expect(screen.getByRole("status")).toHaveTextContent(X.run.status.idle);
+    expect(status()).toHaveTextContent(X.run.status.idle);
     expect(screen.queryByRole("button", { name: `1 ${X.run.same}` })).not.toBeInTheDocument();
   });
 

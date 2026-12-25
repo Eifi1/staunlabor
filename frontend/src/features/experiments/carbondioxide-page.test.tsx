@@ -14,7 +14,9 @@ const P = X.play;
 const S = P.status;
 /** A sentence of the page or of the locale, its spaces as plain ones. */
 const plain = (text: string) => text.replaceAll(/\s/g, " ");
-const status = () => plain(screen.getByRole("status").textContent ?? "");
+/** The page's own line; the kit's tiles keep an empty live region beside it. */
+const status = () =>
+  plain(screen.getAllByRole("status").find((element) => element.textContent !== "")?.textContent ?? "");
 const says = (line: string, percent = "") => plain(line.replace("{{percent}}", percent));
 /** Types a value into a slider's field: on a logarithmic track the slider's own place is no wavelength. */
 const type = (label: string, unit: string, value: string) => {

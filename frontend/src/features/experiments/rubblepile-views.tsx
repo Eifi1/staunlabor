@@ -178,6 +178,8 @@ const SIZES = [1, 1e6] as const;
 const TURNS = [0.004, 24] as const;
 /** Which side of its dot a name stands on. */
 const NAME_LEFT: readonly string[] = ["Vesta", "Itokawa", "Bennu"];
+/** The size, m, at which the dashed line has its name, left of it where no asteroid stands. */
+const GLUED_AT_M = 30;
 const LABEL_HALO = { ...HALO, strokeWidth: 2.5 };
 
 const chartX = (metres: number) =>
@@ -258,13 +260,20 @@ export function SpinChart({ asteroid, shown }: { asteroid: Asteroid; shown: Spin
       <text x={left + 4} y={limit - 4} fontSize={9} className="fill-current" style={LABEL_HALO}>
         {t("experiments.rubblepile.chart.loose")}
       </text>
-      <text x={left + 4} y={118} fontSize={9} className="fill-current" style={LABEL_HALO}>
+      <text
+        x={chartX(GLUED_AT_M) - 8}
+        y={chartY(fastestH(asteroid.density, GLUED_AT_M, LUNAR_PA)) + 4}
+        fontSize={9}
+        textAnchor="end"
+        className="fill-current"
+        style={LABEL_HALO}
+      >
         {t("experiments.rubblepile.chart.glued")}
       </text>
       {Object.entries(ASTEROIDS).map(([name, [metres, hours]]) => {
         const before = NAME_LEFT.includes(name);
-        // 1950 DA lies on the line: its name stands above it.
-        const lift = name === "1950 DA" ? -3 : 3;
+        // 1950 DA lies at both lines: its name stands on the side where they are not.
+        const lift = name === "1950 DA" ? (limit > chartY(hours) + 2 ? -6 : 13) : 3;
         return (
           <g key={name}>
             <circle cx={chartX(metres)} cy={chartY(hours)} r={3} className="fill-current" />

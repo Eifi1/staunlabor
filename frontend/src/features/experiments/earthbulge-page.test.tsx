@@ -14,8 +14,17 @@ import { EarthbulgePage, EarthbulgePreview } from "./earthbulge-page";
 
 const X = E.earthbulge;
 const P = X.play;
+/** The words with their values, the no-break spaces as plain ones: so the search by text reads the page's. */
 const fill = (line: string, values: Record<string, string>) =>
-  Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line);
+  Object.entries(values)
+    .reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line)
+    .replaceAll("\u00a0", " ");
+/** Types a value into a slider's field: on a logarithmic track the slider's own place is no value. */
+const type = (label: string, unit: string, value: string) => {
+  const field = screen.getByRole("textbox", { name: `${label} (${unit})` });
+  fireEvent.change(field, { target: { value } });
+  fireEvent.blur(field);
+};
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const pick = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
 const scene = () => screen.findByRole("img", { name: X.view_ball });
@@ -64,10 +73,10 @@ describe("the ball that bulges", () => {
   it("is true to scale at a short day, and holds no shape below 2.42 hours", async () => {
     renderWithProviders(<EarthbulgePage />);
     await scene();
-    setSlider(P.day, "6");
+    type(P.day, "h", "6");
     expect(await screen.findByText(fill(P.status.bulge, { km: "455", percent: "7.0" }))).toBeInTheDocument();
     expect(screen.getByText(X.drawing.true)).toBeInTheDocument();
-    setSlider(P.day, "2");
+    type(P.day, "h", "2");
     expect(await screen.findByText(fill(P.status.gone, { day: "2.42" }))).toBeInTheDocument();
     expect(screen.getByText(X.drawing.last)).toBeInTheDocument();
   });

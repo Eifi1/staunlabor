@@ -30555,7 +30555,7 @@ def _streetpainting_cases(out: dict[str, Any]) -> None:
             {
                 "painting": asdict(p),
                 "figures": asdict(e.figures(p)),
-                "painted": [asdict(patch) for patch in e.painting(p)],
+                "painted": [asdict(patch) for patch in e.real(replace(p, aside_m=0.0, back_m=0.0, viewer_m=p.eye_m))],
                 "real": [asdict(patch) for patch in e.real(p)],
                 "read": e.read_corners(p),
             }
@@ -31509,9 +31509,9 @@ def _airless_cases(out: dict[str, Any]) -> None:
 
 def _banana_cases(out: dict[str, Any]) -> None:
     """The banana: the page's meal, the sliders' ends and what the checks set, each with its figures and the surplus at some
-    hours; and the decays of three minutes, one fast, one slow."""
+    hours."""
     e = banana_dose
-    names = "BQ_PER_G DOSES_USV MASS_G COUNT PERSON_KG HALF_H MINUTE_S SEED"
+    names = "BQ_PER_G DOSES_USV MASS_G COUNT PERSON_KG HALF_H"
     meals = [e.Meal(), e.Meal(half_h=720.0), e.Meal(140.0), e.Meal(80.0, 1, 120.0, 1.0), e.Meal(200.0, 6, 40.0, 720.0)]
     meals.append(e.Meal(151.5, 3, 62.0, 12.5))
     out["banana"] = {
@@ -31523,10 +31523,6 @@ def _banana_cases(out: dict[str, Any]) -> None:
                 "excess": [[h, e.excess_bq(m, h)] for h in (0.0, 0.5, 5.0, 72.0, 720.0)],
             }
             for m in meals
-        ],
-        "decays": [
-            {"rate": rate, "seed": seed, "times": e.decays(rate, seed)}
-            for rate, seed in ((e.figures(e.Meal()).plate_bq, e.SEED), (0.05, 7), (39.7, 4_294_967_295))
         ],
     }
 

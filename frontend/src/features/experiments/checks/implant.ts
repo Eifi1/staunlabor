@@ -6,7 +6,7 @@ const PITCH = { tex: "f", key: "implant_f", unit: "Hz" };
 
 export const CHECKS = exhibitChecks(cases, {
   wide: {
-    tex: String.raw`\begin{gathered} \Delta = \tfrac{35\ \text{mm}}{4}\,\bigl(x(8000) - x(100)\bigr) \\[4pt] x(f) = \tfrac{1}{2.1} \log_{10}\!\left(\tfrac{f}{165.4} + 0.88\right) \end{gathered}`,
+    tex: String.raw`\begin{gathered} \Delta = \tfrac{35\ \text{mm}}{4} \\ {} \cdot \bigl(x(8000) - x(100)\bigr) \\[4pt] x(f) = \tfrac{1}{2.1} \log_{10}\!\left(\tfrac{f}{165.4} + 0.88\right) \end{gathered}`,
     symbols: [{ tex: String.raw`\Delta`, key: "implant_Delta", unit: "mm" }, PLACE, PITCH],
   },
   ear: {

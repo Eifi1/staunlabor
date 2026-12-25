@@ -5,7 +5,7 @@ const LINE = { tex: "O(f_n)", key: "singersformant_On", unit: "dB" };
 const PARTIAL = { tex: "L_n", key: "singersformant_Ln", unit: "dB" };
 const VOICE = { tex: "L_V", key: "singersformant_LV", unit: "dB" };
 const NEEDED = {
-  tex: String.raw`L_{\min} = L_V - \max_n \left[L_n - O(f_n)\right]`,
+  tex: String.raw`\begin{aligned} L_{\min} &= L_V \\ &\quad - \max_n \left[L_n - O(f_n)\right] \end{aligned}`,
   symbols: [{ tex: String.raw`L_{\min}`, key: "singersformant_Lmin", unit: "dB" }, VOICE, PARTIAL, LINE],
 };
 

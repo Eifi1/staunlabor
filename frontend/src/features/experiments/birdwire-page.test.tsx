@@ -11,8 +11,11 @@ import { BirdwirePage, BirdwirePreview } from "./birdwire-page";
 
 const X = E.birdwire;
 const P = X.play;
+/** The words with their values, the no-break spaces as plain ones: so the search by text reads the page's. */
 const fill = (line: string, values: Record<string, string>) =>
-  Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line);
+  Object.entries(values)
+    .reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line)
+    .replaceAll("\u00a0", " ");
 /** A quantity as the page writes it, its space a non-breaking one; the DOM queries below read a plain one. */
 const alone = (feet: string, amps: string, charge: string) => fill(P.status.wire, { feet, amps, charge });
 const across = (volts: string, amps: string) => fill(P.status.across, { volts, amps });

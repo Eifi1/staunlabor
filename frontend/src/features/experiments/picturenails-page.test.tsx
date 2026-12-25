@@ -16,6 +16,8 @@ const P = J.play;
 const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line);
 const button = (name: string) => screen.getByRole("button", { name });
+/** What the page tells the reader: its first status; the tiles' own live region follows it. */
+const status = () => screen.getAllByRole("status")[0];
 const press = (name: string) => act(() => fireEvent.click(button(name)));
 const scene = () => screen.findByRole("img", { name: J.view_scene });
 const turnsThere = () =>
@@ -90,7 +92,7 @@ describe("two nails, and one is not enough", () => {
     await scene();
     // Two in the model, two in how it is computed, six check cases.
     expect(legends()).toHaveLength(10);
-    expect(screen.getByRole("status")).toHaveTextContent(fill(P.status.hangs, { turns: "2" }));
+    expect(status()).toHaveTextContent(fill(P.status.hangs, { turns: "2" }));
     expect(turnsThere()).toHaveLength(2);
   });
 
@@ -99,10 +101,10 @@ describe("two nails, and one is not enough", () => {
     renderWithProviders(<PicturenailsPage />);
     await scene();
     press(fill(P.pull, { nail: "1" }));
-    expect(screen.getByRole("status")).toHaveTextContent(fill(P.status.still, { nails: "1", turns: "1" }));
+    expect(status()).toHaveTextContent(fill(P.status.still, { nails: "1", turns: "1" }));
     expect(button(fill(P.pull, { nail: "1" }))).toBeDisabled();
     press(fill(P.pull, { nail: "2" }));
-    expect(screen.getByRole("status")).toHaveTextContent(fill(P.status.falls, { nails: "1 + 2" }));
+    expect(status()).toHaveTextContent(fill(P.status.falls, { nails: "1 + 2" }));
   });
 
   it("falls from either nail with the trick", async () => {
@@ -113,7 +115,7 @@ describe("two nails, and one is not enough", () => {
     expect(screen.getByText(fill(P.enough, { sets: "1 · 2" }))).toBeInTheDocument();
     for (const nail of ["1", "2"]) {
       press(fill(P.pull, { nail }));
-      expect(screen.getByRole("status")).toHaveTextContent(fill(P.status.falls, { nails: nail }));
+      expect(status()).toHaveTextContent(fill(P.status.falls, { nails: nail }));
       expect(turnsThere()).toHaveLength(0);
       press(P.back);
       expect(turnsThere()).toHaveLength(4);
@@ -124,7 +126,7 @@ describe("two nails, and one is not enough", () => {
     renderWithProviders(<PicturenailsPage />);
     await scene();
     press(P.unwind);
-    expect(screen.getByRole("status")).toHaveTextContent(P.status.none);
+    expect(status()).toHaveTextContent(P.status.none);
     expect(button(fill(P.pull, { nail: "1" }))).toBeDisabled();
     press(fill(P.wind, { nail: "1" }));
     press(fill(P.wind, { nail: "2" }));
@@ -141,7 +143,7 @@ describe("two nails, and one is not enough", () => {
     await scene();
     press(P.presets.any_one);
     press(fill(P.pull, { nail: "2" }));
-    expect(screen.getByRole("status")).toHaveTextContent(fill(P.status.moving, { nail: "2" }));
+    expect(status()).toHaveTextContent(fill(P.status.moving, { nail: "2" }));
     press("Pause");
     expect(screen.queryByRole("button", { name: "Pause" })).not.toBeInTheDocument();
   });

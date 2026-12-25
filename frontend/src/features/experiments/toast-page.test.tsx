@@ -69,6 +69,15 @@ describe("the bread that falls on its butter", () => {
     expect(status()).toContain(fill(S.ready, { out: "0.5" }));
   });
 
+  it("lands at the slider's last stop, though rounding leaves that one step short of the floor", async () => {
+    renderWithProviders(<ToastPage />);
+    await scene();
+    press(X.play.flicked);
+    const end = Number(screen.getByRole("slider", { name: X.play.time }).getAttribute("max"));
+    setSlider(X.play.time, (end * 199) / 200);
+    expect(status()).toContain(fill(S.landed_up, { turn: "51", s: "0.39" }));
+  });
+
   it("holds the overhang inside the slice's half and the sliding friction under the static one", async () => {
     renderWithProviders(<ToastPage />);
     await scene();

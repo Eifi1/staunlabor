@@ -180,7 +180,7 @@ export function SceneView({
           textAnchor={s.key === "left" ? "end" : "start"}
           className="fill-current"
           stroke="var(--bg-surface-2)"
-          strokeWidth={4}
+          strokeWidth={8}
           paintOrder="stroke"
         >
           {`${formatNumber(s.d, 2, locale)} m`}
@@ -264,7 +264,7 @@ export function SeatChart({ room, shown }: { room: Stereo; shown: StereoFigures 
           x={x(cm)}
           y={PLOT.base + 14}
           fontSize={11}
-          textAnchor={cm === 100 ? "end" : "middle"}
+          textAnchor={cm === 100 ? "end" : cm === -100 ? "start" : "middle"}
           className="fill-current"
         >
           {formatNumber(cm, 0, locale)}

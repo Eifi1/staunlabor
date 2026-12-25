@@ -221,7 +221,7 @@ export function MeltChart({ jelly, shown }: { jelly: Jelly; shown: JellyFigures 
           {c("along")}
         </text>
         {[0, 0.5, 1].map((part) => (
-          <text key={part} x={CHART.left - 4} y={y(part * curve[0].grams) + 3} textAnchor="end">
+          <text key={part} x={CHART.left - 9} y={y(part * curve[0].grams) + 3} textAnchor="end">
             {formatNumber(part * curve[0].grams, 2, locale)}
           </text>
         ))}

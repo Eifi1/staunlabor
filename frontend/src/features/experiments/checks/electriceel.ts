@@ -36,7 +36,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [IZ, RP, U0, RI, RW, RO, RZ],
   },
   matched: {
-    tex: String.raw`\begin{gathered} P_{\max} = \frac{(U_0/2)^2}{R_w} \\ U_0 = 300\ \text{V}, \quad R_i = R_w = 400\ \Omega \end{gathered}`,
+    tex: String.raw`\begin{gathered} P_{\max} = \frac{(U_0/2)^2}{R_w} \\ U_0 = 300\ \text{V} \\ R_i = R_w = 400\ \Omega \end{gathered}`,
     symbols: [{ tex: String.raw`P_{\max}`, key: "electriceel_P", unit: "W" }, U0, RI, RW],
   },
 });

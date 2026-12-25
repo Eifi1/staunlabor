@@ -299,7 +299,7 @@ export function RecordChart({ temps, year, years }: { temps: readonly number[]; 
   );
 }
 
-const GAPS = { width: 320, height: 136, left: 10, right: 310, top: 26, base: 112 };
+const GAPS = { width: 320, height: 136, left: 10, right: 310, top: 32, base: 112 };
 
 /** How long it takes from one El Niño to the next: of a hundred gaps, how many last how many whole years. */
 export function GapChart({ shown }: { shown: ElninoFigures }) {

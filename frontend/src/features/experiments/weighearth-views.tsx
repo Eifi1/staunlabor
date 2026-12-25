@@ -179,7 +179,7 @@ export function SceneView({
 }
 
 /** The chart of the swing, in its own units. */
-const TRACE = { width: 320, height: 170, left: 34, right: 310, top: 22, base: 140 };
+const TRACE = { width: 320, height: 170, left: 42, right: 310, top: 22, base: 140 };
 
 /**
  * The ball's place in the run so far, the first three turning points as dots and, once they are there, the place of rest

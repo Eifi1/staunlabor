@@ -131,10 +131,12 @@ function StartrailsSliders({
   watch,
   onWatch,
   onOpen,
+  onHold,
 }: {
   watch: Watch;
   onWatch: (change: Partial<Watch>) => void;
   onOpen: (hours: number) => void;
+  onHold: () => void;
 }) {
   const { p } = useWords();
   return (
@@ -150,17 +152,20 @@ function StartrailsSliders({
         hint={p("latitude_hint")}
         onChange={(v) => onWatch({ latitude_deg: clamp(v, LATITUDE_DEG) })}
       />
-      <SliderField
-        label={p("open")}
-        unit="h"
-        value={watch.open_h}
-        min={0}
-        max={24}
-        step={0.25}
-        digits={2}
-        hint={p("open_hint")}
-        onChange={(v) => onOpen(clamp(v, OPEN_H))}
-      />
+      {/* The clock moves this one: it stands once the reader is in the field, or it would type over him. */}
+      <div onFocus={onHold}>
+        <SliderField
+          label={p("open")}
+          unit="h"
+          value={watch.open_h}
+          min={0}
+          max={24}
+          step={0.25}
+          digits={2}
+          hint={p("open_hint")}
+          onChange={(v) => onOpen(clamp(v, OPEN_H))}
+        />
+      </div>
       <SliderField
         label={p("star")}
         unit="°"
@@ -312,6 +317,7 @@ function StartrailsPlay({ start }: { start: Watch }) {
           <StartrailsSliders
             watch={watch}
             onWatch={change}
+            onHold={() => setRunning(false)}
             onOpen={(hours) => {
               setRunning(false);
               change({ open_h: hours });

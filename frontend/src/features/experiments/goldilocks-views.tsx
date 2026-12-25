@@ -266,7 +266,7 @@ export function WaterChart({ world, shown }: { world: World; shown: WorldFigures
           <text x={x(middle)} y={chartY(between) + 3} textAnchor="middle">
             {word("liquid")}
           </text>
-          <text x={x(2.2 * one)} y={chartY(1.35)} textAnchor="middle">
+          <text x={CHART.right - 10} y={chartY(1.35)} textAnchor="end">
             {word("ice")}
           </text>
         </g>

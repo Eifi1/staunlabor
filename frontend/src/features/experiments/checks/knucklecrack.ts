@@ -11,7 +11,7 @@ const DIFFUSION = { tex: "D", key: "knucklecrack_d", unit: "mm²/s" };
 
 export const CHECKS = exhibitChecks(cases, {
   centre: {
-    tex: String.raw`\begin{gathered} p = p_0 - \frac{w}{2\pi R_m^2 A}\,B \\[4pt] B = \frac{1}{(1-\varepsilon)^2} - \frac{1}{(1-\varepsilon\cos\theta_1)^2} \\[4pt] w = 13\ \text{N}, \quad \varepsilon = \tfrac{3.42}{5.02} \end{gathered}`,
+    tex: String.raw`\begin{gathered} p = p_0 - \frac{w}{2\pi R_m^2 A}\,B \\[4pt] B = \tfrac{1}{(1-\varepsilon)^2} - \tfrac{1}{(1-\varepsilon\cos\theta_1)^2} \\[4pt] w = 13\ \text{N} \\ \varepsilon = \tfrac{3.42}{5.02} \end{gathered}`,
     symbols: [
       { tex: "p", key: "knucklecrack_p", unit: "Pa" },
       { tex: "p_0", key: "knucklecrack_p0", unit: "Pa" },
@@ -43,7 +43,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [RADIUS, { ...HEAD, unit: "mm" }, { tex: String.raw`\Delta h`, key: "knucklecrack_dh", unit: "mm" }],
   },
   wait: {
-    tex: String.raw`\begin{gathered} \frac{dR}{dt} = -\Lambda D \left(\frac{1}{R} + \frac{1}{\sqrt{\pi D t}}\right) \\[4pt] R(0) = R_0 = 2.5\ \text{mm}, \quad R(T) = 0 \end{gathered}`,
+    tex: String.raw`\begin{gathered} \frac{dR}{dt} = -\Lambda D \left(\frac{1}{R} + \frac{1}{\sqrt{\pi D t}}\right) \\[4pt] R(0) = R_0 = 2.5\ \text{mm} \\ R(T) = 0 \end{gathered}`,
     symbols: [
       { tex: "R", key: "knucklecrack_r", unit: "mm" },
       { tex: "t", key: "knucklecrack_time", unit: "s" },

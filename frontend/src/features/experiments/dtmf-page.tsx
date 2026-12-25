@@ -102,7 +102,7 @@ function Keys({ pressed, onPress }: { pressed: string; onPress: (key: string) =>
         <Button
           key={key}
           size="sm"
-          variant={key === pressed ? "default" : "secondary"}
+          variant={key === pressed ? "accent" : "secondary"}
           aria-pressed={key === pressed}
           aria-label={t("experiments.dtmf.play.key", { key })}
           onClick={() => onPress(key)}

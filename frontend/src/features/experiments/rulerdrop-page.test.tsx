@@ -14,7 +14,9 @@ const X = E.rulerdrop;
 const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replaceAll(`{{${key}}}`, value), line);
 const stick = () => screen.findByRole("img", { name: X.view_stick });
-const status = () => screen.getByRole("status").textContent;
+// The page's own line: the frame has a second status region, empty and for screen readers only.
+const status = () =>
+  screen.getAllByRole("status").find((element) => element.className.includes("text-primary"))?.textContent;
 const says = () => screen.getByTestId("model-says").textContent;
 const button = (name: string) => screen.getByRole("button", { name });
 const patient = { timeout: 60_000 };

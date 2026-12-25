@@ -115,7 +115,7 @@ function EnergyLine({ tube, flight, colour }: { tube: Tube; flight: Flight; colo
   const end = y(flight.left_ev);
   // The step's words keep their place; the electron's give way to them, upwards or downwards.
   const gap = end - y(step);
-  const words = step && Math.abs(gap) < 14 ? y(step) + (gap < 0 ? -14 : 14) : end;
+  const words = step && Math.abs(gap) < 16 ? y(step) + (gap < 0 ? -16 : 16) : end;
   return (
     <g>
       <path
@@ -135,17 +135,17 @@ function EnergyLine({ tube, flight, colour }: { tube: Tube; flight: Flight; colo
             strokeDasharray="5 4"
             strokeWidth={1.2}
           />
-          <text x={SCENE.mesh + 10} y={y(step) + 4} fontSize={12} className="fill-current">
+          <text x={SCENE.mesh + 10} y={y(step) + 4} fontSize={14} className="fill-current">
             {n(step)}
           </text>
         </g>
       )}
       <polyline points={line} fill="none" stroke="currentColor" strokeWidth={2} strokeLinejoin="round" />
       <circle cx={SCENE.mesh} cy={end} r={3.5} className="fill-current" />
-      <text x={SCENE.mesh + 10} y={words + 4} fontSize={12} fontWeight={700} className="fill-current">
+      <text x={SCENE.mesh + 10} y={words + 4} fontSize={14} fontWeight={700} className="fill-current">
         {n(flight.left_ev)}
       </text>
-      <text x={SCENE.wire} y={168} fontSize={12} className="fill-current">
+      <text x={SCENE.wire} y={171} fontSize={14} className="fill-current">
         {t("experiments.franckhertz.scene.energy")}
       </text>
     </g>
@@ -169,7 +169,7 @@ function Electrodes({ tube, colour }: { tube: Tube; colour: string }) {
       <line x1={wire - 4} y1={glass + 4} x2={wire - 4} y2={floor - 4} stroke={colour} strokeWidth={4} />
       <line x1={mesh} y1={glass} x2={mesh} y2={floor} stroke="currentColor" strokeWidth={2.5} strokeDasharray="5 4" />
       <line x1={plate} y1={glass + 4} x2={plate} y2={floor - 4} stroke="currentColor" strokeWidth={5} />
-      <g fontSize={13} className="fill-current">
+      <g fontSize={14} className="fill-current">
         {names.map(({ key, x, anchor }) => (
           <text key={key} x={x} y={16} textAnchor={anchor}>
             {t(`experiments.franckhertz.scene.${key}`)}
@@ -245,7 +245,7 @@ export function TubeView({
         ))}
       <Electrodes tube={tube} colour={hue(LIGHT_HUE)} />
       <EnergyLine tube={tube} flight={drawn[0]} colour={hue(LIGHT_HUE)} />
-      <g fontSize={12} className="fill-current">
+      <g fontSize={14} className="fill-current">
         <text x={SCENE.wire} y={296}>
           {t("experiments.franckhertz.scene.way")}
         </text>

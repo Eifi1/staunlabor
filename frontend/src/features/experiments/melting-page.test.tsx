@@ -18,7 +18,7 @@ const press = (name: string) => act(() => fireEvent.click(screen.getByRole("butt
 const pick = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
 const scene = () => screen.findByRole("img", { name: X.view_scene });
 /** The button that goes on by a tenth of a nanosecond, some 10 K for the cold sheet. */
-const SKIP = P.skip.replace("{{ns}}", "0.1");
+const SKIP = P.skip.replace("{{time}}", "0.1");
 const says = (lattice: string, heater: string) => screen.findByText(`${lattice} ${heater}`);
 
 beforeEach(() => {

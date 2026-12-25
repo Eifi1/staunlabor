@@ -33,7 +33,7 @@ const LANE = { width: 560, height: 212, left: 24, mid: 104, long: 26, wide: 130 
 const PUSH = { oil: 11, dry: 55, rolling: 0 } as const;
 const MARKS = [0, 5, 10, 15];
 /** Under this width a surface's name does not fit over it. */
-const NAMED = 56;
+const NAMED = 80;
 
 const alongLane = (x: number) => LANE.left + x * LANE.long;
 const across = (y: number) => LANE.mid - y * LANE.wide;
@@ -78,12 +78,12 @@ function Boards({ oil }: { oil: number }) {
         <rect key={y} x={LANE.left} y={y} width={end - LANE.left} height={7} className="fill-current" opacity={0.35} />
       ))}
       {dry - LANE.left >= NAMED && (
-        <text x={(LANE.left + dry) / 2} y={18} fontSize={13} textAnchor="middle" className="fill-current">
+        <text x={(LANE.left + dry) / 2} y={18} fontSize={16} textAnchor="middle" className="fill-current">
           {w("oil_name")}
         </text>
       )}
       {end - dry >= NAMED && (
-        <text x={(dry + end) / 2} y={18} fontSize={13} textAnchor="middle" className="fill-current">
+        <text x={(dry + end) / 2} y={18} fontSize={16} textAnchor="middle" className="fill-current">
           {w("dry_name")}
         </text>
       )}
@@ -108,7 +108,7 @@ function Boards({ oil }: { oil: number }) {
       {[...MARKS, LANE_M].map((x) => (
         <g key={x}>
           <line x1={alongLane(x)} y1={top + tall + 7} x2={alongLane(x)} y2={top + tall + 13} stroke="currentColor" />
-          <text x={alongLane(x)} y={top + tall + 28} fontSize={12} textAnchor="middle" className="fill-current">
+          <text x={alongLane(x)} y={top + tall + 28} fontSize={15} textAnchor="middle" className="fill-current">
             {`${formatNumber(x, x === LANE_M ? 1 : 0, locale)}${x === LANE_M ? " m" : ""}`}
           </text>
         </g>

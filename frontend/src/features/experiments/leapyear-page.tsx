@@ -207,6 +207,7 @@ function LeapyearSliders({ calendar, onCalendar }: SettingProps) {
         max={YEAR_DAYS[1]}
         step={0.0001}
         digits={5}
+        readoutClassName="w-40"
         marks={[365.2422, 365.25]}
         hint={p("year_days_hint")}
         onChange={(v) => onCalendar({ year_days: clamp(v, YEAR_DAYS) })}

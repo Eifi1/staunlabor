@@ -104,7 +104,13 @@ interface SettingProps {
 }
 
 /** The flight, the day looked at, and the clock: its own day and how hard light pulls it. */
-function JetlagSliders({ clock, onClock, day, onDay }: SettingProps & { day: number; onDay: (day: number) => void }) {
+function JetlagSliders({
+  clock,
+  onClock,
+  day,
+  onDay,
+  onHold,
+}: SettingProps & { day: number; onDay: (day: number) => void; onHold: () => void }) {
   const { p } = useWords();
   return (
     <>
@@ -119,16 +125,19 @@ function JetlagSliders({ clock, onClock, day, onDay }: SettingProps & { day: num
         hint={p("zones_hint")}
         onChange={(v) => onClock({ zones: Math.round(clamp(v, ZONES)) })}
       />
-      <SliderField
-        label={p("day")}
-        unit="d"
-        value={day}
-        min={0}
-        max={LAST_DAY}
-        step={0.1}
-        digits={1}
-        onChange={(v) => onDay(clamp(v, [0, LAST_DAY]))}
-      />
+      {/* The clock moves this one: it stands once the reader is in the field, or it would type over him. */}
+      <div onFocus={onHold}>
+        <SliderField
+          label={p("day")}
+          unit="d"
+          value={day}
+          min={0}
+          max={LAST_DAY}
+          step={0.1}
+          digits={1}
+          onChange={(v) => onDay(clamp(v, [0, LAST_DAY]))}
+        />
+      </div>
       <SliderField
         label={p("period")}
         unit="h"
@@ -254,7 +263,7 @@ function JetlagPlay({ start }: { start: Clock }) {
           <p className="text-sm font-medium text-primary" role="status">
             {status}
           </p>
-          <JetlagSliders clock={clock} onClock={change} day={day} onDay={look} />
+          <JetlagSliders clock={clock} onClock={change} day={day} onDay={look} onHold={() => setRunning(false)} />
           <JetlagTiles shown={shown} />
         </div>
       </div>

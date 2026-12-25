@@ -85,7 +85,7 @@ function Gauge({ row, text, need, grip }: { row: number; text: string; need: num
         stroke={hue(GRIP_HUE)}
         strokeWidth={2}
       />
-      <text x={GAUGE.left - 8} y={y + 4} fontSize={13} textAnchor="end" className="fill-current">
+      <text x={GAUGE.left - 8} y={y + 5} fontSize={16} textAnchor="end" className="fill-current">
         {t(`experiments.cardhouse.scene.${text}`, {
           need: formatNumber(need, 2, locale),
           there: formatNumber(grip, 2, locale),
@@ -154,10 +154,10 @@ export function HouseView({ setup, at, fall }: { setup: Setup; at: CardhouseFigu
       {fall === 0 && <Thrust x={busiest} half={(at.span * long) / 2} need={at.needed} />}
       <Gauge row={0} text="table" need={at.needed} grip={setup.table} />
       {at.upstairs !== null && <Gauge row={1} text="card" need={at.upstairs} grip={setup.card} />}
-      <text x={10} y={22} fontSize={13} className="fill-current">
+      <text x={10} y={22} fontSize={16} className="fill-current">
         {s("cards", { n: formatNumber(at.cards, 0, locale) })}
       </text>
-      <text x={10} y={40} fontSize={13} className="fill-current">
+      <text x={10} y={42} fontSize={16} className="fill-current">
         {s("height", { cm: formatNumber(at.height_cm, 0, locale) })}
       </text>
     </svg>

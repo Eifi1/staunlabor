@@ -125,6 +125,7 @@ function IoSliders({ moon, onMoon }: { moon: Moon; onMoon: (change: Partial<Moon
         step={100}
         digits={0}
         hint={p("distance_hint")}
+        readoutClassName="w-36"
         onChange={(v) => onMoon({ distance_km: clamp(v, DISTANCE_KM) })}
       />
       <SliderField

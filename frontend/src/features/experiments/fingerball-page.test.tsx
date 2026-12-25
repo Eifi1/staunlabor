@@ -66,6 +66,15 @@ describe("the ball on a fingertip", () => {
     expect(screen.getByText(P.shell_tile)).toBeInTheDocument();
   });
 
+  it("says so where it slips off while it still spins faster than small leans need", async () => {
+    renderWithProviders(<FingerballPage />);
+    await scene();
+    expect(screen.queryByText(P.slips_before)).not.toBeInTheDocument();
+    setSlider(P.spin, "6");
+    setSlider(P.lean, "10");
+    await waitFor(() => expect(screen.getByText(P.slips_before)).toBeInTheDocument());
+  });
+
   it("stays the whole minute when nothing rubs", { timeout: 180_000 }, async () => {
     renderWithProviders(<FingerballPage />);
     await scene();

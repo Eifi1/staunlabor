@@ -14,7 +14,9 @@ const X = E.airless;
 const P = X.play;
 /** A sentence of the page or of the locale, its spaces as plain ones. */
 const plain = (text: string) => text.replaceAll(/\s/g, " ");
-const status = () => plain(screen.getByRole("status").textContent ?? "");
+/** The page's own line: the kit has status regions of its own. */
+const status = () =>
+  plain(screen.getAllByRole("status").find((element) => element.matches("p.text-primary"))?.textContent ?? "");
 const few = (count: string) => plain(P.share.few.replace("{{count}}", count));
 const fate = (kind: keyof typeof P.kind, time: string, unit: keyof typeof P.units) =>
   plain(P.kind[kind].replace("{{time}}", `${time} ${P.units[unit]}`));
