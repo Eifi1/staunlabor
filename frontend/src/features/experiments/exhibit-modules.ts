@@ -301,6 +301,7 @@ import { exhibitModule, exhibitModules } from "./exhibit-module";
 import { LATEST_MODULES } from "./exhibit-modules-latest";
 import { TWENTIETH_MODULES } from "./exhibit-modules-twentieth";
 import { TWENTYFIRST_MODULES } from "./exhibit-modules-twentyfirst";
+import { TWENTYSECOND_MODULES } from "./exhibit-modules-twentysecond";
 
 export const EXHIBIT_MODULES = exhibitModules({
   chair: exhibitModule(() => import("./chair-page"), "Chair", Armchair),
@@ -586,4 +587,5 @@ export const EXHIBIT_MODULES = exhibitModules({
   ...LATEST_MODULES,
   ...TWENTIETH_MODULES,
   ...TWENTYFIRST_MODULES,
+  ...TWENTYSECOND_MODULES,
 });

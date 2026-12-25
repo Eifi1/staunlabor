@@ -301,6 +301,7 @@ from staunlabor.domain.checks import (
 from staunlabor.domain.checks._catalogue_latest import LATEST_CASES
 from staunlabor.domain.checks._catalogue_twentieth import TWENTIETH_CASES
 from staunlabor.domain.checks._catalogue_twentyfirst import TWENTYFIRST_CASES
+from staunlabor.domain.checks._catalogue_twentysecond import TWENTYSECOND_CASES
 
 CASES: dict[str, tuple[Case, ...]] = {
     "acoustic": acoustic.CASES,
@@ -586,4 +587,5 @@ CASES: dict[str, tuple[Case, ...]] = {
     **LATEST_CASES,
     **TWENTIETH_CASES,
     **TWENTYFIRST_CASES,
+    **TWENTYSECOND_CASES,
 }
