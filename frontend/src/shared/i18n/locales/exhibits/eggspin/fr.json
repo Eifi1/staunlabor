@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "eggspin": {
+      "names": {
+        "raw": "cru",
+        "boiled": "cuit"
+      },
+      "view_scene": "Un œuf cru et un œuf cuit vus d’en haut, entiers et coupés",
+      "view_speed": "La vitesse des coquilles et du liquide au fil du temps",
+      "view_hold": "La vitesse qui revient selon la durée de l’arrêt",
+      "view_thickness": "La vitesse qui revient selon la viscosité du contenu",
+      "at": {
+        "turn": "Deux œufs tournent sur la table, un cru et un cuit. Une main les retient un instant, puis les relâche aussitôt.",
+        "look": "Le cuit ne bouge plus. Le cru se remet à tourner, alors que personne ne le pousse. En dessous, on les voit aussi coupés et l’on peut suivre ce qui se passe à l’intérieur."
+      },
+      "play": {
+        "title": "Arrêter un instant et relâcher",
+        "hint": "Devinez d’abord quel œuf se remettra à tourner une fois relâché. Puis retenez-le plus longtemps.",
+        "turns": "{{value}} tours/s",
+        "hold": "Durée de l’arrêt",
+        "hold_hint": "Pendant ce temps, la coquille est immobile. Au laboratoire, c’était de 0,1 à 0,5 s.",
+        "before": "Rotation préalable",
+        "before_hint": "Pendant ce temps, on fait tourner la coquille régulièrement avant de la retenir. Le liquide met du temps à suivre.",
+        "viscosity": "Viscosité du contenu",
+        "viscosity_hint": "0,032 Pa·s correspond à des mesures sur un œuf de poule. Plus c’est visqueux, plus l’œuf cru ressemble au cuit.",
+        "radius": "Rayon de l’œuf",
+        "radius_hint": "Le calcul prend une boule. 25 mm représentent un œuf de poule.",
+        "caption": "En haut les œufs entiers, en bas une coupe par le milieu, toujours dessinée à la même taille. Le gros point est sur la coquille. La ligne intérieure est droite à l’instant de l’arrêt.",
+        "back_tile": "Vitesse qui revient",
+        "end_tile": "Œuf cru à la fin",
+        "spun_tile": "Élan du liquide à l’arrêt",
+        "kept_tile": "Élan du liquide au relâchement",
+        "layer_tile": "Couche freinée, part du rayon",
+        "fade_tile": "Après un arrêt plus long : temps pour que l’élan tombe chaque fois à 37 %",
+        "full_tile": "Énergie si tout tourne",
+        "rest_tile": "Énergie à la fin",
+        "status": {
+          "turning": "Les deux coquilles tournent à la même vitesse. La main va les saisir.",
+          "held": "La main retient les deux coquilles. Dans l’œuf cru, le liquide a encore {{left}} % de l’élan complet.",
+          "free": "Relâchés. L’œuf cru se remet à tourner et atteint {{back}} % de sa vitesse d’avant l’arrêt. Le cuit reste immobile.",
+          "hardly": "Relâchés. L’œuf cru ne tourne presque plus non plus : avec ces réglages, on ne les distingue guère après {{hold}} s d’arrêt."
+        }
+      },
+      "speed": {
+        "along": "Secondes depuis l’arrêt",
+        "shell": "Coquille, cru",
+        "liquid": "Liquide",
+        "boiled": "cuit",
+        "caption": "Vitesse comparée à celle d’avant l’arrêt. En gris : la main retient. Ensuite, le liquide entraîne la coquille jusqu’à ce que les deux aillent aussi vite. Pour le liquide, on montre une moyenne qui correspond à son élan."
+      },
+      "hold": {
+        "up": "Vitesse qui revient",
+        "along": "Durée de l’arrêt, s",
+        "caption": "Courbe : le modèle avec vos réglages. Cercles : mesures sur un œuf de poule qu’on avait fait tourner pendant des minutes (Bertho et autres 2022, relevées sur leur figure)."
+      },
+      "thickness": {
+        "along": "Viscosité du contenu, Pa·s",
+        "caption": "Le modèle pour un œuf tourné pendant 3 s et retenu 0,2 s. Le point est l’œuf de cette page."
+      },
+      "sweet": {
+        "hand": "La main n’arrête que la coquille. Dans l’œuf cuit, tout est solidaire : l’œuf entier s’arrête donc. Dans le cru, le liquide continue de tourner. Quand la main lâche, il frotte contre la coquille et l’entraîne de nouveau.",
+        "short": "Il faut donc un arrêt bref. Dans le modèle, 43 % de la vitesse reviennent après 0,2 s d’arrêt, 28 % après 0,5 s, 15 % après 1 s et seulement 5 % après 2 s. Et il faut d’abord faire tourner l’œuf assez longtemps : après 0,1 s de rotation seulement, c’est 7 % au lieu de 43 %, car le liquide à l’intérieur suit à peine.",
+        "thickness": "La viscosité compte aussi, et doublement. Un contenu visqueux suit vite, mais il est aussi vite freiné pendant l’arrêt. Avec 0,1 Pa·s, 25 % reviennent encore, avec 1 Pa·s seulement 0,1 %. L’œuf cru se comporte alors comme un œuf cuit. Un contenu fluide garde longtemps son élan, mais met aussi longtemps à suivre. Entre les deux se trouve une viscosité idéale, pour cet œuf environ 0,02 Pa·s avec 46 %."
+      },
+      "model": {
+        "intro": "Le modèle prend l’œuf pour une boule pleine de liquide dans une coquille mince. On peut imaginer le liquide comme un oignon : chaque couche tourne pour elle-même et frotte contre ses voisines.",
+        "layers": "Voici comment change la vitesse de rotation ω d’une couche. Si elle tourne autrement que ses voisines, le frottement l’égalise, d’autant plus vite que le liquide est visqueux. Contre la coquille, le liquide tourne aussi vite qu’elle.",
+        "left": "La coquille étant arrêtée, il reste dans le liquide, après le temps t, cette part de l’élan (plus exactement du moment cinétique). L’immobilité gagne de l’extérieur vers l’intérieur.",
+        "fade": "Après un arrêt plus long, seul le premier terme subsiste. Pour l’œuf de cette page, l’élan tombe alors à 37 % à chaque seconde. Avec un rayon double, il faut quatre fois plus de temps.",
+        "share": "Une fois l’œuf relâché, plus rien ne le freine de l’extérieur dans le modèle. L’élan du liquide se partage entre le liquide et la coquille jusqu’à ce que les deux tournent aussi vite.",
+        "shell": "La coquille représente 10,5 % du poids. Comme elle est tout à l’extérieur, elle prend 16 % de l’élan. Il reste moins d’énergie que de vitesse : quand il tourne entièrement, le liquide a 0,54 mJ, et à la fin l’œuf entier a 0,12 mJ. La plus grande partie du reste est devenue chaleur par frottement.",
+        "fitted": "La viscosité de 0,032 Pa·s n’est pas mesurée, mais ajustée. En 2022, Yann Bertho et deux collègues ont arrêté un œuf cru au laboratoire pendant 0,1 à 0,5 s. Après environ 0,16 s, près de la moitié de la vitesse revenait, dans le modèle c’est 48 %. Leurs 14 points s’écartent de la courbe d’environ 4 points de pourcentage en moyenne.",
+        "thin": "Dans leur appareil de mesure, le blanc d’œuf était bien plus visqueux, de 0,17 à 0,38 Pa·s. Avec 0,23 Pa·s, la valeur de leur calcul plus grossier, il ne reviendrait dans ce modèle que 14 % après 0,16 s. Le modèle ne dit pas pourquoi. Peut-être le blanc fluide, tout à l’extérieur de l’œuf, y contribue-t-il. Cela n’a pas été calculé ici.",
+        "soup_link": "Dans une boîte qui roule aussi, un liquide ne suit que peu à peu :",
+        "tippe_link": "Un œuf cuit qu’on fait tourner bien plus vite peut même se dresser. Cette toupie fait quelque chose de semblable :"
+      },
+      "computed": {
+        "two": "Entraîner et freiner sont le même phénomène, à l’envers. On peut donc simplement additionner les deux. S est la somme donnée dans le contexte mathématique.",
+        "sum": "Cette part de l’élan complet est encore dans le liquide au moment du relâchement. Le second terme retire ce qu’il n’avait pas encore reçu avant l’arrêt.",
+        "steps": "Pour le dessin et la courbe au fil du temps, la page calcule par petits pas, avec 60 couches et la coquille. À l’extérieur, les couches sont plus minces, car c’est là que tout change le plus. À la fin, les pas et la formule concordent.",
+        "left_out": "Sont laissés de côté : le jaune, les couches de blanc plus ou moins visqueuses et le fait que le blanc devient plus fluide quand on le cisaille, la chambre à air, la forme de l’œuf, le lent courant entre les pôles et l’équateur et le frottement sur la table. C’est pourquoi l’œuf cru tourne ici sans fin, alors qu’un vrai s’arrête."
+      },
+      "symbols": {
+        "omega": "vitesse de rotation d’une couche",
+        "t": "temps",
+        "r": "distance au centre",
+        "nu": "viscosité divisée par la densité (viscosité cinématique)",
+        "S": "part de l’élan encore présente",
+        "xn": "solutions de tan x = x : 4,49, 7,73, 10,90…",
+        "R": "rayon de l’œuf",
+        "th": "temps pendant lequel la coquille est retenue",
+        "tv": "temps de rotation préalable",
+        "we": "vitesse finale de l’œuf cru",
+        "w0": "vitesse avant l’arrêt, 8 rad/s",
+        "A": "part de l’élan complet au relâchement",
+        "Il": "moment d’inertie du liquide : la difficulté à le faire tourner",
+        "Is": "moment d’inertie de la coquille"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "eggspin_wf": "vitesse après le relâchement",
+        "eggspin_wi": "vitesse avant l’arrêt, 8 rad/s",
+        "eggspin_t": "temps pendant lequel la coquille est retenue",
+        "eggspin_tv": "temps de rotation préalable",
+        "eggspin_R": "rayon de l’œuf",
+        "eggspin_nu": "viscosité divisée par la densité (viscosité cinématique)",
+        "eggspin_xn": "solutions de tan x = x : 4,49, 7,73, 10,90…",
+        "eggspin_S": "part de l’élan encore présente",
+        "eggspin_Is": "moment d’inertie de la coquille",
+        "eggspin_Il": "moment d’inertie du liquide",
+        "eggspin_delta": "épaisseur de la couche freinée",
+        "eggspin_eta": "viscosité dynamique",
+        "eggspin_rho": "densité du liquide, 1037 kg/m³",
+        "eggspin_K": "énergie de rotation du liquide",
+        "eggspin_T": "temps pour que l’élan tombe à 37 %"
+      },
+      "cases": {
+        "eggspin": {
+          "half": {
+            "title": "Après 0,16 s : environ la moitié",
+            "setting": "Tourné 30 s, retenu 0,16 s.",
+            "reads": "Si l’on arrête l’œuf cru environ 160 ms, il tourne ensuite à peu près deux fois moins vite.",
+            "why": "Vérifie le modèle sur la mesure. La viscosité a été ajustée aux mêmes points, le cas montre donc seulement la qualité de l’ajustement. Le modèle donne 48 %."
+          },
+          "layer": {
+            "title": "Couche freinée : 19 % du rayon",
+            "setting": "Retenu 0,1 s, viscosité 0,23 Pa·s.",
+            "reads": "Voilà à peu près jusqu’où l’immobilité a pénétré dans le liquide après le temps t.",
+            "why": "Vérifie l’épaisseur de la couche freinée avec la viscosité de la source. À la main : √(0,23/1037 · 0,1)/0,025 = 0,188, que la source arrondit à 19 %."
+          },
+          "energy": {
+            "title": "Énergie de rotation : 0,54 mJ",
+            "setting": "L’œuf de la page : tourné 3 s, retenu 0,2 s.",
+            "reads": "Voilà l’énergie d’une boule pleine de liquide qui tourne d’un bloc.",
+            "why": "Vérifie l’énergie du liquide entièrement entraîné. À la main : 4π/15 · 1037 · 0,025⁵ · 8² = 0,000543 J."
+          },
+          "spun": {
+            "title": "1 s de rotation : 81 % de l’élan",
+            "setting": "Tourné 1 s, retenu 0,2 s.",
+            "reads": "Voilà la part de l’élan complet que le liquide a reçue après une seconde de rotation.",
+            "why": "Vérifie à quelle vitesse le liquide suit. Cinq termes de la somme suffisent : 1 − 0,192 = 0,808.",
+            "step": "Les sources donnent les zéros de la fonction de Bessel et la viscosité comme diffusion de l’élan. L’équation des couches a des solutions qui s’annulent à la coquille avec j₁. La part de chacune dans l’élan d’une boule est 10/x²."
+          },
+          "back": {
+            "title": "1 s d’arrêt : 1,22 rad/s",
+            "setting": "Tourné 3 s, retenu 1 s.",
+            "reads": "Voilà la vitesse finale de l’œuf cru : l’élan que garde le liquide, partagé avec la coquille.",
+            "why": "Vérifie tout le déroulement : tourner, retenir, relâcher. À la main : 8 · (0,1918 − 0,0092)/(1 + 0,196) = 1,22 rad/s.",
+            "step": "L’équation est linéaire : tourner et retenir sont donc deux sommes que l’on soustrait. Sans force extérieure, l’élan se conserve. Les moments d’inertie de la boule pleine et de la boule creuse et la part de la coquille viennent des sources."
+          },
+          "fade": {
+            "title": "L’élan s’éteint : 1,00 s",
+            "setting": "L’œuf de la page : tourné 3 s, retenu 0,2 s.",
+            "reads": "En ce temps, l’élan d’un liquide retenu tombe à 37 %, dès qu’il ne reste que le terme le plus lent.",
+            "why": "Vérifie le rythme auquel l’immobilité gagne l’intérieur. À la main : 0,025² · 1037/(20,19 · 0,032) = 1,00 s.",
+            "step": "À partir du premier zéro 4,493409 : le terme le plus lent de la somme décroît comme e^(−x₁²νt/R²), donc à 1/e = 37 % dans le temps R²/(x₁²ν)."
+          }
+        }
+      }
+    }
+  }
+}

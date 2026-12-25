@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "supercapacitor": {
+      "view_scene": "A supercapacitor and ten battery cells on the same line, with their level, voltage and time",
+      "view_chart": "How much energy each of the two gives at which power",
+      "view_layer": "Two electrodes of carbon, each with a thin layer of ions before it",
+      "at": {
+        "two": "Before you stand two stores of electricity of nearly the same weight: on the left a fat can, a supercapacitor; on the right ten lithium-ion cells, as cordless screwdrivers have them. Both hang on the same charger.",
+        "bus": "In Shanghai, city buses with supercapacitors ran from 2006 on. They recharged at the bus stops. One does not get far on that: a few kilometres, then the next charge is due.",
+        "you": "Fill both and see which is full first. Then empty both and see which lasts longer."
+      },
+      "play": {
+        "title": "Fill and empty",
+        "hint": "Guess first: how long does the battery take if the capacitor is full after seconds?",
+        "task": "What happens",
+        "task_fill": "Fill",
+        "task_drain": "Empty",
+        "power": "Power",
+        "power_hint": "On filling, this is what the charger supplies. On emptying, it is what the device asks for.",
+        "caption": "The level shows what can be used. The capacitor counts as empty once its terminals are down to half the voltage.",
+        "pace_real": "Until the capacitor is done, time runs as in reality.",
+        "pace_quick": "Until the capacitor is done, time runs {{n}} times as fast as in reality.",
+        "pace_then": "After that it runs {{n}} times as fast.",
+        "cap_s": "Capacitor: time",
+        "battery_s": "Battery: time",
+        "cap_wh": "Capacitor: energy",
+        "battery_wh": "Battery: energy",
+        "battery_w": "Battery: power",
+        "battery_most": "Battery: most allowed",
+        "in_note": "put in",
+        "out_note": "given",
+        "refused": "gives nothing",
+        "status": {
+          "fill_ready": "Both are empty. The charger is still off.",
+          "drain_ready": "Both are full. The device is still off.",
+          "fill_first": "The charger is on, both are filling.",
+          "drain_first": "The device is on, both are emptying.",
+          "fill_waiting": "The capacitor is full after {{cap}}. By then the battery was only {{percent}} % charged.",
+          "drain_waiting": "The capacitor is empty after {{cap}}. By then the battery had given only {{percent}} %.",
+          "fill_done": "Full in the model: the capacitor after {{cap}}, the battery after {{battery}}. In return the battery has now taken in {{times}} times as much energy as the capacitor.",
+          "drain_done": "Empty: the capacitor after {{cap}}, the battery after {{battery}}. The battery has given {{times}} times as much energy.",
+          "drain_refused": "{{power}} W are too much for this battery: it may give {{most}} W at most and stays off. The capacitor gives them, but only for {{cap}}."
+        }
+      },
+      "scene": {
+        "cap": "Supercapacitor",
+        "battery": "Lithium-ion battery",
+        "cap_mass": "1 cell, 475 g",
+        "battery_mass": "10 cells, 460 g",
+        "charger": "Charger",
+        "load": "Device"
+      },
+      "chart": {
+        "energy": "Energy in Wh",
+        "power": "Power in W",
+        "cap": "Capacitor",
+        "battery": "Battery",
+        "caption": "How much each gives on emptying, by the power asked for. Both axes go in steps of ten. Along a slanting line the energy lasts equally long. At 1042 W the battery stops: it may not give more."
+      },
+      "layer": {
+        "carbon": "Carbon",
+        "liquid": "Liquid with ions",
+        "gap": "0.3 to 0.8 nm",
+        "caption": "Not to scale: ions of the opposite charge gather before each charged surface of the carbon. The distance between charge and ions is hardly more than a molecule."
+      },
+      "model": {
+        "answer": "Because at the same weight it stores far less. The capacitor here holds 3.0 Wh, the ten battery cells hold 103 Wh, or 34 times as much. A bus that stands at a stop every few minutes can manage with that. A phone that is to run for a day cannot.",
+        "energy_intro": "In a capacitor charges are only separated; no substance is changed into another. Its voltage rises with the charge and falls with it. So its energy depends on the voltage like this:",
+        "energy": "The energy stored grows with the capacitance and with the square of the voltage.",
+        "energy_numbers": "At half the voltage a quarter is therefore still left. Devices do not like to go lower, so the page counts only the upper three quarters: 2.3 Wh. A battery holds its voltage much better until it is nearly empty. Compared with these 2.3 Wh the battery holds 45 times as much; the 34 above compares all that is in each.",
+        "power_intro": "How long a store lasts is a simple fraction:",
+        "power": "The time is the energy divided by the power.",
+        "power_numbers": "A device of 100 W runs for 81 seconds on the capacitor and for 61 minutes on the battery cells. Draw energy against power and you see both at a glance. Such a picture is called a Ragone plot, after David Ragone.",
+        "why_slow": "Charging is the other way round. In the battery, lithium ions have to move into solid materials, and the maker allows at most 8.4 A a cell for that. So the ten cells take only 323 W, even if the charger offers more. Towards the end a real battery takes in still less: the 20 minutes are the least it needs. What moves there is shown by:"
+      },
+      "computed": {
+        "steady": "The calculation takes a steady power. Each store has a resistance inside, in which part is lost as heat:",
+        "balance": "What the device gets is voltage times current, less the loss in the resistance. On charging the loss is added instead of taken off.",
+        "sum_intro": "When the voltage falls, the current must rise to keep the power the same. From this follows the time:",
+        "sum": "The time is the sum over all voltages, from the full capacitor to the empty one, each divided by the current. It can be worked out without steps in time.",
+        "full": "On charging, the power stays the same until the terminals are at 2.7 V. Then the charger holds that voltage. The capacitor counts as full at 99 % of its energy.",
+        "sources": "The numbers are from two data sheets: 3000 F, 0.23 mΩ and 2.7 V for the capacitor (Maxwell, 2021), and 2.8 Ah, 10.3 Wh, 20 mΩ and at most 35 A for each battery cell (Molicel). In the very best case the full capacitor would give 7.9 kW for a moment. The page goes only up to 2 kW.",
+        "left_out": "The battery is simpler here than in reality: its voltage stays the same, while a real one’s falls from 4.2 to 2.5 V. And the last part charges more slowly. For 2.8 A the data sheet gives 1.5 hours; this calculation comes to one. Also left out are heat, ageing, and that a supercapacitor discharges by itself within weeks. And single charges are meant: for continuous use the maker allows the capacitor only 170 to 280 A, while emptying it at 1000 W draws 741 A at the end."
+      },
+      "sweet": {
+        "trick": "A capacitor holds much if its surfaces are large and close together. A supercapacitor takes both to the extreme:",
+        "layer": "The capacitance grows with the area and as the distance shrinks.",
+        "area": "The electrodes are of activated carbon, which is full of the finest pores. Reckoned with 10 µF a square centimetre, a middling value for carbon, each of the two electrodes needs 60,000 m². That is a good eight football pitches in a can of half a kilogram.",
+        "stop": "And at the bus stop? At the greatest power allowed, the battery too has taken in, after just under 27 seconds, as much as the capacitor can give at all. So the capacitor is quicker only at very short stops. Its second advantage is endurance: the maker projects a million charges between half and full voltage at 25 °C. After them four fifths of the capacitance are still there, and the resistance has doubled. In its data sheet the battery cell is about there after only 500."
+      },
+      "symbols": {
+        "E": "energy stored",
+        "C": "capacitance: charge per volt",
+        "U": "voltage inside",
+        "t": "time until the store is empty",
+        "Eout": "energy given",
+        "P": "power",
+        "I": "current",
+        "R": "resistance inside",
+        "U0": "voltage at the start",
+        "U1": "voltage at the end",
+        "eps": "how well the liquid weakens the field (permittivity)",
+        "A": "area that ions can reach",
+        "d": "distance between carbon and ions"
+      }
+    },
+    "checks": {
+      "cases": {
+        "supercapacitor": {
+          "energy": {
+            "title": "Fully charged: 3.04 Wh",
+            "setting": "Emptying at 100 W.",
+            "reads": "The data sheet works out the greatest stored energy as half the capacitance times the voltage squared, divided by 3600.",
+            "why": "Checks how much is in the full capacitor."
+          },
+          "usable": {
+            "title": "Down to half the voltage: 2.28 Wh",
+            "setting": "Emptying at 10 W.",
+            "reads": "According to Wikipedia only the difference between the squares of the greatest and the least voltage counts.",
+            "why": "Checks that three quarters of the energy come out. Even at 10 W a little is lost in the resistance, hence the small deviation."
+          },
+          "matched": {
+            "title": "At most 16.7 kW a kilogram",
+            "setting": "Emptying at 2000 W; what is checked is the greatest possible power of the full capacitor, divided by 475 g.",
+            "reads": "The data sheet gives at least 16.7 kW/kg, and the formula for it.",
+            "why": "Checks the resistance and the limit no device gets past. The data sheet rounds to one decimal."
+          },
+          "battery": {
+            "title": "Ten battery cells: 103 Wh",
+            "setting": "Emptying at 10 W.",
+            "reads": "The data sheet gives 10.3 Wh a cell.",
+            "why": "Checks that at a small power the battery gives nearly all it has. A little is lost in the resistance."
+          },
+          "summed": {
+            "title": "1000 W: 7.0 seconds",
+            "setting": "Emptying at 1000 W.",
+            "reads": "The loss in the resistance is resistance times current squared. Capacitance, voltage and resistance are in the data sheet.",
+            "why": "Checks the page’s closed formula against a sum in 2000 small steps of the voltage.",
+            "step": "From power equals voltage times current less the loss follows the current at every voltage. Capacitance times the step in voltage, divided by this current, is the time for the step. All steps together give the time."
+          },
+          "charging": {
+            "title": "Battery at its limit: 20 minutes",
+            "setting": "Filling at 1000 W.",
+            "reads": "The data sheet gives 2.8 Ah a cell and at most 8.4 A on charging.",
+            "why": "Checks that the battery takes no more than it may.",
+            "step": "2.8 Ah divided by 8.4 A are a third of an hour."
+          }
+        }
+      },
+      "symbols": {
+        "supercapacitor_E": "energy stored",
+        "supercapacitor_C": "capacitance",
+        "supercapacitor_U": "voltage",
+        "supercapacitor_Umax": "voltage of the full capacitor",
+        "supercapacitor_Umin": "voltage at which it counts as empty",
+        "supercapacitor_p": "greatest power per kilogram",
+        "supercapacitor_R": "resistance inside",
+        "supercapacitor_m": "mass of the capacitor",
+        "supercapacitor_n": "number of battery cells",
+        "supercapacitor_E1": "energy of one battery cell",
+        "supercapacitor_t": "time",
+        "supercapacitor_I": "current",
+        "supercapacitor_P": "power",
+        "supercapacitor_Q": "charge of one battery cell"
+      }
+    }
+  }
+}

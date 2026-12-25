@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "crowding": {
+      "at": {
+        "look": "Au milieu se trouve une croix. À sa gauche, une lettre seule ; à sa droite, aussi loin, la même lettre entre deux voisines. Si l’on ne regarde que la croix, on reconnaît celle de gauche. Celle de droite se mêle à ses voisines quand elles sont trop proches.",
+        "test": "En haut, vous déplacez les lettres et le modèle dit de combien d’espace celle du milieu a besoin. En dessous, vous trouvez votre propre limite : des lettres apparaissent un instant à côté de la croix, et vous dites laquelle c’était.",
+        "private": "Vos résultats restent sur cette page : rien n’est enregistré, rien n’est envoyé. L’essai n’est pas un examen de la vue."
+      },
+      "view_line": "Une croix, à sa gauche une lettre seule, à sa droite la même entre deux voisines sur une ligne, entourée de l’ovale dont elle a besoin",
+      "view_across": "Une croix, à sa gauche une lettre seule, à sa droite la même avec une voisine au-dessus et une au-dessous, entourée de l’ovale dont elle a besoin",
+      "view_test": "Une croix, avec de la place pour des lettres à gauche et à droite",
+      "view_rows": "Des rangées de lettres, le regard sur celle du milieu ; celles qui sont libres d’un seul regard sont soulignées",
+      "play": {
+        "title": "La même lettre, seule et avec des voisines",
+        "hint": "Ne regardez que la croix. Toutes les lettres sont dessinées avec la même netteté ; l’encombrement ne naît que dans la vision.",
+        "alone": "seule",
+        "flanked": "avec voisines",
+        "neighbours": "Les voisines se trouvent",
+        "where": {
+          "line": "sur la ligne",
+          "across": "au-dessus et au-dessous"
+        },
+        "caption": "L’ovale : l’espace dont la lettre a besoin dans le modèle. Si le milieu d’une voisine s’y trouve, la lettre se perd.",
+        "status": {
+          "lost": "Trop serré : dans le modèle, la lettre du milieu à droite se perd dans la foule. Celle de gauche, de même taille, est lisible.",
+          "free": "Assez d’espace : dans le modèle, la lettre du milieu à droite se lit aussi bien que celle de gauche."
+        },
+        "angle_deg": "Distance de la croix",
+        "angle_deg_hint": "En angle pour l’œil. On ne s’approche que tant que la voisine intérieure n’atteint pas la croix.",
+        "spacing_deg": "De milieu à milieu",
+        "spacing_deg_hint": "De la lettre à sa voisine. On va plus loin quand les lettres sont plus éloignées de la croix.",
+        "letter_deg": "Hauteur des lettres",
+        "letter_deg_hint": "Agrandissez-les : l’ovale reste tel quel. Elles ne grandissent que tant qu’elles ne se touchent pas.",
+        "factor": "Espace nécessaire, b",
+        "factor_hint": "En part de la distance à la croix. Règle empirique de Bouma : 0,5. Converti de la même façon : 0,35 chez Bouma, 0,24 chez 50 personnes.",
+        "needed_tile": "Espace nécessaire",
+        "ratio_tile": "Espace sur distance de la croix",
+        "free_to_tile": "Libre entre voisines jusqu’à (10° au plus)",
+        "size_to_tile": "Seule, assez grande jusqu’à (30° au plus)",
+        "least_tile": "Hauteur nécessaire, seule",
+        "span_tile": "Lettres d’un seul regard"
+      },
+      "test": {
+        "title": "Votre propre limite",
+        "hint": "Regardez la croix et n’en bougez pas. À gauche ou à droite apparaît un instant une lettre, seule ou entre deux voisines. On demande toujours celle du milieu.",
+        "mode": "La lettre est",
+        "modes": {
+          "alone": "seule",
+          "flanked": "entre deux voisines"
+        },
+        "start": "Montrer la première lettre",
+        "again": "Lettre suivante",
+        "reset": "Recommencer",
+        "answers": "Quelle lettre était-ce ?",
+        "status": {
+          "idle": "Regardez la croix et faites-vous montrer une lettre.",
+          "look": "Regardez la croix …",
+          "ask_alone": "Quelle lettre était-ce ? On peut deviner.",
+          "ask_flanked": "Quelle lettre était au milieu ? On peut deviner.",
+          "right": "Juste, c’était {{letter}}.",
+          "wrong": "Non, c’était {{letter}}.",
+          "result": "C’était {{letter}}. Votre limite se situe à environ {{mine}} fois la distance de la croix ; la règle de Bouma dit 0,5. D’autres lettres précisent la valeur.",
+          "narrow": "C’était {{letter}}. Vous avez atteint l’écart le plus étroit que l’essai puisse montrer : votre limite est à {{mine}} ou plus bas. Avez-vous vraiment regardé la croix ?",
+          "wide": "C’était {{letter}}. Même l’écart le plus large n’a pas toujours suffi : votre limite est à {{mine}} ou plus haut. Les lettres sont peut-être trop petites ; vérifiez avec une lettre seule."
+        },
+        "right_tile": "Seule : justes",
+        "shown_tile": "Seule : montrées",
+        "now_tile": "Avec voisines : espace actuel",
+        "mine_tile": "Espace qu’il vous faut, b",
+        "rule_tile": "Règle de Bouma"
+      },
+      "symbols": {
+        "sc": "espace nécessaire jusqu’aux voisines alignées avec la croix, de milieu à milieu",
+        "sq": "espace nécessaire jusqu’aux voisines du dessus et du dessous",
+        "b": "espace nécessaire en part de la distance de la croix",
+        "E": "angle entre le regard et la lettre",
+        "S": "hauteur à partir de laquelle une lettre seule s’y lit",
+        "Ec": "angle au regard jusqu’auquel la lettre reste libre",
+        "s": "espace jusqu’aux voisines, de milieu à milieu",
+        "n": "nombre de lettres libres d’un seul regard",
+        "bk": "espace dans l’essai en part de la distance de la croix",
+        "k": "cran de l’essai, de 2 (large) à −5 (étroit)"
+      },
+      "model": {
+        "answer": "Non parce que les lettres y sont trop petites, mais parce que leurs voisines sont trop proches. À 8° du regard, une hauteur de 0,42° suffit à une lettre seule. Entre deux voisines sur une ligne, il lui faut, selon la règle empirique, 4° d’espace de chaque côté, de milieu à milieu, quelle que soit sa taille.",
+        "rule": "Plus on est loin du regard, plus il faut d’espace : dans l’alignement de la croix, b fois l’angle ; en travers, seulement 0,55 de cela.",
+        "people": "En 1970, Herman Bouma trouva pour b environ la moitié et parlait de l’espace libre entre les lettres. Nous prenons la moitié comme on la lit le plus souvent aujourd’hui, de milieu à milieu ; chez Bouma, il s’y ajouterait la largeur d’une lettre. Chez 50 personnes, on a trouvé en 2023, à droite du regard, 0,24. Ce chiffre est converti à l’expérience de Bouma : à son choix de lettres, à son taux de réussite et à sa disposition des voisines. La mesure de Bouma lui-même donne ainsi 0,35, la moyenne de cinq études récentes, celle-ci comprise, 0,30. D’une personne à l’autre, l’espace nécessaire variait environ du simple au double. La moitié est donc une règle empirique qui demande plutôt trop d’espace.",
+        "gaze": "Lu à l’envers : la lettre se libère dès que le regard est assez près. Au départ, les voisines sont à 2,5°, donc, selon la règle empirique, à partir de 5°.",
+        "size": "Voici la hauteur qu’il faut à une lettre seule, en minutes d’arc (60 font 1°). Haute de 1°, elle suffit jusqu’à 22° du regard, plus de quatre fois plus loin qu’au départ entre ses voisines.",
+        "fovea": "Comment l’acuité elle-même baisse vers le bord, on le voit dans :",
+        "why": "Pourquoi il en est ainsi n’est pas encore éclairci dans le détail. Selon l’explication répandue, la vision trouve d’abord des éléments simples, comme des traits, puis les assemble. À côté du regard, elle le fait sur une surface trop grande et y mêle les traits des voisines. On voit qu’il y a quelque chose, mais pas quoi."
+      },
+      "computed": {
+        "ratio": "Aucun dessin n’est ici en vraie grandeur, et cela ne fait rien. La règle compare deux distances, jusqu’à la voisine et jusqu’à la croix. Si vous vous éloignez de l’écran, les deux rétrécissent pour l’œil pratiquement dans la même proportion.",
+        "test": "L’essai commence au large, à 0,79 de la distance de la croix. Après chaque bonne réponse, les voisines se rapprochent d’un cran, après chaque erreur elles s’éloignent d’un cran ; on ne descend pas sous 0,16. Si la toute première réponse est fausse, elle ne compte pas.",
+        "result": "Après quatre retournements, leur moyenne s’affiche : à peu près l’écart auquel vous reconnaissez une lettre sur deux. C’est un essai court et approximatif. Si l’on regarde quand même à côté, la valeur sort trop petite. Les lettres ont une hauteur de 0,14 de la distance ; seules, cela suffit dans le modèle dès qu’elles sont à 1° ou plus de la croix.",
+        "left_out": "On laisse de côté un petit supplément fixe sans lequel la règle ne demande plus aucun espace au point regardé ; à 2°, il compte pour 12 % au plus. Au-delà de 10°, le besoin croît plus vite qu’ici. Gauche et droite, haut et bas ne sont pas égaux, et la voisine extérieure gêne plus que l’intérieure. La limite est en réalité graduelle. Seules les deux directions viennent des mesures ; l’ovale entre elles est dessiné.",
+        "grouping": "L’aspect des voisines compte aussi, et le modèle l’ignore : si elles ne ressemblent pas à la lettre, ou si elles forment avec leur entourage un groupe à part, l’encombrement peut faiblir ou disparaître tout à fait."
+      },
+      "sweet": {
+        "trick": "Des caractères plus grands n’aident pas si les écarts grandissent avec eux. Quand le regard repose sur une lettre, la troisième à côté est trois fois plus loin que la première et demande trois fois plus d’espace. Or l’espace est le même dans toute la rangée. Un regard embrasse donc toujours le même nombre de lettres, tant qu’elles sont assez grandes : cinq selon la règle empirique, neuf avec la valeur des 50 personnes.",
+        "caption": "Le regard est sur la lettre du milieu ; les lettres libres sont soulignées. Votre propre valeur s’y ajoute dès que vous l’avez trouvée plus haut.",
+        "rows": {
+          "rule_small": "Règle empirique {{factor}} : {{letters}} lettres",
+          "rule_large": "Deux fois plus grand, {{factor}} : encore {{letters}}",
+          "survey": "Valeur des 50 personnes, {{factor}} : {{letters}}",
+          "mine": "Votre propre valeur, {{factor}} : {{letters}}"
+        },
+        "span": "De chaque côté, autant de lettres entières que 1/b en contient, plus celle du milieu. La taille des caractères n’y figure pas.",
+        "reading": "C’est pourquoi l’œil se déplace en lisant : à chaque saut, il libère les lettres suivantes. Des chercheurs rapportent que beaucoup de personnes lisent d’un seul regard le mot « uncrowded », neuf lettres. Cela s’accorde avec 0,24 ; avec 0,30, il y en aurait sept. Mais un mot est plus facile qu’une rangée sans fin, car à ses extrémités il manque une voisine."
+      }
+    },
+    "checks": {
+      "cases": {
+        "crowding": {
+          "half": {
+            "title": "La moitié de la distance",
+            "setting": "Les valeurs de départ de la page.",
+            "reads": "L’espace nécessaire divisé par l’angle au regard.",
+            "why": "Vérifie la règle empirique sur laquelle repose la page. L’article de Bouma lui-même n’était pas en accès libre ; la citation vient de la synthèse de Pelli et Tillman."
+          },
+          "across": {
+            "title": "Au-dessus et au-dessous : 0,55 seulement",
+            "setting": "Les valeurs de départ, les voisines au-dessus et au-dessous.",
+            "reads": "L’espace nécessaire en travers, divisé par celui dans l’alignement de la croix.",
+            "why": "Vérifie l’ovale : les mêmes voisines gênent moins au-dessus et au-dessous que sur la ligne."
+          },
+          "size": {
+            "title": "Deux fois plus petit, même espace",
+            "setting": "Les valeurs de départ avec des lettres de 0,5° au lieu de 1°.",
+            "reads": "L’espace nécessaire à mi-hauteur, divisé par celui à pleine hauteur.",
+            "why": "Vérifie que la taille des lettres ne compte pas dans l’encombrement."
+          },
+          "alone": {
+            "title": "Seule, 15 minutes d’arc suffisent à 4°",
+            "setting": "Les valeurs de départ, les lettres à 4° de la croix.",
+            "reads": "La hauteur à partir de laquelle une lettre seule s’y lit.",
+            "why": "Vérifie le côté gauche du dessin : seule, chaque lettre de la page est assez grande.",
+            "step": "Droit devant, il faut 5 minutes d’arc. À 4°, l’acuité est d’un tiers ; la lettre doit donc être trois fois plus haute."
+          },
+          "gaze": {
+            "title": "Libre à partir de 5°",
+            "setting": "Les valeurs de départ de la page.",
+            "reads": "Le regard doit s’approcher jusque-là pour que la lettre du milieu se libère.",
+            "why": "Vérifie l’angle auquel le message de la page bascule.",
+            "step": "La source dit que l’espace nécessaire est la moitié de l’angle. Avec des voisines à 2,5°, cela suffit jusqu’à un angle de 2,5 divisé par 0,5."
+          },
+          "word": {
+            "title": "Neuf lettres d’un seul regard",
+            "setting": "Les valeurs de départ avec l’espace nécessaire aux 50 personnes, 0,24.",
+            "reads": "Le nombre de lettres libres dans une rangée, le regard sur celle du milieu.",
+            "why": "Compare deux choses indépendantes : la mesure chez 50 personnes et le mot de neuf lettres que beaucoup lisent d’un seul regard. L’accord est approximatif, car les gens diffèrent et les bouts des mots sont plus libres."
+          }
+        }
+      },
+      "symbols": {
+        "crowding_sc": "espace nécessaire jusqu’aux voisines alignées avec la croix, de milieu à milieu",
+        "crowding_sq": "espace nécessaire jusqu’aux voisines du dessus et du dessous",
+        "crowding_b": "espace nécessaire en part de la distance de la croix",
+        "crowding_E": "angle entre le regard et la lettre",
+        "crowding_S": "hauteur à partir de laquelle une lettre seule s’y lit",
+        "crowding_Ec": "angle au regard jusqu’auquel la lettre reste libre",
+        "crowding_s": "espace jusqu’aux voisines, de milieu à milieu",
+        "crowding_n": "nombre de lettres libres d’un seul regard",
+        "crowding_q": "rapport des deux espaces nécessaires",
+        "crowding_h": "hauteur des lettres"
+      }
+    }
+  }
+}

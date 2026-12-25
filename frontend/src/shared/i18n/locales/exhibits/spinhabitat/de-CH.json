@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "spinhabitat": {
+      "at": {
+        "ring": "Sie stehen innen auf dem Rand eines Rings, der sich im All dreht. Der Boden schiebt Sie dauernd im Kreis herum, und das fühlt sich an wie Gewicht. Gebaut hat einen solchen Ring für Menschen noch niemand, hier dreht er sich auf dem Bildschirm.",
+        "ball": "Lassen Sie einen Ball los. Ihn schiebt niemand mehr, er fliegt einfach geradeaus weiter, bis der Boden ihn erwischt. Im kleinen Ring landet er deutlich neben Ihren Füssen."
+      },
+      "view_inside": "Der Ball im Ring, von innen gesehen",
+      "view_outside": "Der Ball im Ring, von aussen gesehen",
+      "view_turns": "Umdrehungen pro Minute gegen den Radius des Rings",
+      "view_offset": "Abstand des Balls von den Füssen gegen den Radius des Rings",
+      "drawing": {
+        "turning": "Drehrichtung",
+        "never": "Der Ball landet nicht.",
+        "feet": "genau bei den Füssen",
+        "behind": "{{d}} gegen die Drehrichtung",
+        "ahead": "{{d}} in Drehrichtung",
+        "drifts": "landet erst nach mehr als 5 Minuten"
+      },
+      "chart": {
+        "radius": "Radius des Rings (m)",
+        "turns": "Umdrehungen pro Minute",
+        "behind": "Ball hinter den Füssen (cm)",
+        "caption": "Ihr Ring ist der Punkt. Auf der durchgezogenen Linie wiegt man so viel wie auf der Erde (1 g). Gestrichelt: 3, 4 und 6 Umdrehungen, die Grenzen, die fünf Vorschläge für bequeme Ringe setzen."
+      },
+      "play": {
+        "title": "Der Ball im drehenden Ring",
+        "hint": "Ändern Sie den Ring oder den Wurf, und der Ball verlässt die Hand von Neuem.",
+        "seen": "Zuschauen",
+        "inside": "von innen",
+        "outside": "von aussen",
+        "throw": "Der Ball wird",
+        "throws": {
+          "drop": "losgelassen",
+          "up": "hochgeworfen",
+          "with": "in Drehrichtung geworfen",
+          "against": "dagegen geworfen"
+        },
+        "one_g": "Erdgewicht einstellen",
+        "float": "Schweben lassen",
+        "radius": "Radius",
+        "radius_hint": "Von der Drehachse bis zum Boden, auf dem man steht.",
+        "rpm": "Drehung",
+        "rpm_hint": "Umdrehungen pro Minute. Doppelt so schnell gibt viermal so viel Gewicht.",
+        "height": "Höhe der Hand",
+        "height_hint": "So hoch über dem Boden verlässt der Ball die Hand.",
+        "speed": "Wurftempo",
+        "speed_hint": "Wie schnell der Ball die Hand verlässt, von innen gemessen. Beim Loslassen zählt es nicht.",
+        "caption_inside": "Wer mitfährt, sieht den Ball auf einer Kurve. Farbig am Boden: der Abstand von den Füssen, auf dem kürzeren Weg. In sehr grossen Ringen ist die Figur grösser gezeichnet, als sie wäre.",
+        "caption_outside": "Von aussen fliegt der Ball geradeaus oder steht still. Es ist der Mensch, der sich mit dem Boden dreht. Blass: wo er losliess. In sehr grossen Ringen ist die Figur grösser gezeichnet, als sie wäre.",
+        "feet_tile": "Gewicht an den Füssen",
+        "head_tile": "Gewicht am Kopf",
+        "head_note": "{{percent}} % weniger",
+        "rim_tile": "Tempo des Bodens",
+        "drop_tile": "Nur losgelassen: hinter den Füssen",
+        "one_tile": "Radius für Erdgewicht bei dieser Drehung",
+        "status": {
+          "behind": "Der Ball landet nach {{s}} s, {{d}} gegen die Drehrichtung von Ihren Füssen entfernt.",
+          "ahead": "Der Ball landet nach {{s}} s, {{d}} in Drehrichtung von Ihren Füssen entfernt.",
+          "feet": "Der Ball landet nach {{s}} s so gut wie genau bei Ihren Füssen.",
+          "never": "Der Ball landet nicht: Von aussen gesehen steht er still, und der Ring dreht sich unter ihm weg.",
+          "all": "So langsam drehen dürfte der Ring nach allen fünf Vorschlägen.",
+          "some": "{{k}} von fünf Vorschlägen lassen diese Drehung zu.",
+          "none": "So schnell sollte der Ring nach keinem der fünf Vorschläge drehen.",
+          "drifts": "Der Ball landet erst nach mehr als fünf Minuten: Von aussen gesehen treibt er nur ganz langsam."
+        }
+      },
+      "model": {
+        "intro": "Ja, man kann Gewicht machen, aber keine Schwerkraft. Fern von Planeten zieht nichts nach unten. Dreht sich der Ring, muss sein Boden Sie ständig zur Achse hin lenken, sonst flögen Sie geradeaus davon. Diesen Druck an den Füssen spüren Sie als Gewicht.",
+        "weight": "So stark muss der Boden Sie zur Achse hin beschleunigen. Der Radius zählt einfach, die Drehung im Quadrat. In Ihren Kacheln steht der Wert als Anteil des Erdgewichts, 1 g sind 9.81 m/s².",
+        "rings": "Langsam drehen verlangt darum riesige Ringe. Für das Erdgewicht braucht es bei 6 Umdrehungen pro Minute einen Radius von 25 m, bei 4 sind es 56 m, bei 2 schon 224 m und bei einer einzigen 894 m.",
+        "head": "Der Kopf ist näher bei der Achse, dort ist das Gewicht kleiner. Bei einem Menschen von 1.75 m sind es im Ring von 10 m Radius 17.5 % weniger als an den Füssen, in dem von 56 m noch 3 %.",
+        "ball": "Auf den losgelassenen Ball drückt kein Boden. Er behält das Tempo der Hand und fliegt geradeaus, bis er auf den Boden trifft. Die Hand ist näher bei der Achse als die Füsse und darum langsamer: Der Ball bleibt hinter den Füssen zurück.",
+        "drop": "So weit hinter den Füssen landet ein Ball, den man nur loslässt. Die Füsse legen am Boden R·tan φ zurück, der Ball kommt nur um R·φ herum. Die Drehung steht nicht in der Formel. Sie ist hier hergeleitet, wir fanden sie in keiner Quelle.",
+        "forces": "Wer mitfährt, sieht dieselbe Bahn als Kurve und braucht dafür zwei Scheinkräfte: Die erste drückt nach aussen, die zweite, die Corioliskraft, quer zur Bewegung.",
+        "comfort": "Warum dreht man kleine Ringe nicht einfach schneller? Wer im drehenden Ring den Kopf dreht, reizt damit das Gleichgewichtsorgan im Ohr, und davon kann einem schwindlig und übel werden. Je langsamer der Ring, desto weniger.",
+        "proposals": "Wie schnell noch bequem ist, darüber sind sich die Fachleute nicht einig. Fünf Vorschläge von 1962 bis 1985 erlauben höchstens 3, 4 oder dreimal 6 Umdrehungen pro Minute. Sie stützen sich auf Versuche am Boden, und im Versuch gewöhnten sich Menschen auch an schnellere Drehung. Die Seite zählt nur diese Grenze. Die Vorschläge nennen weitere, etwa für den Radius.",
+        "coriolis": "Auf einer flachen drehenden Scheibe zeigt die Corioliskraft"
+      },
+      "symbols": {
+        "a": "Beschleunigung am Boden, das künstliche Gewicht je Kilogramm",
+        "Omega": "Winkelgeschwindigkeit des Rings",
+        "R": "Radius des Rings, von der Achse bis zum Boden",
+        "n": "Umdrehungen pro Minute",
+        "aH": "Beschleunigung beim Kopf",
+        "H": "Körpergrösse",
+        "d": "Abstand, um den der Ball hinter den Füssen landet",
+        "phi": "Winkel an der Achse zwischen Loslassen und Landen, von aussen gesehen",
+        "h": "Höhe der Hand über dem Boden",
+        "r": "Ort des Balls von der Achse aus, im Ring gemessen",
+        "rdot": "seine Geschwindigkeit und seine Beschleunigung im Ring",
+        "p": "Ort der Hand von der Achse aus, beim Abwurf",
+        "v": "Geschwindigkeit des Balls von aussen gesehen, v ihr Betrag",
+        "vy": "ihr Anteil zur Achse hin",
+        "rho": "Abstand der Hand von der Achse, R − h",
+        "t": "Flugzeit bis zum Boden"
+      },
+      "computed": {
+        "line": "Gerechnet wird von aussen, denn dort ist die Bahn einfach: eine Gerade. Der Ball startet mit dem Tempo der Hand, dazu kommt der Wurf. Gelandet ist er, wenn er so weit von der Achse weg ist wie der Boden.",
+        "lands": "Eine quadratische Gleichung für die Flugzeit, ihre spätere Lösung zählt. Für v = 0 gibt es keine: Wer den Ball genau so schnell zurückwirft, wie die Hand herumfährt, lässt ihn schweben.",
+        "back": "Für den Blick von innen wird jeder Punkt um den Winkel zurückgedreht, um den der Ring inzwischen weiter ist. Dieselbe Kurve kommt heraus, wenn man Schritt für Schritt mit Flieh- und Corioliskraft rechnet. So prüft es eines der Beispiele.",
+        "left_out": "Weggelassen ist die Luft, die sich mit dem Ring dreht und den Ball etwas mitnähme. Der Ring ist bis zur Achse leer, der Ball ein Punkt und springt nicht. Ob einem schwindlig wird, rechnet die Seite nicht aus."
+      },
+      "sweet": {
+        "trick": "Schneller drehen gibt mehr Gewicht, aber der Ball landet dadurch nicht näher bei den Füssen. Dreht der Ring doppelt so schnell, sind Hand, Ball und Füsse alle doppelt so schnell: Dasselbe geschieht in der halben Zeit, am selben Ort. Nur ein grösserer Ring hilft.",
+        "numbers": "Aus 1.5 m Höhe losgelassen, landet der Ball bei 10 m Radius 65 cm hinter den Füssen, bei 56 m noch 24 cm und bei 224 m noch 12 cm: ein viermal so grosser Ring, ungefähr der halbe Abstand. Ganz bei den Füssen landet er in keinem.",
+        "caption": "Ein Ball, aus 1.5 m Höhe losgelassen: wie weit er hinter den Füssen landet. Die Kurve gilt für jede Drehung."
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinhabitat": {
+          "four_turns": {
+            "title": "56 m und 4 Umdrehungen",
+            "setting": "Radius 56 m, 4 Umdrehungen pro Minute.",
+            "reads": "Clément, Bukley und Paloski, 2015: 4 Umdrehungen pro Minute geben 56 m von der Achse 1 G.",
+            "why": "Prüft das Gewicht am Boden an einer Zahl aus der Fachliteratur. Die Quelle rundet, darum ist ein halbes Prozent erlaubt."
+          },
+          "two_turns": {
+            "title": "Wie gross bei 2 Umdrehungen?",
+            "setting": "Radius 224 m, 2 Umdrehungen pro Minute.",
+            "reads": "D. W. Jensen: Ein Radius von 224 m gibt bei 2 Umdrehungen pro Minute 1 g.",
+            "why": "Prüft die Rechnung rückwärts: von der Drehung zum Ring, der das Erdgewicht gibt. Die Quelle rundet auf ganze Meter."
+          },
+          "wheel": {
+            "title": "Das Rad von 1952",
+            "setting": "Radius 38 m, 3 Umdrehungen pro Minute.",
+            "reads": "Wernher von Brauns und Willy Leys Raumstation, 76 m im Durchmesser, 3 Umdrehungen pro Minute. Mit a = Ω²R sind das 3.75 m/s².",
+            "why": "Prüft die Formel an einem berühmten Entwurf. Es sind 0.38 des Erdgewichts, die Quelle nennt nur rund ein Drittel."
+          },
+          "hopping": {
+            "title": "Der Ball, der rundherum hüpft",
+            "setting": "Radius 25 m, losgelassen aus 4.74 m Höhe.",
+            "reads": "P. Fraundorf zu seiner Animation: Ein Ball, der in fünf Sprüngen herum ist, bleibt dabei um etwa eine Sechstelumdrehung zurück.",
+            "why": "Prüft, wie weit der Ball zurückbleibt. Fünf Sprünge hinauf und hinunter sind zehn Fälle, zusammen 0.154 Umdrehungen. «Etwa ein Sechstel» lässt acht Prozent zu."
+          },
+          "forces": {
+            "title": "Dieselbe Bahn aus zwei Kräften",
+            "setting": "Radius 10 m, 9.5 Umdrehungen pro Minute, gegen die Drehrichtung geworfen mit 3 m/s.",
+            "reads": "Mit Flieh- und Corioliskraft Schritt für Schritt gerechnet, landet der Ball 4.06 m gegen die Drehrichtung.",
+            "why": "Prüft die gerade Bahn von aussen an der gekrümmten von innen. Es sind zwei verschiedene Wege zum selben Ort.",
+            "step": "Im Ring hat der Ball zu Beginn genau die 3 m/s des Wurfs. Dann wirken Ω²r nach aussen und 2Ωv quer dazu, in Schritten von einer Millisekunde nach Runge und Kutta, bis er 10 m von der Achse weg ist."
+          },
+          "head": {
+            "title": "Der leichtere Kopf",
+            "setting": "Radius 10 m, 9.5 Umdrehungen pro Minute, ein Mensch von 1.75 m.",
+            "reads": "Die Fliehkraft wächst im gleichen Verhältnis wie der Abstand von der Achse. Am Kopf fehlen 17.5 %.",
+            "why": "Prüft den Unterschied zwischen Kopf und Füssen. Auf der Erde spürt man keinen, im kleinen Ring ist er gross.",
+            "step": "Der Kopf ist 10 − 1.75 = 8.25 m von der Achse weg, die Füsse 10 m. Die Gewichte verhalten sich wie die Abstände, 8.25/10 = 0.825."
+          }
+        }
+      },
+      "symbols": {
+        "spinhabitat_a": "Beschleunigung am Boden, das künstliche Gewicht je Kilogramm",
+        "spinhabitat_Omega": "Winkelgeschwindigkeit des Rings",
+        "spinhabitat_R": "Radius des Rings, von der Achse bis zum Boden",
+        "spinhabitat_n": "Umdrehungen pro Minute",
+        "spinhabitat_aH": "Beschleunigung beim Kopf",
+        "spinhabitat_H": "Körpergrösse",
+        "spinhabitat_phi": "Winkel an der Achse zwischen Loslassen und Landen, von aussen gesehen",
+        "spinhabitat_h": "Höhe der Hand über dem Boden",
+        "spinhabitat_r": "Ort des Balls von der Achse aus, im Ring gemessen",
+        "spinhabitat_g": "Fallbeschleunigung der Erde, 9.80665",
+        "spinhabitat_R1": "Radius, der das Erdgewicht gibt",
+        "spinhabitat_u": "Rückstand nach zehn Fällen, in Umdrehungen"
+      }
+    }
+  }
+}

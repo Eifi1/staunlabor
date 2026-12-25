@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "harddisk": {
+      "at": {
+        "disc": "A merevlemezben egy sima korong forog, ebben másodpercenként 120-szor. Az adatok parányi mágnesekként körökön, a sávokon sorakoznak rajta.",
+        "head": "Egy kar fejet visz a korong fölé. Olvasás közben nem ér hozzá: a magával sodort levegő néhány nanométerrel fölötte tartja.",
+        "you": "Ossza el a 100 MB-ot egy darabba vagy sokba. A kar sorban elhozza őket, itt erősen lelassítva."
+      },
+      "view_scene": "A korong felülről a sávhoz forduló karral, a keresett darabbal, valamint a fordulás, a várakozás és az olvasás idejével",
+      "view_head": "A fej oldalról a korong mágnesei fölött, a magasság és a bitek hossza azonos léptékben",
+      "view_trick": "Mennyi ideig tart 100 MB egytől 20 000 darabig, az egész lemezen és a külső tizedén szétszórva",
+      "scene": {
+        "swing": "Fordulás",
+        "wait": "Várakozás",
+        "read": "Olvasás",
+        "together": "Erre a darabra",
+        "head": "Fej",
+        "disc": "Korong",
+        "bit": "1 bit: {{length}}",
+        "signal": "Jel: {{percent}} %"
+      },
+      "chart": {
+        "axis_time": "Idő 100 MB-ra",
+        "axis_pieces": "Darabok száma",
+        "whole": "az egész lemez",
+        "tenth": "a külső tized",
+        "even": "fele keresés, fele olvasás",
+        "caption": "Körülbelül tíz darabig alig változik valami. Utána egyre inkább a keresés szabja meg az időt, és ezertől fölfelé tízszer annyi darab csaknem tízszer annyi ideig tart. A tengelyeken minden jel az előző tízszerese."
+      },
+      "play": {
+        "title": "Száz megabájt elhozása",
+        "hint": "Állítsa a darabok számát 1-ről 20 000-re. Aztán szorítsa a darabokat a lemez 10 %-ára: mennyit segít ez?",
+        "next": "Következő darab",
+        "caption": "{{number}}. darab, mérete {{size}}. Egy fordulat itt egy másodperc, a valóságban 8,3 ms. Az olvasásból legfeljebb egy fordulat látszik; a nagyon rövid olvasás kissé meg van nyújtva.",
+        "head_caption": "A magasság és a bitek hossza azonos léptékű; a valódi fej sokkal nagyobb. A jelet egy olyan fejéhez mérjük, amely hozzáér a koronghoz.",
+        "pieces": "Darabok száma",
+        "pieces_hint": "A 100 MB ennyi darabra van vágva, véletlenszerűen szétszórva.",
+        "used": "A lemez használt része",
+        "used_hint": "Kívülről befelé számítva. Ha minden darab közel van egymáshoz, rövidek az utak.",
+        "height": "A fej repülési magassága",
+        "height_hint": "Nem a keresés idejét változtatja meg, hanem azt, milyen erősen érzi még a fej a mágneseket.",
+        "total": "Idő az összes darabra",
+        "together": "Egyetlen darabban",
+        "together_note": "mind a 100 MB egymás után",
+        "swing": "Fordulás",
+        "mean": "átlagosan",
+        "wait": "Várakozás",
+        "wait_note": "átlagosan fél fordulat",
+        "even": "Fele keresés, fele olvasás",
+        "even_unit": "darab",
+        "even_note": "ennyinél",
+        "signal": "Jel",
+        "signal_note": "az érintéshez képest",
+        "status": "Egy darab megtalálása átlagosan {{find}} ms, elolvasása {{read}} ms. A keresés a teljes idő {{share}} %-át viszi el.",
+        "size_kb": "{{value}} kB",
+        "size_mb": "{{value}} MB"
+      },
+      "model": {
+        "answer": "A merevlemez minden darabról tudja, melyik sávon és a kör melyik pontján van. A kar a sávra viszi a fejet. Aztán a fej megvárja, míg a korong elforgatja alatta a darabot.",
+        "find_intro": "A keresés tehát két lépésből áll.",
+        "find": "A fordulás idejéhez várakozás járul. A darab néha éppen ott van, néha éppen elment. A fej átlagosan fél fordulatot vár.",
+        "find_numbers": "A modellben a fordulás átlagosan 9,5 ms, a várakozás 4,2 ms, együtt mintegy 14 ms. Egy 100 kB-os darab elolvasása ezután már csak 0,8 ms.",
+        "total_intro": "Minden további darab még egy keresésbe kerül. Az olvasás ugyanannyi marad, bárhogyan oszlanak is el az adatok.",
+        "total": "A teljes idő a darabok száma szorozva a keresési idővel, plusz az összes adat elolvasása.",
+        "total_numbers": "100 MB egy darabban 0,79 s, ezer darabban 14,4 s, 20 000 darabban 274 s. Ezer darabnál az idő 95 %-a kereséssel telik.",
+        "height_intro": "És miért kell a fejnek ilyen alacsonyan repülnie? A szomszédos mágnesek gyakran ellentétes irányba mutatnak. Terük már kis távolságban is szinte kioltja egymást.",
+        "height": "Ennyi marad a jelből h magasságban. Minél rövidebbek a bitek, annál gyorsabban tűnik el.",
+        "height_numbers": "Ezen a lemezen egy bit a külső szélen mintegy 24 nm hosszú. E szabály szerint 3 nm magasan a jel 67 %-a marad meg, 10 nm-en 27 %, 50 nm-en már csak 0,13 %. Közben a korong belül 48 km/h-val, kívül 124 km/h-val száguld el a fej alatt.",
+        "domains": "Miből állnak a vas apró mágnesei:"
+      },
+      "computed": {
+        "drive": "Minden szám egy valódi, 1 TB-os merevlemezé, a Samsung HD103SJ-é. Henry Wong 2019-ben kívülről mérte ki: egyes olvasási parancsok idejét stopperolta. A leghosszabb fordulást 17,3 ms-nak mérte.",
+        "swing": "Rövid úton a kar csak gyorsít és fékez, az idő az út négyzetgyökével nő. Hosszú úton közben egyenletesen halad. Ez az alak Ruemmlertől és Wilkestől való (1994). A számok Wong méréséhez vannak igazítva; a 0,8 ms-ot és a 0,12-es határt az ábrájáról olvastuk le.",
+        "swing_numbers": "A leghosszabb út századrésze is 2,8 ms-ba kerül, a fele 11,8 ms-ba. Az átlagokat az oldal az összes lehetséges darabpárra számolja ki.",
+        "tracks": "A külső sávok hosszabbak, és több fér rájuk: a modellben legkívül 2937 darab 512 bájtos blokk, legbelül 1637, átlagosan 2287. Ez pontosan kiadja a lemez méretét; legbelül Wong 1546-ot mért. Minden teli sáv után a modell 0,8 ms-ot számol a következőig.",
+        "compare": "A Samsung 8,9 ms-os átlagos fordulást ad meg, a modell 9,5 ms-ot ad. Ha a hozzáférések a lemez felére szorítkoztak, Wong másodpercenként mintegy 20 %-kal többet mért; a modellben ez 22 %. A legkülső tizednél 55 %-ot mért, a modell 73 %-ot ígér, vagyis túl sokat.",
+        "left_out": "Nem számoljuk az átmeneti tárat, több kérés átrendezését és a felületek közti váltást. A légpárnát sem: a magasságot Ön állítja be. A Wikipédia az ilyen fejekhez akár 3 nm-es távolságot is említ. A jelre vonatkozó szabály régebbi, fekvő mágneses lemezekről való; a mai, álló mágnesekre közelítés."
+      },
+      "sweet": {
+        "trick": "Ami összetartozik, azt jobb egymás mellé tenni. 57, egyenként mintegy 1,8 MB-os darabnál a keresés a modellben ugyanannyi ideig tart, mint az olvasás. Ezer darabnál minden 18-szor annyi ideig tart, mint egyben.",
+        "near": "A rövid utak kevesebbet segítenek, mint gondolnánk. Ha minden darab a legkülső tizedben van, a keresés csak mintegy 14-ről 7,9 ms-ra csökken. A fél fordulat megmarad, és a rövid fordulásnak is el kell indulnia, fékeznie és be kell állnia.",
+        "flash": "Egy kar és korong nélküli tárnak egyikre sem kell várnia:"
+      },
+      "symbols": {
+        "find": "egy darab megtalálásának ideje, átlagosan",
+        "swing": "a fordulás ideje a beállással együtt",
+        "turn": "egy fordulat ideje, 8,3 ms",
+        "total": "az összes adat ideje",
+        "n": "a darabok száma",
+        "read": "az összes adat elolvasásának ideje",
+        "A": "a jel h magasságban",
+        "A0": "a jel érintéskor",
+        "h": "a fej magassága a mágneses réteg fölött",
+        "lambda": "két bit hossza",
+        "w": "a fej útja a leghosszabb út hányadaként"
+      }
+    },
+    "checks": {
+      "cases": {
+        "harddisk": {
+          "average": {
+            "title": "Az átlagos fordulás: 8,9 ms",
+            "setting": "Az egész lemez, véletlenszerűen szétszórt darabok.",
+            "reads": "A Samsung HD103SJ-hez adott adatlapja 8,9 ms-ot ír tipikus átlagnak.",
+            "why": "Olyan számmal ellenőrzi a fordulást, amely nem került be a modellbe. Az adatlap nem mondja meg, hogyan átlagoltak; 7 % a megengedett eltérés."
+          },
+          "half": {
+            "title": "Csak a lemez fele: 1,2-szer olyan gyors",
+            "setting": "Minden darab a külső félben, az egész lemezhez hasonlítva.",
+            "reads": "Henry Wong ugyanezen a lemezen mintegy 20 %-kal több hozzáférést mért másodpercenként.",
+            "why": "Azt ellenőrzi, hogy a rövidebb utak csak keveset hoznak. Wong azt írja: „mintegy”; 3 % a megengedett eltérés."
+          },
+          "middle": {
+            "title": "Középről befelé: 2,47 fordulat",
+            "setting": "A lemez középső blokkjától a legbelső sávig, ahol a darab éppen elment. A kar ezt az utat a számításban teszi meg, nem a rajzon.",
+            "reads": "Wong mintegy 2,47 fordulatot mért.",
+            "why": "A fordulást ellenőrzi az adatok sávok közti eloszlásával együtt. A mérésben az elektronika ideje is benne van; 2 % a megengedett eltérés. Kifelé rosszabb az egyezés: Wong 2,42 fordulatot mért, a modell 2,32-t ad."
+          },
+          "bit": {
+            "title": "Egy bit: 24 nm",
+            "setting": "A legkülső sáv, átmérője 91 mm, 2937 darab 512 bájtos blokk.",
+            "reads": "Wong táblázata bitenként 24 nm-t ad meg.",
+            "why": "A jelhez használt hosszt ellenőrzi. A táblázat egész nanométerre kerekít; 2 % a megengedett eltérés."
+          },
+          "spacing": {
+            "title": "10 nm magasan 27 % marad",
+            "setting": "Repülési magasság 10 nm.",
+            "reads": "Egy szabadalom a repülési magasság méréséről decibelben írja fel Wallace szabályát: hullámhossznyi távolságonként 54,6.",
+            "why": "Második úton ellenőrzi a képletet. Az 54,6 kerekített; 0,1 % a megengedett eltérés."
+          },
+          "pieces": {
+            "title": "Ezer darab: 14,4 s",
+            "setting": "100 MB ezer darabban, az egész lemezen szétszórva.",
+            "reads": "Wong mérései és a fordulás alakja Ruemmler és Wilkes szerint.",
+            "why": "Az átlagot ellenőrzi, amelyet az oldal sok kis lépésben ad össze.",
+            "step": "Hogy két darab milyen gyakran van w útra egymástól, az w polinomja. A fordulás idejével megszorozva minden tag kézzel integrálható. Ehhez jön a fél fordulat, az ezerszeres szorzó és az olvasás."
+          }
+        }
+      },
+      "symbols": {
+        "harddisk_swing_mean": "a fordulás átlagos ideje",
+        "harddisk_find": "egy darab megtalálásának ideje, átlagosan",
+        "harddisk_swing": "a fordulás ideje w úton",
+        "harddisk_way": "a fej útja a leghosszabb út hányadaként",
+        "harddisk_turn": "egy fordulat ideje, 8,3 ms",
+        "harddisk_bit": "egy bit hossza a legkülső sávon",
+        "harddisk_A": "a jel h magasságban",
+        "harddisk_A0": "a jel érintéskor",
+        "harddisk_L": "a veszteség decibelben",
+        "harddisk_h": "a fej magassága",
+        "harddisk_lambda": "két bit hossza",
+        "harddisk_total": "az összes adat ideje",
+        "harddisk_n": "a darabok száma",
+        "harddisk_read": "az összes adat elolvasásának ideje",
+        "harddisk_p": "a w út gyakorisága az összes darabpár között"
+      }
+    }
+  }
+}

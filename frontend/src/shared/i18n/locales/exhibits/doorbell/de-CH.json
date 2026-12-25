@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "doorbell": {
+      "at": {
+        "press": "Diese alte Türklingel braucht nur eine Batterie. Sie drücken einmal auf den Knopf und halten ihn, und es läutet, bis Sie loslassen.",
+        "contact": "Der Strom läuft durch einen Kontakt am federnden Arm und dann durch einen Elektromagneten. Der Magnet zieht den Arm zur Glocke. Schon unterwegs öffnet sich der Kontakt: Der Strom ist weg, der Arm schlägt noch an und federt zurück, der Kontakt schliesst, und alles beginnt von vorn.",
+        "you": "Schauen Sie ihr zwanzigmal verlangsamt zu, und nehmen Sie der Spule die Verspätung: Dann verstummt die Klingel."
+      },
+      "view_scene": "Klingel von vorn: links Batterie und Kontakt, in der Mitte der hängende Arm mit dem Klöppel, rechts oben der Elektromagnet, rechts unten die Glocke",
+      "view_loop": "Der Zug des Magneten je nach Ort des Klöppels, auf dem Weg zur Glocke und zurück",
+      "view_trace": "Der Ort des Klöppels in der ersten halben Sekunde: mit Verspätung schlägt er immer wieder an, ohne sie werden die Schwingungen kleiner",
+      "scene": {
+        "contact": "Kontakt",
+        "gong": "Glocke",
+        "magnet": "Magnet",
+        "time": "Zeit: {{n}} s",
+        "current": "Strom: {{n}} A",
+        "strokes": "Schläge: {{n}}"
+      },
+      "chart": {
+        "axis_place": "Klöppel: mm aus der Ruhelage",
+        "axis_time": "Millisekunden seit dem Drücken",
+        "towards": "zur Glocke",
+        "back": "zurück",
+        "with": "mit Verspätung",
+        "without": "ohne",
+        "loop_caption": "Wie stark der Magnet zieht, wenn die Klingel eingelaufen ist. Rechts der gestrichelten Linie ist der Kontakt offen. Auf dem Rückweg wächst der Strom erst, der Magnet hält den Arm nur schwach auf; auf dem Hinweg zieht er stärker. Die gefärbte Fläche ist die Arbeit, die dem Arm in jeder Runde bleibt. Ohne Induktivität ist die Linie hin und zurück dieselbe, die Fläche fehlt. Der Punkt ist die Klingel jetzt.",
+        "trace_caption": "Zweimal dieselbe Klingel vom Drücken an; oben die Linie der Glocke. Mit 40 mH schlägt sie immer wieder an. Ohne Induktivität erreicht der Klöppel die Glocke kein einziges Mal und kommt dort zur Ruhe, wo der Kontakt öffnet."
+      },
+      "play": {
+        "title": "Drücken und halten",
+        "hint": "Sehen Sie zuerst zu, wie sich Kontakt und Magnet abwechseln. Stellen Sie dann die Induktivität auf 0 und danach langsam wieder höher.",
+        "caption": "Zwanzigmal verlangsamt, die Wege vergrössert. Je kräftiger Drähte und Spule gefärbt sind, desto mehr Strom fliesst. Am Kontakt blitzt der Funke auf, wenn er sich öffnet. Jede neue Einstellung drückt den Knopf von Neuem, aus der Ruhe.",
+        "inductance": "Induktivität der Spule",
+        "inductance_hint": "Wie träge der Strom in der Spule ist: je grösser, desto später ist er da. Bei 0 sind Drähte und Spule gleichmässig gefärbt, weil sie sonst flackern würden.",
+        "battery": "Spannung der Batterie",
+        "battery_hint": "Doppelte Spannung gibt am Ende doppelten Strom und viermal so viel Zug.",
+        "spring": "Steifigkeit der Feder",
+        "spring_hint": "Die Kraft, die den Klöppel zurückzieht, pro Meter Weg.",
+        "gong": "Abstand der Glocke",
+        "gong_hint": "Vom Klöppel in Ruhe bis zur Glocke. Der Kontakt öffnet immer schon nach 1 mm.",
+        "strikes": "Schläge auf die Glocke",
+        "breaks": "Kontakt öffnet",
+        "own": "Eigener Takt des Arms",
+        "own_note": "ohne Magnet und Glocke",
+        "lag": "Verspätung des Stroms",
+        "lag_note": "bis 63 % des vollen Stroms",
+        "gain": "Dem Arm bleibt",
+        "gain_note": "Arbeit des Magneten pro Runde",
+        "spark": "Energie eines Funkens",
+        "sound_hint": "Die Schläge in Wirklichkeit so schnell, wie sie gerechnet sind, solange der Film läuft. Der Klang der Glocke ist erfunden.",
+        "status": {
+          "rings": "Eingelaufen läutet die Klingel mit {{rate}} Schlägen pro Sekunde.",
+          "hums": "Eingelaufen schwingt der Arm {{swings}} Mal pro Sekunde, kommt aber nur {{reach}} mm weit. Die Glocke steht bei {{gong}} mm: Es surrt, aber es läutet nicht.",
+          "stands": "Ohne Verspätung kommt der Arm zur Ruhe: Er bleibt am Kontakt stehen, der dann weder ganz offen noch ganz geschlossen ist. Es läutet nicht weiter.",
+          "held": "Der Magnet ist zu schwach, um den Arm aus der Ruhe in Gang zu bringen: Er kommt bei {{reach}} mm zur Ruhe, der Kontakt bleibt geschlossen, und nichts beginnt von vorn."
+        }
+      },
+      "model": {
+        "motion_intro": "Drei Kräfte wirken auf den Arm: Der Magnet zieht ihn zur Glocke, die Feder zieht ihn zurück, und eine kleine Reibung bremst ihn. Der Ort zählt von der Ruhelage aus zur Glocke hin.",
+        "motion": "Newtons Gesetz für den Arm. Der Zug des Magneten wächst mit dem Quadrat des Stroms: Er hängt vom Quadrat des Magnetfelds ab, und das Feld wächst mit dem Strom.",
+        "current_intro": "Ist der Kontakt offen, fliesst im Modell sofort kein Strom mehr. Schliesst er, ist der Strom nicht gleich da: Eine Spule wehrt sich gegen jede Änderung ihres Stroms. Das heisst Selbstinduktion.",
+        "current": "Nach dem Schliessen nähert sich der Strom seinem vollen Wert, erst schnell, dann immer langsamer. Wie lange das dauert, sagt die Zeitkonstante.",
+        "current_numbers": "Mit 40 mH und 8 Ω ist der Strom nach 5 ms bei 63 % seines vollen Werts von 0.75 A.",
+        "work_intro": "Damit die Klingel weiterläutet, muss der Magnet dem Arm in jeder Runde mehr Arbeit geben, als er ihm nimmt. Bewegt sich der Arm zur Glocke, gibt der Magnet; federt der Arm zurück, während der Kontakt geschlossen ist, bremst der Magnet und nimmt.",
+        "work": "Die Arbeit einer ganzen Runde: Zug mal Weg, über Hin- und Rückweg zusammengezählt. Es ist die Fläche, die die Kurve oben umschliesst.",
+        "work_numbers": "Bei der Klingel vom Anfang gibt der Magnet pro Runde 0.51 mJ und nimmt 0.21 mJ zurück. Es bleiben 0.30 mJ, gerade so viel, wie Reibung und Glocke verbrauchen.",
+        "spark_intro": "Im Magnetfeld der Spule steckt Energie. Reisst der Strom ab, muss sie irgendwohin.",
+        "spark": "Die gespeicherte Energie wächst mit dem Quadrat des Stroms. Im Modell geht sie ganz in den Funken am Kontakt.",
+        "spark_numbers": "Das sind hier 11.2 mJ bei jedem Öffnen, weit mehr, als der Arm bekommt. Solche Funken brennen den Kontakt mit der Zeit ab; oft liegt deshalb ein Kondensator neben dem Kontakt, der den Strom kurz übernimmt."
+      },
+      "symbols": {
+        "m": "Masse des Arms mit dem Klöppel",
+        "x": "Ort des Klöppels, von der Ruhelage zur Glocke hin",
+        "K": "Zug des Magneten pro Quadrat des Stroms",
+        "i": "Strom in der Spule",
+        "k": "Steifigkeit der Feder",
+        "b": "Reibung pro Geschwindigkeit",
+        "U": "Spannung der Batterie",
+        "R": "Widerstand der Spule",
+        "t": "Zeit seit dem Schliessen des Kontakts",
+        "tau": "Zeitkonstante, die Verspätung des Stroms",
+        "L": "Induktivität der Spule",
+        "W": "Arbeit des Magneten am Arm in einer Runde",
+        "E": "Energie im Magnetfeld der Spule"
+      },
+      "computed": {
+        "pieces": "Zwischen Öffnen, Schliessen und Anschlagen lässt sich die Bewegung des Arms als Formel hinschreiben; wann das nächste geschieht, wird durch Halbieren der Zeit eingegrenzt. Das ist hier wichtig: Eine Rechnung, die den Kontakt etwas zu spät öffnet, würde selbst eine Verspätung einführen. Die Werte neben den Reglern gelten nach vier Sekunden Einlaufen.",
+        "chosen": "Alle Masse dieser Klingel haben wir gewählt, keines stammt von einem Hersteller: der Arm 10 g schwer, die Spule 8 Ω, ihr Zug 0.4 N bei 1 A, der Kontakt bei 1 mm, die Reibung ein Zwanzigstel dessen, was jedes Schwingen verhindern würde. An der Glocke behält der Klöppel die Hälfte seiner Geschwindigkeit.",
+        "left_out": "Weggelassen: Der Zug wächst in Wirklichkeit, wenn der Arm näher kommt, und der bewegte Arm wirkt auf den Strom zurück. Der Funke lässt den Strom kurz weiterfliessen, und bei vielen Klingeln sitzt der Kontakt auf einer eigenen Blattfeder, die dem Arm nachhinkt. Beides verzögert zusätzlich; eine wirkliche Klingel hängt also nicht allein an ihrer Spule.",
+        "sound": "Der Ton spielt so viele Schläge pro Sekunde, wie gerechnet sind. Er bleibt stumm, bis Sie ihn einschalten; gespeichert oder gesendet wird nichts."
+      },
+      "sweet": {
+        "answer": "Sie läutet weiter, weil sie sich bei jedem Schlag selbst aus- und wieder einschaltet: Der Arm öffnet den Kontakt, der den Magneten speist, und schliesst ihn beim Zurückfedern. Das ist aber erst die halbe Antwort.",
+        "lag": "Hinge der Zug nur davon ab, wo der Arm gerade ist, dann nähme der Magnet auf dem Rückweg genau so viel, wie er auf dem Hinweg gibt. Für Reibung und Glocke bliebe nichts, und die Klingel schliefe ein. Der Strom braucht aber Zeit zum Wachsen. Darum bremst der Magnet den zurückfedernden Arm nur schwach und zieht danach umso stärker. Dieser kleine Überschuss hält sie in Gang.",
+        "rayleigh": "Darauf hat Lord Rayleigh hingewiesen, 1894 in der zweiten Auflage seiner «Theory of Sound», am Beispiel einer Stimmgabel, die ihren Strom selbst unterbricht: Eine Erklärung ohne die Verzögerung des Stroms gehe völlig an der Sache vorbei. Im Modell läutet die Klingel vom Anfang erst ab 10 mH. Mit 9 mH schwingt der Arm noch, erreicht die Glocke aber nicht mehr; ohne Induktivität steht er nach weniger als zwei Sekunden still.",
+        "rate": "Wie schnell sie läutet, hängt im Modell vor allem von der Batterie und vom Abstand der Glocke ab. Aus der Ruhe gedrückt, öffnet sich der Kontakt mit 2.3 V nicht immer wieder; ein Arm, der schon schwingt, macht noch bis etwa 2.1 V hinunter weiter. Mit 4 V sind es 16 Schläge pro Sekunde, mit 6 V 21 und mit 12 V 37. Eine sechsmal so steife Feder, 180 statt 30 N/m, bringt nur 25 statt 20. Der Arm allein schwänge mit 60 N/m 12 Mal pro Sekunde: Die Glocke wirft ihn früher zurück, und der Magnet holt ihn früher wieder.",
+        "ticking": "Auch ein Blinker und das Herz geben sich ihren Takt selbst:",
+        "vacuum": "Und so verstummt eine Klingel, obwohl der Klöppel weiterschlägt:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "doorbell": {
+          "undone": {
+            "title": "Ohne Verspätung bleibt nichts",
+            "setting": "6 V, 60 N/m, ohne Induktivität, Glocke bei 3 mm; der Arm federt mit 0.2 m/s durch den schliessenden Kontakt zurück und kommt wieder.",
+            "reads": "Rayleigh: Hinge die Kraft nur vom Ort ab, würde die Arbeit an jeder Stelle auf dem Rückweg wieder aufgehoben.",
+            "why": "Prüft, dass die Rechnung selbst keine Verspätung einführt: Was der Magnet dem Arm nimmt, geteilt durch das, was er ihm gibt, muss genau 1 sein."
+          },
+          "stands": {
+            "title": "Stillstand am Kontakt: 1 mm",
+            "setting": "6 V, 60 N/m, ohne Induktivität, Glocke bei 3 mm; nach vier Sekunden.",
+            "reads": "Die deutsche Wikipedia beschreibt für den Wagnerschen Hammer, wie sich ohne verzögerte Rückkopplung ein Gleichgewicht einstellt, bei dem der Druck zwischen den Kontakten nahezu null ist.",
+            "why": "Prüft, dass die Klingel ohne Verspätung verstummt, und wo: dort, wo der Kontakt gerade öffnet."
+          },
+          "lag": {
+            "title": "Nach 5 ms sind es 63 %",
+            "setting": "6 V, 60 N/m, 40 mH, Glocke bei 3 mm; 5 ms nach dem Drücken.",
+            "reads": "Nach Wikipedia ist die Zeitkonstante die Zeit, in der die Spannung am Widerstand auf 1 − 1/e ihres Endwerts steigt; der Strom geht mit ihr.",
+            "why": "Prüft die Verspätung des Stroms, an der im Modell das Läuten hängt."
+          },
+          "fourfold": {
+            "title": "Doppelte Spannung, vierfacher Zug",
+            "setting": "60 N/m, 40 mH, Glocke bei 3 mm; der Arm in Ruhe bei 2 V verglichen mit 1 V, beide zu schwach für den Kontakt.",
+            "reads": "Nach Wikipedia wächst die Kraft eines Elektromagneten mit dem Quadrat des Felds, und das Feld mit dem Strom.",
+            "why": "Prüft den Zug des Magneten: Die Feder gibt viermal so weit nach."
+          },
+          "spark": {
+            "title": "Der erste Funke: 10.3 mJ",
+            "setting": "6 V, 60 N/m, 40 mH, Glocke bei 3 mm; das erste Öffnen nach dem Drücken, nach 16 ms.",
+            "reads": "Wikipedia gibt die Energie im Magnetfeld einer Spule mit ½·L·I² an, und für den Strom die Kurve mit der Zeitkonstante.",
+            "why": "Prüft, wie viel Energie bei jedem Öffnen im Funken landet.",
+            "step": "Der Zeitpunkt des Öffnens kommt aus dem Lauf. Er ergibt den Strom, und dieser die gespeicherte Energie; dass sie ganz in den Funken geht, ist eine Annahme des Modells."
+          },
+          "balance": {
+            "title": "Der Überschuss deckt die Verluste: 0.297 mJ",
+            "setting": "6 V, 60 N/m, 40 mH, Glocke bei 3 mm; eine Runde nach vier Sekunden.",
+            "reads": "Rayleigh: Durch die Verzögerung wird auf dem einen Weg mehr Arbeit gewonnen als auf dem anderen verloren, und dieser Rest gleicht die Reibung aus.",
+            "why": "Prüft die ganze Bilanz der eingelaufenen Klingel: Magnet auf der einen Seite, Reibung und Glocke auf der andern.",
+            "step": "Die Verluste werden aus der Bewegung allein abgelesen: Reibung mal Geschwindigkeit im Quadrat, über eine Runde zusammengezählt, und drei Viertel der Bewegungsenergie beim Anschlag, weil der Klöppel die halbe Geschwindigkeit behält. Die Summe aus 5000 Schritten erklärt die kleine erlaubte Abweichung."
+          }
+        }
+      },
+      "symbols": {
+        "doorbell_m": "Masse des Arms mit dem Klöppel",
+        "doorbell_x": "Ort des Klöppels, von der Ruhelage zur Glocke hin",
+        "doorbell_i": "Strom in der Spule",
+        "doorbell_U": "Spannung der Batterie",
+        "doorbell_R": "Widerstand der Spule",
+        "doorbell_tau": "Zeitkonstante, die Verspätung des Stroms",
+        "doorbell_L": "Induktivität der Spule",
+        "doorbell_W": "Arbeit des Magneten am Arm in einer Runde",
+        "doorbell_E": "Energie im Magnetfeld der Spule",
+        "doorbell_b": "Reibung pro Geschwindigkeit",
+        "doorbell_t": "Zeit",
+        "doorbell_Wplus": "Arbeit des Magneten am Arm auf dem Weg zur Glocke",
+        "doorbell_Wminus": "Arbeit des Magneten am Arm auf dem Rückweg, negativ",
+        "doorbell_xK": "Ort, an dem der Kontakt öffnet",
+        "doorbell_B": "Magnetfeld",
+        "doorbell_T": "Zeit vom Drücken bis zum ersten Öffnen",
+        "doorbell_vG": "Geschwindigkeit beim Anschlag an die Glocke"
+      }
+    }
+  }
+}

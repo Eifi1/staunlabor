@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "superball": {
+      "view_table": "Una mesa vista de lado; una pelota vuela por debajo y rebota en el suelo y en el tablero",
+      "view_bars": "Barras de la rapidez a lo largo del suelo y de la rapidez del borde, en el lanzamiento y tras cada bote",
+      "view_touch": "La pelota en tres botes: rapidez del punto de contacto antes y después",
+      "bars": {
+        "hand": "Tiro",
+        "floor": "Suelo",
+        "table": "Mesa",
+        "along": "Rapidez a lo largo del suelo, m/s",
+        "edge": "Rapidez del borde por el giro, m/s",
+        "caption": "Barras hacia arriba: hacia la derecha, bajo la mesa, y efecto hacia delante. Hacia abajo: de vuelta y efecto hacia atrás. Se muestran el lanzamiento y tres botes como máximo."
+      },
+      "touch": {
+        "caption": "Una pelota con agarre 1, lanzada sin giro. Junto a la superficie, la rapidez del punto de contacto: a trazos antes, continua después. Dentro de la pelota, su propia rapidez después. Todos los números son múltiplos de su rapidez a lo largo del suelo en el lanzamiento."
+      },
+      "at": {
+        "table": "Usted lanza una superbola en oblicuo hacia abajo, de modo que pase bajo una mesa. Bota en el suelo, luego por debajo en el tablero y otra vez en el suelo.",
+        "guess": "Adivine primero: ¿sale por el otro lado o vuelve?"
+      },
+      "play": {
+        "title": "Lanzar bajo la mesa",
+        "hint": "Adivine por dónde sale la pelota y luego empiece. Después compárela con la pelota lisa.",
+        "now": "A lo largo del suelo:",
+        "hand": "Mano",
+        "caption": "Vista de lado. El círculo a trazos muestra dónde suelta la mano la pelota. La pelota está dibujada más grande de lo que es para que se vea el giro.",
+        "kind": "Pelota",
+        "grip": "Agarre",
+        "grip_hint": "Cuánto de la rapidez del punto de contacto invierte un bote. 1: toda. 0: la pelota sale rodando. −1: es totalmente lisa y nada cambia.",
+        "lift": "Bote",
+        "lift_hint": "Cuánto queda tras un bote de la rapidez perpendicular a la superficie.",
+        "spin": "Giro al lanzar",
+        "spin_hint": "Vueltas por segundo. Más es efecto hacia delante, menos es efecto hacia atrás.",
+        "angle": "Ángulo hacia abajo",
+        "speed": "Rapidez del lanzamiento",
+        "along_tile": "Rapidez a lo largo del suelo, respecto al lanzamiento",
+        "bounces_tile": "Botes",
+        "deepest_tile": "Lo más lejos bajo la mesa",
+        "end_spin_tile": "Giro al final",
+        "kept_tile": "Energía que queda",
+        "friction_tile": "Coeficiente de rozamiento necesario",
+        "kinds": {
+          "real": "Superbola",
+          "ideal": "Ideal",
+          "smooth": "Totalmente lisa"
+        },
+        "status": {
+          "guess": "La pelota está en la mano. ¿Por dónde saldrá?",
+          "running": "La pelota está en camino.",
+          "back": "Tras el bote número {{bounces}}, la pelota vuelve. Va a {{speed}} m/s a lo largo del suelo y pasa por el borde de la mesa a {{height}} cm de altura.",
+          "through": "Tras el bote número {{bounces}}, la pelota sale por el otro lado, a {{speed}} m/s a lo largo del suelo y a {{height}} cm de altura.",
+          "stays": "Tras {{bounces}} botes, la pelota sigue bajo la mesa. Aquí no se la sigue más."
+        }
+      },
+      "model": {
+        "intro": "Lo decisivo es el punto en que la pelota toca la superficie. En cuanto la pelota gira, ese punto se mueve de otra manera que ella.",
+        "touch": "En el suelo, la pelota toca con su parte de abajo. El efecto hacia delante la mueve hacia atrás, de ahí el menos. En el tablero toca con su parte de arriba, y el efecto hacia delante la mueve hacia delante, de ahí el más.",
+        "reversed": "El bote invierte la rapidez de ese punto. El agarre dice cuánto de ella vuelve.",
+        "grip": "Agarre 1 significaría totalmente rugosa y elástica. Con agarre 0, el punto de contacto queda quieto tras el bote y la pelota sale rodando. Con agarre −1 sigue deslizándose como antes.",
+        "kept": "El rozamiento actúa justo en el punto de contacto. Alrededor de ese punto no puede hacer girar nada, así que el momento angular respecto a él no cambia. Lo que la pelota pierde en rapidez lo gana en giro.",
+        "after": "Las dos cosas juntas dan la rapidez y el giro después de cada bote.",
+        "numbers": "Una pelota ideal sin giro conserva tras el primer bote el 43 % de su rapidez a lo largo del suelo. Tras la mesa vuela hacia atrás con el 63 %, tras el tercer bote con el 97 %. La superbola de esta página, con agarre 0,76, vuelve con el 67 %. En el modelo, una pelota sin giro da la vuelta bajo la mesa en cuanto su agarre supera más o menos 0,36.",
+        "real": "El físico Rod Cross midió el agarre de 0,76 en una superbola. En una pelota de tenis encontró valores de −0,51 a +0,24, según el ángulo y el rozamiento. Esta página usa el mismo agarre en todos los botes. Una pelota real puede deslizarse si llega muy rasante, y entonces da la vuelta peor.",
+        "bounce_link": "Cómo bota una pelota que solo sube y baja:"
+      },
+      "computed": {
+        "system": "Entre dos botes, la pelota vuela en una parábola y su giro no cambia. Por eso no hacen falta pasos de tiempo: cada bote tiene una fórmula cerrada.",
+        "flight": "La altura dice cuándo llega la pelota al tablero o al suelo. Allí se invierte también su rapidez hacia arriba o hacia abajo. Según el fabricante, cada bote de una superbola llega al 92 % de la altura del anterior. Eso da un bote de 0,96.",
+        "ideal": "Así sigue la pelota ideal sin giro: en el lanzamiento, tras el suelo, tras la mesa, tras el suelo. Menos significa de vuelta.",
+        "friction": "Para que el punto de contacto no resbale hace falta bastante rozamiento. Con los valores iniciales, el coeficiente de rozamiento debe ser al menos 0,52; con un lanzamiento a 30°, ya más o menos 1. El modelo no comprueba si su suelo lo tiene.",
+        "left_out": "Se suponen 70 cm libres bajo la mesa, 1,6 m de mesa, una pelota maciza de 5 cm de diámetro y una mano a 45 cm del suelo, justo en el borde de la mesa. Se dejan fuera el aire, las patas de la mesa, su canto, los lanzamientos hacia un lado y el breve tiempo en que la pelota está aplastada."
+      },
+      "sweet": {
+        "answer": "Una pelota rugosa y elástica vuelve porque cada bote invierte el movimiento del punto que toca. Bajo la mesa, eso basta para dar la vuelta a toda la pelota.",
+        "steps": "1. El suelo devuelve la parte de abajo. La pelota pierde rapidez y gana efecto hacia delante. 2. En la mesa toca con su parte de arriba. Por el giro, esta avanza más deprisa que la propia pelota. Al invertirse, arrastra toda la pelota hacia atrás. 3. En el suelo, el nuevo giro empuja la pelota otra vez hacia atrás.",
+        "rubber": "Para ello, la goma tiene que agarrar, deformarse a lo largo de la superficie y recuperar su forma. Una pelota totalmente lisa no gana giro. Sale por el otro lado."
+      },
+      "symbols": {
+        "s": "rapidez del punto de contacto a lo largo de la superficie",
+        "v": "rapidez de la pelota a lo largo del suelo, positiva hacia la derecha",
+        "R": "radio de la pelota",
+        "omega": "velocidad angular, positiva con efecto hacia delante",
+        "sides": "bote en el suelo, bote en el tablero",
+        "s_both": "rapidez del punto de contacto, antes y después",
+        "ex": "agarre, el coeficiente de restitución a lo largo de la superficie",
+        "v_both": "rapidez de la pelota a lo largo del suelo, antes y después",
+        "omega_both": "velocidad angular, antes y después",
+        "pm": "más en el suelo, menos en la mesa",
+        "share": "parte de m·R² que es el momento de inercia de una esfera maciza",
+        "xy": "posición del centro de la pelota, a lo largo del suelo y en altura",
+        "xy0": "posición en el último bote",
+        "t": "tiempo desde el último bote",
+        "w": "rapidez hacia arriba, al empezar el vuelo",
+        "w_both": "rapidez hacia arriba al llegar y tras el bote",
+        "g": "aceleración de la gravedad",
+        "ey": "bote, el coeficiente de restitución perpendicular a la superficie",
+        "v0": "rapidez a lo largo del suelo en el lanzamiento"
+      }
+    },
+    "checks": {
+      "cases": {
+        "superball": {
+          "grip": {
+            "title": "El agarre medido: 0,76",
+            "setting": "La superbola de esta página, lanzada sin giro.",
+            "reads": "El coeficiente de restitución a lo largo de la superficie: la rapidez del punto de contacto después entre la de antes, con el signo cambiado.",
+            "why": "Comprueba si el primer bote invierte el punto de contacto tanto como midió Cross."
+          },
+          "twice": {
+            "title": "Ideal significa el doble de giro",
+            "setting": "Una pelota ideal frente a una que rueda tras el bote.",
+            "reads": "Una pelota perfectamente elástica gira tras el bote el doble de rápido que una con agarre 0.",
+            "why": "Comprueba el giro tras el primer bote con agarre 1 frente al de agarre 0."
+          },
+          "billiard": {
+            "title": "Hacia atrás tras la mesa: −0,633",
+            "setting": "Una pelota ideal sin giro, tras el suelo y la mesa.",
+            "reads": "Así se intercambian movimiento y giro en un bote sin deslizamiento. W es la rapidez ponderada del borde; su signo cambia entre el suelo y la mesa.",
+            "why": "Comprueba la rapidez tras el segundo bote con una fórmula de las matemáticas. A mano: 9/49 − 40/49 = −31/49."
+          },
+          "energy": {
+            "title": "La pelota ideal no pierde energía",
+            "setting": "Una pelota ideal, desde el lanzamiento hasta el borde de la mesa.",
+            "reads": "Vuelo, giro y altura juntos: la suma no cambia.",
+            "why": "Comprueba que tres botes solo reparten la energía de otro modo. La pelota de Garwin conserva su energía cinética, así que debe salir 1."
+          },
+          "height": {
+            "title": "Cada bote, el 92 % de alto",
+            "setting": "La superbola de esta página en el primer bote.",
+            "reads": "La altura va con el cuadrado de la rapidez hacia arriba.",
+            "why": "Comprueba el bote frente a la palabra del fabricante. La página redondea √0,92 a 0,96, lo que da 0,9216."
+          },
+          "third": {
+            "title": "Tras tres botes: el 97 % de vuelta",
+            "setting": "Una pelota ideal sin giro, tras suelo, mesa y suelo.",
+            "reads": "En cada bote no cambian dos cosas: el momento angular respecto al punto de contacto y la energía. Más vale en el suelo, menos en la mesa.",
+            "why": "Comprueba la respuesta a la pregunta de la página por otro camino. A mano: −333/343 = −0,971.",
+            "step": "El resumen de Garwin solo dice que la pelota vuelve a la mano. Aquí se resuelven las dos condiciones, momento angular y energía, para cada bote. Siempre hay exactamente dos soluciones: el estado de antes y el de después."
+          }
+        }
+      },
+      "symbols": {
+        "superball_ex": "agarre, el coeficiente de restitución a lo largo de la superficie",
+        "superball_s": "rapidez del punto de contacto, antes y después",
+        "superball_v": "rapidez de la pelota a lo largo del suelo",
+        "superball_R": "radio de la pelota",
+        "superball_omega": "velocidad angular de la pelota",
+        "superball_omega1": "velocidad angular tras el bote",
+        "superball_u": "rapidez a lo largo de la superficie, antes y después",
+        "superball_W": "rapidez del borde por γ, antes y después",
+        "superball_cs": "números de la transformación, 3/7 y 0,904 para una esfera maciza",
+        "superball_gamma": "raíz cuadrada de la parte 2/5 de la esfera maciza",
+        "superball_E": "energía de la pelota, antes y después",
+        "superball_m": "masa de la pelota",
+        "superball_w": "rapidez hacia arriba o hacia abajo",
+        "superball_g": "aceleración de la gravedad",
+        "superball_y": "altura del centro de la pelota",
+        "superball_h": "altura del bote, antes y después",
+        "superball_ey": "bote, el coeficiente de restitución perpendicular a la superficie"
+      }
+    }
+  }
+}

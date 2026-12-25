@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "glancecount": {
+      "view_card": "Kártya pontokkal, mellette az Ön válaszai a mutatott szám szerint",
+      "view_answers": "Milyen gyakran mondja a modell az egyes számokat, ha ennyi pont látszik",
+      "view_shares": "Milyen gyakran találják el pontosan az egyes számokat: a modellben és mérve",
+      "view_cost": "Mennyi információba kerül az egyes számok pontos megnevezése 1-től 15-ig, és mennyit ad egy pillantás",
+      "percent": "{{pct}}%",
+      "chart": {
+        "answers": "A modell válaszai, %-ban",
+        "named": "a kimondott szám",
+        "exact": "Pontos válasz, %-ban",
+        "dots": "pontok a kártyán",
+        "model": "Modell az Ön beállításaival",
+        "people": "Mérve, 120 ember",
+        "bits": "Szükséges információ, bitben",
+        "budget": "Egy pillantás {{bits}} bitet ad"
+      },
+      "at": {
+        "card": "Egy kártyán 0,2 másodpercre pontok jelennek meg, aztán egy minta eltakarja őket. Mondja meg, hány volt. Számolni alig van idő. 1 és 15 között vannak, minden szám egyforma gyakran.",
+        "private": "A válaszai ezen az oldalon maradnak: semmit sem tárolunk, semmit sem küldünk el. Ez kísérlet, nem az Ön vizsgája.",
+        "flash": "A kártya csak akkor villan fel, ha Ön elindítja, legfeljebb másodpercenként egyszer, és bármikor leállíthatja. A lenti modell nem villog."
+      },
+      "run": {
+        "title": "Hány pont volt?",
+        "hint": "Nézzen a keresztre. Minden kártya után érintse meg a számot. Utána a pontok még egyszer látszanak.",
+        "start": "Rajt",
+        "stop": "Állj",
+        "wipe": "Válaszok törlése",
+        "count": "Kártyák egy körben",
+        "pad": "Válaszok 1-től 20-ig",
+        "progress": "{{n}}. kártya, összesen {{all}}",
+        "said": "Mondott",
+        "shown": "Mutatott",
+        "caption": "Minden kör egy válasz. A szaggatott vonalon pontos volt. Összehasonlításul egy vizsgálat nyilvános adatait számoltuk össze: 120 ember, aki 0,16–0,64 másodpercig látta a pontokat, 1–4 pontnál az esetek 93%-ában, 5–15-nél 30%-ában válaszolt pontosan.",
+        "status": {
+          "idle": "Kész. Minden kártyán 1–15 pont van.",
+          "lead": "Nézzen a keresztre.",
+          "dropped": "A képernyő túl sokáig mutatta a pontokat. Ez a kártya nem számít, jön egy új.",
+          "look": "Hány?",
+          "answer": "Hány volt? Ne habozzon, becsüljön.",
+          "right": "Pontosan: {{shown}}.",
+          "wrong": "{{shown}} volt, Ön ennyit mondott: {{said}}.",
+          "few": "Ez még kevés kártya ahhoz, hogy bármit mondjunk. Csináljon végig egy kört.",
+          "found": "1–4 pont: {{few_all}} közül {{few_right}} pontos. 5–15 pont: {{many_all}} közül {{many_right}} pontos, az átlagos eltérés {{off}}%. A további körök hozzáadódnak."
+        }
+      },
+      "play": {
+        "title": "Pillantás szűkös kerettel",
+        "hint": "A modell pillantásonként csak kevés információt kap. Állítsa be, mit lásson.",
+        "shown": "Pontok a kártyán",
+        "time": "Idő",
+        "time_hint": "A pillantás határáig minden ezredmásodperc hozzátesz valamit, utána már semmit.",
+        "most_bits": "Egy pillantás határa",
+        "most_bits_hint": "Egy bit egy igen-nem kérdésre adott válasz. Kísérletekből becsülve: átlagosan 4,2, személyenként 2,8 és 5,7 között.",
+        "exact_tile": "Pontos válasz",
+        "mean_tile": "Átlagos válasz",
+        "spread_tile": "Szórás a szám arányában",
+        "glance_tile": "10-ből 9-szer pontos, eddig",
+        "caption_answers": "Milyen gyakran mondja a modell az egyes számokat. Erős színnel a helyes.",
+        "caption_shares": "A nagy pont az Ön beállítása. A körök mért értékek, 0,16 másodperctől fölfelé.",
+        "status": {
+          "sure": "A pillantás {{bits}} bitet ad, a pontos számhoz {{need}} kell. A modell mindig eltalálja.",
+          "mostly": "A pillantás {{bits}} bitet ad, a pontos számhoz {{need}} kellene. A modell többnyire eltalálja, az esetek {{exact}}%-ában.",
+          "estimate": "A pillantás {{bits}} bitet ad, a pontos számhoz {{need}} kellene. A modell becsül, és az esetek {{exact}}%-ában találja el."
+        }
+      },
+      "model": {
+        "intro": "Samuel Cheyette és Steven Piantadosi 2020-ban olyan modellt mutatott be, amelyben a négyes egyáltalán nem szerepel. Három feltevésből adódik.",
+        "prior": "Először: kis számokkal sokkal gyakrabban találkozunk, mint nagyokkal; a héttel körülbelül 49-szer ritkábban, mint az eggyel.",
+        "budget": "Másodszor: egy pillantás csak korlátozott információt ad. Ez az idővel nő, amíg el nem ér egy határt.",
+        "bound": "A válasz csak ennyire távolodhat el attól, amit odanézés nélkül tippelnénk. Ezt bitben mérjük.",
+        "best": "Harmadszor: az összes megengedett válasz közül a modell azokat veszi, amelyek átlagosan a legkevesebbet tévednek. Minél több a bit, annál nagyobb a β, és annál kisebb a szórás.",
+        "numbers": "4,2 bittel a modell az egyet, a kettőt és a hármat mindig pontosan mondja, a négyet az esetek 92%-ában, az ötöt 74%-ában, a hetet 40%-ában.",
+        "time": "40 ms után még csak 1,9 bit van, és csak az egy biztos. 87 ms után megvan a határ. Az emberek fokozatosabban reagálnak az időre, írják maguk a szerzők.",
+        "open": "A kérdés nem dőlt el. Susannah Revkin és munkatársai 2008-ban arra jutottak, hogy a kis számokra külön rendszer van: ha csak az arány számítana, a 10, 20 és 30 olyan könnyen menne, mint az 1, 2 és 3. Nem így volt. Az itteni modell egyetlen rendszerrel is boldogul, mert benne a ritka dolog többe kerül."
+      },
+      "computed": {
+        "solved": "Az oldal az 1 és 100 közötti számokkal számol. A β értékét úgy találja meg, hogy egy tartományt 60-szor megfelez, amíg az információ pontosan el nem fogy.",
+        "fitted": "A 4,2 bitet és a másodpercenkénti 48,6 bitet a szerzők 100 ember válaszaihoz illesztették. A kép köreit a nyilvános adataikból számoltuk össze: 120 ember, aki minden kártyára válaszolt. A vizsgálat kihagyta a tíz legnagyobb hibájú embert, ez a számlálás nem. A modell átlagosan 4,4 százalékponttal tér el. Ez nem független bizonyíték, hiszen ugyanaz a kísérlet.",
+        "scatter": "Négy fölött a modell válaszainak szórása kicsit gyorsabban nő, mint maga a szám: 5 pontnál a szám 10%-a, 10-nél 18%-a, 15-nél 23%-a.",
+        "left_out": "Hiányzik a figyelmetlenség, a gyakorlás és az emberek közötti különbség. Hiányoznak az ismert minták is: a dobókocka hatosát számolás nélkül felismerjük. És az oldal minden kártya után megmondja a számot, a vizsgálat nem tette."
+      },
+      "sweet": {
+        "answer": "Körülbelül négyet. Addig számolás nélkül is szinte mindig jól mondjuk a számot. Fölötte becslünk, és minél több van, annál durvábban.",
+        "why": "Ebben a modellben minden szám információba kerül, és a ritkák többe. Az egyhez 0,7 bit kell, a háromhoz 3,9, a négyhez 4,7, a héthez 6,3. Egy pillantás 4,2-t ad. Ez háromra elég, négyre majdnem.",
+        "caption": "Teli oszlopok: amit a pillantás fedez. Halvány részek: ami a pontos számhoz hiányzik.",
+        "cost": "Ennyi információ kell a pontos n számhoz. Minden kétszerezés két bittel többe kerül.",
+        "people": "A keret nem mindenkinél ugyanakkora. 2,8 és 5,7 bit közötti értékeket becsültek: ez a modellben kettőre elég, illetve ötre és majdnem hatra.",
+        "weber": "A súlyoknál is a nagysággal nő a bizonytalanság:",
+        "guess": "És ha több száz van:"
+      },
+      "symbols": {
+        "P": "milyen gyakran találkozunk a k számmal, arányként",
+        "Z": "az összes 1/k² összege k = 1-től 100-ig, 1,635",
+        "k": "a kimondott szám",
+        "I": "egy pillantás információja",
+        "B": "egy pillantás határa, 4,2 bit",
+        "R": "ütem, 48,6 bit másodpercenként",
+        "t": "ennyi ideig látszanak a pontok",
+        "Q": "milyen gyakran mondják n pontnál a k számot, arányként",
+        "n": "pontok a kártyán",
+        "beta": "milyen erősen húzódnak a válaszok n felé",
+        "K": "a pontos n számhoz szükséges információ"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glancecount": {
+          "group": {
+            "title": "Átlagosan négyig ér a pillantás",
+            "setting": "4 pont, 4,2 bit.",
+            "reads": "A négy a legnagyobb szám, amelyet tízből legalább kilencszer pontosan mondanak.",
+            "why": "Azt ellenőrzi, hogy a becsült információból következik-e a vizsgálat által megadott határ. A tízből kilences küszöb a mi olvasatunk."
+          },
+          "least": {
+            "title": "A legkisebb kerettel kettőig ér",
+            "setting": "2 pont, 2,8 bit.",
+            "reads": "Itt a kettő a legnagyobb szám, amelyet tízből legalább kilencszer pontosan mondanak.",
+            "why": "Ugyanezt a határt ellenőrzi annál az embernél, akinél a legkevesebb információt becsülték."
+          },
+          "four": {
+            "title": "Négy pont: szinte hiba nélkül",
+            "setting": "4 pont, 4,2 bit.",
+            "reads": "A pontos válaszok aránya négy pontnál.",
+            "why": "Egy másik laborral vet össze, ahol négyig gyakorlatilag nem volt hiba. A modell csak az esetek 92%-ában pontos: 8%-kal kevesebb, 10 a megengedett."
+          },
+          "seven": {
+            "title": "A hét 49-szer ritkább",
+            "setting": "7 pont.",
+            "reads": "Mennyivel gyakrabban találkozunk az eggyel, mint a héttel.",
+            "why": "A gyakoriságról tett feltevést ellenőrzi, visszaszámolva abból, hány bitbe kerül az egy és a hét."
+          },
+          "spread": {
+            "title": "Szórás négy fölött: 17%",
+            "setting": "4,2 bit, 5–15 pont átlaga. Itt 10 van beállítva.",
+            "reads": "A válaszok szórása a szám arányában, átlagolva.",
+            "why": "Azt ellenőrzi, milyen durván becsül a modell. 0,175 jön ki, 3%-kal több, mint a vizsgálatban; 5% a megengedett, mert az nem mondja meg, mely számokra átlagol."
+          },
+          "by_hand": {
+            "title": "Utánaszámolva: öt pont",
+            "setting": "5 pont, 4,2 bit.",
+            "reads": "A pontos válaszok aránya öt pontnál.",
+            "why": "Azt ellenőrzi, jól oldja-e meg az oldal a vizsgálat egyenleteit.",
+            "step": "Az 1/k² gyakoriságokból 1-től 100-ig arányok lesznek, majd e a −β(5 − k)² hatványon súlyozza őket. A β-t felezés helyett húrmódszerrel keressük, amíg az összeg 4,2 bit nem lesz. Ekkor a válaszok 0,737 része esik az ötre."
+          }
+        }
+      },
+      "symbols": {
+        "glancecount_G": "a legnagyobb szám, amelyet tízből legalább kilencszer pontosan mondanak",
+        "glancecount_I": "egy pillantás információja, bitben",
+        "glancecount_Q": "milyen gyakran mondják n pontnál a k számot, arányként",
+        "glancecount_P": "milyen gyakran találkozunk a k számmal, arányként",
+        "glancecount_n": "pontok a kártyán",
+        "glancecount_k": "a kimondott szám",
+        "glancecount_beta": "milyen erősen húzódnak a válaszok a mutatott szám felé",
+        "glancecount_s": "a válaszok szórása n pontnál"
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "moonresonance": {
+      "view_sky": "Júpiter visto desde arriba con las lunas Ío, Europa y Ganímedes, dos líneas hacia sus puntos de encuentro y el ángulo entre ellas",
+      "view_angle": "Curva: el ángulo entre los dos puntos de encuentro durante doce años",
+      "view_places": "Dos líneas: en qué dirección se encuentran Ío y Europa y en cuál Europa y Ganímedes, durante 500 días",
+      "moons": {
+        "io": "Ío",
+        "europa": "Europa",
+        "ganymede": "Ganímedes"
+      },
+      "scene": {
+        "day": "Día {{value}}",
+        "angle": "Ángulo {{value}}°",
+        "inner": "Ío con Europa",
+        "outer": "Europa con Ganímedes"
+      },
+      "at": {
+        "moons": "Tres grandes lunas giran al compás alrededor de Júpiter. Mientras Ganímedes da una vuelta, Europa da casi exactamente dos e Ío cuatro. Cuando una luna adelanta a la siguiente, las dos quedan un momento en línea con Júpiter. Ese es su punto de encuentro.",
+        "task": "Dos líneas muestran dónde Ío se encuentra con Europa y dónde Europa se encuentra con Ganímedes. Los dos lugares están enfrentados. Saque a Ío del compás y observe durante doce años qué ocurre."
+      },
+      "play": {
+        "title": "Saque a Ío del compás",
+        "hint": "Adelante a Ío o alargue su vuelta. ¿Vuelven las lunas al compás? Apague después la atracción entre ellas.",
+        "pace": "Cámara rápida",
+        "pace_laps": "Vueltas",
+        "pace_years": "Años",
+        "caption_laps": "Aquí un día dura un segundo. Júpiter y las órbitas están a escala; las lunas, dibujadas demasiado grandes. El arco muestra el ángulo entre los puntos de encuentro.",
+        "caption_years": "Aquí tres meses duran un segundo. A esa velocidad las lunas serían un remolino. Por eso aparecen como están en uno de cada dos encuentros de Ío y Europa.",
+        "ahead": "Ío sale adelantada",
+        "ahead_hint": "Cero es el lugar en el que las tres van al compás. Menos significa que Ío va retrasada.",
+        "longer": "La vuelta de Ío es más larga en",
+        "longer_hint": "Es la duración de la vuelta al principio. Una décima de porcentaje son dos minutos y medio. Menos significa más corta.",
+        "pull": "Las lunas se atraen entre sí",
+        "pull_hint": "Apagado, solo atrae Júpiter.",
+        "io_tile": "Una vuelta de Ío",
+        "europa_tile": "Una vuelta de Europa",
+        "ganymede_tile": "Una vuelta de Ganímedes",
+        "swing_tile": "Una ida y vuelta",
+        "days": "días",
+        "years": "años",
+        "status": {
+          "kept": "Al compás: durante doce años el ángulo se queda en 180°, con una precisión de {{off}}°.",
+          "swings": "Las tres se mantienen juntas durante doce años. El ángulo oscila entre {{low}}° y {{high}}°, una ida y vuelta en {{years}} años.",
+          "swings_long": "Las tres se mantienen juntas durante doce años. El ángulo oscila entre {{low}}° y {{high}}°. Ese tiempo no basta para una ida y vuelta.",
+          "lost": "Fuera de compás: a los {{day}} días los dos puntos de encuentro coinciden. El ángulo ya no oscila, pasa de largo.",
+          "alone": "Cada luna va por su cuenta. En doce años el ángulo se desplaza {{turn}}°, y nada lo devuelve."
+        }
+      },
+      "angle": {
+        "axis": "Ángulo",
+        "years": "Años",
+        "caption": "El ángulo entre los dos puntos de encuentro. La línea vertical es el día actual. Si la curva sale por arriba, vuelve a entrar por abajo."
+      },
+      "places": {
+        "axis": "Dirección",
+        "days": "Días",
+        "caption": "En qué dirección están los puntos de encuentro. Las dos líneas bajan con la misma pendiente y siguen a 180° una de otra. Con 1 : 2 : 4 exacto serían horizontales."
+      },
+      "model": {
+        "intro": "El compás depende de un solo ángulo. Para formarlo hace falta la longitud media λ de cada luna. Dice cuánto habría avanzado la luna si girara de forma del todo uniforme.",
+        "places": "En esta dirección se encuentran Ío y Europa, y en esta otra Europa y Ganímedes. En el encuentro, las longitudes de las dos lunas son iguales, y a la derecha queda justo esa longitud. Entretanto el valor apenas cambia, porque la luna interior va casi el doble de rápido.",
+        "angle": "El ángulo del primer lugar al segundo. Se llama ángulo de Laplace.",
+        "paces": "Si el ángulo no se mueve, los dos lugares se desplazan igual de rápido. Con 1 : 2 : 4 exacto aquí saldría cero. Lo medido son 0,74° al día, hacia atrás.",
+        "pendulum": "Si se perturba el compás, el ángulo se comporta más o menos como un péndulo que reposa en 180°. En el modelo, una oscilación pequeña dura 5,6 años; una grande, más. El péndulo es solo una imagen; la página calcula con las fuerzas.",
+        "real": "Las tres lunas reales también oscilan, una ida y vuelta en unos 2000 días. Pero solo unas centésimas de grado.",
+        "origin": "Pierre-Simon Laplace fue el primero en entender por qué el compás se mantiene. Cómo llegaron a él las lunas está por aclarar. Quizá las mareas ensancharon sus órbitas hasta que encajaron. Quizá ocurrió ya cuando se formaron las lunas.",
+        "io_link": "El compás mantiene la órbita de Ío ligeramente elíptica, y eso calienta la luna:",
+        "kirkwood_link": "Un compás parecido también puede vaciar órbitas:"
+      },
+      "computed": {
+        "steps": "La página calcula las tres lunas con doce años de antelación, en pasos de una décima de día. En cada paso, cada luna avanza un poco por su elipse alrededor de Júpiter. Además recibe un empujón de todo lo que esa elipse no tiene en cuenta.",
+        "force": "La aceleración de una luna. Primero atrae Júpiter, como si fuera una esfera. La segunda línea es su achatamiento. La tercera es la atracción de las otras dos lunas; su última fracción está ahí porque estas también tiran de Júpiter.",
+        "start": "Las órbitas del principio se buscaron de modo que las vueltas duren lo medido y el ángulo repose. Que el compás se mantenga, lo rápido que oscila el ángulo y cuánta perturbación soporta sale del cálculo.",
+        "limits": "En los doce años del cálculo las tres se mantienen juntas si Ío sale 120° adelantada; con 125°, no. Pero tan cerca del límite el compás aún puede perderse más tarde: con 120°, en el modelo ocurre a los 23 años. Durante doce años el compás soporta una vuelta un 0,2 % más larga, pero no una un 0,2 % más corta.",
+        "left_out": "Se omiten la luna Calisto, el Sol, la inclinación de las órbitas y las mareas. Las mareas amortiguan la oscilación a la larga. Aquí el ángulo sigue oscilando sin amortiguarse."
+      },
+      "sweet": {
+        "answer": "Las lunas se atraen, y con más fuerza al adelantarse. Al compás, los dos puntos de encuentro quedan siempre uno frente al otro. Por eso los pequeños tirones no se anulan, sino que se suman. Si Ío va adelantada, sus vueltas se alargan un poco hasta que se retrasa. Si va retrasada, se acortan. Así el ángulo oscila en torno a 180° en vez de escaparse.",
+        "almost": "La proporción 1 : 2 : 4 solo es aproximada. Europa tarda 2,007 veces lo que Ío, y Ganímedes 2,015 veces lo que Europa. Por eso los puntos de encuentro se desplazan despacio hacia atrás, una vuelta en 487 días. Pero los dos lo hacen igual de rápido. Lo fijo es el ángulo entre ellos, no la proporción.",
+        "triple": "Por eso las tres nunca están en fila en el mismo lado. Cuando Ío y Europa se encuentran, Ganímedes está a un cuarto de vuelta."
+      },
+      "symbols": {
+        "lam_i": "longitud media de Ío",
+        "lam_e": "longitud media de Europa",
+        "lam_g": "longitud media de Ganímedes",
+        "l_ie": "dirección en la que se encuentran Ío y Europa",
+        "l_eg": "dirección en la que se encuentran Europa y Ganímedes",
+        "phi": "ángulo entre los dos puntos de encuentro",
+        "n_i": "ritmo medio de Ío, ángulo por día",
+        "n_e": "ritmo medio de Europa",
+        "n_g": "ritmo medio de Ganímedes",
+        "omega": "lo rápido que oscila el péndulo",
+        "T": "duración de una oscilación pequeña",
+        "r": "lugar de la luna i, desde Júpiter",
+        "rj": "lugar de otra luna j, desde Júpiter",
+        "rij": "distancia entre las dos lunas",
+        "gmi": "constante de gravitación por la masa de Júpiter y la luna i",
+        "gm": "constante de gravitación por la masa de Júpiter",
+        "gmj": "constante de gravitación por la masa de la luna j",
+        "J2": "achatamiento de Júpiter, 0,0148",
+        "R": "radio de Júpiter en el ecuador, 71 492 km"
+      }
+    },
+    "checks": {
+      "cases": {
+        "moonresonance": {
+          "io": {
+            "title": "La vuelta de Ío: 1,769138 días",
+            "setting": "Todo al compás, las lunas se atraen.",
+            "reads": "La duración media de una vuelta es un giro completo dividido por el ritmo medio.",
+            "why": "Comprueba que el inicio del cálculo acierta la vuelta medida. Se buscó para eso; el caso no dice nada del compás."
+          },
+          "europa": {
+            "title": "La vuelta de Europa: 3,551181 días",
+            "setting": "Como arriba.",
+            "reads": "Lo mismo para Europa.",
+            "why": "Comprueba la segunda luna. Junto con Ío muestra que las vueltas no están exactamente en proporción 1 : 2."
+          },
+          "places": {
+            "title": "El punto de encuentro se desplaza 0,74° al día",
+            "setting": "Todo al compás.",
+            "reads": "Así de rápido retrocede el lugar en el que Europa se encuentra con Ganímedes.",
+            "why": "Comprueba el pequeño resto que queda de la proporción exacta. Es la diferencia de dos números grandes, así que aquí se nota un error de un segundo por vuelta."
+          },
+          "swing": {
+            "title": "Una ida y vuelta: unos 2000 días",
+            "setting": "Ío sale 20° adelantada.",
+            "reads": "La duración de una oscilación del ángulo de Laplace.",
+            "why": "Comprueba con qué fuerza las lunas se devuelven a su sitio. Nada se ajustó a este valor. Se admite un 5 %, porque la fuente solo dice «unos 2000 días»."
+          },
+          "quarter": {
+            "title": "Ganímedes, a un cuarto de vuelta",
+            "setting": "Todo al compás, en el día 500.",
+            "reads": "A esta distancia está Ganímedes de Ío y Europa cuando estas se encuentran.",
+            "why": "Comprueba que las tres nunca están en fila en el mismo lado. El ángulo tiembla un poco en cada encuentro; por eso se admite un 0,2 %.",
+            "step": "En el encuentro, la λ de Ío y la λ de Europa son iguales. Entonces, del ángulo de Laplace queda dos veces la distancia de Ganímedes. Dos veces la distancia son 180°; la distancia, 90°."
+          },
+          "alone": {
+            "title": "Ío sola: 1,7733 días",
+            "setting": "Sin la atracción entre las lunas, la vuelta de Ío un 0,1 % más larga.",
+            "reads": "La tercera ley de Kepler para la órbita de Ío.",
+            "why": "Comprueba el cálculo de la órbita sin las otras lunas. La ley vale para un Júpiter perfectamente redondo. Su achatamiento acorta la vuelta un 0,13 %; por eso se admite un 0,2 %.",
+            "step": "El semieje mayor al principio es de 422 053,5 km. Una vuelta un 0,1 % más larga significa que T² y con ello a³ son mayores por el factor 1,001²."
+          }
+        }
+      },
+      "symbols": {
+        "moonresonance_T": "duración de una vuelta",
+        "moonresonance_n": "ritmo medio, ángulo por día",
+        "moonresonance_dist": "distancia de Ganímedes a Ío y Europa en su encuentro",
+        "moonresonance_Ts": "duración de una oscilación",
+        "moonresonance_a": "semieje mayor de la órbita de Ío",
+        "moonresonance_GM": "constante de gravitación por la masa de Júpiter e Ío",
+        "moonresonance_lam_i": "longitud media de Ío",
+        "moonresonance_lam_e": "longitud media de Europa",
+        "moonresonance_lam_g": "longitud media de Ganímedes",
+        "moonresonance_phi": "ángulo entre los dos puntos de encuentro",
+        "moonresonance_n_e": "ritmo medio de Europa",
+        "moonresonance_n_g": "ritmo medio de Ganímedes"
+      }
+    }
+  }
+}

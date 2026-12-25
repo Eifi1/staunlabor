@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "pitchfinder": {
+      "notes": "Do Do♯ Ré Ré♯ Mi Fa Fa♯ Sol Sol♯ La La♯ Si",
+      "view": "Le son, sa copie décalée et l’affichage de l’accordeur",
+      "view_match": "À quel point la copie coïncide pour chaque décalage",
+      "view_trick": "Réponses justes et fausses selon ce qui est jugé suffisant",
+      "at": {
+        "numbers": "Une corde de guitare sonne et l’accordeur affiche la note. Il n’a pas l’oreille musicale. Il n’a qu’une longue suite de nombres, ici 22 050 par seconde : l’écart du son à cet instant, puis à l’instant d’après.",
+        "shift": "Vous en voyez ici 25 millisecondes, et une copie par-dessus. Décalez la copie jusqu’à ce qu’elle coïncide avec le son. Vous avez alors trouvé la durée d’une vibration, ou de deux."
+      },
+      "play": {
+        "title": "Décaler jusqu’à ce que ça coïncide",
+        "hint": "Déplacez la copie avec le premier curseur et comparez avec ce que trouve l’accordeur.",
+        "snap": "Faire coïncider",
+        "fresh": "Nouveau bruit",
+        "string": "Corde",
+        "sound": "Son",
+        "sound_pure": "Son pur",
+        "sound_full": "Beaucoup de partiels",
+        "sound_octave": "Octave forte",
+        "sound_missing": "Sans fondamentale",
+        "sound_hint": "La corde en son continu, sans le bruit.",
+        "shift": "Décalage",
+        "cents": "Désaccord de la corde",
+        "cents_hint": "100 cents font un demi-ton.",
+        "hiss": "Bruit",
+        "hiss_hint": "Sa force moyenne, comparée à celle du son.",
+        "enough": "Suffisant à partir de",
+        "enough_hint": "L’accordeur prend le premier sommet qui atteint cette part du plus haut.",
+        "hand_match": "Votre copie coïncide à",
+        "hand_hz": "Son pour votre décalage",
+        "found_hz": "L’accordeur entend",
+        "whole": "Avec des échantillons entiers",
+        "caption": "En gris le son, en couleur sa copie, déplacée vers la gauche de votre décalage. Au-dessus, l’accordeur montre ce qu’il trouve lui-même : la note, la fréquence et l’écart à la note en cents. Le chiffre compte l’octave à la manière internationale ; La4 vaut 440 Hz.",
+        "match_caption": "À quel point la copie coïncide : 100 % est parfait, à 0 les deux n’ont rien en commun, au-dessous elle est plutôt à l’envers. Cercles : les sommets. Tirets : ce qui suffit. Dans l’anneau : le sommet que prend l’accordeur. Point coloré : votre décalage.",
+        "status": {
+          "right": "L’accordeur affiche {{note}}, {{cents}} cents. C’est bien la corde, accordée à {{truth}} cents. La copie coïncide assez bien pour la première fois après {{ms}} ms, à {{match}} %.",
+          "edge": "L’accordeur se trompe de moins d’un quart de ton, mais la note voisine est maintenant plus proche : il affiche {{note}}, {{cents}} cents, au lieu de {{played}}, {{truth}} cents.",
+          "pushed": "Le bruit a déplacé le sommet : l’accordeur affiche {{note}}, {{cents}} cents ; la note jouée est {{played}}, {{truth}} cents.",
+          "high": "Trop haut. Dès {{ms}} ms, la copie coïncide à {{match}} %, et cela suffit à l’accordeur. Il affiche {{note}} au lieu de {{played}}.",
+          "low": "Trop bas. L’accordeur ne prend que le sommet après {{ms}} ms : cela fait {{periods}} vibrations au lieu d’une. Il affiche {{note}} au lieu de {{played}}."
+        }
+      },
+      "model": {
+        "intro": "Un son musical est une vibration qui se répète. Qui sait au bout de combien de temps connaît la hauteur. L’accordeur de cette page essaie tous les temps : il pose un morceau du son sur celui qui commence un peu plus tard et mesure leur ressemblance.",
+        "match": "La coïncidence n : les deux morceaux multipliés point par point et additionnés, divisés par ce que donnerait une égalité complète. Elle vaut 1 si tout coïncide et −1 si l’un est l’autre à l’envers.",
+        "again": "Après deux vibrations, la copie coïncide aussi bien qu’après une, et après trois aussi. Quel sommet est le plus haut de tous dépend de hasards comme le bruit. L’accordeur ne prend donc pas le plus haut, mais le premier qui est assez haut.",
+        "choice": "De tous les sommets qui atteignent au moins la part k du plus haut, on retient celui du plus petit décalage.",
+        "half": "Il ne doit pas non plus se contenter de peu. Dans le son « Octave forte », le deuxième partiel est quatre fois plus fort que la fondamentale. Dès une demi-vibration, la copie coïncide à 85 %, et qui s’en contente entend l’octave du dessus.",
+        "pitch": "La hauteur : les échantillons d’une seconde divisés par ceux d’une vibration.",
+        "keys": "Quelle note c’est, le tempérament égal le dit : d’une touche du piano à l’autre, la fréquence croît du même facteur, et douze touches la doublent. L’accordeur prend la touche la plus proche.",
+        "cents": "L’écart de la corde se donne en cents : 100 font un demi-ton, 1200 une octave.",
+        "real": "Philip McLeod et Geoff Wyvill ont décrit cette méthode pour la musique en 2005 ; Alain de Cheveigné et Hideki Kawahara en avaient publié une parente pour la parole et la musique en 2002. Selon Wikipédia, les accordeurs ordinaires mesurent eux aussi la durée moyenne d’une vibration ; par quelle méthode tel ou tel appareil le fait, les sources de cette page ne le disent pas. Il y a d’autres voies : un accordeur stroboscopique fait clignoter des lampes au rythme du son devant un disque qui tourne régulièrement.",
+        "links": "Comment l’oreille complète une fondamentale absente, à quel point les échantillons doivent être serrés, et un son presque sans partiels :"
+      },
+      "computed": {
+        "steps": "Le son est calculé, avec 22 050 échantillons par seconde. La page en compare 551, soit 25 ms, aux 551 qui commencent 0, 1, 2 et jusqu’à 551 échantillons plus tard. Chaque arche de la courbe au-dessus de zéro donne un sommet ; la première, presque sans décalage, ne compte pas. Elle ne cherche pas plus loin et ne trouve donc aucun son au-dessous de 40 Hz.",
+        "parabola": "Le vrai sommet se trouve le plus souvent entre deux échantillons. Une seule parabole passe par le point le plus haut et ses deux voisins ; son sommet est décalé de δ.",
+        "whole": "Avec des échantillons entiers seulement, la corde {{note}} serait à 5,7 cents sans bruit ; avec la parabole, à moins de 0,1.",
+        "left_out": "On laisse de côté ce que fait une vraie corde : elle s’éteint, ses partiels à des vitesses différentes, et ceux du haut sont un peu trop hauts. Les forces des partiels sont choisies par cette page, non mesurées sur une guitare. Les vrais accordeurs prennent plusieurs vibrations et font la moyenne."
+      },
+      "sweet": {
+        "answer": "Un accordeur peut trouver la note sans rien savoir de la musique : il cherche le temps au bout duquel le son se répète. Pour la corde {{note}}, c’est 9,1 ms, soit 110 vibrations par seconde. Puis il regarde quelle note est la plus proche.",
+        "first": "L’astuce tient en un mot : il ne prend pas la meilleure coïncidence, mais la première qui suffit. Car deux vibrations coïncident aussi bien qu’une.",
+        "caption": "Cent extraits de la corde {{note}} à l’octave forte, chacun avec son propre bruit de 20 %. En bas : à partir de quelle part du plus haut sommet cela suffit.",
+        "right": "juste",
+        "high": "trop haut",
+        "low": "trop bas",
+        "between": "Dans ce calcul, jusqu’à 82 %, l’accordeur se satisfait chaque fois trop tôt et donne l’octave du dessus. De 88 à 98 %, toutes les réponses sont justes. S’il exige le meilleur, 100 %, il devine : 48 réponses sur cent sont trop basses."
+      },
+      "symbols": {
+        "n": "coïncidence du son et de la copie, 1 étant parfaite",
+        "tau": "décalage, en échantillons",
+        "x": "écart du son à l’échantillon j",
+        "j": "numéro de l’échantillon",
+        "taustar": "décalage retenu, en échantillons",
+        "taui": "décalage au sommet numéro i (ou j)",
+        "k": "part du plus haut sommet qui suffit",
+        "f": "hauteur trouvée",
+        "fs": "échantillons par seconde, ici 22 050",
+        "fm": "hauteur de la touche m",
+        "m": "numéro de la touche du piano depuis la gauche, 49 est La4",
+        "c": "écart à la note",
+        "delta": "distance du sommet à l’échantillon le plus haut, en échantillons",
+        "n0": "coïncidence à l’échantillon le plus haut",
+        "npm": "coïncidence un échantillon avant et après"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "pitchfinder_fm": "hauteur de la touche m",
+        "pitchfinder_m": "numéro de la touche du piano depuis la gauche, 49 est La4",
+        "pitchfinder_f": "hauteur trouvée",
+        "pitchfinder_n": "coïncidence du son et de la copie, 1 étant parfaite",
+        "pitchfinder_c": "écart à la note",
+        "pitchfinder_fs": "échantillons par seconde, ici 22 050",
+        "pitchfinder_gcd": "plus grand commun diviseur",
+        "pitchfinder_G": "forces des partiels pairs, au carré et additionnées",
+        "pitchfinder_U": "forces des partiels impairs, au carré et additionnées",
+        "pitchfinder_r": "force du bruit comparée au son"
+      },
+      "cases": {
+        "pitchfinder": {
+          "lowe": {
+            "title": "La corde la plus grave : 82,4 Hz",
+            "setting": "Corde la plus grave, beaucoup de partiels, sans bruit, suffisant à partir de 90 %.",
+            "reads": "La touche 20 du piano est 29 touches au-dessous de La4.",
+            "why": "Vérifie tout le chemin du son à la hauteur sur la vibration la plus longue. Le reste vient de la parabole."
+          },
+          "missing": {
+            "title": "Sans fondamentale : quand même 110 Hz",
+            "setting": "Deuxième corde la plus grave, sans fondamentale, sans bruit, suffisant à partir de 90 %.",
+            "reads": "Le plus grand commun diviseur des cinq partiels de 220 à 660 Hz.",
+            "why": "Vérifie que l’on cherche quand le son se répète, et non le partiel le plus grave. La source parle de l’ouïe et dit que cette hauteur n’est pas toujours perçue."
+          },
+          "half": {
+            "title": "Une demi-vibration coïncide à 0,845",
+            "setting": "Deuxième corde la plus grave, octave forte, sans bruit, suffisant à partir de 80 %.",
+            "reads": "Après une demi-vibration, les partiels pairs coïncident exactement, les impairs sont à l’envers.",
+            "why": "Vérifie pourquoi l’accordeur monte ici d’une octave. 25 ms ne sont pas un multiple entier de la vibration, d’où un petit reste.",
+            "step": "La source ne montre le cas qu’en image. La puissance de chaque partiel est le carré de sa force ; les pairs comptent en plein, les impairs en négatif, divisés par l’ensemble."
+          },
+          "hiss": {
+            "title": "Un tiers de bruit laisse 0,90",
+            "setting": "Deuxième corde la plus grave, beaucoup de partiels, 33 % de bruit, suffisant à partir de 90 %.",
+            "reads": "Seul le son se répète, pas le bruit : il reste la part du son dans la puissance totale.",
+            "why": "Vérifie comment le bruit abaisse la coïncidence. 1 % est permis, car chaque bruit est un peu différent.",
+            "step": "La source partage la puissance en une part qui se répète et une qui ne se répète pas. Avec le son pour 1 et le bruit pour r², la première est 1/(1 + r²)."
+          },
+          "second": {
+            "title": "Seulement le meilleur : une octave trop bas",
+            "setting": "Troisième corde la plus grave, beaucoup de partiels, sans bruit, seul 100 % suffit.",
+            "reads": "Le deuxième sommet se trouve après deux vibrations, soit la moitié de la hauteur.",
+            "why": "Vérifie l’erreur qu’évite « ce qui suffit ». Sans bruit, c’est le sommet le plus proche d’un échantillon qui l’emporte ; ici, le deuxième.",
+            "step": "La source donne des sommets à tous les multiples de la vibration. Au double, la hauteur est la moitié de 146,8324 Hz."
+          },
+          "whole": {
+            "title": "Échantillons entiers seulement : 5,7 cents d’écart",
+            "setting": "Deuxième corde la plus aiguë, beaucoup de partiels, sans bruit, suffisant à partir de 90 %.",
+            "reads": "Une vibration dure 89,29 échantillons ; sans la parabole, il en reste 89.",
+            "why": "Vérifie la case « Avec des échantillons entiers » et donc à quoi sert la parabole.",
+            "step": "La source dit que l’erreur peut atteindre un demi-échantillon. Ici, c’est 0,29 : 22 050 divisé par 89 donne 247,75 Hz, soit 5,7 cents au-dessus de 246,9417."
+          }
+        }
+      }
+    }
+  }
+}

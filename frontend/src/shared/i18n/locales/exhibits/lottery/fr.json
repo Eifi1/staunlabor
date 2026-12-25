@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "lottery": {
+      "view_ticket": "Une grille avec les numéros 1 à 42 et les numéros chance 1 à 6, avec vos croix et le dernier tirage",
+      "view_wait": "Courbes au fil des années : la probabilité d’avoir eu au moins une fois trois, quatre, cinq, six bons numéros ou le jackpot",
+      "at": {
+        "slip": "Vous remplissez une grille : six numéros et un numéro chance, la rangée avec l’étoile. Elle joue ensuite à chaque tirage, deux fois par semaine, année après année.",
+        "guess": "Devinez d’abord : après combien d’années le jackpot tombe-t-il ?",
+        "free": "Ici, rien n’est misé et rien n’est enregistré."
+      },
+      "play": {
+        "title": "Laisser jouer une grille",
+        "hint": "Cochez, lancez, puis accélérez le temps. À 10 000 ans par seconde, le jackpot met en moyenne une demi-minute.",
+        "caption": "Rempli : vos numéros. Anneau : un tirage. La grille montre au plus environ deux tirages par seconde, mais tous comptent.",
+        "number": "Numéro {{number}}",
+        "lucky": "Numéro chance {{number}}",
+        "quick": "Au hasard",
+        "row": "Cocher 1, 2, 3, 4, 5, 6",
+        "clear": "Vider la grille",
+        "speed": "En une seconde passe",
+        "speeds": {
+          "week": "1 semaine",
+          "year": "1 an",
+          "century": "100 ans",
+          "myriad": "10 000 ans"
+        },
+        "years_tile": "Années jouées",
+        "staked_tile": "Misé",
+        "won_tile": "Gagné, sans le jackpot",
+        "expected_tile": "Rangs 3 à 8, attendu en moyenne",
+        "chance_tile": "Probabilité du jackpot d’ici là",
+        "status": {
+          "choose": "Il manque encore : numéros {{numbers}}, numéro chance {{lucky}}.",
+          "guess": "La grille est remplie. Combien de temps jusqu’au jackpot ?",
+          "running": "Deux tirages par semaine, pas de jackpot pour l’instant.",
+          "paused": "Années jouées : {{years}}. Misé : {{staked}} francs, gagné : {{won}} francs. Pas de jackpot.",
+          "jackpot": "Le jackpot ! Années jouées : {{years}}. D’ici là, {{staked}} francs ont été misés et {{won}} francs gagnés, sans compter le jackpot."
+        }
+      },
+      "ranks": {
+        "right": "Bons",
+        "one_in": "1 grille sur",
+        "prize": "Gain, CHF",
+        "yours": "Vos gains",
+        "jackpot": "Jackpot",
+        "caption": "★ est le numéro chance ; sans ★, il était faux. Les gains sont des moyennes, pour 6 bons sans ★ la somme maximale."
+      },
+      "wait": {
+        "axis": "Années à deux tirages par semaine",
+        "caption": "La probabilité qu’une grille ait eu d’ici là au moins une fois autant de bons numéros ou plus. Chaque courbe dit combien ; 6 + ★ est le jackpot. D’un nombre d’années au suivant, c’est cent fois plus long. En tirets : 60 ans."
+      },
+      "model": {
+        "intro": "Au loto suisse, on tire six numéros sur 42, puis un numéro chance sur six. L’ordre ne compte pas. Le jackpot revient à qui a tout juste.",
+        "count": "C’est le nombre de grilles différentes. On peut cocher six numéros de 5 245 786 façons, et chacune va avec six numéros chance. Cela fait 31 474 716 grilles, et une seule a tout juste.",
+        "matches": "Voici la probabilité d’avoir exactement k bons numéros. Ceux-ci viennent de vos six numéros, le reste du tirage des 36 autres.",
+        "row": "Toutes les grilles ont la même probabilité de gagner. Même 1, 2, 3, 4, 5, 6 sort aussi souvent que n’importe quel autre choix. Cela ne ressemble simplement pas au hasard.",
+        "money": "Voilà ce qu’une grille à 2,50 francs rapporte en moyenne aux rangs 3 à 8 : environ 60 centimes. Le calcul prend les gains que Swisslos attend en moyenne.",
+        "rules": "Cela concorde avec le règlement. Il attribue 24 % des mises aux rangs 3 à 8 et 30,5 % aux deux premiers, jackpot compris. En tout, 54,5 % reviennent donc aux joueurs.",
+        "shared": "On ne peut rien changer à la probabilité. Mais ceux qui gagnent au même rang se partagent la somme, et les grilles populaires partagent avec plus de monde. Au loto néerlandais, 6 sur 45, une étude portant sur 5,1 millions de grilles a compté la suite 1, 2, 3, 4, 5, 6 exactement 1944 fois. Si tous avaient coché au hasard, chaque grille serait apparue 0,63 fois en moyenne.",
+        "album_link": "Dans une collection aussi, c’est la dernière qu’on attend le plus longtemps :"
+      },
+      "computed": {
+        "draws": "La page tire vraiment : sept nombres au hasard par tirage, même quand beaucoup d’années passent en une seconde. Chaque redémarrage commence avec de nouveaux nombres. Sur un appareil lent, les années passent plus lentement.",
+        "by_then": "La probabilité d’avoir gagné au moins une fois après n tirages. Ne jamais gagner, c’est perdre n fois de suite. Ce qui reste est la probabilité cherchée.",
+        "prizes": "Un gain compte ici pour ce que Swisslos attend en moyenne ; pour six bons sans le numéro chance, la somme maximale d’un million de francs. Le jackpot change à chaque fois et n’est pas compté.",
+        "left_out": "Le numéro Replay, qui peut rendre la mise sous forme de nouvelle grille, est laissé de côté. Un vrai bulletin compte au moins deux grilles ; ici, une seule joue. Le montant réel d’un gain dépend aussi du nombre de joueurs et de gagnants.",
+        "source": "La base est le règlement de Swisslos (version 3.6) et sa page « Swiss Lotto kurz erklärt », lus en décembre 2026. De 1986 à début 2013, on jouait en Suisse à 6 sur 45, sans numéro chance."
+      },
+      "sweet": {
+        "answer": "En moyenne environ 300 000 ans, avec une grille à chaque tirage. Certains l’auraient bien plus tôt, d’autres bien plus tard. La moitié des grilles l’aurait eu après environ 210 000 ans.",
+        "wait": "En moyenne, il faut autant de tirages qu’il y a de grilles possibles. Avec deux tirages par semaine, 104 par an, cela fait 302 642 ans.",
+        "memory": "Attendre n’aide pas. Les tirages ne savent rien les uns des autres. Qui n’a pas eu le jackpot pendant 300 000 ans attend encore autant en moyenne à partir de là.",
+        "life": "Jouer une grille à chaque tirage pendant 60 ans, c’est miser 15 600 francs. Les rangs 3 à 8 en rendent en moyenne environ 3750 francs. Pendant ce temps, environ une telle grille sur 5000 touche le jackpot."
+      },
+      "symbols": {
+        "N": "Nombre de grilles différentes, numéro chance compris",
+        "choose": "de combien de façons on choisit 6 numéros sur 42",
+        "Pk": "Probabilité d’avoir exactement k bons numéros",
+        "k": "Combien de numéros sont bons, de 0 à 6",
+        "mine": "de combien de façons k de vos six numéros sortent",
+        "others": "de combien de façons le reste vient des 36 autres",
+        "g_mean": "ce qu’une grille rapporte en moyenne aux rangs 3 à 8",
+        "i": "Numéro du rang, 1 est le jackpot",
+        "g_i": "gain moyen à ce rang",
+        "N_i": "une grille sur autant atteint ce rang",
+        "Pn": "Probabilité d’avoir gagné au moins une fois après n tirages",
+        "p": "Probabilité à un seul tirage",
+        "n": "Nombre de tirages",
+        "T": "attente moyenne en années",
+        "year": "Tirages par an : 2 pendant 52 semaines"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "lottery_N": "Nombre de grilles différentes, numéro chance compris",
+        "lottery_choose": "de combien de façons on choisit 6 numéros sur 42",
+        "lottery_gmean": "ce qu’une grille rapporte en moyenne aux rangs 3 à 8",
+        "lottery_i": "Numéro du rang, 1 est le jackpot",
+        "lottery_gi": "gain moyen à ce rang",
+        "lottery_Ni": "une grille sur autant atteint ce rang",
+        "lottery_Pn": "Probabilité d’avoir gagné au moins une fois après n tirages",
+        "lottery_p": "Probabilité à un seul tirage",
+        "lottery_n": "Nombre de tirages",
+        "lottery_T": "attente moyenne en années",
+        "lottery_N3": "une grille sur autant a cinq bons et le numéro chance",
+        "lottery_five": "de combien de façons cinq des six numéros sortent",
+        "lottery_one": "combien de mauvais numéros il y a pour le sixième",
+        "lottery_Nany": "une grille sur autant gagne quelque chose",
+        "lottery_j": "Nombre de tirages en vain avant le premier jackpot"
+      },
+      "cases": {
+        "lottery": {
+          "jackpot": {
+            "title": "Le jackpot : 1 sur 31 474 716",
+            "setting": "La grille du début, jouée 1000 ans.",
+            "reads": "Toutes les façons de choisir six numéros sur 42, fois six numéros chance.",
+            "why": "Vérifie le nombre dont dépend toute la page avec le tableau de la Wikipédia allemande."
+          },
+          "five": {
+            "title": "Cinq bons et le numéro chance : 1 sur 145 716",
+            "setting": "La grille du début, jouée 100 ans.",
+            "reads": "Cinq de vos six numéros sortent, et le sixième tiré est l’un des 36 autres.",
+            "why": "Vérifie que la page distingue bien les rangs, avec et sans numéro chance aussi."
+          },
+          "any": {
+            "title": "N’importe quel gain : 1 sur 34",
+            "setting": "La suite 1 à 6, jouée un an.",
+            "reads": "Les probabilités des huit rangs additionnées.",
+            "why": "Vérifie la somme de tous les rangs. Le tableau donne 34,41, arrondi à deux décimales."
+          },
+          "back": {
+            "title": "24 % reviennent en petits gains",
+            "setting": "La grille du début, jouée dix ans.",
+            "reads": "Le gain moyen des rangs 3 à 8, divisé par le prix d’une grille.",
+            "why": "Deux indications de Swisslos données séparément : les gains moyens et la part que le règlement attribue à ces rangs. La page trouve 24,03 %, car les gains sont arrondis."
+          },
+          "wait": {
+            "title": "En moyenne 302 642 ans",
+            "setting": "La grille du début, jouée 10 000 ans.",
+            "reads": "Autant de tirages qu’il y a de grilles, à raison de deux pendant 52 semaines.",
+            "why": "Vérifie la réponse à la question de la page.",
+            "step": "Aucune source ne donne les années. Le règlement donne 42 numéros, 6 numéros chance et deux tirages par semaine. Ce qui arrive avec 1/N à chaque tirage se fait attendre N tirages en moyenne. À la main : 31 474 716 / 104 = 302 641,5."
+          },
+          "sixty": {
+            "title": "En 60 ans : 0,02 %",
+            "setting": "La grille du début, jouée 60 ans.",
+            "reads": "Le premier jackpot tombe au premier tirage, ou après un tirage en vain, ou après deux, et ainsi de suite : on additionne tous les cas.",
+            "why": "Vérifie la probabilité par un autre chemin : 6240 cas un à un au lieu d’une puissance.",
+            "step": "Le règlement donne les numéros, les numéros chance et les tirages par semaine. Il en découle p = 1/31 474 716 et n = 60 · 104 = 6240. La somme donne 0,000198, soit environ un jackpot pour 5000 telles grilles."
+          }
+        }
+      }
+    }
+  }
+}

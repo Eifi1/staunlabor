@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "fpu": {
+      "view_chain": "Una fila di masse tra due pareti, sedici istanti di un’oscillazione sovrapposti",
+      "view_shares": "Curve: quanta energia hanno le prime cinque forme e quanta tutte le altre, oscillazione dopo oscillazione",
+      "view_return": "La fila alle oscillazioni 0, 73 e 146: un arco, due archi, di nuovo un arco",
+      "scene": {
+        "swing": "Oscillazione {{value}}",
+        "first": "Prima forma: {{value}} %"
+      },
+      "shares": {
+        "others": "tutte le altre",
+        "swings": "Oscillazioni",
+        "caption": "Ecco quanta energia sta in ogni forma. Il numero è il numero di archi."
+      },
+      "at": {
+        "chain": "31 masse stanno in fila tra 32 molle, con le estremità fisse. Una fila così può vibrare in certe forme: con un arco, con due, con tre e così via fino a 31. All’inizio tutta l’energia è nella prima forma.",
+        "expected": "Tutte le molle sono uguali. Se ciascuna tirasse esattamente il doppio quando è allungata il doppio, cioè in proporzione, l’energia resterebbe lì. Queste molle se ne scostano un po’: allungate, tirano un po’ di più; compresse, spingono un po’ di meno. Così l’energia può passare da una forma all’altra. Nel 1955 i ricercatori si aspettavano che si distribuisse a poco a poco tra tutte le forme. Guardi che cosa succede."
+      },
+      "play": {
+        "title": "Dove va l’energia?",
+        "hint": "Lasci oscillare la fila circa 160 volte. Poi aumenti lo scostamento delle molle.",
+        "pace": "Vista",
+        "pace_fast": "Molte oscillazioni",
+        "pace_slow": "Una, lentamente",
+        "caption_fast": "Ogni immagine mostra 16 istanti di un’oscillazione sovrapposti. Passano otto oscillazioni al secondo. Nel calcolo le masse si muovono lungo la fila; qui lo si disegna in su e in giù.",
+        "caption_slow": "Qui un’oscillazione dura quattro secondi. Nel calcolo le masse si muovono lungo la fila; qui lo si disegna in su e in giù.",
+        "strength": "Scostamento dalla proporzionalità",
+        "strength_hint": "Con 0 ogni molla tira esattamente il doppio quando è allungata il doppio. 0,25 è il valore del 1955.",
+        "swing": "Oscillazione numero",
+        "swing_hint": "Un’oscillazione è un andirivieni della prima forma.",
+        "springs": "Numero di molle",
+        "method": "Calcolo",
+        "method_fine": "a passi fini",
+        "method_maniac": "come nel 1955",
+        "first_tile": "Prima forma adesso",
+        "lowest_tile": "Prima forma, minimo finora",
+        "second_tile": "Seconda forma, massimo finora",
+        "at_swing": "all’oscillazione {{swing}}",
+        "holders_tile": "Forme che hanno nove decimi",
+        "even_note": "In parti uguali, ognuna avrebbe {{share}} %.",
+        "back_tile": "Primo ritorno all’oscillazione",
+        "back_note": "con {{share}} % dell’energia",
+        "not_yet": "nessuno finora",
+        "toda_tile": "Ritorno secondo la formula di Toda",
+        "energy_tile": "Energia di tutta la fila, senza unità",
+        "status": {
+          "even": "Oscillazione {{swing}}: le molle tirano in proporzione esatta. Tutta l’energia resta nella prima forma.",
+          "start": "Tutta l’energia è nella prima forma.",
+          "leads": "Oscillazione {{swing}}: la prima forma ha ancora {{first}} % dell’energia, più di ogni altra.",
+          "out": "Oscillazione {{swing}}: la prima forma ha {{first}} % dell’energia. Ora ne ha di più la forma {{other}}, con {{most}} %.",
+          "back": "Oscillazione {{swing}}: la prima forma ha {{first}} % dell’energia. All’oscillazione {{back}} ne aveva ripreso {{share}} %."
+        }
+      },
+      "model": {
+        "intro": "Ogni massa sente solo le due molle vicine. Basta questo per tutto ciò che accade qui.",
+        "motion": "L’accelerazione di una massa. La prima riga vale per molle la cui forza è esattamente proporzionale all’allungamento. Le due righe con α sono nuove: allungata, una molla tira un po’ di più; compressa, spinge un po’ di meno. Con α = 0,25 all’inizio ciò conta al massimo 2,5 %.",
+        "arcs": "Ecco quanto della forma con k archi c’è nella fila, e quanto rapidamente vibra quella forma con molle esattamente proporzionali. I fisici le chiamano modi normali.",
+        "energy": "L’energia di una forma: quella del moto e quella dello spostamento. Le curve mostrano la sua parte nella somma di tutte le forme. Questa divisione tralascia il piccolo contributo di α, come già nel 1955.",
+        "toda": "Dopo circa altrettante oscillazioni l’energia ritorna, stimò Morikazu Toda. Per la fila del 1955 si ottiene 138; il calcolo di questa pagina dà 146. Più le molle si scostano, prima accade.",
+        "strong": "Con uno scostamento otto volte più grande, α = 2, in questo modello va diversamente. All’oscillazione 52 torna ancora 83 %. Poi l’energia si distribuisce tra sempre più forme. Tra le oscillazioni 200 e 400 la prima forma ha in media 9 %, e per nove decimi dell’energia servono in media 16 forme. Nemmeno allora la divisione è del tutto uguale.",
+        "open": "Anche con uno scostamento piccolo l’energia dovrebbe alla fine distribuirsi, ma solo dopo un tempo molto, molto più lungo. Questa pagina non calcola fin lì.",
+        "coupled_link": "Con due soli compagni la vibrazione va e viene di continuo:",
+        "string_link": "Anche una corda mostra le forme con uno, due e tre archi:"
+      },
+      "computed": {
+        "steps": "La pagina muove tutte le masse a piccoli passi di tempo, 256 per oscillazione. Dopo ogni oscillazione intera scompone la fila nelle sue 31 forme. Con il doppio dei passi l’energia ritorna alla stessa oscillazione.",
+        "old": "Probabilmente nel 1955 si calcolò così: il posto successivo segue da quello attuale, da quello precedente e dall’accelerazione. Il rapporto indica δ² = 1/8. Sono 181 passi per oscillazione. Non riporta la formula esatta; la deduciamo da questo dato.",
+        "eleven": "Questo fa differenza. In letteratura si legge che l’energia ritorna dopo 157 oscillazioni. Con i passi grossolani di allora anche questa pagina trova 157; con un calcolo fine, 146. Il ritorno in sé non ne dipende.",
+        "units": "La massa, la rigidità delle molle e l’altezza del primo arco sono 1. Perciò i numeri non hanno unità. Un’oscillazione è il tempo che la prima forma impiega per un andirivieni con molle esattamente proporzionali.",
+        "left_out": "Sono tralasciati l’attrito, il calore e ogni moto di traverso alla fila. Il cursore finisce prima che una molla molto compressa possa spingere nel verso sbagliato."
+      },
+      "sweet": {
+        "answer": "No, almeno non così in fretta come si pensa. La prima forma non cede la sua energia a tutte, ma alla seconda, alla terza e alle successive. Queste la restituiscono, un po’ come pendoli accoppiati. All’oscillazione 73 la seconda forma ha 87 %. Tutte le forme dalla sesta in poi non hanno mai più di 8 % insieme. Con così pochi compagni si ritrova quasi esattamente l’inizio dopo 146 oscillazioni: la prima forma ha di nuovo 98 %.",
+        "caption": "Tre volte un’oscillazione intera, in 16 istanti: un arco all’inizio, due a 73, di nuovo uno a 146.",
+        "pulses": "Nel 1965 Norman Zabusky e Martin Kruskal lo videro anche in un altro modo. In un’equazione strettamente affine l’arco si scompone in impulsi separati. Si attraversano a vicenda e mantengono la loro forma. Di tanto in tanto si ritrovano quasi come all’inizio. Da allora questi impulsi si chiamano solitoni.",
+        "tsingou": "A programmare il calcolo fu Mary Tsingou, sul computer MANIAC a Los Alamos. Il rapporto del 1955 la nomina in prima pagina tra chi svolse il lavoro, ma non tra gli autori. Per decenni il problema portò solo i nomi di Fermi, Pasta e Ulam. Nel 2008 Thierry Dauxois propose di aggiungere il suo."
+      },
+      "symbols": {
+        "N": "numero di molle",
+        "alpha": "quanto si scostano le molle dalla proporzionalità, senza unità",
+        "n": "oscillazioni fino al ritorno",
+        "delta": "passo di tempo, senza unità",
+        "x": "spostamento della massa i dalla quiete, misurato con l’altezza del primo arco",
+        "xdd": "la sua accelerazione",
+        "xt": "il suo spostamento al tempo t",
+        "a": "parte della forma con k archi nello spostamento",
+        "k": "numero di archi, da 1 a N − 1",
+        "omega": "pulsazione della forma k con molle esattamente proporzionali",
+        "E": "energia della forma k",
+        "adot": "quanto rapidamente cambia la sua parte"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fpu_N": "numero di molle",
+        "fpu_alpha": "quanto si scostano le molle dalla proporzionalità, senza unità",
+        "fpu_n": "oscillazioni fino al ritorno",
+        "fpu_delta": "passo di tempo, senza unità",
+        "fpu_e1": "parte di energia della prima forma",
+        "fpu_e2": "parte massima di energia della seconda forma",
+        "fpu_E": "energia di tutta la fila, senza unità",
+        "fpu_A": "altezza del primo arco, qui 1",
+        "fpu_E2": "energia massima della seconda forma, nelle unità della figura",
+        "fpu_E1": "energia della prima forma all’inizio",
+        "fpu_TR": "tempo fino al ritorno nella fonte: 1660, senza unità",
+        "fpu_omega1": "pulsazione della prima forma"
+      },
+      "cases": {
+        "fpu": {
+          "even": {
+            "title": "Molle esattamente proporzionali: tutto resta",
+            "setting": "32 molle, α = 0, dopo 100 oscillazioni.",
+            "reads": "Se ogni molla tira in proporzione esatta al suo allungamento, la prima forma conserva tutta l’energia.",
+            "why": "Verifica che il calcolo stesso non sposti energia."
+          },
+          "start": {
+            "title": "L’energia all’inizio: 0,15372",
+            "setting": "16 molle, α = 0,25, prima della prima oscillazione.",
+            "reads": "L’energia di un solo arco di altezza A.",
+            "why": "Verifica molle, masse e forma iniziale. La fonte dà cinque cifre."
+          },
+          "second": {
+            "title": "La seconda forma arriva a 88 %",
+            "setting": "32 molle, α = 0,25, calcolato come nel 1955, 100 oscillazioni.",
+            "reads": "Letto nella prima figura del rapporto: la seconda curva sale fino a 265, la prima comincia da 300.",
+            "why": "Verifica il cammino dell’energia, non solo il ritorno. Sulla carta si legge con una precisione di circa 1 %."
+          },
+          "maniac": {
+            "title": "Ritorno dopo 157 oscillazioni",
+            "setting": "32 molle, α = 0,25, calcolato come nel 1955.",
+            "reads": "Il valore che la letteratura indica per il primo calcolo.",
+            "why": "Verifica tutto il calcolo sul suo modello. Con passi fini sarebbero 146."
+          },
+          "toda": {
+            "title": "Formula di Toda: 138 oscillazioni",
+            "setting": "32 molle, α = 0,25, a passi fini.",
+            "reads": "Il tempo fino al ritorno, stimato da una catena affine.",
+            "why": "Verifica il ritorno senza il calcolo del 1955. È una stima: la pagina trova 146, cioè 5,9 % in più; è ammesso 7 %."
+          },
+          "short": {
+            "title": "Metà delle molle: 52 oscillazioni",
+            "setting": "16 molle, α = 0,25, a passi fini.",
+            "reads": "Il tempo fino al ritorno, diviso per la durata di un’oscillazione.",
+            "why": "Verifica un’altra catena con un calcolo più recente. La fonte fa la media di molti ritorni, la pagina conta il primo, a 51; è ammesso 2 %.",
+            "step": "La fonte dà il tempo, 1660. Un’oscillazione dura 2π/ω₁ = 32,05. Dividendo si ottengono 51,8 oscillazioni."
+          }
+        }
+      }
+    }
+  }
+}

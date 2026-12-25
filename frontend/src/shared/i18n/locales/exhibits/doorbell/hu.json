@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "doorbell": {
+      "at": {
+        "press": "Ennek a régi csengőnek elég egy elem. Egyszer megnyomja a gombot, nyomva tartja, és addig szól, amíg el nem engedi.",
+        "contact": "Az áram a rugózó karon lévő érintkezőn, majd egy elektromágnesen folyik át. A mágnes a harang felé húzza a kart. Az érintkező már útközben kinyílik: az áram megszűnik, a kar még üt egyet és visszarugózik, az érintkező zár, és minden kezdődik elölről.",
+        "you": "Nézze meg hússzor lassítva, és vegye el a tekercs késését: akkor a csengő elhallgat."
+      },
+      "view_scene": "A csengő elölről: balra az elem és az érintkező, középen a lógó kar a kalapáccsal, jobbra fent az elektromágnes, jobbra lent a harang",
+      "view_loop": "A mágnes húzása a kalapács helye szerint, a harang felé és visszafelé",
+      "view_trace": "A kalapács helye az első fél másodpercben: késéssel újra meg újra üt, nélküle a lengések egyre kisebbek",
+      "scene": {
+        "contact": "Érintkező",
+        "gong": "Harang",
+        "magnet": "Mágnes",
+        "time": "Idő: {{n}} s",
+        "current": "Áram: {{n}} A",
+        "strokes": "Ütések: {{n}}"
+      },
+      "chart": {
+        "axis_place": "Kalapács: mm a nyugalmi helytől",
+        "axis_time": "Ezredmásodperc a gombnyomás óta",
+        "towards": "a harang felé",
+        "back": "vissza",
+        "with": "késéssel",
+        "without": "nélküle",
+        "loop_caption": "Milyen erősen húz a mágnes, miután a csengő felvette a ritmusát. A szaggatott vonaltól jobbra az érintkező nyitva van. Visszafelé az áram még csak nő, a mágnes gyengén fogja a kart; a harang felé erősebben húz. A színes terület az a munka, amely minden körben a karnál marad. Induktivitás nélkül a vonal oda és vissza ugyanaz, a terület hiányzik. A pont a csengő most.",
+        "trace_caption": "Kétszer ugyanaz a csengő a gombnyomástól; a felső vonal a harang. 40 mH mellett újra meg újra üt. Induktivitás nélkül a kalapács egyszer sem éri el a harangot, és ott áll meg, ahol az érintkező nyílik."
+      },
+      "play": {
+        "title": "Nyomja és tartsa",
+        "hint": "Először nézze meg, hogyan váltják egymást az érintkező és a mágnes. Aztán állítsa az induktivitást 0-ra, majd lassan ismét feljebb.",
+        "caption": "Hússzorosan lassítva, a mozgások felnagyítva. Minél erősebb a vezetékek és a tekercs színe, annál több áram folyik. Az érintkezőn szikra villan, amikor kinyílik. Minden új beállítás újra megnyomja a gombot, nyugalomból.",
+        "inductance": "A tekercs induktivitása",
+        "inductance_hint": "Milyen tehetetlen az áram a tekercsben: minél nagyobb, annál később ér oda. 0-nál a vezetékek és a tekercs színe állandó, különben villognának.",
+        "battery": "Az elem feszültsége",
+        "battery_hint": "Kétszeres feszültség végül kétszeres áramot és négyszeres húzást ad.",
+        "spring": "A rugó merevsége",
+        "spring_hint": "A kalapácsot visszahúzó erő, méterenként.",
+        "gong": "A harang távolsága",
+        "gong_hint": "A nyugvó kalapácstól a harangig. Az érintkező mindig már 1 mm után nyílik.",
+        "strikes": "Ütések a harangon",
+        "breaks": "Az érintkező nyílik",
+        "own": "A kar saját üteme",
+        "own_note": "mágnes és harang nélkül",
+        "lag": "Az áram késése",
+        "lag_note": "a teljes áram 63 %-áig",
+        "gain": "A karnál marad",
+        "gain_note": "a mágnes munkája körönként",
+        "spark": "Egy szikra energiája",
+        "sound_hint": "Az ütések a kiszámított valódi ütemben, amíg a film megy. A harang hangja kitalált.",
+        "status": {
+          "rings": "Ha felvette a ritmusát, a csengő másodpercenként {{rate}} ütéssel szól.",
+          "hums": "Ha felvette a ritmusát, a kar másodpercenként {{swings}} alkalommal leng, de csak {{reach}} mm-re jut. A harang távolsága {{gong}} mm: zümmög, de nem csenget.",
+          "stands": "Késés nélkül a kar megnyugszik: az érintkezőnél marad, amely ekkor se egészen nyitva, se egészen zárva nincs. A csengő nem szól tovább.",
+          "held": "A mágnes túl gyenge ahhoz, hogy a kart nyugalomból beindítsa: az {{reach}} mm-nél megáll, az érintkező zárva marad, és semmi sem kezdődik újra."
+        }
+      },
+      "model": {
+        "motion_intro": "Három erő hat a karra: a mágnes a harang felé húzza, a rugó vissza, és egy kis súrlódás fékezi. A helyét a nyugalmi helytől a harang felé számoljuk.",
+        "motion": "Newton törvénye a karra. A mágnes húzása az áram négyzetével nő: a mágneses mező négyzetétől függ, a mező pedig az árammal nő.",
+        "current_intro": "Ha az érintkező nyitva van, a modellben azonnal nem folyik áram. Amikor zár, az áram nincs ott rögtön: a tekercs ellenáll árama minden változásának. Ezt önindukciónak hívják.",
+        "current": "Zárás után az áram a teljes értékéhez közelít, először gyorsan, majd egyre lassabban. Hogy ez meddig tart, azt az időállandó mondja meg.",
+        "current_numbers": "40 mH és 8 Ω mellett az áram 5 ms után a 0,75 A-es teljes érték 63 %-ánál tart.",
+        "work_intro": "Hogy a csengő tovább szóljon, a mágnesnek minden körben több munkát kell adnia a karnak, mint amennyit elvesz. Amíg a kar a harang felé mozog, a mágnes ad; amíg zárt érintkezővel visszarugózik, a mágnes fékezi és elvesz.",
+        "work": "Egy teljes kör munkája: húzás szorozva az úttal, oda- és visszaúton összeadva. Ez a fenti görbe által bezárt terület.",
+        "work_numbers": "A kezdeti csengőnél a mágnes körönként 0,51 mJ-t ad, és 0,21 mJ-t vesz vissza. Marad 0,30 mJ, éppen annyi, amennyit a súrlódás és a harang felemészt.",
+        "spark_intro": "A tekercs mágneses mezejében energia van. Amikor az áram megszakad, ennek valahová mennie kell.",
+        "spark": "A tárolt energia az áram négyzetével nő. A modellben teljes egészében az érintkezőn keletkező szikrába megy.",
+        "spark_numbers": "Ez itt minden nyitáskor 11,2 mJ, jóval több, mint amennyit a kar kap. Az ilyen szikrák idővel leégetik az érintkezőt; ezért gyakran kondenzátort tesznek mellé, amely egy pillanatra átveszi az áramot."
+      },
+      "symbols": {
+        "m": "a kar tömege a kalapáccsal",
+        "x": "a kalapács helye a nyugalmi helytől a harang felé",
+        "K": "a mágnes húzása az áram négyzetére vetítve",
+        "i": "áram a tekercsben",
+        "k": "a rugó merevsége",
+        "b": "súrlódás a sebességre vetítve",
+        "U": "az elem feszültsége",
+        "R": "a tekercs ellenállása",
+        "t": "az érintkező zárása óta eltelt idő",
+        "tau": "időállandó, az áram késése",
+        "L": "a tekercs induktivitása",
+        "W": "a mágnes munkája a karon egy körben",
+        "E": "energia a tekercs mágneses mezejében"
+      },
+      "computed": {
+        "pieces": "Nyitás, zárás és ütés között a kar mozgása képlettel leírható; hogy mikor jön a következő, azt az idő felezésével szűkítjük be. Ez itt fontos: egy számítás, amely kicsit későn nyitná az érintkezőt, maga is késést vinne be. A szabályzók melletti értékek négy másodperc bejáratás után érvényesek.",
+        "chosen": "A csengő minden adatát mi választottuk, egyik sem gyártótól való: a kar 10 g, a tekercs 8 Ω, húzása 1 A-nél 0,4 N, az érintkező 1 mm-nél nyílik, a súrlódás pedig huszada annak, ami minden lengést megakadályozna. A harangnál a kalapács megtartja sebessége felét.",
+        "left_out": "Kihagytuk: a húzás valójában nő, ahogy a kar közeledik, és a mozgó kar visszahat az áramra. A szikra egy pillanatig még engedi folyni az áramot, sok csengőben pedig az érintkező külön laprugón ül, amely lemarad a kar mögött. Mindkettő növeli a késést; egy valódi csengő tehát nem csak a tekercsén múlik.",
+        "sound": "A hang másodpercenként annyi ütést játszik, amennyit a számítás ad. Néma, amíg be nem kapcsolja; semmit sem tárolunk vagy küldünk."
+      },
+      "sweet": {
+        "answer": "Azért szól tovább, mert minden ütésnél kikapcsolja, majd újra bekapcsolja magát: a kar kinyitja a mágnest tápláló érintkezőt, és visszarugózva zárja. De ez még csak a válasz fele.",
+        "lag": "Ha a húzás csak attól függne, hol van éppen a kar, a mágnes visszafelé pontosan annyit venne el, amennyit odafelé ad. A súrlódásnak és a harangnak semmi sem maradna, és a csengő elaludna. Az áramnak azonban idő kell, hogy megnőjön. Ezért a mágnes a visszarugózó kart csak gyengén fékezi, utána pedig annál erősebben húzza. Ez a kis többlet tartja mozgásban.",
+        "rayleigh": "Erre Lord Rayleigh mutatott rá 1894-ben, a „Theory of Sound” második kiadásában, egy olyan hangvilla példáján, amely maga szakítja meg az áramát: az áram késése nélküli magyarázat teljesen célt téveszt. A modellben a kezdeti csengő csak 10 mH-tól szól. 9 mH-val a kar még leng, de már nem éri el a harangot; induktivitás nélkül kevesebb mint két másodperc alatt megáll.",
+        "rate": "Hogy milyen gyorsan szól, az a modellben főleg az elemtől és a harang távolságától függ. Nyugalomból indítva 2,3 V-tal az érintkező nem nyílik újra meg újra; egy már lengő kar nagyjából 2,1 V-ig még folytatja. 4 V-tal másodpercenként 16 ütés van, 6 V-tal 21, 12 V-tal 37. Egy hatszor merevebb rugó, 30 helyett 180 N/m, 20 helyett csak 25-öt ad. Magában a kar 60 N/m mellett másodpercenként 12-t lengene: a harang korábban visszadobja, és a mágnes korábban visszahúzza.",
+        "ticking": "Az irányjelző és a szív is maga adja a saját ütemét:",
+        "vacuum": "Így pedig elhallgat egy csengő, bár a kalapácsa tovább üt:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "doorbell": {
+          "undone": {
+            "title": "Késés nélkül nem marad semmi",
+            "setting": "6 V, 60 N/m, induktivitás nélkül, harang 3 mm-nél; a kar 0,2 m/s-mal rugózik vissza a záruló érintkezőn át, majd visszatér.",
+            "reads": "Rayleigh: ha az erő csak a helytől függne, a minden ponton végzett munka visszaúton megsemmisülne.",
+            "why": "Azt ellenőrzi, hogy a számítás maga nem visz be késést: amit a mágnes elvesz a kartól, osztva azzal, amit ad neki, pontosan 1 kell legyen."
+          },
+          "stands": {
+            "title": "Megállás az érintkezőnél: 1 mm",
+            "setting": "6 V, 60 N/m, induktivitás nélkül, harang 3 mm-nél; négy másodperc után.",
+            "reads": "A német Wikipédia a Wagner-féle kalapácsnál leírja, hogy késleltetett visszacsatolás nélkül egyensúly áll be, amelyben az érintkezők közti nyomás közel nulla.",
+            "why": "Azt ellenőrzi, hogy késés nélkül a csengő elhallgat, és hogy hol: éppen ott, ahol az érintkező nyílik."
+          },
+          "lag": {
+            "title": "5 ms után 63 %",
+            "setting": "6 V, 60 N/m, 40 mH, harang 3 mm-nél; 5 ms-mal a gombnyomás után.",
+            "reads": "A Wikipédia szerint az időállandó az az idő, amely alatt az ellenállás feszültsége végértékének 1 − 1/e részére nő; az áram vele tart.",
+            "why": "Az áram késését ellenőrzi, amelyen a modellben a csengetés múlik."
+          },
+          "fourfold": {
+            "title": "Kétszeres feszültség, négyszeres húzás",
+            "setting": "60 N/m, 40 mH, harang 3 mm-nél; a nyugvó kar 2 V-nál, összevetve az 1 V-os esettel, mindkettő gyenge az érintkezőhöz.",
+            "reads": "A Wikipédia szerint az elektromágnes ereje a mező négyzetével nő, a mező pedig az árammal.",
+            "why": "A mágnes húzását ellenőrzi: a rugó négyszer annyit enged."
+          },
+          "spark": {
+            "title": "Az első szikra: 10,3 mJ",
+            "setting": "6 V, 60 N/m, 40 mH, harang 3 mm-nél; az első nyitás a gombnyomás után, 16 ms-nál.",
+            "reads": "A Wikipédia a tekercs mágneses mezejének energiáját ½·L·I² alakban adja meg, az áramra pedig az időállandós görbét.",
+            "why": "Azt ellenőrzi, mennyi energia jut a szikrába minden nyitáskor.",
+            "step": "A nyitás időpontja a futásból jön. Ebből adódik az áram, abból a tárolt energia; hogy ez mind a szikrába megy, a modell feltevése."
+          },
+          "balance": {
+            "title": "A többlet fedezi a veszteséget: 0,297 mJ",
+            "setting": "6 V, 60 N/m, 40 mH, harang 3 mm-nél; egy kör négy másodperc után.",
+            "reads": "Rayleigh: a késés miatt az egyik irányban több munkát nyerünk, mint amennyit a másikban veszítünk, és ez a maradék egyenlíti ki a súrlódást.",
+            "why": "A beállt csengő teljes mérlegét ellenőrzi: egyik oldalon a mágnes, a másikon a súrlódás és a harang.",
+            "step": "A veszteségeket csak a mozgásból olvassuk le: súrlódás szorozva a sebesség négyzetével, egy körre összeadva, és ütéskor a mozgási energia háromnegyede, mert a kalapács sebessége felét tartja meg. Az 5000 lépéses összeg magyarázza a kis tűrést."
+          }
+        }
+      },
+      "symbols": {
+        "doorbell_m": "a kar tömege a kalapáccsal",
+        "doorbell_x": "a kalapács helye a nyugalmi helytől a harang felé",
+        "doorbell_i": "áram a tekercsben",
+        "doorbell_U": "az elem feszültsége",
+        "doorbell_R": "a tekercs ellenállása",
+        "doorbell_tau": "időállandó, az áram késése",
+        "doorbell_L": "a tekercs induktivitása",
+        "doorbell_W": "a mágnes munkája a karon egy körben",
+        "doorbell_E": "energia a tekercs mágneses mezejében",
+        "doorbell_b": "súrlódás a sebességre vetítve",
+        "doorbell_t": "idő",
+        "doorbell_Wplus": "a mágnes munkája a karon a harang felé",
+        "doorbell_Wminus": "a mágnes munkája a karon visszafelé, negatív",
+        "doorbell_xK": "az a hely, ahol az érintkező nyílik",
+        "doorbell_B": "mágneses mező",
+        "doorbell_T": "idő a gombnyomástól az első nyitásig",
+        "doorbell_vG": "sebesség a harang megütésekor"
+      }
+    }
+  }
+}

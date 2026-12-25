@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "ecg": {
+      "at": {
+        "heart": "Bevor das Herz sich zusammenzieht, läuft eine elektrische Erregung durch seinen Muskel. Ihre Spannung ist bis an Arme und Beine zu messen, und ein EKG zeichnet sie auf.",
+        "you": "Drei Elektroden geben hier drei Kurven: Jede ist die Spannung zwischen zwei von ihnen. Drehen Sie den Pfeil im Herzen. Es bleibt derselbe Schlag, und doch sieht jede Kurve anders aus.",
+        "model": "Der Schlag auf dieser Seite ist erfunden und zeigt nur das Prinzip. Über ein wirkliches EKG sagt er nichts aus."
+      },
+      "view_scene": "Eine Person von vorn mit Elektroden an beiden Armen und am linken Bein; im Herzen ein Pfeil, auf den drei Seiten des Dreiecks seine Schatten",
+      "view_chart": "Ein Herzschlag in den Ableitungen I, II und III und die Spannungen in diesem Augenblick",
+      "view_trick": "Wie stark die Zacke in jeder Ableitung im Mittel ausschlägt, je nach Richtung des Pfeils: drei gleiche Wellen, um 60 Grad gegeneinander verschoben",
+      "scene": {
+        "right_arm": "rechter Arm",
+        "left_arm": "linker Arm",
+        "left_leg": "linkes Bein"
+      },
+      "chart": {
+        "axis_direction": "mittlere Richtung des Pfeils",
+        "leads_caption": "Derselbe Schlag in den drei Ableitungen, achtmal langsamer als in Wirklichkeit. Ein Kästchen ist 0.2 s breit und 0.5 mV hoch, wie ein grosses Kästchen auf EKG-Papier. P: die Vorhöfe; QRS, die Zacke: die Herzkammern; T: Die Kammern erholen sich.",
+        "trick_caption": "Was jede Ableitung im Mittel von der Zacke zeigt, bei richtig angeschlossenen Kabeln. 100 % heisst: Der Pfeil liegt genau längs der Ableitung. Die gestrichelte Linie ist Ihre Richtung."
+      },
+      "play": {
+        "title": "Drei Blicke auf denselben Schlag",
+        "hint": "Stellen Sie die Richtung auf 90°: In Ableitung I heben sich Auf und Ab auf. Vertauschen Sie danach bei 60° die Kabel an den Armen.",
+        "cables": "Vertauschte Kabel",
+        "cables_right": "keine",
+        "cables_arms": "beide Arme",
+        "cables_right_leg": "rechter Arm und Bein",
+        "cables_left_leg": "linker Arm und Bein",
+        "caption": "Die Person schaut Sie an, ihr rechter Arm ist also links im Bild. R, L und F heissen die Kabel. Der Pfeil fasst die ganze Erregung zusammen, die feine Schleife ist der Weg seiner Spitze. Die dicken Striche sind seine Schatten: So gross ist die Spannung in jeder Ableitung gerade.",
+        "axis": "Mittlere Richtung des Pfeils",
+        "axis_hint": "0° zeigt waagrecht zur linken Seite der Person, 90° zu den Füssen. Gemeint ist der Mittelwert über die ganze Zacke.",
+        "moment": "Zeit im Schlag",
+        "moment_hint": "Wer hier zieht, hält die Zeit an.",
+        "lead": "Zacke in {{lead}}",
+        "share_note": "Auf minus Ab; 100 % wären es längs des Pfeils",
+        "read": "Gelesene Richtung",
+        "read_note": "nur aus I und II",
+        "status": {
+          "up": "Im Mittel zeigt der Pfeil nach {{axis}}. Ableitung {{lead}} liegt ihm am nächsten: Dort schlägt die Zacke im Mittel am stärksten aus, nach oben.",
+          "down": "Im Mittel zeigt der Pfeil nach {{axis}}. Ableitung {{lead}} liegt ihm am nächsten, aber verkehrt herum: Dort schlägt die Zacke im Mittel am stärksten aus, nach unten.",
+          "across": "Im Mittel zeigt der Pfeil nach {{axis}}, quer zu Ableitung {{lead}}: Dort heben sich Auf und Ab der Zacke auf.",
+          "wrong": "Dasselbe Herz, andere Kabel: Aus I und II liest man {{read}} statt {{axis}}.",
+          "same": "Die Kabel sind vertauscht, und doch liest man {{axis}}: Bei dieser Richtung verrät sich der Tausch im Mittel nicht."
+        }
+      },
+      "model": {
+        "answer": "Ein EKG zeigt nicht, wie das Herz sich bewegt oder pumpt. Es zeigt, wie eine elektrische Erregung durch den Herzmuskel läuft, und jede Kurve nur jenen Teil davon, der längs ihrer beiden Elektroden liegt. Darum sieht derselbe Schlag in jeder Ableitung anders aus.",
+        "arrow": "Solange die Erregung unterwegs ist, ist ein Teil des Muskels schon erregt und der andere noch in Ruhe. Das wirkt nach aussen wie eine kleine Batterie mit Plus und Minus. Alles zusammengezählt ergibt einen Pfeil, der seine Länge und Richtung ständig ändert.",
+        "potential": "So hoch ist das elektrische Potential an einer Elektrode, die vom Herzen aus in der Richtung β liegt. Am höchsten ist es, wenn der Pfeil auf sie zeigt. Das gilt für einen Körper, der überall gleich gut leitet. Die Wurzel aus 3 legt nur das Mass fest: p ist so die Spannung, die eine Ableitung längs des Pfeils zeigt.",
+        "leads": "Ein EKG misst Unterschiede zwischen zwei Elektroden. Diese drei heissen Ableitung I, II und III.",
+        "shadow": "Bilden rechter Arm, linker Arm und Bein ein gleichseitiges Dreieck mit dem Herzen in der Mitte, wird aus dem Unterschied der Schatten des Pfeils auf eine Dreiecksseite. Liegt er längs der Seite, ist der Schatten so lang wie er selbst; liegt er quer, bleibt nichts.",
+        "numbers": "Beim Start der Seite zeigt der Pfeil im Mittel nach 60°, genau längs der Ableitung II. Sie zeigt die ganze Zacke, I und III zeigen im Mittel je die Hälfte.",
+        "sum": "Das gilt in jedem Augenblick und für jeden Körper, auch ohne gleichseitiges Dreieck: In der Summe fällt das Potential des linken Arms heraus. Die dritte Kurve folgt also immer aus den beiden anderen.",
+        "waves": "Zuerst werden die Vorhöfe erregt, das gibt die kleine Welle P. Dann folgen die Herzkammern mit der hohen Zacke QRS. Im Modell dauert sie 90 ms, bei Erwachsenen sind 80 bis 100 ms üblich. Bei der Welle T kehren die Kammern in die Ruhe zurück. Das beginnt aussen, wo die Erregung zuletzt ankam. Richtung und Vorzeichen sind beide umgekehrt, darum zeigt T meist auf dieselbe Seite wie die Zacke.",
+        "others": "Was der Schlag mit dem Blut macht und wie eine einzelne Faser erregt wird:"
+      },
+      "symbols": {
+        "phi": "Potential an einer Elektrode",
+        "p": "Länge des Pfeils, als Spannung längs von ihm",
+        "alpha": "Richtung des Pfeils; 0° nach links der Person, 90° zu den Füssen",
+        "beta": "Richtung vom Herzen zur Elektrode",
+        "U": "Spannung in Ableitung I, II und III",
+        "U_one": "Spannung in einer Ableitung",
+        "phis": "Potential am Kabel für den rechten Arm, den linken Arm und das Bein",
+        "lambda": "Richtung der Ableitung I, II und III",
+        "p_vec": "Pfeil des Herzens",
+        "t": "Zeit im Schlag",
+        "s": "Pfeil der Welle k an ihrem höchsten Punkt",
+        "tk": "Zeitpunkt der Welle k",
+        "w": "Dauer der Welle k (Standardabweichung)",
+        "alpha_mean": "mittlere Richtung des Pfeils während der Zacke",
+        "A": "Fläche der Zacke in Ableitung I und II, oben minus unten"
+      },
+      "computed": {
+        "beat_intro": "Der Schlag ist aus sechs Glockenkurven zusammengesetzt, jede mit eigener Richtung. Vier davon bilden die Zacke. Sie folgen den vier Schritten, die der Physiologe Richard Klabunde beschreibt: weg von der Scheidewand, zur Herzspitze, zum linken Arm und zuletzt zurück nach oben. Grösse, Dauer und Zeitpunkt sind gewählt, nicht gemessen.",
+        "beat": "Der Pfeil ist die Summe der sechs Wellen. Ihr Richtungsregler dreht danach den ganzen Schlag.",
+        "read_intro": "Die mittlere Richtung ist die des Pfeils, über die ganze Zacke aufsummiert. Zwei Ableitungen genügen, um sie zurückzulesen.",
+        "read": "Diese Formel von Novosel, Noll und Lüscher braucht nur die Kurven, nicht den Pfeil. In welcher Hälfte des Kreises die Richtung liegt, sagt das Vorzeichen von Ableitung I.",
+        "cables": "Das Gerät weiss nur, was an seinen Kabeln ankommt. Sind die beiden Arme vertauscht, steht Ableitung I auf dem Kopf, und II und III tauschen die Plätze. Aus 60° werden 120°. Nur bei 90° und bei −90° ändert dieser Tausch an der gelesenen Richtung nichts.",
+        "left_out": "Ein wirklicher Rumpf ist kein gleichseitiges Dreieck, und Lunge, Muskeln und Knochen leiten verschieden gut. Der Pfeil zeigt auch nach vorn oder hinten, was erst Elektroden auf der Brust erfassen; sechs der zwölf Ableitungen eines üblichen EKG kommen darum von dort. In einem wirklichen Herzen drehen sich ausserdem P, QRS und T nicht gemeinsam. Diese Seite hilft nicht, ein eigenes EKG zu beurteilen."
+      },
+      "sweet": {
+        "trick": "Drei Kurven, aber nur ein Pfeil: Jede Ableitung sieht seinen Schatten aus einer anderen Richtung. Zwei Schatten genügen, um den Pfeil in dieser Ebene wiederzufinden.",
+        "across": "Viel verrät gerade die Ableitung, in der sich Auf und Ab aufheben. Der Pfeil liegt dann im Mittel quer zu ihr, und es bleiben nur zwei Richtungen; welche es ist, zeigt das Vorzeichen einer anderen Ableitung. Bei 90° ist das Ableitung I, und II und III zeigen je 87 % nach oben.",
+        "history": "Willem Einthoven, nach dem das Dreieck heisst, liess die Leute Hände und Füsse in Eimer mit Salzwasser tauchen. Von ihm stammen auch die Buchstaben P, Q, R, S und T. 1924 erhielt er den Nobelpreis."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ecg": {
+          "along": {
+            "title": "Längs des Pfeils: die ganze Zacke",
+            "setting": "Der Pfeil zeigt im Mittel nach 60°, die Kabel sind richtig angeschlossen. Gesucht ist der Anteil in Ableitung II.",
+            "reads": "Laut Klabunde gibt eine Erregung in Richtung 60° den grössten Ausschlag in Ableitung II; Malmivuo und Plonsey nennen die Spannungen Projektionen des Pfeils.",
+            "why": "Prüft, dass Ableitung II wirklich nach 60° blickt. Dort ist der Schatten so lang wie der Pfeil."
+          },
+          "across": {
+            "title": "Quer zum Pfeil: nichts",
+            "setting": "Der Pfeil zeigt im Mittel nach 90°. Gesucht ist der Anteil in Ableitung I.",
+            "reads": "Laut Klabunde zeigt Ableitung I dann keinen Ausschlag, weil die Erregung quer zu ihr läuft.",
+            "why": "Prüft, dass sich Auf und Ab in Ableitung I aufheben. Die Kurve selbst ist dabei nicht flach."
+          },
+          "sum": {
+            "title": "I und III ergeben II: 0.766",
+            "setting": "Der Pfeil zeigt im Mittel nach 20°. Gesucht ist der Anteil in Ableitung II.",
+            "reads": "Nach dem Kirchhoffschen Gesetz ist II die Summe von I und III. Deren Schatten sind cos 20° und cos (−100°).",
+            "why": "Prüft, dass zwei Ableitungen die dritte festlegen. Ableitung III ist hier negativ, ein falsches Vorzeichen fiele also auf."
+          },
+          "read": {
+            "title": "Aus zwei Kurven die Richtung: −25°",
+            "setting": "Der Pfeil zeigt im Mittel nach −25°, also leicht nach oben. Gelesen wird nur aus I und II.",
+            "reads": "Die Formel von Novosel, Noll und Lüscher, mit den Schatten auf die Richtungen 0° und 60°.",
+            "why": "Prüft, dass die gelesene Richtung wieder die eingestellte ist, auch oberhalb der Waagrechten."
+          },
+          "swapped": {
+            "title": "Arme vertauscht: 120° statt 60°",
+            "setting": "Der Pfeil zeigt im Mittel nach 60°, die Kabel der beiden Arme sind vertauscht.",
+            "reads": "Laut Wikipedia kehrt sich Ableitung I um, und II und III tauschen die Plätze.",
+            "why": "Prüft, dass das Modell die Kabel verwechselt und nicht das Herz.",
+            "step": "Ableitung I zeigt −0.5 statt 0.5. Unter II steht, was sonst III ist, also 0.5. Die Formel gibt arctan(1.5 / −0.866) = −60°. Da Ableitung I negativ ist, kommt ein halber Kreis dazu: 120°."
+          },
+          "lasts": {
+            "title": "Die Zacke dauert 90 ms",
+            "setting": "Alles wie beim Start. Gezählt wird, solange der Pfeil der Zacke länger ist als ein Zwanzigstel seiner grössten Länge.",
+            "reads": "Wikipedia nennt für Erwachsene 80 bis 100 ms; verglichen wird mit der Mitte.",
+            "why": "Prüft, dass der erfundene Schlag so lange dauert wie ein üblicher. Erlaubt ist der ganze Bereich, also 11 % nach beiden Seiten."
+          }
+        }
+      },
+      "symbols": {
+        "ecg_U1": "Zacke in Ableitung I",
+        "ecg_U2": "Zacke in Ableitung II",
+        "ecg_U3": "Zacke in Ableitung III",
+        "ecg_p": "Zacke in einer Ableitung längs des Pfeils",
+        "ecg_alpha": "mittlere Richtung des Pfeils",
+        "ecg_U1_share": "Anteil in Ableitung I",
+        "ecg_U2_share": "Anteil in Ableitung II",
+        "ecg_alpha_swapped": "gelesene Richtung mit vertauschten Kabeln",
+        "ecg_U1_swapped": "Anteil in Ableitung I mit vertauschten Kabeln",
+        "ecg_U2_swapped": "Anteil in Ableitung II mit vertauschten Kabeln",
+        "ecg_t": "Dauer der Zacke QRS"
+      }
+    }
+  }
+}

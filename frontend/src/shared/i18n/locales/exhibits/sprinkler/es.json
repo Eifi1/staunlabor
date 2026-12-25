@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "sprinkler": {
+      "at": {
+        "lawn": "Un aspersor con dos brazos acodados gira solo: el agua sale disparada hacia un lado y el brazo retrocede hacia el otro.",
+        "tank": "Ahora está del todo bajo el agua y la bomba funciona al revés: aspira el agua por los brazos. ¿Gira entonces al revés, igual que antes o nada en absoluto?",
+        "you": "Primero, adivine. Luego haga que el aspersor sople y aspire, y cambie el cojinete."
+      },
+      "play": {
+        "title": "Aspersor en el tanque",
+        "hint": "Tras cada cambio, la imagen muestra cómo gira el aspersor a la larga. Ponga en marcha la bomba para ver también el arranque y la parada.",
+        "caption": "Visto desde arriba. Los puntos son agua; en los brazos van diez veces más despacio que el agua misma. La flecha indica hacia dónde gira el aspersor.",
+        "chart_caption": "Velocidad de giro en el tiempo: sobre cero, el aspersor retrocede ante sus chorros; bajo cero, gira hacia el agua que entra. A trazos, el valor a la larga.",
+        "pump": "Bomba",
+        "modes": {
+          "blow": "Soplar",
+          "suck": "Aspirar"
+        },
+        "bearing": "Cojinete",
+        "bearings": {
+          "fine": "Casi sin rozamiento",
+          "common": "Corriente"
+        },
+        "flow": "Agua por ambos brazos",
+        "flow_hint": "El doble de agua empuja cuatro veces más: hay más y va más rápido.",
+        "arm": "Longitud de un brazo",
+        "offset": "Chorros internos fuera del centro",
+        "offset_hint": "A qué distancia del centro apuntan los dos chorros dentro del cubo al aspirar. Con cero chocan de frente. 0,031 mm se ha elegido para que el aspersor gire unas 50 veces más despacio, como el medido.",
+        "status": {
+          "blow": "El agua sale disparada y el aspersor retrocede ante sus chorros: a la larga, {{blow}} vueltas por minuto.",
+          "blow_off": "La bomba está apagada. El agua de los brazos se detiene y frena el aspersor de un tirón; también lo frenan el agua del tanque y el cojinete.",
+          "jerk": "Un tirón al arrancar: el agua se pone en marcha y el aspersor gira hacia ella a un máximo de {{jerk}} vueltas por minuto.",
+          "suck": "El aspersor aspira y gira hacia el agua, al revés que cuando sopla: a la larga, {{suck}} vueltas por minuto, {{slower}} veces más despacio.",
+          "stands_after": "El aspersor aspira. Tras el tirón del arranque se detiene, aunque el agua sigue pasando por él.",
+          "stands": "El aspersor aspira y no se mueve: el cojinete lo retiene.",
+          "suck_off": "La bomba está apagada. El agua de los brazos se detiene y da al aspersor un tirón en sentido contrario.",
+          "off": "La bomba está apagada y el aspersor, quieto."
+        },
+        "stands": "está quieto",
+        "never": "con ningún caudal",
+        "blow_tile": "Soplando, a la larga",
+        "suck_tile": "Aspirando, al revés, a la larga",
+        "slower_tile": "Al revés, más despacio",
+        "jerk_tile": "Tirón al empezar a aspirar, máximo",
+        "jets_tile": "Momento de los chorros, brazos en reposo",
+        "inner_tile": "Momento al aspirar",
+        "water_tile": "Agua en el tubo",
+        "least_tile": "Sigue girando al aspirar desde"
+      },
+      "scene": {
+        "blow": "La bomba sopla",
+        "suck": "La bomba aspira",
+        "off": "Bomba apagada",
+        "settled": "a la larga",
+        "per_minute": "vueltas por minuto"
+      },
+      "chart": {
+        "axis_time": "Tiempo (s)",
+        "axis_speed": "Vueltas por minuto",
+        "off": "gris: bomba apagada"
+      },
+      "bend": {
+        "blow": "Soplar",
+        "suck": "Aspirar",
+        "jet": "Retroceso",
+        "pull": "Tirón hacia la boca",
+        "impact": "Impacto",
+        "rest_blow": "El brazo es empujado.",
+        "rest_suck": "Ambos se anulan."
+      },
+      "view_tank": "El aspersor visto desde arriba en el tanque, con el agua en sus brazos y ante sus bocas",
+      "view_chart": "Velocidad de giro del aspersor en el tiempo",
+      "view_bend": "Las fuerzas sobre un extremo acodado: a la izquierda al soplar, a la derecha al aspirar",
+      "model": {
+        "blow": "Al soplar, el agua se lleva momento angular: sale hacia un lado, así que el aspersor gira hacia el otro. El momento de fuerza es lo que los chorros se llevan cada segundo.",
+        "jets": "El momento es la masa de agua por segundo por su velocidad y por el brazo de palanca. Cuando el aspersor ya gira, resta velocidad a los chorros y el momento disminuye.",
+        "jets_numbers": "100 mL de agua por segundo pasan a 0,99 m/s por los dos tubos de 8 mm. Sobre brazos de 10 cm en reposo actúan 9947 µN·m. En este modelo el agua del tanque frena, y el aspersor se queda en 40,9 vueltas por minuto.",
+        "start": "Al aspirar, el agua parte del reposo y en el codo devuelve su momento angular al brazo. Si fluye de manera constante, al aspersor no le queda nada. Solo cuando cambia el flujo recibe un tirón.",
+        "stream": "El agua de los dos extremos acodados lleva este momento angular. Cuando arranca, los brazos reciben otro tanto en sentido contrario; cuando se detiene, lo devuelven.",
+        "start_numbers": "Sin freno alguno, aquí serían 17,9 vueltas por minuto. Si la bomba arranca en medio segundo, en el agua son 11,9, y pronto el impulso casi se ha agotado.",
+        "measured": "Y, sin embargo, sigue girando. En 2024, un equipo de la Universidad de Nueva York midió un aspersor con un cojinete casi sin rozamiento: al aspirar gira al revés de forma persistente, unas 50 veces más despacio que al soplar. En el codo, la fuerza centrífuga empuja el agua hacia un lado. Por eso los dos chorros no chocan del todo de frente dentro del cubo.",
+        "inner": "El momento angular que el agua aún conserva en el cubo es el que le falta al brazo: la masa de agua por segundo por su velocidad y por la distancia de los chorros internos al centro. El signo menos significa: hacia el agua.",
+        "fitted": "La distancia de 0,031 mm no está medida. Se ha elegido para que también nuestro aspersor gire unas 50 veces más despacio, a 0,81 vueltas por minuto. El momento es entonces de 3,1 µN·m, más de 3000 veces menor que el de los chorros al soplar. Un cojinete corriente, aquí con 300 µN·m, lo retiene sin esfuerzo.",
+        "history": "Por eso se discutió tanto tiempo. En 1883, Ernst Mach no vio ningún giro claro al aspirar. Richard Feynman lo probó en Princeton a principios de los años 1940, hasta que le estalló la botella. John Wheeler habló más tarde de un pequeño temblor al principio y de ningún movimiento después."
+      },
+      "computed": {
+        "system": "Una sola ecuación describe el aspersor en ambos sentidos: el momento angular que ganan los brazos es la suma de todos los momentos de fuerza. Al aspirar, el caudal cuenta como negativo.",
+        "balance": "Primero el tirón mientras cambia el caudal, luego el momento M del agua que fluye, de más arriba. En contra actúan el agua del tanque, con el cuadrado de la velocidad de giro, y el rozamiento del cojinete, siempre contra el movimiento.",
+        "drag": "Así frena el agua en reposo los dos brazos, calculados trozo a trozo como una varilla atravesada en la corriente.",
+        "solved": "Se calcula en pasos de 0,01 s con el método de Runge-Kutta. Si el momento no supera el rozamiento, los brazos quedan quietos. La velocidad a la larga sale directamente de la ecuación cuando ya nada cambia.",
+        "left_out": "Se suponen tubos de vidrio acrílico, de 8 mm por dentro y 10 mm por fuera, extremos acodados de 3 cm y un coeficiente de resistencia de 1,15. Se omiten el cubo, las paredes del tanque y los remolinos que dejan los chorros. El aspersor real gira de forma irregular al aspirar, y con poca agua no gira, porque entonces los remolinos de su cubo son simétricos. Nuestro modelo no conoce esos remolinos; con poca agua, aquí solo lo retiene el rozamiento."
+      },
+      "sweet": {
+        "backwards": "Uno querría pasar la película al revés: agua hacia dentro en vez de hacia fuera, así que giro contrario e igual de rápido. Pero aspirar no es soplar al revés. Al aspirar, dos fuerzas actúan sobre el extremo acodado.",
+        "caption": "Las fuerzas a lo largo del extremo acodado, para un brazo con 100 mL/s. Al aspirar, el pequeño resto no está dibujado.",
+        "cancel": "En el tubo la presión es menor que fuera, y eso tira del extremo hacia la boca, hacia el agua. Pero el agua que entra choca con la pared del codo y empuja con la misma fuerza en contra: aquí, 50 mN cada una. El chorro al soplar no tiene ese contrapeso, pues no choca con nada que pertenezca al aspersor.",
+        "rest": "Al aspirar solo queda un resto minúsculo, porque el agua no devuelve todo su momento angular. Ese resto hace girar el aspersor al revés, hacia el agua, si el cojinete lo permite.",
+        "hose": "Con cuánta fuerza empuja un chorro hacia atrás lo notan los bomberos:"
+      },
+      "symbols": {
+        "torque": "momento del agua que fluye sobre los brazos",
+        "rho": "densidad del agua",
+        "flow": "agua por segundo por ambos brazos juntos",
+        "flow_signed": "agua por segundo por ambos brazos, negativa al aspirar",
+        "speed": "velocidad del agua en el tubo",
+        "arm": "longitud de un brazo, del centro al codo",
+        "tip": "longitud del extremo acodado",
+        "omega": "velocidad de giro, positiva al alejarse de los chorros",
+        "stream": "momento angular del agua en los extremos acodados",
+        "offset": "distancia de los chorros internos al centro",
+        "inertia": "momento de inercia de los brazos con el agua que contienen y la que arrastran",
+        "time": "tiempo",
+        "drag": "freno del agua en reposo sobre los brazos",
+        "friction": "rozamiento en el cojinete",
+        "drag_coefficient": "coeficiente de resistencia de un tubo atravesado en la corriente",
+        "outer": "diámetro exterior del tubo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sprinkler_m": "momento del agua que fluye sobre los brazos",
+        "sprinkler_rho": "densidad del agua",
+        "sprinkler_q": "agua por segundo por ambos brazos juntos",
+        "sprinkler_w": "velocidad del agua en el tubo",
+        "sprinkler_r": "longitud de un brazo, del centro al codo",
+        "sprinkler_l": "longitud del extremo acodado",
+        "sprinkler_omega": "velocidad de giro, positiva al alejarse de los chorros",
+        "sprinkler_e": "distancia de los chorros internos al centro",
+        "sprinkler_j": "momento de inercia de los brazos con el agua que contienen y la que arrastran",
+        "sprinkler_k": "freno del agua en reposo sobre los brazos",
+        "sprinkler_friction": "rozamiento en el cojinete",
+        "sprinkler_cd": "coeficiente de resistencia de un tubo atravesado en la corriente",
+        "sprinkler_d": "diámetro exterior del tubo",
+        "sprinkler_a": "sección interior de un tubo",
+        "sprinkler_dp": "presión exterior menos presión en el tubo",
+        "sprinkler_out": "velocidad de giro al soplar",
+        "sprinkler_in": "velocidad de giro al aspirar"
+      },
+      "cases": {
+        "sprinkler": {
+          "suction": {
+            "title": "989 Pa menos en el tubo que aspira",
+            "setting": "Aspirar, 100 mL/s, brazos de 0,10 m, casi sin rozamiento.",
+            "reads": "La diferencia de presión que Jenkins deduce para un tubo que aspira.",
+            "why": "Comprueba el tirón que se anula con el impacto."
+          },
+          "jets": {
+            "title": "Los chorros lo giran con 9947 µN·m",
+            "setting": "Soplar, 100 mL/s, brazos de 0,10 m, casi sin rozamiento.",
+            "reads": "La ecuación de Euler para turbinas, con los brazos en reposo: el agua llega al centro sin momento angular.",
+            "why": "Comprueba qué impulsa el aspersor al soplar."
+          },
+          "blowing": {
+            "title": "Soplando, 40,9 vueltas por minuto",
+            "setting": "Soplar, 100 mL/s, brazos de 0,10 m, casi sin rozamiento.",
+            "reads": "La ecuación de Euler para brazos que giran y el coeficiente de resistencia de alambres y cables de Wikipedia.",
+            "why": "Comprueba dónde se equilibran impulso y freno.",
+            "step": "El momento de los chorros, menos lo que le resta el giro, es igual a la resistencia de los dos brazos y al rozamiento del cojinete. Resulta una ecuación de segundo grado para la velocidad de giro."
+          },
+          "start": {
+            "title": "Sin freno, el tirón daría 17,9 vueltas por minuto",
+            "setting": "Aspirar, 100 mL/s, brazos de 0,10 m, casi sin rozamiento.",
+            "reads": "Jenkins: cuando el agua se pone en marcha, el aspersor recibe el momento angular en sentido contrario.",
+            "why": "Comprueba el tirón del arranque, antes de que lo frenen el agua y el cojinete.",
+            "step": "El agua de los dos extremos corre de través al brazo, con el brazo como palanca. Su momento angular, dividido por el momento de inercia de tubos, contenido y agua desplazada, es la velocidad de giro."
+          },
+          "slower": {
+            "title": "Al revés, unas 50 veces más despacio",
+            "setting": "Aspirar, 100 mL/s, brazos de 0,10 m, casi sin rozamiento.",
+            "reads": "Lo que midió en 2024 el equipo de la Universidad de Nueva York.",
+            "why": "No es una predicción: la distancia de los chorros internos se ha elegido para que salga esta proporción. El caso asegura que sigue encajando."
+          },
+          "least": {
+            "title": "Por debajo de 57 mL/s lo retiene el cojinete",
+            "setting": "Aspirar, 100 mL/s, brazos de 0,10 m, casi sin rozamiento.",
+            "reads": "El impulso por el momento angular de los chorros internos que halló la medición de 2024.",
+            "why": "Comprueba desde qué caudal sigue girando en este modelo el aspersor que aspira.",
+            "step": "El momento crece con el cuadrado del caudal. Se busca el caudal con el que iguala justo el rozamiento del cojinete."
+          }
+        }
+      }
+    }
+  }
+}

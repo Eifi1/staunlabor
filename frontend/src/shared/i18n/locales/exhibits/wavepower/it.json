@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "wavepower": {
+      "at": {
+        "sea": "In mare aperto galleggia una boa rotonda, larga 10 m. Ogni onda la solleva e la abbassa. Un cavo la lega a un generatore sul fondo: quando la boa si muove, il generatore la frena e ne ricava elettricità.",
+        "you": "Lei sceglie l’onda, il pescaggio della boa e quanto frena il generatore. Confronti ciò che porta un metro d’onda con ciò che ne prende la boa. Poi metta la boa a tempo con l’onda."
+      },
+      "view_scene": "Una boa in un’onda, vista di lato, con un cavo fino al generatore sul fondo; in alto la potenza che porta un metro di cresta e la potenza nel generatore",
+      "view_trace": "L’altezza dell’acqua e l’altezza della boa durante due onde",
+      "view_capture": "Quanta cresta la boa può svuotare al massimo a seconda del periodo dell’onda: per due pescaggi e come limite",
+      "scene": {
+        "deep": "{{m}} m sott’acqua",
+        "generator": "Generatore",
+        "crest": "Un metro d’onda",
+        "taken": "Nel generatore",
+        "kw": "{{kw}} kW"
+      },
+      "chart": {
+        "axis_time": "secondi",
+        "axis_period": "periodo dell’onda in secondi",
+        "wave": "Acqua",
+        "buoy": "Boa",
+        "limit": "limite",
+        "deep": "pesca {{m}} m",
+        "trace_caption": "L’altezza dell’acqua senza la boa e l’altezza della boa. A tempo, la boa segue l’onda con un quarto di periodo di ritardo e oscilla più di essa.",
+        "capture_caption": "Quanti metri di cresta svuota la boa con il freno migliore, con onde alte 1,5 m. Ogni pescaggio ha il suo periodo. Tratteggiata: la larghezza della boa, 10 m."
+      },
+      "play": {
+        "title": "Mettere la boa a tempo",
+        "hint": "Cominci con «A tempo». Cerchi poi il freno migliore e infine cambi l’altezza dell’onda.",
+        "caption": "Lunghezza e profondità nella stessa scala, il su e giù ingrandito due volte. L’onda è disegnata come correrebbe senza la boa. Se la regolazione chiede più di 3 m di corsa, la boa urta i fermi in alto e in basso. Per le onde lunghe il fondo è disegnato troppo vicino.",
+        "height": "Altezza dell’onda",
+        "height_hint": "Dal cavo alla cresta. Alta il doppio, porta quattro volte tanto.",
+        "period": "Periodo dell’onda",
+        "period_hint": "Il tempo da una cresta alla successiva. I periodi più lunghi sono di onde più lunghe.",
+        "draft": "Pescaggio della boa",
+        "draft_hint": "Quanto la boa scende nell’acqua. Più scende, più pesa e più lentamente oscilla da sola.",
+        "brake": "Freno del generatore",
+        "brake_hint": "La forza in kilonewton a un metro al secondo. Troppo debole rende poco, troppo forte tiene ferma la boa.",
+        "tune": "A tempo",
+        "best": "Freno migliore",
+        "flux": "Un metro di cresta porta",
+        "power": "Il generatore prende",
+        "capture": "Quanto una cresta di",
+        "capture_note": "limite: {{most}} m",
+        "own": "Periodo della boa da sola",
+        "own_note": "onda: {{period}} s",
+        "swing": "Oscillazione della boa",
+        "swing_note": "corsa: {{most}} m in su e in giù",
+        "late": "Ritardo della boa",
+        "late_note": "in periodi; 0,25 è a tempo",
+        "status": {
+          "stops": "Qui la boa dovrebbe oscillare di {{swing}} m, ma ha solo 3 m di corsa. Freni di più.",
+          "step": "A tempo: la boa prende quanto portano {{wide}} m di cresta.",
+          "quick": "Troppo svelta: da sola la boa oscilla in {{own}} s, l’onda ci mette {{period}} s. Prende quanto portano {{wide}} m di cresta.",
+          "slow": "Troppo lenta: da sola la boa oscilla in {{own}} s, l’onda ci mette solo {{period}} s. Prende quanto portano {{wide}} m di cresta."
+        }
+      },
+      "model": {
+        "flux_intro": "Un’onda porta energia: acqua sollevata sopra la quiete e acqua in movimento. Questa energia viaggia con l’onda. Ci si chiede quanta ne arriva ogni secondo su un metro di cresta.",
+        "flux": "L’altezza conta al quadrato: alta il doppio, quattro volte tanto. Il periodo conta una volta, perché le onde più lunghe portano la loro energia più in fretta. La formula vale per un’onda regolare in acque profonde.",
+        "flux_numbers": "L’onda dell’inizio, alta 1,5 m con un periodo di 8 s, porta 17,7 kW a ogni metro. Con 3 m di altezza sono 71 kW.",
+        "sea": "In mare corrono molte onde mescolate. Si indica allora l’altezza «significativa», e un mare così porta la metà di un’onda regolare di quell’altezza. Wikipedia dà 36 kW al metro per 3 m e 8 s, e circa 1,7 MW per le tempeste più grandi, con 15 m e 15 s.",
+        "own_intro": "Se si spinge giù una boa che galleggia e la si lascia andare, sale e scende. La spinta dell’acqua la richiama, la sua massa la porta oltre. Ha dunque un periodo proprio.",
+        "own": "Conta solo fin dove scende la boa, più un pezzo per l’acqua che oscilla con lei sotto il fondo. Per questa boa larga 10 m sono 2,1 m.",
+        "own_numbers": "Con 5 m di pescaggio oscilla in 5,4 s, troppo in fretta per un’onda di 8 s. Con 13,8 m sono 8,0 s. Allora però sposta 1111 t d’acqua invece di 403 t, e pesa altrettanto.",
+        "limit_intro": "Ciò che sale e scende fa a sua volta onde, e in tutte le direzioni. Questo costa potenza. Perciò una boa stretta non può ricavare dall’onda quanto vuole.",
+        "limit": "Con un semplice su e giù non si ottiene più di questa striscia di cresta. La larghezza della boa non compare, solo la lunghezza dell’onda.",
+        "limit_numbers": "Con 8 s l’onda è lunga 100 m e il limite è di 15,9 m. Una boa larga 10 m può dunque prendere più di quanto le corre incontro."
+      },
+      "computed": {
+        "motion_intro": "La boa è un oscillatore smorzato, mosso dall’onda.",
+        "motion": "A sinistra ci sono l’inerzia, la frenata e la spinta dell’acqua, a destra la forza dell’onda. La boa è frenata due volte: dal generatore e dalle onde che fa lei stessa.",
+        "push_intro": "La pressione dell’onda sul fondo della boa si indebolisce con la profondità. Quanto costano le onde proprie segue solo da questa forza, secondo Falnes e Kurniawan.",
+        "push": "La boa più profonda ne sente quindi meno: con 5 m di pescaggio l’onda dell’inizio spinge al massimo con 433 kN, con 13,8 m solo con 249 kN.",
+        "power_intro": "Ne segue quanto prende in media il generatore.",
+        "power": "X è ciò che resta tra l’inerzia e la spinta dell’acqua. A tempo si annullano, e X è zero.",
+        "best": "Il freno migliore è forte quanto tutto il resto che trattiene la boa. Se la corsa non basta, frena quel tanto che la boa arrivi a 3 m.",
+        "chosen": "Abbiamo scelto noi la larghezza di 10 m e la corsa di 3 m in su e in giù. L’acqua che oscilla con la boa è quella sotto un corpo del tutto piatto, secondo Kuchly e coautori. Poiché la boa ha il fondo piatto, lo usiamo per ogni pescaggio. Con la forma della fonte per un corpo così profondo, la boa con 13,8 m di pescaggio oscillerebbe in 7,8 s invece di 8,0 s.",
+        "left_out": "Tralasciati: molte onde mescolate, onde ripide e frangenti, attrito e vortici, le perdite del generatore. Manca anche che l’onda muove l’acqua attorno al fondo della boa; questo indebolirebbe la forza di circa il 13 %, a tempo e con 8 s. Con 6 s l’onda è lunga solo 56 m e la boa non è più stretta al confronto: lì i numeri sono i più grossolani. Un cavo può solo tirare; si calcola come se restasse sempre teso e frenasse in entrambi i sensi. E il fondo qui non influisce sull’onda: vale se è più profondo di mezza lunghezza d’onda, cioè, con 12 s, di 112 m."
+      },
+      "sweet": {
+        "answer": "In un’onda ce n’è molta: con quella dell’inizio arrivano 17,7 kW su ogni metro, senza sosta. La boa con 5 m di pescaggio ne prende 27 kW nel modello, quanto portano 1,5 m di cresta.",
+        "step": "Messa a tempo, la stessa boa con lo stesso freno prende 190 kW, circa sette volte tanto, benché l’onda la spinga meno. Oscilla di 2,5 m, l’onda stessa solo di 0,75 m. Conta il momento: la boa sale più in fretta quando l’onda la solleva di più. È allora in ritardo di un quarto di periodo.",
+        "waves": "Come fa una boa a prendere più di quanto le corre incontro? Fa onde proprie, e dietro di lei queste cancellano una parte di quelle in arrivo. Ciò che là manca è nella boa. Al limite, restituisce nelle proprie onde quanto prende il generatore.",
+        "way": "Con il freno migliore sono 217 kW, o 12,3 m di cresta. Per arrivare al limite manca la corsa. Con onde di 0,5 m basta, e sono 15,9 m. Con onde di 3 m sono solo 7,2 m, anche se in tutto più potenza.",
+        "real": "Il periodo del mare cambia, e nessuno costruisce ogni volta un’altra boa. Si può invece guidare il movimento. Secondo Wikipedia la boa di CorPower ha una «molla negativa» e regola con quanto ritardo segue l’onda. Questa pagina non lo calcola.",
+        "swell": "Perché le onde lunghe di una tempesta arrivano per prime:",
+        "wind": "Nemmeno il vento cede tutto:"
+      },
+      "symbols": {
+        "J": "potenza per metro di cresta",
+        "rho": "densità dell’acqua di mare",
+        "g": "accelerazione di gravità",
+        "H": "altezza dell’onda dal cavo alla cresta",
+        "T": "periodo dell’onda",
+        "T0": "periodo della boa da sola",
+        "d": "pescaggio della boa",
+        "dw": "aggiunta per l’acqua che oscilla con lei",
+        "wmax": "striscia di cresta più larga che la boa può svuotare",
+        "lambda": "lunghezza dell’onda",
+        "z": "altezza della boa sopra la quiete; un punto: velocità, due: accelerazione",
+        "M": "massa della boa e dell’acqua che oscilla con lei",
+        "R": "frenata delle onde proprie",
+        "B": "frenata del generatore",
+        "stiff": "spinta dell’acqua per metro, con la sezione S",
+        "F": "forza massima dell’onda",
+        "omega": "pulsazione dell’onda, 2π diviso per il periodo",
+        "S": "sezione della boa",
+        "k": "numero d’onda, 2π diviso per la lunghezza dell’onda",
+        "P": "potenza media nel generatore",
+        "X": "ciò che resta tra inerzia e spinta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wavepower": {
+          "flux": {
+            "title": "Un metro d’onda: 17,7 kW",
+            "setting": "Onda alta 1,5 m, periodo 8 s.",
+            "reads": "Khedkar e coautori danno la formula della potenza al metro in acque profonde.",
+            "why": "Verifica la risposta alla domanda di questa pagina."
+          },
+          "sea": {
+            "title": "Un mare di 3 m: 36 kW",
+            "setting": "Onda regolare alta 2,12 m, periodo 8 s.",
+            "reads": "Wikipedia calcola 36 kW al metro per 3 m di altezza significativa e 8 s. Secondo Gambarini e coautori un’onda regolare ne porta altrettanta se è √2 volte più bassa.",
+            "why": "Verifica la potenza con un mare mosso. Wikipedia arrotonda il fattore da 0,49 a 0,5, perciò è ammesso il 2,5 %."
+          },
+          "length": {
+            "title": "La lunghezza dell’onda: 99,9 m",
+            "setting": "Periodo 8 s, acque profonde.",
+            "reads": "Khedkar e coautori danno la lunghezza in acque profonde.",
+            "why": "Verifica la lunghezza da cui segue il limite della boa."
+          },
+          "own": {
+            "title": "Il periodo della boa: 8,0 s",
+            "setting": "Boa larga 10 m, pescaggio 13,8 m.",
+            "reads": "Kuchly e coautori calcolano l’acqua che oscilla con un cilindro galleggiante e da essa il suo periodo.",
+            "why": "Verifica quando la boa è a tempo.",
+            "step": "Si usa la loro formula per un corpo molto piatto. L’acqua che oscilla agisce allora come se la boa scendesse di 4a/(3π) in più, qui 2,1 m. «Molto piatto» non è del tutto piatto, perciò è ammesso uno scarto dello 0,01 %. Ma la boa scende a quasi tre volte il suo raggio. Per un corpo così profondo la fonte stessa dà 7,8 s. La pagina prende quello piatto perché il fondo della boa è piatto."
+          },
+          "widest": {
+            "title": "La striscia più larga: 15,9 m",
+            "setting": "Onda alta 0,5 m, periodo 8 s, pescaggio 13,8 m, freno migliore.",
+            "reads": "Stansell e Pizer: il limite di una boa stretta che sale e scende è la lunghezza dell’onda divisa per 2π.",
+            "why": "Verifica che la boa a tempo raggiunge il limite. Il pescaggio è arrotondato a 10 cm, perciò è ammesso lo 0,1 %."
+          },
+          "short": {
+            "title": "Quando la corsa non basta: 12,3 m",
+            "setting": "Onda alta 1,5 m, periodo 8 s, pescaggio 13,8 m, freno migliore.",
+            "reads": "Stansell e Pizer danno ciò che resta con un volume limitato; Falnes e Kurniawan indeboliscono la pressione dell’onda con la profondità.",
+            "why": "Verifica la boa alla fine dei suoi 3 m di corsa.",
+            "step": "Il volume è la sezione per 3 m, ridotto dello stesso fattore della pressione dell’onda sul fondo della boa, 0,42. Il pescaggio è arrotondato, perciò è ammesso uno scarto dello 0,1 %."
+          }
+        }
+      },
+      "symbols": {
+        "wavepower_J": "potenza per metro di cresta",
+        "wavepower_rho": "densità dell’acqua di mare",
+        "wavepower_g": "accelerazione di gravità",
+        "wavepower_H": "altezza dell’onda regolare",
+        "wavepower_T": "periodo dell’onda",
+        "wavepower_lambda": "lunghezza dell’onda",
+        "wavepower_d": "pescaggio della boa",
+        "wavepower_a": "raggio della boa",
+        "wavepower_w": "striscia di cresta che porta quanto prende la boa",
+        "wavepower_J_kw": "potenza per metro di cresta, in kilowatt",
+        "wavepower_Hs": "altezza significativa del mare",
+        "wavepower_T0": "periodo della boa da sola",
+        "wavepower_dw": "aggiunta per l’acqua che oscilla con lei",
+        "wavepower_wmax": "striscia di cresta più larga",
+        "wavepower_k": "numero d’onda",
+        "wavepower_V": "volume efficace",
+        "wavepower_s": "corsa della boa dalla quiete"
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "starcover": {
+      "view_shadow": "Links zieht der Schatten eines Asteroiden über eine Reihe von Beobachtenden, rechts steht für jeden, von wann bis wann der Stern weg war",
+      "view_trick": "Dieselben Balken zweimal: links mit richtigen Uhren als Umriss des Steins, rechts mit falschen Uhren gegeneinander verschoben",
+      "scene": {
+        "ground": "Am Boden",
+        "record": "Der Stern ist weg",
+        "seconds": "Sekunden vor und nach der Mitte",
+        "km": "{{km}} km"
+      },
+      "trick": {
+        "right": "Uhren richtig",
+        "wrong": "Uhren falsch",
+        "size": "Durchmesser {{km}} km",
+        "caption": "Rechts geht jede Uhr anders falsch, meist um bis zu 1 s. Jeder Balken rutscht, keiner wird länger oder kürzer."
+      },
+      "at": {
+        "night": "Nacht, irgendwo auf der Erde. Zwanzig Leute stehen in einer langen Reihe und schauen alle denselben Stern an. Ein Asteroid zieht vor ihm durch. Er selbst ist von blossem Auge nicht zu sehen, aber sein Schatten fegt über den Boden.",
+        "watch": "Bei manchen geht der Stern für einige Sekunden aus, bei anderen nicht. Jeder stoppt nur seine Zeit. Was weiss man danach über den Stein?"
+      },
+      "play": {
+        "title": "Den Schatten stoppen",
+        "hint": "Lassen Sie den Schatten durchziehen. Machen Sie dann die Uhren falsch, und schauen Sie, welche Zahl sich nicht bewegt.",
+        "caption": "Links von oben: der Schatten und die Beobachtenden, gefüllt, solange sie den Stern sehen. Rechts ist jeder Balken so lang wie das Stück Stein, das den Stern verdeckte. Bei sehr falschen Uhren rutschen Balken über den Rand.",
+        "pass": "Schatten durchziehen lassen",
+        "redraw": "Neue Fehler auslosen",
+        "shape": "Der Stein",
+        "shapes": {
+          "ellipse": "Oval",
+          "twin": "Zwei Klumpen"
+        },
+        "outline": "Umriss des Steins zeigen",
+        "outline_hint": "Den wahren Umriss, den die Beobachtenden nicht kennen.",
+        "count": "Beobachtende",
+        "count_hint": "Sie stehen gleichmässig verteilt. Die Reihe ist im Modell anderthalbmal so lang wie der Stein.",
+        "clock": "Uhren gehen falsch um",
+        "clock_hint": "Typischer Fehler einer Uhr. Er trifft Anfang und Ende gleich.",
+        "press": "Drücken ist ungenau um",
+        "press_hint": "Typischer Fehler jedes einzelnen Drückens, einmal zu früh, einmal zu spät.",
+        "tilt": "Drehung des Steins",
+        "tilt_hint": "Winkel zwischen der langen Achse und dem Weg des Schattens.",
+        "length": "Länge des Steins",
+        "length_hint": "Das Längste, was sein Schatten messen kann.",
+        "ratio": "Breite zu Länge",
+        "ratio_hint": "1 ist rund.",
+        "speed": "Tempo des Schattens",
+        "speed_hint": "Es folgt aus den Bahnen von Erde und Asteroid und ist vorher bekannt.",
+        "measured_tile": "Gemessener Durchmesser",
+        "measured_note": "±{{km}} km durch das Drücken",
+        "measured_none": "braucht mindestens zwei Zeiten",
+        "true_tile": "Wahrer Durchmesser",
+        "time_tile": "Längste Zeit",
+        "chord_tile": "Längstes Stück Stein",
+        "strip_tile": "Abstand der Leute",
+        "area_tile": "Gemessene Schattenfläche",
+        "shift_tile": "Rutschen durch die Uhr",
+        "status": {
+          "passing": "Der Schatten zieht durch.",
+          "none": "Niemand hat eine Zeit gemeldet. Der Schatten ging zwischen den Leuten durch.",
+          "one": "Eine einzige Zeit: {{time}} s, also {{km}} km Stein an dieser Stelle. Mehr verrät sie nicht.",
+          "sized": "{{hits}} von {{of}} haben eine brauchbare Zeit gemeldet. Ihre Zeiten ergeben {{km}} km mittleren Durchmesser, wahr sind {{real}} km.",
+          "clock": "Die falschen Uhren haben die Balken verschoben, nicht verlängert.",
+          "press": "Das ungenaue Drücken macht Balken länger oder kürzer.",
+          "lost": "Der Schatten ging über jemanden hinweg, aber es kam keine brauchbare Zeit heraus: Das Drücken war zu ungenau."
+        }
+      },
+      "model": {
+        "shadow": "Der Stern ist so weit weg, dass sein Licht parallel ankommt. Darum ist der Schatten auf der Erde so gross wie der Asteroid selbst. Er bewegt sich mit einigen Kilometern in der Sekunde. Wie schnell genau, sagen die Bahnen.",
+        "chord": "Tempo mal Zeit ist eine Länge: So viel Stein zog vor dem Stern durch. Weil jeder an einem anderen Ort steht, misst jeder ein anderes Stück.",
+        "line": "Legt man die Stücke im richtigen Abstand nebeneinander, entsteht der Umriss. Jedes Stück steht für den Streifen Boden um seine Person.",
+        "area": "Alle Stücke zusammengezählt, mal die Breite eines Streifens, geben ungefähr die Fläche des Schattens.",
+        "size": "Der mittlere Durchmesser ist der einer Kreisscheibe mit derselben Fläche.",
+        "numbers": "Auf der Seite ist der Stein zu Beginn 100 km lang und 70 km breit, die Leute stehen 7.5 km auseinander. Zehn von zwanzig sehen den Stern verschwinden, am längsten für 4.43 s. Das sind 88.7 km Stein. Zusammen ergeben sie 83.4 km mittleren Durchmesser, wahr sind 83.7.",
+        "clocks": "Eine Uhr, die falsch geht, verschiebt Anfang und Ende gleich weit. Das Stück rutscht im Bild nach vorn oder nach hinten.",
+        "shift": "So weit rutscht es. Bei 20 km/s und 1 s Fehler sind es schon 20 km."
+      },
+      "computed": {
+        "solved": "Die Seite rechnet mit fertigen Formeln, ohne Zeitschritte. Die Fehler der Uhren und des Drückens lost sie aus Glockenkurven.",
+        "spread": "So unsicher wird der Durchmesser durch das Drücken, ungefähr. Bei 0.2 s je Drücken und zwanzig Leuten ist es 1.0 km.",
+        "more": "Mit zehn Leuten sind es 1.5 km, mit vierzig 0.7 km: Viermal so viele Leute halbieren den Fehler etwa. Dazu kommt, dass zwischen den Leuten Lücken bleiben.",
+        "left_out": "Weggelassen sind Wolken, das Drehen des Steins, das Licht, das sich um den Rand beugt, und eine falsche Vorhersage des Wegs. Wer von Auge stoppt, reagiert bei einem hellen Stern bis zu etwa 1.5 s zu spät. Heute zeichnen meist Videokameras mit genauer Zeit auf. Und ein Schatten ist flach: Wie dick der Stein in Blickrichtung ist, verrät er nicht."
+      },
+      "sweet": {
+        "answer": "Man stoppt, wie lange er einen Stern verdeckt. Tempo des Schattens mal Zeit ist die Länge des Steins an dieser Stelle. Viele Leute nebeneinander messen viele solche Stücke, und die zeichnen seinen Umriss.",
+        "slide": "Das Schöne daran: Für die Grösse müssen die Uhren nicht einmal gleich gehen. Eine falsche Uhr verschiebt ein Stück, macht es aber nicht länger. Die Summe bleibt, also auch die Fläche. Nur für die Form müssen alle Uhren stimmen.",
+        "real": "Am 29. Mai 1983 verfolgte man an 130 Orten, wie der Asteroid Pallas einen Stern verdeckte. Im Juli 2017 warteten 24 Stationen auf den Schatten von Arrokoth, weit hinter Neptun. Fünf trafen ihn, und ihre fünf Stücke verrieten zwei aneinanderklebende Klumpen. Am 1. Januar 2019 flog eine Raumsonde vorbei und bestätigte es.",
+        "transit_link": "Auch ein ferner Planet verrät sich, wenn er vor seinem Stern durchzieht:",
+        "rubble_link": "Woraus viele Asteroiden bestehen:"
+      },
+      "symbols": {
+        "L": "Länge des Steins, die Person Nummer i misst",
+        "v": "Tempo des Schattens",
+        "T": "Zeit, für die der Stern bei Person Nummer i weg ist",
+        "A": "Fläche des Schattens",
+        "w": "Breite des Streifens, für den eine Person steht",
+        "d": "mittlerer Durchmesser",
+        "x": "Strecke, um die ein Stück rutscht",
+        "u": "Fehler einer Uhr",
+        "sd": "Unsicherheit des Durchmessers",
+        "s": "typischer Fehler eines Drückens",
+        "n": "Zahl der Leute, die eine Zeit gemeldet haben"
+      }
+    },
+    "checks": {
+      "cases": {
+        "starcover": {
+          "diomedes": {
+            "title": "6 Sekunden für 101.5 km",
+            "setting": "Ein runder Stein von 101.504 km, 16.49 km/s, eine Person in der Mitte.",
+            "reads": "Länge durch Tempo gibt die Zeit, für die der Stern weg ist.",
+            "why": "Prüft gegen eine echte Messung: K. Bender stoppte beim Asteroiden Diomedes am 1. November 2020 6.157 s. Das Modell sagt 6.155 s."
+          },
+          "central": {
+            "title": "Vier Bilder lang dunkel",
+            "setting": "Ein runder Stein von 40 km, 20 km/s, eine Person in der Mitte.",
+            "reads": "Länge durch Tempo gibt die Zeit, für die der Stern weg ist.",
+            "why": "Prüft gegen die Planung für Arrokoth: vier Bilder zu je 0.5 s."
+          },
+          "clock": {
+            "title": "0.86 Sekunden sind 21 km",
+            "setting": "25 km/s, die Uhren gehen um 0.86 s falsch.",
+            "reads": "Tempo mal Zeitfehler gibt die Strecke, um die ein Stück rutscht.",
+            "why": "Prüft, was ein Zeitfehler am Ort ausmacht: hier 21.5 km, in der Quelle gerundet 21."
+          },
+          "mathilde": {
+            "title": "Der Durchmesser von Mathilde",
+            "setting": "Ein ovaler Stein von 68.1 mal 44.0 km, vierzig Leute.",
+            "reads": "Für ein Oval ist der mittlere Durchmesser die Wurzel aus Länge mal Breite.",
+            "why": "Prüft den Weg über die Fläche: 54.8 km aus den gestoppten Zeiten, 54.7 km in der Quelle."
+          },
+          "band": {
+            "title": "So breit wie der Stein",
+            "setting": "Ein runder Stein von 100 km, vierzig Leute, je 3.75 km auseinander.",
+            "reads": "Die Zahl der Leute im Schatten mal ihren Abstand gibt die Breite des Bands.",
+            "why": "Prüft, dass das Schattenband so breit ist wie der Stein. 26 Leute stehen darin, das macht 97.5 km; genauer als ein Abstand geht es nicht."
+          },
+          "slid": {
+            "title": "Falsche Uhren, gleiche Grösse",
+            "setting": "Ein runder Stein von 100 km, zwanzig Leute, die Uhren gehen um 1 s falsch.",
+            "reads": "Die Summe der Längen mal den Abstand gibt die Fläche, daraus folgt der Durchmesser.",
+            "why": "Prüft, dass die falschen Uhren am Durchmesser nichts ändern: 100.4 km mit und ohne sie.",
+            "step": "Die Quellen sagen, dass nur die Lage der Stücke leidet, nicht ihre Länge, und dass Flächen aus gleich langen Stücken gleich gross sind. Jedes Stück eines runden Steins folgt aus dem Satz des Pythagoras."
+          }
+        }
+      },
+      "symbols": {
+        "starcover_T": "Zeit, für die der Stern weg ist",
+        "starcover_L": "Länge des Steins an dieser Stelle",
+        "starcover_v": "Tempo des Schattens",
+        "starcover_x": "Strecke, um die ein Stück rutscht",
+        "starcover_u": "Fehler der Uhr",
+        "starcover_d": "mittlerer Durchmesser",
+        "starcover_a": "Länge des Ovals",
+        "starcover_b": "Breite des Ovals",
+        "starcover_n": "Zahl der Leute im Schatten",
+        "starcover_w": "Abstand der Leute",
+        "starcover_Li": "Länge des Steins, die Person Nummer i misst"
+      }
+    }
+  }
+}

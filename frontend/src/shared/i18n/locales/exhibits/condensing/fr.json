@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "condensing": {
+      "at": {
+        "box": "Devant vous se trouve une boîte avec 216 atomes d’argon. Ils volent en tous sens, se repoussent quand ils se touchent et s’attirent quand ils s’approchent.",
+        "squeeze": "Vous comprimez la boîte jusqu’à moins de la moitié de sa largeur et vous la gardez chaude ou froide. Dans la boîte chaude, les atomes ne font que se serrer. Dans la froide, ils se rassemblent d’eux-mêmes en une goutte.",
+        "model": "Tout est calculé, rien n’est filmé : c’est un modèle avec peu d’atomes. Une seconde de film montre ce qui se passe en 0,024 milliardième de seconde. « Chaud » veut dire ici 180 K, soit −93 °C : chaud pour l’argon."
+      },
+      "view_scene": "Dessin : la boîte avec les atomes, vue de face",
+      "view_chart": "Graphique : la pression selon le volume",
+      "view_vdw": "Graphique : les courbes de van der Waals pour le dioxyde de carbone",
+      "chart": {
+        "bar": "pression (bar)",
+        "volume": "volume (l/mol)",
+        "yours": "votre gaz",
+        "warm": "enregistré, 180 K",
+        "cool": "enregistré, 120 K",
+        "caption": "De droite à gauche, la boîte se rétrécit. Au chaud, la pression monte sans cesse ; au froid, non. Ce qui dépasse est dessiné au bord."
+      },
+      "vdw": {
+        "warm": "50 °C",
+        "critical": "30,4 °C, critique",
+        "cold": "0 °C",
+        "loop": "boucle de l’équation",
+        "caption": "Sous la température critique, la courbe a une boucle. Une ligne horizontale la remplace : c’est là que le gaz devient liquide. Le point est le point critique."
+      },
+      "play": {
+        "title": "Comprimez le gaz",
+        "hint": "Rétrécissez la boîte, une fois au froid, une fois au chaud, et laissez courir les atomes.",
+        "caption": "Les disques pleins ont au moins six voisins proches, les anneaux moins. Ce qui sort à gauche rentre à droite. Le cadre pointillé montre la boîte la plus large.",
+        "bath": "La boîte est gardée",
+        "cool": "Froide",
+        "warm": "Chaude",
+        "skip": "+{{time}} ns",
+        "width": "Largeur de la boîte",
+        "width_hint": "La boîte est un cube et rétrécit dans les trois directions.",
+        "kelvin": "Température du bain",
+        "kelvin_hint": "La température critique de l’argon est de 150,7 K. Le sélecteur met 120 K pour « Froide » et 180 K pour « Chaude ».",
+        "bar_tile": "Pression",
+        "volume_tile": "Volume",
+        "crowded_tile": "Atomes avec six voisins proches ou plus",
+        "kelvin_tile": "Température",
+        "status": {
+          "gas": "Encore un gaz : les atomes se rencontrent et se séparent.",
+          "clumps": "Les premiers amas se forment. Certains tiennent, d’autres se défont.",
+          "close": "Juste sous la température critique : les amas vont et viennent.",
+          "drop": "Liquide : beaucoup d’atomes sont serrés, le reste de la boîte contient un gaz ténu.",
+          "warm": "Au-dessus de la température critique : les atomes se serrent, mais aucune goutte ne dure.",
+          "dissolving": "Trop chaud pour une goutte : elle se défait."
+        }
+      },
+      "model": {
+        "intro": "Le modèle ne connaît que des atomes et la force entre eux. Personne ne lui a dit qu’il existe des liquides.",
+        "pair": "Le potentiel de Lennard-Jones : deux atomes s’attirent jusqu’à presque se toucher, puis se repoussent fortement. Pour l’argon, σ = 0,34 nm. La profondeur ε/k = 139,8 K est choisie pour que la température critique du modèle soit celle de l’argon, 150,7 K. Pressions et densités en sortent d’elles-mêmes.",
+        "motion": "Le mouvement s’y oppose. À 120 K, un atome a en moyenne 1,3 ε, à 180 K 1,9 ε. Un seul voisin ne peut pas retenir plus de 1 ε. Mais dans un amas, beaucoup tirent à la fois.",
+        "pressure": "La pression vient du mouvement et des forces. Là où les atomes s’attirent plus qu’ils ne se repoussent, W est négatif : le gaz pousse moins qu’il ne le ferait sans attraction.",
+        "warm": "Comprimé au chaud : dans notre enregistrement à 180 K, la pression monte de 12 à 93 bar et aucune goutte ne dure. Dans la boîte large de 3,6 nm, elle est de 75,2 bar ; pour l’argon réel au même volume, la table du NIST mène à 74,6 bar.",
+        "cool": "Comprimé au froid : à 120 K, la pression ne monte que jusqu’à 19 bar. Puis les atomes se rassemblent et elle redescend. Dans une boîte froide et étroite, elle peut même passer sous zéro : le liquide tire alors la boîte vers l’intérieur.",
+        "real": "Ici, la petite boîte s’écarte d’un vrai récipient. À 120 K, l’argon réel devient liquide dès 12,1 bar, et la pression y reste jusqu’à ce que tout soit liquide. Le nôtre reste plus longtemps un gaz, car une première goutte doit se former par hasard ; et au-dessus de la goutte, dans la boîte large de 4,0 nm, il reste encore 17 bar. Une si petite goutte s’évapore plus facilement qu’une grande surface.",
+        "to_melting": "Ce qui arrive quand on réchauffe de tels atomes depuis le froid :",
+        "to_dryice": "Pourquoi le dioxyde de carbone ne devient jamais liquide à l’air libre :"
+      },
+      "symbols": {
+        "V": "énergie de deux atomes à la distance r",
+        "r": "distance entre les deux atomes",
+        "eps": "profondeur du puits : l’énergie qui sépare deux atomes",
+        "sigma": "distance à laquelle l’énergie est nulle",
+        "E": "énergie moyenne de mouvement d’un atome",
+        "k": "constante de Boltzmann",
+        "T": "température",
+        "p": "pression",
+        "N": "nombre d’atomes, 216",
+        "W": "effet des forces : somme des forces fois la distance sur toutes les paires",
+        "L": "largeur de la boîte",
+        "v": "vitesse d’un atome avant et après le bain",
+        "lambda": "étirement des vitesses",
+        "dt": "durée d’un pas",
+        "tau": "temps que met le bain à égaliser",
+        "T0": "température réglée",
+        "vm": "volume d’une mole",
+        "a": "intensité de l’attraction",
+        "b": "volume propre d’une mole de molécules",
+        "R": "constante des gaz",
+        "Tc": "température critique",
+        "pc": "pression critique"
+      },
+      "computed": {
+        "steps": "La loi de Newton vaut pour chaque atome. Toutes les équations ensemble sont résolues pas à pas, chacun long d’environ 20 millionièmes de milliardième de seconde.",
+        "box": "La boîte n’a pas de parois. Quand elle rétrécit, tous les atomes se rapprochent dans la même proportion, d’un cinq-millième au plus par pas.",
+        "bath": "Le bain : après chaque pas, toutes les vitesses sont un peu étirées ou raccourcies, vers la température réglée. Ainsi s’en va la chaleur que libèrent la compression et la condensation.",
+        "reading": "Pression et température sont des moyennes sur 400 pas ; avec 216 atomes, elles varient beaucoup. Sont voisins les atomes à moins de 0,51 nm l’un de l’autre. Les deux lignes enregistrées relient chacune huit calculs de 40 000 pas ; la moyenne porte sur la seconde moitié.",
+        "left_out": "Sont laissés de côté la physique quantique, l’attraction au-delà de 0,85 nm et tout ce sur quoi la vraie vapeur se condense d’abord : les parois et la poussière. Aucun piston ne comprime si vite. Près de la température critique, 216 atomes sont trop peu pour une image nette."
+      },
+      "sweet": {
+        "contest": "Deux choses s’opposent : l’attraction voudrait tenir les atomes ensemble, le mouvement les emporte. Comprimer les rapproche. C’est la température qui décide s’ils restent. Un atome lent qui arrive dans un amas y reste le plus souvent, un rapide poursuit son vol.",
+        "limit": "C’est pourquoi chaque gaz a une température critique. En dessous, il suffit de comprimer assez fort : il devient liquide, ou solide s’il est très froid. Au-dessus, aucune pression n’y fait rien. Le gaz devient toujours plus dense, mais jamais n’apparaît une surface avec du liquide en bas et du gaz au-dessus.",
+        "vdw": "Johannes Diderik van der Waals l’a mis en équation en 1873. À la loi des gaz ne s’ajoutent que deux choses : les molécules s’attirent, c’est a, et elles prennent elles-mêmes de la place, c’est b.",
+        "critical": "Le point critique découle de a et b. Avec les valeurs de table pour le dioxyde de carbone, il se trouve à 30,4 °C et 73,9 bar. En 1869, Thomas Andrews l’avait estimé à 30,92 °C d’après ses mesures.",
+        "loop": "Aucune substance qui en a le temps ne suit la boucle sous la température critique. Une ligne horizontale la remplace, qui coupe des aires égales en haut et en bas ; c’est le raisonnement de Maxwell. À gauche elle finit au liquide, à droite au gaz. Pour 0 °C, l’équation donne 47,8 bar, la mesure 34,9 bar : l’histoire est juste, le nombre seulement à peu près.",
+        "everyday": "À température ambiante, l’azote et l’oxygène sont bien au-dessus de leurs températures critiques, −146,9 et −118,6 °C. Aucune pression ne les y rend liquides, il faut les refroidir. Celle du dioxyde de carbone, 31 °C, est un peu au-dessus de l’ambiante : à 20 °C, il devient liquide sous pression. L’eau peut être liquéfiée jusqu’à 374 °C.",
+        "to_gasspeeds": "À quelle vitesse volent les particules d’un gaz :"
+      }
+    },
+    "checks": {
+      "cases": {
+        "condensing": {
+          "squeezed": {
+            "title": "Chaud et étroit",
+            "setting": "180 K, la boîte large de 3,6 nm.",
+            "reads": "Pour l’argon à 180 K, le NIST donne 74,5 bar à 0,13039 l/mol et 75,0 bar à 0,12901 l/mol ; notre volume est entre les deux.",
+            "why": "Vérifie la pression du gaz dense face à l’argon mesuré. 3 % sont admis, car 216 atomes fluctuent et leur attraction est coupée."
+          },
+          "thin": {
+            "title": "Froid et large",
+            "setting": "120 K, la boîte large de 7,5 nm.",
+            "reads": "Pour l’argon à 120 K, le NIST donne 7,5 bar à 1,1854 l/mol et 8,0 bar à 1,1011 l/mol ; notre volume est entre les deux.",
+            "why": "Vérifie le gaz ténu avant qu’il devienne liquide. 2 % sont admis."
+          },
+          "virial": {
+            "title": "Le premier écart au gaz parfait",
+            "setting": "180 K, la boîte large de 7,5 nm.",
+            "reads": "Le second coefficient du viriel dit de combien l’attraction et la répulsion changent la pression d’un gaz ténu.",
+            "why": "Vérifie la force et la lecture de la pression par un calcul sans aucun mouvement. 1 % est admis, car les rencontres à trois manquent.",
+            "step": "B₂ se calcule à partir du potentiel V(r) par une somme sur toutes les distances, avec les nombres du modèle. La pression est alors celle du gaz parfait fois (1 + B₂/v)."
+          },
+          "andrews": {
+            "title": "La température critique d’Andrews",
+            "setting": "Rien à régler : l’équation avec les valeurs de table pour le dioxyde de carbone.",
+            "reads": "Andrews a estimé le point critique à 30,92 °C, soit 304,07 K.",
+            "why": "Vérifie l’équation de van der Waals face à une mesure. 0,3 % sont admis, car b n’a que trois chiffres dans la table."
+          },
+          "pressure": {
+            "title": "La pression critique",
+            "setting": "Rien à régler : l’équation avec les valeurs de table pour le dioxyde de carbone.",
+            "reads": "La table donne 72,8 atm, soit 73,8 bar.",
+            "why": "Vérifie la seconde formule du point critique. 0,5 % sont admis."
+          },
+          "line": {
+            "title": "Des aires égales",
+            "setting": "Rien à régler : le dioxyde de carbone à 0 °C.",
+            "reads": "La ligne horizontale a aussi une solution exacte, due à Lekner.",
+            "why": "Vérifie la ligne du graphique par un tout autre chemin.",
+            "step": "Les formules de Lekner donnent température et pression à partir d’une seule grandeur auxiliaire. On la cherche pour que la température soit de 273,15 K ; la pression en découle."
+          }
+        }
+      },
+      "symbols": {
+        "condensing_p": "pression",
+        "condensing_v": "volume d’une mole",
+        "condensing_T": "température",
+        "condensing_R": "constante des gaz",
+        "condensing_a": "intensité de l’attraction",
+        "condensing_b": "volume propre d’une mole de molécules",
+        "condensing_B2": "second coefficient du viriel",
+        "condensing_NA": "constante d’Avogadro",
+        "condensing_V": "énergie de deux atomes",
+        "condensing_k": "constante de Boltzmann",
+        "condensing_r": "distance entre deux atomes",
+        "condensing_Tc": "température critique",
+        "condensing_pc": "pression critique",
+        "condensing_ps": "pression de la ligne horizontale",
+        "condensing_v1": "volume du liquide",
+        "condensing_v2": "volume du gaz"
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "microphone": {
+      "view_scene": "A microphone cut open: air, stretched skin, charged plate, and the course of pressure and voltage",
+      "view_chart": "Chart: voltage per pascal for tones from 10 to 100,000 Hz",
+      "view_atoms": "The skin as layers of nickel atoms and the way it travels, to the same scale",
+      "scene": {
+        "skin": "Skin",
+        "plate": "Plate",
+        "pressure": "Pressure",
+        "voltage": "Voltage"
+      },
+      "chart": {
+        "axis_mv": "mV per Pa",
+        "start": "dashed: at the start",
+        "resonance": "Resonance",
+        "axis_hz": "tone, Hz",
+        "caption": "The voltage the microphone gives at each tone for 1 Pa of sound pressure. The dot is your tone. What lies below 0.1 mV runs along the foot."
+      },
+      "atoms": {
+        "caption": "On the left the skin at the end of its way, dashed its outermost layer at rest. Below, the width of a nickel atom and the travel at the sound of a loud conversation (60 dB). Both have the same scale."
+      },
+      "at": {
+        "skin": "In front of you is a measuring microphone, cut open. Behind a stretched metal skin, 9 mm across and a few thousandths of a millimetre thick, stands a charged plate. Between them is a fiftieth of a millimetre of air.",
+        "guess": "Take a guess: how far does the skin move when someone speaks a metre away?"
+      },
+      "play": {
+        "title": "Watch the microphone hear",
+        "hint": "Change the tone and the level. Then let the charge leak away, or stretch the skin tighter.",
+        "caption": "The skin’s travel is drawn many thousand times larger and grows with the decibels. The voltage’s curve grows in steps of ten as well. Time is slowed down a great deal.",
+        "level": "Sound level",
+        "level_hint": "A conversation a metre away has 40 to 60 dB. At 94 dB the sound pressure is 1 Pa.",
+        "tone": "Tone",
+        "tone_hint": "The ear hears up to about 20,000 Hz at most. The slider goes an octave further, so that you can also get above the resonance of the tight skin.",
+        "tension": "Tension of the skin",
+        "tension_hint": "Tighter means that the skin gives way less and swings faster. 513 N/m belongs to the page’s microphone, 3160 N/m to another measuring microphone, the type 4134.",
+        "gap": "Distance to the plate",
+        "gap_hint": "The smaller the distance, the more voltage the same travel gives.",
+        "volts": "Voltage on the plate",
+        "volts_hint": "It brings the charge onto skin and plate. At 0 V there is none.",
+        "resistor": "Resistor",
+        "resistor_hint": "The charge comes to the plate through it, and could leave through it again. 1 to 10 GΩ are usual.",
+        "to_resonance": "To resonance",
+        "to_leak": "Leak charge",
+        "sensitivity": "Voltage per pascal, slow push",
+        "resonance": "Resonance of the skin",
+        "quality": "Quality factor",
+        "cutoff": "Below this the charge leaks",
+        "charge": "Charge",
+        "hiss": "The skin’s hiss, up to 20 kHz",
+        "status": {
+          "moves": "The skin moves to and fro by {{travel}}, which is {{atoms}} atoms’ widths to each side. The microphone gives {{volts}}.",
+          "mute": "The skin moves by {{travel}}, which is {{atoms}} atoms’ widths. Without a charge no voltage comes out all the same.",
+          "leaks": "Below about {{cutoff}} Hz the charge flows through the resistor in step with the tone. Here {{kept}}% of the voltage is left.",
+          "hiss": "This tone is quieter than the skin’s hiss, {{hiss}} dB in all.",
+          "overshoots": "The resonance at {{resonance}} kHz helps: the skin swings {{gain}} times as far as under a slow push.",
+          "heavy": "The tone lies above the resonance of {{resonance}} kHz. The mass holds the skin back, and it gets only {{share}}% as far as under a slow push."
+        }
+      },
+      "model": {
+        "intro": "Skin and plate form a capacitor. It carries a charge that cannot get away. Sound pushes the skin to and fro and so changes the distance.",
+        "voltage": "The charge q stays the same. When the distance grows, the capacitor holds less charge at the same voltage, so the voltage has to rise. It follows the skin’s travel exactly, for large travels too. When the sound pushes the skin towards the plate, the voltage falls.",
+        "travel": "This is how far the skin gives way to a slow push, on average over its area. It is stretched like a drumhead. The air shut in behind it is springy too and makes up a tenth of the stiffness.",
+        "numbers": "A tone of 60 dB, as from a loud conversation a metre away, moves the skin by 0.13 nm in the model. A nickel atom is 0.25 nm wide, so it is half an atom’s width. That is the mean, and the middle of the skin goes twice as far. Out come 0.9 mV. At 0 dB the travel is some 2000 times smaller than an atom, at 140 dB it is 1.3 µm and the microphone gives 8.9 V.",
+        "resonance": "The skin and the air that moves with it have a mass, and the skin’s tension is the spring. Up to near this frequency the skin follows the sound. Above it it can no longer keep up: at 20,000 Hz it makes only 28% of the travel.",
+        "tension": "A tighter skin hears higher tones and gives less voltage. With six times the tension the resonance rises from 10 to 24 kHz in the model, and the voltage per pascal falls to less than a fifth.",
+        "cutoff": "Tones below this frequency leave the charge time to flow off through the resistor. With 10 GΩ it lies at 0.9 Hz, far below anything audible. With a thousandth of that it lies at 940 Hz, and a tone of 100 Hz keeps only 11% of its voltage.",
+        "electret": "Many microphones need no voltage applied: an electret, a plastic with a charge built in for good, keeps up the field. Gerhard Sessler and James West invented the foil electret microphone at Bell Laboratories in the early 1960s.",
+        "coil_link": "A dynamic microphone works in another way. A coil in a magnetic field hangs on its skin, like a loudspeaker run backwards:"
+      },
+      "computed": {
+        "system": "The page uses ready formulas, no steps of time. The skin counts as a single body on a spring, braked by the air in the gap.",
+        "response": "This is how far the skin gets at a tone, compared with a slow push. The curve in the chart is this formula, times the part of the voltage that the resistor leaves.",
+        "hiss": "The air in the gap brakes the skin, and by its warmth the same air keeps knocking it. Added up over 20 kHz this equals a sound of 17 dB in the model. Missing here is that the amplifier and the resistor hiss as well. Within the range of hearing the resistor is quieter than the skin at 10 GΩ, and already louder at 1 GΩ.",
+        "source": "Mass, compliance and friction come from Brüel & Kjær’s handbook, for a measuring microphone of half an inch. The maker states 50 mV per pascal for it, the model comes to 44. With a tight skin it is further off: 7.9 mV instead of the 12.5 mV that Aalborg University lists for the type 4134.",
+        "left_out": "Left out is that the charge attracts the skin: at rest it sags by a good micrometre, 1.4 µm when worked out. Also left out: that the plate is smaller than the skin and feels mostly its middle, that a narrower gap brakes more, the skin’s higher vibrations, and the housing in the sound field."
+      },
+      "sweet": {
+        "answer": "A microphone hears with a skin that follows the sound. Its travel is tiny. At the sound of a loud conversation it is, in the model, half as large as an atom of the skin, on average over the whole skin.",
+        "charge": "The trick is the charge that cannot get away, in the model 3.4 nC or some 21 billion electrons. Because it stays, each micrometre of travel becomes a voltage of 10 V, and the skin does not have to touch anything.",
+        "field": "Between skin and plate there are 200 V across 20 µm, which is 10 kV per millimetre. Usually a spark jumps through air at a third to a quarter of that. In so narrow a gap, the handbook says, it does not get going."
+      },
+      "symbols": {
+        "q": "charge on the plate",
+        "Cm": "capacitance of skin and plate",
+        "E": "voltage between skin and plate",
+        "epsilon": "permittivity of the air",
+        "A": "area of the plate",
+        "D": "distance at rest",
+        "x": "travel of the skin, on average over its area; in the first formula away from the plate",
+        "e": "change of the voltage, the signal",
+        "E0": "voltage at rest",
+        "p": "sound pressure",
+        "C": "compliance: volume displaced per pressure",
+        "a": "radius of the skin",
+        "T": "tension of the skin, force per length",
+        "Cc": "compliance of the air shut in",
+        "f0": "resonance frequency of the skin",
+        "L": "mass moved, divided by the area squared",
+        "Q": "quality factor: how little the skin is braked",
+        "Ra": "friction of the air in the gap",
+        "fc": "cutoff frequency, below which the charge flows off",
+        "R": "resistance",
+        "xf": "travel of the skin at the tone f",
+        "x0": "travel of the skin under a slow push",
+        "r": "tone compared with the resonance",
+        "f": "frequency of the tone",
+        "pn": "hiss as a sound pressure",
+        "k": "Boltzmann’s constant",
+        "Tr": "room temperature",
+        "df": "width of the range of frequencies"
+      }
+    },
+    "checks": {
+      "cases": {
+        "microphone": {
+          "resonance": {
+            "title": "The handbook’s resonance: 10 kHz",
+            "setting": "The page’s microphone, a tone of 10,000 Hz.",
+            "reads": "Mass and compliance give the frequency at which the skin swings by itself.",
+            "why": "Checks that the skin’s tension and radius, together with the air shut in, give the resonance the maker states."
+          },
+          "quality": {
+            "title": "Braked just right: quality factor 1",
+            "setting": "The page’s microphone, as at the start.",
+            "reads": "Mass and compliance against the friction of the air in the gap.",
+            "why": "Checks the friction: at a quality factor of 1 the curve stays almost flat up to near the resonance, at most about 15% above."
+          },
+          "sensitivity": {
+            "title": "50 mV per pascal, nearly",
+            "setting": "The page’s microphone, as at the start.",
+            "reads": "The travel at 1 Pa, times the voltage per travel.",
+            "why": "Checks skin and voltage together. The model comes to 44, which is 11% below: it takes the mean travel of the whole skin, while the real plate feels mostly the middle."
+          },
+          "gap": {
+            "title": "10 mV for each nanometre",
+            "setting": "140 dB and 100 Hz: the skin moves by more than a micrometre.",
+            "reads": "200 V across 20 µm: each nanometre of travel gives 10 mV.",
+            "why": "Checks that the voltage follows the travel in a straight line even for very loud sound."
+          },
+          "travel": {
+            "title": "The travel at the sound of a loud conversation",
+            "setting": "60 dB, 100 Hz.",
+            "reads": "60 dB are 0.02 Pa. The pressure times the compliance, divided by the area, gives the mean travel; the root of 2 turns the root mean square into the furthest point.",
+            "why": "Checks the answer to the page’s question by hand: 0.126 nm.",
+            "step": "The handbook gives the compliance as a volume per pressure, COMSOL’s documentation the radius of 4.5 mm. Volume over area is the travel."
+          },
+          "hiss": {
+            "title": "The skin’s hiss: 16.6 dB",
+            "setting": "A tone of 17 dB, just above the hiss.",
+            "reads": "Friction, warmth and range of frequencies give a pressure of hiss, expressed in decibels.",
+            "why": "Checks from when on a tone is louder than the skin itself.",
+            "step": "The formula stands in the handbook. The friction comes from its table, with 20 °C and a range of 20 kHz that the page chooses."
+          }
+        }
+      },
+      "symbols": {
+        "microphone_f0": "resonance frequency of the skin",
+        "microphone_L": "mass moved, divided by the area squared",
+        "microphone_C": "compliance: volume displaced per pressure",
+        "microphone_Q": "quality factor",
+        "microphone_Ra": "friction of the air in the gap",
+        "microphone_S": "voltage per sound pressure",
+        "microphone_E0": "voltage at rest",
+        "microphone_D": "distance between skin and plate",
+        "microphone_a": "radius of the skin",
+        "microphone_e": "signal voltage",
+        "microphone_x": "travel of the skin, on average over its area",
+        "microphone_p": "sound pressure, root mean square",
+        "microphone_pn": "hiss as a sound pressure",
+        "microphone_k": "Boltzmann’s constant",
+        "microphone_T": "room temperature",
+        "microphone_df": "width of the range of frequencies",
+        "microphone_Ln": "level of the hiss"
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "condensing": {
+      "at": {
+        "box": "Ön előtt egy doboz van 216 argonatommal. Ide-oda repülnek, taszítják egymást, ha összeérnek, és vonzzák egymást, ha közel kerülnek.",
+        "squeeze": "Ön összenyomja a dobozt, akár a szélessége felénél is kisebbre, és közben melegen vagy hűvösen tartja. A meleg dobozban az atomok csak sűrűbben lesznek. A hűvösben maguktól cseppé állnak össze.",
+        "model": "Mindez számítás, nem film: modell kevés atommal. A film egy másodperce azt mutatja, ami 0,024 milliárdod másodperc alatt történik. A „meleg” itt 180 K, vagyis −93 °C: az argonnak ez meleg."
+      },
+      "view_scene": "Rajz: a doboz az atomokkal, szemből",
+      "view_chart": "Diagram: a nyomás a térfogat függvényében",
+      "view_vdw": "Diagram: van der Waals görbéi a szén-dioxidra",
+      "chart": {
+        "bar": "nyomás (bar)",
+        "volume": "térfogat (l/mol)",
+        "yours": "az Ön gáza",
+        "warm": "felvétel, 180 K",
+        "cool": "felvétel, 120 K",
+        "caption": "Jobbról balra szűkül a doboz. Melegen a nyomás egyre nő, hűvösen nem. Ami kívül esik, a szélen látszik."
+      },
+      "vdw": {
+        "warm": "50 °C",
+        "critical": "30,4 °C, kritikus",
+        "cold": "0 °C",
+        "loop": "az egyenlet hurka",
+        "caption": "A kritikus hőmérséklet alatt a görbén hurok van. Helyére vízszintes vonal lép: ott lesz a gázból folyadék. A pont a kritikus pont."
+      },
+      "play": {
+        "title": "Nyomja össze a gázt",
+        "hint": "Szűkítse a dobozt egyszer hűvösen, egyszer melegen, és hagyja futni az atomokat.",
+        "caption": "A teli korongoknak legalább hat közeli szomszédjuk van, a gyűrűknek kevesebb. Ami balra kirepül, jobbról bejön. A pontozott keret a legszélesebb dobozt mutatja.",
+        "bath": "A dobozt így tartjuk",
+        "cool": "Hűvösen",
+        "warm": "Melegen",
+        "skip": "+{{time}} ns",
+        "width": "A doboz szélessége",
+        "width_hint": "A doboz kocka, és mindhárom irányban zsugorodik.",
+        "kelvin": "A fürdő hőmérséklete",
+        "kelvin_hint": "Az argon kritikus hőmérséklete 150,7 K. A kapcsoló „Hűvösen” állása 120 K-t, a „Melegen” 180 K-t állít be.",
+        "bar_tile": "Nyomás",
+        "volume_tile": "Térfogat",
+        "crowded_tile": "Atomok hat vagy több közeli szomszéddal",
+        "kelvin_tile": "Hőmérséklet",
+        "status": {
+          "gas": "Még gáz: az atomok találkoznak és elválnak.",
+          "clumps": "Az első csomók keletkeznek. Van, amelyik megmarad, van, amelyik szétesik.",
+          "close": "Kevéssel a kritikus hőmérséklet alatt: a csomók jönnek és mennek.",
+          "drop": "Folyékony: sok atom szorosan együtt van, a doboz többi részében ritka gáz.",
+          "warm": "A kritikus hőmérséklet felett: az atomok sűrűbben lesznek, de egy csepp sem marad meg.",
+          "dissolving": "Túl meleg egy cseppnek: éppen feloszlik."
+        }
+      },
+      "model": {
+        "intro": "A modell csak atomokat ismer és a köztük ható erőt. Senki sem mondta neki, hogy vannak folyadékok.",
+        "pair": "A Lennard-Jones-potenciál: két atom vonzza egymást, amíg majdnem összeérnek, aztán erősen taszítják egymást. Argonra σ = 0,34 nm. Az ε/k = 139,8 K mélységet úgy választottuk, hogy a modell kritikus hőmérséklete az argoné legyen, 150,7 K. A nyomások és sűrűségek maguktól adódnak.",
+        "motion": "Ezzel szemben áll a mozgás. 120 K-en egy atomnak átlagosan 1,3 ε energiája van, 180 K-en 1,9 ε. Egyetlen szomszéd 1 ε-nál többet nem tud megtartani. Egy csomóban azonban sokan húznak egyszerre.",
+        "pressure": "A nyomás a mozgásból és az erőkből ered. Ahol az atomok jobban vonzzák, mint taszítják egymást, ott W negatív: a gáz gyengébben nyom, mint vonzás nélkül nyomna.",
+        "warm": "Melegen összenyomva: 180 K-es felvételünkön a nyomás 12-ről 93 barra nő, és egy csepp sem marad meg. A 3,6 nm széles dobozban 75,2 bar; valódi argonra ugyanekkora térfogatnál a NIST táblázatából 74,6 bar adódik.",
+        "cool": "Hűvösen összenyomva: 120 K-en a nyomás csak 19 barig nő. Ekkor az atomok összeállnak, és a nyomás újra csökken. Hideg, szűk dobozban akár nulla alá is mehet: a folyadék ekkor összehúzza a dobozt.",
+        "real": "Itt a kis doboz eltér a valódi edénytől. A valódi argon 120 K-en már 12,1 barnál cseppfolyós lesz, és a nyomás ott marad, amíg minden folyékony nem lesz. A miénk tovább marad gáz, mert az első cseppnek véletlenül kell létrejönnie; és a csepp felett a 4,0 nm széles dobozban még 17 bar van. Ilyen kis csepp könnyebben párolog, mint egy nagy felület.",
+        "to_melting": "Mi történik, ha az ilyen atomokat a hidegből melegítjük:",
+        "to_dryice": "Miért nem lesz a szén-dioxid a szabad levegőn soha folyékony:"
+      },
+      "symbols": {
+        "V": "két atom energiája r távolságban",
+        "r": "a két atom távolsága",
+        "eps": "a gödör mélysége: a két atomot elválasztó energia",
+        "sigma": "távolság, ahol az energia nulla",
+        "E": "egy atom átlagos mozgási energiája",
+        "k": "Boltzmann-állandó",
+        "T": "hőmérséklet",
+        "p": "nyomás",
+        "N": "az atomok száma, 216",
+        "W": "az erők hatása: erő szorozva távolsággal, minden párra összegezve",
+        "L": "a doboz szélessége",
+        "v": "egy atom sebessége a fürdő előtt és után",
+        "lambda": "a sebességek nyújtása",
+        "dt": "egy lépés hossza",
+        "tau": "idő, amely alatt a fürdő kiegyenlít",
+        "T0": "a beállított hőmérséklet",
+        "vm": "egy mól térfogata",
+        "a": "a vonzás erőssége",
+        "b": "egy mól molekula saját térfogata",
+        "R": "gázállandó",
+        "Tc": "kritikus hőmérséklet",
+        "pc": "kritikus nyomás"
+      },
+      "computed": {
+        "steps": "Minden atomra Newton törvénye érvényes. Az összes egyenletet együtt, lépésről lépésre oldjuk meg; egy lépés nagyjából a milliárdod másodperc 20 milliomod része.",
+        "box": "A doboznak nincs fala. Ha szűkül, minden atom azonos arányban kerül közelebb, lépésenként legfeljebb egy ötezreddel.",
+        "bath": "A fürdő: minden lépés után az összes sebességet kissé megnyújtjuk vagy lerövidítjük a beállított hőmérséklet felé. Így távozik a hő, amely összenyomáskor és cseppfolyósodáskor felszabadul.",
+        "reading": "A nyomás és a hőmérséklet 400 lépés átlaga; 216 atomnál erősen ingadozik. Szomszédok azok az atomok, amelyek 0,51 nm-nél közelebb vannak egymáshoz. A két felvett vonal egyenként nyolc, 40 000 lépéses futást köt össze; az átlag a második feléből való.",
+        "left_out": "Kimaradt a kvantumfizika, a 0,85 nm-en túli vonzás és minden, amin a valódi gőz először lecsapódik: a falak és a por. Dugattyú nem nyom össze ilyen gyorsan. A kritikus hőmérséklet közelében 216 atom kevés a tiszta képhez."
+      },
+      "sweet": {
+        "contest": "Két dolog verseng: a vonzás együtt tartaná az atomokat, a mozgás széthordja őket. Az összenyomás közel hozza őket egymáshoz. Hogy ott maradnak-e, a hőmérséklet dönti el. A lassú atom, amely egy csomóba kerül, többnyire ott ragad, a gyors továbbrepül.",
+        "limit": "Ezért van minden gáznak kritikus hőmérséklete. Alatta elég eléggé összenyomni: folyadék lesz belőle, vagy szilárd anyag, ha nagyon hideg. Felette semmilyen nyomás nem segít. A gáz egyre sűrűbb lesz, de sohasem jelenik meg felszín, alatta folyadékkal, felette gázzal.",
+        "vdw": "Johannes Diderik van der Waals 1873-ban foglalta ezt egyenletbe. A gáztörvényhez csak két dolog járul: a molekulák vonzzák egymást, ez az a, és maguknak is hely kell, ez a b.",
+        "critical": "A kritikus pont a-ból és b-ből következik. A szén-dioxid táblázati értékeivel 30,4 °C-nál és 73,9 barnál van. Thomas Andrews 1869-ben a méréseiből 30,92 °C-ra becsülte.",
+        "loop": "A kritikus hőmérséklet alatti hurkot egyetlen anyag sem követi, ha van elég ideje. Helyére vízszintes vonal lép, amely fent és lent egyenlő területeket vág le; így érvelt Maxwell. Bal vége a folyadéknál van, jobb vége a gáznál. 0 °C-ra az egyenlet 47,8 bart ad, a mért érték 34,9 bar: a történet igaz, a szám csak nagyjából.",
+        "everyday": "Szobahőmérsékleten a nitrogén és az oxigén messze a kritikus hőmérséklete felett van; ez −146,9 és −118,6 °C. Ott semmilyen nyomás nem teszi őket folyékonnyá, hűteni kell őket. A szén-dioxidé 31 °C, kevéssel a szobahőmérséklet felett: 20 °C-on nyomás alatt folyékony lesz. A víz 374 °C-ig cseppfolyósítható.",
+        "to_gasspeeds": "Milyen gyorsan repülnek egy gáz részecskéi:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "condensing": {
+          "squeezed": {
+            "title": "Melegen és szűken",
+            "setting": "180 K, a doboz 3,6 nm széles.",
+            "reads": "Argonra 180 K-en a NIST 0,13039 l/mol-nál 74,5 bart, 0,12901 l/mol-nál 75,0 bart ad; a mi térfogatunk a kettő közé esik.",
+            "why": "A sűrű gáz nyomását veti össze a mért argonnal. 3 % az engedély, mert 216 atom ingadozik, és a vonzásuk le van vágva."
+          },
+          "thin": {
+            "title": "Hűvösen és tágan",
+            "setting": "120 K, a doboz 7,5 nm széles.",
+            "reads": "Argonra 120 K-en a NIST 1,1854 l/mol-nál 7,5 bart, 1,1011 l/mol-nál 8,0 bart ad; a mi térfogatunk a kettő közé esik.",
+            "why": "A ritka gázt ellenőrzi, mielőtt folyadék lenne belőle. 2 % az engedély."
+          },
+          "virial": {
+            "title": "Az első eltérés az ideális gáztól",
+            "setting": "180 K, a doboz 7,5 nm széles.",
+            "reads": "A második viriálegyüttható megmondja, mennyit változtat a vonzás és a taszítás egy ritka gáz nyomásán.",
+            "why": "Az erőt és a nyomás leolvasását veti össze egy mozgás nélküli számítással. 1 % az engedély, mert a hármas találkozások hiányoznak.",
+            "step": "A B₂ a V(r) potenciálból adódik, minden távolságra összegezve, a modell számaival. A nyomás ekkor az ideális gázé szorozva (1 + B₂/v)-vel."
+          },
+          "andrews": {
+            "title": "Andrews kritikus hőmérséklete",
+            "setting": "Nincs mit beállítani: az egyenlet a szén-dioxid táblázati értékeivel.",
+            "reads": "Andrews a kritikus pontot 30,92 °C-ra becsülte, ez 304,07 K.",
+            "why": "Van der Waals egyenletét veti össze egy méréssel. 0,3 % az engedély, mert b-nek a táblázatban csak három jegye van."
+          },
+          "pressure": {
+            "title": "A kritikus nyomás",
+            "setting": "Nincs mit beállítani: az egyenlet a szén-dioxid táblázati értékeivel.",
+            "reads": "A táblázat 72,8 atm-t ad, ez 73,8 bar.",
+            "why": "A kritikus pont második képletét ellenőrzi. 0,5 % az engedély."
+          },
+          "line": {
+            "title": "Egyenlő területek",
+            "setting": "Nincs mit beállítani: szén-dioxid 0 °C-on.",
+            "reads": "A vízszintes vonalra zárt megoldás is van, Leknertől.",
+            "why": "A diagram vonalát egészen más úton ellenőrzi.",
+            "step": "Lekner képletei egyetlen segédmennyiségből adják a hőmérsékletet és a nyomást. Azt az értékét keressük, amelynél a hőmérséklet 273,15 K; ebből következik a nyomás."
+          }
+        }
+      },
+      "symbols": {
+        "condensing_p": "nyomás",
+        "condensing_v": "egy mól térfogata",
+        "condensing_T": "hőmérséklet",
+        "condensing_R": "gázállandó",
+        "condensing_a": "a vonzás erőssége",
+        "condensing_b": "egy mól molekula saját térfogata",
+        "condensing_B2": "második viriálegyüttható",
+        "condensing_NA": "Avogadro-állandó",
+        "condensing_V": "két atom energiája",
+        "condensing_k": "Boltzmann-állandó",
+        "condensing_r": "két atom távolsága",
+        "condensing_Tc": "kritikus hőmérséklet",
+        "condensing_pc": "kritikus nyomás",
+        "condensing_ps": "a vízszintes vonal nyomása",
+        "condensing_v1": "a folyadék térfogata",
+        "condensing_v2": "a gáz térfogata"
+      }
+    }
+  }
+}

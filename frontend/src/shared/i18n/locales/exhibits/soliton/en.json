@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "soliton": {
+      "at": {
+        "russell": "In August 1834, on the Union Canal near Edinburgh, John Scott Russell was watching a boat drawn by two horses. The boat suddenly stopped, the water did not: a smooth hump left the bow and ran on alone, about 9 m long and 30 to 46 cm high. Russell rode after it for one or two miles.",
+        "ride": "Here the wave runs on the screen, and you ride beside it. Let it run alone, or send a tall one after a low one."
+      },
+      "view_two": "Two humps of water in the canal, a tall and a low one",
+      "view_alone": "A single hump of water in the canal",
+      "view_spread": "A hump of water that only spreads",
+      "view_steep": "A hump of water that only steepens",
+      "view_rows": "The same ride in 13 pictures, one below the other",
+      "view_heights": "Three waves of different heights after 20 seconds",
+      "play": {
+        "title": "Riding beside the wave",
+        "hint": "Choose what runs, and change the canal and the heights. Every change starts the ride afresh.",
+        "kind": "What runs",
+        "kinds": {
+          "two": "Two waves",
+          "alone": "One wave",
+          "spread": "Only spreading",
+          "steep": "Only steepening"
+        },
+        "to_meeting": "To the meeting",
+        "height": "Height of the tall wave",
+        "height_one": "Height of the wave",
+        "height_hint": "Russell’s wave was a foot to a foot and a half high, that is 30 to 46 cm.",
+        "share": "Height of the low one, in comparison",
+        "share_hint": "At the moment of the meeting a single crest stands below a third, and two above it. From about 40% on there are two all the time.",
+        "depth": "Depth of the canal",
+        "depth_hint": "Russell does not say here how deep his canal was. At 1.2 m a wave of 40 cm runs as fast as his did.",
+        "caption": "You ride along, so the wave travels even where it seems to stay in place. Heights are drawn greatly enlarged; the canal’s floor lies far below the picture’s edge. Time runs faster or slower than it really would.",
+        "dashed": "Dashed: the wave in which both effects act together.",
+        "clock": "after {{t}}, {{d}} on",
+        "wave_tile": "Lone wave of {{h}} cm",
+        "length_note": "{{m}} m long at half its height",
+        "time_tile": "The ride lasts",
+        "ride_tile": "The ride covers",
+        "status": {
+          "one_crest": "The tall wave gains {{gain}} m every second. At the meeting the water stands {{meet}} cm high, not {{sum}} cm. Afterwards both are as high as before, the tall one {{jump}} m further on and the low one {{back}} m further back than they would be without the meeting.",
+          "two_crests": "The tall wave gains {{gain}} m every second. At the moment of the meeting there are two crests, and midway between them the water stands {{meet}} cm high. Afterwards both are as high as before, the tall one {{jump}} m further on and the low one {{back}} m further back than they would be without the meeting.",
+          "alone": "In this model without friction the wave is exactly as high and as long after {{d}} as at the start: {{h}} cm high, running at {{v}} km/h.",
+          "spread": "Without the steepening the hump spreads: after {{t}} it is still {{h}} cm high instead of {{h0}} cm, and small waves trail behind it.",
+          "steep": "Without the spreading the front grows steeper and steeper: after {{t}} and {{d}} it stands upright. The model goes no further than that."
+        }
+      },
+      "chart": {
+        "caption": "The same ride at 13 moments, from top to bottom. In colour: the moment nearest to the picture above.",
+        "paths": "Dashed: the way each crest would go without the meeting. Afterwards the crests lie beside it."
+      },
+      "model": {
+        "answer": "Yes, in this model: a single hump of the right shape runs as far as the canal goes and grows neither lower nor longer. In real water friction wears it down. Russell’s wave gradually lost height, and after one or two miles he lost it in the windings of the canal.",
+        "two_effects": "Two effects tug at every hump of water. High water runs faster than low, so the crest catches up with the foot ahead of it, and the front steepens. And every hump is made up of long and short waves. The short ones are slower and fall behind, so it spreads. Just these two effects stand in Korteweg and de Vries’s equation of 1895:",
+        "kdv": "The third term steepens the hump, the fourth spreads it. The first two alone would let any shape run on at the speed c₀.",
+        "shape": "With this shape the two effects cancel everywhere. The width Δ is fixed by the height: the higher the wave, the narrower it is.",
+        "speed": "The higher the wave, the faster it runs. For a depth of 1.2 m and a height of 40 cm it is 4.0 m/s or 14.4 km/h. Russell put it at eight or nine miles an hour, 13 to 14 km/h. The depth here is chosen so that it fits.",
+        "meeting": "So a tall wave catches up with a low one. Ordinary low waves pass through one another, and their heights add up. Not here: where 40 cm meet 12 cm, the water stands only 28 cm high, the difference instead of the sum. Then they part again, each with its old height and shape. Only a shift remains:",
+        "shift": "By δ₁ the tall wave is afterwards further on, by δ₂ the low one further back, compared with a run without the meeting. Here it is 3.0 m and 5.4 m.",
+        "real": "In real water this is only nearly true: two such waves come out of the meeting with slightly changed heights, and a little ripple is left behind.",
+        "fpu": "The name soliton dates from 1965. Norman Zabusky and Martin Kruskal found such waves by computing, on the trail of a riddle about a chain of masses and springs. That riddle is shown by",
+        "tsunami": "A wave so long that the spreading hardly counts is shown by"
+      },
+      "computed": {
+        "exact": "Nothing here is computed step by step. For two waves the equation has an exact solution, written from the place and moment of the meeting:",
+        "pair": "Long before and long after the meeting, two separate waves of the shape above are left of it.",
+        "spread_intro": "“Only spreading” leaves out the equation’s third term. Then every wavelength runs for itself, and the hump is their sum at any time:",
+        "spread": "The sum runs over 400 waves. After 67 seconds 17 cm of the 40 cm are left.",
+        "steep": "“Only steepening” leaves out the fourth term. Then every height runs at its own speed, c₀·(1 + 3η/2h). After only 1.8 seconds the front of the wave 40 cm high stands upright.",
+        "left_out": "Left out are friction, the canal’s banks and its bends. The equation is made for waves that are low compared with the depth, and long. Very high waves break, which it does not know. Russell’s own rule for the speed differs by one per cent at 40 cm on 1.2 m."
+      },
+      "sweet": {
+        "trick": "The wave holds together because two effects cancel. Alone, the steepening would topple it; alone, the spreading would make it vanish. Which effect is stronger depends on the width: if a hump is too wide for its height, the steepening prevails. If it is too narrow, the spreading does. In between lies the one width at which neither wins.",
+        "heights": "So to every height belong exactly one width and one speed. A wave of 40 cm is 4.2 m long at half its height and runs at 14.4 km/h; one of 10 cm is twice as long and runs at 12.9 km/h.",
+        "caption": "Three waves in the canal 1.2 m deep, 20 seconds after starting together: height, speed, length at half the height. The dashed line runs at c₀, the speed of long, very low waves, 12.4 km/h."
+      },
+      "symbols": {
+        "eta": "height of the water above its level at rest",
+        "x": "place along the canal",
+        "t": "time",
+        "c0": "speed of long, very low waves, √(g·h)",
+        "h": "depth of the canal",
+        "H": "height of the wave",
+        "D": "width: from the crest to where 42% of the height is left",
+        "c": "speed of the wave",
+        "D1": "width of the tall wave",
+        "D2": "width of the low wave",
+        "d1": "how far the meeting puts the tall wave on",
+        "d2": "how far the meeting puts the low wave back",
+        "s": "sum of the widths over their difference",
+        "theta": "distance from where the tall (1) and the low (2) wave would be if they met unshifted, in their widths",
+        "q": "counts the waves: large q are short waves",
+        "Y": "distance from a point that runs at c₀, in widths of the wave",
+        "T": "time, counted in Δ³ over c₀h²/6"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "soliton_x": "place along the canal",
+        "soliton_c0": "speed of long, very low waves, √(g·h)",
+        "soliton_h": "depth of the canal",
+        "soliton_H": "height of the wave",
+        "soliton_D": "width: from the crest to where 42% of the height is left",
+        "soliton_c": "speed of the wave",
+        "soliton_D1": "width of the tall wave",
+        "soliton_D2": "width of the low wave",
+        "soliton_d1": "how far the meeting puts the tall wave on",
+        "soliton_g": "gravity, 9.81",
+        "soliton_L": "length at half the height",
+        "soliton_bend": "curvature of the surface at the crest",
+        "soliton_eta": "height of the water at the place of the meeting",
+        "soliton_F": "determinant of the solution for two waves, with its derivatives by x",
+        "soliton_tb": "time until the front stands upright",
+        "soliton_f": "how much faster than c₀ the water at x runs at first"
+      },
+      "cases": {
+        "soliton": {
+          "russell": {
+            "title": "Russell’s own rule",
+            "setting": "One wave, 40 cm high, in the canal 1.2 m deep.",
+            "reads": "By Russell’s rule the wave runs at √(g·(h + H)), which is 3.96 m/s.",
+            "why": "Checks the speed against a rule from experiments, not from the equation. The two agree exactly only for low waves. Here one per cent parts them; 1.2 per cent is allowed."
+          },
+          "length": {
+            "title": "As long as the equation wants",
+            "setting": "One wave, 40 cm high, in the canal 1.2 m deep.",
+            "reads": "The width Δ is 2.4 m, the wave 4.23 m long at half its height.",
+            "why": "Checks that height and depth together fix the length."
+          },
+          "balance": {
+            "title": "The balance at the crest",
+            "setting": "One wave, 40 cm high, in the canal 1.2 m deep.",
+            "reads": "From the equation, read at the crest, follows a speed of 4.003 m/s.",
+            "why": "Checks the speed against the equation itself: the steepening speeds the crest up, the spreading slows it down.",
+            "step": "For a shape that runs at c, the equation can be summed up once along x: (c₀ − c)·η + (3c₀/4h)·η² + (c₀h²/6)·η″ = 0. At the crest η = H and η″ = −2H/Δ². Solved for c, this gives the formula."
+          },
+          "meeting": {
+            "title": "Difference instead of sum",
+            "setting": "Two waves, 40 cm and 12 cm high, in the canal 1.2 m deep.",
+            "reads": "The solution for two waves gives 0.28 m at the place of the meeting, not 0.52 m.",
+            "why": "Checks the solution drawn, at its trickiest moment, against another way of writing the same solution.",
+            "step": "Wikipedia writes the solution as a determinant. For two waves that meet at x = 0 it is F = 1 + s·e^(−2x/Δ₁) + s·e^(−2x/Δ₂) + e^(−2x/Δ₁ − 2x/Δ₂) with s = (Δ₂ + Δ₁)/(Δ₂ − Δ₁). Differentiated twice by x and turned into metres, the difference of the heights remains."
+          },
+          "jump": {
+            "title": "The jump ahead",
+            "setting": "Two waves, 40 cm and 12 cm high, in the canal 1.2 m deep.",
+            "reads": "After the meeting the tall wave is 2.95 m further on than without it.",
+            "why": "Checks the only thing that remains of the meeting.",
+            "step": "The source works without units, with η₁ and η₂. In metres these are 1/Δ₁ and 1/Δ₂, here with 2.4 m and 4.38 m. Put in, this gives the formula."
+          },
+          "breaking": {
+            "title": "When the front stands upright",
+            "setting": "Only steepening, 40 cm high, in the canal 1.2 m deep.",
+            "reads": "The front stands upright after 1.82 seconds.",
+            "why": "Checks how quickly the steepening alone would destroy the wave.",
+            "step": "Without the fourth term, (3c₀/2h)·η is a quantity u that obeys Burgers’ equation without viscosity, seen from a point that runs at c₀. Its time to the upright front is −1 over the steepest downward slope. That slope is looked for at 20,000 places of the wave."
+          }
+        }
+      }
+    }
+  }
+}

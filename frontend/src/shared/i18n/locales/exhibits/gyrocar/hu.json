@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "gyrocar": {
+      "at": {
+        "car": "Egy autónak csak két kereke van, egy elöl és egy hátul. Áll, és fel kellene dőlnie, mint egy kitámasztó nélküli kerékpárnak. A közepén fektetve forog egy nehéz acél lendkerék, olyan keretben, amely előre és hátra billenhet.",
+        "frame": "Ha rögzíti a keretet, a lendkerék nem ér semmit, és az autó eldől. Ha szabadon hagyja a keretet, a lendkerék lassan enged, és megtartja az autót, amíg az ütközőjéhez nem ér. Csak a kereten lévő motorral marad állva az autó, még akkor is, ha valaki fellép a hágcsóra.",
+        "real": "Volt ilyen autó: Pjotr Silovszkij Angliában építtette meg, és 1914-ben Londonban mutatta be. Az oldalon szereplő súly és lendkerék az övé. A szerkezete más volt, ingákkal és fogazott ívekkel."
+      },
+      "view_scene": "Balra az autó hátulról egy keréken, mellette függőleges vonal, az oldalain kis támasztókerekek. Jobbra a nehéz lendkerék oldalról egy keretben, mindkét oldalon ütközővel",
+      "view_trace": "Két görbe az utolsó 40 másodpercről: fent az autó dőlése azzal a határral, ahol egy támasztókerék földet ér, lent a lendkerék billenése az ütközőivel",
+      "view_trick": "A dőlés két görbéje 20 másodpercen át. Ha a motor visszahúzza a lendkereket, az autó inog, majd eldől. Ha továbbtolja, az autó felegyenesedik",
+      "scene": {
+        "behind": "az autó hátulról",
+        "side": "a lendkerék, eleje jobbra",
+        "lean": "dőlés: {{deg}}°",
+        "tip": "billenés: {{deg}}°",
+        "load": "{{kg}} kg",
+        "down": "a támasztókerekén fekszik",
+        "frame_locked": "rögzített keret",
+        "frame_free": "szabad keret",
+        "frame_driven": "motor a kereten"
+      },
+      "trace": {
+        "lean": "Az autó dőlése",
+        "tip": "A lendkerék billenése",
+        "axis_time": "Másodperc",
+        "caption": "Szaggatva: fent egy támasztókerék földet ér, lent a lendkerék az ütközőn van."
+      },
+      "trick": {
+        "back": "visszahúzva",
+        "on": "továbbtolva",
+        "axis_time": "Másodperc",
+        "caption": "Kétszer ugyanaz az autó és ugyanaz a motor. Csak az más, merre tolja a motor a kibillent lendkereket."
+      },
+      "play": {
+        "title": "Tartsa állva az autót",
+        "hint": "Az autó mindig 1°-kal jobbra dőlve indul. Állítson valakit a hágcsóra, majd rögzítse a keretet, vagy hagyja szabadon. Utána: húzza vissza a motorral a lendkereket középre.",
+        "caption": "A szögek valódiak, és az idő is valódi. A lendkerék itt sokkal lassabban forog, mint a valóságban. A nyíl azt mutatja, merre tol a motor; erős tolásnál már nem nő tovább.",
+        "frame": "A lendkerék kerete",
+        "locked": "rögzített",
+        "free": "szabad",
+        "driven": "motor",
+        "load": "Terhelés a hágcsón",
+        "load_hint": "Jobbra áll, 0,8 m távolságra a középtől.",
+        "push": "Motor: tolás a dőlés minden fokára",
+        "push_hint": "Ha az autó jobbra dől, a motor előre tolja a keretet. A lendkerék magától is arra enged.",
+        "centre": "Motor: tolás a billenés minden fokára",
+        "centre_hint": "Nulla felett a motor még távolabb tolja a középtől a kibillent lendkereket, nulla alatt visszahúzza középre.",
+        "spin": "A lendkerék fordulatszáma",
+        "spin_hint": "Az eredeti percenként 2000–3000 fordulatot tett meg.",
+        "rpm": "ford/perc",
+        "brake": "Fék a kereten",
+        "brake_hint": "A keret billenését fékezi, nem a lendkerék forgását.",
+        "momentum_tile": "A lendkerék perdülete",
+        "topples_tile": "Az autót döntő nyomaték 1° dőlésnél",
+        "yields_tile": "Ilyen gyorsan enged a lendkerék, hogy megtartson 1° dőlést",
+        "least_push_tile": "Szükséges tolás a dőlés minden fokára: több mint",
+        "least_rpm_tile": "Szükséges fordulatszám: több mint",
+        "turn_tile": "A leggyorsabb kanyar a lendkerék forgásirányában",
+        "none": "itt nem érvényes",
+        "status": {
+          "falls_locked": "Rögzített kerettel az autó a kezdőhelyzetből {{s}} s után egy támasztókerékre dől.",
+          "falls_free": "Szabad kerettel a lendkerék csak késlelteti az eldőlést. {{s}} s után az autó egy támasztókeréken fekszik.",
+          "falls_driven": "Így beállítva a motor sem segít: {{s}} s után az autó egy támasztókeréken fekszik.",
+          "sways": "Két perc után az autó még áll, de legfeljebb {{deg}}°-ot inog.",
+          "leans": "Az autó áll. {{deg}}°-kal a terheléssel ellentétes oldalra dől, és a lendkerék {{tip}}°-kal kibillenve marad.",
+          "tipped": "Az autó egyenesen áll, de a lendkerék {{tip}}°-kal kibillenve marad.",
+          "stands": "Az autó felegyenesedik, és áll.",
+          "falls_still": "A lendkerék áll, és nem segít: {{s}} s után az autó egy támasztókeréken fekszik."
+        }
+      },
+      "sweet": {
+        "trick": "A forgó kerék keresztben válaszol. Ha az autó jobbra dől, a lendkerék előre billen. Ez az engedés megtartja az autót, de egyre több út kell hozzá, és az ütközőnél vége.",
+        "wrong": "Mit tegyen egy motor? Kézenfekvő volna visszahúzni középre a kibillent lendkereket. Éppen ez dönti fel az autót: ebben a modellben 13 s után a támasztókerekén fekszik, sokkal hamarabb, mint szabad kerettel, ahol ez 28 s. A motornak tovább kell tolnia a lendkereket, arra, amerre már enged.",
+        "why": "A motornak is keresztben válaszol a lendkerék. Ha tovább tolják előre, az autó balra fordul: felegyenesedik, és kissé túl is lendül. Most balra dől, és a saját súlya visszavándoroltatja a lendkereket középre. Azért jön tehát vissza, mert előbb továbbtolták.",
+        "work": "Ez nincs ingyen. Amikor az autó felegyenesedik, a súlypontja emelkedik. Egy rugó vagy egy fék a kereten egymagában ezt tartósan nem győzi, hajtás kell hozzá."
+      },
+      "model": {
+        "intro": "A megdőlt autó tovább akar dőlni. A lendkerék ellentart, amíg a kerete enged, mégpedig annál erősebben, minél gyorsabban enged.",
+        "yield": "Ilyen gyorsan kell engednie a lendkeréknek, hogy az autó megtartsa a dőlését. Balra az engedő lendkerék nyomatéka áll, jobbra a dőlő autóé. A képlet kis szögekre érvényes.",
+        "yield_numbers": "1° dőlésnél a súly 383 N·m nyomatékkal húz, és a lendkerék másodpercenként 1,1°-ot enged. Rögzített kerettel nem tud engedni: az autó 1,1 s után a támasztókerekére dől, pontosan úgy, mint álló lendkerékkel.",
+        "push": "Ha egy motor M nyomatékkal tolja a keretet, az autó fordul el, nem a lendkerék a motor irányába. A mínuszjel azt mondja: az előre tolás balra fordítja az autót. A legelső pillanatok gyors remegése itt elmarad.",
+        "push_on": "250 N·m másodpercenként 0,7°-kal fordítja el az autót. Kezdetben ennyivel tol a motor a dőlés minden fokára.",
+        "stands": "Két feltétel, amely nélkül az autó nem marad állva. c a tolás a lendkerék szögére: a középtől elfelé kell mutatnia. k a tolás az autó szögére: nagyobbnak kell lennie annál, amibe a b fék kerül. A kettő nem mindig elegendő: ha a motor erősen tol, és szinte semmi sem fékez, az autó egyre jobban remeg, és eldől, például fokonként 600 N·m tolásnál és 50 N·m·s féknél 12 s után.",
+        "brake": "Fékezni önmagában árt. Szabad kerettel az autó 28 s után dől el, négyszer erősebb fékkel 16 s után, fék nélkül 42 s után. De minden fék nélkül a motorral sem megy: az autó egyre jobban remeg, és 17 s után eldől.",
+        "speed": "A lendkeréknek elég gyorsnak kell lennie. Ebben a modellben a kezdeti motorral percenként 800 fordulat elég; 600-nál az autó 5,7 s után eldől.",
+        "load": "Ha valaki 75 kg tömeggel a jobb oldali hágcsóra lép, az autó magától 1,5°-kal balra dől, a terheléssel ellentétes oldalra. A lendkerék közben 3,8°-kal kibillenve marad. 300 kg esetén 6,1° és 15,3°.",
+        "turn": "Egy hátrány marad: a lendkerék a kanyarokat is érzi. Ha az autó a lendkerék forgásirányában kanyarodik, ebben a modellben másodpercenként legfeljebb 15,9°-ot fordulhat. 30 km/h sebességnél ez 30 m sugarú kör. Ezzel egybevág, amit Silovszkij maga írt: lendkerekének forgásirányában, balra, az autója csak enyhe kanyart tudott venni. Két, egymással szemben forgó lendkerék megszünteti ezt a hibát.",
+        "shipgyro": "A hajó magától felegyenesedik. Ott elég hagyni billenni a lendkereket, és fékezni:",
+        "gyroscope": "Hogyan enged egy forgó kerék oldalra ahelyett, hogy leesne, itt látható:",
+        "bicycle": "A kerékpár másképp marad állva, és csak menet közben:"
+      },
+      "computed": {
+        "pair": "Fent az autó φ dőlése: a tehetetlenség és a lendkerék a döntő súllyal és a terheléssel szemben. Lent a lendkerék α billenése: a tehetetlenség és a válasz az autóra, jobbra a motor k és c értékkel, valamint a b fék.",
+        "source": "Az egyenletek és a feltételek S. C. Spry és A. R. Girard munkájából valók (2008), itt álló vagy egyenesen haladó autóra. Néhány nagyon kicsi tag elmarad. A kanyarban érvényes határ ugyanezekből az egyenletekből következik.",
+        "steps": "Az oldal 5 ms lépésekben számol a Runge–Kutta-módszerrel. A csúszkák feletti mondat egy külön, a kezdőhelyzetből induló kétperces futásból származik, akkor is, ha menet közben átállít valamit.",
+        "assumed": "Silovszkij autójától való a súly (2,75 tons, 2,8 t), a lendkerék (102 cm széles, 610 kg) és a percenkénti 2000–3000 fordulat. Feltevés a 0,8 m magasan lévő súlypont, az autó és a keret tehetetlensége, az 50°-os ütközők, a 12°-nál földet érő támasztókerekek, valamint a motor és a fék. Minden idő és szög erre a modellre érvényes, az igazi autón nem mérték őket.",
+        "left_out": "Elmarad a terhelés tehetetlensége, a motor határai, a rugók és a gumik, a kormányzás, az indulás és a szél, valamint a hajtás, amely forgásban tartja a lendkereket."
+      },
+      "symbols": {
+        "H": "a lendkerék perdülete",
+        "alpha_rate": "a lendkerék billenésének sebessége",
+        "W": "az autó súlya szorozva a súlypontja magasságával",
+        "phi": "az autó dőlése",
+        "phi_rate": "a dőlés változásának sebessége",
+        "M": "a motor nyomatéka a kereten",
+        "c": "a motor tolása a lendkerék billenési szögére",
+        "k": "a motor tolása az autó dőlési szögére",
+        "b": "fék a kereten",
+        "alpha": "a lendkerék billenési szöge",
+        "A": "az autó tehetetlenségi nyomatéka arra a vonalra, amelyen áll",
+        "J": "a lendkerék és a keret tehetetlenségi nyomatéka a billenés tengelyére",
+        "ML": "a hágcsón lévő terhelés nyomatéka"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gyrocar": {
+          "momentum": {
+            "title": "A lendkerék perdülete mintegy 20,6 kN·m·s",
+            "setting": "2500 fordulat percenként.",
+            "reads": "Douglas Self a honlapján 12 cwt tömeget, 40 hüvelyk átmérőt és percenként 2000–3000 fordulatot ad meg.",
+            "why": "A perdületet ellenőrzi, amelytől minden más függ.",
+            "step": "A lendkerék egyenletes vastagságú korongnak számít: 609,6 kg és 0,508 m sugár 78,7 kg·m². Szorozva másodpercenként 261,8-del 20 594 N·m·s."
+          },
+          "first_second": {
+            "title": "Egy másodperc után még 0,405°",
+            "setting": "A kezdeti beállítás; az autó 1°-ról indul.",
+            "reads": "A tanulmány lineáris egyenletei, kézzel, sorként megoldva.",
+            "why": "A számítás első lépéseit ellenőrzi, a remegéssel együtt. Az oldal szinusszal és koszinusszal számol, a képlet nélkülük."
+          },
+          "tip_under_load": {
+            "title": "Terhelés alatt a lendkerék 2,5-szer annyit billen, mint amennyit az autó dől",
+            "setting": "75 kg a hágcsón, a motor mint kezdetben.",
+            "reads": "A tanulmány megadja a nyugalmi helyzetet: a két szög aránya a két tolás aránya.",
+            "why": "Azt ellenőrzi, hol áll meg az autó két perc után."
+          },
+          "least_push": {
+            "title": "A tolásnak fokonként 9,3 N·m felett kell lennie",
+            "setting": "500 N·m·s fék, 2500 fordulat percenként.",
+            "reads": "A tanulmány negyedik feltétele olyan autóra, amely nem kanyarodik.",
+            "why": "Azt ellenőrzi, mennyi kell a motornak csupán a fék legyőzéséhez. Kezdetben 250, tehát jóval több."
+          },
+          "least_speed": {
+            "title": "Percenként 479 fordulat alatt soha nem megy",
+            "setting": "A kezdeti tolás, 100 N·m a billenés minden fokára.",
+            "reads": "A tanulmány második feltétele, a fordulatszámra megoldva.",
+            "why": "A legkisebb fordulatszámot ellenőrzi. Szükséges, de nem elég: 600-nál az autó még mindig eldől.",
+            "step": "Ha J·W = 1,3 és A·c = 14,2 millió, H-nak 3945 N·m·s felett kell lennie. Ez percenként 479 fordulat."
+          },
+          "turn": {
+            "title": "Kanyarban legfeljebb 15,9° másodpercenként",
+            "setting": "A kezdeti beállítás, kanyar a lendkerék forgásirányában.",
+            "reads": "A tanulmány harmadik feltétele: a fordulás sebessége szorozva a perdülettel a c tolás alatt kell maradjon.",
+            "why": "Azt ellenőrzi, miért bír egy egyetlen lendkerekű autó csak az egyik oldalra szűk kanyart."
+          }
+        }
+      },
+      "symbols": {
+        "gyrocar_H": "a lendkerék perdülete",
+        "gyrocar_W": "a súly szorozva a súlypont magasságával",
+        "gyrocar_A": "az autó tehetetlenségi nyomatéka",
+        "gyrocar_J": "a lendkerék és a keret tehetetlenségi nyomatéka",
+        "gyrocar_k": "tolás az autó szögére",
+        "gyrocar_c": "tolás a lendkerék szögére",
+        "gyrocar_b": "fék a kereten",
+        "gyrocar_m": "a lendkerék tömege",
+        "gyrocar_r": "a lendkerék sugara",
+        "gyrocar_n": "fordulatszám",
+        "gyrocar_phi": "az autó dőlése",
+        "gyrocar_alpha": "a lendkerék billenési szöge",
+        "gyrocar_Omega": "milyen gyorsan fordul az autó a kanyarban"
+      }
+    }
+  }
+}

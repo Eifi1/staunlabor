@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "watchbalance": {
+      "at": {
+        "watch": "In a mechanical watch a small wheel turns to and fro: the balance wheel. A hair-thin spiral spring brings it back every time. It ticks whenever it passes the middle, in this watch eight times a second.",
+        "you": "Here you see the balance wheel enlarged and slowed ten times. Its rim has a heavy spot, as if 5.4 millionths of a gram were stuck one centimetre from the axis. Turn the watch, lay it flat, warm it. How many seconds a day does it go wrong?"
+      },
+      "view_scene": "The balance wheel in its watch: a wheel with a spiral spring and a heavy spot on the rim, beside it the direction of gravity, the wheel’s position and the rate",
+      "view_rate": "The watch’s rate against how far the balance wheel swings, as set and upside down; the two curves cross at 220°",
+      "view_warmth": "The rate against the temperature: with a steel spring and a brass wheel it falls steeply, with an alloy it stays almost the same",
+      "scene": {
+        "gravity": "Gravity",
+        "wheel": "Wheel is at",
+        "rate": "Rate per day"
+      },
+      "chart": {
+        "axis_rate": "s/day",
+        "axis_swing": "swing to each side (°)",
+        "axis_warmth": "temperature (°C)",
+        "set": "as set",
+        "over": "upside down",
+        "steel": "steel and brass",
+        "alloy": "alloy",
+        "rate_caption": "Above, the watch gains; below, it loses; the dot is your setting. At the dashed upright line, at 220°, the heavy spot has no effect.",
+        "warmth_caption": "What the temperature does by itself, for a watch that is right at 20 °C. For the alloy, the figures of a clock that was measured; for steel and brass, calculated."
+      },
+      "play": {
+        "title": "Turn it, lay it down, warm it",
+        "hint": "First turn the watch upside down. Then look for the swing at which its position no longer matters.",
+        "caption": "Slowed ten times. The coloured spot on the rim is too heavy; the short line shows where it rests. An arrow means that gravity pulls down the drawing. A cross means that the watch is lying down and you see it from above.",
+        "over": "Upside down",
+        "posture": "The watch",
+        "upright": "stands upright",
+        "flat": "lies flat",
+        "amplitude": "Swing",
+        "amplitude_hint": "How far the wheel turns to each side. Freshly wound, 270 to 310° is usual; as the mainspring runs down, it becomes less.",
+        "turn": "Watch turned by",
+        "turn_hint": "At 0° the heavy spot rests at the bottom, at 180° at the top.",
+        "imbalance": "Imbalance",
+        "imbalance_hint": "The heavy spot’s mass times its distance from the axis. The mark: an example from a Rolex patent.",
+        "temperature": "Temperature",
+        "temperature_hint": "The watch is set right at 20 °C.",
+        "spring": "Spring and wheel",
+        "alloy": "alloy",
+        "steel": "steel and brass",
+        "beats": "Ticks per second",
+        "rate": "Rate per day",
+        "rate_note": "plus is fast, minus is slow",
+        "month": "In 30 days",
+        "spot_tile": "Heavy spot",
+        "over_tile": "Upside down",
+        "warmth_tile": "Temperature",
+        "day_note": "per day",
+        "share": "Pull of the spot",
+        "share_note": "of the spring’s when turned by 57°",
+        "stiffness": "Strength of the spring",
+        "stiffness_note": "torque when turned by 57°",
+        "status": {
+          "right": "In this model the watch is right to less than 0.05 s a day.",
+          "gains": "The watch gains {{s}} s a day.",
+          "loses": "The watch loses {{s}} s a day."
+        },
+        "why": {
+          "both": "The heavy spot accounts for {{spot}} s, the temperature for {{warmth}} s.",
+          "spot": "That is the heavy spot’s doing.",
+          "warmth": "That is the temperature’s doing.",
+          "none": "Neither the heavy spot nor the temperature puts it out noticeably."
+        }
+      },
+      "model": {
+        "period_intro": "Turn the balance wheel away from the middle and the spring pulls it back, twice as hard for twice the turn. The wheel has inertia and turns on past the middle. So it swings to and fro.",
+        "period": "The time of one swing to and fro, that is, of two ticks. How far the wheel swings does not appear in it, and neither does gravity.",
+        "period_numbers": "This page’s wheel has the moment of inertia of a Rolex balance wheel, 15 mg·cm², and swings to and fro four times a second. That makes 691,200 ticks a day. If the watch is a second a day out, its beat is out by 12 millionths.",
+        "spot_intro": "If the wheel is too heavy on one side, the weight there pulls too. With the spot at the bottom it helps the spring as long as the wheel does not turn beyond 180°, and works against it after that.",
+        "spot": "This is how many seconds the watch gains in a day. The last fraction is the average over one swing: positive for a small swing, nought at 219.5°, negative beyond.",
+        "spot_numbers": "With 5.4 µg·cm, a value from a Rolex patent, and the spot at the bottom, the watch gains 16.0 s a day at a swing of 100° and 4.4 s at 180°, but loses 2.9 s at 270°. With five ticks a second it would lose 7.4 s at 270°, with ten only 1.8 s: a fast beat is less sensitive.",
+        "warmth_intro": "Warmth changes everything a little: the wheel grows and with it its inertia, the spring gets longer and thicker, but above all steel gets softer.",
+        "warmth": "By this share a swing takes longer. Inertia and the spring’s length slow it down, stiffness and cross section speed it up.",
+        "warmth_numbers": "For a steel spring and a brass wheel this gives a loss of 8.7 s a day for every degree. Ferdinand Berthoud found the equivalent of 11.8 s in 1773, a good third more; what his steel and his brass were made of we do not know."
+      },
+      "computed": {
+        "motion_intro": "Behind it all is one equation for the turning of the balance wheel.",
+        "motion": "The spring’s torque grows with the angle, the heavy spot’s changes with its sine.",
+        "first": "In the watch from the start the heavy spot pulls with at most one 1800th of what the spring pulls at 57°. So a first step is enough: let the wheel swing as if the spot were not there, and average its pull over one swing. In four cases we solved the equation step by step for comparison; the difference was less than 1 %.",
+        "alloy": "For the alloy we do not use material data. We put a parabola through three measured rates of a clock from a patent, at 4, 20 and 36 °C.",
+        "left_out": "Left out: the push of the escapement at every tick, the friction that makes the swing smaller in upright positions, the jerks of the wrist, and the spring itself, which shifts a little as it breathes. So even with a balanced wheel a real watch still has errors that depend on position and swing."
+      },
+      "sweet": {
+        "answer": "A spring brings the balance wheel back, not its weight as with a pendulum. Turned twice as far, it pulls twice as hard; so a wide swing takes as long as a narrow one. And because the wheel is balanced about its axis, it does not feel which way is down. That is why the watch on your wrist may lie, hang and turn.",
+        "spot": "No wheel is perfectly balanced. If the heavy spot rests at the bottom, its weight pulls the wheel back to the middle, and the watch gains. But if the wheel turns beyond 180°, the spot tips over the top, and now its weight pulls the wheel further away from the middle. At a swing of 220° the two cancel. If it swings further still, the watch loses.",
+        "cancel": "Upside down, everything is reversed. Averaged over four upright positions a quarter turn apart, nothing is left in this model. A watch being worn is not held so evenly; still, part of the error can cancel.",
+        "warm": "That leaves warmth. In this model an old watch with a steel spring and a brass wheel loses 87 s a day at 30 instead of 20 °C. Springs of alloys such as Nivarox hardly soften in the warmth: here the watch with the alloy spring loses 2.3 s.",
+        "push": "Friction would soon stop the wheel. What pushes it at every tick is the escapement; the pendulum clock shows how one works:",
+        "pendulum": "A pendulum, on the other hand, feels every change in gravity:",
+        "quartz": "And this is how a watch without a balance wheel counts:"
+      },
+      "symbols": {
+        "T": "time of one swing to and fro",
+        "I": "moment of inertia of the balance wheel",
+        "kappa": "torque of the spring for each radian (57.3°)",
+        "M": "rate: seconds a day, positive when the watch gains",
+        "q": "pull of the heavy spot compared with the spring’s at one radian",
+        "b": "imbalance: mass of the heavy spot times its distance from the axis",
+        "g": "acceleration of free fall, 9.81 m/s²",
+        "phi": "how far the watch is turned: 0 when the spot rests at the bottom",
+        "A": "swing to each side",
+        "J1": "Bessel function of the first order, a kind of fading wave",
+        "L": "length of the spring",
+        "E": "Young’s modulus, the stiffness of the material",
+        "S": "second moment of area of the spring’s cross section",
+        "delta": "change due to warmth",
+        "theta": "turn of the wheel from the middle"
+      }
+    },
+    "checks": {
+      "cases": {
+        "watchbalance": {
+          "spring": {
+            "title": "The spring for 15 mg·cm² and 4 Hz",
+            "setting": "The watch from the start.",
+            "reads": "Wikipedia gives the period T = 2π·√(I/κ), SJX Watches 15 mg·cm² and 4 Hz for a Rolex movement.",
+            "why": "Checks how strong the spring must be for the wheel to swing in time."
+          },
+          "spot": {
+            "title": "The heavy spot at 180°: 4.4 s fast",
+            "setting": "Upright, the heavy spot at the bottom, 5.4 µg·cm, a swing of 180°.",
+            "reads": "The Rolex patent calculates the imbalance from the rate in four positions. Solved for the rate, for one swing and two opposite positions, it is this formula.",
+            "why": "Checks the rate that a heavy spot causes."
+          },
+          "still": {
+            "title": "At 220° the spot has no effect",
+            "setting": "Upright, the heavy spot at the bottom, a swing of 220°.",
+            "reads": "The Rolex patent writes that the effect of the imbalance is cancelled out at an amplitude close to 220°.",
+            "why": "Checks where the page’s rate changes its sign: at 219.5°. As the source says “close to 220°”, a deviation of 0.5 % is allowed."
+          },
+          "steel": {
+            "title": "One degree warmer, steel and brass: 8.7 s slow",
+            "setting": "Steel spring and brass wheel, 21 instead of 20 °C, the wheel balanced.",
+            "reads": "A patent of the CSEM says how inertia, length, stiffness and cross section change the period. The values for brass, for steel and for its stiffness are in the three sources.",
+            "why": "Checks how warmth slows an old watch.",
+            "step": "The wheel’s moment of inertia grows with the square of its size, so twice as fast as the size. The spring gets longer once, and its second moment of area (width times thickness cubed) grows four times as fast: three shares are left that speed it up."
+          },
+          "berthoud": {
+            "title": "Berthoud’s measurement of 1773",
+            "setting": "Steel spring and brass wheel, 21 instead of 20 °C, the wheel balanced.",
+            "reads": "Berthoud found a loss of 393 s a day for 60 °F more. That is 33.3 °C, so 11.8 s for every degree.",
+            "why": "Compares the model with an old measurement. It comes to a good quarter less; 30 % is allowed because the steel and brass of the time are not known."
+          },
+          "alloy": {
+            "title": "The alloy at 36 °C: 7 s slow",
+            "setting": "Alloy spring, 36 °C, the wheel balanced.",
+            "reads": "The clock in the patent gains 4 s a day at 20 °C and loses 3 s at 36 °C.",
+            "why": "Checks that the page’s parabola runs through the measured rates. Our watch is set right at 20 °C, so it is the difference that counts."
+          }
+        }
+      },
+      "symbols": {
+        "watchbalance_I": "moment of inertia of the balance wheel",
+        "watchbalance_kappa": "torque of the spring for each radian",
+        "watchbalance_f": "swings per second, to and fro",
+        "watchbalance_M": "rate: seconds a day, positive when the watch gains",
+        "watchbalance_A": "swing to each side",
+        "watchbalance_J1": "Bessel function of the first order",
+        "watchbalance_g": "acceleration of free fall, 9.80665 m/s²",
+        "watchbalance_b": "imbalance: mass times distance from the axis",
+        "watchbalance_am": "thermal expansion of brass",
+        "watchbalance_as": "thermal expansion of steel",
+        "watchbalance_e": "change in the stiffness of steel"
+      }
+    }
+  }
+}

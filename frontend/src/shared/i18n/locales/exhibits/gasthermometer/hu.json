@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "gasthermometer": {
+      "at": {
+        "flasks": "Három zárt üveglombik, mindegyikben más gáz és egy nyomásmérő: hidrogén, nitrogén és szén-dioxid. Olvadó jég és forrásban lévő víz közötti fürdőkbe állítják őket, és minden alkalommal leolvassák a nyomást.",
+        "lines": "Minél hidegebb a fürdő, annál kisebb a nyomás. Ha az értékeket ábrázoljuk, mindegyik gázé egy egyenesen fekszik. És minden egyenes egy olyan hőmérséklet felé tart, ahol már egyáltalán nem volna nyomás.",
+        "you": "Nézze, hogyan hűl a lombik, és hasonlítsa össze, hol ér véget a három egyenes. Azután töltse meg az egyik lombikot sokkal sűrűbben: még mindig ugyanoda mutat?"
+      },
+      "view_flask": "Üveglombik röpködő molekulákkal és nyomásmérővel, mellette hőmérő 100-tól −273 °C-ig",
+      "view_lines": "Nyomás a hőmérséklet függvényében három gázra: leolvasások 0 °C és a legmelegebb fürdő között, onnan szaggatott egyenesek a nulla nyomásig, −273 °C közelében",
+      "view_zeros": "Kinagyítva: hol ér véget a három mért egyenes a bizonytalanságával, és hol végződnek a gázok saját egyenesei",
+      "view_thin": "Az egyenes vége a töltés szerint: mindhárom gáznál −273 °C felé tart, minél ritkább a gáz",
+      "scene": {
+        "measured": "mért",
+        "extended": "továbbhúzva",
+        "condensed": "már nem gáz"
+      },
+      "chart": {
+        "axis_t": "hőmérséklet, °C",
+        "axis_fill": "töltés: nyomás 0 °C-on, bar",
+        "lines_caption": "Pontok: leolvasások. Folytonos vonal: a pontokra legjobban illő egyenes. Szaggatott: ugyanaz az egyenes, csak továbbhúzva; ott senki sem mért. A gyűrű a kiválasztott lombik a modellben. A függőleges vonal −273,15 °C-nál áll.",
+        "zeros_caption": "Ugyanezek a végpontok erősen kinagyítva; a lépték alkalmazkodik. Pont: a mért egyenes vége. Sáv: ennyire szórják szét jellemzően a leolvasási hibák. Függőleges vonás: ide mutatna a gáz leolvasási hiba nélkül.",
+        "thin_caption": "Vonalak: ennek az oldalnak a szabálya. Teli pontok: Chappuis mérései, ezeken alapul. Gyűrűk: Regnault régebbi értékei összehasonlításul."
+      },
+      "play": {
+        "title": "Hűtse le a gázt",
+        "hint": "Figyelje először a nyomásmérőt és a molekulákat. Azután válasszon másik gázt, és sorsoljon új leolvasási hibákat.",
+        "caption": "A kiválasztott lombik képe: minden gázban ugyanannyi pont jut egy barra, erősen lassítva, mind azonos sebességgel rajzolva. A nyomásmérő 100 °C-on a végállásban van. A „már nem gáz” 1 atmoszférán érvényes; ritkább töltésnél kicsit tovább marad gáz.",
+        "gas": "Kiválasztott lombik",
+        "look": "A lombik hőmérséklete",
+        "look_hint": "0 °C alatt a modell az egyenes mentén számol tovább.",
+        "fill": "Töltés: nyomás 0 °C-on",
+        "fill_hint": "Csak a kiválasztott lombikot tölti. Nagyobb nyomás 0 °C-on több molekulát jelent ugyanabban a térben.",
+        "hot": "Legmelegebb fürdő",
+        "hot_hint": "Hat fürdő egyenlő közökkel; a leghidegebb olvadó jég.",
+        "error": "Leolvasási hiba",
+        "error_hint": "Ennyivel téved jellemzően egy leolvasás, hol fölfelé, hol lefelé. Az 5 mbar a mi feltevésünk.",
+        "again": "Új leolvasási hibák",
+        "pressure": "Nyomás a lombikban",
+        "kelvin": "Az abszolút nulla fok felett",
+        "speed": "A molekulák sebessége",
+        "read_zero": "A mért egyenes vége",
+        "spread": "Ennek bizonytalansága, ±",
+        "line_zero": "Hiba nélkül itt érne véget",
+        "gases": {
+          "hydrogen": "Hidrogén",
+          "nitrogen": "Nitrogén",
+          "dioxide": "Szén-dioxid"
+        },
+        "status": {
+          "measured": "Ebben a tartományban mérnek.",
+          "extended": "Itt már senki sem mér: az egyenest csak továbbhúzták.",
+          "condensed": "Itt az egyenes már csak gondolatban létezik: 1 atmoszférán ez az anyag {{boils}} °C alatt már nem gáz.",
+          "nothing": "E gáz egyenese véget ért: szerinte már nem maradna nyomás."
+        },
+        "zero_errors": "E lombik hat leolvasása ide mutat: {{zero}} °C, a bizonytalanság körülbelül ±{{spread}} °C.",
+        "zero_exact": "Leolvasási hiba nélkül ez a lombik ide mutat: {{zero}} °C."
+      },
+      "model": {
+        "line_intro": "Az a gáz, amely nem tágulhat ki, annál erősebben nyom, minél melegebb. A jég és a forrásban lévő víz között a nyomás minden fokkal ugyanannyival nő.",
+        "line": "A nyomás a zárt lombikban: egyenes a hőmérséklet függvényében. β megmondja, hogy a 0 °C-os nyomás hányad része jön hozzá vagy vész el fokonként.",
+        "line_numbers": "Ideális gáznál, amelynek molekulái nem foglalnak helyet és nem vonzzák egymást, ez a hányad 1/273,15. Lefelé 273,15 lépés után tehát semmi sem maradna.",
+        "zero": "Az a hőmérséklet, ahol az egyenesen már nincs nyomás. A p₀ töltés nem szerepel benne: a sűrű lombik egyenese meredekebb, de ideális esetben ugyanott végződik.",
+        "zero_numbers": "A valódi gázok kissé eltérnek. Pierre Chappuis elég pontosan mért ahhoz, hogy ez látszódjon, 1,33 bar töltéssel: a hidrogén −273,0 °C-ra, a nitrogén −272,1 °C-ra, a szén-dioxid −268,4 °C-ra mutat.",
+        "push_intro": "Ami ott nyom, az sok ütközés. A molekulák röpködnek, a falnak csapódnak, és mindegyik ütközés lök rajta egy kicsit.",
+        "push": "A csupa ütközésből álló nyomás: ha a molekulák fele olyan gyorsak, fele annyiszor és fele olyan erősen ütköznek. A nyomás a negyedére esik.",
+        "speed": "Az átlagos sebesség az abszolút nulla foktól számított hőmérséklettől függ. Ebben a számításban ott minden nyugszik, és a nyugvó gáztól nem lehet több mozgást elvenni.",
+        "speed_numbers": "0 °C-on ez a nitrogénnél 493 m/s, a könnyű hidrogénnél 1838 m/s, a szén-dioxidnál 393 m/s. A 273 K negyedénél mindegyik fele olyan gyors.",
+        "spread_intro": "És milyen pontosan találjuk el a végét? 100 fokon mérünk, és 273-mal húzzuk tovább. A nyomásmérő kis hibájából az egyenes végén nagy lesz.",
+        "spread": "Ennyire szóródik az egyenes vége, ha a hat leolvasás mindegyike véletlenszerűen s-sel téved. A gyök alatti tört nő a mért tartománytól a nulla pontig vezető úttal, és csökken a tartomány szélességével. A képlet addig érvényes, amíg a szórás kicsi.",
+        "spread_numbers": "Nitrogén 1 bar nyomással, fürdők 100 °C-ig, 5 mbar hibával, ami fél százalék: ±5,3 °C. Ha a legmelegebb fürdő csak 40 °C-os, akkor ±11,9 °C."
+      },
+      "symbols": {
+        "p": "nyomás a lombikban",
+        "p0": "nyomás 0 °C-on, a töltés",
+        "beta": "p₀ hányada, amennyivel a nyomás fokonként nő",
+        "t": "hőmérséklet",
+        "t0": "hőmérséklet, ahol az egyenesen már nincs nyomás",
+        "N": "a molekulák száma",
+        "m": "egy molekula tömege",
+        "v": "a molekulák sebessége (a négyzetes átlag gyöke)",
+        "V": "a lombik térfogata",
+        "R": "gázállandó, 8,314",
+        "T": "hőmérséklet az abszolút nulla fok felett",
+        "M": "a gáz egy móljának tömege",
+        "s0": "az egyenes végének szórása",
+        "s": "a nyomás leolvasási hibája",
+        "ti": "a hat fürdő hőmérséklete és átlaguk"
+      },
+      "computed": {
+        "source": "A három gáz közti különbség Pierre Chappuis-tól származik, aki a Nemzetközi Súly- és Mértékügyi Hivatalban mérte 0 és 100 °C között. Értékei Burgess és Le Chatelier 1912-es könyvében olvashatók.",
+        "rule": "Chappuis értékei 1,33 bar töltésre érvényesek. Más töltésnél feltesszük, hogy az ideális gáztól való eltérés arányosan nő. Sűrű szén-dioxidnál ez durva: 4,8 bar mellett Regnault −259,1 °C-os végpontot mért, a mi szabályunk −256,7 °C-ot ad.",
+        "luck": "A leolvasási hibákat a haranggörbe szerint sorsoljuk. Olyan nyomásmérő, amely mindig ugyanannyit téved, nem szerepel; az is eltolná az egyenes végét.",
+        "left_out": "Kihagytuk az üveg tágulását, a nyomásmérőhöz vezető cső hűvös gázát és a fürdők hőmérőjének hibáját. A valódi gázok egyenesei 0 és 100 °C között is egészen enyhén görbültek."
+      },
+      "sweet": {
+        "answer": "Ott mérünk, ahol mérni lehet, és továbbhúzzuk az egyenest. A végéig így nem jutunk el: a gáz előbb cseppfolyóssá vagy szilárddá válik. De három különböző gáz majdnem ugyanarra a hőmérsékletre mutat, és ez aligha véletlen. Ott a gáznak nem volna már nyomása, a molekuláinak pedig elvehető sebessége. Ma ez a hely −273,15 °C-ban van rögzítve.",
+        "amontons": "A gondolat Guillaume Amontons fejében született meg nem sokkal 1700 után, levegővel és egy higanyoszloppal. Átszámítva az értékei körülbelül −240 °C-ra vezetnek.",
+        "thin": "Miért csak majdnem? A molekulák vonzzák egymást, és ez elvesz valamennyit a nyomásból, hidegben többet, mint melegben. Minél ritkább a gáz, annál ritkábban kerülnek közel egymáshoz. Szabályunk szerint a szén-dioxid 5 barnál −256,0 °C-ra, 1 barnál −269,5 °C-ra, 0,5 barnál −271,3 °C-ra mutat. Azt, hogy minden végpont ugyanahhoz a helyhez közeledik, a szabályunk feltételezi. A mérések alátámasztják: Chappuis és Harker méréseiből nitrogénre, nulla töltésnél −273,10 °C adódik.",
+        "home": "Egyszerű nyomásmérővel ez dilemma. Ritka töltésnél a gáz jól viselkedik, de a leolvasás többet számít: a nitrogén 0,5 barnál ±10,6 °C-ot szór, 5 barnál ±1,0 °C-ot. A sűrű szén-dioxid 5 barnál ±0,9 °C-ra pontosan mutat, de olyan helyre, amely 17 °C-kal odébb van.",
+        "still": "Minden áll az abszolút nulla fokon? Nem egészen. A kvantummechanika meghagy a részecskéknek egy kis mozgást, amelyet senki sem vehet el tőlük. És mindabból, amit tudunk, a nulla fok nem is érhető el. Csak egyre közelebb jutunk: egy 2021-es kísérletben kevesebb mint egymilliárdod fok hiányzott.",
+        "condensate": "Mit csinál egy gáz ilyen közel a nulla fokhoz:",
+        "lasercooling": "És hogyan lehet ennyire lefékezni az atomokat:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gasthermometer": {
+          "regnault": {
+            "title": "Regnault nitrogénje: −272,6 °C",
+            "setting": "Nitrogén 1 atmoszféra nyomással 0 °C-on, leolvasási hiba nélkül.",
+            "reads": "Regnault a nitrogénre β = 0,003668 értéket mért fokonként; a könyv ebből 272,6-ot számol.",
+            "why": "Szabályunkat olyan mérésen ellenőrzi, amelyen nem alapul. Szén-dioxidnál Regnault 1,6 °C-kal lejjebb van nála."
+          },
+          "limit": {
+            "title": "Végtelenül ritka nitrogén: −273,10 °C",
+            "setting": "A lehető legritkább nitrogén. A csúszka csak 0,5 barig megy le; a számítás nulla töltésre vonatkozik.",
+            "reads": "Chappuis és Harker nulla töltésre β = 0,0036617 értéket talált fokonként.",
+            "why": "A szabályunkban minden gázra feltételezett határt, −273,15 °C-ot, a nitrogénen végzett mérésekből adódóval veti össze.",
+            "step": "0,0036617 reciproka 273,10; mínusz előjellel ez az a hőmérséklet, ahol az egyenes véget ér."
+          },
+          "dioxide": {
+            "title": "Chappuis szén-dioxidja: −268,45 °C",
+            "setting": "Szén-dioxid 1000 mm higanynak megfelelő töltéssel, ez 1,33 bar.",
+            "reads": "Chappuis értékeivel Callendar 273,05-nél találja a nulla pontot, és azt írja, hogy maga a gáz 4,6 fokkal tér el tőle.",
+            "why": "Azt ellenőrzi, mennyire mutat félre a három közül a leginkább eltérő gáz.",
+            "step": "273,05 mínusz 4,6 az 268,45: ott végződik a gáz egyenese a helyesbítés nélkül."
+          },
+          "amontons": {
+            "title": "Amontons nulla pontja: körülbelül −240 °C",
+            "setting": "Egyenes két ponton át: 51½ a jég olvadáspontján, 73 a víz forráspontján. A fenti lombik ehhez 0 °C-on áll.",
+            "reads": "A Wikipedia szerint skálájának nulla pontja körülbelül −240 °C-nak felel meg.",
+            "why": "Azt a számítást ellenőrzi, amely egyenest illeszt a leolvasásokra, és továbbhúzza."
+          },
+          "sound": {
+            "title": "A molekulák sebességétől a hangig: 353 m/s",
+            "setting": "Nitrogén 300 K-en, azaz 27 °C-on.",
+            "reads": "A Wikipedia szerint a hang nitrogénben a molekulák sebességének √(7/15)-szeresével terjed, 300 K-en 353 m/s-mal.",
+            "why": "A molekulák sebességét ellenőrzi."
+          },
+          "spread": {
+            "title": "Az otthoni szórás: ±5,3 °C",
+            "setting": "Nitrogén 1 bar nyomással, hat fürdő 0-tól 100 °C-ig, 5 mbar leolvasási hiba.",
+            "reads": "A Wikipedia megadja, mennyire szóródik egy mért pontokra illesztett egyenes az egyes helyeken.",
+            "why": "Azt ellenőrzi, mennyire bizonytalan egy továbbhúzott egyenes vége.",
+            "step": "A nyomás szórását az egyenes végén elosztjuk a meredekségével. A 0, 20, 40, 60, 80 és 100 °C-os fürdőknél a négyzetek összege 7000."
+          }
+        }
+      },
+      "symbols": {
+        "gasthermometer_t0": "hőmérséklet, ahol az egyenesen már nincs nyomás",
+        "gasthermometer_beta": "hányad, amennyivel a nyomás fokonként nő",
+        "gasthermometer_theta0": "nulla pont Callendar számítása szerint",
+        "gasthermometer_delta": "a gáz eltérése a nulla ponttól",
+        "gasthermometer_h0": "Amontons leolvasása olvadó jégben",
+        "gasthermometer_h100": "Amontons leolvasása forrásban lévő vízben",
+        "gasthermometer_c": "a hang sebessége nitrogénben",
+        "gasthermometer_R": "gázállandó",
+        "gasthermometer_T": "hőmérséklet az abszolút nulla fok felett",
+        "gasthermometer_M": "egy mól nitrogén tömege",
+        "gasthermometer_s0": "az egyenes végének szórása",
+        "gasthermometer_s": "a nyomás leolvasási hibája",
+        "gasthermometer_p0": "nyomás 0 °C-on",
+        "gasthermometer_w": "ennyivel nagyítja a hibát a továbbhúzás"
+      }
+    }
+  }
+}

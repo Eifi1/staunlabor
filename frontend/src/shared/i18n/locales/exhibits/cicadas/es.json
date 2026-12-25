@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "cicadas": {
+      "at": {
+        "swarm": "En el este de Estados Unidos viven cigarras que solo salen de la tierra cada 13 o 17 años, pero entonces casi todas a la vez y en cantidades enormes. Los años intermedios los pasan como ninfas junto a las raíces de los árboles. ¿Por qué tanto tiempo, y por qué justo dos números primos?",
+        "try": "Enfrente al enjambre un rival con su propio ciclo y observe cuándo coinciden en el mismo año. Todo está calculado, no observado. Que un rival así explique los 17 años es una conjetura."
+      },
+      "view_sheet": "Calendario de catorce filas, una por enjambre: en la primera columna están los años del enjambre, además de los años del rival",
+      "view_luck": "Gráfico: proporción de enjambres alcanzados para ciclos de 10 a 20 años, del inicio más favorable al más desfavorable",
+      "key": {
+        "swarm": "solo el enjambre",
+        "rival": "solo el rival",
+        "both": "ambos el mismo año"
+      },
+      "drawing": {
+        "year": "Año",
+        "pair": "Enjambre {{cycle}}, rival {{rival}} años"
+      },
+      "chart": {
+        "cycle": "Ciclo del enjambre, años",
+        "caption": "Proporción de enjambres alcanzados, promediada sobre rivales de 2 a 9 años. Barras: del inicio más favorable al más desfavorable. Línea discontinua: la media de todos los inicios, 22,9 %, igual para cada ciclo. Con 11, 13, 17 y 19 años el inicio no cambia nada, por eso solo hay un punto. Fondo gris: el ciclo elegido."
+      },
+      "play": {
+        "title": "Dos ciclos, un calendario",
+        "hint": "Cambie el ciclo del enjambre en un año y luego el inicio del rival. O deje correr los años desde el principio.",
+        "caption": "Cada casilla es un año y cada fila empieza con un enjambre. El rival recorre las columnas o queda atrapado en algunas de ellas.",
+        "years": "años",
+        "cycle": "Ciclo del enjambre",
+        "cycle_hint": "El enjambre llega en el año 0 y luego siempre tras tantos años. En la naturaleza son 13 o 17.",
+        "rival": "Ciclo del rival",
+        "rival_hint": "Un depredador imaginario que abunda cada pocos años, u otra cigarra.",
+        "start": "Primer año del rival",
+        "start_hint": "En este año llega por primera vez. Con 0 empiezan los dos juntos.",
+        "shorter": "Ciclo un año más corto",
+        "broods": "17 contra 13",
+        "multiple_tile": "Mínimo común múltiplo",
+        "share_tile": "Enjambres alcanzados",
+        "worst_tile": "Con el peor inicio",
+        "average_tile": "Media de todos los inicios",
+        "status": {
+          "running": "Los años corren …",
+          "pair": "{{cycle}} contra {{rival}} años:",
+          "any_start": "El rival coincide con uno de cada {{every}} enjambres, cada {{gap}} años. Es así con cualquier inicio.",
+          "this_start": "El rival coincide con uno de cada {{every}} enjambres, cada {{gap}} años. Pero hay inicios con los que nunca coincide.",
+          "always": "El rival está presente en cada enjambre. Con cualquier otro inicio no estaría en ninguno.",
+          "never_all": "Nunca coinciden. Se debe al inicio: si el rival empezara en el año 0, estaría en cada enjambre.",
+          "never_some": "Nunca coinciden. Se debe al inicio: si el rival empezara en el año 0, coincidiría con uno de cada {{every}} enjambres."
+        }
+      },
+      "model": {
+        "intro": "El cálculo usa dos ciclos de años enteros: el del enjambre y el de un rival. Puede ser un depredador que abunda cada pocos años, u otra cigarra con la que el enjambre se cruzaría.",
+        "meet": "Si ambos coinciden, pasan tantos años hasta la próxima vez: el mínimo común múltiplo. Con 17 y 4 años son 68; con 16 y 4, solo 16.",
+        "broods": "Dos enjambres concretos, de 13 y 17 años, coinciden solo cada 221 años. En 2024 salieron el mismo año el enjambre XIII (17 años) y el XIX (13 años). Esta pareja lo hizo por última vez en 1803 y lo hará de nuevo en 2245. Otras parejas tienen otros años; los enjambres IV y XXIII, por ejemplo, 2015.",
+        "share": "Esta proporción de enjambres es alcanzada. El inicio decide: si s no es divisible por g sin resto, nunca coinciden.",
+        "start": "Por ejemplo, 16 años contra 4: si ambos empiezan el mismo año, el rival está en cada enjambre. Si empieza un año después, nunca está. Con 17 años coincide con uno de cada 4 enjambres desde cualquier inicio.",
+        "average": "En la media de todos los inicios, coincide igual de a menudo con 16 que con 17 años: uno de cada 4 enjambres. El número primo no ayuda, pues, en promedio. Protege del peor caso y a cambio renuncia al mejor.",
+        "many": "Que salgan todas a la vez se entiende mejor: las aves se sacian. En un estudio de 1982 no comían más donde había más cigarras, así que cada una estaba allí más segura. En algunos lugares hay más de 370 cigarras por metro cuadrado.",
+        "satiated": "Si los depredadores comen en total un número fijo E, el riesgo de cada cigarra baja con el tamaño del enjambre: el doble de animales, la mitad de riesgo. Vale mientras N sea mayor que E.",
+        "guesses": "Sobre el número primo hay dos conjeturas. Una: el ciclo esquiva a depredadores de ciclo más corto. La otra: evita que se crucen enjambres con ciclos distintos, pues sus descendientes saldrían a destiempo y en número demasiado pequeño. En modelos de ordenador los ciclos primos sí se impusieron, pero solo con ciertos supuestos, por ejemplo si algo sincroniza los enjambres de vez en cuando.",
+        "doubts": "Ninguna está demostrada. No se conoce ningún depredador con un ciclo así, y nadie ha encontrado cigarras con ciclos entre 13 y 17 años, como deberían resultar de los cruces. En la India y en Fiyi otras cigarras salen cada 4 y cada 8 años. Y de los números del 1 al 20, ocho son primos: también podría ser casualidad.",
+        "primes": "Qué son los números primos y cómo se encuentran:"
+      },
+      "computed": {
+        "closed": "Todo se cuenta en años enteros. Para cada enjambre se comprueba si el rival llega el mismo año; tras m enjambres el patrón se repite.",
+        "mean": "La media de los m inicios: uno de cada g inicios encaja, y entonces se alcanza la proporción g/m. Así desaparece g, y con él el ciclo del enjambre.",
+        "lineup": "El gráfico promedia rivales de 2 a 9 años, porque todos son más cortos que cualquier ciclo mostrado. Es una elección de esta página; con otros rivales saldrían otros porcentajes. Lo peor puede pasar con 12 años: 65 % con el inicio más desfavorable, 4 % con el más favorable.",
+        "left_out": "Se omite todo lo vivo: cuántos animales salen, son comidos y se reproducen, y que algunos llegan uno o cuatro años antes o después. La página muestra qué haría un ciclo, no cómo surgieron los 17 años."
+      },
+      "sweet": {
+        "why": "Un número primo no tiene con ningún número menor otro divisor común que 1. Por eso ningún ciclo más corto puede acoplarse a 17: en cada enjambre se encuentra en otro año de su propio ciclo y debe pasar por todos antes de volver a coincidir.",
+        "product": "Sin divisor común, el mínimo común múltiplo es el producto entero de los dos ciclos.",
+        "which": "Lo mismo vale para 11, 13 y 19. Con 17 años los encuentros están más separados que con 13, y con 19 aún más; la proporción de enjambres alcanzados es igual en todos. Por qué son justo 17, este cálculo no lo dice.",
+        "answer": "Entonces, ¿por qué cada 17 años? Salir todas a la vez protege a cada una. El ciclo largo pudo surgir con el frío de las glaciaciones. El número primo podría ayudar a esquivar otros ciclos. Nadie lo sabe con certeza."
+      },
+      "symbols": {
+        "T": "años de un encuentro al siguiente",
+        "lcm": "mínimo común múltiplo",
+        "n": "ciclo del enjambre",
+        "m": "ciclo del rival",
+        "g": "máximo común divisor de los dos ciclos",
+        "p": "proporción de enjambres con los que coincide el rival",
+        "s": "primer año del rival, contado desde el primer enjambre",
+        "mod": "resto de la división",
+        "mean": "proporción de enjambres alcanzados, media de todos los inicios",
+        "f": "riesgo de una cigarra de ser comida",
+        "E": "número de cigarras que comen en total los depredadores",
+        "N": "número de cigarras del enjambre"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cicadas_T": "años de un encuentro al siguiente",
+        "cicadas_lcm": "mínimo común múltiplo",
+        "cicadas_n": "ciclo del enjambre",
+        "cicadas_m": "ciclo del rival",
+        "cicadas_g": "máximo común divisor de los dos ciclos",
+        "cicadas_p": "proporción de enjambres con los que coincide el rival",
+        "cicadas_s": "primer año del rival, contado desde el primer enjambre",
+        "cicadas_mod": "resto de la división",
+        "cicadas_mean": "proporción de enjambres alcanzados, media de todos los inicios"
+      },
+      "cases": {
+        "cicadas": {
+          "together": {
+            "setting": "Enjambre 17 años, rival 13 años, primer año 0.",
+            "title": "13 y 17 años",
+            "reads": "Tanaka y colegas (2009): un enjambre de 13 y uno de 17 años salen juntos solo cada 221 años.",
+            "why": "Comprueba los años entre dos encuentros con los dos ciclos que existen de verdad."
+          },
+          "divides": {
+            "setting": "Enjambre 16 años, rival 8 años, primer año 0.",
+            "title": "Un ciclo divide al otro",
+            "reads": "Markus, Schulz y Goles (2002): si el ciclo del depredador divide al del enjambre, el valor del enjambre es −1. Es alcanzado, pues, siempre: el 100 %.",
+            "why": "Comprueba el peor caso: 8 divide a 16 y ambos empiezan juntos."
+          },
+          "neighbour": {
+            "setting": "Enjambre 17 años, rival 8 años, primer año 0.",
+            "title": "Un año más",
+            "reads": "De la fórmula de Markus, Schulz y Goles: el 12,5 % de los enjambres, uno de cada ocho.",
+            "why": "Comprueba cuánto importa un solo año: 17 en lugar de 16, el mismo rival.",
+            "step": "La fuente cuenta un enjambre alcanzado como −1 y uno a salvo como +1, y obtiene en promedio F = 1 − 2g/m. La proporción alcanzada es, pues, (1 − F)/2 = g/m. Con g = 1 y m = 8 es 1/8."
+          },
+          "shared": {
+            "setting": "Enjambre 15 años, rival 6 años, primer año 0.",
+            "title": "Un divisor común",
+            "reads": "De la misma fórmula: la mitad de los enjambres, el 50 %.",
+            "why": "Comprueba el caso intermedio: 6 no divide a 15, pero ambos son divisibles por 3.",
+            "step": "g = 3 y m = 6 dan F = 1 − 2 · 3/6 = 0: tantos enjambres alcanzados como a salvo. (1 − 0)/2 = 1/2."
+          },
+          "never": {
+            "setting": "Enjambre 14 años, rival 4 años, primer año 1.",
+            "title": "Años pares e impares",
+            "reads": "Toivonen y Fromhage (2020): dos ciclos pares nunca coinciden si uno sale en años pares y el otro en impares. O sea, el 0 %.",
+            "why": "Comprueba que el inicio cuenta: 14 no es primo y aquí, aun así, siempre escapa."
+          },
+          "average": {
+            "setting": "Enjambre 12 años, rival 6 años, primer año 0.",
+            "title": "Sin ventaja en promedio",
+            "reads": "Toivonen y Fromhage (2020): en general, los ciclos primos no coinciden con otros con menos frecuencia. Contado a mano, aquí es el 16,7 %, igual que con 17 años.",
+            "why": "Comprueba la casilla de la media con un ciclo que no es primo.",
+            "step": "6 divide a 12. De los seis inicios posibles, el del año 0 coincide con cada enjambre y los otros cinco con ninguno: (100 % + 5 · 0 %)/6 = 16,7 %."
+          }
+        }
+      }
+    }
+  }
+}

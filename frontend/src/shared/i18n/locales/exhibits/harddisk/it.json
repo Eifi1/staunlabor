@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "harddisk": {
+      "at": {
+        "disc": "In un disco rigido gira un piatto liscio, in questo 120 volte al secondo. I dati vi stanno sopra come minuscoli magneti, lungo cerchi chiamati tracce.",
+        "head": "Un braccio porta una testina sopra il piatto. Durante la lettura non lo tocca: l’aria trascinata la tiene a pochi nanometri.",
+        "you": "Distribuisca 100 MB in un pezzo o in molti. Il braccio li va a prendere uno dopo l’altro, qui molto rallentato."
+      },
+      "view_scene": "Il piatto visto dall’alto con il braccio che ruota verso la traccia, il pezzo cercato e i tempi per ruotare, aspettare e leggere",
+      "view_head": "La testina di lato sopra i magneti del piatto, altezza e lunghezza dei bit nella stessa scala",
+      "view_trick": "Quanto richiedono 100 MB in uno fino a 20 000 pezzi, sparsi su tutto il disco e sul suo decimo esterno",
+      "scene": {
+        "swing": "Ruotare",
+        "wait": "Aspettare",
+        "read": "Leggere",
+        "together": "Per questo pezzo",
+        "head": "Testina",
+        "disc": "Piatto",
+        "bit": "1 bit: {{length}}",
+        "signal": "Segnale: {{percent}} %"
+      },
+      "chart": {
+        "axis_time": "Tempo per 100 MB",
+        "axis_pieces": "Numero di pezzi",
+        "whole": "tutto il disco",
+        "tenth": "decimo esterno",
+        "even": "metà cercare, metà leggere",
+        "caption": "Fino a una decina di pezzi cambia poco. Poi è sempre più la ricerca a fissare il tempo, e da mille in su dieci volte più pezzi richiedono quasi dieci volte più tempo. Ogni tacca degli assi vale dieci volte la precedente."
+      },
+      "play": {
+        "title": "Andare a prendere cento megabyte",
+        "hint": "Porti il numero di pezzi da 1 a 20 000. Limiti poi i pezzi al 10 % del disco: quanto aiuta?",
+        "next": "Pezzo successivo",
+        "caption": "Pezzo {{number}}, da {{size}}. Qui un giro dura un secondo, in realtà 8,3 ms. Della lettura si mostra al massimo un giro; una lettura molto breve è un po’ allungata.",
+        "head_caption": "Altezza e lunghezza dei bit sono nella stessa scala; la testina vera è molto più grande. Il segnale è confrontato con quello di una testina che tocca il piatto.",
+        "pieces": "Numero di pezzi",
+        "pieces_hint": "I 100 MB sono tagliati in altrettanti pezzi, sparsi a caso.",
+        "used": "Parte del disco in uso",
+        "used_hint": "Contata dall’esterno verso l’interno. Se tutti i pezzi sono vicini, i percorsi sono brevi.",
+        "height": "Altezza di volo della testina",
+        "height_hint": "Non cambia la durata della ricerca, ma la forza con cui la testina sente ancora i magneti.",
+        "total": "Tempo per tutti i pezzi",
+        "together": "In un solo pezzo",
+        "together_note": "tutti i 100 MB di seguito",
+        "swing": "Ruotare",
+        "mean": "in media",
+        "wait": "Aspettare",
+        "wait_note": "in media mezzo giro",
+        "even": "Metà cercare, metà leggere",
+        "even_unit": "pezzi",
+        "even_note": "con questo numero",
+        "signal": "Segnale",
+        "signal_note": "rispetto al contatto",
+        "status": "Trovare un pezzo richiede in media {{find}} ms, leggerlo {{read}} ms. La ricerca occupa il {{share}} % di tutto il tempo.",
+        "size_kb": "{{value}} kB",
+        "size_mb": "{{value}} MB"
+      },
+      "model": {
+        "answer": "Il disco rigido sa di ogni pezzo su quale traccia si trova e in quale punto del cerchio. Il braccio porta la testina sulla traccia. Poi la testina aspetta che il piatto le faccia passare sotto il pezzo.",
+        "find_intro": "La ricerca avviene quindi in due passi.",
+        "find": "Al tempo della rotazione del braccio si aggiunge un’attesa. A volte il pezzo è proprio lì, a volte è appena passato. In media la testina aspetta mezzo giro.",
+        "find_numbers": "Nel modello il braccio impiega in media 9,5 ms e l’attesa dura 4,2 ms, insieme circa 14 ms. Leggere poi un pezzo da 100 kB richiede solo 0,8 ms.",
+        "total_intro": "Ogni pezzo in più costa un’altra ricerca. La lettura resta uguale, comunque siano distribuiti i dati.",
+        "total": "Il tempo totale è il numero di pezzi per il tempo di ricerca, più la lettura di tutti i dati.",
+        "total_numbers": "In un pezzo 100 MB richiedono 0,79 s, in mille pezzi 14,4 s e in 20 000 pezzi 274 s. Con mille pezzi il 95 % del tempo se ne va nella ricerca.",
+        "height_intro": "E perché la testina deve volare così bassa? Magneti vicini puntano spesso in versi opposti. Già a poca distanza i loro campi quasi si annullano.",
+        "height": "Ecco quanto resta del segnale all’altezza h. Più i bit sono corti, più in fretta svanisce.",
+        "height_numbers": "Un bit di questo disco è lungo, al bordo esterno, circa 24 nm. Secondo questa regola a 3 nm di altezza resta il 67 % del segnale, a 10 nm il 27 %, a 50 nm solo lo 0,13 %. Intanto il piatto sfreccia sotto la testina a 48 km/h all’interno e a 124 km/h all’esterno.",
+        "domains": "Di che cosa sono fatti i piccoli magneti del ferro:"
+      },
+      "computed": {
+        "drive": "Tutti i numeri sono di un vero disco rigido da 1 TB, il Samsung HD103SJ. Henry Wong lo ha misurato dall’esterno nel 2019, cronometrando singoli comandi di lettura. La rotazione più lunga che ha misurato dura 17,3 ms.",
+        "swing": "Su un percorso breve il braccio accelera e frena soltanto, e il tempo cresce con la radice del percorso. Su uno lungo nel mezzo si muove a velocità costante. Questa forma è di Ruemmler e Wilkes (1994). I numeri sono adattati alla misura di Wong; gli 0,8 ms e il limite di 0,12 sono letti sul suo grafico.",
+        "swing_numbers": "Un centesimo del percorso più lungo costa già 2,8 ms, la metà 11,8 ms. La pagina calcola le medie su tutte le coppie possibili di pezzi.",
+        "tracks": "Le tracce esterne sono più lunghe e contengono di più: nel modello 2937 blocchi da 512 byte sulla più esterna, 1637 sulla più interna, 2287 in media. Ne risulta esattamente la capacità del disco; sulla più interna Wong ne ha misurati 1546. Dopo ogni traccia piena il modello conta 0,8 ms fino alla successiva.",
+        "compare": "Samsung indica una rotazione media di 8,9 ms, il modello dà 9,5 ms. Limitando gli accessi a metà disco, Wong ne ha ottenuti circa il 20 % in più al secondo; il modello dà il 22 %. Per il decimo esterno ha misurato il 55 %, e il modello promette il 73 %, cioè troppo.",
+        "left_out": "Non si calcolano la memoria tampone, il riordino di più richieste e il cambio da una superficie all’altra. Nemmeno il cuscino d’aria è calcolato: l’altezza la sceglie lei. Wikipedia indica per queste testine distanze fino a soli 3 nm. La regola del segnale viene da dischi più vecchi con magneti coricati; per quelli di oggi, in piedi, è un’approssimazione."
+      },
+      "sweet": {
+        "trick": "Ciò che sta insieme è meglio tenerlo vicino. Con 57 pezzi da circa 1,8 MB, nel modello cercare dura quanto leggere. Con mille pezzi tutto dura 18 volte più che in un solo pezzo.",
+        "near": "I percorsi brevi aiutano meno di quanto si pensi. Se tutti i pezzi stanno nel decimo esterno, la ricerca scende solo da circa 14 a 7,9 ms. Il mezzo giro resta, e anche una rotazione breve deve partire, frenare e assestarsi.",
+        "flash": "Una memoria senza braccio e senza piatto non deve aspettare nessuno dei due:"
+      },
+      "symbols": {
+        "find": "tempo per trovare un pezzo, in media",
+        "swing": "tempo della rotazione del braccio, assestamento compreso",
+        "turn": "durata di un giro, 8,3 ms",
+        "total": "tempo per tutti i dati",
+        "n": "numero di pezzi",
+        "read": "tempo per leggere tutti i dati",
+        "A": "segnale all’altezza h",
+        "A0": "segnale a contatto",
+        "h": "altezza della testina sopra lo strato magnetico",
+        "lambda": "lunghezza di due bit",
+        "w": "percorso della testina come parte del più lungo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "harddisk": {
+          "average": {
+            "title": "La rotazione media: 8,9 ms",
+            "setting": "Tutto il disco, pezzi sparsi a caso.",
+            "reads": "La scheda tecnica di Samsung per l’HD103SJ indica 8,9 ms come media tipica.",
+            "why": "Verifica la rotazione con un numero che non è entrato nel modello. La scheda non dice come è stata fatta la media; è ammesso il 7 %."
+          },
+          "half": {
+            "title": "Solo metà disco: 1,2 volte più veloce",
+            "setting": "Tutti i pezzi nella metà esterna, a confronto con tutto il disco.",
+            "reads": "Sullo stesso disco Henry Wong ha misurato circa il 20 % di accessi in più al secondo.",
+            "why": "Verifica che percorsi più brevi portano poco. Wong scrive «circa»; è ammesso il 3 %."
+          },
+          "middle": {
+            "title": "Dal centro verso l’interno: 2,47 giri",
+            "setting": "Dal blocco centrale del disco alla traccia più interna, dove il pezzo è appena passato. Il braccio fa questo percorso nel calcolo, non nel disegno.",
+            "reads": "Wong ha misurato circa 2,47 giri.",
+            "why": "Verifica la rotazione insieme alla distribuzione dei dati sulle tracce. La misura contiene anche il tempo dell’elettronica; è ammesso il 2 %. Verso l’esterno l’accordo è peggiore: Wong ha misurato 2,42 giri, il modello ne dà 2,32."
+          },
+          "bit": {
+            "title": "Un bit: 24 nm",
+            "setting": "La traccia più esterna, 91 mm di diametro, 2937 blocchi da 512 byte.",
+            "reads": "La tabella di Wong indica 24 nm per bit.",
+            "why": "Verifica la lunghezza usata per il segnale. La tabella arrotonda ai nanometri interi; è ammesso il 2 %."
+          },
+          "spacing": {
+            "title": "A 10 nm di altezza resta il 27 %",
+            "setting": "Altezza di volo 10 nm.",
+            "reads": "Un brevetto sulla misura dell’altezza di volo scrive la regola di Wallace in decibel: 54,6 per ogni lunghezza d’onda di distanza.",
+            "why": "Verifica la formula per una seconda via. Il 54,6 è arrotondato; è ammesso lo 0,1 %."
+          },
+          "pieces": {
+            "title": "Mille pezzi: 14,4 s",
+            "setting": "100 MB in mille pezzi, sparsi su tutto il disco.",
+            "reads": "Le misure di Wong e la forma della rotazione secondo Ruemmler e Wilkes.",
+            "why": "Verifica la media, che la pagina somma in molti piccoli passi.",
+            "step": "La frequenza con cui due pezzi distano un percorso w è un polinomio in w. Moltiplicato per il tempo di rotazione, ogni termine si integra a mano. Si aggiungono il mezzo giro, il fattore mille e la lettura."
+          }
+        }
+      },
+      "symbols": {
+        "harddisk_swing_mean": "tempo medio della rotazione",
+        "harddisk_find": "tempo per trovare un pezzo, in media",
+        "harddisk_swing": "tempo della rotazione per il percorso w",
+        "harddisk_way": "percorso della testina come parte del più lungo",
+        "harddisk_turn": "durata di un giro, 8,3 ms",
+        "harddisk_bit": "lunghezza di un bit sulla traccia più esterna",
+        "harddisk_A": "segnale all’altezza h",
+        "harddisk_A0": "segnale a contatto",
+        "harddisk_L": "perdita in decibel",
+        "harddisk_h": "altezza della testina",
+        "harddisk_lambda": "lunghezza di due bit",
+        "harddisk_total": "tempo per tutti i dati",
+        "harddisk_n": "numero di pezzi",
+        "harddisk_read": "tempo per leggere tutti i dati",
+        "harddisk_p": "frequenza del percorso w fra tutte le coppie di pezzi"
+      }
+    }
+  }
+}

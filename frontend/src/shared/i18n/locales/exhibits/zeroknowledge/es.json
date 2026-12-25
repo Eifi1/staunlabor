@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "zeroknowledge": {
+      "at": {
+        "game": "Un mapa está coloreado con tres colores de modo que dos vecinos nunca coinciden. La persona de enfrente afirma conocer una coloración así, pero no quiere enseñarla: cada país está tapado. Usted nombra una frontera y se destapan sus dos países. Si los colores son iguales, era un farol.",
+        "try": "Después se vuelve a tapar todo y los tres colores se intercambian al azar. Entonces usted pregunta de nuevo. Deje que responda primero alguien que conoce la coloración y luego alguien que va de farol."
+      },
+      "view_map": "Mapa con países tapados: en la frontera elegida, dos están destapados",
+      "view_notes": "Sus notas en el mapa: qué colores ha mostrado cada país hasta ahora",
+      "view_chart": "Gráfico: la probabilidad de que un farol aguante tantas rondas",
+      "view_tapes": "Dos películas de ocho rondas: siempre dos colores distintos en una frontera",
+      "chart": {
+        "axis": "Rondas",
+        "map": "en este mapa",
+        "half": "si una de cada dos preguntas da con el farol",
+        "enough": "queda el 1 %",
+        "now": "hasta aquí"
+      },
+      "play": {
+        "title": "Pregunte por una frontera",
+        "hint": "Toque una frontera o deje que pregunte el azar. Círculo, cuadrado y triángulo representan siempre los mismos tres colores.",
+        "ask": "Frontera al azar",
+        "series": "+{{rounds}} rondas",
+        "caption": "Gris con interrogación: tapado. Línea gruesa: la frontera elegida, roja si los dos colores coinciden. Las zonas vacías son lagos.",
+        "notes_caption": "Sus notas: cuántas veces ha mostrado cada país cada color. Como los colores se cambian cada vez, con el tiempo cada país muestra los tres, y eso no dice nada.",
+        "notes_caption_known": "Sus notas: sin intercambio, cada color visto sigue valiendo en la ronda siguiente. Pieza a pieza aparece la coloración.",
+        "chart_caption": "Probabilidad de que un farol con una sola frontera errónea pase inadvertido tantas rondas.",
+        "prover": "La persona de enfrente",
+        "provers": {
+          "knows": "Conoce una coloración",
+          "cheats": "Va de farol"
+        },
+        "map": "Mapa",
+        "map_borders": "{{borders}} fronteras",
+        "shuffle": "Intercambiar los colores antes de cada ronda",
+        "shuffle_hint": "Sin intercambio, la prueba revela poco a poco todo el secreto.",
+        "shuffle_cheat": "Quien va de farol siempre intercambia: si no, los colores de un país acabarían contradiciéndose.",
+        "peek": "Mirar bajo todas las tapas",
+        "peek_hint": "Solo para entenderlo: en la prueba real nunca llega a verlo. En un farol, la frontera errónea aparece en rojo.",
+        "rounds_tile": "Rondas jugadas",
+        "cheat_tile": "Probabilidad de que un farol llegue hasta aquí",
+        "half_tile": "Lo mismo si acierta una de cada dos preguntas",
+        "needed_tile": "Rondas hasta que sea el 1 % como mucho",
+        "status": {
+          "start": "Todo sigue tapado. ¿Por qué frontera pregunta?",
+          "running": "Se destapan fronteras al azar …",
+          "passed": "Ronda {{round}} superada: dos colores distintos. Con preguntas al azar, un farol llegaría hasta aquí con una probabilidad del {{percent}} %.",
+          "passed_tiny": "Ronda {{round}} superada: dos colores distintos. Con preguntas al azar, un farol llegaría hasta aquí con una probabilidad inferior al 0,01 %.",
+          "caught": "Ronda {{round}}: dos veces el mismo color. El farol queda al descubierto.",
+          "known_some": "Pero ya conoce el color de {{known}} de los {{countries}} países.",
+          "known_all": "Pero ahora conoce los colores de los {{countries}} países: el secreto se ha revelado."
+        }
+      },
+      "model": {
+        "intro": "Un mapa tiene m fronteras. Solo se quiere demostrar una frase: «Conozco una coloración con tres colores en la que no hay dos vecinos iguales». La coloración misma debe quedar en secreto.",
+        "honest": "Quien conoce una coloración supera todas las rondas: en cada frontera hay dos colores distintos, también tras el intercambio. Quien no conoce ninguna tiene al menos una frontera con dos colores iguales y solo puede esperar que usted no pregunte por ella.",
+        "one": "Es la probabilidad de que un farol aguante una ronda si solo una de las fronteras es errónea y usted pregunta al azar. Con 20 fronteras es del 95 %.",
+        "many": "Con cada ronda la probabilidad se reduce en el mismo factor. Tras 20 rondas, con 20 fronteras, aún es del 35,8 %. Nadie puede estar seguro todavía.",
+        "enough": "Tantas rondas hacen falta para que la probabilidad de un farol sea como mucho del 1 %: 44 con 10 fronteras, 90 con 20 y 136 con 30. Tras 270 rondas, con 20 fronteras, es inferior a una entre un millón.",
+        "meaning": "La cifra dice con qué frecuencia llegaría tan lejos un farol. No dice cuán probable es que la persona de enfrente vaya de farol. Un farol nunca queda del todo descartado.",
+        "cave": "Se va más rápido si una de cada dos preguntas da con el farol. El ejemplo conocido es una cueva en forma de anillo con una puerta que solo abre una palabra mágica: alguien entra por la izquierda o la derecha, y solo entonces usted grita por qué lado debe salir. Sin la palabra, eso solo sale la mitad de las veces.",
+        "half": "En la cueva, cada ronda reduce la probabilidad a la mitad. Tras 20 rondas queda alrededor de una entre un millón.",
+        "caps": "Todo depende de las tapas: usted no puede mirar debajo, y la persona de enfrente no puede cambiar nada una vez hecha la pregunta. Entre ordenadores las sustituye un mensaje cifrado que se puede abrir después, pero ya no cambiar. La prueba es entonces tan segura como ese cifrado.",
+        "history": "La idea de estas pruebas que no revelan nada es de Shafi Goldwasser, Silvio Micali y Charles Rackoff (1985). Oded Goldreich, Silvio Micali y Avi Wigderson hallaron la prueba con los tres colores. Llega lejos: toda una clase de problemas cuya solución se comprueba rápido puede traducirse a una coloración así, siempre que exista un cifrado seguro.",
+        "use": "Con métodos afines se puede demostrar a un sitio web que se es mayor de 18 años sin dar el nombre ni el país de origen: solo se demuestra que se posee un pasaporte con firma válida y esa edad.",
+        "more": "Más sobre mapas y secretos compartidos:"
+      },
+      "computed": {
+        "maps": "Los tres mapas se dibujaron para esta página: 7, 12 y 17 países con 10, 20 y 30 fronteras. El navegador busca una coloración país por país y retira un color cuando no puede seguir.",
+        "rounds": "En cada ronda, un generador aleatorio elige una de las seis maneras de intercambiar tres colores y, si se desea, la frontera. A las 400 rondas se acaba.",
+        "cheat": "El farol es aquí tan bueno como puede ser: solo una frontera es errónea, y en cada ronda se sortea de nuevo. Un farol peor se descubre antes.",
+        "left_out": "Mapas tan pequeños los colorea cualquiera; aquí el secreto es solo un juego. La prueba resulta útil en problemas cuya solución ni siquiera un ordenador encuentra en un tiempo razonable."
+      },
+      "sweet": {
+        "films": "¿Qué ha visto realmente tras muchas rondas? Aquí hay dos películas. Una muestra ocho rondas con alguien que conoce la coloración. La otra es inventada: sorteada sin ningún mapa. ¿Cuál es la auténtica?",
+        "film_a": "Película A",
+        "film_b": "Película B",
+        "caption": "Sobre cada par figura el número de la frontera elegida; debajo, los dos colores.",
+        "which": "La auténtica es la película A, pero eso no se ve. Gracias al intercambio, cada frontera muestra con igual frecuencia cada uno de los seis pares de colores posibles, tanto si alguien conoce una coloración como si solo tira los dados.",
+        "pairs": "El primer color es uno de tres; el segundo, uno de los dos restantes. Así, cada par sale en una sexta parte de las rondas.",
+        "live": "Lo que usted mismo podría haber sorteado no le revela nada nuevo. Solo le convenció haber preguntado usted, y hacerlo cuando ya estaba todo tapado. Por eso la película no convence a nadie más: las preguntas podrían estar pactadas.",
+        "answer": "¿Se puede, pues, demostrar un secreto sin revelarlo? Sí, salvo un resto de duda que usted reduce con cada ronda. Solo se revela que la persona de enfrente conoce la coloración."
+      },
+      "symbols": {
+        "m": "número de fronteras del mapa",
+        "n": "número de rondas",
+        "N": "rondas necesarias, número entero",
+        "p1": "probabilidad de que un farol aguante una ronda",
+        "pn": "probabilidad de que un farol aguante n rondas",
+        "hn": "la misma probabilidad si acierta una de cada dos preguntas",
+        "ln": "logaritmo natural",
+        "w": "proporción de rondas con un par de colores dado"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "zeroknowledge_m": "número de fronteras del mapa",
+        "zeroknowledge_n": "número de rondas",
+        "zeroknowledge_N": "rondas necesarias, número entero",
+        "zeroknowledge_p": "probabilidad de que un farol aguante tantas rondas",
+        "zeroknowledge_R": "rondas superadas"
+      },
+      "cases": {
+        "zeroknowledge": {
+          "one": {
+            "title": "Una ronda",
+            "setting": "Mapa con 20 fronteras, 1 ronda con alguien que conoce una coloración.",
+            "reads": "Apuntes de la Universidad Cornell (2011): en cada ronda, un farol pasa con probabilidad 1 − 1/m. Con 20 fronteras es el 95 %.",
+            "why": "Comprueba la pieza básica de la que salen todas las demás cifras."
+          },
+          "two": {
+            "title": "Suerte dos veces",
+            "setting": "Mapa con 30 fronteras, 2 rondas con alguien que conoce una coloración.",
+            "reads": "Matthew Green (2014): el farol sale dos veces seguidas con probabilidad (E − 1)/E · (E − 1)/E. Con 30 fronteras en vez de 1000 es el 93,4 %.",
+            "why": "Comprueba que las probabilidades de las rondas se multiplican."
+          },
+          "many": {
+            "title": "Cinco veces más rondas que fronteras",
+            "setting": "Mapa con 10 fronteras, 50 rondas con alguien que conoce una coloración.",
+            "reads": "Apuntes de la Universidad Cornell (2011): (1 − 1/m) elevado al número de rondas. Con 0,9 elevado a 50 queda el 0,515 %.",
+            "why": "Comprueba la curva donde ya casi toca el suelo."
+          },
+          "half": {
+            "title": "Veinte veces en la cueva",
+            "setting": "Mapa con 20 fronteras, 20 rondas con alguien que conoce una coloración.",
+            "reads": "Wikipedia: quien solo pasa una de cada dos veces lo logra veinte seguidas con probabilidad de 1 entre 2²⁰, alrededor de una entre un millón.",
+            "why": "Comprueba la curva discontinua y su casilla."
+          },
+          "honest": {
+            "title": "Quien lo sabe siempre pasa",
+            "setting": "Mapa con 30 fronteras, 400 rondas con alguien que conoce una coloración.",
+            "reads": "Wikipedia: si la afirmación es cierta, un verificador honesto quedará convencido por un probador honesto. Deben superarse, pues, las 400 rondas.",
+            "why": "Comprueba la coloración y el intercambio: un solo error acabaría antes la prueba."
+          },
+          "enough": {
+            "title": "¿Cuándo basta?",
+            "setting": "Mapa con 20 fronteras, 90 rondas con alguien que conoce una coloración.",
+            "reads": "A mano: con una probabilidad de 0,95 por ronda, baja por primera vez al 1 % como mucho tras 90 rondas.",
+            "why": "Comprueba la línea vertical discontinua del gráfico.",
+            "step": "Se busca el menor número entero n con 0,95ⁿ ≤ 0,01. Con logaritmos: n ≥ ln 100 / −ln 0,95 = 4,6052 / 0,051293 = 89,78, es decir, 90 rondas."
+          }
+        }
+      }
+    }
+  }
+}

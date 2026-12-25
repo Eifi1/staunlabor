@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "stethoscope": {
+      "at": {
+        "setup": "A sinistra c’è un petto in cui batte un cuore. Un pezzo di pelle trema con i toni del cuore, debolissimo. In alto vi è appoggiata la campana di uno stetoscopio, una coppa poco profonda, e un tubo porta all’orecchio. In basso la stessa pelle è nuda e un orecchio ascolta senza tubo, alla stessa distanza.",
+        "you": "Regolate l’altezza del suono, la lunghezza del tubo e quanto forte è premuta la campana. La pagina calcola un modello di pelle e aria. Non misura nulla di voi e non dice nulla sulla vostra salute."
+      },
+      "view": "La stessa pelle due volte: in alto con campana e tubo fino all’orecchio, in basso libera, con gusci d’aria che si allargano e impallidiscono",
+      "view_pitch": "Curva: ciò che arriva all’orecchio secondo l’altezza del suono, con vari picchi; tratteggiato, lo stesso con la campana appoggiata leggermente",
+      "view_trick": "Due curve secondo la distanza dall’orecchio: nel tubo il livello resta vicino a zero, all’aria aperta è molto più basso e cala",
+      "scene": {
+        "chest": "petto",
+        "tube": "con il tubo",
+        "open": "per l’aria",
+        "ear": "all’orecchio {{level}} dB",
+        "way": "{{cm}} cm"
+      },
+      "chart": {
+        "level": "livello all’orecchio, dB",
+        "pitch": "altezza del suono, Hz",
+        "way": "distanza dall’orecchio, cm"
+      },
+      "play": {
+        "title": "Con e senza tubo",
+        "hint": "Che cosa ne pensate: quanto si perde in un tubo lungo il doppio?",
+        "caption": "I punti sono aria nel tubo: si addensa quando la pelle si solleva. All’aria aperta la spinta si disperde. Tutto al rallentatore, il movimento enormemente esagerato, tubo e campana più spessi rispetto alla scala della lunghezza. 0 dB è la pressione sotto la pelle.",
+        "caption_pitch": "Ciò che arriva all’orecchio attraverso il tubo. Il punto è la vostra impostazione, tratteggiata la campana appoggiata leggermente. I picchi sono toni propri del tubo; in uno vero sono più piatti.",
+        "loose": "Appoggiata leggermente",
+        "pressed": "Premuta con forza",
+        "pitch": "Altezza del suono",
+        "pitch_hint": "Vibrazioni al secondo. I toni normali del cuore stanno all’incirca tra 20 e 200 Hz.",
+        "tension": "Tensione della pelle",
+        "tension_hint": "Quanto è tesa la pelle sotto la campana. Più si preme, più è tesa.",
+        "length": "Lunghezza del tubo",
+        "length_hint": "L’orecchio senza tubo è alla stessa distanza.",
+        "bell": "Larghezza della campana",
+        "bell_hint": "Il pezzo di pelle nuda è largo altrettanto.",
+        "tube_tile": "Attraverso il tubo",
+        "tube_note": "rispetto alla pressione sotto la pelle",
+        "open_tile": "Attraverso l’aria aperta",
+        "open_note": "alla stessa distanza",
+        "wave_tile": "Lunghezza dell’onda sonora",
+        "air_tile": "Aria racchiusa",
+        "lows_tile": "Toni bassi rispetto a leggera",
+        "lows_note": "media da 20 a 100 Hz",
+        "highs_tile": "Toni alti rispetto a leggera",
+        "highs_note": "media da 500 a 1000 Hz",
+        "status": {
+          "alike": "Nel modello arrivano {{tube}} dB con il tubo e {{open}} dB per l’aria aperta. Il tubo porta {{lead}} dB in più. La pressione è quasi uguale alle sue due estremità.",
+          "waves": "Nel modello arrivano {{tube}} dB con il tubo e {{open}} dB per l’aria aperta. Il tubo porta {{lead}} dB in più. È lungo il {{share}} % di un’onda, perciò la pressione non è uguale dappertutto."
+        }
+      },
+      "sweet": {
+        "room": "Davanti alla pelle nuda l’aria può scansarsi. Ciò che la pelle spinge si distribuisce da ogni parte, e a ogni raddoppio della distanza la pressione si dimezza. Nel tubo l’aria non può andare da nessuna parte: a un’estremità spinge la pelle, l’altra è chiusa dall’orecchio. Così viene compressa.",
+        "long_wave": "A 50 Hz, un suono basso come quelli del cuore, un’onda sonora è lunga 6,9 m. Un tubo di 60 cm è corto al confronto, perciò la pressione sale e scende quasi ovunque nello stesso momento. Nel modello all’orecchio arrivano 85 dB in più che per l’aria aperta, circa 17 000 volte la pressione.",
+        "caption": "Nel modello a 50 Hz, con una campana di 30 mm appoggiata leggermente. Il tubo non perde nulla con la lunghezza. Guadagna perfino qualcosa, perché si avvicina a un quarto d’onda.",
+        "pressing": "Se si preme forte la campana, la pelle si tende e cede meno ai toni bassi. Nel modello mancano allora in media 7,4 dB tra 20 e 100 Hz, e solo 1,6 tra 500 e 1000 Hz. Quanto esattamente dipende dalle tensioni che abbiamo scelto. Il modello tratta il disco sull’altro lato della testina come una pelle più tesa: non aggiunge toni alti, toglie quelli bassi.",
+        "measured": "Si dice spesso: la campana per i toni bassi, il disco per quelli alti. Nel 2018 L. J. Nowak e K. M. Nowak confrontarono i due lati di uno stetoscopio con veri toni cardiaci. Nei toni più bassi differivano al massimo di 8 dB, sopra i 200 Hz erano quasi uguali."
+      },
+      "model": {
+        "intro": "Tutti i livelli sono confrontati con la pressione sotto la pelle. 0 dB significa che all’orecchio è altrettanto grande. 20 dB in meno è un decimo della pressione.",
+        "closed": "La pressione nel tubo: la pelle toglie all’aria racchiusa il volume ΔV. Più piccolo è lo spazio V, più sale la pressione. All’inizio campana e tubo contengono insieme 16 ml. È così semplice solo finché il tubo è molto più corto dell’onda.",
+        "open": "La pressione all’aria aperta alla distanza r. Cresce con l’aria U che la pelle sposta avanti e indietro ogni secondo e con l’altezza del suono. Vale se il pezzo di pelle è piccolo rispetto all’onda e alla distanza e il petto gli sta dietro come una parete.",
+        "skin": "Nel modello la pelle sotto la campana è una membrana rotonda e tesa. Sopra c’è il volume di cui si gonfia per ogni pascal: ben tesa, cede poco. Sotto, quanto in fretta oscilla da sola: 57 Hz se leggera, 255 Hz se premuta con forza.",
+        "own_tones": "Un tubo ha anche toni propri. Con 60 cm il primo si trova nel modello a 125 Hz, e all’orecchio ci sono allora 17 dB in più che sotto la pelle. Un quarto d’onda entra nel tubo a 143 Hz; il tono è un po’ più basso perché partecipa l’aria della campana. Pareti morbide e perdite mancano nel modello; esse appiattiscono questi picchi.",
+        "laennec": "Nel 1816 il medico René Laennec arrotolò un quaderno di carta a cilindro, perché non era decoroso posare l’orecchio sul petto di una giovane paziente. Sentì il cuore più chiaramente che mai a orecchio nudo, scrisse. Il suo primo strumento fu un cilindro cavo di legno, lungo 25 cm e spesso 2,5 cm.",
+        "to_megaphone": "La controparte, un suono che deve uscire da un tubo:",
+        "to_heart": "Che cosa fa intanto il cuore:",
+        "to_bloodflow": "Anche il sangue stesso si può sentire, ma con gli ultrasuoni:"
+      },
+      "computed": {
+        "no_time": "Qui il tempo non scorre. Per ogni altezza del suono la pagina calcola quanto forte oscillano insieme pelle e aria. Usa numeri complessi: uno solo porta la forza e il ritardo di una vibrazione.",
+        "skin": "Questa è la pressione che serve alla pelle per ogni flusso d’aria che spinge: una molla smorzata con una massa, come nel corso. Sotto il suo tono proprio conta la tensione, molto al di sopra solo la massa. Per questo premere costa soprattutto toni bassi.",
+        "tube": "La pressione sotto la pelle rispetto a quella all’orecchio. B dice quanto è maggiore la pressione nella campana rispetto all’orecchio. F è il flusso d’aria che tubo e campana chiedono alla pelle per ogni pascal all’orecchio. Γ contiene la lunghezza dell’onda e l’attrito contro la parete stretta.",
+        "chosen": "Scelti, non misurati, sono i 2 kg di tessuto che oscilla per metro quadrato, lo smorzamento ζ = 0,5, il diametro interno di 5 mm, la profondità della campana di 6 mm e le tensioni: 10 N/m leggera, 200 N/m premuta con forza. Sul braccio C. Flynn e altri trovarono nel 2011 da 5,6 a 11,4 N/m secondo il punto. Con altri valori i numeri cambiano. Ma a tutte le impostazioni di questa pagina il tubo porta oltre 50 dB in più.",
+        "left_out": "Non sono nel modello: la biforcazione verso le due orecchie, il timpano che cede, le pareti morbide del tubo, le perdite, il rumore nella stanza, il disco come lastra a sé e il percorso del suono dal cuore alla pelle."
+      },
+      "symbols": {
+        "p": "pressione nel tubo",
+        "p_open": "pressione all’aria aperta",
+        "rho": "densità dell’aria, 1,2",
+        "c": "velocità del suono, 343,2",
+        "dV": "volume di cui la pelle si gonfia verso l’interno",
+        "V": "volume dell’aria in campana e tubo",
+        "f": "altezza del suono",
+        "U": "flusso d’aria che la pelle spinge",
+        "r": "distanza dall’orecchio",
+        "Cs": "cedevolezza della pelle: volume per pascal",
+        "a": "raggio della campana",
+        "T": "tensione della pelle",
+        "f0": "tono in cui la pelle oscilla da sola",
+        "sigma": "massa che oscilla per metro quadrato, 2",
+        "p0": "pressione sotto la pelle",
+        "L": "lunghezza del tubo",
+        "p_ear": "pressione all’orecchio",
+        "omega": "2π per l’altezza del suono",
+        "Zs": "resistenza della pelle: pressione per flusso",
+        "x": "altezza del suono rispetto a quella della pelle",
+        "zeta": "smorzamento, 0,5",
+        "B": "pressione nella campana rispetto a quella all’orecchio",
+        "F": "flusso che la pelle fornisce per pascal all’orecchio",
+        "Gamma": "smorzamento e rotazione dell’onda per metro",
+        "S": "sezione del tubo",
+        "VB": "volume della campana"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "stethoscope_rho": "densità dell’aria, 1,2",
+        "stethoscope_c": "velocità del suono, 343,2",
+        "stethoscope_V": "volume dell’aria in campana e tubo",
+        "stethoscope_f": "altezza del suono",
+        "stethoscope_U": "flusso d’aria che la pelle spinge",
+        "stethoscope_r": "distanza dall’orecchio",
+        "stethoscope_Cs": "cedevolezza della pelle: volume per pascal",
+        "stethoscope_a": "raggio della campana",
+        "stethoscope_T": "tensione della pelle",
+        "stethoscope_f0": "tono in cui la pelle oscilla da sola",
+        "stethoscope_sigma": "massa che oscilla per metro quadrato, 2",
+        "stethoscope_p0": "pressione sotto la pelle",
+        "stethoscope_L": "lunghezza del tubo",
+        "stethoscope_C": "cedevolezza dell’aria: volume per pressione",
+        "stethoscope_gamma": "rapporto delle capacità termiche dell’aria",
+        "stethoscope_P": "pressione dell’aria al livello del mare",
+        "stethoscope_D": "perdita alla parete del tubo",
+        "stethoscope_level": "livello all’orecchio rispetto alla pressione sotto la pelle",
+        "stethoscope_along": "livello all’orecchio rispetto a quello nella campana",
+        "stethoscope_alpha": "smorzamento dell’onda per metro",
+        "stethoscope_beta": "rotazione dell’onda per metro",
+        "stethoscope_d": "diametro interno del tubo, 0,005",
+        "stethoscope_nu": "viscosità dell’aria"
+      },
+      "cases": {
+        "stethoscope": {
+          "spring": {
+            "title": "L’aria nel tubo è una molla",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "16,0 ml d’aria cedono di 0,113 ml per kilopascal.",
+            "why": "Verifica il volume di campana e tubo e quanto è rigida l’aria. La pagina usa ρc² a 20 °C invece di γP al livello del mare, il che fa lo 0,4 %."
+          },
+          "skin": {
+            "title": "La pelle poco tesa oscilla a 57 Hz",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "Una membrana rotonda di 30 mm oscilla da sola 57,1 volte al secondo.",
+            "why": "Verifica la formula del tamburo. Con il diametro invece del raggio verrebbe la metà."
+          },
+          "wall": {
+            "title": "La parete assorbe solo 0,4 dB",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "Su 60 cm un’onda di 50 Hz perde 0,43 dB per attrito e calore.",
+            "why": "Verifica la formula di Kirchhoff per un tubo stretto. Dice perché la lunghezza costa così poco."
+          },
+          "open": {
+            "title": "Senza tubo restano −83 dB",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "Il flusso d’aria della pelle nuda, distribuito sulla semisfera davanti al petto, a 60 cm: −83,24 dB.",
+            "why": "Verifica l’altra metà del confronto. Senza il petto come parete sarebbero 6 dB in meno.",
+            "step": "La fonte dà la pressione di una sorgente puntiforme in tutto lo spazio. Davanti a una parete tutto va in avanti, quindi il doppio. Il flusso segue dalla pelle smorzata con ζ = 0,5."
+          },
+          "quarter": {
+            "title": "Un quarto d’onda nel tubo",
+            "setting": "143 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "All’orecchio la pressione è di 18,5 dB maggiore che nella campana.",
+            "why": "Verifica l’onda nel tubo dove non è più corto. Senza perdita alla parete non ci sarebbe quasi limite.",
+            "step": "Le onde di andata e ritorno, chiuse all’orecchio, danno insieme cosh(α + iβ)L. Il suo modulo al quadrato è sinh² αL + cos² βL."
+          },
+          "springs": {
+            "title": "Due molle una contro l’altra",
+            "setting": "20 Hz, 500 N/m, 10 cm, 30 mm.",
+            "reads": "La pelle tesa cede meno dell’aria davanti: restano −6,5 dB.",
+            "why": "Verifica che una pelle tesa costi toni bassi. La pagina dà −6,7 dB, il 3 % di scarto, perché la parete stretta scalda e raffredda l’aria e la rende un po’ più morbida.",
+            "step": "Una molla è la pelle, l’altra l’aria davanti. La pressione si divide secondo quanto cede ciascuna. Massa, attrito e onda sono tralasciati; a 20 Hz e 10 cm contano appena."
+          }
+        }
+      }
+    }
+  }
+}

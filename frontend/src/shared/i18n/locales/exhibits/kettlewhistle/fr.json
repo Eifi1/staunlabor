@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "kettlewhistle": {
+      "at": {
+        "whistle": "Le bouchon posé sur le bec d’une bouilloire sifflante est creux : deux plaques l’une tout près de l’autre, un petit trou au milieu de chacune. Il n’en faut pas plus. Quand l’eau bout, la vapeur chante.",
+        "page": "Ici, le sifflet est coupé en deux. Vous réglez la force de l’ébullition et vous transformez le sifflet. Si vous le souhaitez, vous entendez aussi le son."
+      },
+      "view_scene": "Un sifflet de bouilloire en coupe : à gauche le bec avec la vapeur, au milieu deux plaques percées chacune d’un trou, à droite ce qui sort du second trou",
+      "view_chart": "La hauteur du son selon la chaleur : d’abord horizontale, puis une droite qui monte à partir du basculement ; en travers, en tirets, les sons propres du bec",
+      "view_trick": "Trois jets de vapeur à 200, 400 et 800 W, chacun aussi long que ce qui sort en un millième de seconde ; un trait après chaque cycle, partout au même écart",
+      "play": {
+        "title": "Faites siffler la bouilloire",
+        "hint": "Doublez la chaleur, puis élargissez les trous d’un millimètre. Ensuite, baissez presque tout : que fait le son ?",
+        "sound_hint": "Le son sous forme de sinusoïde pure, à faible volume, car les sons aigus sont perçants. La force du sifflement n’est pas calculée ici.",
+        "power": "Chaleur dans la vapeur",
+        "power_hint": "Ce que la plaque donne à l’eau qui bout. C’est moins que ce qu’indique le bouton : une partie chauffe la bouilloire et la cuisine.",
+        "hole": "Trous",
+        "hole_hint": "Diamètre, le même pour les deux. Repères : 3 et 4 mm.",
+        "gap": "Écart entre les plaques",
+        "gap_hint": "La profondeur de la chambre entre elles. Dans le modèle, elle ne compte que tant que l’eau bout faiblement.",
+        "width": "Largeur de la chambre",
+        "width_hint": "Dans le modèle, elle aussi ne compte que tant que l’eau bout faiblement.",
+        "spout": "Longueur du bec",
+        "spout_hint": "Le tuyau devant le sifflet a ses propres sons. Plus long veut dire plus grave.",
+        "to_spout": "Chaleur pour le son du bec",
+        "scene_rings": "Les anneaux donnent la cadence",
+        "scene_chamber": "La chambre donne la cadence",
+        "caption": "Le sifflet en coupe, le bec raccourci. Un cycle dure ici une seconde et demie, quelle que soit la hauteur du son. Les anneaux avancent moins vite que la vapeur ; à quelle vitesse exactement, nous ne le calculons pas.",
+        "tone": "Son",
+        "speed": "Vitesse dans le trou",
+        "steam": "Vapeur",
+        "reynolds": "Nombre de Reynolds",
+        "switch": "Bascule à",
+        "chamber": "Son de la chambre",
+        "path": "Trajet de la vapeur par cycle",
+        "own": "Son du bec le plus proche",
+        "off": "Écart au son du bec",
+        "status": {
+          "rings": "Les anneaux de vapeur donnent le son : {{hz}} Hz. Avec plus de chaleur, il monte.",
+          "chamber": "L’eau bout encore faiblement. La chambre donne le son : {{hz}} Hz, pour l’instant le même à toute chaleur.",
+          "spout": "Le son propre du bec le plus proche est à {{own}} Hz.",
+          "on": "C’est exactement l’un des sons propres du bec."
+        }
+      },
+      "chart": {
+        "tone": "son du sifflet",
+        "spout": "sons du bec",
+        "caption": "Le point est votre bouilloire. À gauche du basculement, le son reste en place dans ce modèle ; à droite, il monte avec la chaleur."
+      },
+      "trick": {
+        "caption": "La vapeur qui sort en un millième de seconde d’un trou de 3 mm. Les traits montrent de combien elle avance à chaque cycle : toujours 15 mm. Avec plus de chaleur, il y a seulement plus de cycles dans le même temps."
+      },
+      "model": {
+        "loop": "Un jet de vapeur jaillit du premier trou. Un jet n’est jamais tout à fait calme : de petites ondes y grandissent. Quand elles touchent le bord du second trou, la vapeur hésite un instant et sort sous forme d’un anneau qui tourbillonne. Cette petite poussée de pression agit en retour sur le premier trou et y déclenche l’onde suivante. La cadence s’entretient ainsi toute seule, et chaque anneau pousse un peu l’air au-dehors : c’est ce que nous entendons.",
+        "rings": "Une vapeur plus rapide apporte plus d’anneaux par seconde, un trou plus large en apporte moins. Le nombre de Strouhal, la mesure de cette cadence, vaut environ 0,2 pour les sifflets de bouilloire.",
+        "numbers": "Dans ce modèle, avec 300 W dans la vapeur et des trous de 3 mm, 2098 anneaux partent chaque seconde. La vapeur y file à 31,5 m/s, soit 113 km/h. À 600 W, c’est 4196 Hz, une octave plus haut.",
+        "early": "Tant que l’eau bout faiblement, le jet est trop calme pour cette cadence. Les bouilloires sifflent pourtant déjà, et presque toujours à la même hauteur. Ross Henrywood et Anurag Agarwal l’ont trouvé à Cambridge en 2013, avec des sifflets d’essai dans lesquels ils soufflaient de l’air. Ici, c’est la chambre entre les plaques qui répond :",
+        "chamber": "La vapeur dans le trou va et vient comme un poids, celle de la chambre lui sert de ressort. Une chambre plus profonde ou plus large sonne plus grave. La vitesse de la vapeur n’y figure pas.",
+        "bottle": "Une bouteille sonne de la même façon quand on souffle sur son goulot :",
+        "wire": "Derrière un fil dans le vent aussi, des tourbillons donnent le son, là sans second trou :"
+      },
+      "computed": {
+        "intro": "Ce ne sont que des formules fermées, rien n’est calculé pas à pas dans le temps. Toute la chaleur fait de la vapeur à 100 °C, et toute la vapeur remplit le trou et le traverse.",
+        "speed": "Deux fois plus de chaleur donne une vapeur deux fois plus rapide et une fréquence double. Le trou compte au cube : deux fois plus large, à la même chaleur, il ne laisse qu’un huitième de la fréquence.",
+        "switch": "Le basculement se fait à un nombre de Reynolds d’environ 2000, selon les mesures de Cambridge. Avec des trous de 3 mm, cela fait 130 W. Avant vaut le son de la chambre, après celui des anneaux ; en réalité, le passage n’est pas aussi net.",
+        "spout": "Le bec est un tuyau. Nous le supposons fermé du côté du sifflet et ouvert vers la bouilloire. Il a alors ces sons propres ; pour 60 mm, le plus grave est à 1967 Hz.",
+        "pull": "D’après le travail de Cambridge, les anneaux se couplent aux sons du bec : plus il est long, plus la bouilloire siffle grave. Nous ne calculons pas à quel point il attire le son vers le sien ; nous montrons seulement où se trouve son plus proche. D’autres tuyaux avec leurs sons propres :",
+        "sizes": "Les dimensions du sifflet sont supposées, et choisies pour que les deux sons se rejoignent presque au basculement : 939 Hz avant, 916 Hz juste après. Avec d’autres dimensions, le son y saute dans le modèle ; avec des trous de 6 mm, de 1328 à 228 Hz. Nous n’avons lu nulle part si un vrai sifflet saute ainsi : du travail de Cambridge, seul le résumé est en libre accès.",
+        "recorded": "Un bricoleur a enregistré sa bouilloire : le son est monté d’environ 1500 vers 3000 Hz, et le trou mesurait à peu près 6,35 mm. Notre formule demanderait pour cela 2 à 4 kW dans la vapeur. C’est énorme. Là, c’est sans doute plutôt le bec ou la chambre qui donne le son. Le bricoleur a fait un calcul approximatif pour chacun. La chambre correspondait à peu près au début. Pour le bec, il a supposé la même chose que nous, mais les harmoniques de son enregistrement ne s’y accordaient pas ; il n’a pas voulu trancher.",
+        "left_out": "Laissés de côté : la force du sifflement et la quantité de vapeur à partir de laquelle il commence ; l’air qui s’échappe au début avec la vapeur ; les gouttes et les couvercles qui fuient ; le jet qui se resserre derrière le trou ; les harmoniques et les sauts entre différentes cadences."
+      },
+      "sweet": {
+        "two_holes": "Un trou tout seul souffle. Il faut le second pour en faire un son : ce qui se passe au second déclenche la suite au premier. Et dès que l’eau bout assez fort, la vapeur avance d’autant à chaque cycle, aussi chaude que soit la plaque.",
+        "path": "En un cycle, la vapeur avance de cinq largeurs de trou, soit 15 mm pour 3 mm. Ce trajet ne change pas avec la chaleur. Une vapeur plus rapide le parcourt plus vite, et le son monte.",
+        "hole": "C’est donc surtout le trou qui décide. Un millimètre de plus, 4 au lieu de 3 mm, et dans ce modèle la même bouilloire siffle à 885 au lieu de 2098 Hz avec 300 W."
+      },
+      "symbols": {
+        "f": "son du sifflet",
+        "St": "nombre de Strouhal, ici 0,2",
+        "U": "vitesse de la vapeur dans le trou",
+        "delta": "diamètre des trous",
+        "fK": "son de la chambre",
+        "c": "vitesse du son dans la vapeur, 472 m/s",
+        "A": "aire du trou",
+        "V": "volume de la chambre",
+        "D": "largeur de la chambre",
+        "h": "écart entre les plaques",
+        "P": "chaleur qui passe dans la vapeur",
+        "rho": "masse volumique de la vapeur, 0,598 kg/m³",
+        "Lv": "énergie qu’il faut à un kilogramme d’eau pour devenir vapeur, 2,256 MJ/kg",
+        "Re": "nombre de Reynolds",
+        "mu": "viscosité de la vapeur, 0,0000122 Pa·s",
+        "fn": "son propre n° n du bec",
+        "n": "son numéro, impair seulement",
+        "L": "longueur du bec",
+        "lambda": "trajet de la vapeur en un cycle"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kettlewhistle": {
+          "rings": {
+            "title": "Une bouilloire à gros bouillons : 1770 Hz",
+            "setting": "600 W dans la vapeur, des trous de 4 mm.",
+            "reads": "Au-dessus d’un nombre de Reynolds d’environ 2000, des tourbillons donnent le son, avec un nombre de Strouhal d’à peu près 0,2.",
+            "why": "Vérifie la loi des anneaux avec la valeur d’un article de synthèse sur les écoulements en cuisine. Elle est arrondie à un chiffre ; le son n’est donc pas juste au demi-ton près."
+          },
+          "chamber": {
+            "title": "Le son de la chambre : 939 Hz",
+            "setting": "100 W dans la vapeur, des trous de 3 mm, une chambre large de 40 mm et profonde de 12 mm.",
+            "reads": "Pour un trou dans une paroi mince, la largeur du trou tient lieu de longueur du col.",
+            "why": "Vérifie le son tant que l’eau bout faiblement. La règle de la paroi mince vient d’un travail sur d’autres sifflets ; le modèle de Cambridge peut s’en écarter."
+          },
+          "spout": {
+            "title": "Le troisième son d’un long bec : 2999 Hz",
+            "setting": "400 W dans la vapeur, un bec de 120 mm.",
+            "reads": "Un tuyau fermé à un bout sonne à n fois c sur 4L ; dans un gaz parfait, c est la racine de γRT/M.",
+            "why": "Vérifie le tuyau et la vitesse du son. À la main, la vapeur est prise pour un gaz parfait ; la page prend la valeur de la table de vapeur et donne 2951 Hz, soit 1,6 % de moins."
+          },
+          "speed": {
+            "title": "La vitesse de la vapeur : 31,5 m/s",
+            "setting": "300 W dans la vapeur, des trous de 3 mm.",
+            "reads": "La table de vapeur du NIST donne la masse volumique de la vapeur et l’énergie dans l’eau et dans la vapeur.",
+            "why": "Vérifie le passage de la chaleur à la vitesse, dont dépend tout le reste.",
+            "step": "Un kilogramme de vapeur demande 2675,5 − 419,06 = 2256,44 kJ. Avec 300 W, cela fait 0,133 g par seconde, soit 0,2225 L à 0,598 kg/m³. Divisé par l’aire du trou, 7,07 mm², on obtient 31,5 m/s."
+          },
+          "switch": {
+            "title": "Là où le son bascule : 130 W",
+            "setting": "Des trous de 3 mm, la chaleur exactement au basculement.",
+            "reads": "Au-dessous d’un nombre de Reynolds d’environ 2000, le son ne change presque pas ; au-dessus, le nombre de Strouhal reste le même.",
+            "why": "Vérifie à quelle chaleur la page passe de la chambre aux anneaux.",
+            "step": "En mettant la vitesse dans le nombre de Reynolds, la masse volumique disparaît : Re = 4P/(π · μ · δ · Lᵥ). Résolu pour la chaleur : 2000 · π · 0,000012231 · 0,003 · 2256440/4 = 130 W."
+          },
+          "meet": {
+            "title": "Pile sur le son du bec : 1967 Hz",
+            "setting": "Un bec de 60 mm, des trous de 3 mm, 281 W dans la vapeur.",
+            "reads": "Le son le plus grave d’un tuyau fermé à un bout est c sur 4L.",
+            "why": "Vérifie les deux formules ensemble et le bouton qui règle la chaleur sur le son du bec.",
+            "step": "Le bec : 472,18/(4 · 0,06) = 1967,4 Hz. Il faut pour cela aux anneaux 1967,4 · 0,003/0,2 = 29,5 m/s, et c’est la vitesse de la vapeur à 281 W."
+          }
+        }
+      },
+      "symbols": {
+        "kettlewhistle_f": "son du sifflet",
+        "kettlewhistle_P": "chaleur qui passe dans la vapeur",
+        "kettlewhistle_delta": "diamètre des trous",
+        "kettlewhistle_U": "vitesse de la vapeur dans le trou",
+        "kettlewhistle_rho": "masse volumique de la vapeur, 0,598 kg/m³",
+        "kettlewhistle_Lv": "énergie qu’il faut à un kilogramme d’eau pour devenir vapeur, 2,256 MJ/kg",
+        "kettlewhistle_c": "vitesse du son dans la vapeur, 472 m/s",
+        "kettlewhistle_L": "longueur du bec",
+        "kettlewhistle_fK": "son de la chambre",
+        "kettlewhistle_A": "aire du trou",
+        "kettlewhistle_V": "volume de la chambre",
+        "kettlewhistle_mu": "viscosité de la vapeur, 0,0000122 Pa·s",
+        "kettlewhistle_f1": "son propre le plus grave du bec",
+        "kettlewhistle_f3": "son propre n° 3 du bec",
+        "kettlewhistle_gamma": "rapport des capacités thermiques de la vapeur, 1,337",
+        "kettlewhistle_R": "constante des gaz",
+        "kettlewhistle_T": "température de la vapeur",
+        "kettlewhistle_M": "masse d’une mole d’eau"
+      }
+    }
+  }
+}

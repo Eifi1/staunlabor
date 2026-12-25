@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "hurricane": {
+      "at": {
+        "ring": "Ein Ring aus Luft liegt still über dem Meer, 500 km von der Mitte eines tiefen Tiefs, 15° nördlich des Äquators. Still heisst: Er dreht sich mit der Erde mit.",
+        "pull": "Lassen Sie ihn los. In der Mitte ist der Druck 60 hPa tiefer als weit draussen, und das zieht den Ring nach innen. Je enger er wird, desto schneller kreist er, wie eine Eiskunstläuferin, die die Arme anzieht.",
+        "look": "Schauen Sie, wie nah er der Mitte kommt. Versuchen Sie es dann am Äquator."
+      },
+      "view_scene": "Der Luftring von oben auf seinem Weg nach innen, links ganz, rechts die Mitte vergrössert.",
+      "view_chart": "Wie schnell der Ring kreist, über seiner Entfernung von der Mitte.",
+      "view_trick": "Nötige und mögliche Geschwindigkeit über der Entfernung von der Mitte.",
+      "scene": {
+        "whole": "Umkreis {{km}} km",
+        "zoom": "Vergrössert: Umkreis {{km}} km",
+        "distance": "{{km}} km vor der Mitte",
+        "round": "kreist mit {{v}} m/s"
+      },
+      "chart": {
+        "ring": "der Ring",
+        "bare": "ein Ring ohne Reibung",
+        "bound": "so viel hält das Meer in Gang",
+        "axis": "Entfernung von der Mitte (km)",
+        "caption": "Wie schnell der Ring um die Mitte kreist, über seiner Entfernung. Der Punkt ist der Ring jetzt. Gepunktet: der stärkste Wind, den ein so warmes Meer nach Emanuel auf Dauer unterhalten kann."
+      },
+      "trick": {
+        "demand": "verlangt der Drehimpuls",
+        "given": "gibt der Druck höchstens",
+        "caption": "Ohne Reibung, für Ihren Sturm: gestrichelt die Geschwindigkeit, die der Drehimpuls verlangt, ausgezogen die, die der Druck geben kann. Wo sie sich treffen, kommt der Ring nicht weiter. Am Äquator verlangt der Drehimpuls nichts, die gestrichelte Linie liegt auf null."
+      },
+      "play": {
+        "title": "Ein Ring aus Luft",
+        "hint": "Starten Sie den Ring und sehen Sie zu, wie er nach innen kommt. Mit den Reglern ändern Sie Ort, Meer und Tief.",
+        "equator": "Am Äquator",
+        "smooth": "Ohne Reibung",
+        "as_first": "Wie am Anfang",
+        "caption": "Von oben gesehen: 14 Stücke des Rings und ihre Wege. Links alles, rechts die Mitte vergrössert. Der helle Kreis am Schluss ist die Mitte, die frei bleibt. Der ganze Weg läuft in 8 Sekunden ab, gleich wie lange er wirklich dauert.",
+        "latitude": "Breite",
+        "latitude_hint": "Grad nördlich des Äquators. Am Äquator (0°) dreht der ruhende Ring sich nicht um die Mitte.",
+        "drag": "Reibung am Meer",
+        "drag_hint": "Der Reibungsbeiwert in Promille. 2.0 nehmen Smith und Vogl für Winde über 20 m/s; 0 ist ein Meer ohne Reibung.",
+        "low": "Tiefe des Tiefs",
+        "low_hint": "Wie viel tiefer der Druck in der Mitte ist als weit draussen. Er bleibt hier vorgegeben.",
+        "start": "Start des Rings",
+        "start_hint": "Wie weit von der Mitte der Ring losgelassen wird.",
+        "sea": "Wärme des Meers",
+        "sea_hint": "Sie ändert nur die gepunktete Grenze, nicht den Weg des Rings: Dessen Tief ist vorgegeben.",
+        "eye_tile": "Freie Mitte, Breite",
+        "bare_tile": "Ohne Reibung wären es",
+        "round_tile": "Kreist am Schluss mit",
+        "top_tile": "Höchster Wind unterwegs",
+        "kept_tile": "Drehimpuls übrig",
+        "hours_tile": "Dauer",
+        "bound_tile": "Grenze des Meers",
+        "none": "keine: bis zur Mitte",
+        "no_spin": "keiner mitgebracht",
+        "bound_note": "nach Emanuel",
+        "status": {
+          "ready": "Der Ring liegt still, {{r}} km von der Mitte. Die Erde trägt ihn dabei mit {{v}} m/s um die Mitte.",
+          "ready_equator": "Der Ring liegt still, {{r}} km von der Mitte. Am Äquator trägt ihn die Erde nicht um die Mitte.",
+          "coming": "Noch {{r}} km bis zur Mitte. Der Ring kreist mit {{v}} m/s.",
+          "turned": "Nach {{h}} Stunden kommt der Ring nicht mehr näher: {{r}} km vor der Mitte kreist er mit {{v}} m/s. Eine Mitte von {{eye}} km Breite bleibt frei.",
+          "far": "Nach {{h}} Stunden kommt der Ring schon {{r}} km vor der Mitte nicht mehr näher. Das Tief ist zu schwach für so viel Drehung.",
+          "middle": "Nach {{h}} Stunden ist der Ring in der Mitte, näher als 5 km. Es bleibt kein Auge frei."
+        }
+      },
+      "model": {
+        "intro": "Das Modell folgt einem einzigen Ring aus Luft, vom Stillstand bis dorthin, wo er nicht mehr näher kommt. Der Druck im Tief ist vorgegeben. Er fällt bis ganz in die Mitte; ein Auge steckt nicht schon darin.",
+        "spin": "Der Drehimpuls M des Rings, je Kilogramm Luft, besteht aus seinem eigenen Kreisen und dem der Erde. Ohne Reibung bleibt er gleich. Wird r kleiner, muss v grösser werden.",
+        "spin_numbers": "Bei 15° trägt die Erde den ruhenden Ring schon mit 9.4 m/s um die Mitte. Ohne Reibung würde er 100 km vor der Mitte mit 45 m/s kreisen, das sind 163 km/h.",
+        "given": "Schneller wird der Ring nur, weil der Druck ihn nach innen schiebt. Wie viel Geschwindigkeit das bis zur Entfernung r ohne Reibung höchstens gibt, folgt aus der Energie (Bernoulli). Die Form p(r) des Tiefs hat diese Seite gewählt, mit a = 100 km.",
+        "given_numbers": "Zur Mitte hin wächst die Geschwindigkeit, die der Drehimpuls verlangt, ohne Grenze. Die mögliche tut das nicht. Ohne Reibung treffen sich beide 70 km vor der Mitte, bei 66 m/s. Näher kommt der Ring nicht.",
+        "friction": "Das Meer bremst die Luft und nimmt dem Ring Drehimpuls: umso mehr, je schneller er ist und je rauer das Meer. Den Beiwert C_D und die Dicke δ der gebremsten Schicht nehmen wir von Smith und Vogl (2008).",
+        "friction_numbers": "So behält der Ring bis zum Schluss nur 30 % seines Drehimpulses. Darum kommt er näher: bis auf 27 km, mit 53 m/s, das sind 189 km/h. Die Reibung macht die freie Mitte also kleiner, 54 statt 139 km breit. Typische Augen messen 30 bis 65 km. Wie gut das passt, hängt auch vom gewählten Tief ab.",
+        "sea_intro": "Was hält das Tief so tief? Das warme Meer. Sein Wasser verdunstet, der Dampf steigt auf und gibt in den Wolken seine Wärme ab. Der Sturm lässt sich als Wärmekraftmaschine zwischen dem warmen Meer und der kalten Luft weit oben beschreiben. In der Rechnung für den Ring kommt das nicht vor.",
+        "bound": "Bei einem bestimmten Wind verbraucht die Reibung gerade so viel, wie die Maschine liefert. Mehr kann das Meer nicht auf Dauer unterhalten. Diese Grenze stammt von Kerry Emanuel.",
+        "bound_numbers": "Über 28 °C warmem Wasser sind es hier 88 m/s, über 20 °C 66 und über 32 °C 102 m/s. Dafür ist C_k/C_D = 1 gesetzt, und die Luft ist so warm wie das Meer und zu 75 % feucht. Mit den Beiwerten von Smith und Vogl wären es bei 28 °C nur 66 m/s. Es ist eine Obergrenze: Die grosse Mehrheit der Hurrikane erreicht sie nicht, schreibt Emanuel. Und warmes Wasser allein macht noch keinen Sturm.",
+        "equator": "Am Äquator bringt der Ring keinen Drehimpuls mit, denn f ist null. Er stürzt gerade in die Mitte und wird dabei bis zu 67 m/s schnell. Bei 5° bleiben im Modell 16 km frei, bei 10° 34 km, bei 20° 75 km. In Wirklichkeit bilden sich Wirbelstürme selten näher als 5° am Äquator, weil dort die Drehung der Erde fehlt, die sie zum Kreisen bringt.",
+        "more": "Wo der Hurrikan mehr ist als das Modell: Im echten Auge sinkt Luft ab, es ist dort wärmer und meist regenfrei. Wie ein Auge im Einzelnen entsteht, ist nicht geklärt; dazu gibt es mehrere Theorien. Der Ring zeigt nur, warum Luft von weit draussen nicht bis in die Mitte kommt. Südlich des Äquators dreht sich ein solcher Sturm andersherum.",
+        "link_lows": "Warum der Wind überhaupt um ein Tief kreist, zeigt:",
+        "link_tornado": "Wie sich eine Flamme durch einströmende Luft zu drehen beginnt, zeigt:"
+      },
+      "computed": {
+        "system": "Vier Grössen ändern sich mit der Zeit: die Entfernung, der Winkel und die zwei Geschwindigkeiten, nach aussen und rundherum. Die Gleichungen sind die der Reibungsschicht von Smith und Vogl, hier für einen einzigen Ring.",
+        "equation": "Das Kreisen treibt den Ring nach aussen (v²/r), die Drehung der Erde lenkt ihn ab (f v und f u), der Druck schiebt ihn nach innen. K bremst beide Geschwindigkeiten.",
+        "solved": "Gerechnet wird mit dem klassischen Runge-Kutta-Verfahren, 20 s je Schritt. Zehnmal feinere Schritte ändern die engste Stelle um weniger als einen Meter. Schluss ist, wo u null wird, oder 5 km vor der Mitte. Dort muss die Luft nach oben ausweichen, und die Seite rechnet nicht weiter.",
+        "left_out": "Weggelassen: Luft, die von oben dazukommt und neuen Drehimpuls bringt; das Aufsteigen in der Wolkenwand; dass der Ring selbst den Druck ändert; ein Sturm, der wandert. Die gebremste Schicht ist überall 550 m dick."
+      },
+      "sweet": {
+        "trick": "Die Luft bringt die Drehung der Erde mit und kreist umso schneller, je näher sie der Mitte kommt. Irgendwann bräuchte sie dafür mehr Tempo, als der Druck ihr geben kann. Dort kommt sie nicht weiter und muss nach oben: Da steht die Wolkenwand, und die Mitte bleibt frei. So viel erklärt der Ring; wie das Auge im Einzelnen entsteht, ist noch nicht geklärt.",
+        "numbers": "27 km vor der Mitte müsste ein Ring, der nichts verloren hat, mit 174 m/s kreisen. Der Druck kann ihm bis dort höchstens 80 m/s geben. Dass der Ring im Modell trotzdem so weit kommt, verdankt er der Reibung: Sie hat ihm 70 % seines Drehimpulses genommen."
+      },
+      "symbols": {
+        "M": "Drehimpuls je Kilogramm Luft, mit dem der Erde",
+        "r": "Entfernung von der Mitte",
+        "v": "Geschwindigkeit um die Mitte",
+        "f": "Coriolisparameter: wie stark die Erde sich dort um die Senkrechte dreht, mal zwei",
+        "R": "Entfernung, in der der Ring losgelassen wird",
+        "Omega": "Drehung der Erde, 7.292·10⁻⁵ rad/s",
+        "phi": "geografische Breite",
+        "p": "Luftdruck in der Entfernung in Klammern",
+        "rho": "Dichte der Luft, 1.15 kg/m³",
+        "p0": "Luftdruck weit draussen",
+        "dp": "wie viel tiefer der Druck in der Mitte ist",
+        "a": "Breite des Tiefs, 100 km",
+        "CD": "Reibungsbeiwert des Meers",
+        "delta": "Dicke der gebremsten Luftschicht, 550 m",
+        "V": "ganze Geschwindigkeit des Rings",
+        "t": "Zeit",
+        "vp": "stärkster Wind, den das Meer auf Dauer unterhält",
+        "Ck": "Beiwert für die Wärme, die vom Meer in die Luft geht",
+        "Ts": "Temperatur des Meers",
+        "To": "Temperatur der Luft, die hoch oben ausströmt, 200 K",
+        "dk": "wie viel mehr Wärme (mit der des Dampfs) gesättigte Luft am Wasser hat als die Luft darüber",
+        "u": "Geschwindigkeit nach aussen, nach innen negativ",
+        "theta": "Winkel, um den der Ring gekreist ist",
+        "K": "Bremsung je Meter Weg"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hurricane": {
+          "spin": {
+            "title": "Ohne Reibung: der Drehimpuls bleibt",
+            "setting": "15° Breite, 60 hPa, Start bei 500 km, keine Reibung.",
+            "reads": "Emanuel (1991) schreibt den Drehimpuls M = rV + ½ f r². Smith und Vogl (2008): Ohne Reibung behalten Luftringe ihn und drehen sich immer schneller.",
+            "why": "Prüft das Kreisen am Ende des gerechneten Wegs: Aus dem Drehimpuls vom Start folgen dort 66.4 m/s, und so schnell ist der Ring nach allen Schritten auch."
+          },
+          "nearest": {
+            "title": "Ohne Reibung: 69.66 km und nicht näher",
+            "setting": "15° Breite, 60 hPa, Start bei 500 km, keine Reibung.",
+            "reads": "Der Drehimpuls nach Emanuel; dazu die Gleichung von Bernoulli: ½ v² + p/ρ bleibt gleich.",
+            "why": "Prüft die engste Stelle: Schritt für Schritt gerechnet kommt der Ring genau so weit, wie Drehimpuls und Energie es erlauben.",
+            "step": "Keine Quelle schreibt die Rechnung so. An der engsten Stelle bewegt sich der Ring nur noch rundherum. Seine Geschwindigkeit muss also zugleich die aus dem Drehimpuls und die aus dem Druck sein. Halbieren findet die Entfernung, bei der beide gleich sind: 69.66 km."
+          },
+          "friction": {
+            "title": "Mit Reibung: 30.4 % Drehimpuls bleiben",
+            "setting": "Der Sturm vom Anfang, mit einem Reibungsbeiwert von 2.0 Promille.",
+            "reads": "Chen und Chavas (2022): In einer gebremsten Schicht nimmt der Drehimpuls ab wie C_d |V| r V, geteilt durch die Dicke. Beiwert und Dicke, 550 m, stehen bei Smith und Vogl.",
+            "why": "Prüft, was die Reibung dem Ring nimmt: 30.4 % bleiben übrig, auf beiden Wegen. Erlaubt ist ein Tausendstel, da der zweite Weg gröber rechnet.",
+            "step": "Die Quelle schreibt die Bilanz für eine ruhende Schicht. Für einen Ring, der mitwandert, wird daraus eine Abnahme mit der Zeit. Hier wird der Drehimpuls selbst Schritt für Schritt gerechnet, alle 5 s nach Heun, statt aus Geschwindigkeit und Ort."
+          },
+          "equator": {
+            "title": "Am Äquator: gerade hinein",
+            "setting": "0° Breite, 60 hPa, Start bei 500 km, keine Reibung.",
+            "reads": "Wikipedia, Gleichung von Bernoulli: v²/2 + gz + p/ρ bleibt gleich.",
+            "why": "Prüft den Druck allein: 5 km vor der Mitte ist er 47.1 hPa tiefer als beim Start. Das gibt 90.55 m/s, alle nach innen. Nichts hält den Ring auf."
+          },
+          "eye": {
+            "title": "Die freie Mitte: 54 km",
+            "setting": "Der Sturm vom Anfang.",
+            "reads": "Wikipedia: Das Auge eines Sturms misst typisch 30 bis 65 km.",
+            "why": "Vergleicht die freie Mitte mit wirklichen Augen: Die Seite findet 54.0 km. Erlaubt ist die ganze Spanne der Quelle, von ihrer Mitte aus gut ein Drittel nach beiden Seiten. Die Form des Tiefs ist eine Wahl der Seite; dass es passt, beweist das Modell nicht."
+          },
+          "bound": {
+            "title": "Was das Meer in Gang hält: rund 80 m/s",
+            "setting": "Ein Meer von 26.85 °C, das sind 300 K.",
+            "reads": "Wikipedia: Kennzeichnend sind 300 K für das Meer, 200 K hoch oben, ein Verhältnis der Beiwerte von 1 und eine Grenze von 80 m/s.",
+            "why": "Prüft die Grenze von Emanuel: Die Seite findet 84.8 m/s mit Luft von 75 % Feuchte, ihrer eigenen Annahme. Erlaubt sind 10 %."
+          }
+        }
+      },
+      "symbols": {
+        "hurricane_M": "Drehimpuls je Kilogramm Luft, mit dem der Erde",
+        "hurricane_r": "Entfernung von der Mitte",
+        "hurricane_v": "Geschwindigkeit um die Mitte",
+        "hurricane_f": "Coriolisparameter: wie stark die Erde sich dort um die Senkrechte dreht, mal zwei",
+        "hurricane_R": "Entfernung, in der der Ring losgelassen wird",
+        "hurricane_p": "Luftdruck in der Entfernung in Klammern",
+        "hurricane_rho": "Dichte der Luft, 1.15 kg/m³",
+        "hurricane_CD": "Reibungsbeiwert des Meers",
+        "hurricane_delta": "Dicke der gebremsten Luftschicht, 550 m",
+        "hurricane_V": "ganze Geschwindigkeit des Rings",
+        "hurricane_t": "Zeit",
+        "hurricane_vp": "stärkster Wind, den das Meer auf Dauer unterhält",
+        "hurricane_Ck": "Beiwert für die Wärme, die vom Meer in die Luft geht",
+        "hurricane_Ts": "Temperatur des Meers",
+        "hurricane_To": "Temperatur der Luft, die hoch oben ausströmt, 200 K",
+        "hurricane_dk": "wie viel mehr Wärme (mit der des Dampfs) gesättigte Luft am Wasser hat als die Luft darüber",
+        "hurricane_D": "Breite der freien Mitte",
+        "hurricane_u": "Geschwindigkeit nach innen, 5 km vor der Mitte"
+      }
+    }
+  }
+}

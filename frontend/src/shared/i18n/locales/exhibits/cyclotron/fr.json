@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "cyclotron": {
+      "view_machine": "Un disque fait de deux moitiés creuses, vu d’en haut, avec une particule sur des demi-cercles toujours plus larges",
+      "view_chart": "Ligne : combien chaque poussée entraîne ou freine la particule",
+      "view_circles": "Trois particules sur trois cercles, alignées, celle de l’extérieur est la plus rapide",
+      "at": {
+        "machine": "Entre les pôles d’un grand aimant se trouve une chambre plate et vide d’air. Elle contient deux moitiés creuses d’un disque, séparées par une fente étroite. Presque au milieu part une particule chargée, par exemple un proton, le noyau d’un atome d’hydrogène.",
+        "push": "Dans la fente règne une tension qui change sans cesse de sens. Chaque fois que la particule traverse la fente, elle reçoit une poussée. Entre-temps, l’aimant la ramène à la fente sur un demi-cercle.",
+        "guess": "Devinez d’abord : la particule va de plus en plus vite. La tension doit-elle alors changer de plus en plus vite, elle aussi ?"
+      },
+      "play": {
+        "title": "Pousser en cadence",
+        "hint": "Regardez d’abord la petite machine. Choisissez ensuite la grande : que faut-il pour que la particule y atteigne aussi le bord ?",
+        "size": "Machine",
+        "sizes": {
+          "small": "Petite",
+          "large": "Grande"
+        },
+        "field": "Champ magnétique",
+        "fields": {
+          "uniform": "Uniforme",
+          "growing": "Plus fort dehors"
+        },
+        "particle": "Particule",
+        "particles": {
+          "proton": "Proton",
+          "deuteron": "Deutéron",
+          "alpha": "Particule alpha"
+        },
+        "pace": "Allure",
+        "paces": {
+          "beat": "En cadence",
+          "whole": "Tout en 10 s"
+        },
+        "captions": {
+          "beat": "Vue d’en haut, sans l’aimant. Les signes + et − montrent la charge des moitiés. Ici, un changement aller et retour dure une seconde, en réalité {{swing}} ns, des milliardièmes de seconde.",
+          "whole": "Vue d’en haut, sans l’aimant. Le cercle épais montre où en est la particule. S’il y a beaucoup de tours, tous ne sont pas dessinés. En réalité, un changement de la tension aller et retour dure {{swing}} ns, des milliardièmes de seconde."
+        },
+        "gap": "Tension dans la fente",
+        "gap_hint": "La plus haute valeur que la tension atteint. À 4 kV, une poussée donne à un proton ou à un deutéron au plus 4 keV d’énergie, à une particule alpha, de charge double, 8 keV.",
+        "tuned": "Cadence décalée de",
+        "tuned_hint": "Dit de combien la tension change plus vite qu’une particule lente ne tourne. Moins veut dire plus lentement.",
+        "strength": "Champ au milieu",
+        "strength_hint": "Plus de champ resserre les cercles et accélère la cadence.",
+        "radius": "Rayon de la chambre",
+        "radius_hint": "Quand un cercle est aussi grand que la chambre, la particule est arrivée au bord.",
+        "top_tile": "Énergie la plus haute",
+        "radius_tile": "Cercle à ce moment, rayon",
+        "share_tile": "Part de la vitesse de la lumière",
+        "pushes_tile": "Poussées jusque-là",
+        "time_tile": "Temps jusque-là",
+        "beat_tile": "Cadence d’une particule lente",
+        "turn_tile": "Cadence de la particule à ce moment",
+        "ceiling_tile": "Limite sans décalage",
+        "ceiling_none": "aucune : chaque tour dure autant",
+        "edge_tile": "Énergie d’un cercle au bord",
+        "edge_none": "Il faudrait aller aussi vite que la lumière",
+        "status": {
+          "running": "La particule est en route.",
+          "edge": "Arrivée au bord. Poussées : {{pushes}}. La particule a maintenant {{energy}} et {{share}} % de la vitesse de la lumière.",
+          "slipped": "Elle a perdu la cadence. La particule n’a pas dépassé {{energy}} sur un cercle de {{radius}} de rayon. Ensuite la tension l’a freinée.",
+          "still": "Après {{pushes}} poussées, le calcul s’arrête. La particule tourne encore, avec {{energy}} sur un cercle de {{radius}} de rayon."
+        }
+      },
+      "scene": {
+        "pushes": "Poussées :"
+      },
+      "chart": {
+        "push": "Poussée, en part de la pleine tension",
+        "drives": "entraîne",
+        "brakes": "freine",
+        "count": "Poussées :",
+        "caption": "Chaque poussée, du départ à la fin. À 1, la particule arrive juste en cadence. Sous la ligne du zéro, la tension la freine."
+      },
+      "circles": {
+        "caption": "Trois protons dans la petite machine. Celui de l’extérieur fait trois fois le chemin de celui de l’intérieur, à trois fois sa vitesse. Tous les trois mettent 62 ns pour un demi-tour."
+      },
+      "model": {
+        "intro": "Un champ magnétique n’accélère pas une particule, il la dévie seulement sur le côté. Cela donne un cercle. Une particule plus rapide court sur un cercle plus grand.",
+        "beat": "Voici combien de tours une particule lente fait par seconde. La vitesse et le rayon n’y figurent pas : la cadence reste la même, même si la particule accélère.",
+        "beat_numbers": "Dans la petite machine, à 0,525 T, un proton fait 8,0 millions de tours par seconde. Ce champ figure dans le brevet d’Ernest Lawrence, l’inventeur du cyclotron. Il y a mis des protons en cadence avec une onde radio de 37,5 m de long.",
+        "push": "Chaque poussée donne autant d’énergie que la tension en offre à cet instant. Si la particule traverse la fente juste à la plus haute valeur, φ est nul et la poussée est pleine.",
+        "edge": "Voici l’énergie d’une particule lente sur un cercle de rayon r. La tension n’y figure pas : avec moins de tension, il faut seulement plus de poussées.",
+        "edge_numbers": "Le rayon et la tension de la petite machine sont choisis : 11,5 cm et 4 kV. Le proton atteint le bord après 44 poussées, en 2,7 millionièmes de seconde. Il a alors 176 keV. Un kiloélectronvolt, ou keV, est l’énergie qu’un proton reçoit de 1000 volts. De 4000 volts, on est ainsi arrivé à 176 000.",
+        "fast_intro": "La cadence ne reste tout à fait la même que pour des particules lentes. Plus une particule approche de la vitesse de la lumière, plus elle devient paresseuse, et plus un tour dure.",
+        "fast": "Avec l’énergie, γ grandit et les tours se font plus rares. Pour un proton de 29 MeV, soit 29 millions d’électronvolts, il y en a 3 % de moins.",
+        "large": "Cela suffit. La grande machine a un rayon de 4,5 m et 1,4 million de volts dans la fente. Dans le champ uniforme, le proton n’arrive pourtant qu’à 29 MeV et à un cercle de 1,4 m. À chaque tour il arrive un peu plus tard à la fente, jusqu’à ce que la tension ait déjà changé et le freine.",
+        "growing": "Le remède est un champ qui devient plus fort vers l’extérieur, juste autant que la particule devient paresseuse. Chaque tour dure alors de nouveau autant. Dans le modèle, le proton atteint ainsi le bord, avec 595 MeV et 79 % de la vitesse de la lumière.",
+        "psi": "L’exemple suivi est le cyclotron en anneau de l’Institut Paul Scherrer à Villigen, en Suisse. Les protons y entrent avec 72 MeV à 2,1 m de rayon et quittent la machine à 4,5 m avec 590 MeV. Le vrai cyclotron est un anneau de huit aimants avec quatre accélérateurs entre eux. La page calcule avec un disque entier, une seule fente et un départ au repos."
+      },
+      "computed": {
+        "system": "Entre deux poussées, le chemin est un demi-cercle, et il existe pour cela des formules toutes faites. La page calcule donc poussée par poussée. Après chacune, l’énergie dit avec quel retard la particule arrive à la suivante.",
+        "slip": "Voici de combien la particule sort de la cadence à chaque demi-tour. δ dit de combien la cadence est décalée. Dans le champ qui grandit vers l’extérieur, γ disparaît.",
+        "ceiling_intro": "Pour beaucoup de petites poussées dans le champ uniforme, il en résulte une limite. Elle vaut quand la tension change juste à la cadence d’une particule lente. Cette formule est déduite ici.",
+        "ceiling": "Quatre fois plus de tension ne donne que deux fois plus d’énergie.",
+        "tuned": "Une astuce permet d’aller plus loin : laisser la tension changer un peu trop lentement. La particule arrive alors d’abord trop tôt, rattrape l’erreur et n’arrive trop tard qu’ensuite. Dans la grande machine, une cadence plus lente de 3 % donne dans le modèle 70 au lieu de 29 MeV.",
+        "left_out": "On néglige la largeur de la fente, les restes de gaz et la répulsion entre les particules. De plus, un cyclotron simple a besoin d’un champ qui faiblit un peu vers l’extérieur, sinon le faisceau quitte son plan. Cela lui fait perdre plus tôt la cadence. Un cours de l’école des accélérateurs du CERN donne environ 10 MeV comme limite pour les protons. Les chiffres du champ uniforme sont donc ici trop favorables."
+      },
+      "sweet": {
+        "answer": "On leur donne beaucoup de petites poussées au bon moment, au lieu d’une seule grande. Pour cela, un aimant les ramène sans cesse au même endroit.",
+        "same": "La tension peut garder obstinément la même cadence. Une particule deux fois plus rapide court sur un cercle deux fois plus grand. Le chemin et la vitesse grandissent autant, donc le tour dure le même temps.",
+        "limit": "Cela vaut tant que la particule est bien plus lente que la lumière. Ensuite, chaque tour dure un peu plus. La particule arrive de plus en plus tard à la fente, et à la fin la tension freine au lieu d’entraîner.",
+        "beam_link": "La même cadence dans un faisceau que l’on peut voir :"
+      },
+      "symbols": {
+        "f0": "tours par seconde d’une particule lente",
+        "q": "charge de la particule",
+        "B": "champ magnétique, celui du milieu dans le champ croissant",
+        "m": "masse de la particule au repos",
+        "En": "énergie après la n-ième poussée",
+        "U": "plus haute tension dans la fente",
+        "phi": "décalage de la particule sur la cadence à la n-ième poussée",
+        "E": "énergie cinétique de la particule",
+        "r": "rayon du cercle",
+        "f": "tours par seconde",
+        "gamma": "facteur dont la particule devient paresseuse",
+        "c": "vitesse de la lumière",
+        "delta": "décalage de la cadence, 0,01 veut dire 1 % plus vite",
+        "gamma_n": "γ après la n-ième poussée",
+        "Emax": "énergie la plus haute sans décalage"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cyclotron": {
+          "wave": {
+            "title": "L’onde radio du brevet : 37,5 m",
+            "setting": "La petite machine : un proton à 0,525 T.",
+            "reads": "Voici la longueur de l’onde radio qui oscille à la cadence du proton.",
+            "why": "Vérifie la cadence avec le brevet de Lawrence. Avec les constantes d’aujourd’hui, on trouve 37,46 m, le brevet donne trois chiffres."
+          },
+          "edge": {
+            "title": "Énergie au bord de la petite machine",
+            "setting": "Un proton à 0,525 T sur un cercle de 11,5 cm de rayon.",
+            "reads": "Voici l’énergie qui va avec ce cercle tant que la particule est lente.",
+            "why": "Vérifie l’énergie au bord. La page utilise γ ici aussi, elle trouve donc un peu moins d’un dix-millième de moins."
+          },
+          "slower": {
+            "title": "Les protons rapides tournent moins souvent",
+            "setting": "La grande machine dans le champ uniforme, là où le proton est le plus rapide.",
+            "reads": "Voici comment tours, champ et rayon vont ensemble, même près de la vitesse de la lumière.",
+            "why": "Vérifie par un autre chemin que γ entre bien dans la cadence. Il y a 8,13 au lieu de 8,38 millions de tours par seconde."
+          },
+          "injected": {
+            "title": "72 MeV font 37 % de la vitesse de la lumière",
+            "setting": "Un proton tel qu’il entre dans le grand anneau de l’Institut Paul Scherrer.",
+            "reads": "Voici comment la vitesse découle de l’énergie.",
+            "why": "Vérifie la vitesse avec le chiffre de l’institut. La page calcule 37,1 %."
+          },
+          "ring": {
+            "title": "À 4,5 m de rayon : 590 MeV",
+            "setting": "La grande machine avec le champ qui grandit vers l’extérieur.",
+            "reads": "Si chaque tour dure autant, le rayon grandit comme la vitesse.",
+            "why": "Vérifie le champ croissant sur une vraie machine. La page trouve 595 MeV, presque 1 % de plus. Le rayon de 2,1 m n’est connu qu’à deux chiffres, d’où les 5 % admis.",
+            "step": "L’institut donne l’énergie et le rayon à l’entrée et à la sortie. De l’entrée, 72 MeV à 2,1 m, découle le champ au milieu : 0,55 T. Avec ce champ, la page calcule l’énergie à 4,5 m."
+          },
+          "ceiling": {
+            "title": "La limite dans le champ uniforme",
+            "setting": "La grande machine avec seulement 10 kV dans la fente, pour qu’il y ait beaucoup de poussées.",
+            "reads": "Voici la plus grande énergie possible quand la tension change à la cadence d’une particule lente.",
+            "why": "Vérifie tout le parcours, 320 poussées à la suite, avec une seule formule. Les deux donnent 2,44 MeV.",
+            "step": "La source dit ce que donne une poussée et de combien un tour fait sortir la particule de la cadence. En divisant l’un par l’autre et en additionnant toutes les poussées, on trouve sin φ = π·E²/(2·q·U·m·c²). À sin φ = 1, le freinage commence."
+          }
+        }
+      },
+      "symbols": {
+        "cyclotron_lambda": "longueur de l’onde radio",
+        "cyclotron_c": "vitesse de la lumière",
+        "cyclotron_f0": "tours par seconde d’une particule lente",
+        "cyclotron_m": "masse de la particule au repos",
+        "cyclotron_q": "charge de la particule",
+        "cyclotron_B": "champ magnétique",
+        "cyclotron_E": "énergie cinétique",
+        "cyclotron_r": "rayon du cercle",
+        "cyclotron_f": "tours par seconde",
+        "cyclotron_v": "vitesse de la particule",
+        "cyclotron_gamma": "facteur dont la particule devient paresseuse",
+        "cyclotron_v12": "vitesse à l’entrée et à la sortie",
+        "cyclotron_r12": "rayon à l’entrée et à la sortie",
+        "cyclotron_Emax": "énergie la plus haute",
+        "cyclotron_U": "plus haute tension dans la fente"
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "quantumzeno": {
+      "view_atoms": "Cent flèches sur dix rangées, une par atome : vers le haut clair, vers le bas sombre, inclinées entre les deux",
+      "view_chart": "Courbe : la probabilité de trouver un atome sombre pendant que l’onde radio agit",
+      "view_looks": "Barres : combien d’atomes sont sombres à la fin, pour 1 à 64 regards, calculé et mesuré",
+      "at": {
+        "atoms": "Cent atomes flottent dans un piège. Chacun connaît deux états, appelés ici clair et sombre. Tous commencent clairs. Une onde radio les amène lentement à sombre, en 256 ms, soit environ un quart de seconde.",
+        "look": "Un regard est ici un bref éclair de laser. Un atome clair s’illumine alors, un atome sombre non. Le modèle est une expérience de 1990 avec environ 5000 ions de béryllium, c’est-à-dire des atomes chargés électriquement.",
+        "guess": "Devinez d’abord : sans regard en route, tous sont sombres à la fin. Combien le sont si l’on regarde quatre fois, la dernière tout à la fin ?"
+      },
+      "play": {
+        "title": "Regarder",
+        "hint": "Laissez les atomes évoluer une fois. Regardez ensuite plus souvent, par exemple 16 ou 64 fois.",
+        "again": "Tirer à nouveau",
+        "looks": "Nombre de regards",
+        "looks_hint": "À intervalles égaux, le dernier à la fin. Avec 1, personne ne regarde en route.",
+        "turn": "Rotation sans regard",
+        "turn_hint": "De combien l’onde radio tourne la flèche si personne ne regarde en route. 180° mène de clair jusqu’à sombre, 360° fait l’aller et le retour.",
+        "kind": "Un regard dure",
+        "kinds": {
+          "instant": "rien",
+          "pulse": "{{length}} ms, comme en 1990"
+        },
+        "caption": "Flèche vers le haut : clair, vers le bas : sombre. Inclinée, l’atome est les deux à la fois, et l’inclinaison dit avec quelle facilité un regard le trouve dans l’autre état. La couleur montre le dernier regard. Les {{field}} ms durent ici {{seconds}} s.",
+        "turned_tile": "Sombres à la fin, en moyenne",
+        "tilt_tile": "Inclinaison jusqu’au regard suivant",
+        "chance_tile": "Probabilité de changement par regard",
+        "never_tile": "Jamais trouvés sombres, en moyenne",
+        "status": {
+          "running": "Les atomes sont en route.",
+          "done": "Sombres à la fin : {{dark}} atomes sur {{atoms}}. En moyenne, le modèle en attend {{share}}."
+        }
+      },
+      "scene": {
+        "looks": "Regards :",
+        "dark": "Sombres :"
+      },
+      "chart": {
+        "share": "Probabilité de sombre, en %",
+        "time": "Temps, en ms",
+        "caption": "La probabilité de trouver un atome sombre. Après chaque regard, elle ne change d’abord que lentement. En tirets : sans regard. Les petits traits du bas sont les regards."
+      },
+      "trick_chart": {
+        "share": "Sombres à la fin, en %",
+        "looks": "Nombre de regards",
+        "instant": "Modèle, regard sans durée",
+        "pulse": "Modèle, regard de 2,4 ms",
+        "observed": "Mesuré en 1990, à ±2 près",
+        "caption": "Rotation de 180°, de clair à sombre. Le trait sur les points montre l’erreur de mesure de 2 points de pourcentage."
+      },
+      "model": {
+        "intro": "Sans regard, l’onde radio tourne régulièrement la flèche de chaque atome. La flèche est une image de l’état ; il n’y a pas d’aiguille dans l’atome.",
+        "tilt": "Voilà l’inclinaison de la flèche quand le temps t s’est écoulé depuis le dernier regard. Avec quatre regards, c’est 45° à chaque fois.",
+        "chance": "C’est la probabilité qu’un regard trouve l’autre état. Ensuite, la flèche est de nouveau verticale, vers le haut ou vers le bas. À 45°, c’est 15 %, avec la moitié de l’inclinaison seulement 3,8 %.",
+        "sum": "Pour une rotation de 180° et beaucoup de regards, toutes les probabilités ensemble donnent à peu près ceci. Deux fois plus de regards, deux fois moins de changements.",
+        "share": "C’est, calculée exactement, la part d’atomes sombres à la fin si un regard ne prend pas de temps. Avec quatre regards, c’est 37,5 %, avec huit 23 %, avec 64 plus que 3,7 %.",
+        "what": "Qu’est-ce qu’un regard ? Il ne faut ni œil ni conscience. Dans l’expérience de 1990, personne n’a enregistré ce que donnaient les regards en route. Il suffit que les atomes diffusent de la lumière et trahissent ainsi leur état. La façon de l’interpréter est discutée. Le résultat ne l’est pas.",
+        "decay": "On ne pourra sans doute jamais freiner ainsi nettement une désintégration radioactive, écrivait Wayne Itano, l’un des chercheurs de 1990. Elle devrait elle aussi commencer très lentement, mais ce début est bien trop court pour regarder à temps. En 2001, cela a réussi avec des atomes qui s’échappaient d’un piège de lumière.",
+        "name": "Le nom vient de Baidyanath Misra et George Sudarshan, en 1977, d’après le Grec Zénon d’Élée. L’une de ses énigmes semblait prouver que le mouvement n’existe pas."
+      },
+      "computed": {
+        "system": "La page calcule de regard en regard. Elle tourne d’abord les flèches, puis additionne la part trouvée sombre.",
+        "step": "Sont trouvés sombres ceux qui l’étaient et le sont restés, et ceux qui étaient clairs et ont changé.",
+        "atoms": "Les cent flèches sont tirées au sort. À chaque regard, un nombre aléatoire décide pour chaque atome. C’est pourquoi le nombre compté s’écarte de la moyenne.",
+        "pulse": "Un regard de 1990 durait 2,4 ms. Tant qu’il dure, rien ne tourne dans le modèle. De plus, sa lumière ramène quelques atomes sombres vers clair, 0,24 % par regard. C’est une décroissance avec une constante de temps d’environ 1 s. La page s’approche ainsi à 0,9 point de pourcentage du calcul des chercheurs. Ils ont pris l’intensité mesurée de l’onde radio, la page l’intensité idéale.",
+        "left_out": "Sont laissés de côté une onde radio désaccordée, les regards faibles qui trahissent peu et le chemin de sombre à clair. Celui-ci a aussi été mesuré en 1990, et là aussi, avec plus de regards, moins d’atomes arrivaient en général."
+      },
+      "sweet": {
+        "answer": "Oui, avec un changement aussi lent, cela marche. Un regard ne laisse que clair ou sombre, rien entre les deux. Si la flèche n’était que peu inclinée, il trouve presque toujours l’atome encore clair. La flèche se redresse et la rotation recommence.",
+        "square": "Ce qui compte, c’est le début lent. À faible inclinaison, la moitié du temps ne donne qu’un quart de la probabilité de changement. Regarder deux fois plus souvent donne deux fois plus de chances, mais chacune est quatre fois plus petite. Au total, il reste la moitié.",
+        "measured": "Dans l’expérience de 1990, sans regard en route, pratiquement tous les ions changeaient. Avec 16 regards, c’était encore 10 %, avec 64 le nombre était inférieur à l’erreur de mesure. Une partie vient de la durée des regards : 64 regards de 2,4 ms prennent 60 % du temps pendant lequel l’onde radio pourrait tourner.",
+        "limit": "Mais plus de regards ne retiennent pas toujours davantage. Réglez la rotation sur 360°. Sans regard en route, aucun atome n’est sombre à la fin ; avec quatre regards sans durée, c’est en moyenne la moitié.",
+        "clock_link": "Ailleurs, une telle rotation donne l’heure :"
+      },
+      "symbols": {
+        "theta": "inclinaison de la flèche",
+        "Theta": "rotation sans regard",
+        "t": "temps depuis le dernier regard",
+        "T": "durée d’action de l’onde radio, 256 ms",
+        "p": "probabilité de changement lors d’un regard",
+        "n": "nombre de regards",
+        "P": "part d’atomes sombres à la fin",
+        "sk": "part d’atomes sombres au k-ième regard",
+        "pk": "probabilité de changement au k-ième regard"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quantumzeno": {
+          "eight": {
+            "title": "Huit regards : 23,46 %",
+            "setting": "Rotation de 180°, huit regards sans durée.",
+            "reads": "C’est la part d’atomes sombres à la fin.",
+            "why": "Vérifie le calcul de regard en regard avec le tableau des chercheurs, à quatre décimales."
+          },
+          "sixty_four": {
+            "title": "64 regards : 3,71 %",
+            "setting": "Rotation de 180°, 64 regards sans durée.",
+            "reads": "La même part pour le plus grand nombre de regards de l’expérience.",
+            "why": "Vérifie que tout est encore juste après 64 étapes. Une erreur par regard se verrait ici 64 fois."
+          },
+          "pulses": {
+            "title": "16 regards de 2,4 ms : 9,5 %",
+            "setting": "Rotation de 180°, 16 regards aussi longs qu’en 1990.",
+            "reads": "C’est ce que les chercheurs ont calculé pour leur expérience.",
+            "why": "Vérifie les regards avec durée. La page donne 9,9 %. On admet 6 %, car les chercheurs ont pris l’intensité mesurée de l’onde radio, qui s’écartait jusqu’à 3 % de l’idéale."
+          },
+          "observed": {
+            "title": "Mesuré avec huit regards : 19,4 %",
+            "setting": "Rotation de 180°, huit regards aussi longs qu’en 1990.",
+            "reads": "Voilà combien d’ions avaient changé dans l’expérience.",
+            "why": "Vérifie le modèle sur la nature. La page donne 20,8 %. La mesure est juste à environ 2 points de pourcentage, soit ici environ 10 % de la valeur."
+          },
+          "never": {
+            "title": "Trouvé clair 64 fois : 96,2 %",
+            "setting": "Rotation de 180°, 64 regards sans durée.",
+            "reads": "Autant d’atomes ne sont trouvés sombres par aucun regard.",
+            "why": "Vérifie que clair à la fin n’est pas la même chose que toujours clair. À la fin, 96,3 % sont clairs, car quelques atomes changent et reviennent.",
+            "step": "La source donne la probabilité de trouver un atome encore clair après la rotation θ : cos²(θ/2). Avec 64 regards, θ vaut chaque fois 180°/64. Chaque regard repart à neuf, donc on multiplie : 64 fois le même facteur."
+          },
+          "full_turn": {
+            "title": "Rotation complète, quatre regards : 50 %",
+            "setting": "Rotation de 360°, quatre regards sans durée.",
+            "reads": "À chaque regard, la flèche est à l’horizontale : c’est comme un pile ou face.",
+            "why": "Vérifie le cas où ce sont les regards qui provoquent le changement. Sans regard en route, aucun atome ne serait sombre à la fin.",
+            "step": "La source calcule avec un demi-tour, π. Pour un tour complet, on met 2π à la même place : avec quatre regards, c’est chaque fois un quart de tour, dont le cosinus est nul."
+          }
+        }
+      },
+      "symbols": {
+        "quantumzeno_P2": "part d’atomes sombres à la fin",
+        "quantumzeno_P0": "part des atomes jamais trouvés sombres",
+        "quantumzeno_n": "nombre de regards"
+      }
+    }
+  }
+}

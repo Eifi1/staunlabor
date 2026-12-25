@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "coffeering": {
+      "at": {
+        "stain": "Ein Tropfen Kaffee auf dem Tisch ist überall braun. Ist er trocken, bleibt ein heller Fleck mit einem dunklen Rand. Irgendwann beim Trocknen ist der Kaffee also nach aussen gewandert.",
+        "home": "Das geht mit Salzwasser und Wasserfarbe ebenso. An der Schwerkraft liegt es nicht: Eine Forschungsgruppe liess Tropfen kopfüber hängend trocknen und bekam denselben Rand.",
+        "play": "Lassen Sie den Tropfen trocknen und achten Sie auf die Körner. Wann kommen die meisten am Rand an? Legen Sie dann einen Deckel mit einem Loch darüber."
+      },
+      "view_drop": "Der Tropfen beim Trocknen: oben von der Seite mit Pfeilen für Dampf und Strömung, unten von oben mit den Kaffeekörnern",
+      "view_rim": "Der Anteil des Kaffees am Rand, während der Tropfen trocknet, für drei Arten zu trocknen",
+      "view_balance": "Von der Mitte zum Rand: wie schnell die Oberfläche sinkt und wie viel verdunstet",
+      "scene": {
+        "side": "Von der Seite, dreifach überhöht",
+        "above": "Von oben"
+      },
+      "rim": {
+        "done": "Trockenzeit vorbei",
+        "ring": "Kaffee am Rand",
+        "caption": "Der Punkt ist Ihr Tropfen. An freier Luft liegt nach 70 % der Zeit die Hälfte des Kaffees am Rand; mit Wasser rundum kommt mehr als die Hälfte erst im letzten Zehntel der Zeit."
+      },
+      "balance": {
+        "middle": "Mitte",
+        "edge": "Rand",
+        "across": "von der Mitte zum Rand",
+        "amount": "Vielfaches des Durchschnitts",
+        "sinks": "so schnell sinkt die Fläche",
+        "leaves": "so viel verdunstet",
+        "caption": "An freier Luft, im Modell. Links der gestrichelten Linie sinkt die Oberfläche schneller, als das Wasser dort verdunstet: Der Überschuss fliesst nach aussen. Rechts davon reicht das Sinken nicht. Die Kurve der Verdunstung ist kurz vor dem Rand abgeschnitten, denn dort steigt sie ohne Grenze."
+      },
+      "play": {
+        "title": "Ein Tropfen trocknet",
+        "hint": "Jeder Tropfen trocknet hier in 14 Sekunden; wie lange er wirklich bräuchte, steht bei den Zahlen.",
+        "air": "Wo der Dampf hinkann",
+        "airs": {
+          "open": "Freie Luft",
+          "bath": "Wasser rundum",
+          "hole": "Deckel mit Loch"
+        },
+        "done": "Trockenzeit vorbei",
+        "done_hint": "So viel Wasser ist auch weg: Im Modell verdunstet in jeder Minute gleich viel.",
+        "radius_mm": "Radius des Tropfens",
+        "radius_mm_hint": "Doppelter Radius bei gleichem Winkel: viermal so lange, bis er trocken ist.",
+        "angle_deg": "Winkel am Rand",
+        "angle_deg_hint": "Zwischen Tisch und Oberfläche, zu Beginn. Je steiler, desto höher ist der Tropfen.",
+        "humidity": "Luftfeuchtigkeit",
+        "humidity_hint": "Bei 20 °C. In Luft mit 90 % dauert es fünfmal so lange wie mit 50 %. Am Rand im trockenen Fleck ändert das im Modell nichts.",
+        "caption": "Pfeile nach oben: wie viel an dieser Stelle verdunstet. Pfeile im Tropfen: wie schnell das Wasser nach aussen fliesst; länger als ein Viertel des Radius werden sie nicht gezeichnet. Wie breit der Rand wird, ist gezeichnet und nicht berechnet.",
+        "status": {
+          "wet": "Der Tropfen ist noch ganz nass, der Kaffee darin überall gleich dicht.",
+          "moves": "Nach {{time}} sind {{gone}} % des Wassers weg, und {{ring}} % des Kaffees liegen schon am Rand.",
+          "stays": "Nach {{time}} sind {{gone}} % des Wassers weg. Der Kaffee bleibt, wo er ist: Im Modell fliesst unter diesem Deckel nichts.",
+          "dry_rim": "Trocken nach {{time}}. Im Modell liegt der ganze Kaffee am Rand.",
+          "dry_even": "Trocken nach {{time}}. Ein Fleck ohne Rand: Der Kaffee liegt da, wo er zu Beginn schwamm, in der Mitte am dicksten."
+        },
+        "ring_tile": "Kaffee am Rand",
+        "dry_tile": "Zeit bis trocken",
+        "speed_tile": "Strömung am Rand",
+        "speed_note": "0.1 mm vor dem Rand",
+        "origin_tile": "Schon am Rand",
+        "origin_note": "was weiter aussen begann als dieser Abstand von der Mitte",
+        "height_tile": "Höhe in der Mitte",
+        "volume_tile": "Inhalt zu Beginn",
+        "loss_tile": "Verdunstung"
+      },
+      "model": {
+        "intro": "Auch auf einem glatt wirkenden Tisch findet der Rand des Tropfens kleine Unebenheiten, an denen er hängen bleibt. Der Tropfen kann darum nicht schmaler werden, nur flacher. Das Modell nimmt ihn als flache Kuppe.",
+        "cap": "Die Kuppe ist in der Mitte am höchsten und am Rand null. Der Winkel θ am Rand schrumpft gleichmässig, bis der Tropfen nach der Zeit T trocken ist. In der Mitte sinkt die Oberfläche also am schnellsten, am Rand gar nicht.",
+        "vapour": "So viel verdunstet je Fläche. Ein Wassermolekül über der Mitte stösst oft in den Tropfen zurück; am Rand hat es rundum freie Luft und entkommt leichter. Die Formel gilt für einen flachen Tropfen, von dem der Dampf ohne Wind wegwandert.",
+        "life": "Zusammen ergibt das die Trockenzeit. Der Starttropfen hat 3 mm Radius und einen Winkel von 15°, also 5.6 µl. In Luft mit 50 % Feuchtigkeit trocknet er im Modell in 37 Minuten.",
+        "gap": "Nun passen zwei Dinge nicht zusammen. In der Mitte sinkt die Oberfläche viermal so schnell, wie dort Wasser verdunstet. Am Rand verdunstet viel, und die Oberfläche sinkt kaum. Das geht nur, wenn Wasser von innen nach aussen fliesst. Es nimmt den Kaffee mit.",
+        "flow": "So schnell fliesst es, über die Tiefe gemittelt. Am Rand geht V gegen null, und das Wasser wird schneller und schneller. Dasselbe geschieht gegen Ende der Zeit T: Dann muss fast gleich viel Wasser durch einen immer flacheren Tropfen. Nach 90 % der Zeit fliesst es zehnmal so schnell wie zu Beginn.",
+        "rim": "Dieser Anteil des Kaffees liegt zur Zeit t am Rand. Nach der halben Zeit sind es 30 %, nach 70 % der Zeit die Hälfte. Fast ein Viertel kommt im letzten Zehntel an. Am Schluss ist es im Modell alles.",
+        "airs": "Robert Deegan und seine Kollegen prüften die Erklärung mit drei gleichen Tropfen. Einer trocknete an freier Luft. Um den zweiten stand Wasser, er verdunstete überall etwa gleich stark. Beide bekamen einen Rand. Über dem dritten lag ein Deckel mit einem kleinen Loch über der Mitte: Er verdunstete vor allem dort, und der Fleck wurde gleichmässig. Auf glattem Teflon, wo der Rand nicht haftet, zog sich der Tropfen zusammen; auch da entstand kein Rand.",
+        "real": "Echte Tropfen folgen dem Modell nicht ganz. Mit Kügelchen von 1 µm kam zu Beginn nur etwa halb so viel am Rand an wie berechnet. Ein Teil sammelte sich auf der Oberfläche und wurde dort zur Mitte zurückgetragen, bis er gegen Ende doch noch zum Rand kam. Auch das Tempo stimmt nicht immer: Ein Tropfen von 2.08 mm Radius war bei Deegan nach 326 s trocken. Das Modell braucht dafür selbst in ganz trockener Luft bei 20 °C 531 s. Temperatur und Feuchtigkeit dieses Versuchs sind nicht angegeben.",
+        "long": "Auch die Form der Körner zählt. 2011 zeigten Peter Yunker und seine Kollegen: Längliche Teilchen ziehen einander auf der Oberfläche des Wassers so stark an, dass sie dort aneinander hängen bleiben und den Rand nicht erreichen. Der Fleck wird gleichmässig. Dieses Modell rechnet nur mit Körnern, die einfach mitschwimmen.",
+        "history": "Die Erklärung mit der Strömung veröffentlichte Deegans Gruppe 1997. Das Gedränge am Schluss nannten Álvaro Marín und seine Kollegen 2011 «rush hour»: Kügelchen, die früh ankommen, ordnen sich zu einem Kristall; die letzten werden ungeordnet daraufgeschoben.",
+        "more": "Was beim Verdunsten sonst noch geschieht, und wie Wasser Farbstoffe trägt:"
+      },
+      "symbols": {
+        "h": "Höhe des Tropfens an dieser Stelle",
+        "r": "Abstand von der Mitte",
+        "R": "Radius des Tropfens",
+        "theta": "Winkel am Rand, als Bogenmass",
+        "theta0": "Winkel am Rand zu Beginn",
+        "t": "Zeit seit Beginn",
+        "T": "Zeit, bis der Tropfen trocken ist",
+        "J": "Wasser, das je Fläche und Sekunde verdunstet",
+        "D": "wie schnell sich Dampf in Luft ausbreitet",
+        "dc": "Dampf, den die Luft noch aufnehmen kann",
+        "rho": "Dichte von Wasser",
+        "v": "Geschwindigkeit des Wassers nach aussen",
+        "V": "1 in der Mitte, 0 am Rand",
+        "m": "Kaffee, der schon am Rand liegt",
+        "m0": "Kaffee im ganzen Tropfen",
+        "V0": "V an der Stelle, wo das Korn begann",
+        "q": "Exponent, der sich aus λ ergibt",
+        "lambda": "wie stark der Rand bevorzugt verdunstet: ½, 0 oder −1"
+      },
+      "computed": {
+        "steps": "Gerechnet wird ohne Zeitschritte. Für jedes der 320 gezeichneten Körner sagt eine Formel, wo es zu jeder Zeit ist.",
+        "grain": "Sobald die linke Seite 1 erreicht, liegt das Korn am Rand. Für die drei Arten zu trocknen ändert sich nur λ: ½ an freier Luft, 0 mit Wasser rundum. Mit −1 verdunstet es genau dort, wo die Oberfläche sinkt; dann ist q null, und nichts bewegt sich. So liest das Modell den Deckel mit dem Loch.",
+        "values": "Gesättigte Luft enthält bei 20 °C 17.3 g Wasser je m³; bei 50 % Feuchtigkeit fehlt ihr die Hälfte davon. Für alle drei Arten nimmt das Modell dieselbe Trockenzeit an, damit man sie vergleichen kann. In Wirklichkeit dürfte es mit Wasser rundum oder unter einem Deckel länger dauern.",
+        "left_out": "Weggelassen ist: dass die Verdunstung den Tropfen kühlt, was auf der Oberfläche eigene Strömungen antreibt; dass sein Gewicht grosse Tropfen flach drückt; Körner, die absinken; und der Moment, in dem ein echter Rand loslässt. Für steile Tropfen wird die Rechnung ungenauer: Bei 30° fasst die echte Kuppe 5 % mehr."
+      },
+      "sweet": {
+        "pinned": "Der Rand klebt fest. Könnte er zurückweichen, würde der Tropfen einfach kleiner. So aber muss Wasser nachfliessen, wo am meisten verdunstet, und das ist aussen.",
+        "quarrel": "Das Bild zeigt den Streit zwischen Sinken und Verdunsten. Innerhalb von 78 % des Radius gibt der Tropfen mehr Wasser her, als dort verdunstet, ausserhalb weniger.",
+        "rush": "Der Rand hilft sich dabei selbst: Der Kaffee, der dort liegen bleibt, hält ihn noch fester. Wer einen gleichmässigen Fleck will, etwa beim Drucken, muss also den Rand lösen, das Verdunsten verlagern oder die Teilchen aufhalten."
+      }
+    },
+    "checks": {
+      "cases": {
+        "coffeering": {
+          "loss": {
+            "title": "Wie viel Wasser verloren geht",
+            "setting": "3 mm, 15°, trockene Luft, freie Luft; am Anfang.",
+            "reads": "Deegan und Kollegen, 2000: 16.5 µg je Sekunde und Zentimeter Radius, berechnet für trockene Luft bei 20 °C.",
+            "why": "Prüft die Verdunstung des ganzen Tropfens, geteilt durch seinen Radius. Gemessen haben sie 16.1 ± 0.4. Ihr Wert für den Dampf ist nicht angegeben, darum ist 1 % erlaubt. Im Druck fehlt das µ; an der Achse des Bildes steht es."
+          },
+          "life": {
+            "title": "Bis der Tropfen trocken ist",
+            "setting": "3 mm, 15°, 30.6 % Feuchtigkeit, freie Luft; am Ende.",
+            "reads": "Popov, 2005, Gleichung 32, mit den Werten von Marín und Kollegen: Der Luft fehlen 12 g Dampf je m³.",
+            "why": "Prüft die Trockenzeit. Die Formel ist hier von Hand mit den Zahlen der zweiten Arbeit ausgerechnet."
+          },
+          "half": {
+            "title": "Die Hälfte liegt am Rand",
+            "setting": "3 mm, 15°, 50 %, freie Luft; nach 70 % der Zeit.",
+            "reads": "Popov, 2005, Gleichung 44: der Anteil des Kaffees im Rand zur Zeit t.",
+            "why": "Prüft den Anteil, den die Seite anzeigt. Nach sieben Zehnteln der Zeit ist es ziemlich genau die Hälfte."
+          },
+          "origin": {
+            "title": "Woher der Rand kommt",
+            "setting": "3 mm, 15°, 50 %, freie Luft; nach der halben Zeit.",
+            "reads": "Popov, 2005, Gleichung 43: der Abstand von der Mitte, von dem gerade die Körner ankommen.",
+            "why": "Prüft die Anzeige «Schon am Rand»: Was weiter aussen begann als 2.02 mm, ist nach der halben Zeit angekommen."
+          },
+          "bath": {
+            "title": "Mit Wasser rundum kommt der Kaffee später",
+            "setting": "3 mm, 15°, 50 %, Wasser rundum; nach 90 % der Zeit.",
+            "reads": "Deegan und Kollegen, 2000, Gleichung 11; für einen Tropfen, der überall gleich stark verdunstet, ist λ = 0.",
+            "step": "In die Gleichung 11 wird λ = 0 eingesetzt. Aus dem Exponenten (1 + λ)/2 wird ½, aus 2/(1 + λ) wird 2.",
+            "why": "Prüft die zweite Art zu trocknen. Nach neun Zehnteln der Zeit ist noch nicht einmal die Hälfte da; an freier Luft wären es 77 %."
+          },
+          "rush": {
+            "title": "Das Gedränge am Schluss",
+            "setting": "5 mm, 15°, 30.6 % Feuchtigkeit, freie Luft; nach 90 % der Zeit.",
+            "reads": "Marín und Kollegen, 2011, Gleichung 1: die mittlere Geschwindigkeit des Wassers nahe am Rand.",
+            "why": "Prüft die Strömung 0.1 mm vor dem Rand. Die Gleichung gilt nur dicht am Rand; so weit davon weg gibt die ganze Rechnung 1.7 % mehr. Erlaubt sind 2 %."
+          }
+        }
+      },
+      "symbols": {
+        "coffeering_t": "Zeit seit Beginn",
+        "coffeering_T": "Zeit, bis der Tropfen trocken ist",
+        "coffeering_m": "Kaffee, der schon am Rand liegt",
+        "coffeering_m0": "Kaffee im ganzen Tropfen",
+        "coffeering_D": "wie schnell sich Dampf in Luft ausbreitet",
+        "coffeering_dc": "Dampf, den die Luft noch aufnehmen kann",
+        "coffeering_rho": "Dichte von Wasser",
+        "coffeering_Mdot": "Wasser, das je Sekunde verdunstet",
+        "coffeering_R": "Radius des Tropfens",
+        "coffeering_theta0": "Winkel am Rand zu Beginn, als Bogenmass",
+        "coffeering_theta": "Winkel am Rand in diesem Moment, als Bogenmass",
+        "coffeering_r0": "Abstand von der Mitte, von dem gerade die Körner ankommen",
+        "coffeering_u": "Geschwindigkeit des Wassers, über die Tiefe gemittelt",
+        "coffeering_r": "Abstand von der Mitte"
+      }
+    }
+  }
+}

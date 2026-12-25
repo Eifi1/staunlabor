@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "glassbreak": {
+      "view_glass": "Hangszóró egy borospohár előtt, mellette a pohár pereme felülről, amint oválissá torzul",
+      "view_stress": "A peremben ébredő feszültség görbéje az idő függvényében, fölötte a vonal, amelynél eltörik",
+      "view_need": "Két görbe: milyen hangosnak kell lennie aszerint, milyen messze van a hang a pohár saját hangjától",
+      "at": {
+        "glass": "Ha megkoccintunk egy borospoharat, a saját hangján szólal meg. Itt pontosan ez a hang éri, legfeljebb 10 s-ig.",
+        "guess": "Először tippeljen: elég-e egy nagyon hangos, 105 dB-es énekhang, hogy a pohár eltörjön?"
+      },
+      "scene": {
+        "side": "Pohár oldalról",
+        "top": "Perem felülről"
+      },
+      "stress": {
+        "limit": "Ennyit bír a perem: {{mpa}} MPa",
+        "seconds": "Másodperc"
+      },
+      "need": {
+        "ordinary": "Szokásos pohár, 1 mm fal, 15 µm karcolás",
+        "thin": "Vékony pohár, 0,5 mm fal, 100 µm karcolás",
+        "voice": "Énekhang, 105 dB",
+        "axis": "Távolság a saját hangtól, Hz",
+        "caption": "Fölfelé az a hangerő decibelben, amelynél a pohár ebben a modellben 10 s-on belül eltörik. Csak a saját hangjához egészen közel elég kevés."
+      },
+      "play": {
+        "title": "Tartsa ki a hangot",
+        "hint": "Tippeljen, majd indítsa el a hangot. Utána hasonlítsa össze a négy esetet. Hallani semmit sem lehet: ekkora hangerő ártana a fülnek.",
+        "kind": "Eset",
+        "caption": "A kilengés ötszörösére nagyítva látszik, de legfeljebb a sugár 30 %-a, és erősen lelassítva. A szám egyik végétől a másikig adja meg. A szaggatott kör a nyugvó perem. A cserepek helye rajzolt, nem számított.",
+        "stress_caption": "A peremben ébredő feszültség, amíg a hang szól. Ha eléri a szaggatott vonalat, a pohár eltörik.",
+        "level": "Hangerő a pohárnál",
+        "level_hint": "105 dB-t mértek egy rockénekesnél, aki eltört egy poharat. Hogy hol mérték, nem ismert; az oldal azt feltételezi, hogy a pohárnál. Körülbelül 125 dB-nél a vékony poharak szétpattannak egy hangszóró előtt.",
+        "off": "Távolság a saját hangtól",
+        "off_hint": "A 0 azt jelenti: pontosan az a hang, amely a pohárnak éppen a sajátja. Itt 6,5 Hz az 1 % eltérés.",
+        "quality": "A pohár jósága",
+        "quality_hint": "Minél nagyobb, annál tovább cseng a pohár. Körülbelül 1800 és 4200 közötti értékeket mértek.",
+        "wall": "A fal vastagsága",
+        "scratch": "A perem legmélyebb karcolása",
+        "scratch_hint": "A legtöbb szabad szemmel nem látható.",
+        "own_tile": "A pohár saját hangja",
+        "width_tile": "A rezonancia szélessége",
+        "ring_tile": "Lecsengés 37 %-ig",
+        "bears_tile": "Ennyit bír a perem",
+        "stress_tile": "Legnagyobb feszültség a peremben",
+        "needed_tile": "Szükséges hangerő ennél a hangnál",
+        "kinds": {
+          "voice": "Énekhang",
+          "speaker": "Hangszóró",
+          "beside": "1 % eltérés",
+          "thin": "Vékony pohár, énekhang"
+        },
+        "status": {
+          "guess": "Csend van. Eltörik a pohár?",
+          "sounds": "A hang szól, a perem leng.",
+          "holds": "A pohár 10 s-ig kitart. Ebben a modellben ennél a hangnál csak {{needed}} dB-től törik el.",
+          "breaks": "A pohár {{time}} s után eltörik. A perem {{swing}} mm-t lengett egyik végétől a másikig."
+        }
+      },
+      "model": {
+        "intro": "A borospohár pereme rugóként leng: körből oválisba, majd keresztben fekvő oválisba. Ha egy hang pontosan eltalálja a saját hangját, a hanghullám minden lökése a megfelelő pillanatban érkezik.",
+        "note": "Ez a hang a merevségből, a sűrűségből és az alakból adódik. Az oldal poharánál 647 Hz. Kétszer olyan vastag fal kétszer olyan magasan szól, vagyis egy oktávval feljebb.",
+        "grow": "Így nő a kilengés. A hang folyamatosan energiát ad, a pohár folyamatosan veszít belőle. Ha a hang mellétalál, lebegés is keletkezik.",
+        "grow_numbers": "Az oldal poharánál a τ idő 1,5 s. Pontosan a saját hangon ekkorra éri el a kilengés a legnagyobb érték 63 %-át. Ezért kell a hangot másodpercekig kitartani.",
+        "beside": "A saját hang mellett szinte semmi sem marad, mert a lökések hamar rosszkor érkeznek.",
+        "beside_numbers": "A rezonancia csak 0,22 Hz széles. 1 % eltérésnél, 6,5 Hz-nél egy hatvanad marad. A pohár ekkor csak 30 dB-lel nagyobb hangerőnél törik el, ez 155 dB lenne.",
+        "bend": "Az ovális meghajlítja a falat. A felülete megnyúlik, annál jobban, minél vastagabb a fal és minél szűkebb a perem.",
+        "scratch": "Az üveg a legrosszabb karcolásánál törik. Annak hegyénél gyűlik össze a feszültség. Négyszer olyan mély karcolás megfelezi, amennyit a perem bír.",
+        "scratch_numbers": "A feltételezett karcolás 15 µm-es. Ezzel a perem 97 MPa-t bír. A 105 dB-es énekhang 10 MPa-ig viszi, 0,2 mm kilengéssel. A 125 dB-es hangszóró 5,4 s után töri el, 1,9 mm-nél.",
+        "real": "A különböző poharak nagyon eltérő mértékben bírják: némelyiket majdnem 1 cm-es kilengésig lehetett vinni, mások már valamivel 2 mm fölött eltörtek. Ezért nem lehet megjósolni, melyik pohár mikor törik el.",
+        "glass_link": "Miért énekel egyáltalán egy pohár, és miért mélyíti a víz a hangját:"
+      },
+      "computed": {
+        "loud": "A hangerőn kívül minden képletekből adódik. Azt viszont, hogy egy hang mennyire ragadja meg a poharat, mérésből vettük: glasgow-i kutatók azt látták, hogy a vékony poharak jellemzően 125 dB-nél pattannak szét, a leggyengébbek valamivel több mint 2 mm kilengésnél.",
+        "scale": "Az oldal a kettőt összekapcsolja, 1 mm-es falra és 3000-es jóságra. 20 dB-lel több tízszeres hangnyomást, tehát tízszeres kilengést jelent. Fele olyan vastag fal nyolcszor akkorát leng, és négyszer akkora feszültség éri.",
+        "doubt": "Hogy ez mennyire bizonytalan, azt ugyanannak a csoportnak egy második mérése mutatja: mintegy 0,5 mm körülbelül 120 dB-nél, miközben a kilengés még nőtt. Ez a modell a végén 1,1 mm-re jut. Ez 7 dB-nek felel meg.",
+        "follow": "Az igazi pohár hangja erős lengéskor mélyül, a mérések szerint 1–2 Hz-cel. Ez több, mint a rezonancia szélessége. Ezen az oldalon a hang követi a pohárét; aki mereven a kezdeti hangon maradna, annak nehezebb dolga lenne.",
+        "left_out": "Feltételezés a 3 cm sugarú perem, a 6,7 cm magas kehely, a 10 s-os lélegzet és a szokásos pohárnál a 15 µm-es karcolás. Kimaradt a nem egészen kerek pohár második, kissé eltérő hangja, a lengés közben növekvő karcolások, és az, hogyan változtatja a méret és a hangmagasság, mennyire ragadja meg a hang a poharat."
+      },
+      "sweet": {
+        "answer": "Igen, de alig akad hozzá való pohár. Ebben a modellben egy 105 dB-es énekhang a szokásos poharat csak a tizedéig viszi annak, amennyit kibír. Ehhez 15 µm-es karcolást feltételezünk. Ha a fal fele olyan vastag, és a peremen lévő karcolás 0,1 mm mély, 8,4 s után eltörik. A kettő közül az egyik önmagában nem elég.",
+        "swing": "Olyan ez, mint a hinta: kis lökések is elegendők, ha mindegyik jókor jön. Itt másodpercenként mintegy 650 van belőlük. Majdnem ugyanilyen fontos, hogy a pohár sokáig csengjen, és így keveset veszítsen belőlük.",
+        "record": "2005-ben Jamie Vendera rockénekes puszta hangjával tört el egy borospoharat a MythBusters című műsorban, 105 dB-t mértek. Hogy hol mérték, nem ismert; az oldal azt feltételezi, hogy a pohárnál. A Scientific American szerint ez volt az első videóra vett bizonyíték. Tizenkét pohárral próbálkozott, míg megtalálta a megfelelőt.",
+        "care": "Kérjük, ne utánozza: szilánkok repülnek, és az ekkora zaj árt a hallásnak. Az amerikai NIDCD intézet a szirénákra 110–129 dBA-t ad meg, és hosszú vagy ismételt terhelésnél már 85 dBA-tól halláskárosodásra figyelmeztet."
+      },
+      "symbols": {
+        "f": "a pohár saját hangja",
+        "E": "az üveg rugalmassági modulusa",
+        "rho": "az üveg sűrűsége",
+        "a": "a fal vastagsága",
+        "R": "a perem sugara",
+        "H": "az egyenletes vastagságú kehely magassága",
+        "k": "a kehely alakszáma",
+        "A": "a perem kitérése a nyugalmi helyzetből",
+        "Ainf": "kitérés, amelynél megállapodik",
+        "t": "a hang kezdete óta eltelt idő",
+        "tau": "idő, amely alatt a csengés 37 %-ra csökken",
+        "Q": "a pohár jósága",
+        "df": "a hang távolsága a saját hangtól",
+        "i": "képzetes egység",
+        "A0": "kitérés, amelynél pontosan a saját hangon megállapodik",
+        "sigma": "feszültség a fal felületén",
+        "sigmaB": "feszültség, amelynél az üveg eltörik",
+        "K": "az üveg törési szívóssága, 0,75 MPa·√m",
+        "c": "a karcolás mélysége",
+        "L": "hangnyomásszint a pohárnál"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glassbreak": {
+          "note": {
+            "title": "A pohár saját hangja: 650 Hz",
+            "setting": "Az oldal pohara: 1 mm-es fal, 3 cm-es sugár.",
+            "reads": "Egy kehely legmélyebb rezgésének képlete, A. P. French nyomán.",
+            "why": "Azzal a hanggal veti össze, amelyet a glasgow-i csoport egy ilyen pohárra ad meg. A kehely magasságát nem közlik, ezért 0,4 % az eltérés."
+          },
+          "width": {
+            "title": "Ilyen keskeny a rezonancia",
+            "setting": "Az oldal pohara, a hangot lassan elhangoljuk.",
+            "reads": "A rezonancia szélessége a saját hang osztva a jósággal.",
+            "why": "Azt ellenőrzi, mekkora eltérésnél marad még meg a teljesítmény fele. A csoport a poharaira jellemzőként 0,25 Hz-et ad meg."
+          },
+          "ring": {
+            "title": "Ennyi ideig cseng: 1,5 s",
+            "setting": "Az oldal pohara 3000-es jósággal.",
+            "reads": "Az idő, amely alatt a kilengés 37 %-ra csökken.",
+            "why": "A lecsengést a mérttel veti össze. Ott a saját hang körülbelül 630 Hz volt, ezért a kis különbség."
+          },
+          "voice": {
+            "title": "Az énekhang: a kilengés tizede",
+            "setting": "125 dB helyett 105 dB, ugyanaz a pohár, pontosan a saját hangon.",
+            "reads": "20 dB-lel kevesebb a hangnyomás tizede.",
+            "why": "Azt ellenőrzi, hogyan függ a kilengés a hangerőtől.",
+            "step": "10 dB-lel kevesebb a hangteljesítmény tizede, 20 dB-lel a századrésze. A kilengés ennek gyökével megy, tehát tizede: 2 mm helyett 0,2 mm."
+          },
+          "bend": {
+            "title": "A meghajlított perem: 100 MPa",
+            "setting": "1 mm-es fal, 2 mm kilengés egyik végétől a másikig.",
+            "reads": "Nyúlás szorozva a rugalmassági modulussal. A nyugalmi helyzettől mért kitérés a fele, 1 mm.",
+            "why": "A hajlítás képletét magán a görbén ellenőrzi.",
+            "step": "Az ovális görbületét ott számítjuk ki, ahol a legnagyobbat leng, kifelé és befelé, és a köréhez hasonlítjuk. A fél falvastagsággal és a rugalmassági modulussal szorozva ez 100,4 MPa. Az oldal a kis, magasabb rendű tagokat elhagyja."
+          },
+          "scratch": {
+            "title": "A karcolás dönt: 97 MPa",
+            "setting": "15 µm-es karcolás, 125 dB.",
+            "reads": "Az a feszültség, amelynél egy lemez szélén lévő repedés megindul.",
+            "why": "Azt ellenőrzi, mekkora feszültségnél törik el az oldal pohara.",
+            "step": "A 0,75 MPa·√m törési szívósság az amerikai szabványügyi hivataltól származik, az 1,122-es tényező a szélen lévő rövid repedés képletéből. A kettőt behelyettesítve 97,4 MPa adódik."
+          }
+        }
+      },
+      "symbols": {
+        "glassbreak_f": "a pohár saját hangja",
+        "glassbreak_Q": "a pohár jósága",
+        "glassbreak_E": "rugalmassági modulus, 60 GPa",
+        "glassbreak_rho": "sűrűség, 2700 kg/m³",
+        "glassbreak_a": "a fal vastagsága",
+        "glassbreak_R": "a perem sugara",
+        "glassbreak_H": "az egyenletes vastagságú kehely magassága",
+        "glassbreak_k": "a kehely alakszáma",
+        "glassbreak_A": "kitérés a nyugalmi helyzetből",
+        "glassbreak_width": "a rezonancia szélessége",
+        "glassbreak_tau": "idő, amely alatt a csengés 37 %-ra csökken",
+        "glassbreak_s": "kilengés egyik végétől a másikig, a két szintnél",
+        "glassbreak_L": "a két hangnyomásszint",
+        "glassbreak_sigma": "feszültség a fal felületén",
+        "glassbreak_sigmaB": "feszültség, amelynél az üveg eltörik",
+        "glassbreak_K": "az üveg törési szívóssága",
+        "glassbreak_c": "a karcolás mélysége"
+      }
+    }
+  }
+}

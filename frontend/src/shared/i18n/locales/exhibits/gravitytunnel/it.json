@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "gravitytunnel": {
+      "at": {
+        "hole": "Un pozzo diritto attraversa la Terra fino all’altra parte, senz’aria dentro. Vi si lascia cadere una capsula. Nessuno ne ha mai scavato uno: la perforazione più profonda scende a 12,3 km, e fino al centro della Terra ce ne sono 6371. Qui la capsula cade sullo schermo.",
+        "race": "Nello stesso momento una seconda capsula cade in una galleria di cui scegliete voi l’uscita, per esempio in un luogo dello stesso continente. Quale arriva per prima?"
+      },
+      "view_uniform": "Due gallerie in una Terra ovunque ugualmente densa",
+      "view_layered": "Due gallerie nella Terra a strati",
+      "view_time": "Durata della caduta secondo la distanza tra le estremità della galleria",
+      "view_pull": "Attrazione della Terra secondo la distanza dal centro",
+      "legend": {
+        "yours": "la vostra galleria",
+        "middle": "per il centro",
+        "satellite": "satellite a filo del suolo"
+      },
+      "chart": {
+        "distance": "distanza al suolo (km)",
+        "time": "durata della caduta (min)",
+        "from_middle": "distanza dal centro (km)",
+        "pull": "attrazione (al suolo = 1)",
+        "uniform": "densità uguale",
+        "layered": "a strati",
+        "caption": "La vostra galleria è il punto. Tratteggiata: la Terra ovunque ugualmente densa. Continua: quella a strati. L’asse del tempo comincia solo a 37 minuti."
+      },
+      "play": {
+        "title": "Due capsule in caduta",
+        "hint": "Spostate l’uscita della vostra galleria o cambiate Terra, e le due capsule cadono di nuovo.",
+        "earth": "La Terra è",
+        "earths": {
+          "uniform": "ovunque ugualmente densa",
+          "layered": "a strati, come quella vera"
+        },
+        "pace": "In un secondo passano",
+        "pace_of": "{{m}} min",
+        "through_middle": "Scavare per il centro",
+        "distance": "Fino all’altro capo",
+        "distance_hint": "Misurata lungo il suolo, non nella galleria. A 20 015 km l’uscita è dall’altra parte della Terra.",
+        "caption": "Le due gallerie cominciano in alto. La linea tratteggiata riporta l’altezza del satellite sulla galleria centrale. Le gallerie molto corte qui sono solo una macchia sul bordo superiore.",
+        "time_tile": "La vostra galleria dura",
+        "middle_tile": "Per il centro dura",
+        "speed_tile": "Velocità massima, a metà galleria",
+        "length_tile": "Lunghezza della galleria",
+        "deepest_tile": "Punto più profondo",
+        "dip_note": "pendenza all’inizio {{deg}}°",
+        "status": {
+          "same": "Nella Terra ovunque ugualmente densa ogni galleria diritta dura lo stesso tempo: {{t}} minuti.",
+          "longer": "Nella Terra a strati la vostra capsula impiega {{t}} minuti, {{d}} minuti in più di quella che passa per il centro.",
+          "least": "Nella Terra a strati sono {{t}} minuti. Nessuna galleria diritta è sensibilmente più veloce."
+        }
+      },
+      "model": {
+        "answer": "Senz’aria si cadrebbe dall’altra parte in poco più di 38 minuti, tenendo conto degli strati della Terra. Se fosse ovunque ugualmente densa, sarebbero 42,2 minuti. All’altro capo ci si ferma un istante. Chi non si aggrappa ricade indietro.",
+        "hollow": "Lungo la via attira solo la parte della Terra più vicina al centro di voi. Il guscio sopra di voi tira da tutte le parti, e ciò si annulla esattamente. Al centro non attira più nulla.",
+        "pull": "Così forte attira la Terra alla distanza r dal centro. Conta solo la massa più interna, m(r).",
+        "swing": "Nella Terra ovunque ugualmente densa: l’accelerazione lungo una galleria diritta cresce con la distanza dal punto medio della galleria e punta sempre verso di esso. È l’equazione di una molla, e la capsula oscilla. A che distanza dal centro della Terra passi la galleria non vi compare.",
+        "time": "Mezza oscillazione porta da un capo all’altro. Con 6371 km e 9,82 m/s² sono 42,2 minuti, per ogni galleria diritta.",
+        "satellite": "Lo stesso tempo impiega ad arrivare dall’altra parte un satellite che girasse a filo del suolo, se non ci fosse aria. Nella Terra di densità uguale la capsula della galleria centrale resta sempre alla sua altezza, e al centro è veloce quanto lui: 7,9 km/s.",
+        "layers": "La Terra vera è molto più densa dentro che fuori. Perciò l’attrazione non cala verso il nucleo: al suo bordo, a 2891 km di profondità, è 1,09 volte quella al suolo. Per il centro la capsula raggiunge 9,9 km/s e arriva dopo 38,2 minuti. Le gallerie corte restano vicino alla superficie, dove le due Terre quasi non differiscono: a 3000 km sono 42,0 minuti.",
+        "air": "Con l’aria nella galleria non funzionerebbe. Due fisici l’hanno calcolato per l’azoto e una capsula della grandezza e della forma di un Airbus A380: solo fino al centro ci vorrebbero quasi due anni. E a quella profondità il gas diventerebbe solido sotto la propria pressione.",
+        "orbit": "Quanto bisogna essere veloci per cadere intorno alla Terra senza galleria lo mostra",
+        "core": "Come si conoscono gli strati anche se nessuno c’è mai stato lo mostra"
+      },
+      "computed": {
+        "shells": "La Terra a strati è il modello di riferimento di Dziewonski e Anderson (1981), ricavato dalle onde sismiche e dalle vibrazioni della Terra. Dà la densità a ogni profondità. Si calcola con dieci gusci, il più esterno è un oceano di 3 km. Le due Terre hanno lo stesso raggio e la stessa massa.",
+        "speed": "La velocità della capsula in un punto deriva dall’attrazione lungo tutta la discesa. Conta solo la distanza del punto dal centro della Terra, non la strada fatta.",
+        "phase": "Il tempo è la somma di tutti i tratti, ciascuno diviso per la sua velocità. Alle estremità della galleria la velocità è zero. Se al posto della strada si conta un angolo φ, non è un problema: si calcola con 720 passi uguali fino a metà galleria, il resto è l’immagine speculare.",
+        "same": "Nella Terra di densità uguale l’angolo φ cresce in modo uniforme nel tempo. È l’angolo di cui è avanzato il satellite.",
+        "left_out": "È tralasciata la rotazione della Terra: premerebbe la capsula contro la parete, tranne in una galleria da polo a polo. Mancano anche l’attrito, l’aria e lo schiacciamento della Terra. Il calore e la pressione in profondità non lascerebbero aperta nessuna galleria simile."
+      },
+      "sweet": {
+        "trick": "Perché una galleria corta dura quanto una lunga? È più piana, quindi la capsula parte con meno slancio. Nella Terra di densità uguale tutto torna esattamente: metà lunghezza vuol dire metà accelerazione e, in ogni punto corrispondente, metà velocità. Metà strada, metà velocità, stesso tempo.",
+        "real": "Nella Terra a strati il conto non torna più. Lì l’attrazione è maggiore a ogni profondità di quanto sarebbe a densità uguale. Più una galleria va in profondità, più la capsula ne guadagna.",
+        "caption": "Quanto forte attira la Terra: a sinistra al centro, a destra al suolo. Lo spigolo della linea continua è il bordo del nucleo."
+      },
+      "symbols": {
+        "gr": "attrazione della Terra alla distanza r dal centro",
+        "G": "costante di gravitazione",
+        "m": "massa più vicina al centro di r",
+        "r": "distanza dal centro della Terra",
+        "s": "posizione nella galleria, misurata dal suo punto medio",
+        "g": "accelerazione di caduta al suolo, 9,82",
+        "R": "raggio della Terra, 6371 km",
+        "T": "durata della caduta da un capo all’altro",
+        "v": "velocità della capsula",
+        "sdd": "accelerazione della capsula lungo la galleria",
+        "H": "metà della lunghezza della galleria",
+        "phi": "angolo che indica la posizione nella galleria: 0 all’inizio, π/2 a metà"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "gravitytunnel_gr": "attrazione della Terra alla distanza r dal centro",
+        "gravitytunnel_m": "massa più vicina al centro di r",
+        "gravitytunnel_r": "distanza dal centro della Terra",
+        "gravitytunnel_s": "posizione nella galleria, misurata dal suo punto medio",
+        "gravitytunnel_g": "accelerazione di caduta al suolo, 9,82",
+        "gravitytunnel_R": "raggio della Terra, 6371 km",
+        "gravitytunnel_T": "durata della caduta da un capo all’altro",
+        "gravitytunnel_v": "velocità della capsula",
+        "gravitytunnel_t": "punto più profondo della galleria",
+        "gravitytunnel_D": "distanza tra le estremità lungo il suolo",
+        "gravitytunnel_M": "massa di tutta la Terra"
+      },
+      "cases": {
+        "gravitytunnel": {
+          "even": {
+            "title": "Attraverso la Terra di densità uguale",
+            "setting": "Terra ovunque ugualmente densa, l’uscita a 9000 km.",
+            "reads": "Wikipedia, «Gravity train»: il viaggio dura 2530,30 secondi, quasi 42,2 minuti.",
+            "why": "Verifica la mezza oscillazione in una galleria obliqua che non passa per il centro. La fonte non dà i suoi valori di g e R, perciò si ammette un quarto di secondo."
+          },
+          "layered": {
+            "title": "Attraverso la Terra a strati",
+            "setting": "Terra a strati, la galleria per il centro.",
+            "reads": "A. R. Klotz, 2015: 38 minuti e 11 secondi, cioè 2291 secondi.",
+            "why": "Verifica insieme i dieci gusci e la durata della caduta. Klotz calcolò passo per passo da valori di tabella, questa pagina dalle formule della densità."
+          },
+          "paris": {
+            "title": "Da Londra a Parigi",
+            "setting": "L’uscita a 350 km.",
+            "reads": "Wikipedia, «Gravity train»: la galleria diritta scende al massimo a 2,4 km.",
+            "why": "Verifica la geometria della galleria obliqua. La fonte dà due cifre, perciò si ammette mezzo per cento."
+          },
+          "pull": {
+            "title": "Al bordo del nucleo",
+            "setting": "Terra a strati, a 3480 km dal centro.",
+            "reads": "A. R. Klotz, 2015: sotto la superficie l’attrazione cresce fino a circa 1,09 g.",
+            "why": "Verifica l’attrazione dove è massima. La fonte arrotonda al centesimo."
+          },
+          "orbit": {
+            "title": "Veloce come il satellite",
+            "setting": "Terra ovunque ugualmente densa, la galleria per il centro.",
+            "reads": "La velocità al centro è quella di un satellite a filo del suolo, 7,91 km/s.",
+            "why": "Verifica la velocità massima. Klotz dice solo «vicino a 8 km/s», ma aggiunge che è pari a quella dell’orbita circolare.",
+            "step": "Sull’orbita circolare l’attrazione trattiene il satellite: v²/R = g, quindi v = √(g·R) con 9,82 m/s² e 6371 km. Andando verso il centro la capsula guadagna v² = 2·(g·R/2), lo stesso."
+          },
+          "stepped": {
+            "title": "Un quarto d’ora passo per passo",
+            "setting": "Terra a strati, l’uscita a 9000 km, dopo 900 secondi.",
+            "reads": "Calcolata passo per passo dall’attrazione, alla capsula mancano allora ancora 1713 km a metà galleria.",
+            "why": "Verifica dove si trova la capsula lungo la via, non solo il suo arrivo. Sono due modi diversi di calcolare la stessa caduta.",
+            "step": "Dell’attrazione g(r) agisce lungo la galleria solo la parte s/r. Con essa si portano avanti posizione e velocità secondo per secondo, dalla quiete all’estremità della galleria, secondo Runge e Kutta."
+          }
+        }
+      }
+    }
+  }
+}

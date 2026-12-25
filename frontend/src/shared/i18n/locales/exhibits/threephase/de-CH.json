@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "threephase": {
+      "at": {
+        "pylon": "Strom braucht einen Hinweg und einen Rückweg, also zwei Drähte. An den grossen Masten hängen die Drähte aber zu dritt: drei, sechs oder zwölf. Zuoberst läuft oft noch ein dünneres Seil, das vor Blitzen schützt und keinen Strom zu den Häusern bringt. Wo ist der Rückweg?",
+        "you": "Hier versorgt ein Transformator drei Häuser. Seine drei Wicklungen liefern je 230 V, jede um eine Drittelperiode später als die vorige. Beginnen Sie mit sechs Drähten, legen Sie die drei Rückwege zu einem zusammen und lassen Sie ihn dann weg. Danach geben Sie den Häusern verschieden viel zu tun."
+      },
+      "view_wires": "Links die drei Wicklungen des Transformators, rechts drei Häuser, dazwischen die Drähte mit einem Pfeil für jeden Strom",
+      "view_curves": "Oben die drei Ströme und ihre Summe während einer Periode, unten die Leistung der drei Häuser zusammen",
+      "view_chain": "Die drei Ströme als Pfeile, jeder an die Spitze des vorigen gesetzt",
+      "scene": {
+        "transformer": "Transformator",
+        "houses": "Häuser",
+        "shared": "gemeinsamer Rückweg",
+        "no_back": "kein Rückweg"
+      },
+      "chart": {
+        "currents": "Strom in A; dick: alle drei zusammen",
+        "power": "Leistung der drei Häuser zusammen, in kW",
+        "nothing": "Es fliesst kein Strom.",
+        "chain_caption": "Die Ströme Ihrer drei Häuser, Pfeil an Pfeil. Gestrichelt: der Strom, der die Lücke schliesst. Ihn trägt der Rückweg.",
+        "curves_caption": "Eine Periode, 20 ms. Die gestrichelte Linie zeigt den Augenblick, der oben zu sehen ist."
+      },
+      "play": {
+        "title": "Den Rückweg einsparen",
+        "hint": "Wählen Sie die Zahl der Drähte und stellen Sie ein, wie viel jedes Haus bei 230 V zieht. Das Bild läuft 250-mal langsamer als in der Steckdose.",
+        "alike": "Alle wie das erste",
+        "wires": "Drähte",
+        "wires_six": "6 Drähte",
+        "wires_four": "4 Drähte",
+        "wires_three": "3 Drähte",
+        "caption": "Die Pfeile zeigen, wohin und wie stark der Strom gerade fliesst, gemessen am stärksten Draht. Die Zahlen sind Effektivwerte.",
+        "a_kw": "Erstes Haus",
+        "b_kw": "Zweites Haus",
+        "c_kw": "Drittes Haus",
+        "back": "Alle drei Ströme zusammen",
+        "back_six": "So viel trüge ein gemeinsamer Rückweg.",
+        "back_four": "So viel trägt der gemeinsame Rückweg.",
+        "back_three": "Ohne Rückweg bleibt den Strömen keine andere Summe.",
+        "power": "Leistung im Mittel",
+        "swing": "Leistung schwankt um",
+        "swing_note": "nach oben und nach unten",
+        "heat": "Wärme in den Drähten",
+        "heat_note": "gegenüber denselben Häusern an sechs gleichen Drähten",
+        "between": "Zwischen zwei Hinwegen",
+        "between_note": "heisst 400 V",
+        "status": {
+          "off": "Kein Haus zieht Strom.",
+          "six_alike": "Jeder Strom hat seinen eigenen Rückweg. Zusammengelegt trügen die drei Rückwege nichts.",
+          "four_alike": "Der gemeinsame Rückweg trägt nichts. Man kann ihn weglassen.",
+          "three_alike": "Drei Drähte genügen: Jedes Haus bekommt seine 230 V.",
+          "six_unlike": "Jeder Strom hat seinen eigenen Rückweg. Zusammengelegt trügen die drei Rückwege {{amps}} A.",
+          "four_unlike": "Der gemeinsame Rückweg trägt {{amps}} A, nicht mehr als der stärkste Hinweg.",
+          "three_unlike": "Ohne Rückweg geraten die Spannungen auseinander: Die Häuser bekommen {{low}} bis {{high}} V.",
+          "three_one": "Ein Haus allein bleibt ohne Rückweg dunkel.",
+          "three_two": "Ohne Rückweg liegen die zwei Häuser hintereinander: Sie bekommen {{low}} und {{high}} V."
+        }
+      },
+      "model": {
+        "sum_intro": "Jeder der drei Ströme schwingt hin und her wie eine Welle. Der zweite ist eine Drittelperiode später dran als der erste, der dritte noch eine. Zählt man drei gleich grosse Wellen zusammen, die so versetzt sind, kommt immer null heraus.",
+        "sum": "Zu jedem Zeitpunkt heben sich die drei Schwingungen auf.",
+        "sum_numbers": "Bei 4 kW fliessen in jedem Draht 17.4 A, im Scheitel 24.6 A. Fliessen sie im ersten Draht hin, so kommen im selben Augenblick in den beiden anderen je 12.3 A zurück. Die drei Hinwege sind einander also der Rückweg.",
+        "back_intro": "Ziehen die Häuser verschieden viel, bleibt etwas übrig. Der gemeinsame Rückweg trägt dann:",
+        "back": "Der Strom im gemeinsamen Rückweg, aus den drei Strömen berechnet. Sind sie gleich, ist er null.",
+        "back_numbers": "Mit 6, 3 und 1 kW sind es 19 A, wo der erste Draht 26 A führt. Mehr als der stärkste Hinweg trägt der Rückweg hier nie. Die Drähte geben dabei 71 % der Wärme ab, die bei sechs Drähten entstünde.",
+        "power_intro": "Die Leistung eines einzelnen Hauses pulsiert: Zweimal je Periode fällt sie auf null. Bei drei gleichen Häusern füllen die einen die Lücken der anderen, und die Summe bleibt in jedem Augenblick gleich, hier 12 kW.",
+        "power": "Die Leistung dreier gleicher Häuser hängt nicht von der Zeit ab.",
+        "between_intro": "Auch die 400 V kommen aus dem Versatz. Von einem Hinweg zum anderen gemessen ziehen sich die beiden Spannungen nicht einfach voneinander ab, weil sie ihren Scheitel nicht gleichzeitig haben. Es bleiben 398 V, und man nennt sie 400.",
+        "between": "Die Spannung zwischen zwei Hinwegen ist das Wurzel-drei-Fache der Spannung gegen den Rückweg.",
+        "history": "In Nikola Teslas Patent von 1888 führen vom Generator zum Motor noch sechs Drähte. 1891 zeigten die AEG und die Maschinenfabrik Oerlikon in Frankfurt eine Übertragung mit drei Drähten, vom Kraftwerk in Lauffen her.",
+        "others": "Was Drehstrom sonst noch kann und warum die Drähte so hohe Spannung führen:"
+      },
+      "computed": {
+        "arrows": "Hier läuft keine Differentialgleichung. Die Seite rechnet jeden Strom als Pfeil: Die Länge ist sein Effektivwert, die Richtung sein Versatz. Pfeile lassen sich zusammenzählen, und dreht man sie einmal je Periode, erhält man den Strom in jedem Augenblick. Ein Haus ist ein Widerstand, der bei 230 V die eingestellte Leistung zieht.",
+        "shift": "Fehlt der Rückweg, hängen die Häuser an einem gemeinsamen Punkt, den nichts festhält. Diese Spannung nimmt er gegenüber dem Transformator an. Jedes Haus bekommt seine Wicklungsspannung abzüglich dieser, als Pfeile gerechnet.",
+        "heat": "Die Wärme eines Drahtes wächst mit dem Quadrat des Stroms. Verglichen wird mit denselben Häusern an sechs Drähten, alle gleich dick und gleich lang.",
+        "left_out": "Weggelassen: der Spannungsverlust in den Drähten; Motoren und Spulen, deren Strom der Spannung nachläuft; und Netzteile. Deren Ströme sind keine reinen Wellen, und ein Teil davon zählt sich im Rückweg zusammen, statt sich aufzuheben. Dann kann dieser sogar mehr tragen als ein Hinweg. In Wirklichkeit ändert sich auch der Widerstand eines Geräts mit der Spannung, und bei Überspannung geht es kaputt. Schutzleiter und Sicherungen fehlen: Gezeigt wird das Prinzip, keine Installation."
+      },
+      "symbols": {
+        "phi": "Stand der Schwingung, eine Periode ist 2π",
+        "IN": "Strom im gemeinsamen Rückweg, Effektivwert",
+        "I": "Ströme der drei Hinwege, Effektivwerte",
+        "P": "Leistung aller drei Häuser zusammen in einem Augenblick",
+        "U": "Spannung zwischen Hinweg und Rückweg, Effektivwert",
+        "R": "Widerstand eines Hauses, bei allen gleich",
+        "U12": "Spannung zwischen zwei Hinwegen, Effektivwert",
+        "US": "Spannung des gemeinsamen Punkts der Häuser gegenüber dem Transformator, als Pfeil",
+        "Uk": "Spannungen der drei Wicklungen, als Pfeile",
+        "Rk": "Widerstände der drei Häuser"
+      },
+      "sweet": {
+        "trick": "Setzt man die drei Ströme als Pfeile aneinander, jeden um eine Drittelumdrehung weitergedreht, so führen drei gleich lange im Dreieck an den Anfang zurück. Die Summe ist null, der Rückweg überflüssig. Sind sie verschieden lang, klafft eine Lücke, und genau diesen Strom muss der Rückweg tragen.",
+        "pylon": "Warum also hängen die Drähte zu dritt? Weil jeder von ihnen zugleich der Rückweg der beiden anderen ist. Bei gleicher Last spart das den halben Draht und die halbe Wärme. Auf den grossen Leitungen klappt es gut, weil an jedem Draht sehr viele Verbraucher hängen, die man möglichst gleichmässig verteilt. In einigen Ländern fährt die Bahn mit einphasigem Strom; deren Leitungen brauchen den Rückweg.",
+        "house": "Zum Haus führt der vierte Draht trotzdem, denn dort zieht jeder, wann er will. Lassen Sie ihn bei 6, 3 und 1 kW weg, so bekommt das erste Haus noch 144 V, das zweite 261 und das dritte 316. Für Geräte, die auf 230 V gebaut sind, ist das zu viel. Ein unterbrochener Rückweg ist darum ein gefürchteter Fehler."
+      }
+    },
+    "checks": {
+      "cases": {
+        "threephase": {
+          "alike": {
+            "title": "Drei gleiche Häuser, leerer Rückweg",
+            "setting": "Vier Drähte, dreimal 4 kW; die Zahl steht bei «Alle drei Ströme zusammen».",
+            "reads": "Wikipedia, Mathematics of three-phase electric power: Bei gleicher Last an allen drei Phasen fliesst im Neutralleiter kein Strom.",
+            "why": "Prüft, ob sich die drei Ströme von je 17.4 A wirklich aufheben. Übrig bleibt höchstens ein Rundungsrest."
+          },
+          "unlike": {
+            "title": "Drei verschiedene Häuser",
+            "setting": "Vier Drähte, 6, 3 und 1 kW; die Zahl steht bei «Alle drei Ströme zusammen».",
+            "reads": "Wikipedia, Mathematics of three-phase electric power: der Strom im Neutralleiter als Wurzel aus den Quadraten der drei Ströme weniger ihren Produkten.",
+            "why": "Prüft die Summe der Pfeile gegen die Formel ohne Pfeile. Aus 26.1, 13.0 und 4.3 A werden 18.95 A. Genau gleich."
+          },
+          "between": {
+            "title": "Aus 230 werden 400 Volt",
+            "setting": "Sechs Drähte, dreimal 4 kW; die Zahl steht bei «Zwischen zwei Hinwegen».",
+            "reads": "Wikipedia, Three-phase electric power: Die Spannung zwischen zwei Aussenleitern ist √3-mal die Spannung gegen den Neutralleiter.",
+            "why": "Prüft den Versatz um eine Drittelperiode. Bei einem anderen Winkel käme eine andere Zahl heraus als 398.4 V. Genau gleich."
+          },
+          "steady": {
+            "title": "Leistung ohne Puls",
+            "setting": "Drei Drähte, dreimal 4 kW; verglichen wird die höchste Leistung der Periode, Mittel und Schwankung zusammen.",
+            "reads": "Wikipedia, Mathematics of three-phase electric power: Die gesamte Leistung ändert sich nicht mit der Zeit und ist 3U²/R.",
+            "why": "Prüft, ob die Leistung wirklich keine Spitze hat. Ein Haus mit 4 kW hat 13.2 Ω, drei zusammen ziehen 12 kW, auch im höchsten Augenblick. Genau gleich."
+          },
+          "half": {
+            "title": "Halb so viel Wärme",
+            "setting": "Drei Drähte, dreimal 4 kW; die Zahl steht bei «Wärme in den Drähten».",
+            "reads": "Wikipedia, Dreiphasenwechselstrom: Dieselbe Leistung kommt bei gleicher Spannung mit dem halben Leitermaterial an.",
+            "why": "Prüft den Vergleich mit sechs Drähten. 0.5 heisst 50 %. Genau gleich.",
+            "step": "Die Quelle spart das halbe Metall bei gleichem Strom je Querschnitt. Drei gleiche Drähte mit gleichem Strom geben darum halb so viel Wärme ab wie sechs."
+          },
+          "missing": {
+            "title": "Ohne Rückweg: das dritte Haus",
+            "setting": "Drei Drähte, 6, 3 und 1 kW; die Zahl steht beim dritten Haus im Bild.",
+            "reads": "Wikipedia, Millman's theorem: die Spannung am gemeinsamen Punkt als Mittel der Spannungen, nach Leitwert gewichtet.",
+            "why": "Prüft die Spannungen ohne Rückweg. Das am schwächsten belastete Haus bekommt am meisten, 316.2 V. Genau gleich.",
+            "step": "Der Leitwert 1/R eines Hauses wächst mit seiner Leistung, also gewichten 6, 3 und 1. Der gemeinsame Punkt verschiebt sich um 92.0 V in Richtung der ersten Wicklung und um 39.8 V quer dazu. Für das dritte Haus bleibt der Abstand von dort zur Spitze seines Pfeils."
+          }
+        }
+      },
+      "symbols": {
+        "threephase_I": "Ströme der drei Hinwege",
+        "threephase_IN": "Strom im gemeinsamen Rückweg",
+        "threephase_U": "Spannung einer Wicklung",
+        "threephase_U12": "Spannung zwischen zwei Hinwegen",
+        "threephase_P": "Leistung aller drei Häuser zusammen",
+        "threephase_R": "Widerstand eines Hauses",
+        "threephase_w": "Wärme von drei Drähten gegenüber sechs",
+        "threephase_I_each": "Strom in jedem Draht",
+        "threephase_US": "Spannung des gemeinsamen Punkts der Häuser, als Pfeil",
+        "threephase_Uk": "Spannungen der drei Wicklungen, als Pfeile",
+        "threephase_Pk": "eingestellte Leistungen der drei Häuser",
+        "threephase_UH": "Spannung am dritten Haus"
+      }
+    }
+  }
+}

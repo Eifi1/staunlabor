@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "eggspin": {
+      "names": {
+        "raw": "nyers",
+        "boiled": "főtt"
+      },
+      "view_scene": "Egy nyers és egy főtt tojás felülről, egészben és felvágva",
+      "view_speed": "A héjak és a folyadék sebessége az idő múlásával",
+      "view_hold": "Mennyi sebesség tér vissza különböző hosszú megfogás után",
+      "view_thickness": "Mennyi sebesség tér vissza különböző sűrűn folyó tartalomnál",
+      "at": {
+        "turn": "Az asztalon két tojás forog, egy nyers és egy főtt. Egy kéz egy pillanatra megfogja mindkettőt, majd rögtön elengedi.",
+        "look": "A főtt nyugton marad. A nyers újra forogni kezd, pedig senki sem löki meg. Lent felvágva is láthatók, így követhető, mi történik bennük."
+      },
+      "play": {
+        "title": "Megállítani egy pillanatra, majd elengedni",
+        "hint": "Először tippelje meg, melyik tojás forog újra elengedés után. Aztán fogja meg hosszabb időre.",
+        "turns": "{{value}} ford./s",
+        "hold": "Megfogás ideje",
+        "hold_hint": "Ennyi ideig áll a héj. A laborban 0,1–0,5 s volt.",
+        "before": "Előtte forgatva",
+        "before_hint": "Ennyi ideig forgatjuk egyenletesen a héjat, mielőtt a kéz megfogja. A folyadéknak idő kell, míg felzárkózik.",
+        "viscosity": "A tartalom viszkozitása",
+        "viscosity_hint": "A 0,032 Pa·s egy tyúktojáson végzett mérésekhez illik. Minél nagyobb, annál jobban hasonlít a nyers tojás a főttre.",
+        "radius": "A tojás sugara",
+        "radius_hint": "A számítás gömbbel dolgozik. 25 mm egy tyúktojásnak felel meg.",
+        "caption": "Fent az egész tojások, lent egy metszet a közepükön át, mindig ugyanakkorára rajzolva. A vastag pont a héjon ül. A belső vonal a megállítás pillanatában egyenes.",
+        "back_tile": "Visszatérő sebesség",
+        "end_tile": "A nyers tojás a végén",
+        "spun_tile": "A folyadék lendülete megállításkor",
+        "kept_tile": "A folyadék lendülete elengedéskor",
+        "layer_tile": "Lefékezett réteg, a sugár része",
+        "fade_tile": "Hosszabb megfogás után: ennyi idő alatt csökken a lendület mindig 37 %-ára",
+        "full_tile": "Energia, ha minden együtt forog",
+        "rest_tile": "Energia a végén",
+        "status": {
+          "turning": "Mindkét héj egyforma gyorsan forog. A kéz mindjárt megfogja őket.",
+          "held": "A kéz mindkét héjat fogja. A nyers tojásban a folyadékban még a teljes lendület {{left}} %-a van meg.",
+          "free": "Elengedve. A nyers tojás újra forog, és eléri a megállítás előtti sebesség {{back}} %-át. A főtt állva marad.",
+          "hardly": "Elengedve. Már a nyers tojás sem igen forog: ezekkel a beállításokkal {{hold}} s megfogás után a kettő alig különböztethető meg."
+        }
+      },
+      "speed": {
+        "along": "Másodperc a megállítás óta",
+        "shell": "Héj, nyers",
+        "liquid": "Folyadék",
+        "boiled": "főtt",
+        "caption": "Sebesség a megállítás előttihez képest. Szürke sáv: a kéz fogja a tojást. Utána a folyadék magával húzza a héjat, míg egyforma gyorsak nem lesznek. A folyadéknál a lendületének megfelelő átlag látható."
+      },
+      "hold": {
+        "up": "Visszatérő sebesség",
+        "along": "Megfogás ideje, s",
+        "caption": "Görbe: a modell az Ön beállításaival. Körök: egy előtte percekig forgatott tyúktojáson mérve (Bertho és mások, 2022, az ábrájukról leolvasva)."
+      },
+      "thickness": {
+        "along": "A tartalom viszkozitása, Pa·s",
+        "caption": "A modell egy 3 s-ig forgatott és 0,2 s-ig megfogott tojásra. A pont az oldal tojása."
+      },
+      "sweet": {
+        "hand": "A kéz csak a héjat állítja meg. A főtt tojásban minden szilárdan összefügg, így az egész tojás megáll. A nyersben a folyadék tovább forog. Amikor a kéz elengedi, a folyadék a héjhoz súrlódik, és újra magával viszi.",
+        "short": "Ezért kell röviden megfogni. A modellben 0,2 s megfogás után a sebesség 43 %-a tér vissza, 0,5 s után 28 %, 1 s után 15 %, 2 s után már csak 5 %. És előtte elég sokáig kell forgatni a tojást: mindössze 0,1 s forgatás után 7 % jön vissza 43 % helyett, mert a belső folyadék még alig követi a héjat.",
+        "thickness": "A viszkozitás is számít, méghozzá kétszeresen. A sűrűn folyó tartalom gyorsan követi a héjat, de megfogáskor gyorsan le is fékeződik. 0,1 Pa·s mellett még 25 % tér vissza, 1 Pa·s mellett csak 0,1 %. A nyers tojás ekkor úgy viselkedik, mint a főtt. A hígan folyó tartalom sokáig megőrzi a lendületét, de sokáig is tart, míg követi a héjat. A kettő között van egy legjobb viszkozitás, ennél a tojásnál körülbelül 0,02 Pa·s, 46 %-kal."
+      },
+      "model": {
+        "intro": "A modell a tojást vékony héjú, folyadékkal teli gömbnek veszi. A folyadékot hagymaként képzelhetjük el: minden réteg külön forog, és a szomszédaihoz súrlódik.",
+        "layers": "Így változik egy réteg ω forgási sebessége. Ha másképp forog, mint a szomszédai, a súrlódás kiegyenlíti, annál gyorsabban, minél nagyobb a viszkozitás. A héjnál a folyadék olyan gyorsan forog, mint a héj.",
+        "left": "Ha a héj áll, t idő után a lendületnek (pontosabban a perdületnek) ekkora része marad a folyadékban. A nyugalom kívülről kúszik befelé.",
+        "fade": "Hosszabb megfogás után csak az első tag marad. Az oldal tojásánál ekkor a lendület másodpercenként 37 %-ára csökken. Kétszeres sugárnál négyszer annyi ideig tart.",
+        "share": "Elengedés után a modellben kívülről már semmi sem fékez. A folyadék lendülete megoszlik a folyadék és a héj között, míg egyforma gyorsan nem forognak.",
+        "shell": "A héj a tömeg 10,5 %-a. Mivel legkívül van, a lendület 16 %-át veszi fel. Az energiából kevesebb marad, mint a sebességből: ha teljesen együtt forog, a folyadék energiája 0,54 mJ, a végén az egész tojásé 0,12 mJ. A többi nagyrészt súrlódással hővé vált.",
+        "fitted": "A 0,032 Pa·s viszkozitás nem mért, hanem illesztett érték. 2022-ben Yann Bertho és két kollégája a laborban 0,1–0,5 s-ra állított meg egy nyers tojást. Körülbelül 0,16 s után a sebesség nagyjából fele tért vissza, a modellben ez 48 %. A 14 pontjuk átlagosan mintegy 4 százalékponttal tér el a görbétől.",
+        "thin": "A mérőműszerükben a tojásfehérje sokkal sűrűbben folyt, 0,17–0,38 Pa·s volt. 0,23 Pa·s mellett, amely az ő durvább számításukból jön, ebben a modellben 0,16 s után csak 14 % térne vissza. Hogy miért, azt a modell nem mondja meg. Talán segít, hogy a tojásban legkívül hígan folyó fehérje van. Ezt itt nem számoltuk ki.",
+        "soup_link": "Egy guruló konzervben is csak lassanként kezd együtt forogni a folyadék:",
+        "tippe_link": "Egy sokkal gyorsabban megpörgetett főtt tojás akár fel is állhat. Valami hasonlót tesz ez a pörgettyű:"
+      },
+      "computed": {
+        "two": "A magával húzás és a fékezés ugyanaz a folyamat, csak fordítva. Ezért a kettő egyszerűen összeadható. S a matematikai háttérben szereplő összeg.",
+        "sum": "A teljes lendület ekkora része van még a folyadékban elengedéskor. A második tag levonja, amit a megállítás előtt még fel sem vett.",
+        "steps": "A rajzhoz és az időbeli görbéhez az oldal kis lépésekben számol, 60 réteggel és a héjjal. Kívül vékonyabbak a rétegek, mert ott változik a legtöbb. A végén a lépések és a képlet egyeznek.",
+        "left_out": "Kimaradt: a sárgája, a fehérje különböző viszkozitású rétegei és az, hogy a fehérje nyírás közben hígabb lesz, a légkamra, a tojás alakja, a pólusok és az egyenlítő közötti lassú áramlás és az asztal súrlódása. Ezért forog itt a nyers tojás vég nélkül, míg egy valódi megáll."
+      },
+      "symbols": {
+        "omega": "egy réteg forgási sebessége",
+        "t": "idő",
+        "r": "távolság a középponttól",
+        "nu": "viszkozitás osztva a sűrűséggel (kinematikai viszkozitás)",
+        "S": "a lendület még meglévő része",
+        "xn": "a tan x = x megoldásai: 4,49, 7,73, 10,90…",
+        "R": "a tojás sugara",
+        "th": "a héj megfogásának ideje",
+        "tv": "az előzetes forgatás ideje",
+        "we": "a nyers tojás sebessége a végén",
+        "w0": "a megállítás előtti sebesség, 8 rad/s",
+        "A": "a teljes lendület elengedéskor meglévő része",
+        "Il": "a folyadék tehetetlenségi nyomatéka: milyen nehéz megforgatni",
+        "Is": "a héj tehetetlenségi nyomatéka"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "eggspin_wf": "sebesség elengedés után",
+        "eggspin_wi": "a megállítás előtti sebesség, 8 rad/s",
+        "eggspin_t": "a héj megfogásának ideje",
+        "eggspin_tv": "az előzetes forgatás ideje",
+        "eggspin_R": "a tojás sugara",
+        "eggspin_nu": "viszkozitás osztva a sűrűséggel (kinematikai viszkozitás)",
+        "eggspin_xn": "a tan x = x megoldásai: 4,49, 7,73, 10,90…",
+        "eggspin_S": "a lendület még meglévő része",
+        "eggspin_Is": "a héj tehetetlenségi nyomatéka",
+        "eggspin_Il": "a folyadék tehetetlenségi nyomatéka",
+        "eggspin_delta": "a lefékezett réteg vastagsága",
+        "eggspin_eta": "dinamikai viszkozitás",
+        "eggspin_rho": "a folyadék sűrűsége, 1037 kg/m³",
+        "eggspin_K": "a folyadék forgási energiája",
+        "eggspin_T": "ennyi idő alatt csökken a lendület 37 %-ra"
+      },
+      "cases": {
+        "eggspin": {
+          "half": {
+            "title": "0,16 s után: nagyjából a fele",
+            "setting": "30 s forgatás, 0,16 s megfogás.",
+            "reads": "Ha a nyers tojást körülbelül 160 ms-ra megállítjuk, utána nagyjából fele olyan gyorsan forog.",
+            "why": "A modellt a méréssel veti össze. A viszkozitást ugyanezekhez a pontokhoz illesztettük, ezért az eset csak azt mutatja, mennyire sikerült. A modell 48 %-ot ad."
+          },
+          "layer": {
+            "title": "Lefékezett réteg: a sugár 19 %-a",
+            "setting": "0,1 s megfogás, 0,23 Pa·s viszkozitás.",
+            "reads": "Nagyjából eddig jutott be a nyugalom a folyadékba t idő után.",
+            "why": "A lefékezett réteg vastagságát ellenőrzi a forrás viszkozitásával. Kézzel: √(0,23/1037 · 0,1)/0,025 = 0,188, amit a forrás 19 %-ra kerekít."
+          },
+          "energy": {
+            "title": "Forgási energia: 0,54 mJ",
+            "setting": "Az oldal tojása: 3 s forgatás, 0,2 s megfogás.",
+            "reads": "Ekkora az energiája egy folyadékkal teli gömbnek, amely egyben forog.",
+            "why": "A teljesen együtt forgó folyadék energiáját ellenőrzi. Kézzel: 4π/15 · 1037 · 0,025⁵ · 8² = 0,000543 J."
+          },
+          "spun": {
+            "title": "1 s forgatás: a lendület 81 %-a",
+            "setting": "1 s forgatás, 0,2 s megfogás.",
+            "reads": "A teljes lendület ekkora részét vette fel a folyadék egy másodperc forgatás után.",
+            "why": "Azt ellenőrzi, milyen gyorsan követi a folyadék a héjat. Az összeg öt tagja elég: 1 − 0,192 = 0,808.",
+            "step": "A források a Bessel-függvény gyökeit és a viszkozitást mint a lendület terjedését adják meg. A rétegek egyenletének olyan megoldásai vannak, amelyek a héjnál j₁-gyel együtt eltűnnek. Mindegyik része egy gömb lendületében 10/x²."
+          },
+          "back": {
+            "title": "1 s megfogás: 1,22 rad/s",
+            "setting": "3 s forgatás, 1 s megfogás.",
+            "reads": "Ilyen gyorsan forog a végén a nyers tojás: a folyadékban megmaradt lendület, megosztva a héjjal.",
+            "why": "Az egész folyamatot ellenőrzi: forgatás, megfogás, elengedés. Kézzel: 8 · (0,1918 − 0,0092)/(1 + 0,196) = 1,22 rad/s.",
+            "step": "Az egyenlet lineáris, ezért a forgatás és a megfogás két összeg, amelyet egymásból kivonunk. Külső erő nélkül a lendület megmarad. A tömör és az üreges gömb tehetetlenségi nyomatéka és a héj aránya a forrásokból való."
+          },
+          "fade": {
+            "title": "A lendület elhal: 1,00 s",
+            "setting": "Az oldal tojása: 3 s forgatás, 0,2 s megfogás.",
+            "reads": "Ennyi idő alatt csökken a megfogott folyadék lendülete 37 %-ra, ha már csak a leglassabb tag maradt.",
+            "why": "Azt az ütemet ellenőrzi, amellyel a nyugalom befelé halad. Kézzel: 0,025² · 1037/(20,19 · 0,032) = 1,00 s.",
+            "step": "Az első gyökből, 4,493409: az összeg leglassabb tagja e^(−x₁²νt/R²) szerint csökken, tehát R²/(x₁²ν) idő alatt 1/e = 37 %-ra."
+          }
+        }
+      }
+    }
+  }
+}

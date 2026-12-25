@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "routefinder": {
+      "at": {
+        "town": "Ve usted una ciudad desde arriba: 357 cruces, tres anchas vías de paso y un río con tres puentes. De A a B hay innumerables caminos. ¿Cuál es el más rápido?",
+        "try": "Deje que el ordenador busque, una vez por igual hacia todos los lados y otra con meta. Arrastre A y B a otros sitios, o toque una calle para cortarla."
+      },
+      "view_plan": "Plano de la ciudad con los cruces mirados y el camino encontrado",
+      "view_chart": "Parte de los cruces mirados sin meta y con meta, para cuatro velocidades de las vías de paso",
+      "scene": {
+        "start": "Salida A. Muévala con las flechas del teclado.",
+        "goal": "Meta B. Muévala con las flechas del teclado."
+      },
+      "chart": {
+        "even": "por igual",
+        "aimed": "con meta",
+        "axis": "vías de paso, km/h",
+        "caption": "Esta parte de todos los cruces mira la búsqueda, en promedio de 60 viajes por esta ciudad con río."
+      },
+      "play": {
+        "title": "Buscar el camino más rápido",
+        "hint": "Arrastre A o B, toque una calle o deje correr la búsqueda paso a paso.",
+        "method": "Búsqueda",
+        "methods": {
+          "even": "Por igual",
+          "aimed": "Con meta",
+          "hasty": "Precipitada"
+        },
+        "rule": {
+          "even": "Le toca siempre al cruce al que se llega antes desde la salida.",
+          "aimed": "Al tiempo desde la salida se suma una estimación del resto: como si hasta la meta todo fuera vía de paso. Nunca es demasiado larga.",
+          "hasty": "La estimación cuenta el resto a 30 km/h, la velocidad de las calles secundarias. Puede ser demasiado larga, salvo si se circula a 30 km/h en todas partes."
+        },
+        "caption": "Azul: cruces mirados, los primeros más oscuros. Línea gruesa: el camino encontrado. Aspa: cortada. Una manzana mide 500 m.",
+        "fast": "Velocidad de las vías de paso, km/h",
+        "river": "Río",
+        "river_hint": "Solo lo cruzan tres puentes.",
+        "block": "Cortar una calle del camino",
+        "clear": "Abrir todas las calles",
+        "table": {
+          "search": "Búsqueda",
+          "looked": "Cruces",
+          "min": "min",
+          "km": "km",
+          "note": "El mismo viaje con las tres búsquedas. La ciudad tiene {{all}} cruces."
+        },
+        "status": {
+          "running": "La búsqueda está en marcha.",
+          "waiting": "La búsqueda está detenida.",
+          "none": "Ningún camino lleva a la meta. Cruces mirados: {{looked}}.",
+          "found": "Encontrado: {{min}} min, {{km}} km. Cruces mirados: {{looked}}.",
+          "slower": "El camino más rápido solo tarda {{min}} min.",
+          "lucky": "Esta vez es un camino de los más rápidos.",
+          "longer": "El camino más corto mide solo {{km}} km, pero no es más rápido."
+        }
+      },
+      "model": {
+        "intro": "Para el ordenador la ciudad es una red de cruces y calles. Cada calle cuesta tiempo: su longitud dividida por la velocidad. Se busca el camino con la suma más pequeña. Edsger Dijkstra describió la búsqueda en 1959.",
+        "settle": "Cada cruce recuerda el tiempo más corto desde la salida hallado hasta ahora. El ordenador toma siempre el de menor tiempo y mira desde allí todos sus vecinos.",
+        "why": "El tiempo del cruce elegido queda así fijado. Cualquier otro camino hasta él tendría que pasar por un cruce al que no se llega antes. Cuando le toca a la meta, el camino más rápido está encontrado. Por las vías de paso la tinta se adelanta.",
+        "aim": "Con meta no cuenta solo el tiempo desde la salida. Se suma el tiempo de las manzanas que faltan como mínimo hasta la meta, a una velocidad estimada. Si es la más alta de la ciudad, la estimación nunca es demasiado larga, y el camino encontrado es con seguridad de los más rápidos.",
+        "area": "Si todas las calles son igual de rápidas y el borde de la ciudad queda lejos, la búsqueda por igual llena una superficie y la búsqueda con meta traza una línea. Para 5 manzanas en línea recta son 42 cruces frente a 6.",
+        "hasty": "Quien estima el resto demasiado lento suele buscar aún menos, pero el camino puede tardar más. En el peor caso tarda tantas veces más como la estimación es demasiado lenta.",
+        "hasty_numbers": "En el viaje del principio la búsqueda precipitada mira solo 17 cruces. Su camino atraviesa la ciudad y tarda 16 minutos en vez de 11,5. En el peor caso tardaría aquí 2,7 veces más.",
+        "others": "Relacionado:"
+      },
+      "computed": {
+        "system": "Aquí no corre ninguna ecuación diferencial. El ordenador va de cruce en cruce y lleva una lista de los abiertos. El mismo cálculo sirve para las tres búsquedas; solo cambia la estimación.",
+        "exact": "Cada calle tarda aquí un número entero de medios segundos, por eso los caminos igual de rápidos lo son de verdad. En caso de empate va primero la meta y luego el cruce más cercano a ella. El número de cruces mirados depende también de esta regla.",
+        "average": "Las barras del truco son promedios de 60 viajes fijos en esta única ciudad. Otra ciudad daría otros números.",
+        "sources": "La base son el artículo de Dijkstra de 1959, Wikipedia para la búsqueda con meta (A*, léase «A estrella») y el panorama de Hannah Bast y otros, «Route Planning in Transportation Networks» (2015).",
+        "left_out": "Se dejan fuera las calles de sentido único, los semáforos, los giros, los atascos y las calles que no forman un tablero. Lo que calcula por dentro un navegador concreto, esta página no lo sabe."
+      },
+      "survey": {
+        "caption": "Medido en la red de carreteras de Europa occidental con 18 millones de cruces, promedios de viajes al azar (Bast y otros, 2015).",
+        "search": "Búsqueda",
+        "looked": "Cruces",
+        "ms": "Milisegundos",
+        "even": "por igual",
+        "shortcuts": "con atajos"
+      },
+      "sweet": {
+        "trick": "La meta ayuda solo lo que vale la estimación. Si todas las calles son igual de rápidas, a menudo acierta del todo: la búsqueda con meta mira en promedio el 4 % de los cruces en vez del 46 %. Con vías rápidas tiene que hacer como si las hubiera en todas partes. A 120 km/h son el 23 % en vez del 47 %.",
+        "price": "En redes de carreteras reales esta estimación sencilla del tiempo de viaje aporta poco o nada, según el panorama. Por eso los planificadores rápidos preparan la red: calculan una vez durante mucho tiempo y recuerdan atajos por encima de los cruces poco importantes.",
+        "answer": "¿Cómo encuentra entonces un navegador el camino más rápido? No prueba todos los caminos. Recorre los cruces por turno, primero aquellos a los que se llega antes, hasta que le toca a la meta. Para que sea rápido también en un continente ayuda el trabajo previo: 280 cruces en 0,11 milisegundos en vez de 2,2 segundos."
+      },
+      "symbols": {
+        "tj": "tiempo más corto de la salida al cruce j, en s",
+        "ti": "tiempo más corto de la salida al cruce vecino i, en s",
+        "l": "longitud de una manzana, 500 m",
+        "vij": "velocidad en la calle de i a j, en m/s",
+        "f": "tiempo estimado del viaje entero por este cruce, en s",
+        "t": "tiempo de la salida a este cruce, en s",
+        "n": "manzanas que faltan como mínimo hasta la meta",
+        "g": "velocidad estimada para el resto, en m/s",
+        "N0": "cruces mirados sin meta",
+        "N1": "cruces mirados con meta",
+        "D": "manzanas de la salida a la meta, en línea recta",
+        "Th": "tiempo del camino hallado con precipitación, en s",
+        "T": "tiempo del camino más rápido, en s",
+        "v1": "velocidad de las vías de paso, en m/s",
+        "v0": "velocidad de las calles secundarias, en m/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "routefinder": {
+          "ink": {
+            "title": "42 cruces para 5 manzanas",
+            "setting": "Todas las calles a 30 km/h, sin río, 5 manzanas en línea recta, búsqueda por igual.",
+            "reads": "Bast y otros: la búsqueda mira todos los cruces más cercanos que la meta. Wikipedia: en un tablero de calles la distancia es la longitud del camino más corto por ellas.",
+            "why": "Comprueba que la búsqueda va justo hasta donde debe. Exactamente igual.",
+            "step": "A las distancias 1, 2, 3 y 4 hay 4, 8, 12 y 16 cruces; se suman la salida y la meta."
+          },
+          "line": {
+            "title": "Con meta, solo 6 cruces",
+            "setting": "El mismo viaje, búsqueda con meta.",
+            "reads": "Bast y otros: si la estimación es exacta, solo se miran cruces de los caminos más cortos.",
+            "why": "Comprueba la búsqueda con meta en el mejor caso. Exactamente igual.",
+            "step": "En línea recta hay un solo camino más corto, y 5 manzanas tienen 6 cruces."
+          },
+          "closed": {
+            "title": "Un corte cuesta dos manzanas",
+            "setting": "El mismo viaje, la calle del medio cortada, búsqueda por igual.",
+            "reads": "Wikipedia: en un tablero de calles la distancia es la longitud del camino más corto por ellas.",
+            "why": "Comprueba el rodeo de un corte: 7 manzanas de 500 m a 30 km/h tardan 420 s. Exactamente igual.",
+            "step": "Para rodear el corte hay que ir una manzana hacia un lado y volver otra."
+          },
+          "rounds": {
+            "title": "690 s, hallados de otra manera",
+            "setting": "El viaje del principio: vías de paso a 80 km/h, con río.",
+            "reads": "Bast y otros describen el método de Bellman y Ford: no ordena nada y mejora todos los tiempos ronda a ronda.",
+            "why": "Comprueba el orden de Dijkstra con un método sin orden. Exactamente igual."
+          },
+          "reduced": {
+            "title": "La meta, incluida en las calles",
+            "setting": "El mismo viaje, vías de paso a 120 km/h, búsqueda con meta.",
+            "reads": "Wikipedia: la búsqueda con meta equivale a la de Dijkstra con los tiempos de las calles cambiados.",
+            "why": "Comprueba la búsqueda con meta: los tiempos cambiados se mejoran ronda a ronda sin orden y dan 540 s, como la página. Exactamente igual."
+          },
+          "europe": {
+            "title": "Más o menos la mitad de los cruces",
+            "setting": "Búsqueda por igual, vías de paso a 80 km/h, con río; promedio de 60 viajes.",
+            "reads": "Bast y otros, 2015: en la red de Europa occidental, con 18,0 millones de cruces, la búsqueda de Dijkstra mira en promedio 9 326 696, es decir, el 51,8 %.",
+            "why": "Comprueba si la ciudad pequeña sirve: da el 48,0 %, un 7 % menos. Se admite un 10 %, porque 60 viajes varían y una ciudad no es un continente."
+          }
+        }
+      },
+      "symbols": {
+        "routefinder_N0": "cruces mirados sin meta",
+        "routefinder_N1": "cruces mirados con meta",
+        "routefinder_D": "manzanas de la salida a la meta, en línea recta",
+        "routefinder_T": "tiempo del camino más rápido, en s",
+        "routefinder_l": "longitud de una manzana, 500 m",
+        "routefinder_v0": "velocidad de las calles secundarias, en m/s",
+        "routefinder_tj": "tiempo más corto de la salida al cruce j, en s",
+        "routefinder_ti": "tiempo más corto de la salida al cruce vecino i, en s",
+        "routefinder_vij": "velocidad en la calle de i a j, en m/s",
+        "routefinder_dr": "tiempo cambiado de la calle de i a j, en s",
+        "routefinder_d": "tiempo de la calle de i a j, en s",
+        "routefinder_s": "tiempo estimado del resto desde i y desde j, en s",
+        "routefinder_p": "parte de los cruces mirados, en %",
+        "routefinder_N": "todos los cruces de la red"
+      }
+    }
+  }
+}

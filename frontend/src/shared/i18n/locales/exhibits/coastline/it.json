@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "coastline": {
+      "view_walk": "A sinistra la costa e i passi del compasso tutt’intorno, a destra la lunghezza misurata per ogni passo, entrambi gli assi logaritmici",
+      "view_trick": "Un lato del fiocco di neve tre volte, misurato con un passo, con 4 e con 16 passi",
+      "scene": {
+        "length": "Lunghezza misurata in km",
+        "stride": "Passo in km"
+      },
+      "trick": {
+        "sum": "{{n}} × {{km}} = {{total}} km",
+        "caption": "Tre volte lo stesso lato. Ogni passo è lungo un terzo di quello alla sua sinistra, ma ne servono quattro volte tanti."
+      },
+      "at": {
+        "map": "Una carta della Gran Bretagna e un compasso a due punte. Lo si regola su un’apertura fissa, lo si appoggia alla costa e gli si fa fare il giro, punta dopo punta. Si contano i passi, per l’apertura: ecco quanto è lunga la costa.",
+        "try": "Poi si stringe il compasso e si rifà il giro. Il risultato è lo stesso?"
+      },
+      "play": {
+        "title": "Con il compasso intorno all’isola",
+        "hint": "Stringa sempre di più il compasso e guardi la lunghezza. Poi faccia lo stesso con il cerchio.",
+        "caption": "A colori i passi del compasso. A destra ogni punto rappresenta un giro completo, l’anello il Suo. La linea tratteggiata è la retta che passa al meglio per tutti i punti.",
+        "walk": "Avviare il giro",
+        "halve": "Mezzo passo",
+        "shape": "Che cosa si misura",
+        "shapes": {
+          "britain": "Gran Bretagna",
+          "west": "Solo la costa ovest",
+          "snowflake": "Fiocco di neve",
+          "circle": "Cerchio"
+        },
+        "ruler": "Passo del compasso",
+        "ruler_hint": "La distanza tra le due punte del compasso.",
+        "start": "Punto di partenza",
+        "start_hint": "Dove comincia il giro, in percentuale dei punti lungo la costa. A 0 % è Land’s End, all’estremo sud-ovest. La costa ovest comincia sempre lì.",
+        "length_tile": "Lunghezza misurata",
+        "steps_tile": "Passi interi",
+        "rest_tile": "Resto alla fine",
+        "dimension_tile": "Dimensione D",
+        "halving_tile": "Lunghezza in più con mezzo passo",
+        "status": {
+          "coasts": {
+            "britain": "Gran Bretagna",
+            "west": "Costa ovest",
+            "snowflake": "Fiocco di neve",
+            "circle": "Cerchio"
+          },
+          "walking": "{{coast}}: il compasso è in cammino.",
+          "done": "{{coast}}: {{steps}} passi da {{ruler}} km e {{rest}} km di resto fanno {{length}} km.",
+          "whole": "{{coast}}: {{steps}} passi da {{ruler}} km fanno {{length}} km."
+        }
+      },
+      "model": {
+        "walk": "Una punta del compasso sta sulla costa. L’altra si posa sul primo luogo più avanti che dista esattamente un passo. Quello che c’è in mezzo, ogni baia e ogni promontorio, viene saltato.",
+        "sum": "Il numero dei passi per il passo, più il resto, che alla fine non basta per un passo intero.",
+        "numbers": "Da Land’s End, con 100 km servono 30 passi e restano 95 km, in tutto 3095 km. Con 50 km sono 3459 km, con 10 km già 5310 km.",
+        "richardson": "Lewis Fry Richardson misurò così diverse coste e frontiere e trovò ogni volta la stessa semplice formula. Fu pubblicata solo nel 1961, otto anni dopo la sua morte.",
+        "law": "La lunghezza dipende dal passo. Più D è grande, più la lunghezza cresce quando il passo si accorcia. Con D = 1 resta uguale.",
+        "meaning": "Per la nostra carta D = 1,26: ogni volta che il passo si dimezza, la costa cresce di circa il 20 %. Nel 1967 Benoît Mandelbrot interpretò D come una dimensione. Una linea liscia ha 1, una superficie 2, una costa frastagliata sta nel mezzo.",
+        "snowflake": "Per il fiocco di neve di Helge von Koch, D si può calcolare. Si parte da un triangolo e si mette una nuova punta sul terzo centrale di ogni lato, sempre di nuovo.",
+        "koch": "Se il giro comincia da una punta del triangolo (punto di partenza 0 %), la lunghezza cresce di un terzo ogni volta che il passo si riduce a un terzo. Con il triangolo di 540 km sono 2160, 2880 e 3840 km per 180, 60 e 20 km.",
+        "dimension": "Passi tre volte più corti, quattro volte tanti: da qui segue D, qualunque sia la grandezza del fiocco.",
+        "circle": "Nel cerchio di 500 km di diametro la crescita si ferma: 1500 km con un passo di 250 km, 1571 km con 10 km, ed è anche la sua vera circonferenza."
+      },
+      "computed": {
+        "solved": "La carta viene da Natural Earth ed è fatta di 1076 punti uniti da tratti diritti. Per ogni passo la pagina cerca il primo luogo in cui un cerchio attorno alla punta ferma taglia la costa. Lo fa per undici passi da 10 a 320 km e traccia una retta attraverso i logaritmi.",
+        "fit": "La pendenza della retta dei minimi quadrati è 1 − D.",
+        "scatter": "Un singolo giro varia. A seconda del punto di partenza, il compasso trova tra 2746 e 3095 km con 100 km, ma solo tra 5298 e 5337 con 10 km. D sta tra 1,26 e 1,33. A volte un passo più corto dà perfino meno: nel fiocco 2415 km con un passo di 40 km, 2880 con 60. Dipende da dove cadono le punte.",
+        "left_out": "La carta è precisa a circa 1 km. Perciò la pagina non misura più finemente di 10 km. Conta solo l’isola principale, senza le molte isole piccole. Il fiocco della pagina ha solo cinque giri di punte. Mancano anche le maree, che spostano di continuo la costa."
+      },
+      "sweet": {
+        "answer": "Non esiste un’unica lunghezza giusta. Bisogna sempre dire con quale finezza si è misurato. Con un passo di 100 km il nostro compasso trova 3095 km, con 10 km 5310 km. L’ente cartografico britannico, l’Ordnance Survey, indica 17 819 km per l’isola principale. Se la nostra retta proseguisse così, corrisponderebbe a passi da 100 a 350 metri.",
+        "why": "Un passo più corto segue baie che quello lungo aveva saltato. In ogni baia ci sono baie più piccole. Con il cerchio è diverso: visto da vicino è quasi diritto, e non c’è più niente da trovare.",
+        "real": "Non è solo teoria. Per la frontiera tra Spagna e Portogallo Richardson trovò indicati in varie pubblicazioni una volta 987 e un’altra 1214 km. Ma solo il fiocco immaginario cresce senza fine. Su una costa vera a un certo punto non è più chiaro che cosa sia ancora costa: la roccia, il ciottolo, l’onda?",
+        "map_link": "Anche la carta stessa deforma ciò che vi si misura:",
+        "ink_link": "Un’altra forma con una dimensione tra linea e superficie:"
+      },
+      "symbols": {
+        "L": "lunghezza misurata",
+        "G": "passo del compasso",
+        "n": "numero di passi interi",
+        "r": "resto alla fine, più corto di un passo",
+        "F": "valore fisso per ogni costa: la lunghezza che la formula dà con un passo di 1 km",
+        "D": "dimensione della costa",
+        "s": "lato del triangolo da cui parte il fiocco, qui 540 km",
+        "k": "quante volte il passo è stato ridotto a un terzo",
+        "Lk": "lunghezza con questo passo",
+        "Gk": "passo, ridotto k volte a un terzo",
+        "x": "logaritmo del passo numero i",
+        "y": "logaritmo della lunghezza trovata con esso",
+        "mean": "le loro medie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "coastline": {
+          "hexagon": {
+            "title": "Sei passi intorno al cerchio",
+            "setting": "Il cerchio di 500 km di diametro, passo di 250 km.",
+            "reads": "Se il passo è lungo quanto il raggio, fa il giro in sei passi esatti.",
+            "why": "Verifica il cammino del compasso su una linea liscia: un esagono regolare, 1500 km."
+          },
+          "koch": {
+            "title": "Il fiocco con 60 km",
+            "setting": "Il fiocco su un triangolo di 540 km, passo di 60 km.",
+            "reads": "Ogni volta che il passo si riduce a un terzo, la lunghezza passa a quattro terzi, qui due volte.",
+            "why": "Verifica il cammino su una linea frastagliata di lunghezza nota: 48 passi, 2880 km."
+          },
+          "dimension": {
+            "title": "La dimensione del fiocco",
+            "setting": "Il fiocco, tutti gli undici passi.",
+            "reads": "Passi tre volte più corti, quattro volte tanti: questo dà la dimensione.",
+            "why": "Verifica la retta attraverso undici misure: dà 1,265, il valore esatto è 1,262."
+          },
+          "fifty": {
+            "title": "La Gran Bretagna con 50 km",
+            "setting": "La Gran Bretagna da Land’s End, passo di 50 km.",
+            "reads": "Il numero dei passi per il passo.",
+            "why": "Confronta con una misura pubblicata su un’altra carta: lì 70 passi, 3500 km, qui 69 passi e un resto, 3459 km."
+          },
+          "hundred": {
+            "title": "La Gran Bretagna con 100 km",
+            "setting": "La Gran Bretagna da Land’s End, passo di 100 km.",
+            "reads": "Il numero dei passi per il passo.",
+            "why": "Confronta con la stessa fonte: lì 2800 km, qui 3095. Tanto conta il punto di partenza quando i passi sono lunghi. Dalla maggior parte degli altri luoghi anche il nostro compasso trova da 2750 a 2870 km."
+          },
+          "west": {
+            "title": "La dimensione della costa ovest",
+            "setting": "La costa ovest da Land’s End alla punta nord-est, tutti gli undici passi.",
+            "reads": "Quanto cresce la lunghezza con un passo più corto dà la dimensione.",
+            "why": "Confronta con la misura di Richardson: lui trovò 1,25, la nostra carta dà 1,30. La fonte non dice quale carta e quali passi usò."
+          }
+        }
+      },
+      "symbols": {
+        "coastline_L": "lunghezza della costa",
+        "coastline_G": "passo del compasso",
+        "coastline_n": "numero di passi",
+        "coastline_D": "dimensione della costa",
+        "coastline_F": "valore fisso per ogni costa",
+        "coastline_s": "lato del triangolo iniziale, 540 km",
+        "coastline_k": "quante volte il passo è stato ridotto a un terzo, qui 2",
+        "coastline_R": "raggio del cerchio, 250 km"
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "stethoscope": {
+      "at": {
+        "setup": "Links ist eine Brust, in der ein Herz schlägt. Ein Stück Haut zittert im Takt der Herztöne, sehr schwach. Oben liegt darauf die Glocke eines Stethoskops, ein flacher Becher, und ein Schlauch führt zum Ohr. Unten ist dieselbe Haut nackt, und ein Ohr hört gleich weit weg ohne Schlauch zu.",
+        "you": "Stellen Sie die Tonhöhe ein, die Länge des Schlauchs und wie fest die Glocke aufliegt. Die Seite rechnet ein Modell aus Haut und Luft. Sie misst nichts an Ihnen und sagt nichts über Ihre Gesundheit."
+      },
+      "view": "Dieselbe Haut zweimal: oben mit Glocke und Schlauch bis zum Ohr, unten frei, mit Schalen aus Luft, die sich ausbreiten und blasser werden",
+      "view_pitch": "Kurve: was am Ohr ankommt, über der Tonhöhe, mit mehreren Spitzen; gestrichelt dasselbe mit locker aufgelegter Glocke",
+      "view_trick": "Zwei Kurven über der Entfernung zum Ohr: Im Schlauch bleibt der Pegel um null, in der offenen Luft liegt er weit darunter und fällt",
+      "scene": {
+        "chest": "Brust",
+        "tube": "durch den Schlauch",
+        "open": "durch die Luft",
+        "ear": "am Ohr {{level}} dB",
+        "way": "{{cm}} cm"
+      },
+      "chart": {
+        "level": "Pegel am Ohr, dB",
+        "pitch": "Tonhöhe, Hz",
+        "way": "Entfernung zum Ohr, cm"
+      },
+      "play": {
+        "title": "Mit Schlauch und ohne",
+        "hint": "Was meinen Sie: Wie viel geht in einem doppelt so langen Schlauch verloren?",
+        "caption": "Die Punkte sind Luft im Schlauch: Sie rückt zusammen, wenn die Haut sich hebt. In der offenen Luft breitet sich der Stoss aus. Alles in Zeitlupe, die Bewegung gewaltig übertrieben, Schlauch und Glocke dicker als im Massstab der Länge. 0 dB ist der Druck unter der Haut.",
+        "caption_pitch": "Was durch den Schlauch ans Ohr kommt. Der Punkt ist Ihre Einstellung, gestrichelt die locker aufgelegte Glocke. Die Spitzen sind eigene Töne des Schlauchs; an einem echten sind sie flacher.",
+        "loose": "Locker aufgelegt",
+        "pressed": "Fest gedrückt",
+        "pitch": "Tonhöhe",
+        "pitch_hint": "Schwingungen in der Sekunde. Normale Herztöne liegen etwa zwischen 20 und 200 Hz.",
+        "tension": "Spannung der Haut",
+        "tension_hint": "Wie straff die Haut unter der Glocke gezogen ist. Je fester man drückt, desto straffer.",
+        "length": "Länge des Schlauchs",
+        "length_hint": "So weit weg ist auch das Ohr ohne Schlauch.",
+        "bell": "Weite der Glocke",
+        "bell_hint": "So breit ist auch das nackte Stück Haut.",
+        "tube_tile": "Durch den Schlauch",
+        "tube_note": "gegen den Druck unter der Haut",
+        "open_tile": "Durch die offene Luft",
+        "open_note": "gleich weit weg",
+        "wave_tile": "Länge der Schallwelle",
+        "air_tile": "Eingeschlossene Luft",
+        "lows_tile": "Tiefe Töne gegen locker",
+        "lows_note": "Mittel von 20 bis 100 Hz",
+        "highs_tile": "Hohe Töne gegen locker",
+        "highs_note": "Mittel von 500 bis 1000 Hz",
+        "status": {
+          "alike": "Im Modell kommen durch den Schlauch {{tube}} dB an, durch die offene Luft {{open}} dB. Der Schlauch bringt {{lead}} dB mehr. Der Druck ist an seinen beiden Enden fast gleich.",
+          "waves": "Im Modell kommen durch den Schlauch {{tube}} dB an, durch die offene Luft {{open}} dB. Der Schlauch bringt {{lead}} dB mehr. Er ist {{share}} % einer Welle lang, darum ist der Druck darin nicht überall gleich."
+        }
+      },
+      "sweet": {
+        "room": "Vor der nackten Haut kann die Luft ausweichen. Was die Haut anschiebt, verteilt sich nach allen Seiten, und mit jeder Verdoppelung der Entfernung halbiert sich der Druck. Im Schlauch kann die Luft nirgends hin: An einem Ende drückt die Haut, das andere verschliesst das Ohr. Also wird sie zusammengepresst.",
+        "long_wave": "Bei 50 Hz, einem tiefen Ton, wie ihn das Herz macht, ist eine Schallwelle 6.9 m lang. Ein Schlauch von 60 cm ist dagegen kurz, darum steigt und fällt der Druck in ihm fast überall zugleich. Im Modell kommen am Ohr 85 dB mehr an als durch die offene Luft, rund der 17 000-fache Druck.",
+        "caption": "Im Modell bei 50 Hz und locker aufgelegter Glocke von 30 mm. Der Schlauch verliert mit der Länge nichts. Er gewinnt sogar etwas, weil er sich einer Viertelwelle nähert.",
+        "pressing": "Drückt man die Glocke fest auf, spannt sich die Haut und gibt tiefen Tönen weniger nach. Im Modell fehlen dann zwischen 20 und 100 Hz im Mittel 7.4 dB, zwischen 500 und 1000 Hz nur 1.6. Wie viel genau, hängt an den Spannungen, die wir gewählt haben. Die Scheibe auf der anderen Seite des Bruststücks nimmt das Modell als straffere Haut: Sie holt keine hohen Töne dazu, sie nimmt tiefe weg.",
+        "measured": "Oft heisst es: Glocke für tiefe, Scheibe für hohe Töne. L. J. Nowak und K. M. Nowak verglichen 2018 beide Seiten eines Stethoskops mit echten Herztönen. In den tiefsten Tönen lagen sie höchstens 8 dB auseinander, über 200 Hz fast gleich."
+      },
+      "model": {
+        "intro": "Alle Pegel sind mit dem Druck unter der Haut verglichen. 0 dB heisst: Am Ohr ist er gleich gross. 20 dB weniger ist ein Zehntel des Drucks.",
+        "closed": "Der Druck im Schlauch: Die Haut nimmt der eingeschlossenen Luft das Volumen ΔV weg. Je kleiner der Raum V, desto mehr steigt der Druck. Glocke und Schlauch fassen am Anfang zusammen 16 ml. So einfach gilt es nur, solange der Schlauch viel kürzer ist als die Welle.",
+        "open": "Der Druck in der offenen Luft in der Entfernung r. Er wächst mit der Luft U, die die Haut in der Sekunde hin- und herschiebt, und mit der Tonhöhe. Das gilt, wenn das Stück Haut klein ist gegen die Welle und gegen die Entfernung und die Brust wie eine Wand dahintersteht.",
+        "skin": "Die Haut unter der Glocke ist im Modell eine runde, gespannte Membran. Oben steht, um welches Volumen sie sich je Pascal wölbt: Straff gespannt gibt sie wenig nach. Unten steht, wie schnell sie allein schwingt: 57 Hz, locker, und 255 Hz, fest gedrückt.",
+        "own_tones": "Ein Schlauch hat auch eigene Töne. Bei 60 cm liegt der erste im Modell bei 125 Hz, und am Ohr sind es dann 17 dB mehr als unter der Haut. Eine Viertelwelle passt bei 143 Hz in den Schlauch; der Ton liegt etwas tiefer, weil die Luft in der Glocke mitmacht. Weiche Schlauchwände und Lecks fehlen im Modell; sie machen solche Spitzen flacher.",
+        "laennec": "1816 rollte der Arzt René Laennec ein Heft Papier zu einem Zylinder, weil es sich nicht schickte, das Ohr auf die Brust einer jungen Patientin zu legen. Er hörte das Herz so deutlicher als je mit dem blossen Ohr, schrieb er. Sein erstes Instrument war ein hohler Holzzylinder, 25 cm lang und 2.5 cm dick.",
+        "to_megaphone": "Das Gegenstück, Schall, der aus einem Rohr hinaus soll:",
+        "to_heart": "Was das Herz dabei tut:",
+        "to_bloodflow": "Auch das Blut selbst lässt sich hören, aber mit Ultraschall:"
+      },
+      "computed": {
+        "no_time": "Hier läuft keine Zeit. Für jede Tonhöhe rechnet die Seite aus, wie stark Haut und Luft miteinander schwingen. Sie nimmt dazu komplexe Zahlen: Eine einzige trägt die Stärke und die Verspätung einer Schwingung.",
+        "skin": "So viel Druck braucht die Haut für jeden Strom Luft, den sie anschiebt: eine gedämpfte Feder mit Masse, wie im Kurs. Unter ihrer eigenen Tonhöhe zählt die Spannung, weit darüber nur noch die Masse. Darum kostet Drücken vor allem tiefe Töne.",
+        "tube": "Der Druck unter der Haut gegen den am Ohr. B sagt, wie viel grösser der Druck in der Glocke ist als am Ohr. F ist der Luftstrom, den Schlauch und Glocke der Haut je Pascal am Ohr abverlangen. In Γ stecken die Länge der Welle und die Reibung an der engen Wand.",
+        "chosen": "Gewählt, nicht gemessen, sind 2 kg mitschwingendes Gewebe je Quadratmeter, die Dämpfung ζ = 0.5, die Bohrung von 5 mm, die Tiefe der Glocke von 6 mm und die Spannungen: 10 N/m locker, 200 N/m fest gedrückt. Am Arm fanden C. Flynn und andere 2011 je nach Stelle 5.6 bis 11.4 N/m. Mit anderen Werten verschieben sich die Zahlen. Bei allen Einstellungen dieser Seite bringt der Schlauch aber über 50 dB mehr.",
+        "left_out": "Nicht im Modell: die Gabel zu zwei Ohren, das nachgebende Trommelfell, weiche Schlauchwände, Lecks, Lärm im Raum, die Scheibe als eigene Platte und der Weg des Schalls vom Herzen zur Haut."
+      },
+      "symbols": {
+        "p": "Druck im Schlauch",
+        "p_open": "Druck in der offenen Luft",
+        "rho": "Dichte der Luft, 1.2",
+        "c": "Schallgeschwindigkeit, 343.2",
+        "dV": "Volumen, um das die Haut sich hineinwölbt",
+        "V": "Volumen der Luft in Glocke und Schlauch",
+        "f": "Tonhöhe",
+        "U": "Luftstrom, den die Haut anschiebt",
+        "r": "Entfernung zum Ohr",
+        "Cs": "Nachgiebigkeit der Haut: Volumen je Pascal",
+        "a": "Radius der Glocke",
+        "T": "Spannung der Haut",
+        "f0": "Tonhöhe, in der die Haut allein schwingt",
+        "sigma": "mitschwingende Masse je Quadratmeter, 2",
+        "p0": "Druck unter der Haut",
+        "L": "Länge des Schlauchs",
+        "p_ear": "Druck am Ohr",
+        "omega": "2π mal die Tonhöhe",
+        "Zs": "Widerstand der Haut: Druck je Luftstrom",
+        "x": "Tonhöhe gegen die eigene der Haut",
+        "zeta": "Dämpfung, 0.5",
+        "B": "Druck in der Glocke gegen den am Ohr",
+        "F": "Luftstrom, den die Haut je Pascal am Ohr liefert",
+        "Gamma": "Dämpfung und Drehung der Welle je Meter",
+        "S": "Querschnitt des Schlauchs",
+        "VB": "Volumen der Glocke"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "stethoscope_rho": "Dichte der Luft, 1.2",
+        "stethoscope_c": "Schallgeschwindigkeit, 343.2",
+        "stethoscope_V": "Volumen der Luft in Glocke und Schlauch",
+        "stethoscope_f": "Tonhöhe",
+        "stethoscope_U": "Luftstrom, den die Haut anschiebt",
+        "stethoscope_r": "Entfernung zum Ohr",
+        "stethoscope_Cs": "Nachgiebigkeit der Haut: Volumen je Pascal",
+        "stethoscope_a": "Radius der Glocke",
+        "stethoscope_T": "Spannung der Haut",
+        "stethoscope_f0": "Tonhöhe, in der die Haut allein schwingt",
+        "stethoscope_sigma": "mitschwingende Masse je Quadratmeter, 2",
+        "stethoscope_p0": "Druck unter der Haut",
+        "stethoscope_L": "Länge des Schlauchs",
+        "stethoscope_C": "Nachgiebigkeit der Luft: Volumen je Druck",
+        "stethoscope_gamma": "Verhältnis der Wärmekapazitäten der Luft",
+        "stethoscope_P": "Luftdruck auf Meereshöhe",
+        "stethoscope_D": "Verlust an der Schlauchwand",
+        "stethoscope_level": "Pegel am Ohr gegen den Druck unter der Haut",
+        "stethoscope_along": "Pegel am Ohr gegen den in der Glocke",
+        "stethoscope_alpha": "Dämpfung der Welle je Meter",
+        "stethoscope_beta": "Drehung der Welle je Meter",
+        "stethoscope_d": "Bohrung des Schlauchs, 0.005",
+        "stethoscope_nu": "Zähigkeit der Luft"
+      },
+      "cases": {
+        "stethoscope": {
+          "spring": {
+            "title": "Die Luft im Schlauch ist eine Feder",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "16.0 ml Luft geben je Kilopascal um 0.113 ml nach.",
+            "why": "Prüft das Volumen von Glocke und Schlauch und wie steif Luft ist. Die Seite rechnet mit ρc² bei 20 °C statt mit γP auf Meereshöhe, das macht 0.4 % aus."
+          },
+          "skin": {
+            "title": "Lockere Haut schwingt mit 57 Hz",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "Eine runde Membran von 30 mm schwingt allein 57.1-mal in der Sekunde.",
+            "why": "Prüft die Formel der Trommel. Mit dem Durchmesser statt dem Radius käme die Hälfte heraus."
+          },
+          "wall": {
+            "title": "Die Wand schluckt nur 0.4 dB",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "Auf 60 cm verliert eine Welle von 50 Hz durch Reibung und Wärme 0.43 dB.",
+            "why": "Prüft Kirchhoffs Formel für ein enges Rohr. Sie sagt, warum die Länge so wenig kostet."
+          },
+          "open": {
+            "title": "Ohne Schlauch bleiben −83 dB",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "Der Luftstrom der nackten Haut, verteilt auf die halbe Kugel vor der Brust, in 60 cm: −83.24 dB.",
+            "why": "Prüft die andere Hälfte des Vergleichs. Ohne die Brust als Wand wären es 6 dB weniger.",
+            "step": "Die Quelle gibt den Druck einer Punktquelle im vollen Raum. Vor einer Wand geht alles nach vorne, also doppelt so viel. Der Luftstrom folgt aus der gedämpften Haut mit ζ = 0.5."
+          },
+          "quarter": {
+            "title": "Eine Viertelwelle im Schlauch",
+            "setting": "143 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "Am Ohr ist der Druck um 18.5 dB grösser als in der Glocke.",
+            "why": "Prüft die Welle im Schlauch dort, wo er nicht mehr kurz ist. Ohne Verlust an der Wand gäbe es fast keine Grenze.",
+            "step": "Hin- und rücklaufende Welle, am Ohr geschlossen, geben zusammen cosh(α + iβ)L. Dessen Betrag im Quadrat ist sinh² αL + cos² βL."
+          },
+          "springs": {
+            "title": "Zwei Federn gegeneinander",
+            "setting": "20 Hz, 500 N/m, 10 cm, 30 mm.",
+            "reads": "Straffe Haut gibt weniger nach als die Luft davor: Es bleiben −6.5 dB.",
+            "why": "Prüft, dass eine straffe Haut tiefe Töne kostet. Die Seite kommt auf −6.7 dB, 3 % daneben, weil die enge Wand die Luft wärmt und kühlt und sie so etwas weicher macht.",
+            "step": "Unter der Haut und davor drückt je eine Feder. Der Druck teilt sich im Verhältnis ihrer Nachgiebigkeiten. Masse, Reibung und Welle sind weggelassen; bei 20 Hz und 10 cm zählen sie kaum."
+          }
+        }
+      }
+    }
+  }
+}

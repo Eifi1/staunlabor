@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "followinggaze": {
+      "at": {
+        "wall": "En la pared cuelga un retrato y al lado hay una cabeza de arcilla con la misma cara. De frente, los dos le miran.",
+        "walk": "Ahora pase por delante de los dos. Los ojos pintados siguen con usted; la cabeza de arcilla sigue mirando al frente."
+      },
+      "play": {
+        "title": "Pasar por delante del retrato",
+        "hint": "Déjese llevar de un lado a otro o elija usted mismo su sitio. Después cambie hacia dónde se pintó la mirada.",
+        "caption": "Lo que ve desde su sitio: a la izquierda el cuadro con marco, a la derecha la cabeza de arcilla. Cejas, pelo y boca solo están dibujados; se calcula con los ojos y la nariz.",
+        "room_caption": "Desde arriba: el punto blanco es usted; la cuña clara es la mirada tal como usted la interpreta. Su distancia se dibuja siempre igual.",
+        "angle": "Su sitio",
+        "angle_hint": "0° es justo delante; los ángulos positivos quedan a la derecha.",
+        "gaze": "Mirada pintada",
+        "gaze_hint": "0° mira recto desde la pared; los ángulos positivos miran a la derecha. La cabeza de arcilla tiene los mismos ojos.",
+        "distance": "Distancia",
+        "distance_hint": "Desde su ojo hasta el punto medio entre los ojos de la cara.",
+        "straight": "Mirada al frente",
+        "lisa": "Mirada de la Mona Lisa ({{deg}}°)",
+        "width_tile": "Anchura del cuadro frente a la vista frontal",
+        "reach_tile": "La mirada aún le alcanza hasta esta distancia al lado",
+        "picture_iris_tile": "Cuadro: iris en el ojo, desde la izquierda",
+        "head_iris_tile": "Cabeza: iris en el ojo, desde la izquierda",
+        "picture_past_tile": "Cuadro: la mirada junto a su ojo",
+        "head_past_tile": "Cabeza: la mirada junto a su ojo",
+        "status": {
+          "picture_meets": "El cuadro le mira.",
+          "picture_right": "El cuadro mira {{deg}}° a su derecha.",
+          "picture_left": "El cuadro mira {{deg}}° a su izquierda.",
+          "head_meets": "La cabeza de arcilla le mira.",
+          "head_right": "La cabeza de arcilla mira {{deg}}° a su derecha.",
+          "head_left": "La cabeza de arcilla mira {{deg}}° a su izquierda.",
+          "beyond": "Así lo dice el modelo; con cuadros reales girados a mano, la impresión terminaba de media a los {{deg}}°."
+        }
+      },
+      "view": {
+        "faces": "El retrato y la cabeza de arcilla vistos desde su sitio",
+        "room": "El cuadro y la cabeza desde arriba, con sus miradas y su sitio",
+        "picture": "Cuadro",
+        "head": "Cabeza de arcilla",
+        "meets": "le mira",
+        "past": "{{deg}}° a su lado"
+      },
+      "chart": {
+        "picture": "Cuadro",
+        "head": "Cabeza de arcilla",
+        "gaze": "Mirada junto a su ojo (°)",
+        "angle": "Su sitio (°)",
+        "caption": "Entre las dos líneas horizontales, 5° a cada lado, uno se siente mirado. La línea vertical es su sitio."
+      },
+      "model": {
+        "intro": "Su ojo no mide miradas. Del cuadro y de la cabeza solo recibe una vista plana, y en ella tiene que leer hacia dónde miran los ojos. Calculemos qué hay en esa vista.",
+        "flat": "Un punto del cuadro visto de lado: se acerca al centro según el coseno del ángulo. El denominador es la perspectiva; la mitad más cercana del cuadro parece algo mayor.",
+        "squeezed": "Así, si la distancia es grande frente a la cara, todo se encoge casi por el mismo factor. El retrato entero se estrecha, pero se estrecha igual en todas partes.",
+        "share": "El lugar del iris en el ojo es una proporción: −1 en la comisura izquierda, 0 en el centro, 1 en la derecha. Un factor común se cancela. Por eso, en el cuadro la proporción sigue siendo la pintada, también de lado.",
+        "solid": "En la cabeza de arcilla se añade la profundidad, aquí para una vista desde muy lejos. Lo que sobresale más se desplaza más hacia un lado.",
+        "shifted": "Por eso la nariz se pone delante de una mejilla y el iris se va a una comisura. Esos desplazamientos delatan que usted ve la cabeza de lado. Al cuadro le faltan: es plano y le muestra siempre la vista frontal, solo que más estrecha.",
+        "gaze": "Quien solo lee las proporciones encuentra en el cuadro, desde cualquier sitio, la mirada pintada. La mirada de la cabeza queda fija en la sala, y de ella se resta el ángulo de usted.",
+        "numbers": "Desde 30° y a 2 m, el cuadro conserva el 87 % de su anchura, el iris sigue en el centro y la mirada pasa a solo 0,6° de su ojo. En la cabeza está al 42 %, y su mirada pasa a 30,7°, algo más de un metro, de usted.",
+        "limit": "El modelo no tiene límite; las personas, sí. Al girar a mano cuadros reales se sentían miradas de media hasta 38°; con cuadros inclinados en una pantalla, hasta unos 70° como máximo. Por lo visto, entonces se nota que se mira una superficie inclinada.",
+        "screen": "También la cabeza de arcilla está aquí en una pantalla plana. En un experimento con cabezas en pantalla, la mirada de las cabezas con volumen también seguía un poco, pero menos que la de los cuadros planos. La diferencia se comprueba mejor ante una cabeza real."
+      },
+      "computed": {
+        "face": "Se calcula con siete puntos: dos comisuras y un iris por ojo, más la punta de la nariz. Los ojos están a 63 mm, su abertura mide 30 mm de ancho y el globo ocular, 24 mm. Dos medidas son elegidas: la nariz, 35 mm hacia delante, y el lugar del globo, 8 mm detrás de las comisuras.",
+        "reading": "De la vista de vuelta a la mirada: la nariz delata cuánto está girada la cabeza; luego el iris dice hacia dónde mira. La regla se deduce de la geometría y es exacta para una vista lejana.",
+        "near": "De cerca se equivoca un poco, porque interviene la perspectiva. A 2 m son como mucho 1,1° en el cuadro; a 0,5 m, como mucho 4,3°; en la cabeza, 0,8° y 3°. Esos errores están incluidos en todas las cifras de la página.",
+        "left_out": "Se omiten la luz y la sombra, las cejas y el contorno de la cabeza, el segundo ojo de usted y todo lo que tapan la nariz o la mejilla. Cómo juzgan las personas una mirada depende también de ello."
+      },
+      "sweet": {
+        "answer": "Porque un cuadro tiene una sola vista. El pintor pintó la cara de frente, con ojos que le miraban. De lado el cuadro se estrecha, pero el iris sigue en el centro del ojo. Así se ve una cara que le mira a usted; por eso le mira.",
+        "solid": "La cabeza de arcilla tiene una vista propia para cada sitio. Si se aparta, ve su iris en la comisura del ojo. A 2 m bastan 17 cm al lado de su línea de mirada para que ya no se sienta mirado.",
+        "lisa": "También vale al revés: si la modelo mira más allá del pintor, el cuadro mira más allá de todos. El efecto lleva el nombre de la Mona Lisa, pero justo ella es un mal ejemplo. 24 personas midieron su mirada, y pasaba a 15,4° a su derecha.",
+        "proof": "Puede comprobarlo con el teléfono. Fotografíe a alguien que mire al objetivo, ponga la foto de pie y pase por delante. Luego pida a esa persona que mire al frente y pase por delante de ella.",
+        "mask_link": "Una cabeza se queda quieta; un cuadro parece girar con usted tanto como usted avanza. Una máscara hueca gira incluso el doble:"
+      },
+      "symbols": {
+        "u": "lugar del punto en su vista, desde el centro",
+        "x": "lugar del punto en la cara, desde el centro hacia la derecha",
+        "theta": "su sitio, como ángulo desde justo delante",
+        "D": "su distancia",
+        "e": "lugar del iris en el ojo, de −1 a 1",
+        "um": "lugar del centro del iris en su vista",
+        "ulr": "lugares de la comisura izquierda y de la derecha en su vista",
+        "z": "cuánto sobresale el punto hacia delante",
+        "b1": "mirada del cuadro, medida desde la línea hacia su ojo",
+        "b2": "mirada de la cabeza, medida igual",
+        "g": "mirada pintada, medida desde el frente",
+        "k": "giro de la cabeza que se lee",
+        "q": "lugar de la punta de la nariz: 0 en el medio entre los ojos, 1 en el ojo derecho",
+        "a": "mitad de la distancia entre los ojos",
+        "n": "cuánto sobresale la punta de la nariz",
+        "b": "mirada que se lee, desde la línea hacia su ojo",
+        "w": "mitad de la anchura de la abertura del ojo",
+        "t": "cuánto queda el centro del globo ocular detrás de las comisuras",
+        "R": "radio del globo ocular"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "followinggaze_theta": "su sitio, como ángulo desde justo delante",
+        "followinggaze_D": "su distancia",
+        "followinggaze_b1": "mirada del cuadro, medida desde la línea hacia su ojo",
+        "followinggaze_b2": "mirada de la cabeza, medida igual",
+        "followinggaze_g": "mirada pintada, medida desde el frente",
+        "followinggaze_Bt": "anchura del cuadro visto de lado",
+        "followinggaze_B": "anchura del cuadro visto de frente",
+        "followinggaze_s": "dónde corta la mirada la primera y la segunda regla, al lado del centro",
+        "followinggaze_d": "distancia de la primera y la segunda regla al cuadro",
+        "followinggaze_r": "hasta qué distancia de la línea de mirada uno aún se siente mirado"
+      },
+      "cases": {
+        "followinggaze": {
+          "squeeze": {
+            "title": "Desde 60°, la mitad de ancho",
+            "setting": "Usted está 60° a la derecha, a 2 m.",
+            "reads": "De la anchura queda el coseno del ángulo.",
+            "why": "Comprueba cuánto se estrecha el cuadro. Un seno por error daría 87 %.",
+            "step": "La fuente da el área proyectada: cada área por el coseno del ángulo con la línea de visión. La altura se conserva, así que el coseno afecta solo a la anchura. A mano: cos 60° = 0,5."
+          },
+          "follows": {
+            "title": "Desde 45° aún le mira",
+            "setting": "Usted está 45° a la derecha, a 2 m; la mirada está pintada al frente.",
+            "reads": "La mirada del cuadro es la pintada.",
+            "why": "Comprueba la afirmación principal de la página con un experimento con fotos giradas hasta 45°. El modelo da 0,8° junto al ojo; se admiten los 5° dentro de los que uno se siente mirado. Otras mediciones dieron otro resultado: con cuadros girados a mano, la impresión terminaba de media ya a los 38°. El modelo no tiene ese límite."
+          },
+          "lisa": {
+            "title": "La Mona Lisa mira a 15,4° del espectador",
+            "setting": "Justo delante, a 66 cm como en el experimento, con la mirada a 15,4°.",
+            "reads": "Dos reglas delante del cuadro; la mirada corta ambas al lado del centro.",
+            "why": "Comprueba que la página vuelve a leer en los ojos el ángulo que se les dio. El valor de comparación sale de las lecturas en las reglas: 14,0 cm y 19,5 cm al lado del centro."
+          },
+          "head": {
+            "title": "La cabeza mira a 40° de usted",
+            "setting": "Usted está 40° a la derecha, a 5 m.",
+            "reads": "A la mirada de la cabeza se le resta su ángulo. El signo menos significa a su izquierda.",
+            "why": "Comprueba el contraste con el cuadro. En un experimento con una cabeza con volumen filmada y girada 40°, la mayoría vio girar su cara con el marco. La página da −40,3°, porque incluso a 5 m queda algo de perspectiva."
+          },
+          "reach": {
+            "title": "A 17,4 cm al lado se acaba",
+            "setting": "Usted está justo delante, a 2 m.",
+            "reads": "El borde del cono dentro del que uno se siente mirado.",
+            "why": "Comprueba hasta dónde llega una mirada hacia un lado. Con los 10° de la anchura total saldría el doble.",
+            "step": "La fuente da el ángulo, 5° a cada lado. Un triángulo rectángulo con 200 cm como lado mayor lo convierte en una longitud. A mano: 200 cm · sen 5° = 17,4 cm."
+          }
+        }
+      }
+    }
+  }
+}

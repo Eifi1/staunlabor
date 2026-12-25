@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "whichthread": {
+      "at": {
+        "ball": "Eine Kugel hängt an einem Faden. Unten an der Kugel hängt ein zweiter, gleicher Faden, und an ihm zieht eine Hand, gleichmässig immer stärker. Irgendwann reisst einer der beiden Fäden.",
+        "you": "Ziehen Sie einmal langsam und einmal mit einem Ruck, und vergleichen Sie. Suchen Sie dann mit dem Regler die Grenze: Wie schnell muss der Zug sein, damit der untere Faden reisst? Hilft dabei eine schwerere Kugel?",
+        "real": "Alles ist gerechnet, nicht gemessen. Eine echte Hand zieht nie ganz gleichmässig, und nicht jedes Stück Faden hält gleich viel."
+      },
+      "view_scene": "Eine Kugel zwischen zwei Fäden unter einer Decke, unten zieht eine Hand. Rechts zwei Balken: was jeder Faden gerade trägt und wie viel er hält",
+      "view_forces": "Die Kraft in beiden Fäden vom Beginn des Zugs bis zum Riss, dazu die Linie, bei der ein Faden reisst",
+      "view_border": "Karte: Dauer des Zugs nach rechts, Masse der Kugel nach oben. Links die Fläche, in der der untere Faden reisst, mit einer Spitze nach rechts bei gut einem halben Kilogramm, darunter ein schmales zweites Feld für leichte Kugeln",
+      "scene": {
+        "upper": "oberer Faden",
+        "lower": "unterer Faden",
+        "holds": "reisst bei {{force}} N"
+      },
+      "chart": {
+        "upper": "oberer Faden",
+        "lower": "unterer Faden",
+        "axis_force": "Kraft, in N",
+        "axis_time": "Zeit, in s",
+        "caption": "Was beide Fäden tragen, bis einer reisst. Gestrichelt: so viel hält jeder. Der obere beginnt beim Gewicht der Kugel, der untere bei null."
+      },
+      "trick": {
+        "axis_mass": "Masse der Kugel, in kg",
+        "axis_pull": "Dauer des Zugs, in s",
+        "lower": "unterer reisst",
+        "upper": "oberer reisst",
+        "caption": "Welcher Faden reisst, für Nähfaden von 50 cm Länge. In den farbigen Flächen ist es der untere. Nach rechts wird der Zug langsamer; jeder Schritt der Skala ist gut das Dreifache."
+      },
+      "play": {
+        "title": "Ziehen",
+        "hint": "Wählen Sie langsam oder mit einem Ruck, oder stellen Sie den Zug selbst ein. Am Anfang steht das Bild am Ende eines langsamen Zugs.",
+        "caption": "Die Balken zeigen, was jeder Faden trägt; der graue Teil ist das Gewicht der Kugel. Die Dehnung der Fäden stimmt im Verhältnis zu ihrer Länge, Kugel und Hand sind skizziert. Beim Riss hält das Bild an.",
+        "hands": {
+          "slow": "Langsam ziehen",
+          "jerk": "Rucken"
+        },
+        "at": "Moment",
+        "at_hint": "Von Hand durch den Zug: 0 % ist der Beginn, 100 % der Riss.",
+        "pull": "Dauer des Zugs",
+        "pull_hint": "So lange braucht die Hand, bis sie so stark zieht, wie ein Faden hält. Reisst der obere, ist es früher zu Ende.",
+        "mass": "Masse der Kugel",
+        "mass_hint": "Eine schwerere Kugel ist träger, aber sie belastet den oberen Faden auch schon ohne Zug stärker.",
+        "length": "Länge jedes Fadens",
+        "length_hint": "Ein längerer Faden dehnt sich weiter, bis er reisst. Darum schwingt die Kugel an ihm langsamer.",
+        "thread": "Faden",
+        "threads": {
+          "sewing": "Nähfaden, 12 N",
+          "fishing": "Angelschnur, 30 N"
+        },
+        "tiles": "Dieser Zug",
+        "border_tile": "Grenze",
+        "border_note": "kürzere Züge zerreissen den unteren Faden",
+        "border_again": "kürzere Züge zerreissen den unteren; langsamere wieder in schmalen Fenstern ({{more}}), das erste von {{from}} bis {{to}} s",
+        "swing_tile": "Eine Schwingung der Kugel",
+        "swing_note": "auf und ab am oberen Faden",
+        "snap_tile": "Riss nach",
+        "upper_tile": "Oben beim Riss",
+        "lower_tile": "Unten beim Riss",
+        "ball_tile": "Weg der Kugel bisher",
+        "film_tile": "Zeitlupe",
+        "status": {
+          "start": "Noch zieht die Hand nicht: Der obere Faden trägt die {{weight}} N der Kugel, der untere nichts.",
+          "pulling": "Nach {{time}} s trägt der obere Faden {{upper}} N, der untere {{lower}} N. Jeder reisst bei {{holds}} N.",
+          "upper": "Der obere Faden reisst nach {{time}} s. Er trägt da {{holds}} N, die Hand zieht mit {{lower}} N.",
+          "lower": "Der untere Faden reisst nach {{time}} s. Er trägt da {{holds}} N, der obere {{upper}} N.",
+          "again": "Der untere Faden reisst nach {{time}} s, obwohl ein etwas schnellerer Zug den oberen zerreissen kann: Die Kugel schwingt und hinkt dem Zug gerade nach. Der obere trägt {{upper}} N."
+        }
+      },
+      "sweet": {
+        "trick": "Der untere Faden trägt nur, was die Hand zieht. Der obere trägt das Gewicht der Kugel und dazu den Zug, aber nur so weit, wie die Kugel nachgibt: Erst wenn sie sinkt, dehnt sie ihn. Beim langsamen Zug hat sie dafür Zeit. Der obere Faden trägt dann immer mehr als der untere und reisst zuerst.",
+        "time": "Beim Ruck hat sie diese Zeit nicht. Dauert der Zug 50 ms, ist die Kugel von 500 g beim Riss erst 1.0 cm tiefer. Von den 12 N der Hand sind oben 1.6 N angekommen. Die Uhr dafür ist die Kugel selbst: Damit der Ruck gelingt, muss der Zug in diesem Modell vorbei sein, bevor sie eine halbe Schwingung gemacht hätte, mit dieser Kugel schon nach einem Drittel.",
+        "mass": "Eine schwerere Kugel hilft nur bis zu einem Punkt. Eine leichte von 100 g gibt rasch nach: Die Grenze liegt schon bei 0.070 s. Eine von 1.2 kg gibt langsam nach, wiegt aber mit 11.8 N schon fast so viel, wie der Faden hält: Die Grenze liegt bei 0.029 s. Am weitesten liegt die Grenze bei einer Kugel von 0.54 kg. Sie wiegt 44 % dessen, was der Faden hält. Bei leichten Kugeln zerreissen auch manche langsameren Züge den unteren Faden; davon weiter unten.",
+        "best": "So weit liegt die Grenze mit der besten Kugel. Es zählt nur noch, wie weit sich ein Faden dehnt, bis er reisst. Beim Nähfaden sind das 7.1 cm, also 0.114 s."
+      },
+      "model": {
+        "intro": "Das Modell nimmt beide Fäden als gleiche Federn ohne Masse. Bis zu ihrer Reisskraft dehnen sie sich im gleichen Verhältnis zur Kraft. Der Zug der Hand wächst gleichmässig.",
+        "forces": "Der untere Faden trägt den Zug der Hand. Der obere trägt das Gewicht und die Kraft, mit der ihn die gesunkene Kugel dehnt.",
+        "numbers": "Der Nähfaden hält 12 N, die Kugel von 500 g wiegt 4.9 N. Dauert der Zug 1 s, reisst der obere Faden nach 0.55 s, während die Hand erst mit 6.6 N zieht. Dauert er 50 ms, reisst der untere, und der obere trägt erst 6.5 N.",
+        "motion": "Der Zug beschleunigt die Kugel nach unten, der gedehnte obere Faden bremst sie. Das Gewicht kommt nicht vor, weil es der obere Faden schon vorher trägt.",
+        "border": "Der untere Faden reisst zuerst, wenn der obere am Ende des Zugs noch unter seiner Reisskraft ist. In u steckt, wie lange der Zug im Vergleich zur Schwingung der Kugel dauert.",
+        "border_numbers": "Mit den Werten vom Anfang liegt die Grenze bei 0.114 s. Eine Schwingung der Kugel dauert 0.34 s, die Grenze ist also rund ein Drittel davon.",
+        "again": "Bei leichten Kugeln gilt die Bedingung für manche langsameren Züge noch einmal. Mit 100 g reisst bei 0.1 s der obere Faden, zwischen 0.167 und 0.210 s aber wieder der untere. Die Kugel sinkt nämlich in Stufen: Einmal je Schwingung steht sie kurz still, und danach hinkt sie dem Zug nach. Ob das jemand an echten Fäden gemessen hat, haben wir nicht gefunden.",
+        "tablecloth": "Auch hier entscheidet, wie schnell man zieht:"
+      },
+      "computed": {
+        "system": "Die Kugel ist ein Gewicht an einer Feder, an dem eine wachsende Kraft zieht. Die Lösung ist eine Formel, Zeitschritte braucht es nicht.",
+        "solution": "Die Kugel folgt dem Zug und schwingt dabei um diese gerade Linie. Weil sie nie zurückgeht, nimmt die Kraft im oberen Faden nie ab.",
+        "snap": "Wann der obere Faden seine Reisskraft erreicht und wo die Grenzen liegen, findet die Seite durch wiederholtes Halbieren.",
+        "assumed": "Reisskraft und Dehnung stammen aus einem Aufsatz: ein Nähfaden mit 12 N und eine Angelschnur mit 30 N. Dass die beiden sich bis zum Riss gleichmässig dehnen, ist angenommen. Ein Faden von doppelter Länge ist halb so steif.",
+        "left_out": "Weggelassen sind die Reibung im Faden, die das Schwingen dämpft, die Masse der Fäden und die Welle, die bei einem Ruck durch sie läuft. Echte Fäden reissen auch nicht immer bei derselben Kraft. Was nach dem Riss geschieht, ist nicht gerechnet."
+      },
+      "symbols": {
+        "Fu": "Kraft im unteren Faden, der Zug der Hand",
+        "Fo": "Kraft im oberen Faden",
+        "Fb": "Reisskraft eines Fadens",
+        "t": "Zeit seit dem Beginn des Zugs",
+        "tau": "Dauer des Zugs, bis die Hand mit der Reisskraft zieht",
+        "m": "Masse der Kugel",
+        "g": "Fallbeschleunigung, 9.80665 m/s²",
+        "k": "Federkonstante eines Fadens",
+        "x": "Weg der Kugel nach unten",
+        "xdd": "Beschleunigung der Kugel nach unten",
+        "u": "Dauer des Zugs, gemessen an der Schwingung der Kugel; π ist eine halbe Schwingung",
+        "omega": "Kreisfrequenz der Kugel am oberen Faden",
+        "taumax": "längster Zug, der mit der besten Kugel den unteren Faden zerreisst",
+        "d": "Dehnung eines Fadens beim Riss"
+      }
+    },
+    "checks": {
+      "cases": {
+        "whichthread": {
+          "swing": {
+            "title": "0.34 s für eine Schwingung",
+            "setting": "Die Kugel von 500 g an 50 cm Nähfaden.",
+            "reads": "Ein Lexikonartikel gibt die Formel für ein Gewicht an einer Feder. Eine zusätzliche gleichbleibende Kraft ändert die Dauer nicht.",
+            "why": "Prüft die Uhr der Kugel, an der sich die Grenze misst."
+          },
+          "jerk": {
+            "title": "Grenze bei 0.063 s",
+            "setting": "Die leichteste Kugel, 50 g, an 1 m Angelschnur.",
+            "reads": "Ein Aufsatz gibt an, wie schnell der Zug wachsen muss, damit der untere Faden reisst. Er lässt das Gewicht weg.",
+            "why": "Prüft die Grenze zwischen Ruck und langsamem Zug. Erlaubt sind 2 %, denn das Gewicht der Kugel ist hier klein, aber nicht null."
+          },
+          "again": {
+            "title": "Ab 0.130 s reisst wieder der untere",
+            "setting": "Dieselbe leichte Kugel, ein langsamerer Zug.",
+            "reads": "Derselbe Aufsatz findet ein zweites Fenster: Es beginnt, wenn der Zug halb so schnell wächst wie an der Grenze.",
+            "why": "Prüft das erste Fenster der langsameren Züge. Erlaubt sind 2 %, weil der Aufsatz das Gewicht weglässt."
+          },
+          "slow": {
+            "title": "Der obere reisst nach 0.55 s",
+            "setting": "Die Werte vom Anfang, ein Zug von 1 s.",
+            "reads": "Der obere Faden trägt das Gewicht und die Rückstellkraft, bis zur Reisskraft im gleichen Verhältnis zur Dehnung.",
+            "why": "Prüft den langsamen Zug.",
+            "step": "Die Bewegung der Kugel wird in 4000 Schritten je Zug gerechnet, bis der obere Faden 12 N trägt. Der letzte Schritt wird so lange halbiert, bis er genau dort endet."
+          },
+          "border": {
+            "title": "Grenze bei 0.114 s",
+            "setting": "Die Kugel vom Anfang, ein Zug knapp unter der Grenze.",
+            "reads": "Dieselben Annahmen: gleiche Fäden, ein gleichmässig wachsender Zug.",
+            "why": "Prüft die Grenze mit dem Gewicht der Kugel.",
+            "step": "Für viele Züge zwischen 0.05 und 0.2 s wird die Bewegung in Schritten gerechnet. Reisst der obere Faden vor dem Ende des Zugs, war er zu langsam, sonst schnell genug. So wird die Grenze eingeschachtelt."
+          },
+          "best": {
+            "title": "Mit der besten Kugel 0.114 s",
+            "setting": "540 g an 50 cm Nähfaden, ein Zug knapp unter der Grenze.",
+            "reads": "Dieselben Annahmen: gleiche Fäden, ein gleichmässig wachsender Zug.",
+            "why": "Prüft den längsten Zug, der den unteren Faden noch zerreisst.",
+            "step": "Man drückt die Masse in der Grenzbedingung durch u aus. Dann wächst die Dauer mit der Wurzel von u mal sin u. Wo diese am grössten ist, gilt tan u = −u; das löst man mit dem Newton-Verfahren."
+          }
+        }
+      },
+      "symbols": {
+        "whichthread_T": "Dauer einer Schwingung der Kugel",
+        "whichthread_tau": "Dauer des Zugs, bis die Hand mit der Reisskraft zieht",
+        "whichthread_omega": "Kreisfrequenz der Kugel am oberen Faden",
+        "whichthread_k": "Federkonstante eines Fadens",
+        "whichthread_m": "Masse der Kugel",
+        "whichthread_g": "Fallbeschleunigung, 9.80665 m/s²",
+        "whichthread_Fb": "Reisskraft eines Fadens",
+        "whichthread_x": "Weg der Kugel nach unten",
+        "whichthread_xdd": "Beschleunigung der Kugel nach unten",
+        "whichthread_t": "Zeit seit dem Beginn des Zugs",
+        "whichthread_u": "Dauer des Zugs, gemessen an der Schwingung der Kugel"
+      }
+    }
+  }
+}

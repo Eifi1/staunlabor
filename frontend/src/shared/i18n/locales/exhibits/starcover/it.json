@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "starcover": {
+      "view_shadow": "A sinistra l’ombra di un asteroide spazza una fila di osservatori; a destra c’è per ciascuno da quando a quando la stella mancava",
+      "view_trick": "Le stesse barre due volte: a sinistra, con orologi giusti, il contorno del sasso; a destra, con orologi sbagliati, spostate l’una rispetto all’altra",
+      "scene": {
+        "ground": "A terra",
+        "record": "La stella non c’è",
+        "seconds": "secondi prima e dopo la metà",
+        "km": "{{km}} km"
+      },
+      "trick": {
+        "right": "Orologi giusti",
+        "wrong": "Orologi sbagliati",
+        "size": "Diametro {{km}} km",
+        "caption": "A destra ogni orologio sbaglia a modo suo, per lo più fino a 1 s. Ogni barra scivola, nessuna si allunga o si accorcia."
+      },
+      "at": {
+        "night": "Notte, da qualche parte sulla Terra. Venti persone stanno in una lunga fila e guardano tutte la stessa stella. Un asteroide le passa davanti. A occhio nudo non si vede, ma la sua ombra spazza il suolo.",
+        "watch": "Per alcuni la stella si spegne per qualche secondo, per altri no. Ognuno cronometra solo questo. Che cosa si sa poi del sasso?"
+      },
+      "play": {
+        "title": "Cronometrare l’ombra",
+        "hint": "Faccia passare l’ombra. Poi sregoli gli orologi e guardi quale numero non si muove.",
+        "caption": "A sinistra, dall’alto: l’ombra e gli osservatori, pieni finché vedono la stella. A destra ogni barra è lunga quanto il pezzo di sasso che copriva la stella. Con orologi molto sbagliati alcune barre scivolano oltre il bordo.",
+        "pass": "Far passare l’ombra",
+        "redraw": "Sorteggiare nuovi errori",
+        "shape": "Il sasso",
+        "shapes": {
+          "ellipse": "Ovale",
+          "twin": "Due blocchi"
+        },
+        "outline": "Mostrare il contorno del sasso",
+        "outline_hint": "Il vero contorno, che gli osservatori non conoscono.",
+        "count": "Osservatori",
+        "count_hint": "Sono distribuiti in modo uniforme. Nel modello la fila è lunga una volta e mezza il sasso.",
+        "clock": "Gli orologi sbagliano di",
+        "clock_hint": "Errore tipico di un orologio. Colpisce allo stesso modo inizio e fine.",
+        "press": "La pressione sbaglia di",
+        "press_hint": "Errore tipico di ogni singola pressione del tasto, ora troppo presto, ora troppo tardi.",
+        "tilt": "Rotazione del sasso",
+        "tilt_hint": "Angolo tra l’asse lungo e la via dell’ombra.",
+        "length": "Lunghezza del sasso",
+        "length_hint": "Il massimo che la sua ombra può misurare.",
+        "ratio": "Larghezza su lunghezza",
+        "ratio_hint": "1 è rotondo.",
+        "speed": "Velocità dell’ombra",
+        "speed_hint": "Segue dalle orbite della Terra e dell’asteroide ed è nota in anticipo.",
+        "measured_tile": "Diametro misurato",
+        "measured_note": "±{{km}} km per la pressione",
+        "measured_none": "servono almeno due tempi",
+        "true_tile": "Vero diametro",
+        "time_tile": "Tempo più lungo",
+        "chord_tile": "Pezzo di sasso più lungo",
+        "strip_tile": "Distanza tra le persone",
+        "area_tile": "Area misurata dell’ombra",
+        "shift_tile": "Scivolamento per l’orologio",
+        "status": {
+          "passing": "L’ombra sta passando.",
+          "none": "Nessuno ha comunicato un tempo. L’ombra è passata tra le persone.",
+          "one": "Un solo tempo: {{time}} s, cioè {{km}} km di sasso in questo punto. Di più non dice.",
+          "sized": "{{hits}} su {{of}} hanno comunicato un tempo utilizzabile. I loro tempi danno {{km}} km di diametro medio, quello vero è {{real}} km.",
+          "clock": "Gli orologi sbagliati hanno spostato le barre, non le hanno allungate.",
+          "press": "La pressione imprecisa allunga o accorcia le barre.",
+          "lost": "L’ombra è passata sopra qualcuno, ma non ne è uscito nessun tempo utilizzabile: la pressione era troppo imprecisa."
+        }
+      },
+      "model": {
+        "shadow": "La stella è così lontana che la sua luce arriva parallela. Perciò l’ombra sulla Terra è grande quanto l’asteroide stesso. Si muove di alcuni chilometri al secondo. Quanto esattamente, lo dicono le orbite.",
+        "chord": "Velocità per tempo è una lunghezza: tanto sasso è passato davanti alla stella. Poiché ognuno sta in un altro posto, ognuno misura un altro pezzo.",
+        "line": "Mettendo i pezzi uno accanto all’altro alla giusta distanza appare il contorno. Ogni pezzo rappresenta la striscia di suolo attorno alla sua persona.",
+        "area": "Tutti i pezzi sommati, per la larghezza di una striscia, danno all’incirca l’area dell’ombra.",
+        "size": "Il diametro medio è quello di un disco rotondo con la stessa area.",
+        "numbers": "All’inizio il sasso della pagina è lungo 100 km e largo 70 km, e le persone stanno a 7,5 km l’una dall’altra. Dieci su venti vedono sparire la stella, al massimo per 4,43 s. Sono 88,7 km di sasso. Insieme danno un diametro medio di 83,4 km, quello vero è 83,7.",
+        "clocks": "Un orologio sbagliato sposta di altrettanto inizio e fine. Il pezzo scivola in avanti o all’indietro nell’immagine.",
+        "shift": "Di tanto scivola. A 20 km/s e con 1 s di errore sono già 20 km."
+      },
+      "computed": {
+        "solved": "La pagina calcola con formule chiuse, senza passi di tempo. Gli errori degli orologi e della pressione sono sorteggiati da curve a campana.",
+        "spread": "Ecco quanto la pressione rende incerto il diametro, all’incirca. Con 0,2 s per pressione e venti persone è 1,0 km.",
+        "more": "Con dieci persone sono 1,5 km, con quaranta 0,7 km: quattro volte più persone dimezzano circa l’errore. Si aggiungono i vuoti tra le persone.",
+        "left_out": "Sono tralasciate le nuvole, la rotazione del sasso, la luce che si piega attorno al bordo e una previsione sbagliata della via. Chi cronometra a occhio reagisce fino a circa 1,5 s in ritardo con una stella luminosa. Oggi registrano per lo più videocamere con l’ora esatta. E un’ombra è piatta: non rivela lo spessore del sasso nella direzione dello sguardo."
+      },
+      "sweet": {
+        "answer": "Si cronometra per quanto tempo copre una stella. La velocità dell’ombra per questo tempo è la lunghezza del sasso in quel punto. Molte persone affiancate misurano molti di questi pezzi, e questi ne disegnano il contorno.",
+        "slide": "Il bello è che per la grandezza gli orologi non devono nemmeno andare d’accordo. Un orologio sbagliato sposta un pezzo, ma non lo allunga. La somma resta, e quindi anche l’area. Solo per la forma tutti gli orologi devono essere giusti.",
+        "real": "Il 29 maggio 1983 si seguì da 130 luoghi l’asteroide Pallade mentre copriva una stella. Nel luglio 2017 24 stazioni aspettarono l’ombra di Arrokoth, molto oltre Nettuno. Cinque la incontrarono, e i loro cinque pezzi rivelarono due blocchi attaccati. Il 1° gennaio 2019 una sonda gli passò accanto e lo confermò.",
+        "transit_link": "Anche un pianeta lontano si tradisce quando passa davanti alla sua stella:",
+        "rubble_link": "Di che cosa sono fatti molti asteroidi:"
+      },
+      "symbols": {
+        "L": "lunghezza di sasso misurata dalla persona numero i",
+        "v": "velocità dell’ombra",
+        "T": "tempo per cui la stella manca per la persona numero i",
+        "A": "area dell’ombra",
+        "w": "larghezza della striscia che una persona rappresenta",
+        "d": "diametro medio",
+        "x": "distanza di cui scivola un pezzo",
+        "u": "errore di un orologio",
+        "sd": "incertezza del diametro",
+        "s": "errore tipico di una pressione",
+        "n": "numero di persone che hanno comunicato un tempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "starcover": {
+          "diomedes": {
+            "title": "6 secondi per 101,5 km",
+            "setting": "Un sasso rotondo di 101,504 km, 16,49 km/s, una persona al centro.",
+            "reads": "Lunghezza diviso velocità dà il tempo per cui la stella manca.",
+            "why": "Verifica con una misura reale: K. Bender cronometrò 6,157 s per l’asteroide Diomede il 1° novembre 2020. Il modello dice 6,155 s."
+          },
+          "central": {
+            "title": "Buio per quattro immagini",
+            "setting": "Un sasso rotondo di 40 km, 20 km/s, una persona al centro.",
+            "reads": "Lunghezza diviso velocità dà il tempo per cui la stella manca.",
+            "why": "Verifica con la pianificazione per Arrokoth: quattro immagini da 0,5 s ciascuna."
+          },
+          "clock": {
+            "title": "0,86 secondi sono 21 km",
+            "setting": "25 km/s, gli orologi sbagliano di 0,86 s.",
+            "reads": "Velocità per errore di tempo dà la distanza di cui scivola un pezzo.",
+            "why": "Verifica che cosa fa un errore di tempo al luogo: qui 21,5 km, nella fonte 21, arrotondato."
+          },
+          "mathilde": {
+            "title": "Il diametro di Mathilde",
+            "setting": "Un sasso ovale di 68,1 per 44,0 km, quaranta persone.",
+            "reads": "Per un ovale il diametro medio è la radice di lunghezza per larghezza.",
+            "why": "Verifica la via attraverso l’area: 54,8 km dai tempi presi, 54,7 km nella fonte."
+          },
+          "band": {
+            "title": "Larga quanto il sasso",
+            "setting": "Un sasso rotondo di 100 km, quaranta persone a 3,75 km l’una dall’altra.",
+            "reads": "Il numero di persone nell’ombra per la loro distanza dà la larghezza della fascia.",
+            "why": "Verifica che la fascia d’ombra sia larga quanto il sasso. Ci stanno 26 persone, cioè 97,5 km; più fine di una distanza non si può."
+          },
+          "slid": {
+            "title": "Orologi sbagliati, stessa grandezza",
+            "setting": "Un sasso rotondo di 100 km, venti persone, gli orologi sbagliano di 1 s.",
+            "reads": "La somma delle lunghezze per la distanza dà l’area, e da questa segue il diametro.",
+            "why": "Verifica che gli orologi sbagliati non cambino nulla nel diametro: 100,4 km con e senza.",
+            "step": "Le fonti dicono che soffre solo la posizione dei pezzi, non la loro lunghezza, e che aree fatte di pezzi ugualmente lunghi sono uguali. Ogni pezzo di un sasso rotondo segue dal teorema di Pitagora."
+          }
+        }
+      },
+      "symbols": {
+        "starcover_T": "tempo per cui la stella manca",
+        "starcover_L": "lunghezza del sasso in questo punto",
+        "starcover_v": "velocità dell’ombra",
+        "starcover_x": "distanza di cui scivola un pezzo",
+        "starcover_u": "errore dell’orologio",
+        "starcover_d": "diametro medio",
+        "starcover_a": "lunghezza dell’ovale",
+        "starcover_b": "larghezza dell’ovale",
+        "starcover_n": "numero di persone nell’ombra",
+        "starcover_w": "distanza tra le persone",
+        "starcover_Li": "lunghezza di sasso misurata dalla persona numero i"
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "routefinder": {
+      "at": {
+        "town": "Vede una città dall’alto: 357 incroci, tre larghe strade di transito, un fiume con tre ponti. Da A a B portano innumerevoli vie. Qual è la più rapida?",
+        "try": "Lasci cercare il computer, una volta in modo uguale da ogni lato e una volta con la meta. Trascini A e B altrove, oppure tocchi una strada per chiuderla."
+      },
+      "view_plan": "Pianta della città dall’alto con gli incroci guardati e la via trovata",
+      "view_chart": "Quota degli incroci guardati senza meta e con la meta, per quattro velocità delle strade di transito",
+      "scene": {
+        "start": "Partenza A. Si sposta con i tasti freccia.",
+        "goal": "Meta B. Si sposta con i tasti freccia."
+      },
+      "chart": {
+        "even": "in modo uguale",
+        "aimed": "con la meta",
+        "axis": "strade di transito, km/h",
+        "caption": "Quota di tutti gli incroci che la ricerca guarda, in media su 60 viaggi in questa città con il fiume."
+      },
+      "play": {
+        "title": "Cercare la via più rapida",
+        "hint": "Trascini A o B, tocchi una strada, oppure lasci correre la ricerca passo dopo passo.",
+        "method": "Ricerca",
+        "methods": {
+          "even": "In modo uguale",
+          "aimed": "Con la meta",
+          "hasty": "Frettolosa"
+        },
+        "rule": {
+          "even": "Tocca sempre all’incrocio che si raggiunge prima dalla partenza.",
+          "aimed": "Al tempo dalla partenza si aggiunge una stima del resto: come se fino alla meta fosse tutta strada di transito. Non è mai troppo lunga.",
+          "hasty": "La stima conta il resto a 30 km/h, la velocità delle strade secondarie. Può essere troppo lunga, salvo se ovunque valgono i 30 km/h."
+        },
+        "caption": "Blu: incroci guardati, i primi più scuri. Linea spessa: la via trovata. Croce: chiusa. Un isolato è lungo 500 m.",
+        "fast": "Velocità delle strade di transito, km/h",
+        "river": "Fiume",
+        "river_hint": "Lo attraversano solo tre ponti.",
+        "block": "Chiudere una strada della via",
+        "clear": "Riaprire tutte le strade",
+        "table": {
+          "search": "Ricerca",
+          "looked": "Incroci",
+          "min": "min",
+          "km": "km",
+          "note": "Lo stesso viaggio con le tre ricerche. La città ha {{all}} incroci."
+        },
+        "status": {
+          "running": "La ricerca è in corso.",
+          "waiting": "La ricerca è ferma.",
+          "none": "Nessuna via porta alla meta. Incroci guardati: {{looked}}.",
+          "found": "Trovata: {{min}} min, {{km}} km. Incroci guardati: {{looked}}.",
+          "slower": "La via più rapida richiede solo {{min}} min.",
+          "lucky": "Questa volta è una delle vie più rapide.",
+          "longer": "La via più corta misura solo {{km}} km, ma non è più rapida."
+        }
+      },
+      "model": {
+        "intro": "Per il computer la città è una rete di incroci e strade. Ogni strada costa tempo: la sua lunghezza divisa per la velocità. Si cerca la via con la somma più piccola. Edsger Dijkstra descrisse la ricerca nel 1959.",
+        "settle": "Ogni incrocio ricorda il tempo più breve dalla partenza trovato finora. Il computer prende sempre quello con il tempo minore e da lì guarda tutti i vicini.",
+        "why": "Il tempo dell’incrocio scelto è così definitivo. Ogni altra via fin lì dovrebbe passare per un incrocio che non si raggiunge prima. Quando tocca alla meta, la via più rapida è trovata. Lungo le strade di transito l’inchiostro corre avanti.",
+        "aim": "Con la meta non conta solo il tempo dalla partenza. Si aggiunge il tempo per gli isolati che mancano almeno fino alla meta, a una velocità stimata. Se è la più alta della città, la stima non è mai troppo lunga, e la via trovata è di sicuro una delle più rapide.",
+        "area": "Se tutte le strade sono ugualmente veloci e il margine della città è lontano, la ricerca uguale riempie una superficie, quella con la meta traccia una linea. Per 5 isolati dritti sono 42 incroci contro 6.",
+        "hasty": "Chi stima il resto troppo lento di solito cerca ancora meno, ma la via può durare di più. Nel caso peggiore dura tante volte di più quanto la stima è troppo lenta.",
+        "hasty_numbers": "Nel viaggio iniziale la ricerca frettolosa guarda solo 17 incroci. La sua via attraversa la città e dura 16 minuti invece di 11,5. Nel caso peggiore qui sarebbe 2,7 volte tanto.",
+        "others": "Affini:"
+      },
+      "computed": {
+        "system": "Qui non corre alcuna equazione differenziale. Il computer va di incrocio in incrocio e tiene un elenco di quelli aperti. Lo stesso calcolo vale per tutte e tre le ricerche; cambia solo la stima.",
+        "exact": "Ogni strada richiede qui un numero intero di mezzi secondi, perciò le vie ugualmente rapide lo sono davvero. In caso di parità viene prima la meta, poi l’incrocio più vicino a essa. Il numero di incroci guardati dipende anche da questa regola.",
+        "average": "Le barre del trucco sono medie su 60 viaggi fissi in quest’unica città. Un’altra città darebbe altri numeri.",
+        "sources": "La base sono l’articolo di Dijkstra del 1959, Wikipedia per la ricerca con la meta (A*, si legge «A stella») e la rassegna di Hannah Bast e altri, «Route Planning in Transportation Networks» (2015).",
+        "left_out": "Tralasciati: sensi unici, semafori, svolte, code e strade che non formano una scacchiera. Che cosa calcoli dentro un determinato navigatore, questa pagina non lo sa."
+      },
+      "survey": {
+        "caption": "Misurato sulla rete stradale dell’Europa occidentale con 18 milioni di incroci, medie su viaggi casuali (Bast e altri, 2015).",
+        "search": "Ricerca",
+        "looked": "Incroci",
+        "ms": "Millisecondi",
+        "even": "in modo uguale",
+        "shortcuts": "con scorciatoie"
+      },
+      "sweet": {
+        "trick": "La meta aiuta solo quanto vale la stima. Se tutte le strade sono ugualmente veloci, spesso è esatta: la ricerca con la meta guarda in media il 4 % degli incroci invece del 46 %. Con strade veloci deve fare come se ce ne fossero ovunque. A 120 km/h è il 23 % invece del 47 %.",
+        "price": "Nelle reti stradali vere questa semplice stima del tempo di viaggio porta poco o nulla, dice la rassegna. I pianificatori veloci preparano perciò la rete: calcolano a lungo una volta e ricordano scorciatoie che saltano gli incroci poco importanti.",
+        "answer": "Come trova dunque un navigatore la via più rapida? Non prova tutte le vie. Passa gli incroci uno dopo l’altro, prima quelli raggiunti prima, finché tocca alla meta. Perché sia rapido anche per un continente serve un lavoro preliminare: 280 incroci in 0,11 millisecondi invece di 2,2 secondi."
+      },
+      "symbols": {
+        "tj": "tempo più breve dalla partenza all’incrocio j, in s",
+        "ti": "tempo più breve dalla partenza all’incrocio vicino i, in s",
+        "l": "lunghezza di un isolato, 500 m",
+        "vij": "velocità sulla strada da i a j, in m/s",
+        "f": "tempo stimato dell’intero viaggio per questo incrocio, in s",
+        "t": "tempo dalla partenza a questo incrocio, in s",
+        "n": "isolati che mancano almeno fino alla meta",
+        "g": "velocità stimata per il resto, in m/s",
+        "N0": "incroci guardati senza meta",
+        "N1": "incroci guardati con la meta",
+        "D": "isolati dalla partenza alla meta, in linea retta",
+        "Th": "tempo della via trovata in fretta, in s",
+        "T": "tempo della via più rapida, in s",
+        "v1": "velocità delle strade di transito, in m/s",
+        "v0": "velocità delle strade secondarie, in m/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "routefinder": {
+          "ink": {
+            "title": "42 incroci per 5 isolati",
+            "setting": "Tutte le strade a 30 km/h, senza fiume, 5 isolati dritti, ricerca uguale.",
+            "reads": "Bast e altri: la ricerca guarda tutti gli incroci più vicini della meta. Wikipedia: in una scacchiera di strade la distanza è la lunghezza della via più corta lungo le strade.",
+            "why": "Verifica che la ricerca vada esattamente fin dove deve. Esattamente uguale.",
+            "step": "Alle distanze 1, 2, 3 e 4 ci sono 4, 8, 12 e 16 incroci; si aggiungono partenza e meta."
+          },
+          "line": {
+            "title": "Con la meta solo 6 incroci",
+            "setting": "Lo stesso viaggio, ricerca con la meta.",
+            "reads": "Bast e altri: se la stima è esatta, si guardano solo incroci sulle vie più corte.",
+            "why": "Verifica la ricerca con la meta nel caso migliore. Esattamente uguale.",
+            "step": "In linea retta c’è una sola via più corta, e 5 isolati hanno 6 incroci."
+          },
+          "closed": {
+            "title": "Una chiusura costa due isolati",
+            "setting": "Lo stesso viaggio, la strada di mezzo chiusa, ricerca uguale.",
+            "reads": "Wikipedia: in una scacchiera di strade la distanza è la lunghezza della via più corta lungo le strade.",
+            "why": "Verifica la deviazione attorno a una chiusura: 7 isolati di 500 m a 30 km/h richiedono 420 s. Esattamente uguale.",
+            "step": "Per aggirare la chiusura serve un isolato di lato e uno per tornare."
+          },
+          "rounds": {
+            "title": "690 s, trovati in tutt’altro modo",
+            "setting": "Il viaggio iniziale: strade di transito a 80 km/h, con il fiume.",
+            "reads": "Bast e altri descrivono il metodo di Bellman e Ford: non ordina nulla e migliora tutti i tempi giro dopo giro.",
+            "why": "Verifica l’ordine di Dijkstra con un metodo senza ordine. Esattamente uguale."
+          },
+          "reduced": {
+            "title": "La meta, contata nelle strade",
+            "setting": "Lo stesso viaggio, strade di transito a 120 km/h, ricerca con la meta.",
+            "reads": "Wikipedia: la ricerca con la meta equivale a quella di Dijkstra con i tempi delle strade modificati.",
+            "why": "Verifica la ricerca con la meta: i tempi modificati, migliorati giro dopo giro senza ordine, danno 540 s come la pagina. Esattamente uguale."
+          },
+          "europe": {
+            "title": "Circa metà di tutti gli incroci",
+            "setting": "Ricerca uguale, strade di transito a 80 km/h, con il fiume; media su 60 viaggi.",
+            "reads": "Bast e altri, 2015: nella rete dell’Europa occidentale, 18,0 milioni di incroci, la ricerca di Dijkstra ne guarda in media 9 326 696, cioè il 51,8 %.",
+            "why": "Verifica se la piccola città va bene: dà il 48,0 %, cioè il 7 % in meno. È ammesso il 10 %, perché 60 viaggi oscillano e una città non è un continente."
+          }
+        }
+      },
+      "symbols": {
+        "routefinder_N0": "incroci guardati senza meta",
+        "routefinder_N1": "incroci guardati con la meta",
+        "routefinder_D": "isolati dalla partenza alla meta, in linea retta",
+        "routefinder_T": "tempo della via più rapida, in s",
+        "routefinder_l": "lunghezza di un isolato, 500 m",
+        "routefinder_v0": "velocità delle strade secondarie, in m/s",
+        "routefinder_tj": "tempo più breve dalla partenza all’incrocio j, in s",
+        "routefinder_ti": "tempo più breve dalla partenza all’incrocio vicino i, in s",
+        "routefinder_vij": "velocità sulla strada da i a j, in m/s",
+        "routefinder_dr": "tempo modificato della strada da i a j, in s",
+        "routefinder_d": "tempo della strada da i a j, in s",
+        "routefinder_s": "tempo stimato del resto da i e da j, in s",
+        "routefinder_p": "quota degli incroci guardati, in %",
+        "routefinder_N": "tutti gli incroci della rete"
+      }
+    }
+  }
+}

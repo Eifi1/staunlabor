@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "staircaseswitch": {
+      "at": {
+        "stairs": "A lépcső alján van egy kapcsoló, a tetején egy másik, és mindkettő ugyanahhoz a lámpához tartozik. Lent felkapcsoljuk a fényt, fent lekapcsoljuk. Legközelebb talán minden fordítva áll, és mégis működik.",
+        "play": "Itt nyitva látható az áramkör, a hálózat helyett elemmel: két kapcsoló és köztük egy vezetékpár. Legfeljebb hat kapcsolót építhet be, és összehasonlításul egyszerű kapcsolókat is választhat. Az oldal az elvet mutatja, nem azt, hogyan kell egy házat bekötni."
+      },
+      "view_circuit": "Kapcsolási rajz: balra az elem, középen a kapcsolók, jobbra a lámpa",
+      "view_map": "A lámpa a kapcsolók minden állásában: sárga, ahol világít, gyűrűvel a mostani állásnál",
+      "map_caption": "Minden mező az összes kapcsoló egy állása, a sárga fényt jelent. Gyűrű: az Ön állása. Pontok: ahová egyetlen kattintás vezet.",
+      "scene": {
+        "up": "{{k}}. kapcsoló: fent",
+        "down": "{{k}}. kapcsoló: lent",
+        "one": "{{k}}. kapcsoló",
+        "range": "{{from}}–{{to}}. kapcsoló"
+      },
+      "play": {
+        "title": "Kattintgassa a kapcsolókat",
+        "hint": "Koppintson egy kapcsolóra. Billentyűzettel: Tab és Enter. Sárga minden vezeték, amely az elem pozitív pólusával van összekötve, és ha ég a lámpa, az egész kör.",
+        "someone": "Valaki kapcsol egyet",
+        "wiring": "Kapcsolás",
+        "wirings": {
+          "stairs": "Lépcsővilágítás",
+          "series": "Egymás után",
+          "parallel": "Egymás mellett"
+        },
+        "count": "Kapcsolók",
+        "flips": "Kattintások",
+        "changed": "ebből hatásos",
+        "working": "Most ható kapcsolók",
+        "of": "ennyiből: {{n}}",
+        "this_wiring": "Ez a kapcsolás, minden állásban",
+        "share": "Hatásos kattintások",
+        "light": "Állások fénnyel",
+        "contacts": "Érintkezők",
+        "caption": {
+          "stairs": "Az első kapcsoló két vezeték közül választ egyet, és az utolsó is. A köztük lévők a párt egyenesen átengedik vagy felcserélik.",
+          "series": "Egyszerű kapcsolók egymás után, a lent azt jelenti: zárt. A lámpának mindegyik kell.",
+          "parallel": "Egyszerű kapcsolók egymás mellett, a lent azt jelenti: zárt. A lámpának egy is elég."
+        },
+        "status": {
+          "stairs_on": "Fény. Lent álló kapcsolók: {{n}}, páros szám.",
+          "stairs_off": "Sötét. Lent álló kapcsolók: {{n}}, páratlan szám.",
+          "series_on": "Fény. Minden kapcsoló lent van.",
+          "series_off": "Sötét. Legalább egy kapcsoló fent van, és megszakítja a kört.",
+          "parallel_on": "Fény. Legalább egy kapcsoló lent van, és zárja a kört.",
+          "parallel_off": "Sötét. Minden kapcsoló fent van.",
+          "idle": "Az utolsó kattintásnak nem volt hatása."
+        }
+      },
+      "model": {
+        "intro": "Az egyszerű kapcsoló megszakít egy vezetéket. A lépcső két kapcsolója mást tesz: választ. Két vezeték fut köztük. Az első kapcsoló az elemet a kettő egyikére köti, az utolsó a kettő egyikéről veszi az áramot a lámpának. Ha mindkettő ugyanazt a vezetéket választotta, a kör zárt.",
+        "between": "Az ilyen kapcsoló neve váltókapcsoló. Minden további helyhez egy keresztkapcsoló kerül közéjük. Ez a vezetékpárt egyenesen átengedi vagy felcseréli. Egy kattintás rajta tehát mindig a másik vezetékre viszi az áramot.",
+        "rule": "Ha végigkövetjük a vezetéket az összes kapcsolón, egyszerű szabály marad: a lámpa akkor ég, ha páros számú kapcsoló áll lent. A nulla is páros. A ⊕ jel összead, és csak azt tartja meg, hogy az eredmény páros vagy páratlan. A neve „kizáró vagy”. Az elöl álló 1 a bekötésből ered: ha az utolsó kapcsolónál felcseréljük a két vezetéket, eltűnik, és a páratlan számoknál lesz fény.",
+        "flip": "Bármelyik kapcsoló átkattintása eggyel változtatja a lent állók számát. A párosból páratlan lesz és fordítva. Ezért a lámpa mindig vált, tekintet nélkül a többi kapcsolóra.",
+        "many": "Több kattintás után csak az számít, hogy páros vagy páratlan sok volt-e. Hogy ki kapcsolt és milyen sorrendben, mindegy.",
+        "alone": "Ennek ára van: egyetlen kapcsolón nem látszik, hogy ég-e a fény. Ha fent áll, a lámpa a többi kapcsoló állásainak pontosan a felében ég.",
+        "rules": "Van-e más szabály is, amelynél minden kattintás hat? Két kapcsolónál 16-féleképpen lehet megszabni, mely állásokban legyen fény, háromnál 256-féleképpen. Mindig csak kettő felel meg: fény párosnál vagy fény páratlannál. Mert amint a lámpa egy állásra eldőlt, kattintásról kattintásra eldől az összes többire is.",
+        "history": "Claude Shannon 1937-ben, az MIT-n írt szakdolgozatában megmutatta, hogy kapcsolókkal számolni lehet. Egyik példája „az ismert áramkör, amellyel egy fény n helyről kezelhető”. Ugyanezen az ötleten alapul, hogy a számítógépek kapcsolókkal össze tudnak adni.",
+        "others": "Ott is a páros vagy páratlan dönt:"
+      },
+      "computed": {
+        "system": "Itt nem fut differenciálegyenlet. Az oldal végigköveti a vezetéket az elemtől minden kapcsolón át, és megnézi, eljut-e a lámpáig. Az összes állásra vonatkozó számokat egyenként számolja meg: hat kapcsolónál 64 állást, mindegyikben hat kattintással.",
+        "contacts": "Ennyi érintkező kell a lépcsővilágításhoz: kettő a két szélső váltókapcsoló mindegyikében, négy minden közbülső keresztkapcsolóban. Két kapcsolónál ez 4, hatnál 20.",
+        "share": "Egyszerű kapcsolóknál egymás után csak akkor hat egy kattintás, ha az összes többi zárt, egymás mellett pedig csak akkor, ha az összes többi nyitott. Ez a többi kapcsolónak egy-egy állása. Két kapcsolónál a kattintások fele hat, hatnál már csak körülbelül minden harmincadik, ha minden állás egyforma gyakori.",
+        "map": "Az áramkör alatti tábla úgy rendezi az állásokat, hogy a szomszédok pontosan egy kapcsolóban térnek el. Ennek a sorrendnek Gray-kód a neve. A bal és a jobb szél is szomszédos, ugyanígy a felső és az alsó.",
+        "left_out": "Kimaradt: a feszültség és az áram, az a pillanat, amikor egy érintkező két vezeték között áll, és a házi szerelés minden előírása. Sok lépcsőházban ilyen kapcsolók helyett nyomógombok vannak, amelyek mind ugyanazt a relét működtetik. Ott a relé jegyzi meg, hogy ég-e a fény. Itt az emlékezet a kapcsolókban van."
+      },
+      "symbols": {
+        "L": "1, ha a lámpa ég, különben 0",
+        "s": "1, ha az ilyen számú kapcsoló lent áll, különben 0",
+        "n": "a kapcsolók száma",
+        "xor": "„kizáró vagy”: összeadás, páratlannál 1, párosnál 0",
+        "after": "a lámpa egy kattintás után, 1 vagy 0",
+        "Lm": "a lámpa m kattintás után, 1 vagy 0",
+        "L0": "a lámpa kezdetben, 1 vagy 0",
+        "m": "a kattintások száma",
+        "mod": "osztási maradék: 1, ha m páratlan, különben 0",
+        "K": "az érintkezők száma",
+        "w": "a lámpát megváltoztató kattintások aránya, egyszerű kapcsolóknál"
+      },
+      "trick": {
+        "stairs": "Lépcsővilágítás: minden szomszéd más.",
+        "series": "Egymás után: 16 állásból egyben van fény.",
+        "parallel": "Egymás mellett: 16 állásból egyben van sötét.",
+        "view_stairs": "Tizenhat mező sakktáblamintában, közülük nyolc sárga",
+        "view_series": "Tizenhat mező, közülük egy sárga",
+        "view_parallel": "Tizenhat mező, egy kivételével mind sárga"
+      },
+      "sweet": {
+        "trick": "A két kapcsoló egyike sem kapcsol fel vagy le. Mindkettő csak választ két vezeték közül, és a lámpa akkor ég, ha ugyanazt választották. Egy kattintás az „egyformából” mindig „különbözőt” csinál, a „különbözőből” pedig „egyformát”.",
+        "map": "Ha négy kapcsoló összes állását mezőkként rajzoljuk fel úgy, hogy egy kattintás mindig szomszédos mezőre vezessen, látszik a különbség. A lépcsővilágításnál sakktábla keletkezik: minden lépés színt vált. Egyszerű kapcsolóknál a legtöbb lépés sötétből sötétbe vagy fényből fénybe vezet.",
+        "answer": "Hogyan kezelheti tehát két kapcsoló ugyanazt a lámpát? Egy helyett két vezeték fut köztük, és mindkét végen kiválasztjuk az egyiket. Így nem számít, hogyan áll a másik kapcsoló."
+      }
+    },
+    "checks": {
+      "cases": {
+        "staircaseswitch": {
+          "two": {
+            "title": "Két kapcsoló: fény két állásban",
+            "setting": "Lépcsővilágítás két kapcsolóval, mindkettő lent; a szám az „Állások fénnyel” alatt áll.",
+            "reads": "Wikipedia, Multiway switching: négy állásból kettőben van fény, kettőben nincs.",
+            "why": "A követett vezetéket ellenőrzi két kapcsolónál. Akkor van fény, ha mindkettő fent vagy mindkettő lent áll. Pontosan ugyanannyi."
+          },
+          "three": {
+            "title": "Három kapcsoló: fény négy állásban",
+            "setting": "Lépcsővilágítás három kapcsolóval, kettő lent; a szám az „Állások fénnyel” alatt áll.",
+            "reads": "Wikipedia, Multiway switching: nyolc állásból négyben van fény, négyben nincs.",
+            "why": "A középső keresztkapcsolót ellenőrzi. Fény van, ha egy kapcsoló sincs lent, ez egy állás, és ha kettő van lent, ez három állás. Pontosan ugyanannyi."
+          },
+          "parity": {
+            "title": "A vezeték követi a párost és a páratlant",
+            "setting": "Lépcsővilágítás öt kapcsolóval, három lent: sötét.",
+            "reads": "Wikipedia, Exclusive or: több bemenetnél az eredmény pontosan akkor igaz, ha páratlan számú bemenet igaz.",
+            "why": "A szabályt ellenőrzi anélkül, hogy használná: mind a 32 állásban végigköveti a vezetéket, és mellette megszámolja a lent álló kapcsolókat. Mind a 32 egyezik. Pontosan ugyanannyi."
+          },
+          "any": {
+            "title": "Minden kattintás hat",
+            "setting": "Lépcsővilágítás hat kapcsolóval, kettő lent; a szám a „Hatásos kattintások” alatt áll.",
+            "reads": "Shannon, 1937: ha bármelyik helyen megváltoztatjuk a kapcsolót, a fény kialszik, ha égett, és kigyullad, ha nem égett.",
+            "why": "Shannon mondatát ellenőrzi a hat kapcsolónál lehetséges mind a 384 kattintáson. Mindegyik megváltoztatja a lámpát, tehát 100 %. Pontosan ugyanannyi."
+          },
+          "contacts": {
+            "title": "Hat hely, 20 érintkező",
+            "setting": "Lépcsővilágítás hat kapcsolóval; a szám az „Érintkezők” alatt áll.",
+            "reads": "Shannon, 1937: az n helyhez való áramkör 4(n − 1) elemet igényel.",
+            "why": "A megrajzolt áramkör részeit ellenőrzi: kétszer két érintkező a széleken, négyszer négy közöttük. Pontosan ugyanannyi."
+          },
+          "series": {
+            "title": "Egymás után nyolcból egy kattintás hat",
+            "setting": "Négy egyszerű kapcsoló egymás után, közülük három lent; a szám a „Hatásos kattintások” alatt áll.",
+            "reads": "Wikipedia, Series and parallel circuits: a sorba kötött kapcsolók csak akkor engednek át áramot, ha mind zárt.",
+            "why": "Az egyszerű kapcsolókkal való összevetést ellenőrzi, minden állásra megszámolva. Pontosan ugyanannyi.",
+            "step": "Egy kattintás csak akkor hat, ha a másik három kapcsoló zárt. Ez a nyolc állásuk egyike, tehát 12,5 %."
+          }
+        }
+      },
+      "symbols": {
+        "staircaseswitch_H": "a fényes állások száma",
+        "staircaseswitch_n": "a kapcsolók száma",
+        "staircaseswitch_L": "1, ha a lámpa ég, különben 0",
+        "staircaseswitch_s": "1, ha a kapcsoló lent áll, különben 0",
+        "staircaseswitch_xor": "összeadás, páratlannál 1, párosnál 0",
+        "staircaseswitch_after": "a lámpa egy kattintás után",
+        "staircaseswitch_K": "az érintkezők száma",
+        "staircaseswitch_w": "a hatásos kattintások aránya"
+      }
+    }
+  }
+}

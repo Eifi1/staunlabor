@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "moonresonance": {
+      "view_sky": "Jupiter vu d’en haut avec les lunes Io, Europe et Ganymède, deux traits vers leurs points de rencontre et l’angle entre eux",
+      "view_angle": "Courbe : l’angle entre les deux points de rencontre pendant douze ans",
+      "view_places": "Deux lignes : dans quelle direction Io et Europe se rencontrent, et dans laquelle Europe et Ganymède, pendant 500 jours",
+      "moons": {
+        "io": "Io",
+        "europa": "Europe",
+        "ganymede": "Ganymède"
+      },
+      "scene": {
+        "day": "Jour {{value}}",
+        "angle": "Angle {{value}}°",
+        "inner": "Io et Europe",
+        "outer": "Europe et Ganymède"
+      },
+      "at": {
+        "moons": "Trois grandes lunes tournent en cadence autour de Jupiter. Pendant que Ganymède fait un tour, Europe en fait presque exactement deux et Io quatre. Quand une lune dépasse la suivante, les deux sont un instant alignées avec Jupiter. C’est leur point de rencontre.",
+        "task": "Deux traits montrent où Io rencontre Europe et où Europe rencontre Ganymède. Les deux endroits se font face. Faites perdre la cadence à Io et regardez pendant douze ans ce qui se passe."
+      },
+      "play": {
+        "title": "Faites perdre la cadence à Io",
+        "hint": "Donnez de l’avance à Io ou allongez son tour. Les lunes se rattrapent-elles ? Coupez ensuite leur attraction mutuelle.",
+        "pace": "Accéléré",
+        "pace_laps": "Tours",
+        "pace_years": "Années",
+        "caption_laps": "Un jour dure ici une seconde. Jupiter et les orbites sont à l’échelle, les lunes sont dessinées beaucoup trop grandes. L’arc montre l’angle entre les points de rencontre.",
+        "caption_years": "Trois mois durent ici une seconde. À cette allure, les lunes ne seraient qu’un tourbillon. Elles sont donc montrées telles qu’elles sont à une rencontre sur deux d’Io et d’Europe.",
+        "ahead": "Avance d’Io au départ",
+        "ahead_hint": "Zéro est la place où les trois sont en cadence. Moins veut dire qu’Io est en retard.",
+        "longer": "Tour d’Io plus long de",
+        "longer_hint": "Il s’agit de la durée du tour au départ. Un dixième de pour cent, c’est deux minutes et demie. Moins veut dire plus court.",
+        "pull": "Les lunes s’attirent",
+        "pull_hint": "Coupé, seul Jupiter attire encore.",
+        "io_tile": "Un tour d’Io",
+        "europa_tile": "Un tour d’Europe",
+        "ganymede_tile": "Un tour de Ganymède",
+        "swing_tile": "Un aller-retour",
+        "days": "jours",
+        "years": "ans",
+        "status": {
+          "kept": "En cadence : pendant douze ans, l’angle reste à 180°, à {{off}}° près.",
+          "swings": "Les trois tiennent ensemble pendant douze ans. L’angle oscille entre {{low}}° et {{high}}°, un aller-retour en {{years}} ans.",
+          "swings_long": "Les trois tiennent ensemble pendant douze ans. L’angle oscille entre {{low}}° et {{high}}°. Ce n’est pas assez long pour un aller-retour.",
+          "lost": "Cadence perdue : après {{day}} jours, les deux points de rencontre se confondent. L’angle n’oscille plus, il glisse au-delà.",
+          "alone": "Chaque lune va de son côté. En douze ans, l’angle se décale de {{turn}}°, et rien ne le ramène."
+        }
+      },
+      "angle": {
+        "axis": "Angle",
+        "years": "Années",
+        "caption": "L’angle entre les deux points de rencontre. Le trait vertical est le jour présent. Si la courbe sort en haut, elle rentre en bas."
+      },
+      "places": {
+        "axis": "Direction",
+        "days": "Jours",
+        "caption": "Dans quelle direction se trouvent les points de rencontre. Les deux lignes descendent avec la même pente et restent à 180° l’une de l’autre. À exactement 1 : 2 : 4, elles seraient horizontales."
+      },
+      "model": {
+        "intro": "La cadence tient à un seul angle. Pour le former, il faut la longitude moyenne λ de chaque lune. Elle dit où en serait la lune si elle tournait tout à fait régulièrement.",
+        "places": "Dans cette direction se rencontrent Io et Europe, et dans celle-ci Europe et Ganymède. À la rencontre, les longitudes des deux lunes sont égales, et le membre de droite vaut exactement cette longitude. Entre-temps, la valeur change à peine, car la lune intérieure va presque deux fois plus vite.",
+        "angle": "L’angle du premier endroit au second. On l’appelle angle de Laplace.",
+        "paces": "Si l’angle ne bouge pas, les deux endroits se déplacent aussi vite l’un que l’autre. À exactement 1 : 2 : 4, on aurait zéro. On mesure 0,74° par jour, à reculons.",
+        "pendulum": "Si l’on trouble la cadence, l’angle se comporte à peu près comme un pendule au repos à 180°. Dans le modèle, une petite oscillation dure 5,6 ans, une grande davantage. Le pendule n’est qu’une image ; la page calcule avec les forces.",
+        "real": "Les trois vraies lunes oscillent aussi, un aller-retour en 2000 jours environ. Mais de quelques centièmes de degré seulement.",
+        "origin": "Pierre-Simon Laplace fut le premier à comprendre pourquoi la cadence tient. Comment les lunes y sont entrées reste ouvert. Peut-être les marées ont-elles élargi leurs orbites jusqu’à ce qu’elles s’accrochent. Peut-être était-ce déjà le cas à la naissance des lunes.",
+        "io_link": "La cadence garde l’orbite d’Io légèrement elliptique, et cela chauffe la lune :",
+        "kirkwood_link": "Une cadence semblable peut aussi vider des orbites :"
+      },
+      "computed": {
+        "steps": "La page calcule les trois lunes sur douze ans, par pas d’un dixième de jour. À chaque pas, chaque lune avance un peu sur son ellipse autour de Jupiter. Elle reçoit en plus une poussée de tout ce que cette ellipse ignore.",
+        "force": "L’accélération d’une lune. D’abord Jupiter attire, comme s’il était une boule. La deuxième ligne est son aplatissement. La troisième est l’attraction des deux autres lunes ; sa dernière fraction est là parce que celles-ci tirent aussi sur Jupiter.",
+        "start": "Les orbites de départ ont été cherchées pour que les tours durent le temps mesuré et que l’angle soit au repos. Que la cadence tienne, à quelle vitesse l’angle oscille et quel trouble il supporte, cela sort du calcul.",
+        "limits": "Pendant les douze ans du calcul, les trois tiennent ensemble si Io part avec 120° d’avance, à 125° non. Mais si près de la limite, la cadence peut encore se perdre plus tard : à 120°, cela arrive dans le modèle après 23 ans. Pendant douze ans, la cadence supporte un tour plus long de 0,2 %, mais pas un tour plus court de 0,2 %.",
+        "left_out": "Sont laissés de côté la lune Callisto, le Soleil, l’inclinaison des orbites et les marées. Les marées amortissent l’oscillation à la longue. Ici, l’angle continue d’osciller sans s’amortir."
+      },
+      "sweet": {
+        "answer": "Les lunes s’attirent, le plus fort quand l’une dépasse l’autre. En cadence, les deux points de rencontre sont toujours à l’opposé l’un de l’autre. Les petites tractions ne s’annulent donc pas, elles s’ajoutent. Si Io prend de l’avance, ses tours s’allongent un peu, jusqu’à ce qu’elle recule. Si elle est en retard, ils raccourcissent. Ainsi l’angle oscille autour de 180° au lieu de filer.",
+        "almost": "Le rapport 1 : 2 : 4 n’est qu’approché. Europe met 2,007 fois plus de temps qu’Io, et Ganymède 2,015 fois plus qu’Europe. C’est pourquoi les points de rencontre se déplacent lentement à reculons, un tour en 487 jours. Mais tous deux vont aussi vite. Ce qui est fixe, c’est l’angle entre eux, pas le rapport.",
+        "triple": "C’est pourquoi les trois ne sont jamais alignées du même côté. Quand Io et Europe se rencontrent, Ganymède est à un quart de tour."
+      },
+      "symbols": {
+        "lam_i": "longitude moyenne d’Io",
+        "lam_e": "longitude moyenne d’Europe",
+        "lam_g": "longitude moyenne de Ganymède",
+        "l_ie": "direction dans laquelle Io et Europe se rencontrent",
+        "l_eg": "direction dans laquelle Europe et Ganymède se rencontrent",
+        "phi": "angle entre les deux points de rencontre",
+        "n_i": "allure moyenne d’Io, angle par jour",
+        "n_e": "allure moyenne d’Europe",
+        "n_g": "allure moyenne de Ganymède",
+        "omega": "à quelle vitesse le pendule oscille",
+        "T": "durée d’une petite oscillation",
+        "r": "position de la lune i, depuis Jupiter",
+        "rj": "position d’une autre lune j, depuis Jupiter",
+        "rij": "distance entre les deux lunes",
+        "gmi": "constante de gravitation fois la masse de Jupiter et de la lune i",
+        "gm": "constante de gravitation fois la masse de Jupiter",
+        "gmj": "constante de gravitation fois la masse de la lune j",
+        "J2": "aplatissement de Jupiter, 0,0148",
+        "R": "rayon de Jupiter à l’équateur, 71 492 km"
+      }
+    },
+    "checks": {
+      "cases": {
+        "moonresonance": {
+          "io": {
+            "title": "Le tour d’Io : 1,769138 jour",
+            "setting": "Tout en cadence, les lunes s’attirent.",
+            "reads": "La durée moyenne d’un tour est un tour complet divisé par l’allure moyenne.",
+            "why": "Vérifie que le départ du calcul donne le tour mesuré. Il a été cherché pour cela ; le cas ne dit rien de la cadence."
+          },
+          "europa": {
+            "title": "Le tour d’Europe : 3,551181 jours",
+            "setting": "Comme ci-dessus.",
+            "reads": "La même chose pour Europe.",
+            "why": "Vérifie la deuxième lune. Avec Io, elle montre que les tours ne sont pas exactement dans le rapport 1 : 2."
+          },
+          "places": {
+            "title": "Le point de rencontre se déplace de 0,74° par jour",
+            "setting": "Tout en cadence.",
+            "reads": "C’est la vitesse à laquelle recule l’endroit où Europe rencontre Ganymède.",
+            "why": "Vérifie le petit reste qui sépare du rapport exact. C’est la différence de deux grands nombres : une erreur d’une seconde par tour se voit ici."
+          },
+          "swing": {
+            "title": "Un aller-retour : 2000 jours environ",
+            "setting": "Io part avec 20° d’avance.",
+            "reads": "La durée d’une oscillation de l’angle de Laplace.",
+            "why": "Vérifie avec quelle force les lunes se ramènent. Rien n’a été réglé sur cette valeur. On admet 5 %, car la source dit seulement « environ 2000 jours »."
+          },
+          "quarter": {
+            "title": "Ganymède à un quart de tour",
+            "setting": "Tout en cadence, au jour 500.",
+            "reads": "C’est l’écart entre Ganymède et les deux autres quand Io et Europe se rencontrent.",
+            "why": "Vérifie que les trois ne sont jamais alignées du même côté. L’angle tremble un peu à chaque rencontre, on admet donc 0,2 %.",
+            "step": "À la rencontre, le λ d’Io et le λ d’Europe sont égaux. Il reste alors de l’angle de Laplace deux fois l’écart de Ganymède. Deux fois l’écart font 180°, l’écart est donc de 90°."
+          },
+          "alone": {
+            "title": "Io seule : 1,7733 jour",
+            "setting": "Sans attraction entre les lunes, le tour d’Io plus long de 0,1 %.",
+            "reads": "La troisième loi de Kepler pour l’orbite d’Io.",
+            "why": "Vérifie le calcul de l’orbite sans les autres lunes. La loi vaut pour un Jupiter parfaitement rond. Son aplatissement raccourcit le tour de 0,13 %, on admet donc 0,2 %.",
+            "step": "Le demi-grand axe au départ est de 422 053,5 km. Un tour plus long de 0,1 % signifie que T², et donc a³, sont plus grands d’un facteur 1,001²."
+          }
+        }
+      },
+      "symbols": {
+        "moonresonance_T": "durée d’un tour",
+        "moonresonance_n": "allure moyenne, angle par jour",
+        "moonresonance_dist": "écart de Ganymède à Io et Europe lors de leur rencontre",
+        "moonresonance_Ts": "durée d’une oscillation",
+        "moonresonance_a": "demi-grand axe de l’orbite d’Io",
+        "moonresonance_GM": "constante de gravitation fois la masse de Jupiter et d’Io",
+        "moonresonance_lam_i": "longitude moyenne d’Io",
+        "moonresonance_lam_e": "longitude moyenne d’Europe",
+        "moonresonance_lam_g": "longitude moyenne de Ganymède",
+        "moonresonance_phi": "angle entre les deux points de rencontre",
+        "moonresonance_n_e": "allure moyenne d’Europe",
+        "moonresonance_n_g": "allure moyenne de Ganymède"
+      }
+    }
+  }
+}

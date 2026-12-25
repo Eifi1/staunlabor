@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "rulerbuzz": {
+      "at": {
+        "pluck": "Legen Sie ein Lineal so auf den Tisch, dass ein Stück übersteht. Drücken Sie es an der Kante fest, biegen Sie das freie Ende hinunter und lassen Sie los. Steht viel über, sehen Sie es schwingen; schieben Sie es zurück, wird daraus ein Ton, und der steigt.",
+        "you": "Hier zupfen Sie zwei Lineale zugleich: eines, das Sie einstellen, und darunter das gleiche, das halb so weit übersteht. Zählen Sie mit, wie oft das kurze schwingt, während das lange einmal schwingt."
+      },
+      "view_scene": "Zwei Lineale von der Seite, je auf einem Tisch mit einem Finger festgehalten; das untere steht halb so weit über die Kante wie das obere, beide schwingen",
+      "view_trace": "Der Ort der beiden Linealspitzen während zweier Schwingungen des langen Lineals",
+      "view_tones": "Die Frequenz je nach überstehender Länge für Stahl, Buche und Polystyrol: Sie fällt erst steil, dann immer flacher",
+      "scene": {
+        "table": "Tisch",
+        "finger": "Finger",
+        "tone": "{{long}} cm: {{hz}} Hz"
+      },
+      "chart": {
+        "axis_time": "Millisekunden seit dem Loslassen",
+        "axis_length": "cm über der Kante",
+        "whole": "wie eingestellt",
+        "half": "halb so lang",
+        "trace_caption": "Wo die beiden Spitzen sind: 0 ist die Tischebene, −1 der Ort beim Loslassen. Drückt der Finger an der Kante, sind es glatte Schwingungen. Drückt er dahinter, dauert der obere Bogen länger als der untere und reicht ab etwa 1 cm Abstand auch höher.",
+        "tones_caption": "Die Frequenz über der Länge für drei Lineale von 1 mm Dicke, an der Kante festgehalten. Gestrichelt 20 Hz: Darunter hört das Ohr keinen Ton mehr."
+      },
+      "play": {
+        "title": "Zupfen und zählen",
+        "hint": "Verschieben Sie zuerst die Länge und vergleichen Sie die beiden Frequenzen. Rücken Sie dann den Finger von der Kante weg.",
+        "caption": "{{times}}-mal verlangsamt, der Ausschlag vergrössert. Nach 40 Schwingungen des langen Lineals wird neu gezupft.",
+        "length": "Überstehende Länge",
+        "length_hint": "Von der Tischkante bis zur Spitze des oberen Lineals. Das untere steht halb so weit über.",
+        "gap": "Finger hinter der Kante",
+        "gap_hint": "Bei 0 drückt der Finger genau an der Kante. Sonst hebt das Lineal nach oben von der Kante ab und schlägt auf dem Rückweg wieder auf.",
+        "thickness": "Dicke",
+        "thickness_hint": "Doppelt so dick heisst doppelt so schnell. Die Breite spielt keine Rolle.",
+        "material": "Material",
+        "steel": "Stahl",
+        "beech": "Buche",
+        "polystyrene": "Polystyrol",
+        "whole": "Eingestelltes Lineal",
+        "half": "Halb so langes Lineal",
+        "up": "Spitze oben",
+        "up_note": "Frequenz des Lineals in der Luft",
+        "down": "Spitze unten",
+        "down_note": "Frequenz des Lineals auf der Kante",
+        "lost": "In Obertöne, langes",
+        "lost_half": "In Obertöne, kurzes",
+        "lost_note": "der Energie bei jedem Wechsel",
+        "sound_hint": "Erst das lange, dann das kurze Lineal in der wirklichen Tonhöhe, gleich laut, solange der Film läuft. Kleine Lautsprecher geben die tiefen Töne kaum wieder.",
+        "status": {
+          "edge": "Der Finger drückt an der Kante: Das halb so lange Lineal schwingt genau viermal so schnell.",
+          "behind": "Der Finger drückt hinter der Kante: Das halb so lange Lineal schwingt nur {{ratio}}-mal so schnell."
+        },
+        "heard": {
+          "both": "Beide schwingen schnell genug für einen hörbaren Ton.",
+          "short": "Das lange schwingt weniger als 20 Mal pro Sekunde, sein Grundton ist zu tief zum Hören; der des kurzen ist zu hören.",
+          "none": "Beide schwingen weniger als 20 Mal pro Sekunde, ihr Grundton ist zu tief zum Hören."
+        }
+      },
+      "model": {
+        "tone_intro": "Das Stück über der Kante ist ein Balken, der an einem Ende festgehalten wird und am andern frei ist. Biegt man ihn, zieht ihn seine Steifigkeit zurück; seine Masse lässt ihn über die Mitte hinausschwingen.",
+        "tone": "Die Frequenz der langsamsten Schwingung. Die Länge steht im Quadrat unter dem Bruchstrich: halb so lang, viermal so schnell. Die Dicke zählt einfach, die Breite gar nicht, denn ein breiteres Lineal ist im gleichen Mass steifer und schwerer.",
+        "tone_numbers": "Ein Stahllineal von 1 mm Dicke, das 15 cm übersteht, schwingt mit 36.1 Hz, bei 7.5 cm mit 144.5 Hz.",
+        "round_intro": "Drückt der Finger etwas hinter der Kante, wechseln sich zwei Lineale ab. Ist die Spitze oben, hebt das Lineal von der Kante ab und schwingt vom Finger an, also länger. Kommt sie herunter, schlägt es auf die Kante, und nur noch das Stück davor schwingt weit.",
+        "round": "Eine ganze Schwingung besteht aus einer halben von jeder Art. Ihre Dauer ist das Mittel der beiden Schwingungsdauern.",
+        "round_numbers": "Mit dem Finger 1 cm hinter der Kante sind es beim Lineal vom Anfang 31.7 Hz oben und 35.0 Hz unten, zusammen 33.3 Hz. Das halb so lange kommt auf 123.0 Hz, das 3.7-Fache statt des Vierfachen.",
+        "slap": "Bei jedem Wechsel passt die Bewegung nicht ganz zur neuen Form. Was nicht passt, geht in schnellere Schwingungen, die Obertöne. Im Modell sind das mit dem Finger 1 cm hinter der Kante 0.1 % der Energie beim langen und 0.5 % beim kurzen Lineal, mit 3 cm schon 1.0 % und 3.6 %."
+      },
+      "computed": {
+        "edge_intro": "Liegt das Lineal auf der Kante, ist es am Finger eingespannt, an der Kante gestützt und an der Spitze frei. Vor und hinter der Kante müssen Neigung und Biegung gleich sein. Daraus folgt eine Gleichung für die Frequenz, die sich nur durch Eingrenzen lösen lässt.",
+        "edge": "Gesucht ist das kleinste x. Seine Quadratzahl tritt in der Formel für die Frequenz an die Stelle von 3.516. Rückt der Finger an die Kante, wird x zu 1.8751, und das Quadrat davon ist 3.516.",
+        "chosen": "Gewählt haben wir, wie schnell die Schwingung abklingt: Gütefaktor 50, das untere Ende dessen, was Selfridge und seine Mitautoren in ihrem Klangmodell einstellen lassen. Steifigkeit und Dichte sind Werte aus Tabellen; Ihr Lineal kann davon abweichen.",
+        "left_out": "Weggelassen: was die Obertöne nach einem Schlag tun und wie sie den nächsten verändern, dass sich das Lineal auch hinter dem Finger bewegt, dass ein Finger nachgibt, und der Klang des Tisches. Ein wirkliches Lineal klingt darum rauer.",
+        "sound": "Zu hören ist die Beschleunigung der Spitze, ohne die Obertöne des Aufschlags. Der Ton bleibt stumm, bis Sie ihn einschalten; gespeichert oder gesendet wird nichts."
+      },
+      "sweet": {
+        "answer": "Ein kürzeres Lineal ist viel steifer und dazu leichter. Halb so lang braucht es achtmal so viel Kraft, um die Spitze gleich weit zu biegen, und es schwingt nur die halbe Masse. Zusammen macht das sechzehn, und die Frequenz wächst mit der Wurzel daraus: viermal so hoch, also zwei Oktaven.",
+        "string": "Eine Saite, die man halbiert, klingt nur doppelt so hoch, eine Oktave. Sie wird von ihrer Spannung zurückgezogen, das Lineal von seiner eigenen Steifigkeit.",
+        "material": "Stahl ist 17-mal so steif wie Buche, aber auch 11-mal so schwer. Gleich dick und gleich lang klingt er darum nur 1.24-mal so hoch. Polystyrol ist leicht, aber sehr weich und bleibt weit zurück. Ein Stahllineal von 1 mm Dicke, an der Kante festgehalten, schwingt ab etwa 20 cm weniger als 20 Mal pro Sekunde: Sein Grundton ist dann zu tief zum Hören.",
+        "table": "Und das Schnarren? Das kommt vom Tisch. Drückt der Finger nicht genau an der Kante, schlägt das Lineal bei jeder Schwingung auf. Dieses Zusammenspiel gebe dem Lineal seinen typischen Klang, schreiben Selfridge und seine Mitautoren, die ihn 2022 für Filmgeräusche nachgebildet haben.",
+        "fork": "Zwei solche Balken, die gegeneinander schwingen, sind eine Stimmgabel:",
+        "bars": "Und so klingen Stäbe, die an beiden Enden frei sind:"
+      },
+      "symbols": {
+        "f": "Frequenz, Schwingungen pro Sekunde",
+        "d": "Dicke des Lineals",
+        "L": "Länge über der Kante",
+        "E": "Elastizitätsmodul, die Steifigkeit des Materials",
+        "rho": "Dichte des Materials",
+        "fo": "Frequenz des Lineals, solange die Spitze oben ist",
+        "fu": "Frequenz des Lineals, solange die Spitze unten ist",
+        "x": "Zahl für die Schwingung des Stücks vor der Kante",
+        "p": "dieselbe Zahl für das Stück zwischen Finger und Kante",
+        "a": "Abstand des Fingers von der Kante"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rulerbuzz_f": "Frequenz, Schwingungen pro Sekunde",
+        "rulerbuzz_d": "Dicke des Lineals",
+        "rulerbuzz_L": "Länge über der Kante",
+        "rulerbuzz_E": "Elastizitätsmodul, die Steifigkeit des Materials",
+        "rulerbuzz_rho": "Dichte des Materials",
+        "rulerbuzz_fo": "Frequenz des Lineals, solange die Spitze oben ist",
+        "rulerbuzz_fu": "Frequenz des Lineals, solange die Spitze unten ist",
+        "rulerbuzz_a": "Abstand des Fingers von der Kante",
+        "rulerbuzz_Lo": "Länge vom Finger bis zur Spitze",
+        "rulerbuzz_Lu": "Länge eines an der Kante festgehaltenen Lineals, das gleich schnell schwingt"
+      },
+      "cases": {
+        "rulerbuzz": {
+          "tone": {
+            "title": "Der Ton von 15 cm Stahl: 36.1 Hz",
+            "setting": "Stahl, 1 mm dick, 15 cm über der Kante, der Finger an der Kante.",
+            "reads": "Wikipedia gibt für den einseitig eingespannten Balken die Zahl 3.5160 an, und für einen rechteckigen Querschnitt das Flächenträgheitsmoment b·h³/12.",
+            "why": "Prüft den Grundton des Lineals, von dem alles andere ausgeht."
+          },
+          "half": {
+            "title": "Halb so lang, viermal so hoch",
+            "setting": "Stahl, 1 mm dick, 15 cm und 7.5 cm über der Kante, der Finger an der Kante.",
+            "reads": "Nach Wikipedia steht die Länge im Quadrat unter dem Bruchstrich.",
+            "why": "Prüft die Antwort auf die Frage dieser Seite."
+          },
+          "thick": {
+            "title": "Doppelt so dick, doppelt so hoch",
+            "setting": "Stahl, 2 mm statt 1 mm dick, 15 cm über der Kante, der Finger an der Kante.",
+            "reads": "Selfridge und seine Mitautoren rechnen mit dem Trägheitsradius h/√12 eines Rechtecks; die Frequenz ist ihm proportional.",
+            "why": "Prüft, wie die Dicke zählt."
+          },
+          "beech": {
+            "title": "Ein Holzlineal: 87.4 Hz",
+            "setting": "Buche, 3 mm dick, 15 cm über der Kante, der Finger an der Kante.",
+            "reads": "Selfridge und seine Mitautoren geben für den eingespannten Stab die Zahl 1.8751 an, die Wood Database für amerikanische Buche 11.86 GPa und 720 kg/m³.",
+            "why": "Prüft ein zweites Material an einer zweiten Quelle."
+          },
+          "edge": {
+            "title": "Auf der Kante: ein Viertel des Abstands länger",
+            "setting": "Stahl, 1 mm dick, 15 cm über der Kante, der Finger 0.5 cm dahinter; die Spitze unten.",
+            "reads": "Selfridge und seine Mitautoren beschreiben, wie das Lineal auf den Tisch schlägt und die Kante einen zweiten, kürzeren Balken bildet.",
+            "why": "Prüft das Lineal, das auf der Kante liegt: 35.5 Hz.",
+            "step": "Hinter der Kante gibt das Lineal bis zum Finger etwas nach. Bei kleinem Abstand a senkt das die Frequenz um den Anteil a/(2L), gerade so, als wäre das Lineal um a/4 länger. Das ist nur der erste Schritt einer Näherung, darum die erlaubte Abweichung von 0.1 %."
+          },
+          "round": {
+            "title": "Zwei halbe Schwingungen: 33.3 Hz",
+            "setting": "Stahl, 1 mm dick, 15 cm über der Kante, der Finger 1 cm dahinter.",
+            "reads": "Selfridge und seine Mitautoren: Oben schwingt das Lineal in ganzer Länge, beim Durchgang schlägt es auf den Tisch, und unten schwingt das Stück vor der Kante.",
+            "why": "Prüft den Ton, wenn Luft und Tisch sich abwechseln.",
+            "step": "Oben ist das Lineal 16 cm lang, unten wirkt es wie 15.25 cm. Von beiden Schwingungsdauern zählt je die Hälfte. Weil das Viertel eine Näherung ist, sind 0.1 % Abweichung erlaubt."
+          }
+        }
+      }
+    }
+  }
+}

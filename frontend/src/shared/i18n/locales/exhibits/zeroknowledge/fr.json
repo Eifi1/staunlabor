@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "zeroknowledge": {
+      "at": {
+        "game": "Une carte est coloriée avec trois couleurs, de sorte que deux voisins ne sont jamais pareils. La personne en face affirme connaître un tel coloriage, mais refuse de le montrer : chaque pays est couvert d’un capuchon. Vous nommez une frontière, et l’on découvre ses deux pays. Si les couleurs sont identiques, c’était un bluff.",
+        "try": "Ensuite, tout est recouvert et les trois couleurs sont échangées entre elles au hasard. Puis vous interrogez de nouveau. Laissez d’abord répondre quelqu’un qui connaît le coloriage, puis quelqu’un qui bluffe."
+      },
+      "view_map": "Carte aux pays couverts : à la frontière demandée, deux sont découverts",
+      "view_notes": "Vos notes sur la carte : les couleurs montrées par chaque pays jusqu’ici",
+      "view_chart": "Diagramme : la probabilité qu’un bluff tienne autant de tours",
+      "view_tapes": "Deux films de huit tours : toujours deux couleurs différentes à une frontière",
+      "chart": {
+        "axis": "Tours",
+        "map": "sur cette carte",
+        "half": "si une question sur deux démasque le bluff",
+        "enough": "encore 1 %",
+        "now": "jusqu’ici"
+      },
+      "play": {
+        "title": "Interrogez une frontière",
+        "hint": "Touchez une frontière, ou laissez le hasard interroger. Rond, carré et triangle désignent toujours les trois mêmes couleurs.",
+        "ask": "Frontière au hasard",
+        "series": "+{{rounds}} tours",
+        "caption": "Gris avec point d’interrogation : couvert. Trait épais : la frontière demandée, rouge si les deux couleurs sont identiques. Les zones vides sont des lacs.",
+        "notes_caption": "Vos notes : combien de fois chaque pays a montré chaque couleur. Comme les couleurs sont échangées à chaque fois, chaque pays finit par montrer les trois, et cela ne dit rien.",
+        "notes_caption_known": "Vos notes : sans échange, chaque couleur vue reste valable au tour suivant. Morceau par morceau, le coloriage apparaît.",
+        "chart_caption": "Probabilité qu’un bluff avec une seule frontière fausse passe inaperçu pendant autant de tours.",
+        "prover": "La personne en face",
+        "provers": {
+          "knows": "Connaît un coloriage",
+          "cheats": "Bluffe"
+        },
+        "map": "Carte",
+        "map_borders": "{{borders}} frontières",
+        "shuffle": "Échanger les couleurs avant chaque tour",
+        "shuffle_hint": "Sans échange, la preuve livre peu à peu tout le secret.",
+        "shuffle_cheat": "Qui bluffe échange toujours : sinon, les couleurs d’un pays finiraient par se contredire.",
+        "peek": "Regarder sous tous les capuchons",
+        "peek_hint": "Juste pour comprendre : dans la vraie preuve, vous ne voyez jamais cela. En cas de bluff, la frontière fausse est rouge.",
+        "rounds_tile": "Tours joués",
+        "cheat_tile": "Probabilité qu’un bluff arrive jusque-là",
+        "half_tile": "De même, si une question sur deux démasque",
+        "needed_tile": "Tours pour descendre à 1 % au plus",
+        "status": {
+          "start": "Tout est encore couvert. Quelle frontière interrogez-vous ?",
+          "running": "On découvre des frontières au hasard …",
+          "passed": "Tour {{round}} réussi : deux couleurs différentes. Avec des questions au hasard, un bluff irait jusque-là avec une probabilité de {{percent}} %.",
+          "passed_tiny": "Tour {{round}} réussi : deux couleurs différentes. Avec des questions au hasard, un bluff irait jusque-là avec une probabilité de moins de 0,01 %.",
+          "caught": "Tour {{round}} : deux fois la même couleur. Le bluff est démasqué.",
+          "known_some": "Mais vous connaissez déjà la couleur de {{known}} des {{countries}} pays.",
+          "known_all": "Mais vous connaissez maintenant les couleurs des {{countries}} pays : le secret est livré."
+        }
+      },
+      "model": {
+        "intro": "Une carte a m frontières. Il s’agit de prouver une seule phrase : « Je connais un coloriage à trois couleurs où deux voisins ne sont jamais pareils. » Le coloriage lui-même doit rester secret.",
+        "honest": "Qui connaît un coloriage réussit chaque tour : à chaque frontière, il y a deux couleurs différentes, même après l’échange. Qui n’en connaît pas a au moins une frontière avec deux couleurs identiques et ne peut qu’espérer que vous ne l’interrogerez pas.",
+        "one": "C’est la probabilité qu’un bluff survive à un tour si une seule frontière est fausse et que vous interrogez au hasard. Avec 20 frontières, elle est de 95 %.",
+        "many": "À chaque tour, la probabilité diminue du même facteur. Après 20 tours, avec 20 frontières, elle est encore de 35,8 %. Personne ne peut encore être sûr.",
+        "enough": "Il faut autant de tours pour que la probabilité d’un bluff soit d’au plus 1 % : 44 avec 10 frontières, 90 avec 20 et 136 avec 30. Après 270 tours, avec 20 frontières, elle est inférieure à un millionième.",
+        "meaning": "Le chiffre dit combien de fois un bluff irait aussi loin. Il ne dit pas avec quelle probabilité la personne en face bluffe. Un bluff n’est jamais tout à fait exclu.",
+        "cave": "Cela va plus vite si une question sur deux démasque un bluff. L’exemple connu est une grotte en anneau dont la porte ne s’ouvre qu’avec un mot magique : quelqu’un entre à gauche ou à droite, et vous criez seulement ensuite de quel côté il doit ressortir. Sans le mot, cela ne réussit qu’une fois sur deux.",
+        "half": "Dans la grotte, chaque tour divise la probabilité par deux. Après 20 tours, il reste environ une chance sur un million.",
+        "caps": "Tout tient aux capuchons : vous ne devez pas regarder dessous, et la personne en face ne doit plus rien y changer une fois la question posée. Entre ordinateurs, ils sont remplacés par un message chiffré que l’on peut ouvrir plus tard, mais plus échanger. La preuve est alors aussi sûre que ce chiffrement.",
+        "history": "L’idée de telles preuves qui ne révèlent rien vient de Shafi Goldwasser, Silvio Micali et Charles Rackoff (1985). Oded Goldreich, Silvio Micali et Avi Wigderson ont trouvé la preuve aux trois couleurs. Elle va loin : toute une classe de problèmes dont la solution se vérifie vite peut se traduire en un tel coloriage, à condition qu’un chiffrement sûr existe.",
+        "use": "Avec des méthodes apparentées, on peut prouver à un site web que l’on a plus de 18 ans sans donner son nom ni son pays d’origine : on prouve seulement que l’on possède un passeport valablement signé avec cet âge.",
+        "more": "Pour en savoir plus sur les cartes et les secrets partagés :"
+      },
+      "computed": {
+        "maps": "Les trois cartes ont été dessinées pour cette page : 7, 12 et 17 pays avec 10, 20 et 30 frontières. Le navigateur cherche un coloriage pays par pays et reprend une couleur quand il est bloqué.",
+        "rounds": "À chaque tour, un générateur aléatoire tire l’une des six façons d’échanger trois couleurs entre elles et, si on le souhaite, la frontière. Après 400 tours, c’est fini.",
+        "cheat": "Le bluff est ici aussi bon que possible : une seule frontière est fausse, et elle est tirée au sort à chaque tour. Un bluff moins bon est démasqué plus vite.",
+        "left_out": "Des cartes aussi petites, chacun les colorie soi-même ; le secret n’est ici qu’un jeu. La preuve devient utile pour des problèmes dont même un ordinateur ne trouve pas la solution en un temps raisonnable."
+      },
+      "sweet": {
+        "films": "Qu’avez-vous vraiment vu après de nombreux tours ? Voici deux films. L’un montre huit tours avec quelqu’un qui connaît le coloriage. L’autre est inventé : tiré au sort, sans aucune carte. Lequel est le vrai ?",
+        "film_a": "Film A",
+        "film_b": "Film B",
+        "caption": "Au-dessus de chaque paire figure le numéro de la frontière demandée, en dessous les deux couleurs.",
+        "which": "Le vrai est le film A, mais cela ne se voit pas. Grâce à l’échange, chaque frontière montre aussi souvent chacune des six paires de couleurs possibles, que quelqu’un connaisse un coloriage ou lance simplement les dés.",
+        "pairs": "La première couleur est l’une des trois, la seconde l’une des deux restantes. Chaque paire apparaît donc dans un sixième des tours.",
+        "live": "Ce que vous auriez pu tirer au sort vous-même ne vous apprend rien de nouveau. Seul vous a convaincu le fait d’avoir interrogé vous-même, une fois que tout était couvert. C’est pourquoi le film ne convainc personne d’autre : les questions pourraient être convenues d’avance.",
+        "answer": "Peut-on donc prouver un secret sans le révéler ? Oui, à un reste de doute près, que vous réduisez à chaque tour. On apprend seulement que la personne en face connaît le coloriage."
+      },
+      "symbols": {
+        "m": "nombre de frontières de la carte",
+        "n": "nombre de tours",
+        "N": "tours nécessaires, nombre entier",
+        "p1": "probabilité qu’un bluff survive à un tour",
+        "pn": "probabilité qu’un bluff survive à n tours",
+        "hn": "la même probabilité si une question sur deux démasque",
+        "ln": "logarithme naturel",
+        "w": "part des tours avec une paire de couleurs donnée"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "zeroknowledge_m": "nombre de frontières de la carte",
+        "zeroknowledge_n": "nombre de tours",
+        "zeroknowledge_N": "tours nécessaires, nombre entier",
+        "zeroknowledge_p": "probabilité qu’un bluff survive à autant de tours",
+        "zeroknowledge_R": "tours réussis"
+      },
+      "cases": {
+        "zeroknowledge": {
+          "one": {
+            "title": "Un tour",
+            "setting": "Carte à 20 frontières, 1 tour avec quelqu’un qui connaît un coloriage.",
+            "reads": "Notes de cours de l’université Cornell (2011) : à chaque tour, un bluff passe avec la probabilité 1 − 1/m. Avec 20 frontières, cela fait 95 %.",
+            "why": "Vérifie l’élément de base dont découlent tous les autres chiffres."
+          },
+          "two": {
+            "title": "Deux fois de la chance",
+            "setting": "Carte à 30 frontières, 2 tours avec quelqu’un qui connaît un coloriage.",
+            "reads": "Matthew Green (2014) : le bluff réussit deux fois de suite avec la probabilité (E − 1)/E · (E − 1)/E. Avec 30 frontières au lieu de 1000, cela fait 93,4 %.",
+            "why": "Vérifie que les probabilités des tours se multiplient."
+          },
+          "many": {
+            "title": "Cinq fois plus de tours que de frontières",
+            "setting": "Carte à 10 frontières, 50 tours avec quelqu’un qui connaît un coloriage.",
+            "reads": "Notes de cours de l’université Cornell (2011) : (1 − 1/m) à la puissance du nombre de tours. Avec 0,9 puissance 50, il reste 0,515 %.",
+            "why": "Vérifie la courbe là où elle touche presque le sol."
+          },
+          "half": {
+            "title": "Vingt fois dans la grotte",
+            "setting": "Carte à 20 frontières, 20 tours avec quelqu’un qui connaît un coloriage.",
+            "reads": "Wikipédia : qui ne passe qu’une fois sur deux y parvient vingt fois de suite avec une chance sur 2²⁰, environ une sur un million.",
+            "why": "Vérifie la courbe en tirets et la case correspondante."
+          },
+          "honest": {
+            "title": "Qui sait réussit toujours",
+            "setting": "Carte à 30 frontières, 400 tours avec quelqu’un qui connaît un coloriage.",
+            "reads": "Wikipédia : si l’affirmation est vraie, un vérificateur honnête sera convaincu par un prouveur honnête. Les 400 tours doivent donc être réussis.",
+            "why": "Vérifie le coloriage et l’échange : une seule erreur arrêterait la preuve plus tôt."
+          },
+          "enough": {
+            "title": "Quand est-ce assez ?",
+            "setting": "Carte à 20 frontières, 90 tours avec quelqu’un qui connaît un coloriage.",
+            "reads": "À la main : avec une probabilité de 0,95 par tour, on descend pour la première fois à 1 % au plus après 90 tours.",
+            "why": "Vérifie la ligne verticale en tirets du diagramme.",
+            "step": "On cherche le plus petit entier n tel que 0,95ⁿ ≤ 0,01. Avec les logarithmes : n ≥ ln 100 / −ln 0,95 = 4,6052 / 0,051293 = 89,78, donc 90 tours."
+          }
+        }
+      }
+    }
+  }
+}

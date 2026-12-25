@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "gasthermometer": {
+      "at": {
+        "flasks": "Tres matraces de vidrio cerrados, cada uno con un gas distinto y un manómetro: hidrógeno, nitrógeno y dióxido de carbono. Se ponen en baños entre el hielo que se funde y el agua que hierve, y cada vez se lee la presión.",
+        "lines": "Cuanto más frío el baño, menor la presión. Si se dibujan los valores, los de cada gas quedan en una recta. Y cada recta va hacia una temperatura en la que ya no habría presión alguna.",
+        "you": "Mire cómo se enfría el matraz y compare dónde acaban las tres rectas. Llene después un matraz con mucho más gas: ¿sigue apuntando al mismo lugar?"
+      },
+      "view_flask": "Un matraz de vidrio con moléculas que vuelan y un manómetro; al lado, un termómetro de 100 a −273 °C",
+      "view_lines": "Presión según la temperatura para tres gases: lecturas entre 0 °C y el baño más caliente, y desde ahí rectas discontinuas hasta la presión cero cerca de −273 °C",
+      "view_zeros": "Ampliado: dónde acaban las tres rectas medidas, con su incertidumbre, y dónde acaban las rectas propias de los gases",
+      "view_thin": "El final de la recta según la carga: en los tres gases se acerca a −273 °C cuanto menos denso es el gas",
+      "scene": {
+        "measured": "medido",
+        "extended": "prolongado",
+        "condensed": "ya no es gas"
+      },
+      "chart": {
+        "axis_t": "temperatura, °C",
+        "axis_fill": "carga: presión a 0 °C, bar",
+        "lines_caption": "Puntos: lecturas. Línea continua: la mejor recta por los puntos. Discontinua: la misma recta, solo prolongada; allí no ha medido nadie. El anillo es el matraz elegido en el modelo. La línea vertical está en −273,15 °C.",
+        "zeros_caption": "Los mismos finales, muy ampliados; la escala se adapta. Punto: final de la recta medida. Barra: lo que suelen desviarlo los errores de lectura. Trazo vertical: adonde apuntaría el gas sin errores de lectura.",
+        "thin_caption": "Líneas: la regla de esta página. Puntos llenos: las mediciones de Chappuis en que se basa. Anillos: valores más antiguos de Regnault, para comparar."
+      },
+      "play": {
+        "title": "Enfríe el gas",
+        "hint": "Fíjese primero en el manómetro y en las moléculas. Elija después otro gas y sortee nuevos errores de lectura.",
+        "caption": "Imagen del matraz elegido: tantos puntos por bar en un gas como en otro, muy ralentizados, todos dibujados a la misma velocidad. El manómetro llega al tope a 100 °C. «Ya no es gas» vale a 1 atmósfera; con una carga menos densa sigue siendo gas un poco más.",
+        "gas": "Matraz elegido",
+        "look": "Temperatura del matraz",
+        "look_hint": "Por debajo de 0 °C el modelo sigue calculando sobre la recta.",
+        "fill": "Carga: presión a 0 °C",
+        "fill_hint": "Solo se llena el matraz elegido. Más presión a 0 °C significa más moléculas en el mismo espacio.",
+        "hot": "Baño más caliente",
+        "hot_hint": "Seis baños a distancias iguales; el más frío es hielo que se funde.",
+        "error": "Error de lectura",
+        "error_hint": "Lo que suele desviarse una lectura, unas veces por arriba, otras por abajo. Los 5 mbar son una suposición nuestra.",
+        "again": "Nuevos errores de lectura",
+        "pressure": "Presión en el matraz",
+        "kelvin": "Sobre el cero absoluto",
+        "speed": "Velocidad de las moléculas",
+        "read_zero": "La recta medida acaba en",
+        "spread": "Su incertidumbre, ±",
+        "line_zero": "Sin errores acabaría en",
+        "gases": {
+          "hydrogen": "Hidrógeno",
+          "nitrogen": "Nitrógeno",
+          "dioxide": "Dióxido de carbono"
+        },
+        "status": {
+          "measured": "En esta zona se mide.",
+          "extended": "Aquí ya no mide nadie: la recta solo está prolongada.",
+          "condensed": "Aquí la recta es solo imaginada: a 1 atmósfera esta sustancia ya no es un gas por debajo de {{boils}} °C.",
+          "nothing": "La recta de este gas ha llegado a su fin: según ella ya no quedaría presión."
+        },
+        "zero_errors": "Las seis lecturas de este matraz apuntan a {{zero}} °C, con una incertidumbre de unos ±{{spread}} °C.",
+        "zero_exact": "Sin errores de lectura este matraz apunta a {{zero}} °C."
+      },
+      "model": {
+        "line_intro": "Un gas que no puede dilatarse empuja con más fuerza cuanto más caliente está. Entre el hielo y el agua hirviendo, la presión crece lo mismo con cada grado.",
+        "line": "La presión en el matraz cerrado: una recta según la temperatura. β dice qué fracción de la presión a 0 °C se gana o se pierde con cada grado.",
+        "line_numbers": "Para un gas ideal, cuyas moléculas no ocupan sitio ni se atraen, esa fracción es 1/273,15. Tras 273,15 pasos hacia abajo no quedaría nada.",
+        "zero": "La temperatura en la que la recta ya no tiene presión. La carga p₀ no aparece: un matraz denso tiene una recta más empinada, pero en el caso ideal el mismo final.",
+        "zero_numbers": "Los gases reales se desvían un poco. Pierre Chappuis midió con tanta precisión que se nota, con una carga de 1,33 bar: el hidrógeno apunta a −273,0 °C, el nitrógeno a −272,1 °C, el dióxido de carbono a −268,4 °C.",
+        "push_intro": "Lo que empuja son golpes. Las moléculas vuelan y chocan con la pared, y cada choque le da un pequeño empujón.",
+        "push": "La presión hecha solo de golpes: si las moléculas van a la mitad de velocidad, chocan la mitad de veces y con la mitad de fuerza. La presión baja a un cuarto.",
+        "speed": "La velocidad media depende de la temperatura contada desde el cero absoluto. En este cálculo todo está allí en reposo, y a un gas en reposo no se le puede quitar más movimiento.",
+        "speed_numbers": "A 0 °C son 493 m/s para el nitrógeno, 1838 m/s para el ligero hidrógeno y 393 m/s para el dióxido de carbono. A un cuarto de 273 K cada uno va a la mitad de velocidad.",
+        "spread_intro": "¿Y con qué precisión se acierta el final? Se mide en 100 grados y se prolonga 273. Un pequeño error en el manómetro se vuelve grande al final de la recta.",
+        "spread": "Lo que se dispersa el final de la recta si cada una de las seis lecturas se desvía al azar en s. La fracción bajo la raíz crece con el camino desde la zona medida hasta el cero y disminuye con la anchura de esa zona. La fórmula vale mientras la dispersión sea pequeña.",
+        "spread_numbers": "Nitrógeno a 1 bar, baños hasta 100 °C y un error de 5 mbar, medio por ciento: ±5,3 °C. Si el baño más caliente está solo a 40 °C, son ±11,9 °C."
+      },
+      "symbols": {
+        "p": "presión en el matraz",
+        "p0": "presión a 0 °C, la carga",
+        "beta": "fracción de p₀ que crece la presión por grado",
+        "t": "temperatura",
+        "t0": "temperatura en la que la recta ya no tiene presión",
+        "N": "número de moléculas",
+        "m": "masa de una molécula",
+        "v": "velocidad de las moléculas (raíz de la media cuadrática)",
+        "V": "volumen del matraz",
+        "R": "constante de los gases, 8,314",
+        "T": "temperatura sobre el cero absoluto",
+        "M": "masa de un mol del gas",
+        "s0": "dispersión del final de la recta",
+        "s": "error de lectura de la presión",
+        "ti": "temperaturas de los seis baños y su media"
+      },
+      "computed": {
+        "source": "Lo propio de cada gas viene de Pierre Chappuis, que lo midió en la Oficina Internacional de Pesas y Medidas entre 0 y 100 °C. Sus valores están impresos en el libro de Burgess y Le Chatelier de 1912.",
+        "rule": "Los valores de Chappuis valen para una carga de 1,33 bar. Para otras cargas suponemos que la desviación respecto al gas ideal crece en proporción. Para el dióxido de carbono denso eso es tosco: a 4,8 bar Regnault midió un final en −259,1 °C; nuestra regla da −256,7 °C.",
+        "luck": "Los errores de lectura se sortean según la campana de Gauss. No aparece un manómetro que se equivoque siempre en lo mismo; también él desplazaría el final de la recta.",
+        "left_out": "Se han dejado fuera la dilatación del vidrio, el gas frío del tubo que va al manómetro y los errores del termómetro de los baños. Las rectas de los gases reales están muy ligeramente curvadas incluso entre 0 y 100 °C."
+      },
+      "sweet": {
+        "answer": "Se mide donde se puede medir y se prolonga la recta. Así no se llega hasta el final: antes el gas se vuelve líquido o sólido. Pero tres gases distintos apuntan casi a la misma temperatura, y eso difícilmente es casualidad. Allí un gas ya no tendría presión, y sus moléculas ya no tendrían velocidad que quitarles. Hoy ese lugar está fijado en −273,15 °C.",
+        "amontons": "La idea se le ocurrió a Guillaume Amontons poco después de 1700, con aire y una columna de mercurio. Convertidos a nuestra escala, sus valores llevan a unos −240 °C.",
+        "thin": "¿Por qué solo casi? Las moléculas se atraen, y eso resta algo de presión, más en frío que en caliente. Cuanto menos denso es el gas, menos veces se acercan. Según nuestra regla, el dióxido de carbono apunta a −256,0 °C con 5 bar, a −269,5 °C con 1 bar y a −271,3 °C con 0,5 bar. Que todos los finales se acerquen al mismo lugar lo supone nuestra regla. Las mediciones lo apoyan: de las de Chappuis y Harker resulta, para el nitrógeno con carga cero, −273,10 °C.",
+        "home": "Con un manómetro sencillo se está en un dilema. Con poca carga el gas se porta bien, pero la lectura pesa más: el nitrógeno con 0,5 bar se dispersa ±10,6 °C, con 5 bar ±1,0 °C. El dióxido de carbono denso, con 5 bar, apunta con ±0,9 °C, pero a un lugar que está a 17 °C del correcto.",
+        "still": "¿Está todo quieto en el cero absoluto? No del todo. La mecánica cuántica deja a las partículas un resto de movimiento que nadie puede quitarles. Tampoco se puede, por lo que se sabe, alcanzar el cero. Solo se llega cada vez más cerca: en un experimento de 2021 faltó menos de una milmillonésima de grado.",
+        "condensate": "Lo que hace un gas tan cerca del cero:",
+        "lasercooling": "Y cómo se frenan tanto los átomos:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gasthermometer": {
+          "regnault": {
+            "title": "El nitrógeno de Regnault: −272,6 °C",
+            "setting": "Nitrógeno con 1 atmósfera de presión a 0 °C, sin errores de lectura.",
+            "reads": "Regnault midió para el nitrógeno β = 0,003668 por grado; el libro calcula con ello 272,6.",
+            "why": "Comprueba nuestra regla con una medición en la que no se basa. Para el dióxido de carbono Regnault queda 1,6 °C por debajo de ella."
+          },
+          "limit": {
+            "title": "Nitrógeno infinitamente diluido: −273,10 °C",
+            "setting": "Nitrógeno con la menor carga posible. El control solo baja hasta 0,5 bar; se calcula con carga cero.",
+            "reads": "Chappuis y Harker hallaron para la carga cero β = 0,0036617 por grado.",
+            "why": "Compara el límite que nuestra regla supone para todo gas, −273,15 °C, con el que resulta de mediciones con nitrógeno.",
+            "step": "El inverso de 0,0036617 es 273,10; con signo menos es la temperatura en la que acaba la recta."
+          },
+          "dioxide": {
+            "title": "El dióxido de carbono de Chappuis: −268,45 °C",
+            "setting": "Dióxido de carbono con una carga de 1000 mm de mercurio, 1,33 bar.",
+            "reads": "Con los valores de Chappuis, Callendar halla el cero en 273,05 e indica que el gas mismo se desvía 4,6 grados.",
+            "why": "Comprueba cuánto se desvía el gas que más difiere de los tres.",
+            "step": "273,05 menos 4,6 da 268,45: allí acaba la recta del gas sin la corrección."
+          },
+          "amontons": {
+            "title": "El cero de Amontons: unos −240 °C",
+            "setting": "Una recta por dos puntos: 51½ en el punto de fusión del hielo, 73 en el de ebullición del agua. El matraz de arriba queda para ello a 0 °C.",
+            "reads": "Según Wikipedia, el cero de su escala equivale a unos −240 °C.",
+            "why": "Comprueba el cálculo que traza una recta por las lecturas y la prolonga."
+          },
+          "sound": {
+            "title": "De la velocidad de las moléculas al sonido: 353 m/s",
+            "setting": "Nitrógeno a 300 K, es decir, 27 °C.",
+            "reads": "Según Wikipedia, el sonido en nitrógeno va √(7/15) veces tan rápido como sus moléculas, 353 m/s a 300 K.",
+            "why": "Comprueba la velocidad de las moléculas."
+          },
+          "spread": {
+            "title": "La dispersión en casa: ±5,3 °C",
+            "setting": "Nitrógeno a 1 bar, seis baños de 0 a 100 °C, 5 mbar de error de lectura.",
+            "reads": "Wikipedia indica cuánto se dispersa en cada lugar una recta trazada por puntos medidos.",
+            "why": "Comprueba lo incierto que es el final de una recta prolongada.",
+            "step": "La dispersión de la presión al final de la recta se divide por su pendiente. Para los baños de 0, 20, 40, 60, 80 y 100 °C la suma de los cuadrados es 7000."
+          }
+        }
+      },
+      "symbols": {
+        "gasthermometer_t0": "temperatura en la que la recta ya no tiene presión",
+        "gasthermometer_beta": "fracción que crece la presión por grado",
+        "gasthermometer_theta0": "cero según el cálculo de Callendar",
+        "gasthermometer_delta": "desviación del gas respecto al cero",
+        "gasthermometer_h0": "lectura de Amontons en hielo que se funde",
+        "gasthermometer_h100": "lectura de Amontons en agua hirviendo",
+        "gasthermometer_c": "velocidad del sonido en nitrógeno",
+        "gasthermometer_R": "constante de los gases",
+        "gasthermometer_T": "temperatura sobre el cero absoluto",
+        "gasthermometer_M": "masa de un mol de nitrógeno",
+        "gasthermometer_s0": "dispersión del final de la recta",
+        "gasthermometer_s": "error de lectura de la presión",
+        "gasthermometer_p0": "presión a 0 °C",
+        "gasthermometer_w": "cuánto aumenta el error al prolongar"
+      }
+    }
+  }
+}

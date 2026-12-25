@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "condensing": {
+      "at": {
+        "box": "Ante usted hay una caja con 216 átomos de argón. Vuelan de un lado a otro, se repelen al tocarse y se atraen al acercarse.",
+        "squeeze": "Usted comprime la caja hasta menos de la mitad de su anchura y la mantiene caliente o fría. En la caja caliente los átomos solo se apretujan. En la fría caen juntos por sí solos y forman una gota.",
+        "model": "Todo está calculado, no filmado: un modelo con pocos átomos. Un segundo de película muestra lo que ocurre en 0,024 milmillonésimas de segundo. «Caliente» significa aquí 180 K, es decir, −93 °C: caliente para el argón."
+      },
+      "view_scene": "Dibujo: la caja con los átomos, de frente",
+      "view_chart": "Gráfico: la presión según el volumen",
+      "view_vdw": "Gráfico: las curvas de van der Waals para el dióxido de carbono",
+      "chart": {
+        "bar": "presión (bar)",
+        "volume": "volumen (l/mol)",
+        "yours": "su gas",
+        "warm": "registrado, 180 K",
+        "cool": "registrado, 120 K",
+        "caption": "De derecha a izquierda la caja se estrecha. En caliente la presión sube sin parar; en frío, no. Lo que queda fuera se dibuja en el borde."
+      },
+      "vdw": {
+        "warm": "50 °C",
+        "critical": "30,4 °C, crítica",
+        "cold": "0 °C",
+        "loop": "bucle de la ecuación",
+        "caption": "Por debajo de la temperatura crítica la curva tiene un bucle. Lo sustituye una línea horizontal: ahí el gas se vuelve líquido. El punto es el crítico."
+      },
+      "play": {
+        "title": "Comprima el gas",
+        "hint": "Estreche la caja, una vez fría y otra caliente, y deje correr los átomos.",
+        "caption": "Los discos llenos tienen al menos seis vecinos cercanos; los anillos, menos. Lo que sale por la izquierda entra por la derecha. El marco punteado muestra la caja más ancha.",
+        "bath": "La caja se mantiene",
+        "cool": "Fría",
+        "warm": "Caliente",
+        "skip": "+{{time}} ns",
+        "width": "Anchura de la caja",
+        "width_hint": "La caja es un cubo y se encoge en las tres direcciones.",
+        "kelvin": "Temperatura del baño",
+        "kelvin_hint": "La temperatura crítica del argón es 150,7 K. El selector pone 120 K en «Fría» y 180 K en «Caliente».",
+        "bar_tile": "Presión",
+        "volume_tile": "Volumen",
+        "crowded_tile": "Átomos con seis vecinos cercanos o más",
+        "kelvin_tile": "Temperatura",
+        "status": {
+          "gas": "Todavía es un gas: los átomos se encuentran y se separan.",
+          "clumps": "Se forman los primeros grumos. Unos aguantan, otros se deshacen.",
+          "close": "Justo por debajo de la temperatura crítica: los grumos van y vienen.",
+          "drop": "Líquido: muchos átomos están muy juntos, y en el resto de la caja hay gas tenue.",
+          "warm": "Por encima de la temperatura crítica: los átomos se apretujan, pero ninguna gota dura.",
+          "dissolving": "Demasiado calor para una gota: se está deshaciendo."
+        }
+      },
+      "model": {
+        "intro": "El modelo solo conoce átomos y la fuerza entre ellos. Nadie le ha dicho que existen líquidos.",
+        "pair": "El potencial de Lennard-Jones: dos átomos se atraen hasta casi tocarse y entonces se repelen con fuerza. Para el argón σ = 0,34 nm. La profundidad ε/k = 139,8 K se ha elegido para que la temperatura crítica del modelo sea la del argón, 150,7 K. Las presiones y densidades salen solas.",
+        "motion": "En contra está el movimiento. A 120 K un átomo tiene de media 1,3 ε; a 180 K, 1,9 ε. Un solo vecino no puede retener más de 1 ε. Pero en un grumo tiran muchos a la vez.",
+        "pressure": "La presión viene del movimiento y de las fuerzas. Donde los átomos se atraen más de lo que se repelen, W es negativa: el gas empuja menos de lo que empujaría sin atracción.",
+        "warm": "Comprimido en caliente: en nuestro registro a 180 K la presión sube de 12 a 93 bar y ninguna gota dura. En la caja de 3,6 nm de ancho son 75,2 bar; para el argón real con el mismo volumen, la tabla del NIST lleva a 74,6 bar.",
+        "cool": "Comprimido en frío: a 120 K la presión solo sube hasta 19 bar. Entonces los átomos caen juntos y vuelve a bajar. En una caja fría y estrecha puede incluso bajar de cero: el líquido tira entonces de la caja hacia dentro.",
+        "real": "Aquí la caja pequeña se aparta de un recipiente real. A 120 K el argón real se vuelve líquido ya a 12,1 bar, y la presión se queda ahí hasta que todo es líquido. El nuestro sigue siendo gas más tiempo, porque la primera gota ha de formarse por azar; y sobre la gota, en la caja de 4,0 nm de ancho, quedan aún 17 bar. Una gota tan pequeña se evapora con más facilidad que una superficie grande.",
+        "to_melting": "Qué ocurre cuando se calientan estos átomos desde el frío:",
+        "to_dryice": "Por qué el dióxido de carbono nunca se vuelve líquido al aire libre:"
+      },
+      "symbols": {
+        "V": "energía de dos átomos a la distancia r",
+        "r": "distancia entre los dos átomos",
+        "eps": "profundidad del pozo: la energía que separa dos átomos",
+        "sigma": "distancia a la que la energía es cero",
+        "E": "energía media de movimiento de un átomo",
+        "k": "constante de Boltzmann",
+        "T": "temperatura",
+        "p": "presión",
+        "N": "número de átomos, 216",
+        "W": "efecto de las fuerzas: suma de fuerza por distancia sobre todos los pares",
+        "L": "anchura de la caja",
+        "v": "velocidad de un átomo antes y después del baño",
+        "lambda": "estiramiento de las velocidades",
+        "dt": "duración de un paso",
+        "tau": "tiempo en que el baño iguala",
+        "T0": "temperatura fijada",
+        "vm": "volumen de un mol",
+        "a": "intensidad de la atracción",
+        "b": "volumen propio de un mol de moléculas",
+        "R": "constante de los gases",
+        "Tc": "temperatura crítica",
+        "pc": "presión crítica"
+      },
+      "computed": {
+        "steps": "Para cada átomo vale la ley de Newton. Todas las ecuaciones juntas se resuelven paso a paso, cada uno de unas 20 millonésimas de milmillonésima de segundo.",
+        "box": "La caja no tiene paredes. Al estrecharse, todos los átomos se acercan en la misma proporción, como mucho una cincomilésima parte por paso.",
+        "bath": "El baño: después de cada paso todas las velocidades se estiran o se acortan un poco, hacia la temperatura fijada. Así se va el calor que liberan la compresión y la condensación.",
+        "reading": "La presión y la temperatura son medias de 400 pasos; con 216 átomos oscilan mucho. Son vecinos los átomos a menos de 0,51 nm uno de otro. Cada una de las dos líneas registradas une ocho series de 40 000 pasos; la media se toma de la segunda mitad.",
+        "left_out": "Se dejan fuera la física cuántica, la atracción más allá de 0,85 nm y todo aquello sobre lo que primero se condensa el vapor real: paredes y polvo. Ningún pistón comprime tan rápido. Cerca de la temperatura crítica, 216 átomos son pocos para una imagen clara."
+      },
+      "sweet": {
+        "contest": "Dos cosas compiten: la atracción quiere mantener juntos los átomos, el movimiento los separa. Comprimir los acerca. Que se queden lo decide la temperatura. Un átomo lento que cae en un grumo suele quedarse; uno rápido sigue volando.",
+        "limit": "Por eso cada gas tiene una temperatura crítica. Por debajo basta con comprimir lo suficiente: se vuelve líquido, o sólido si está muy frío. Por encima ninguna presión sirve. El gas se hace cada vez más denso, pero nunca aparece una superficie con líquido abajo y gas encima.",
+        "vdw": "Johannes Diderik van der Waals lo puso en una ecuación en 1873. A la ley de los gases solo se añaden dos cosas: las moléculas se atraen, eso es a, y ellas mismas ocupan sitio, eso es b.",
+        "critical": "De a y b se sigue el punto crítico. Con los valores de tabla para el dióxido de carbono está a 30,4 °C y 73,9 bar. En 1869 Thomas Andrews lo había situado, a partir de sus medidas, en 30,92 °C.",
+        "loop": "Ninguna sustancia que tenga tiempo suficiente sigue el bucle por debajo de la temperatura crítica. Lo sustituye una línea horizontal que corta áreas iguales por arriba y por abajo; así lo razonó Maxwell. A la izquierda termina en el líquido, a la derecha en el gas. Para 0 °C la ecuación da 47,8 bar; lo medido son 34,9 bar: la historia es correcta, el número solo aproximado.",
+        "everyday": "A temperatura ambiente el nitrógeno y el oxígeno están muy por encima de sus temperaturas críticas, −146,9 y −118,6 °C. Ninguna presión los vuelve líquidos ahí; hay que enfriarlos. La del dióxido de carbono, 31 °C, queda algo por encima de la ambiente: a 20 °C se vuelve líquido bajo presión. El agua se puede licuar hasta los 374 °C.",
+        "to_gasspeeds": "A qué velocidad vuelan las partículas de un gas:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "condensing": {
+          "squeezed": {
+            "title": "Caliente y estrecha",
+            "setting": "180 K, la caja de 3,6 nm de ancho.",
+            "reads": "Para el argón a 180 K el NIST da 74,5 bar a 0,13039 l/mol y 75,0 bar a 0,12901 l/mol; nuestro volumen está entre ambos.",
+            "why": "Comprueba la presión del gas denso con argón medido. Se admite un 3 %, pues 216 átomos fluctúan y su atracción está recortada."
+          },
+          "thin": {
+            "title": "Fría y ancha",
+            "setting": "120 K, la caja de 7,5 nm de ancho.",
+            "reads": "Para el argón a 120 K el NIST da 7,5 bar a 1,1854 l/mol y 8,0 bar a 1,1011 l/mol; nuestro volumen está entre ambos.",
+            "why": "Comprueba el gas tenue antes de volverse líquido. Se admite un 2 %."
+          },
+          "virial": {
+            "title": "La primera desviación del gas ideal",
+            "setting": "180 K, la caja de 7,5 nm de ancho.",
+            "reads": "El segundo coeficiente del virial dice cuánto cambian la atracción y la repulsión la presión de un gas tenue.",
+            "why": "Comprueba la fuerza y la lectura de la presión con un cálculo sin movimiento alguno. Se admite un 1 %, porque faltan los encuentros de tres.",
+            "step": "B₂ se calcula a partir del potencial V(r) con una suma sobre todas las distancias, con los números del modelo. La presión es entonces la del gas ideal por (1 + B₂/v)."
+          },
+          "andrews": {
+            "title": "La temperatura crítica de Andrews",
+            "setting": "Nada que ajustar: la ecuación con los valores de tabla para el dióxido de carbono.",
+            "reads": "Andrews estimó el punto crítico en 30,92 °C, es decir, 304,07 K.",
+            "why": "Comprueba la ecuación de van der Waals con una medida. Se admite un 0,3 %, pues b solo tiene tres cifras en la tabla."
+          },
+          "pressure": {
+            "title": "La presión crítica",
+            "setting": "Nada que ajustar: la ecuación con los valores de tabla para el dióxido de carbono.",
+            "reads": "La tabla da 72,8 atm, es decir, 73,8 bar.",
+            "why": "Comprueba la segunda fórmula del punto crítico. Se admite un 0,5 %."
+          },
+          "line": {
+            "title": "Áreas iguales",
+            "setting": "Nada que ajustar: dióxido de carbono a 0 °C.",
+            "reads": "Para la línea horizontal hay también una solución cerrada, de Lekner.",
+            "why": "Comprueba la línea del gráfico por un camino muy distinto.",
+            "step": "Las fórmulas de Lekner dan la temperatura y la presión a partir de una sola magnitud auxiliar. Se busca de modo que la temperatura sea 273,15 K; de ahí sale la presión."
+          }
+        }
+      },
+      "symbols": {
+        "condensing_p": "presión",
+        "condensing_v": "volumen de un mol",
+        "condensing_T": "temperatura",
+        "condensing_R": "constante de los gases",
+        "condensing_a": "intensidad de la atracción",
+        "condensing_b": "volumen propio de un mol de moléculas",
+        "condensing_B2": "segundo coeficiente del virial",
+        "condensing_NA": "constante de Avogadro",
+        "condensing_V": "energía de dos átomos",
+        "condensing_k": "constante de Boltzmann",
+        "condensing_r": "distancia entre dos átomos",
+        "condensing_Tc": "temperatura crítica",
+        "condensing_pc": "presión crítica",
+        "condensing_ps": "presión de la línea horizontal",
+        "condensing_v1": "volumen del líquido",
+        "condensing_v2": "volumen del gas"
+      }
+    }
+  }
+}

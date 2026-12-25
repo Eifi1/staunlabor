@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "moonresonance": {
+      "view_sky": "Der Jupiter von oben mit den Monden Io, Europa und Ganymed, zwei Striche zu ihren Treffpunkten und dem Winkel dazwischen",
+      "view_angle": "Kurve: der Winkel zwischen den beiden Treffpunkten über zwölf Jahre",
+      "view_places": "Zwei Linien: in welcher Richtung sich Io und Europa treffen und in welcher Europa und Ganymed, 500 Tage lang",
+      "moons": {
+        "io": "Io",
+        "europa": "Europa",
+        "ganymede": "Ganymed"
+      },
+      "scene": {
+        "day": "Tag {{value}}",
+        "angle": "Winkel {{value}}°",
+        "inner": "Io trifft Europa",
+        "outer": "Europa trifft Ganymed"
+      },
+      "at": {
+        "moons": "Drei grosse Monde laufen im Takt um den Jupiter. Während Ganymed einmal herumkommt, schafft Europa fast genau zwei Runden und Io vier. Überholt ein Mond den nächsten, stehen die beiden kurz in einer Linie mit dem Jupiter. Dort ist ihr Treffpunkt.",
+        "task": "Zwei Striche zeigen, wo Io Europa trifft und wo Europa Ganymed trifft. Die beiden Stellen liegen einander gegenüber. Bringen Sie Io aus dem Takt und sehen Sie zwölf Jahre lang zu, was geschieht."
+      },
+      "play": {
+        "title": "Bringen Sie Io aus dem Takt",
+        "hint": "Schieben Sie Io voraus oder machen Sie seine Runde länger. Fangen sich die Monde wieder? Schalten Sie dann ihren Zug aneinander aus.",
+        "pace": "Zeitraffer",
+        "pace_laps": "Runden",
+        "pace_years": "Jahre",
+        "caption_laps": "Ein Tag dauert hier eine Sekunde. Der Jupiter und die Bahnen stimmen im Massstab, die Monde sind viel zu gross gezeichnet. Der Bogen zeigt den Winkel zwischen den Treffpunkten.",
+        "caption_years": "Drei Monate dauern hier eine Sekunde. So schnell wären die Monde ein Wirbel. Darum stehen sie so da wie bei jedem zweiten Treffen von Io und Europa.",
+        "ahead": "Io startet voraus um",
+        "ahead_hint": "Null ist der Platz, an dem die drei im Takt sind. Minus heisst: Io hinkt nach.",
+        "longer": "Ios Runde ist länger um",
+        "longer_hint": "Gemeint ist die Umlaufzeit am Anfang. Ein Zehntelprozent sind zweieinhalb Minuten. Minus heisst: kürzer.",
+        "pull": "Die Monde ziehen aneinander",
+        "pull_hint": "Ausgeschaltet zieht nur noch der Jupiter.",
+        "io_tile": "Eine Runde von Io",
+        "europa_tile": "Eine Runde von Europa",
+        "ganymede_tile": "Eine Runde von Ganymed",
+        "swing_tile": "Einmal hin und her",
+        "days": "Tage",
+        "years": "Jahre",
+        "status": {
+          "kept": "Im Takt: Der Winkel bleibt zwölf Jahre lang bei 180°, auf {{off}}° genau.",
+          "swings": "Die drei halten zwölf Jahre lang zusammen. Der Winkel pendelt zwischen {{low}}° und {{high}}°, einmal hin und her in {{years}} Jahren.",
+          "swings_long": "Die drei halten zwölf Jahre lang zusammen. Der Winkel pendelt zwischen {{low}}° und {{high}}°. Für einmal hin und her reicht diese Zeit nicht.",
+          "lost": "Aus dem Takt: Nach {{day}} Tagen fallen die beiden Treffpunkte zusammen. Der Winkel pendelt nicht mehr, er rutscht durch.",
+          "alone": "Jeder Mond läuft für sich. In zwölf Jahren verschiebt sich der Winkel um {{turn}}°, und nichts holt ihn zurück."
+        }
+      },
+      "angle": {
+        "axis": "Winkel",
+        "years": "Jahre",
+        "caption": "Der Winkel zwischen den beiden Treffpunkten. Der senkrechte Strich ist der jetzige Tag. Läuft die Kurve oben hinaus, kommt sie unten wieder herein."
+      },
+      "places": {
+        "axis": "Richtung",
+        "days": "Tage",
+        "caption": "In welcher Richtung die Treffpunkte liegen. Beide Linien fallen gleich steil und bleiben 180° auseinander. Bei genau 1 : 2 : 4 lägen sie waagrecht."
+      },
+      "model": {
+        "intro": "Der Takt hängt an einem einzigen Winkel. Um ihn zu bilden, braucht es für jeden Mond die mittlere Länge λ. Sie sagt, wie weit er herum wäre, wenn er ganz gleichmässig liefe.",
+        "places": "In dieser Richtung treffen sich Io und Europa und in dieser Europa und Ganymed. Beim Treffen sind die Längen der zwei Monde gleich, und rechts steht genau diese Länge. Dazwischen ändert sich der Wert kaum, weil der innere Mond fast doppelt so schnell läuft.",
+        "angle": "Der Winkel von der ersten Stelle zur zweiten. Er heisst Laplace-Winkel.",
+        "paces": "Bleibt der Winkel stehen, wandern beide Stellen gleich schnell. Bei genau 1 : 2 : 4 stünde hier null. Gemessen sind es 0.74° am Tag, rückwärts.",
+        "pendulum": "Stört man den Takt, verhält sich der Winkel ungefähr wie ein Pendel, das bei 180° ruht. Eine kleine Schwingung dauert im Modell 5.6 Jahre, eine grosse länger. Das Pendel ist nur ein Bild; gerechnet wird mit den Kräften.",
+        "real": "In Wirklichkeit pendeln die drei Monde auch, in rund 2000 Tagen einmal hin und her. Der Ausschlag beträgt aber nur wenige Hundertstelgrad.",
+        "origin": "Pierre-Simon Laplace verstand als Erster, warum der Takt hält. Wie die Monde hineingerieten, ist offen. Vielleicht weiteten Gezeiten ihre Bahnen, bis sie einrasteten. Vielleicht geschah es schon, als die Monde entstanden.",
+        "io_link": "Der Takt hält Ios Bahn leicht elliptisch, und das heizt den Mond:",
+        "kirkwood_link": "Ein ähnlicher Takt kann Bahnen auch leerfegen:"
+      },
+      "computed": {
+        "steps": "Die Seite rechnet die drei Monde zwölf Jahre voraus, in Schritten von einem Zehnteltag. In jedem Schritt läuft jeder Mond ein Stück auf seiner Ellipse um den Jupiter. Dazu bekommt er einen Stoss von allem, was diese Ellipse nicht kennt.",
+        "force": "Die Beschleunigung eines Mondes. Zuerst zieht der Jupiter, als wäre er eine Kugel. Die zweite Zeile ist seine Abplattung. Die dritte ist der Zug der beiden anderen Monde; ihr letzter Bruch steht da, weil diese auch am Jupiter ziehen.",
+        "start": "Die Bahnen am Anfang sind so gesucht, dass die Umlaufzeiten die gemessenen sind und der Winkel ruht. Dass der Takt hält, wie schnell der Winkel pendelt und wie viel Störung er verträgt, kommt aus der Rechnung.",
+        "limits": "In den zwölf Jahren der Rechnung halten die drei zusammen, wenn Io 120° voraus startet, bei 125° nicht. So nahe an der Grenze kann der Takt aber später noch verloren gehen: Bei 120° geschieht es im Modell nach 23 Jahren. Eine um 0.2 % längere Runde verträgt der Takt zwölf Jahre lang, eine um 0.2 % kürzere nicht.",
+        "left_out": "Weggelassen sind der Mond Kallisto, die Sonne, die Neigung der Bahnen und die Gezeiten. Gezeiten dämpfen das Pendeln über lange Zeit. Hier pendelt der Winkel ungedämpft weiter."
+      },
+      "sweet": {
+        "answer": "Die Monde ziehen aneinander, am stärksten beim Überholen. Im Takt liegen die beiden Treffpunkte einander immer gegenüber. Darum heben sich die kleinen Züge nicht auf, sondern sammeln sich. Eilt Io voraus, werden seine Runden dadurch etwas länger, bis er zurückfällt. Hinkt er nach, werden sie kürzer. So pendelt der Winkel um 180°, statt davonzulaufen.",
+        "almost": "Das Verhältnis 1 : 2 : 4 stimmt nur ungefähr. Europa braucht 2.007-mal so lange wie Io, Ganymed 2.015-mal so lange wie Europa. Darum wandern die Treffpunkte langsam rückwärts, in 487 Tagen einmal herum. Aber beide wandern gleich schnell. Fest ist der Winkel zwischen ihnen, nicht das Verhältnis.",
+        "triple": "Darum stehen die drei nie alle auf derselben Seite in einer Reihe. Treffen sich Io und Europa, ist Ganymed eine Viertelrunde entfernt."
+      },
+      "symbols": {
+        "lam_i": "mittlere Länge von Io",
+        "lam_e": "mittlere Länge von Europa",
+        "lam_g": "mittlere Länge von Ganymed",
+        "l_ie": "Richtung, in der sich Io und Europa treffen",
+        "l_eg": "Richtung, in der sich Europa und Ganymed treffen",
+        "phi": "Winkel zwischen den beiden Treffpunkten",
+        "n_i": "mittleres Tempo von Io, Winkel pro Tag",
+        "n_e": "mittleres Tempo von Europa",
+        "n_g": "mittleres Tempo von Ganymed",
+        "omega": "wie schnell das Pendel schwingt",
+        "T": "Dauer einer kleinen Schwingung",
+        "r": "Ort des Mondes i, vom Jupiter aus",
+        "rj": "Ort eines anderen Mondes j, vom Jupiter aus",
+        "rij": "Abstand der beiden Monde",
+        "gmi": "Gravitationskonstante mal Masse von Jupiter und Mond i",
+        "gm": "Gravitationskonstante mal Masse des Jupiters",
+        "gmj": "Gravitationskonstante mal Masse des Mondes j",
+        "J2": "Abplattung des Jupiters, 0.0148",
+        "R": "Radius des Jupiters am Äquator, 71 492 km"
+      }
+    },
+    "checks": {
+      "cases": {
+        "moonresonance": {
+          "io": {
+            "title": "Ios Runde: 1.769138 Tage",
+            "setting": "Alles im Takt, die Monde ziehen aneinander.",
+            "reads": "Die mittlere Umlaufzeit ist eine volle Runde geteilt durch das mittlere Tempo.",
+            "why": "Prüft, dass der Start der Rechnung die gemessene Umlaufzeit trifft. Darauf wurde er gesucht; über den Takt sagt der Fall nichts."
+          },
+          "europa": {
+            "title": "Europas Runde: 3.551181 Tage",
+            "setting": "Wie oben.",
+            "reads": "Dieselbe Rechnung für Europa.",
+            "why": "Prüft den zweiten Mond. Mit Io zusammen ergibt sich, dass die Runden nicht genau im Verhältnis 1 : 2 stehen."
+          },
+          "places": {
+            "title": "Der Treffpunkt wandert 0.74° am Tag",
+            "setting": "Alles im Takt.",
+            "reads": "So schnell wandert die Stelle, an der Europa Ganymed trifft, rückwärts.",
+            "why": "Prüft den kleinen Rest, der vom genauen Verhältnis übrig bleibt. Er ist der Unterschied zweier grosser Zahlen, darum fällt hier ein Fehler von einer Sekunde pro Runde auf."
+          },
+          "swing": {
+            "title": "Einmal hin und her: rund 2000 Tage",
+            "setting": "Io startet 20° voraus.",
+            "reads": "Die Dauer einer Schwingung des Laplace-Winkels.",
+            "why": "Prüft, wie stark die Monde einander zurückholen. Auf diesen Wert wurde nichts eingestellt. Erlaubt sind 5 %, weil die Quelle nur «rund 2000 Tage» angibt."
+          },
+          "quarter": {
+            "title": "Ganymed eine Viertelrunde entfernt",
+            "setting": "Alles im Takt, am Tag 500.",
+            "reads": "So weit steht Ganymed von Io und Europa entfernt, wenn diese sich treffen.",
+            "why": "Prüft, dass die drei nie in einer Reihe auf derselben Seite stehen. Der Winkel zittert bei jedem Treffen ein wenig, darum sind 0.2 % erlaubt.",
+            "step": "Beim Treffen sind λ von Io und λ von Europa gleich. Dann bleibt vom Laplace-Winkel zweimal der Abstand von Ganymed. Zweimal der Abstand ist 180°, der Abstand also 90°."
+          },
+          "alone": {
+            "title": "Io allein: 1.7733 Tage",
+            "setting": "Ohne den Zug der Monde aneinander, Ios Runde 0.1 % länger.",
+            "reads": "Keplers drittes Gesetz für Ios Bahn.",
+            "why": "Prüft die Bahnrechnung ohne die anderen Monde. Das Gesetz gilt für einen kugelrunden Jupiter. Seine Abplattung macht die Runde um 0.13 % kürzer, darum sind 0.2 % erlaubt.",
+            "step": "Die halbe lange Achse am Anfang ist 422 053.5 km. Eine 0.1 % längere Runde heisst, dass T² und damit a³ um den Faktor 1.001² grösser sind."
+          }
+        }
+      },
+      "symbols": {
+        "moonresonance_T": "Dauer einer Runde",
+        "moonresonance_n": "mittleres Tempo, Winkel pro Tag",
+        "moonresonance_dist": "Abstand Ganymeds von Io und Europa beim Treffen",
+        "moonresonance_Ts": "Dauer einer Schwingung",
+        "moonresonance_a": "halbe lange Achse von Ios Bahn",
+        "moonresonance_GM": "Gravitationskonstante mal Masse von Jupiter und Io",
+        "moonresonance_lam_i": "mittlere Länge von Io",
+        "moonresonance_lam_e": "mittlere Länge von Europa",
+        "moonresonance_lam_g": "mittlere Länge von Ganymed",
+        "moonresonance_phi": "Winkel zwischen den beiden Treffpunkten",
+        "moonresonance_n_e": "mittleres Tempo von Europa",
+        "moonresonance_n_g": "mittleres Tempo von Ganymed"
+      }
+    }
+  }
+}

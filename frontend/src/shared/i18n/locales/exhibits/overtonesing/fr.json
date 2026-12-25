@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "overtonesing": {
+      "at": {
+        "voice": "Quelqu’un chante une note grave et la tient : c’est le bourdon. Au-dessus flotte une seconde note, aiguë, claire comme une flûte, et celle-ci joue une mélodie. Les deux sortent de la même bouche. À Touva, dans le sud de la Russie, cet art a une longue tradition.",
+        "you": "Ici, c’est vous qui formez la bouche. Levez et baissez la pointe de la langue, déplacez les résonances, ou lancez en haut la petite mélodie. Chaque trait du dessin est un partiel de la voix. Si vous activez le son, vous entendez ce que chante le modèle."
+      },
+      "view_song": "En haut la bouche et la gorge comme un tube avec deux rétrécissements, en dessous les partiels de la voix en traits selon la fréquence",
+      "view_notes": "Les partiels 2 à 16 en points au-dessus des touches d’une octave, peu en bas, beaucoup en haut",
+      "scene": {
+        "uvula": "luette",
+        "tip": "pointe de la langue",
+        "folds": "cordes vocales",
+        "lips": "lèvres",
+        "drone": "bourdon",
+        "melody": "partiel {{partial}}"
+      },
+      "chart": {
+        "notes": "do ré mi fa sol la si do"
+      },
+      "play": {
+        "title": "Formez la bouche",
+        "hint": "Qu’en pensez-vous : où les résonances doivent-elles aller pour qu’une seconde note sorte ?",
+        "vowel": "Chant ordinaire",
+        "two": "Deux notes",
+        "miss": "Entre deux",
+        "caption": "En haut la bouche et la gorge, dépliées en ligne droite : un croquis, les rétrécissements ne sont pas calculés. En bas chaque partiel en trait ; la ligne montre ce que la bouche laisserait passer à chaque endroit. Ce qui est plus faible que −46 dB manque sur le dessin.",
+        "tight": "Pointe de la langue levée",
+        "tight_hint": "À 0 %, la deuxième et la troisième résonance sont placées comme dans le chant ordinaire, à 100 % l’une sur l’autre.",
+        "target": "Rencontre des résonances",
+        "target_hint": "Les repères sont aux partiels 8, 9, 10, 12 et 13. Quand la pointe de la langue est en bas, ce curseur ne change rien.",
+        "pitch": "Bourdon",
+        "pitch_hint": "La note grave tenue. Les trois chanteurs mesurés tenaient environ 140 à 164 Hz.",
+        "melody_tile": "Partiel aigu le plus fort",
+        "melody_note": "numéro {{partial}}, cherché à partir de 700 Hz",
+        "lead_tile": "Au-dessus du voisin le plus fort",
+        "lead_note": "dès 15 dB, il compte ici comme seconde note",
+        "drone_tile": "Au-dessus du partiel le plus grave",
+        "drone_note": "le bourdon lui-même",
+        "off_tile": "Écart à la touche",
+        "off_note": "{{key}} demi-tons au-dessus du bourdon ; 100 ct font un demi-ton",
+        "status": {
+          "two": "Deux notes : le partiel {{partial}} dépasse de {{lead}} dB son voisin le plus fort et flotte au-dessus du bourdon.",
+          "miss": "Pas de seconde note : le partiel {{partial}} ne dépasse son voisin le plus fort que de {{lead}} dB. Ici, il compte dès 15 dB.",
+          "vowel": "Une voyelle, une note : les deux résonances sont au moins aussi écartées que deux partiels."
+        },
+        "sound_hint": "Baissez d’abord le volume. On entend la voix calculée, faite de sons sinusoïdaux purs, sans souffle ni vibrato. Rien n’est enregistré ni envoyé."
+      },
+      "sweet": {
+        "one": "Elle n’en chante qu’une. Chaque note chantée contient beaucoup de partiels : le plus grave, un autre de fréquence double, un autre de fréquence triple, et ainsi de suite. D’habitude, l’oreille les fond en une seule note. Dans le chant diphonique, la bouche en détache un si nettement qu’on l’entend pour lui-même.",
+        "lift": "Deux résonances de la bouche et de la gorge s’en chargent. Dans le chant ordinaire, elles sont écartées et colorent la voyelle. Si toutes deux se rencontrent sur un partiel, elles agissent ensemble. Dans le modèle, le partiel 8 dépasse alors de 17,4 dB son voisin le plus fort, soit 55 fois sa puissance. Les cordes vocales continuent de vibrer comme avant.",
+        "caption": "Les partiels en notes, une octave par ligne, au-dessus des touches d’un piano, le bourdon étant un do. En couleur, ceux dont on fait des mélodies à Touva, selon l’article cité plus bas.",
+        "tunes": "Toutes les mélodies ne sont pas possibles ainsi. Au-dessus d’un bourdon fixe, il n’y a que ses multiples. Entre les partiels 2 et 4, il y en a un seul, entre 8 et 16 il y en a sept. Ce n’est que là-haut qu’ils sont assez serrés pour une mélodie. Selon l’article « Overtone singing » de Wikipédia en anglais, on emploie à Touva les partiels 6, 8, 9, 10, 12, 13 et parfois 16, et on laisse de côté 7 et 11 ; un autre article y compte aussi le 7 parmi les notes de la mélodie. Le partiel 11 tombe presque exactement entre deux touches du piano. Le partiel 13 ne convient pas tout à fait non plus : il est à 41 centièmes de demi-ton au-dessus d’une touche et à 59 au-dessous de la suivante."
+      },
+      "model": {
+        "source": "Les cordes vocales produisent un son fait de nombreux partiels. La bouche et la gorge changent seulement la force avec laquelle chacun sort.",
+        "partials": "Le partiel n vibre n fois plus vite que le bourdon.",
+        "measured": "En 2020, Christopher Bergevin et d’autres ont étudié comment trois chanteurs de Touva chantent dans le style sygyt. Au-dessus de 500 Hz, le son se concentrait dans une bande étroite de 1,5 à 2 kHz. Les partiels juste à côté de celui de la mélodie étaient plus faibles de 15 à 35 dB. Le bourdon ne changeait guère. Pour l’expliquer, il n’a pas fallu de seconde source sonore.",
+        "places": "Ils ont filmé l’un des chanteurs dans un appareil d’IRM. Deux endroits étaient étroits : derrière les dents du haut, là où se tient la pointe de la langue, et près de la luette. Dans leur modèle de calcul, le rétrécissement avant réunit la deuxième et la troisième résonance. Celui de l’arrière fixe la fréquence : plus il est étroit, plus elle est basse.",
+        "together": "Quand les deux résonances tombent exactement sur un partiel, chacune affaiblit les voisins. Les décibels des deux s’additionnent.",
+        "numbers": "Avec un bourdon de 150 Hz, ce sont 13 dB et 9 dB, ensemble 22 dB. Aucune des deux n’atteindrait seule 15 dB ici. Avec un bourdon grave de 100 Hz, même la paire ne suffit plus dans ce modèle pour les partiels 8 à 16, car ils sont trop serrés : le partiel 8 ne dépasse que de 9,3 dB.",
+        "hearing": "Pourquoi l’oreille prend le partiel fort pour une voix à part, au lieu de le rattacher au reste du son comme d’habitude, est une question ouverte. Les chercheurs supposent que plusieurs choses aident : la bande est très étroite, elle commence soudainement, et elle bouge pendant que le bourdon reste en place.",
+        "to_vowels": "Comment la forme de la bouche fixe les résonances et donne les voyelles, on le voit avec",
+        "to_singersformant": "À l’opéra aussi des résonances se rapprochent, trois cette fois et plus haut :",
+        "to_missingtone": "Que de nombreux partiels s’entendent d’habitude comme une seule note, on le voit avec",
+        "to_twostreams": "Quand l’oreille sépare une suite de notes en deux voix, on le voit avec"
+      },
+      "computed": {
+        "given": "Le modèle a cinq résonances. Dans le chant ordinaire, elles sont à 529, 1544, 2438, 3094 et 4236 Hz, comme dans le modèle de calcul de Bergevin et d’autres. Leurs largeurs de 50, 70, 110, 250 et 200 Hz sont les valeurs par défaut de Dennis Klatt pour la parole artificielle.",
+        "level": "Sans les résonances, la force du partiel n serait celle du premier divisée par n. Les résonances le renforcent ou l’affaiblissent.",
+        "filter": "Les effets des cinq résonances se multiplient. Chacune renforce le plus près de sa propre fréquence.",
+        "way": "Quand la pointe de la langue se lève, la deuxième et la troisième résonance vont tout droit de la voyelle au point de rencontre. Ce chemin droit est notre simplification.",
+        "rule": "La page annonce deux notes quand le partiel le plus fort à partir de 700 Hz dépasse ses deux voisins d’au moins 15 dB et que les deux résonances sont plus proches l’une de l’autre que deux partiels. Chez les chanteurs mesurés, c’était au moins 15 dB. Ce n’est pas une limite mesurée de l’audition.",
+        "against": "Avec un bourdon de 164 Hz, le voisin le plus fort est plus faible de 21 dB dans le modèle, ce qui s’accorde avec la mesure. Le deuxième partiel vers le bas ne l’est que de 29 dB, alors que chez les chanteurs c’était au moins 35 dB : ils filtrent encore plus finement. Dans le modèle, la mélodie est à 16 dB au-dessus du partiel le plus grave ; dans un enregistrement de l’université de Nouvelle-Galles du Sud, c’était 8 dB.",
+        "left_out": "Ne sont pas dans le modèle : la forme de la bouche, car les curseurs règlent directement les résonances ; ce que les rétrécissements changent aux autres résonances ; la voix serrée du chant de gorge ; les styles avec une seconde vibration dans le larynx, comme le kargyraa ; la seconde bande étroite de 3 à 3,5 kHz qu’avait l’un des chanteurs ; le vibrato et le souffle."
+      },
+      "symbols": {
+        "n": "numéro du partiel",
+        "f0": "fréquence du bourdon",
+        "fn": "fréquence du partiel n",
+        "dL": "de combien le partiel dépasse ses voisins",
+        "B2": "largeur de la deuxième résonance, 70 Hz",
+        "B3": "largeur de la troisième résonance, 110 Hz",
+        "lg": "logarithme de base 10",
+        "Ln": "force du partiel n, par rapport au bourdon aux cordes vocales",
+        "T": "amplification par la bouche et la gorge",
+        "f": "fréquence",
+        "Fk": "fréquence de la résonance k",
+        "bk": "demi-largeur de la résonance k",
+        "rk": "distance de la fréquence à la résonance, avec sa demi-largeur",
+        "F23": "fréquence de la deuxième ou de la troisième résonance",
+        "a": "à quel point la pointe de la langue est levée, de 0 à 1",
+        "F": "point de rencontre des résonances",
+        "Fv": "leur fréquence dans le chant ordinaire",
+        "log2": "logarithme de base 2",
+        "c": "écart à la touche du piano",
+        "j": "unité imaginaire"
+      }
+    },
+    "checks": {
+      "cases": {
+        "overtonesing": {
+          "example": {
+            "title": "Le partiel 12 est à 1800 Hz",
+            "setting": "Bourdon 150 Hz, résonances à 1800 Hz.",
+            "reads": "Le partiel 12 a douze fois la fréquence du bourdon.",
+            "why": "Vérifie que le modèle trouve le partiel sur lequel se placent les résonances. Mal compté, ce serait le voisin, 150 Hz plus bas ou plus haut."
+          },
+          "octaves": {
+            "title": "Le partiel 8 est trois octaves plus haut",
+            "setting": "Bourdon 150 Hz, résonances à 1200 Hz.",
+            "reads": "De C3 à C6, il y a 36 demi-tons.",
+            "why": "Vérifie la conversion des partiels en notes. Chaque doublement de la fréquence est une octave, et 8 est doublé trois fois."
+          },
+          "sixth": {
+            "title": "Le partiel 13 ne tombe sur aucune touche",
+            "setting": "Bourdon 150 Hz, résonances à 1950 Hz.",
+            "reads": "Le partiel 13 est à 41 centièmes de demi-ton au-dessus de la sixte mineure.",
+            "why": "Vérifie l’écart à la touche de piano la plus proche. Le tableau arrondit au centième entier, la page calcule 40,5."
+          },
+          "singers": {
+            "title": "Aussi net que les chanteurs mesurés",
+            "setting": "Bourdon 164 Hz, résonances à 1640 Hz.",
+            "reads": "Le voisin le plus fort est plus faible de 15 à 35 dB que le partiel de la mélodie ; on compare avec le milieu.",
+            "why": "Vérifie le modèle avec une mesure qui n’en fait pas partie. Avec une seule des deux résonances, on n’atteindrait pas 15 dB."
+          },
+          "peak": {
+            "title": "Ensemble, 15 dB au-dessus de la première",
+            "setting": "Bourdon 150 Hz, résonances à 1800 Hz.",
+            "reads": "Les résonances réunies renforcent d’au moins 15 dB de plus que toute autre.",
+            "why": "Vérifie les largeurs de Klatt avec le modèle de calcul des chercheurs. La page obtient 14,8 dB, c’est pourquoi 5 % sont admis."
+          },
+          "hand": {
+            "title": "Le partiel 12 contre le 11, recalculé",
+            "setting": "Bourdon 150 Hz, résonances à 1800 Hz.",
+            "reads": "Chaque résonance est une paire de nombres complexes ; on multiplie leurs modules.",
+            "why": "Vérifie l’avance de 19,9 dB par un second chemin. Un facteur oublié dans une résonance se verrait.",
+            "step": "Les sources donnent le bourdon et le point de rencontre. Pour les partiels 11 et 12, soit 1650 et 1800 Hz, on forme le produit de cinq fractions complexes et on le divise par le numéro. La différence en décibels est l’avance."
+          }
+        }
+      },
+      "symbols": {
+        "overtonesing_n": "numéro du partiel",
+        "overtonesing_f0": "fréquence du bourdon",
+        "overtonesing_fn": "fréquence du partiel n",
+        "overtonesing_Ln": "force du partiel n, par rapport au bourdon aux cordes vocales",
+        "overtonesing_T": "amplification par la bouche et la gorge",
+        "overtonesing_bk": "demi-largeur de la résonance k",
+        "overtonesing_Fk": "fréquence de la résonance k",
+        "overtonesing_log2": "logarithme de base 2",
+        "overtonesing_c": "écart à la touche du piano",
+        "overtonesing_lg": "logarithme de base 10",
+        "overtonesing_j": "unité imaginaire"
+      }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "peltier": {
+      "at": {
+        "module": "Entre deux plaques de céramique se dressent de nombreux petits piliers de semi-conducteur. Quand un courant continu les traverse, une plaque devient froide et l’autre chaude. Aucun compresseur ne tourne, aucun fluide frigorigène ne circule.",
+        "sink": "Du côté chaud, un dissipateur rend la chaleur à la pièce. Ici, la pièce est à 25 °C.",
+        "you": "Augmentez lentement le courant. Jusqu’où la plaque refroidit-elle, et que se passe-t-il si vous continuez ?"
+      },
+      "view_scene": "Le module : en haut la plaque froide, dessous six piliers où migrent des porteurs de charge, puis la plaque chaude avec le dissipateur",
+      "view_heat": "Deux barres de même longueur : la chaleur qui quitte la plaque froide et celle qui lui arrive",
+      "view_chart": "Température du côté froid et du côté chaud selon le courant ; un anneau au point le plus froid",
+      "view_prices": "Électricité pour 10 W de froid : module à 1,8 A 7,1 W, module à 6,4 A 19,9 W, compresseur 1,8 W",
+      "scene": {
+        "cold": "Plaque froide",
+        "hot": "Côté chaud",
+        "current": "Courant",
+        "drawn": "Puissance électrique",
+        "given": "Chaleur rendue à la pièce"
+      },
+      "heat": {
+        "out": "Quitte la plaque froide",
+        "into": "Arrive à la plaque froide",
+        "lifted": "emportée par le courant",
+        "load": "charge à refroidir",
+        "heating": "moitié de l’échauffement du module",
+        "back": "revient par les piliers",
+        "away": "s’en va par les piliers",
+        "caption": "La température s’établit de sorte que les deux barres aient la même longueur. Augmentez le courant : l’échauffement du module croît avec le carré du courant."
+      },
+      "chart": {
+        "axis_current": "Courant en ampères",
+        "cold": "plaque froide",
+        "hot": "côté chaud",
+        "caption": "Les deux températures pour votre charge et votre dissipateur. L’anneau marque le point le plus froid, le point votre courant, la ligne forte les 25 °C de la pièce. Ce qui dépasse 100 °C n’est pas dessiné."
+      },
+      "prices": {
+        "module": "Module à {{amps}}",
+        "compressor": "Compresseur",
+        "caption": "Électricité pour chaque tranche de 10 W de chaleur tirée d’une boîte à 5 °C, le côté chaud étant à 25 °C. Le compresseur est compté à 40 % de ce qui est possible en théorie."
+      },
+      "play": {
+        "title": "Augmentez le courant",
+        "hint": "Cherchez le point le plus froid. Continuez ensuite jusqu’à 10 A. Enfin, prenez un moins bon dissipateur et cherchez de nouveau.",
+        "caption": "Les porteurs de charge marqués plus et moins descendent tous dans leurs piliers et emportent de la chaleur. On voit l’état qui s’établit au bout d’un moment ; seuls six piliers sont dessinés.",
+        "current": "Courant",
+        "current_hint": "La fiche technique du module l’autorise jusqu’à 6,4 A. Au-delà, le modèle continue simplement à calculer.",
+        "load": "Charge",
+        "load_hint": "C’est la chaleur qui vient de ce que l’on refroidit et qu’il faut évacuer sans cesse.",
+        "sink": "Dissipateur",
+        "sink_hint": "De combien de degrés par watt le côté chaud dépasse la pièce. À 0, il resterait à 25 °C, ce qu’aucun dissipateur réel ne réussit.",
+        "best_a": "Le plus froid à",
+        "best_c": "La plaque est alors à",
+        "drawn": "Puissance électrique",
+        "given": "Chaleur rendue à la pièce",
+        "given_note": "charge et électricité ensemble",
+        "apart": "Écart entre les faces",
+        "cop": "Froid par watt électrique",
+        "cop_note": "charge sur puissance électrique",
+        "cop_none": "pas de courant",
+        "status": {
+          "off": "Aucun courant ne passe. La plaque est à {{cold}} °C.",
+          "helps": "La plaque est à {{cold}} °C. Plus de courant la refroidit encore.",
+          "best": "Avec cette charge et ce dissipateur, elle ne sera pas plus froide : {{cold}} °C.",
+          "over": "Trop de courant : la plaque est à {{cold}} °C. Elle serait la plus froide à {{amps}} A.",
+          "warm": "Beaucoup trop de courant : à {{cold}} °C, la plaque n’est plus en dessous de la température de la pièce.",
+          "solder": "Le côté chaud atteindrait {{hot}} °C. À 138 °C la soudure fond, et le module serait détruit.",
+          "generates": "La charge chauffe la plaque à {{cold}} °C, tellement plus que l’autre face que le module fournit lui-même de l’électricité. Plus de courant la refroidit.",
+          "helps_warm": "La plaque est à {{cold}} °C, pas encore plus froide que la pièce. Plus de courant la refroidit.",
+          "best_warm": "Avec cette charge et ce dissipateur, la plaque ne descend pas sous {{cold}} °C : elle n’est jamais plus froide que la pièce."
+        },
+        "cop_generates": "le module en fournit lui-même",
+        "drawn_generates": "négative : le module la fournit"
+      },
+      "model": {
+        "answer": "Oui, mais le courant ne détruit pas la chaleur, il ne fait que l’emporter. Ce qui disparaît du côté froid ressort du côté chaud, avec l’énergie électrique en plus.",
+        "carriers": "Là où le courant passe d’un semi-conducteur à l’autre, à la plaque froide, les porteurs de charge absorbent de la chaleur. À la plaque chaude, ils la cèdent. C’est l’effet Peltier. Deux choses s’y opposent : le courant chauffe le module, et de la chaleur revient par les piliers.",
+        "balance": "Ce que le courant retire de la plaque doit suffire à trois choses : la moitié de son propre échauffement, la chaleur qui revient et la charge. L’autre moitié de l’échauffement va au côté chaud.",
+        "square": "Deux fois plus de courant emporte deux fois plus de chaleur à la même température, mais chauffe quatre fois plus. C’est pourquoi l’échauffement finit toujours par gagner. Dans le modèle, avec une charge de 10 W et un dissipateur de 0,3 K/W, la plaque est à 6 °C avec 2 A, à −12 °C avec 5,1 A et à 15 °C avec 10 A.",
+        "best": "Si le côté chaud garde sa température, la plaque est la plus froide à ce courant. Avec un vrai dissipateur, le meilleur courant est plus faible, car le côté chaud s’échauffe aussi.",
+        "limit_intro": "Même le meilleur courant ne descend pas aussi bas qu’on veut. Plus la plaque est froide, plus il revient de chaleur.",
+        "limit": "C’est le plus grand écart possible entre les faces, sans aucune charge. Un bon matériau emporte beaucoup de chaleur, conduit bien le courant et mal la chaleur. Pour ce module, l’écart est de 66 degrés.",
+        "sink": "Le dissipateur a aussi son mot à dire. Au point le plus froid, il doit évacuer 70 W pour qu’une charge de 10 W disparaisse. Si le côté chaud restait à 25 °C, la plaque atteindrait −29 °C avec la même charge, au lieu de −12 °C. Avec 0,5 K/W, ce n’est plus que −3 °C, et au-delà de 8,7 A elle est plus chaude que la pièce.",
+        "backwards": "Cela marche aussi à l’envers : un écart de température produit une tension.",
+        "compressor": "La même chose avec un compresseur et un fluide frigorigène :"
+      },
+      "symbols": {
+        "q": "charge, la chaleur venue de l’extérieur",
+        "alpha": "tension par degré d’écart (coefficient Seebeck), 0,0483 pour tout le module",
+        "I": "courant",
+        "Tc": "température de la plaque froide, depuis le zéro absolu",
+        "Th": "température du côté chaud, depuis le zéro absolu",
+        "R": "résistance électrique, 1,75 pour tout le module",
+        "K": "chaleur qui passe par les piliers par degré, 0,544 pour tout le module",
+        "Ibest": "courant auquel la plaque est la plus froide",
+        "dTmax": "plus grand écart entre les deux faces",
+        "Tr": "température de la pièce, depuis le zéro absolu",
+        "r": "échauffement du dissipateur par watt",
+        "P": "puissance électrique"
+      },
+      "computed": {
+        "sheet": "Les trois nombres du module découlent de trois indications de la fiche technique du TEC1-12706 de Hebei I.T. : au plus 66 degrés d’écart, atteints avec 6,4 A et 14,4 V, à 25 °C du côté chaud.",
+        "hot_intro": "Un second bilan vaut pour le côté chaud. Les deux ensemble donnent d’un coup les deux températures. Le meilleur courant se cherche en coupant l’intervalle en deux, encore et encore.",
+        "hot": "Le dissipateur reçoit la charge et toute la puissance électrique fournie, et s’échauffe d’autant au-dessus de la pièce.",
+        "against": "Vérifié sur ce qui n’y a pas été mis : à 6 A et 20 degrés d’écart, le module supporte 40 W d’après la courbe de la fiche technique, 38,2 W dans le modèle. À 3 A sans charge, la courbe montre environ 45 degrés d’écart, le modèle 51. La fiche n’est pas d’accord avec elle-même : sans écart de température, son tableau indique 50 W, sa courbe pour 6 A montre environ 56 W, et le modèle y donne 55 W.",
+        "left_out": "Le modèle néglige que les propriétés du matériau changent avec la température, que les contacts freinent la chaleur et que l’humidité de l’air gèle sur la plaque froide. Il ne montre pas non plus combien de temps il faut pour que tout s’établisse."
+      },
+      "sweet": {
+        "trick": "Le plus froid n’est pas le plus économe. Gardez une boîte 20 degrés plus froide que le côté chaud : avec 1,8 A, un module en retire 10,5 W de chaleur dans le modèle. Avec 6,4 A, c’est 39 W, mais chaque watt coûte presque trois fois plus d’électricité.",
+        "compressor": "Même ménagé, le module n’atteint que 10 % de ce qui serait possible en théorie. Un rapport du Pacific Northwest National Laboratory de 2010 donne 10 à 15 % pour ces refroidisseurs, et près de 40 % pour de petites machines à compresseur refroidies par air. À ce compte, le compresseur se contente d’environ un quart de l’électricité.",
+        "why": "En revanche, le module n’a aucune pièce mobile, il est petit et se règle finement par le courant. Si l’on inverse le courant, les faces échangent leurs rôles, et il chauffe là où il refroidissait."
+      }
+    },
+    "checks": {
+      "cases": {
+        "peltier": {
+          "largest": {
+            "title": "Au plus 66 degrés d’écart",
+            "setting": "6,4 A, sans charge, un côté chaud qui reste à 25 °C.",
+            "reads": "Snyder et d’autres donnent le plus grand écart comme la moitié du facteur de mérite fois le carré de la température froide. Les nombres du module viennent de la fiche technique.",
+            "why": "Vérifie que la recherche du point le plus froid trouve la même chose que la formule. Les 66 degrés sont déjà dans les nombres du module ; ce cas ne dit rien du module réel."
+          },
+          "merit": {
+            "title": "Le facteur de mérite à 300 K : 0,74",
+            "setting": "6,4 A, sans charge, un côté chaud qui reste à 25 °C.",
+            "reads": "Pour les meilleurs matériaux du commerce, Snyder et d’autres donnent un écart de 65 degrés et un facteur de mérite de 0,74 à 300 K.",
+            "why": "Confronte le module à une seconde source. Elle part de 65 degrés au lieu de 66 et arrondit ; 1 % est permis."
+          },
+          "curve": {
+            "title": "6 A et 20 degrés d’écart : 40 W",
+            "setting": "6 A, 38,2 W de charge, côté chaud à 25 °C. La plaque est alors à 5 °C.",
+            "reads": "La courbe pour 6 A de la fiche technique passe par 40 W à 20 degrés d’écart.",
+            "why": "Confronte le modèle à une valeur qui n’y a pas été mise. La lecture est juste à un watt près environ, et un vrai module change de propriétés avec la température ; 6 % sont permis."
+          },
+          "share": {
+            "title": "Seulement 10 à 15 % du possible",
+            "setting": "1,8 A, 10,5 W de charge, côté chaud à 25 °C. La plaque est alors à 5 °C.",
+            "reads": "Le rapport du Pacific Northwest National Laboratory donne, pour les refroidisseurs du commerce, 10 à 15 % de ce qui est possible en théorie.",
+            "why": "Vérifie à quel point le module est économe au mieux. On compare avec le milieu, 12,5 % ; toute la plage est permise."
+          },
+          "loaded": {
+            "title": "Avec 20 W de charge : 43 degrés",
+            "setting": "7 A, 20 W de charge, un côté chaud qui reste à 25 °C.",
+            "reads": "Le bilan de la plaque froide et le meilleur courant d’après Snyder et d’autres.",
+            "why": "Vérifie le point le plus froid là où la fiche technique ne donne aucun nombre.",
+            "step": "En mettant le meilleur courant dans le bilan, il reste une équation du second degré pour la température froide. Sa solution se trouve 43,0 degrés sous le côté chaud."
+          },
+          "sink": {
+            "title": "Le dissipateur à 3 A : 34,4 °C",
+            "setting": "3 A, 10 W de charge, dissipateur de 0,3 K/W.",
+            "reads": "Les formules de la chaleur absorbée et de la puissance électrique, telles que Wikipédia les donne.",
+            "why": "Vérifie que les deux bilans tiennent en même temps.",
+            "step": "On devine le côté chaud, on en tire le côté froid et la puissance électrique, puis de nouveau le côté chaud. Après quelques tours, plus rien ne change : le dissipateur cède 31,4 W et dépasse la pièce de 9,4 degrés."
+          }
+        }
+      },
+      "symbols": {
+        "peltier_Z": "facteur de mérite du module",
+        "peltier_alpha": "tension par degré d’écart",
+        "peltier_R": "résistance électrique du module",
+        "peltier_K": "chaleur qui passe par les piliers par degré",
+        "peltier_Tc": "température de la plaque froide",
+        "peltier_Th": "température du côté chaud",
+        "peltier_dTmax": "plus grand écart entre les deux faces",
+        "peltier_I": "courant",
+        "peltier_q": "charge",
+        "peltier_g": "part de ce qui est possible en théorie",
+        "peltier_P": "puissance électrique",
+        "peltier_Tr": "température de la pièce",
+        "peltier_r": "échauffement du dissipateur par watt"
+      }
+    }
+  }
+}

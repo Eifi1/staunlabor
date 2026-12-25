@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "iodineclock": {
+      "view_scene": "Deux béchers de liquide clair ou bleu, sous chacun une barre pour l’assistant, et l’horloge",
+      "view_inside": "Quantité d’assistant, d’iode formé et d’iode restant dans le bécher de gauche selon le temps",
+      "view_warmth": "Attente jusqu’au bleu selon la température, avec quatre temps mesurés",
+      "scene": {
+        "reference": "Comparaison",
+        "you": "Votre bécher",
+        "helper": "Assistant"
+      },
+      "at": {
+        "pour": "Devant vous se trouvent deux béchers. Dans chacun, on verse ensemble deux liquides clairs. Pendant un moment, on ne voit rien. Puis le contenu devient bleu foncé en quelques secondes.",
+        "history": "Le bleu, c’est de l’iode avec de l’amidon ; l’amidon est dans l’un des deux liquides. Hans Heinrich Landolt fut le premier à observer une telle horloge à iode, en 1886, avec d’autres substances qu’ici.",
+        "you": "À gauche se trouve toujours le même mélange, pour comparer. À droite, vous mélangez vous-même et réglez la température."
+      },
+      "play": {
+        "title": "Verser et attendre",
+        "hint": "Devinez d’abord : quel bécher bleuit le premier ? Au début, celui de droite contient deux fois moins d’iodure que celui de gauche.",
+        "caption": "La barre montre combien il reste d’assistant. À quel point le bleu paraît foncé selon l’iode est dessiné, pas calculé.",
+        "iodide": "Iodure",
+        "iodide_hint": "L’iode se forme à partir de lui. À gauche, il y en a 42,1 mmol/l. L’unité mmol/l compte les particules par litre ; 1 mmol/l, c’est 1000 µmol/l.",
+        "persulfate": "Persulfate",
+        "persulfate_hint": "Il change l’iodure en iode. À gauche, il y en a 42,1 mmol/l.",
+        "thiosulfate": "Assistant (thiosulfate)",
+        "thiosulfate_hint": "Il refait de l’iodure avec l’iode et s’use ainsi. À gauche, il y en a 1,26 mmol/l. À zéro, il n’y a pas d’assistant.",
+        "celsius": "Température",
+        "wait": "Votre bécher : bleu après",
+        "reference": "Comparaison : bleu après",
+        "rate": "Iode qui se forme",
+        "rate_note": "au début, dans votre bécher",
+        "undone": "Iode enlevé par l’assistant",
+        "undone_note": "en tout, dans votre bécher",
+        "seen": "Iode déjà visible",
+        "turn": "De la fin de l’assistant au bleu",
+        "status": {
+          "ready": "Les deux béchers viennent d’être remplis. L’horloge ne tourne pas encore.",
+          "none": "Les deux béchers sont clairs. De l’iode se forme déjà, mais il en reste encore trop peu.",
+          "reference": "Le bécher de comparaison est bleu, après {{reference}}. Le vôtre est encore clair.",
+          "you": "Votre bécher est bleu, après {{you}}. Celui de comparaison est encore clair.",
+          "both": "Les deux sont bleus. Votre bécher a attendu {{ratio}} fois aussi longtemps que celui de comparaison."
+        }
+      },
+      "inside": {
+        "time": "temps en s",
+        "amount": "quantité en mmol/l",
+        "blue": "bleu",
+        "helper": "assistant",
+        "made": "tout l’iode",
+        "free": "iode restant",
+        "caption": "Le bécher de gauche dans le modèle. En tirets : tout l’iode formé jusque-là. Il se forme dès le début, à un rythme presque constant."
+      },
+      "warmth": {
+        "celsius": "température en °C",
+        "wait": "temps jusqu’au bleu en s",
+        "caption": "Ligne : le modèle. Points : temps d’un rapport de laboratoire, chacun la moyenne de deux passages, avec 42,1 mmol/l d’iodure et 21,1 mmol/l de persulfate. À 21 °C, le modèle met 22 % de plus que la mesure."
+      },
+      "model": {
+        "answer": "Le liquide n’attend pas vraiment. Dès le premier instant, deux réactions ont lieu : une lente forme de l’iode, une rapide l’enlève. On ne voit quelque chose que lorsque la rapide manque de sa substance.",
+        "slow": "La réaction lente : le persulfate prend des électrons à l’iodure. Il se forme du sulfate et de l’iode.",
+        "fast": "La réaction rapide : le thiosulfate, l’assistant, rend les électrons à l’iode. L’iode redevient de l’iodure et l’assistant est usé.",
+        "rate_intro": "C’est la réaction lente qui fixe la durée.",
+        "rate": "Plus il y a de persulfate et d’iodure, plus il se forme d’iode par seconde.",
+        "wait": "Deux particules d’assistant enlèvent un iode. Quand il s’est formé moitié moins d’iode qu’il n’y avait d’assistant, celui-ci est épuisé. La formule vaut tant que peu de persulfate est consommé ; dans le bécher de gauche, c’est 1,5 % jusque-là.",
+        "order": "L’horloge révèle ainsi de quoi dépend la réaction. Deux fois moins d’iodure, c’est deux fois plus d’attente, et de même pour le persulfate : la réaction est du premier ordre pour les deux. Avec deux fois moins d’assistant, le bécher de gauche ne met dans le modèle que 50 s au lieu de 97.",
+        "warmth": "La chaleur accélère la réaction lente. Avec 10 °C de plus que dans le bécher de gauche, elle va deux fois plus vite dans le modèle : le bleu vient après 48 s au lieu de 97.",
+        "pulse": "Cette horloge sonne une fois, puis l’assistant est épuisé. Il existe aussi des mélanges qui changent sans cesse de couleur :",
+        "pulse_link": "La réaction qui pulse"
+      },
+      "computed": {
+        "before": "Tant qu’il y a de l’assistant, chaque iodure consommé revient aussitôt. L’iodure reste donc constant, seul le persulfate diminue.",
+        "gone": "Le persulfate baisse de façon exponentielle. En isolant le temps, on trouve quand l’assistant est épuisé : après 94 s dans le bécher de gauche.",
+        "after": "Ensuite, l’iode reste, et chaque iode coûte deux iodures. Cette équation aussi se résout sous forme exacte, sans pas de temps.",
+        "seen": "Le bécher compte comme bleu à partir de 20 µmol/l d’iode restant. Avec l’amidon, on en voit déjà aussi peu, selon Wikipédia.",
+        "sources": "La vitesse de la réaction vient d’un rapport de laboratoire du Montgomery College (2010) : la droite par quatre températures de 10 à 40 °C. En dessous et au-dessus, elle est prolongée. Le modèle suit cette droite et non chaque temps mesuré. À 21 °C, il met donc 22 à 28 % de plus que les trois expériences du rapport ; aux autres températures, l’écart est de 4 % au plus.",
+        "left_out": "On laisse de côté le mélange, la liaison de l’iode à l’iodure, les sels qui accélèrent la réaction et le bleu de l’amidon qui pâlit à la chaleur. La réaction rapide est prise comme instantanée."
+      },
+      "sweet": {
+        "trick": "Dans le bécher de gauche, de l’iode se forme dès la première seconde. L’assistant l’enlève aussi vite qu’il vient : 630 µmol/l, plus de trente fois ce qu’on pourrait voir. Seul l’assistant diminue, et il est incolore.",
+        "sudden": "Après 94 s, dans le modèle, il est épuisé. L’iode ne disparaît plus, et 3 s plus tard on voit le bleu, après 97 s. Au laboratoire, le même mélange est devenu bleu dès 75,6 s. Sans aucun assistant, dans le modèle, ce serait déjà le cas 3 s après avoir versé.",
+        "clock": "L’assistant est donc l’horloge : sa quantité mesure combien d’iode doit se former avant qu’on le voie."
+      },
+      "symbols": {
+        "persulfate": "persulfate",
+        "iodide": "iodure",
+        "sulfate": "sulfate",
+        "iodine": "iode",
+        "thiosulfate": "thiosulfate, l’assistant",
+        "tetrathionate": "tétrathionate",
+        "r": "iode formé par litre et par seconde",
+        "k": "constante de vitesse de la réaction lente",
+        "P": "persulfate",
+        "I": "iodure",
+        "t": "temps depuis qu’on a versé",
+        "S": "assistant au début",
+        "A": "facteur préexponentiel",
+        "E": "énergie d’activation",
+        "R": "constante des gaz",
+        "T": "température absolue",
+        "P0": "persulfate au début",
+        "y": "iode restant",
+        "P1": "persulfate quand l’assistant est épuisé"
+      }
+    },
+    "checks": {
+      "cases": {
+        "iodineclock": {
+          "forty_degrees": {
+            "title": "40 °C : bleu après 52 s",
+            "setting": "42,1 mmol/l d’iodure, 21,1 mmol/l de persulfate, 1,26 mmol/l d’assistant, 39,85 °C (313 K).",
+            "reads": "Le rapport de laboratoire donne pour ce mélange un temps de 52 s.",
+            "why": "Vérifie l’attente à chaud. Le modèle suit la droite par quatre températures et donne 53,9 s."
+          },
+          "thirty_degrees": {
+            "title": "30 °C : bleu après 108 s",
+            "setting": "Le même mélange à 29,85 °C (303 K).",
+            "reads": "Le rapport de laboratoire donne pour lui un temps de 107,8 s.",
+            "why": "Vérifie l’attente à une deuxième température. Le modèle donne 103,9 s."
+          },
+          "half_iodide": {
+            "title": "Moitié moins d’iodure : deux fois plus long",
+            "setting": "21,1 au lieu de 42,1 mmol/l d’iodure, le reste comme la comparaison, à 20,85 °C (294 K).",
+            "reads": "Le rapport donne 153,9 et 75,6 s.",
+            "why": "Vérifie comment l’attente dépend de l’iodure : 2,04 fois plus longue mesurée, 2,00 fois dans le modèle."
+          },
+          "energy": {
+            "title": "Énergie d’activation : 51,4 kJ/mol",
+            "setting": "Le mélange du début.",
+            "reads": "Un laboratoire de Karachi a mesuré 51,39 kJ/mol en 1979, sans sel ajouté.",
+            "why": "Vérifie l’effet de la chaleur avec une deuxième source. La page prend 51,7 kJ/mol."
+          },
+          "ten_degrees": {
+            "title": "10 °C de plus : deux fois plus vite",
+            "setting": "Le mélange du début ; on compare 294 et 304 K.",
+            "reads": "Le rapport donne la droite du logarithme de la constante de vitesse. Comme règle pratique, Wikipédia cite un facteur de deux à trois.",
+            "why": "Vérifie l’effet de la température.",
+            "step": "Deux points de la droite, soustraits l’un de l’autre, donnent le logarithme du rapport, ici 2,01."
+          },
+          "summed": {
+            "title": "Pas à pas : 193 s",
+            "setting": "Le mélange du début.",
+            "reads": "Le rapport dit la réaction du premier ordre pour les deux substances, Oxford décrit la fin de l’assistant, Wikipédia la quantité d’iode visible.",
+            "why": "Vérifie la formule exacte de la page par une somme à petits pas.",
+            "step": "Chaque petite quantité d’iode prend le temps qu’on obtient en la divisant par la vitesse. On additionne jusqu’à la fin de l’assistant et au-delà, jusqu’à ce qu’il reste 20 µmol/l."
+          }
+        }
+      },
+      "symbols": {
+        "iodineclock_t": "temps jusqu’au bleu",
+        "iodineclock_S": "assistant au début",
+        "iodineclock_k": "constante de vitesse",
+        "iodineclock_P": "persulfate",
+        "iodineclock_I": "iodure",
+        "iodineclock_thalf": "temps avec moitié moins d’iodure",
+        "iodineclock_twhole": "temps avec tout l’iodure",
+        "iodineclock_A": "facteur préexponentiel",
+        "iodineclock_E": "énergie d’activation",
+        "iodineclock_R": "constante des gaz",
+        "iodineclock_T": "température absolue",
+        "iodineclock_k1": "constante de vitesse, plus froid",
+        "iodineclock_k2": "constante de vitesse, plus chaud",
+        "iodineclock_T1": "température plus basse",
+        "iodineclock_T2": "température plus haute",
+        "iodineclock_dx": "petite quantité d’iode"
+      }
+    }
+  }
+}

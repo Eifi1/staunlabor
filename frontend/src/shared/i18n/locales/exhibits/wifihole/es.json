@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "wifihole": {
+      "view_patch": "Un trozo de la habitación visto desde arriba: claro donde la señal es fuerte, negro donde se corta la conexión",
+      "view_line": "El nivel a lo largo de la línea en la que está el móvil",
+      "view_room": "La habitación desde arriba: el rúter, el recorte, la onda directa y los ecos de las paredes",
+      "view_dead": "Las flechas de las trece ondas en la zona muerta: acaban casi donde empiezan",
+      "view_strong": "Las flechas de las trece ondas en un punto fuerte: la mayoría apuntan más o menos en la misma dirección",
+      "legend": {
+        "dead": "sin conexión (menos de {{limit}} dBm)",
+        "weak": "débil",
+        "strong": "fuerte"
+      },
+      "chart": {
+        "level": "Nivel, dBm"
+      },
+      "room": {
+        "router": "Rúter"
+      },
+      "arrows": {
+        "sum": "Juntas: {{percent}} % de la onda directa",
+        "caption": "Arriba o a la izquierda: en la zona muerta. Abajo o a la derecha: 16,5 cm más a la izquierda en la habitación. Cada flecha fina es una onda. La flecha gruesa es lo que el móvil recibe de ellas."
+      },
+      "at": {
+        "room": "En una habitación emite un rúter wifi. Usted deja el móvil sobre la mesa y la conexión se corta. Lo desplaza unos centímetros, y vuelve.",
+        "push": "Aquí usted mueve el móvil sobre un trozo de mesa de 60 cm por 40 cm. Un rúter en la misma habitación sería demasiado fuerte; por eso la página debilita todas las ondas por igual, como si hubiera paredes por medio."
+      },
+      "play": {
+        "title": "Mover el móvil",
+        "hint": "Saque el móvil de la mancha negra con el dedo, el ratón o los controles. O póngalo en marcha y se deslizará hacia la derecha. Después quite las paredes.",
+        "walls": "Ecos",
+        "walls_none": "Ninguno",
+        "walls_one": "Una pared",
+        "walls_all": "Cuatro paredes",
+        "material": "Paredes de",
+        "concrete": "Hormigón",
+        "plasterboard": "Cartón yeso",
+        "band": "Banda de radio",
+        "band_24": "2,4 GHz",
+        "band_5": "5 GHz",
+        "antennas": "Antenas en el móvil",
+        "antennas_one": "Una",
+        "antennas_two": "Dos",
+        "x": "Desde la izquierda",
+        "x_hint": "Hacia la derecha está la pared; hacia la izquierda, el rúter.",
+        "y": "Desde abajo",
+        "loss": "Pérdida por el camino",
+        "loss_hint": "Cuánto más débiles llegan todas las ondas, por ejemplo por las paredes. 10 dB más dejan una décima parte de la potencia. 0 dB: el rúter a la vista.",
+        "apart": "Distancia entre las antenas",
+        "apart_hint": "La segunda antena está a la derecha de la primera. Cuenta la mejor.",
+        "level_tile": "Nivel en el móvil",
+        "alone_tile": "Solo la onda directa",
+        "first_tile": "Primera antena",
+        "second_tile": "Segunda antena",
+        "dead_tile": "Recorte sin conexión",
+        "dips_tile": "Distancia media entre los valles de la línea",
+        "wavelength_tile": "Longitud de onda",
+        "wall_tile": "Lo que devuelve la pared detrás del móvil (amplitud)",
+        "patch_caption": "El recorte desde arriba. El anillo es la antena; la regla de abajo, media longitud de onda.",
+        "line_caption": "El nivel a lo largo de la línea de trazos. El punto es el móvil. La línea horizontal de −82 dBm es el límite por debajo del cual aquí se corta la conexión. Los valles muy hondos están recortados abajo.",
+        "room_caption": "Toda la habitación. Continua: la onda directa. A trazos: los ecos de una sola pared. Las ocho ondas que llegan por dos paredes no están dibujadas. El recuadro pequeño es el recorte.",
+        "status": {
+          "holds": "{{level}} dBm: aquí la conexión aguanta.",
+          "left": "{{level}} dBm: aquí se corta la conexión. {{way}} cm más a la izquierda vuelve.",
+          "right": "{{level}} dBm: aquí se corta la conexión. {{way}} cm más a la derecha vuelve.",
+          "nowhere": "{{level}} dBm: aquí se corta la conexión, y en toda la línea no aguanta en ningún punto."
+        }
+      },
+      "model": {
+        "intro": "El rúter envía una onda de radio en todas las direcciones. Una parte llega directamente al móvil; otras dan un rodeo por las paredes. Todas oscilan igual de rápido, pero no al compás.",
+        "wavelength": "La longitud de onda es lo que avanza la onda durante una oscilación. A 2,4 GHz (canal 6) son 12,3 cm; a 5 GHz (canal 36), 5,8 cm.",
+        "half": "Entre el rúter y la pared, la onda directa corre al encuentro del eco. Si acerca el móvil a la pared, un camino se alarga y el otro se acorta. Tras solo media longitud de onda, 6,15 cm, la diferencia es ya de una entera. Por eso, con una sola pared, los valles se siguen cada 6,15 cm. Con cuatro paredes quedan irregulares, a 8,1 cm de media.",
+        "wall": "Esto es lo que una pared lisa devuelve de la amplitud si la onda oscila en vertical. El signo menos significa que el eco vuelve invertido.",
+        "material": "Si la onda llega de frente, el hormigón devuelve el 39 % y el cartón yeso el 25 %. Cuanto más rasante llega, más vuelve.",
+        "sum": "Cada onda es una flecha. Su longitud dice lo fuerte que es; su dirección, en qué punto de la oscilación está. Todas las flechas, una tras otra, dan lo que se recibe.",
+        "antennas": "Dos antenas rara vez están ambas en un valle. Si el móvil toma siempre la más fuerte, la parte del recorte sin conexión baja en este modelo del 16 % al 1 %, con las antenas a 12 cm. A 6 cm no ayuda en el punto de partida: allí ambas están en el valle.",
+        "slits_link": "También la luz apaga la luz:",
+        "microwave_link": "Las mismas ondas, pero encerradas y mucho más fuertes:"
+      },
+      "computed": {
+        "images": "Cada eco corre como si viniera de una imagen especular del rúter detrás de la pared. Cuatro paredes dan cuatro ecos simples y ocho dobles: trece ondas con la directa. No hacen falta pasos de tiempo.",
+        "level": "El nivel en dBm dice cuánta potencia llega: 0 dBm es un milivatio, y 10 dBm menos es una décima parte. Aquí el rúter emite con 100 mW, el máximo a 2,4 GHz en Europa.",
+        "limit": "A −82 dBm la página corta la conexión. Según la norma, un aparato wifi debe entender al menos señales así de débiles, a la velocidad de transmisión más lenta y en un canal de 20 MHz. Los aparatos buenos se conforman con menos.",
+        "loss": "La pérdida de 45 dB está elegida. Sin ninguna pérdida los valles son igual de hondos, pero en ningún punto del recorte se corta la conexión. Así que las zonas muertas de este tipo solo molestan donde la señal ya es débil.",
+        "left_out": "Faltan el suelo, el techo, los muebles y las personas, los ecos de tres o más paredes, el grosor de las paredes y las peculiaridades de las antenas. Si se cuentan los ecos triples, el hueco del punto de partida sigue ahí. Un canal real tiene 20 MHz de ancho y no todas sus partes fallan en el mismo sitio. Dónde están los huecos en su habitación, la página no lo dice."
+      },
+      "sweet": {
+        "answer": "Aquí todos los ecos juntos forman una onda casi tan fuerte como la directa y casi exactamente a contratiempo de ella. Casi anula la directa: de la señal queda el 10 % de la amplitud, es decir, una centésima de la potencia.",
+        "strong": "Un punto fuerte recibe las mismas ondas. Allí la mayoría de sus flechas apuntan más o menos en la misma dirección, y la señal es mejor que sin ninguna pared.",
+        "move": "Por eso ayuda mover el móvil. En este modelo la conexión vuelve ya 1,5 cm más a la izquierda, y también a 8 cm, lo que mide una mano de ancho, hacia ambos lados. El hueco no es un lugar al que no lleguen las ondas: hay nada menos que trece."
+      },
+      "symbols": {
+        "lambda": "longitud de onda",
+        "c": "velocidad de la luz",
+        "f": "frecuencia, oscilaciones por segundo",
+        "rho": "parte de la amplitud que devuelve la pared",
+        "theta": "ángulo entre la onda y la perpendicular a la pared",
+        "epsilon": "permitividad: cuánto responde el material a los campos eléctricos (hormigón 5,24, cartón yeso 2,73)",
+        "S": "amplitud en el móvil, comparada con la onda directa sola",
+        "ak": "amplitud de la onda número k, comparada con la directa",
+        "rk": "camino de la onda número k",
+        "r0": "camino de la onda directa",
+        "rhok": "lo que las paredes dejan de la onda número k (directa: 1)",
+        "i": "unidad imaginaria; e elevado a i por un ángulo es una flecha en esa dirección",
+        "P": "nivel en el móvil",
+        "P0": "nivel con el que emite el rúter, 20 dBm",
+        "D": "pérdida por el camino"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wifihole": {
+          "wavelength": {
+            "title": "La longitud de onda del canal 6",
+            "setting": "2,4 GHz, como al principio.",
+            "reads": "Velocidad de la luz entre frecuencia.",
+            "why": "Comprueba que la página calcula con la onda correcta: 12,3 cm."
+          },
+          "half": {
+            "title": "Valles cada 6,15 cm",
+            "setting": "Solo la pared detrás del móvil, 2,4 GHz.",
+            "reads": "Dos ondas que corren una hacia la otra tienen sus valles a media longitud de onda.",
+            "why": "Comprueba la distancia entre los valles de la línea. La página los busca en pasos de un milímetro; de ahí la desviación de menos de una milésima."
+          },
+          "free": {
+            "title": "Sin paredes: −31,3 dBm",
+            "setting": "Sin ecos ni pérdida, a 3,59 m del rúter.",
+            "reads": "El nivel baja con el logaritmo del camino y de la frecuencia.",
+            "why": "Comprueba el nivel de la onda directa con la fórmula que usan los técnicos de radio. Su número 92,45 está redondeado."
+          },
+          "concrete": {
+            "title": "El hormigón devuelve el 39 %",
+            "setting": "Solo la pared detrás del móvil, de hormigón; la onda llega de frente.",
+            "reads": "En esto se convierte la fórmula de la pared cuando el ángulo es cero.",
+            "why": "Comprueba la parte de la amplitud que devuelve el hormigón con los datos de la Unión Internacional de Telecomunicaciones."
+          },
+          "two": {
+            "title": "Dos ondas, sumadas a mano",
+            "setting": "Solo la pared detrás del móvil; el móvil en el punto de partida.",
+            "reads": "Dos flechas y el ángulo entre ellas dan la longitud de la suma.",
+            "why": "Comprueba la suma de la onda directa y un eco con el teorema del coseno: −76,6 dBm.",
+            "step": "Las fuentes dicen que las ondas se superponen y cuánto devuelve la pared. El teorema del coseno lo convierte en un número. El signo menos está porque el eco vuelve invertido. El nivel de la onda directa y la pérdida se añaden como en la página."
+          },
+          "thirteen": {
+            "title": "Las trece ondas en la zona muerta",
+            "setting": "La página tal como empieza.",
+            "reads": "El rúter se refleja pared por pared, dos veces como máximo. Cada imagen envía una onda.",
+            "why": "Comprueba la respuesta a la pregunta de la página por otro camino de cálculo: −96,5 dBm.",
+            "step": "Las fuentes dicen que muchas copias llegan por caminos distintos y se superponen. Aquí los caminos se buscan reflejando en vez de tomarlos de una lista, cada imagen cuenta una vez y las ondas se suman como números complejos."
+          }
+        }
+      },
+      "symbols": {
+        "wifihole_lambda": "longitud de onda",
+        "wifihole_c": "velocidad de la luz",
+        "wifihole_f": "frecuencia",
+        "wifihole_Delta": "distancia entre dos valles",
+        "wifihole_P": "nivel en el móvil",
+        "wifihole_P0": "nivel con el que emite el rúter",
+        "wifihole_d": "camino de la onda directa",
+        "wifihole_rho": "parte de la amplitud que devuelve la pared",
+        "wifihole_epsilon": "permitividad de la pared",
+        "wifihole_S": "amplitud de las dos ondas juntas, comparada con la directa",
+        "wifihole_a": "amplitud del eco, comparada con la onda directa",
+        "wifihole_phi": "ángulo que el eco se retrasa por su rodeo",
+        "wifihole_r": "camino de la onda directa y del eco",
+        "wifihole_xy": "lugar del rúter y de sus imágenes",
+        "wifihole_lb": "largo y ancho de la habitación",
+        "wifihole_L": "pérdida en el espacio libre"
+      }
+    }
+  }
+}

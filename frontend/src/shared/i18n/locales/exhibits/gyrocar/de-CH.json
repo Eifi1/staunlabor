@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "gyrocar": {
+      "at": {
+        "car": "Ein Auto hat nur zwei Räder, eins vorn und eins hinten. Es steht still und müsste umkippen wie ein Velo ohne Ständer. In seiner Mitte dreht sich flach ein schweres Stahlrad in einem Rahmen, der nach vorn und hinten kippen kann.",
+        "frame": "Halten Sie den Rahmen fest, so nützt das Rad nichts, und der Wagen fällt. Lassen Sie den Rahmen frei, so weicht das Rad langsam aus und hält den Wagen, bis es am Anschlag liegt. Erst mit einem Motor am Rahmen bleibt der Wagen stehen, sogar wenn jemand aufs Trittbrett steigt.",
+        "real": "Ein solches Auto gab es: Pjotr Schilowski liess es in England bauen und führte es 1914 in London vor. Gewicht und Rad auf dieser Seite sind von ihm. Seine Mechanik war eine andere, mit Pendeln und Zahnbögen."
+      },
+      "view_scene": "Links der Wagen von hinten auf einem Rad, daneben eine senkrechte Linie, an den Seiten kleine Stützräder. Rechts sein schweres Rad von der Seite in einem Rahmen, mit einem Anschlag auf jeder Seite",
+      "view_trace": "Zwei Kurven über die letzten 40 Sekunden: oben die Neigung des Wagens mit der Grenze, an der ein Stützrad aufsetzt, unten das Kippen des Rads mit seinen Anschlägen",
+      "view_trick": "Zwei Kurven der Neigung über 20 Sekunden. Holt der Motor das Rad zurück, so schwankt der Wagen und fällt dann. Schiebt er es weiter, so richtet sich der Wagen auf",
+      "scene": {
+        "behind": "der Wagen von hinten",
+        "side": "das Rad, vorn ist rechts",
+        "lean": "geneigt: {{deg}}°",
+        "tip": "gekippt: {{deg}}°",
+        "load": "{{kg}} kg",
+        "down": "liegt auf dem Stützrad",
+        "frame_locked": "Rahmen fest",
+        "frame_free": "Rahmen frei",
+        "frame_driven": "Motor am Rahmen"
+      },
+      "trace": {
+        "lean": "Neigung des Wagens",
+        "tip": "Kippen des Rads",
+        "axis_time": "Sekunden",
+        "caption": "Gestrichelt: oben setzt ein Stützrad auf, unten liegt das Rad am Anschlag."
+      },
+      "trick": {
+        "back": "zurückgeholt",
+        "on": "weitergeschoben",
+        "axis_time": "Sekunden",
+        "caption": "Zweimal derselbe Wagen und derselbe Motor. Nur die Richtung ist anders, in die der Motor das gekippte Rad drückt."
+      },
+      "play": {
+        "title": "Halten Sie den Wagen aufrecht",
+        "hint": "Der Wagen beginnt immer um 1° nach rechts geneigt. Stellen Sie jemanden aufs Trittbrett, halten Sie dann den Rahmen fest oder lassen Sie ihn frei. Danach: Holen Sie das Rad mit dem Motor zur Mitte zurück.",
+        "caption": "Die Winkel sind echt gezeichnet, die Zeit läuft echt. Das Rad dreht sich hier viel langsamer als in Wirklichkeit. Der Pfeil zeigt, wohin der Motor drückt; bei starkem Schub wächst er nicht mehr weiter.",
+        "frame": "Rahmen des Rads",
+        "locked": "fest",
+        "free": "frei",
+        "driven": "Motor",
+        "load": "Last auf dem Trittbrett",
+        "load_hint": "Sie steht rechts, 0.8 m neben der Mitte.",
+        "push": "Motor: Schub je Grad Neigung",
+        "push_hint": "Neigt sich der Wagen nach rechts, so drückt der Motor den Rahmen nach vorn. Dorthin weicht das Rad schon von selbst aus.",
+        "centre": "Motor: Schub je Grad Kippen",
+        "centre_hint": "Über null drückt der Motor das gekippte Rad weiter von der Mitte weg, unter null holt er es zur Mitte zurück.",
+        "spin": "Drehzahl des Rads",
+        "spin_hint": "Das Vorbild drehte sich mit 2000 bis 3000 Umdrehungen pro Minute.",
+        "rpm": "U/min",
+        "brake": "Bremse am Rahmen",
+        "brake_hint": "Sie bremst das Kippen des Rahmens, nicht das Drehen des Rads.",
+        "momentum_tile": "Drehimpuls des Rads",
+        "topples_tile": "Kippmoment des Wagens bei 1° Neigung",
+        "yields_tile": "So schnell weicht das Rad aus, um 1° Neigung zu halten",
+        "least_push_tile": "Nötiger Schub je Grad Neigung: mehr als",
+        "least_rpm_tile": "Nötige Drehzahl: mehr als",
+        "turn_tile": "Schnellste Kurve in Drehrichtung des Rads",
+        "none": "gilt hier nicht",
+        "status": {
+          "falls_locked": "Mit festem Rahmen fällt der Wagen aus der Anfangslage nach {{s}} s auf ein Stützrad.",
+          "falls_free": "Mit freiem Rahmen zögert das Rad den Fall nur hinaus. Nach {{s}} s liegt der Wagen auf einem Stützrad.",
+          "falls_driven": "So eingestellt hilft auch der Motor nicht: Nach {{s}} s liegt der Wagen auf einem Stützrad.",
+          "sways": "Nach zwei Minuten steht der Wagen noch, aber er schwankt um bis zu {{deg}}°.",
+          "leans": "Der Wagen steht. Er lehnt sich um {{deg}}° von der Last weg, und das Rad bleibt um {{tip}}° gekippt.",
+          "tipped": "Der Wagen steht aufrecht, aber das Rad bleibt um {{tip}}° gekippt.",
+          "stands": "Der Wagen richtet sich auf und steht.",
+          "falls_still": "Das Rad steht still und hilft nicht: Nach {{s}} s liegt der Wagen auf einem Stützrad."
+        }
+      },
+      "sweet": {
+        "trick": "Ein drehendes Rad antwortet quer. Neigt sich der Wagen nach rechts, so kippt das Rad nach vorn. Dieses Ausweichen hält den Wagen, aber es braucht immer mehr Weg, und am Anschlag ist Schluss.",
+        "wrong": "Was sollte ein Motor tun? Naheliegend wäre, das gekippte Rad zur Mitte zurückzuholen. Genau das wirft den Wagen um: In diesem Modell liegt er nach 13 s auf dem Stützrad, viel früher als mit freiem Rahmen, wo es 28 s dauert. Der Motor muss das Rad weiterschieben, dorthin, wohin es schon ausweicht.",
+        "why": "Auch auf den Motor antwortet das Rad quer. Schiebt er es weiter nach vorn, so dreht sich der Wagen nach links, richtet sich also auf und geht ein wenig darüber hinaus. Nun lehnt er nach links, und sein eigenes Gewicht lässt das Rad zur Mitte zurückwandern. Zurück kommt es also, weil man es zuerst weitergeschoben hat.",
+        "work": "Umsonst ist das nicht. Beim Aufrichten steigt der Schwerpunkt des Wagens. Eine Feder oder eine Bremse am Rahmen allein kann das auf Dauer nicht leisten, es braucht einen Antrieb."
+      },
+      "model": {
+        "intro": "Der geneigte Wagen will weiter kippen. Das Rad hält dagegen, solange sein Rahmen ausweicht, und zwar umso kräftiger, je schneller er das tut.",
+        "yield": "So schnell muss das Rad ausweichen, damit der Wagen in seiner Neigung bleibt. Links steht das Drehmoment des ausweichenden Rads, rechts das des kippenden Wagens. Die Formel gilt für kleine Winkel.",
+        "yield_numbers": "Bei 1° Neigung zieht das Gewicht mit 383 N·m, und das Rad weicht um 1.1° pro Sekunde aus. Mit festem Rahmen kann es nicht ausweichen: Der Wagen fällt nach 1.1 s auf das Stützrad, genau wie mit stillstehendem Rad.",
+        "push": "Drückt ein Motor mit dem Drehmoment M auf den Rahmen, so dreht sich der Wagen, nicht das Rad in Richtung des Motors. Das Minus sagt: Ein Schub nach vorn dreht den Wagen nach links. Das schnelle Zittern gleich am Anfang ist hier weggelassen.",
+        "push_on": "250 N·m drehen den Wagen um 0.7° pro Sekunde. So viel drückt der Motor am Anfang je Grad Neigung.",
+        "stands": "Zwei Bedingungen, ohne die der Wagen nicht stehen bleibt. c ist der Schub je Winkel des Rads: Er muss von der Mitte weg zeigen. k ist der Schub je Winkel des Wagens: Er muss stärker sein als das, was die Bremse b kostet. Die beiden genügen nicht immer: Schiebt der Motor stark und bremst fast nichts, so zittert sich der Wagen auf und fällt, zum Beispiel bei 600 N·m je Grad und einer Bremse von 50 N·m·s nach 12 s.",
+        "brake": "Bremsen allein schadet. Mit freiem Rahmen fällt der Wagen nach 28 s, mit einer viermal so starken Bremse nach 16 s, ganz ohne Bremse nach 42 s. Ohne jede Bremse geht es mit dem Motor aber auch nicht: Der Wagen zittert sich auf und fällt nach 17 s.",
+        "speed": "Das Rad muss schnell genug sein. In diesem Modell genügen mit dem Motor vom Anfang 800 Umdrehungen pro Minute, bei 600 fällt der Wagen nach 5.7 s.",
+        "load": "Steigt jemand von 75 kg rechts auf das Trittbrett, so lehnt sich der Wagen von selbst um 1.5° nach links, von der Last weg. Das Rad bleibt dabei um 3.8° gekippt. Bei 300 kg sind es 6.1° und 15.3°.",
+        "turn": "Ein Nachteil bleibt: Das Rad spürt auch Kurven. Fährt der Wagen in der Drehrichtung des Rads um die Kurve, so darf er sich in diesem Modell höchstens 15.9° pro Sekunde drehen. Bei 30 km/h ist das ein Kreis mit 30 m Radius. Dazu passt, was Schilowski selbst schrieb: In der Drehrichtung seines Rads, nach links, habe sein Wagen nur sanfte Kurven fahren können. Zwei Räder, die sich gegeneinander drehen, heben diesen Fehler auf.",
+        "shipgyro": "Ein Schiff richtet sich selbst auf. Dort genügt es, das Rad kippen zu lassen und zu bremsen:",
+        "gyroscope": "Wie ein drehendes Rad quer ausweicht, statt zu fallen, sehen Sie bei",
+        "bicycle": "Ein Velo bleibt anders aufrecht, nämlich nur in Fahrt:"
+      },
+      "computed": {
+        "pair": "Oben die Neigung φ des Wagens: Trägheit und Rad gegen das kippende Gewicht und die Last. Unten das Kippen α des Rads: Trägheit und Antwort auf den Wagen, rechts der Motor mit k und c und die Bremse b.",
+        "source": "Die Gleichungen und die Bedingungen stammen von S. C. Spry und A. R. Girard (2008), hier für einen Wagen, der steht oder geradeaus fährt. Einige sehr kleine Glieder sind weggelassen. Aus denselben Gleichungen folgt die Grenze in der Kurve.",
+        "steps": "Die Seite rechnet in Schritten von 5 ms mit dem Runge-Kutta-Verfahren. Der Satz über den Reglern stammt aus einem eigenen Lauf von zwei Minuten aus der Anfangslage, auch wenn Sie mitten in der Fahrt etwas verstellen.",
+        "assumed": "Von Schilowskis Wagen stammen das Gewicht (2.75 tons, 2.8 t), das Rad (102 cm breit, 610 kg) und seine 2000 bis 3000 Umdrehungen pro Minute. Angenommen sind der Schwerpunkt in 0.8 m Höhe, die Trägheit von Wagen und Rahmen, die Anschläge bei 50°, die Stützräder, die bei 12° aufsetzen, sowie Motor und Bremse. Alle Zeiten und Winkel gelten für dieses Modell, gemessen wurden sie am echten Wagen nicht.",
+        "left_out": "Weggelassen sind die Trägheit der Last, die Grenzen des Motors, Federn und Reifen, Lenken, Anfahren und Wind sowie der Antrieb, der das Rad in Schwung hält."
+      },
+      "symbols": {
+        "H": "Drehimpuls des Rads",
+        "alpha_rate": "Kipptempo des Rads",
+        "W": "Gewicht des Wagens mal Höhe des Schwerpunkts",
+        "phi": "Neigung des Wagens",
+        "phi_rate": "Tempo, mit dem sich die Neigung ändert",
+        "M": "Drehmoment des Motors auf den Rahmen",
+        "c": "Schub des Motors je Winkel, um den das Rad gekippt ist",
+        "k": "Schub des Motors je Winkel, um den der Wagen geneigt ist",
+        "b": "Bremse am Rahmen",
+        "alpha": "Kippwinkel des Rads",
+        "A": "Trägheitsmoment des Wagens um die Standlinie",
+        "J": "Trägheitsmoment von Rad und Rahmen um die Kippachse",
+        "ML": "Drehmoment der Last auf dem Trittbrett"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gyrocar": {
+          "momentum": {
+            "title": "Das Rad hat rund 20.6 kN·m·s",
+            "setting": "2500 Umdrehungen pro Minute.",
+            "reads": "Douglas Self nennt auf seiner Internetseite die Masse von 12 cwt, den Durchmesser von 40 Zoll und 2000 bis 3000 Umdrehungen pro Minute.",
+            "why": "Prüft den Drehimpuls, von dem alles Weitere abhängt.",
+            "step": "Das Rad gilt als gleichmässig dicke Scheibe: 609.6 kg und 0.508 m Radius geben 78.7 kg·m². Mal 261.8 pro Sekunde gibt 20 594 N·m·s."
+          },
+          "first_second": {
+            "title": "Nach einer Sekunde noch 0.405°",
+            "setting": "Die Einstellung vom Anfang, der Wagen beginnt bei 1°.",
+            "reads": "Die linearen Gleichungen der Arbeit, von Hand als Reihe gelöst.",
+            "why": "Prüft die ersten Schritte der Rechnung, das Zittern eingeschlossen. Die Seite rechnet mit Sinus und Kosinus, die Formel ohne."
+          },
+          "tip_under_load": {
+            "title": "Mit Last kippt das Rad 2.5-mal so weit wie der Wagen",
+            "setting": "75 kg auf dem Trittbrett, Motor wie am Anfang.",
+            "reads": "Die Arbeit gibt die Ruhelage an: das Verhältnis der beiden Winkel ist das der beiden Schübe.",
+            "why": "Prüft, wo der Wagen nach zwei Minuten zur Ruhe kommt."
+          },
+          "least_push": {
+            "title": "Der Schub muss über 9.3 N·m je Grad liegen",
+            "setting": "Bremse 500 N·m·s, 2500 Umdrehungen pro Minute.",
+            "reads": "Die vierte Bedingung der Arbeit, für einen Wagen, der nicht um eine Kurve fährt.",
+            "why": "Prüft, wie viel der Motor allein gegen die Bremse aufbringen muss. Am Anfang sind es 250, also weit mehr."
+          },
+          "least_speed": {
+            "title": "Unter 479 Umdrehungen pro Minute geht es nie",
+            "setting": "Schub vom Anfang, 100 N·m je Grad Kippen.",
+            "reads": "Die zweite Bedingung der Arbeit, nach der Drehzahl aufgelöst.",
+            "why": "Prüft die Mindestdrehzahl. Sie ist nötig, aber nicht genug: Bei 600 fällt der Wagen immer noch.",
+            "step": "Mit J·W = 1.3 und A·c = 14.2 Millionen muss H über 3945 N·m·s liegen. Das sind 479 Umdrehungen pro Minute."
+          },
+          "turn": {
+            "title": "Höchstens 15.9° pro Sekunde in der Kurve",
+            "setting": "Die Einstellung vom Anfang, Kurve in der Drehrichtung des Rads.",
+            "reads": "Die dritte Bedingung der Arbeit: Drehtempo mal Drehimpuls muss unter dem Schub c bleiben.",
+            "why": "Prüft, warum ein Wagen mit einem einzigen Rad enge Kurven nur nach einer Seite verträgt."
+          }
+        }
+      },
+      "symbols": {
+        "gyrocar_H": "Drehimpuls des Rads",
+        "gyrocar_W": "Gewicht mal Höhe des Schwerpunkts",
+        "gyrocar_A": "Trägheitsmoment des Wagens",
+        "gyrocar_J": "Trägheitsmoment von Rad und Rahmen",
+        "gyrocar_k": "Schub je Winkel des Wagens",
+        "gyrocar_c": "Schub je Winkel des Rads",
+        "gyrocar_b": "Bremse am Rahmen",
+        "gyrocar_m": "Masse des Rads",
+        "gyrocar_r": "Radius des Rads",
+        "gyrocar_n": "Drehzahl",
+        "gyrocar_phi": "Neigung des Wagens",
+        "gyrocar_alpha": "Kippwinkel des Rads",
+        "gyrocar_Omega": "Drehtempo des Wagens in der Kurve"
+      }
+    }
+  }
+}

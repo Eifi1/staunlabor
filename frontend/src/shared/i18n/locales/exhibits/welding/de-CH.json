@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "welding": {
+      "at": {
+        "arc": "Zwei Stahlplatten liegen dicht nebeneinander. Zwischen einem Draht und dem Stahl brennt ein Lichtbogen: Strom fliesst durch die Luft und heizt so stark, dass der Stahl darunter schmilzt.",
+        "joint": "Der Lichtbogen wandert der Fuge entlang. Unter ihm werden beide Kanten zu einem gemeinsamen Schmelzbad, und dahinter erstarrt es zu einem Stück.",
+        "you": "Wählen Sie Tempo, Strom und Dicke der Platten und schweissen Sie. Reicht das Bad bis zur Unterseite, ohne herauszufallen?"
+      },
+      "view_scene": "Oben die zwei Platten von oben mit dem Lichtbogen auf der Fuge und der Naht dahinter, unten der Schnitt durch die Naht",
+      "view_current": "Zwischen welchen zwei Tempi die Naht bei welchem Strom gelingt, und wo Ihre Einstellung liegt",
+      "view_plate": "Zwischen welchen zwei Tempi die Naht bei welcher Plattendicke gelingt: Das Band wird mit der Dicke immer schmaler",
+      "scene": {
+        "above": "Von oben",
+        "across": "Schnitt durch die Naht",
+        "bears": "Bis {{mm}} mm Breite trägt die Haut"
+      },
+      "chart": {
+        "axis_pace": "Tempo in mm/s",
+        "axis_current_a": "Strom in Ampere",
+        "axis_plate_mm": "Dicke der Platten in mm",
+        "shallow": "geht nicht durch",
+        "falls": "fällt heraus",
+        "current_caption": "Im farbigen Band gelingt die Naht: über der durchgezogenen Linie reicht das Bad nicht bis unten, unter der gestrichelten fällt es heraus. Der Punkt ist Ihre Einstellung. Jede Marke beim Tempo ist ein Mehrfaches der vorigen.",
+        "plate_caption": "Dasselbe Band bei 200 A für verschieden dicke Platten. Bei 2 mm ist es breit, bei 8 mm fast nur noch ein Strich."
+      },
+      "play": {
+        "title": "Trifft Ihr Tempo?",
+        "hint": "Schweissen Sie zuerst so, wie es dasteht. Versuchen Sie dann 10 und 3 mm/s. Nehmen Sie zuletzt Platten von 8 mm und suchen Sie das Tempo.",
+        "weld": "Schweissen",
+        "caption": "Hell glüht, was flüssig ist. Mittelgrau ist die Naht; daneben, etwas dunkler als die Platte, der Stahl, der über 727 °C kam. Fehlt ein Stück, ist es herausgefallen. Der Lichtbogen läuft hier dreimal so schnell wie in Wirklichkeit.",
+        "speed": "Tempo",
+        "speed_hint": "So weit kommt der Lichtbogen in einer Sekunde.",
+        "current": "Strom",
+        "current_hint": "Die Spannung bleibt bei 24 V. Mehr Strom heisst mehr Wärme.",
+        "plate": "Dicke der Platten",
+        "plate_hint": "Beide Platten sind gleich dick und stossen ohne Spalt aneinander.",
+        "depth": "Geschmolzen bis in",
+        "energy": "Wärme je Millimeter Naht",
+        "energy_note": "was im Stahl ankommt",
+        "top": "Breite oben",
+        "root": "Breite unten",
+        "least": "Langsamstes Tempo",
+        "least_note": "darunter fällt das Bad heraus",
+        "most": "Schnellstes Tempo",
+        "most_note": "darüber geht es nicht durch",
+        "status": {
+          "off": "Der Lichtbogen brennt noch nicht. Zwischen den Platten ist eine Fuge.",
+          "runs": "Der Lichtbogen wandert der Fuge entlang.",
+          "shallow": "Zu schnell für diesen Strom: Nur {{depth}} von {{plate}} mm sind geschmolzen. Darunter ist die Fuge noch offen.",
+          "good": "Durchgeschweisst: Unten ist das Bad {{root}} mm breit, und seine Haut trägt bis {{bears}} mm.",
+          "falls": "Zu langsam für diesen Strom: Unten ist das Bad {{root}} mm breit, die Haut trägt nur {{bears}} mm. Der flüssige Stahl fällt heraus."
+        }
+      },
+      "model": {
+        "answer": "Der Strom selbst verbindet nichts. Er macht nur Wärme, und zwar so viel auf so engem Raum, dass die Kanten beider Platten schmelzen. Die Schmelze läuft zusammen und erstarrt. Danach gibt es keine Fuge mehr, sondern ein einziges Stück Stahl.",
+        "heat_intro": "Wie viel schmilzt, hängt vom Strom ab und davon, wie lange der Lichtbogen über einer Stelle steht.",
+        "heat": "Das ist die Wärme, die jeder Millimeter Naht bekommt: die Leistung des Lichtbogens, geteilt durch sein Tempo. Beim Schutzgasschweissen mit abschmelzendem Draht rechnet man mit 80 % der Leistung, der Rest geht an die Umgebung.",
+        "heat_numbers": "Bei 200 A und 24 V kommen 3840 W im Stahl an, bei 5.5 mm/s also 0.70 kJ je Millimeter. Gleich viel Wärme heisst aber nicht gleich tief. Mit 100 A geht die Naht durch 5 mm Stahl erst bei 2.4 mm/s und braucht 0.80 kJ je Millimeter. Mit 200 A schafft sie es schon bei 6.1 mm/s und braucht nur 0.63 kJ: Es bleibt weniger Zeit, in der Wärme seitlich wegfliesst.",
+        "skin_intro": "Reicht das Bad bis zur Unterseite, liegt dort kein fester Stahl mehr darunter. Die Schmelze hängt nur noch an ihrer Oberfläche, die sich wie eine gespannte Haut verhält.",
+        "skin": "So breit darf das flüssige Band unten höchstens sein. Die Haut zieht an seinen beiden Rändern nach oben, das Gewicht des Stahls nach unten. Doppelt so dicke Platten lassen nur die halbe Breite zu.",
+        "skin_numbers": "Bei 5 mm Stahl sind das 5.1 mm, bei 2 mm 12.8 mm. Gerechnet ist mit Zunder, der Oxidschicht auf dem Blech. Er schwächt die Haut: Blankes Eisen hielte mehr als doppelt so viel.",
+        "altered": "Auch der Stahl neben der Naht wird heiss, ohne zu schmelzen. Über 727 °C ändert er sein Gefüge. In der Einstellung vom Anfang ist dieser Streifen oben auf jeder Seite 3.0 mm breit.",
+        "link_steel": "Was schnelles Abkühlen mit glühendem Stahl macht:",
+        "link_solder": "Verbinden, ohne dass die Teile selbst schmelzen:"
+      },
+      "symbols": {
+        "Q": "Wärme je Millimeter Naht",
+        "q": "Leistung, die im Stahl ankommt",
+        "v": "Tempo des Lichtbogens",
+        "eta": "Anteil, der im Stahl ankommt, hier 0.8",
+        "U": "Spannung, hier 24 V",
+        "I": "Strom",
+        "w": "grösste Breite, die unten noch hält",
+        "gamma": "Zug der Haut, hier 0.88",
+        "rho": "Dichte des flüssigen Stahls, 7030",
+        "g": "Fallbeschleunigung, 9.81",
+        "d": "Dicke der Platten",
+        "T": "Temperatur an einer Stelle",
+        "T0": "Temperatur der kalten Platte, 23",
+        "k": "Wärmeleitfähigkeit des Stahls, 44",
+        "R": "Abstand vom Lichtbogen",
+        "xi": "Strecke vor dem Lichtbogen; dahinter negativ",
+        "a": "Temperaturleitfähigkeit des Stahls, 0.0000062"
+      },
+      "computed": {
+        "source": "Der Lichtbogen ist hier ein Punkt, der schon lange mit gleichem Tempo unterwegs ist. Für diesen Fall fand Daniel Rosenthal eine Formel.",
+        "rosenthal": "So heiss ist es rund um den Lichtbogen in einer sehr dicken Platte. Vor ihm fällt die Temperatur steil ab, hinter ihm zieht sie einen langen Schweif.",
+        "mirror": "Eine dünne Platte hat eine Unterseite, durch die hier keine Wärme entweicht. Das rechnet man mit gespiegelten Lichtbögen über und unter der Platte und zählt ihre Wärme zusammen. Geschmolzen ist, was irgendwann 1503 °C erreicht.",
+        "steel": "Die beiden Zahlen für den Stahl stammen aus Versuchen: Phillip Fuerschbach und Richard Eisler passten Rosenthals Formel an gemessene Nähte im Stahl HY-80 an.",
+        "measured": "Harold Gurev mass 1962 Nähte auf einer Stahlplatte von 25.4 mm. Bei 300 A und 6.35 mm/s war der Stahl 5.3 mm tief geschmolzen, im Modell sind es 4.2 mm. Zwischen 4.2 und 14 mm/s waren seine Nähte 13 bis 47 % tiefer als im Modell, dazu gut anderthalbmal bis fast doppelt so breit. Noch langsamer kehrt es sich um: Bei 1.27 mm/s blieb es bei 5.3 mm, nach Gurev, weil das flüssige Metall unter dem Lichtbogen den Stahl darunter abschirmt. Das Modell weiss davon nichts und schmilzt dort 12 mm durch.",
+        "left_out": "Weggelassen sind der Draht, der in die Naht schmilzt, ein Spalt zwischen den Platten, die Strömung im Bad und der Druck des Lichtbogens. Dieser Druck hilft beim Herausfallen mit. Die Breite, die die Haut trägt, ist deshalb eine Obergrenze und das Band der guten Tempi eine Faustrechnung, keine Schweissanweisung."
+      },
+      "sweet": {
+        "trick": "Es gibt nicht ein richtiges Tempo, sondern ein Band dazwischen, und wie breit es ist, entscheidet die Dicke. Bei 200 A gelingen 2 mm im Modell von 6.8 bis 42 mm/s, also über das Sechsfache. Bei 5 mm sind es noch 4.8 bis 6.1 mm/s. Bei 8 mm liegen die beiden Grenzen nur noch 4 % auseinander.",
+        "why": "Zwei Dinge kommen zusammen. Das Bad in einer dicken Platte ist schwerer, also darf es unten weniger breit sein. Und es wird unten sehr schnell breit: Sobald es die Unterseite berührt, kann die Wärme dort nicht weiter und staut sich. In 8 mm Stahl genügt dann schon ein wenig weniger Tempo.",
+        "passes": "Ähnlich war es mit einem Laser allein: Jared Blecher und seine Kollegen schweissten Platten von 4.8 mm ohne Verlust durch, bei 9.5 mm trat unten Stahl aus. Die dicke Platte brauchte allerdings auch mehr Leistung und weniger Tempo, und das Bad war schwerer. Dicke Teile schweisst man darum oft nicht auf einmal. Man schrägt die Kanten zu einer V-förmigen Rinne ab und füllt sie Lage um Lage."
+      }
+    },
+    "checks": {
+      "cases": {
+        "welding": {
+          "heat": {
+            "title": "Wärme je Millimeter: 0.70 kJ",
+            "setting": "200 A, 24 V, 5.5 mm/s, das sind 330 mm in der Minute.",
+            "reads": "Die Formel für die eingebrachte Wärme, wie Wikipedia sie nach dem Schweissinstitut TWI angibt, mit dem Wirkungsgrad 0.8.",
+            "why": "Prüft Leistung, Wirkungsgrad und die Umrechnung des Tempos."
+          },
+          "thick": {
+            "title": "Dicke Platte: 3.4 mm tief",
+            "setting": "12 mm Stahl, 300 A, 10 mm/s.",
+            "reads": "Rosenthals Formel für eine sehr dicke Platte, von Hand nach dem Rand des Bades aufgelöst. Gesucht ist der grösste Abstand von der Bahn des Lichtbogens.",
+            "why": "Prüft, wie das Modell den Rand des Bades findet. Die Unterseite in 12 mm Tiefe spielt bei diesem Tempo kaum mit."
+          },
+          "measured": {
+            "title": "Gemessen 1962: 5.3 mm tief",
+            "setting": "12 mm Stahl, 300 A, 24 V, 6.35 mm/s, das sind 15 Zoll in der Minute.",
+            "reads": "Gurevs Naht A-8 auf einer 25.4 mm dicken Platte war 0.207 Zoll tief geschmolzen.",
+            "why": "Prüft das Modell an einer wirklichen Naht. Das Modell kommt auf 4.2 mm; in Wirklichkeit strömt das Bad, und der Lichtbogen drückt hinein. Darum sind 25 % erlaubt."
+          },
+          "thin": {
+            "title": "Dünnes Blech: 8.7 mm breit",
+            "setting": "2 mm Stahl, 200 A, 10 mm/s.",
+            "reads": "Rosenthals zweite Formel für dünnes Blech, in dem es oben und unten gleich heiss ist. Statt eines Punktes heizt eine Linie durch das ganze Blech.",
+            "why": "Prüft die gespiegelten Lichtbögen: Zusammen müssen sie fast wie eine Linie wirken. Oben ist das Bad ein wenig breiter, 1 % ist erlaubt."
+          },
+          "skin": {
+            "title": "Was die Haut trägt: 5.1 mm",
+            "setting": "5 mm Stahl, 200 A, 4.5 mm/s.",
+            "reads": "Nach Nunes und Coan hält die Oberflächenspannung das Bad an der Unterseite. Blecher und seine Kollegen setzen für Blech mit Zunder 0.88 N/m ein.",
+            "why": "Prüft die Grenze zwischen Halten und Herausfallen.",
+            "step": "Auf einem Meter Naht zieht die Haut an beiden Rändern zusammen mit höchstens 2 · 0.88 N nach oben. Ein Band von 1 mm Breite wiegt dort 7030 · 9.81 · 0.005 · 0.001 N, also 0.345 N. Die 1.76 N tragen somit 5.1 mm."
+          },
+          "pace": {
+            "title": "Schnellstes Tempo: 6.1 mm/s",
+            "setting": "5 mm Stahl, 200 A. Gesucht ist das Tempo, bei dem die Unterseite gerade noch schmilzt; eingestellt sind 6 mm/s.",
+            "reads": "Nunes und Coan ersetzen die Platte durch eine Reihe von Lichtbögen im Abstand der doppelten Dicke.",
+            "why": "Prüft dieselbe Wärme auf einem zweiten Weg.",
+            "step": "Eine Reihe von Punkten mit festem Abstand lässt sich auch als Mittelwert und Wellen über die Dicke schreiben. Der Mittelwert ist Rosenthals Formel für dünnes Blech, jede Welle klingt mit ihrem eigenen K₀ ab. Zwölf Wellen genügen. Dann sucht man das Tempo, bei dem die Unterseite höchstens 1503 °C erreicht."
+          }
+        }
+      },
+      "symbols": {
+        "welding_Q": "Wärme je Millimeter Naht",
+        "welding_U": "Spannung",
+        "welding_I": "Strom",
+        "welding_S": "Tempo in Millimetern je Minute",
+        "welding_eta": "Wirkungsgrad, 0.8",
+        "welding_r": "Tiefe des geschmolzenen Streifens",
+        "welding_TS": "Schmelztemperatur, 1503",
+        "welding_T0": "Temperatur der kalten Platte, 23",
+        "welding_q": "Leistung, die im Stahl ankommt",
+        "welding_k": "Wärmeleitfähigkeit, 44",
+        "welding_a": "Temperaturleitfähigkeit, 0.0000062",
+        "welding_v": "Tempo des Lichtbogens",
+        "welding_R": "Abstand vom Lichtbogen",
+        "welding_xi": "Strecke vor dem Lichtbogen",
+        "welding_t": "gemessene Tiefe",
+        "welding_b": "Breite des geschmolzenen Streifens",
+        "welding_K0": "Besselfunktion, sie fällt mit dem Abstand ab",
+        "welding_d": "Dicke der Platten",
+        "welding_w": "grösste Breite, die unten hält",
+        "welding_gamma": "Zug der Haut, 0.88",
+        "welding_rho": "Dichte des flüssigen Stahls, 7030",
+        "welding_g": "Fallbeschleunigung, 9.81",
+        "welding_v_most": "gesuchtes Tempo",
+        "welding_c": "wie rasch Mittelwert und Wellen abklingen",
+        "welding_n": "Nummer der Welle"
+      }
+    }
+  }
+}

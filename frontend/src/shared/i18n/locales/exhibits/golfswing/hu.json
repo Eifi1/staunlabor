@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "golfswing": {
+      "at": {
+        "swing": "Egy golfütés két ingára egyszerűsítve: a karok a váll körül lendülnek, az ütő a csukló körül. Fent minden áll, az ütő szöget zár be a karokkal.",
+        "page": "Aztán a váll lefelé forgatja a karokat. Ön lassítva látja a lendítést, és megadja, mennyire van behajlítva az ütő, valamint hogy a csukló rásegít-e, és mikor."
+      },
+      "view_scene": "Golfütés szemből: a karok és az ütő felülről a labdáig, mögöttük halványan a korábbi helyzetek, mellettük az ütőfej és a kéz sebessége",
+      "view_speeds": "Az ütőfej és a kéz sebessége az idő függvényében, felülről a labdáig",
+      "view_timing": "Az ütőfej sebessége a labdánál attól függően, hogy a karok mekkora elfordulásától kezdve segít rá a csukló",
+      "view_energy": "Az ütő és a karok mozgási energiája az idő függvényében, felülről a labdáig",
+      "scene": {
+        "head": "ütőfej",
+        "hands": "kéz",
+        "target": "a cél felé"
+      },
+      "chart": {
+        "speed": "sebesség, m/s",
+        "energy": "energia, J",
+        "impact": "fej a labdánál, m/s",
+        "time": "idő másodpercben",
+        "from": "a karok elfordulása a rásegítés kezdetén",
+        "release": "az ütő kinyílik",
+        "free": "rásegítés nélkül",
+        "push": "rásegítés {{push}} N·m",
+        "club": "ütő",
+        "arms": "karok"
+      },
+      "play": {
+        "title": "Felülről a labdáig",
+        "hint": "Először a kezet figyelje közvetlenül a labda előtt. Aztán segítsen rá a csuklóval: egyszer a kezdettől, egyszer későn.",
+        "cock": "A karok és az ütő közötti szög",
+        "cock_hint": "Amíg a csukló tart. A 90° derékszög; 180°-nál a karok és az ütő egy egyenesbe esnének.",
+        "push": "A csukló rásegítése",
+        "push_hint": "A forgatónyomaték, amellyel a csukló előreforgatja az ütőt. 0-nál csak elengedi.",
+        "from": "Rásegítés a karok ekkora elfordulásától",
+        "from_hint": "Fent 0°, 180°-nál a karok egyenesen lefelé mutatnak. Onnantól a csukló a labdáig segít rá.",
+        "shoulder": "A váll forgatónyomatéka",
+        "shoulder_hint": "A lendítés alatt végig ugyanakkora. 110 N·m profikéhoz hasonló sebességet ad.",
+        "way_free": "Csak elengedni",
+        "way_early": "Kezdettől rásegíteni",
+        "way_late": "Későn rásegíteni",
+        "status": {
+          "slowing": "Amikor a karok {{deg}}°-ot fordultak, az ütő magától kinyílik. A labdánál a feje ebben a modellben {{head}} m/s-mal megy; a kéz ekkor már lassabb, {{hands}} m/s a korábbi {{top}} helyett.",
+          "steady": "Amikor a karok {{deg}}°-ot fordultak, az ütő magától kinyílik. A labdánál a feje ebben a modellben {{head}} m/s-mal megy. Ilyen kevéssé behajlítva nem fékezi a kezet: az a labdánál a leggyorsabb, {{hands}} m/s.",
+          "gain": "A rásegítés itt {{change}} m/s-ot hoz: a fej {{head}} m/s-mal találja el a labdát {{free}} helyett.",
+          "loss": "A rásegítés itt {{change}} m/s-ba kerül: a fej csak {{head}} m/s-mal találja el a labdát {{free}} helyett.",
+          "alike": "Így rásegítve szinte semmi sem változik: a fej {{head}} m/s-mal találja el a labdát, mint rásegítés nélkül."
+        },
+        "speed": "Ütőfej a labdánál",
+        "speed_note": "{{kmh}} km/h, a cél felé",
+        "hands": "Kéz a labdánál",
+        "hands_note": "legfeljebb {{top}} m/s",
+        "release": "A karok elfordulása, amikor az ütő kinyílik",
+        "release_note": "{{time}} után, összesen {{whole}} s",
+        "share": "Mozgási energia az ütőben",
+        "share_note": "a labdánál: {{club}} J, a karokban {{arms}} J",
+        "work": "A váll munkája",
+        "work_note": "ezenfelül csukló {{wrist}} J, nehézségi erő {{gravity}} J",
+        "stiff": "Karok és ütő egyetlen egyenes rúdként",
+        "stiff_note": "ugyanaz a nyomaték a vállban",
+        "coast": "Hajtás nélkül: energia a fejben",
+        "coast_note": "a legegyszerűbb modell; {{kg}} kg-os fejjel a karok megállnának",
+        "caption": "A lendítés síkjára merőlegesen nézve. Két halvány kép között mindig 0,02 s telik el. A mögötte álló ember csak jelzés, és nem mozog.",
+        "speeds_caption": "A sebesség minden pillanatban. Jobbra lent a labdáig eltelt idő.",
+        "timing_caption": "Mikor érdemes rásegíteni? A labdánál elért sebesség, ha a rásegítés a karok különböző elfordulásánál kezdődik. Amíg a csukló nem segít rá, a görbe 15 N·m-re készül."
+      },
+      "model": {
+        "intro": "Két merev rúd egy csuklópánttal: a váll az elsőt, a karokat, állandó forgatónyomatékkal forgatja. A második, az ütő, a csuklón függ.",
+        "hold": "Eleinte a csuklónak meg kell támasztania az ütőt, különben befelé dőlne. Minél gyorsabban forog minden, annál erősebben húzza kifelé, és annál kevésbé kell tartani. Amikor már nem kell, magától kinyílik; ennél a lendítésnél a karok 54°-os elfordulása után.",
+        "hold_reads": "A forgatónyomaték, amellyel a csuklónak tartania kell. A középső tag negatív, és a forgási sebesség négyzetével nő. Amikor M arra csökken, amennyivel a csukló amúgy is rásegít, az ütő kiszabadul.",
+        "free": "Innentől két dolog történik egyszerre: a váll tovább hajt, az ütő pedig megelőzi a karokat. Közben hátrafelé húzza a kezet. Az ütő gyorsul, a kéz lassul.",
+        "energy_reads": "Honnan jön a karok és az ütő mozgási energiája: a vállból, a csuklóból, ha rásegít, és az esésből. Ennél a lendítésnél 386 J a vállból és 46 J az esésből; a labdánál ennek 67 %-a az ütőben van.",
+        "push": "És ha a csukló rásegít? A kezdettől ható 15 N·m-rel az ütő már 20° után kinyílik. A labdánál a karok így csak 175°-ot fordultak 201° helyett, a váll kevesebb munkát végez, és a fej 45,8 m/s-mal lassabb, mint rásegítés nélkül. 120°-tól rásegítve 49,7 m/s.",
+        "coast": "Kell-e egyáltalán a váll ehhez az előreszaladáshoz? Nem, mutatta meg Rod White 2006-ban a legegyszerűbb modellel: két tömeg, amely először együtt forog, aztán már semmi sem hajtja. Az ütő kinyílik, és az energia meg a perdület egymaga megszabja, milyen gyors lesz a végén.",
+        "coast_reads": "Előtte mindkettő egyforma gyorsan forog, utána az ütő kinyújtva áll, és mindegyik a maga ütemében forog. Két egyenlet két ismeretlenre. Derékszöggel és 0,2 kg-os fejjel az energia 67 %-a a fejbe kerül, 150°-kal csak 42 %.",
+        "stop_reads": "Ennyire kellene nehéznek lennie a fejnek, hogy a karok a végén teljesen megálljanak, és mindent az kapjon meg. Derékszögnél ez 1,005 kg, ötször a modell 0,2 kg-ja.",
+        "coast_real": "A fenti lendítésben a váll egészen a labdáig húz. Ezért a karok csak kissé lassulnak, és nem állnak meg."
+      },
+      "computed": {
+        "system": "Két szög, két egyenlet: az egyik az egészre a váll körül, a másik az ütőre a csukló körül. Összefüggnek, mert mindkettőben mindkét gyorsulás szerepel.",
+        "system_reads": "Balra a tehetetlenség, jobbra a forgatónyomatékok: váll, csukló, nehézségi erő és a k-t tartalmazó tagok, amelyeken át a karok és az ütő egymást húzzák. Amíg a csukló tart, θ₂ nem változik, és csak az első egyenlet érvényes.",
+        "values": "Az egyenletek és a méretek Chen, Inoue és Shibara 2007-es munkájából származnak: karok 7,312 kg és 0,615 m, ütő 0,394 kg és 1,105 m, a lendítés síkja 60°-kal döntött, a kezdet nyugalomból, függőlegesen felfelé tartott karokkal. A váll 110 N·m-ét a szerzők úgy választották, hogy a lendítés egy profiéra hasonlítson; nem mért érték.",
+        "solved": "A számítás egy ezredmásodperces lépésekben, a klasszikus Runge–Kutta-módszerrel halad. Azt a pillanatot, amikor az ütő kiszabadul, és azt, amikor a nyél a labdánál függőleges, egy lépésen belül felezéssel keresi meg.",
+        "left_out": "Kimaradt a törzs, amely a valóságban szintén elfordul, a nyél hajlása, a levegő és maga a labda. Az izmok gyors mozgásnál gyengébben húznak; itt a nyomaték állandó. Azt pedig a modell nem tudja, meddig fordítható el egy csukló."
+      },
+      "sweet": {
+        "answer": "Mert a végén a váll minden további munkája a könnyű ütőbe megy. Először minden együtt forog, kényelmesen. Aztán az ütő kinyílik, előreszalad, és közben visszahúzza a karokat. Így még a karok saját lendületéből is elvesz valamennyit.",
+        "handover": "A görbék az átadást mutatják annál a lendítésnél, amellyel az oldal kezdődik. Az utolsó 0,065 s-ban a váll még 116 J munkát végez. A karok mégis 24 J-t veszítenek. Mindkettő az ütőbe megy, és még valamennyi az esésből: összesen 147 J. Ha a karok és az ütő egyetlen egyenes rúd volnának, a fej ugyanakkora nyomatékkal csak 34,5 m/s-ot érne el 47,1 helyett.",
+        "caption": "Mozgási energia annál a lendítésnél, amellyel az oldal kezdődik. Röviddel a labda előtt a karok görbéje csökken, az ütőé pedig meredeken nő.",
+        "early": "Ezért nem segít a türelmetlenség: aki ennél a lendítésnél a kezdettől rásegít, kinyitja az ütőt, mielőtt sok átadható energia gyűlne össze. Ez erősen behajlított ütőre igaz; kis behajlításnál ebben a modellben a korai rásegítés is használ. Hogy a csukló csupán kicsit előbb vagy később enged-e el, White szerint keveset számít.",
+        "near": "Nehéz részből könnyűbe vándorló lendület itt is akad:"
+      },
+      "symbols": {
+        "arm": "a karok szöge a cél irányától mérve",
+        "wrist": "az ütő szöge a karok meghosszabbításához képest",
+        "arm_rate": "a karok forgási sebessége",
+        "arm_gain": "a karok szöggyorsulása",
+        "wrist_rate": "az ütő forgási sebessége a karokhoz képest",
+        "wrist_gain": "az ütő szöggyorsulása a karokhoz képest",
+        "club": "az ütő tehetetlenségi nyomatéka a csukló körül, itt 0,300",
+        "coupling": "csatolás: az ütő tömege szorozva a karok hosszával és súlypontjának a kéztől mért távolságával, itt 0,182",
+        "club_weight": "az ütő súlyának legnagyobb forgatónyomatéka a csukló körül, a döntött síkban",
+        "arm_weight": "ugyanez a karokra a váll körül, kézben az ütővel",
+        "shoulder": "a váll forgatónyomatéka",
+        "push": "a forgatónyomaték, amellyel a csukló rásegít",
+        "holding": "a forgatónyomaték, amellyel a csuklónak tartania kell",
+        "arm_energy": "a karok mozgási energiája",
+        "club_energy": "az ütő mozgási energiája",
+        "arm_turned": "a szög, amellyel a karok elfordultak",
+        "wrist_turned": "a szög, amennyit az ütő nyílt, miközben a csukló rásegít",
+        "gravity": "a nehézségi erő munkája",
+        "arm_mass": "a karok tömege, itt 3 kg egy pontban",
+        "head_mass": "az ütőfej tömege",
+        "arm_length": "a karok hossza, itt 0,67 m",
+        "club_length": "az ütő hossza, itt 1 m",
+        "inertia": "a két tömeg tehetetlenségi nyomatéka a váll körül, amíg az ütő be van hajlítva",
+        "together": "közös forgási sebesség az elején",
+        "arm_after": "a karok forgási sebessége a végén",
+        "club_after": "a fej forgási sebessége a váll körül a végén",
+        "cock": "a karok és az ütő közötti szög az elején",
+        "whole": "a karok és az ütő tehetetlenségi nyomatéka a váll körül; θ₂-től függ",
+        "both": "a két forgást összekötő rész: J + k cos θ₂"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "golfswing_v": "az ütőfej sebessége a labdánál, a cél felé",
+        "golfswing_a1": "a karok hossza, 0,615 m",
+        "golfswing_a2": "az ütő hossza, 1,105 m",
+        "golfswing_MS": "a váll forgatónyomatéka",
+        "golfswing_arm_rate": "a karok forgási sebessége",
+        "golfswing_wrist_rate": "az ütő forgási sebessége a karokhoz képest",
+        "golfswing_arm": "a karok szöge a cél irányától mérve",
+        "golfswing_E1": "a karok mozgási energiája",
+        "golfswing_turned": "a szög, amellyel a karok elfordultak",
+        "golfswing_cock": "a karok és az ütő közötti szög az elején",
+        "golfswing_m2": "az ütőfej tömege",
+        "golfswing_m1": "a karok tömege, itt 3 kg egy pontban",
+        "golfswing_L1": "a karok hossza, itt 0,67 m",
+        "golfswing_L2": "az ütő hossza, itt 1 m",
+        "golfswing_I1": "a karok tehetetlenségi nyomatéka a váll körül, 1,150 kg·m²",
+        "golfswing_W": "a váll munkája",
+        "golfswing_W_all": "a váll és a nehézségi erő munkája fél fordulat alatt",
+        "golfswing_I": "az egyenes rúd tehetetlenségi nyomatéka a váll körül",
+        "golfswing_g": "nehézségi gyorsulás a 60°-kal döntött síkban",
+        "golfswing_S": "az egyes tömegek és a válltól mért távolságuk szorzatának összege"
+      },
+      "cases": {
+        "golfswing": {
+          "speed": {
+            "title": "47,07 m/s a labdánál",
+            "setting": "Az a lendítés, amellyel az oldal kezdődik.",
+            "reads": "A labdánál a nyél függőleges; a fej sebessége a karok és az ütő forgásából tevődik össze. A forrás 47,0741 m/s-ot ad meg.",
+            "why": "Az egész számítást egy közölt számítással veti össze, ugyanazokkal a tömegekkel és hosszakkal. Ott a legnagyobb sebesség szerepel, a nehézségi gyorsulás értéke nem; ezért 0,05 % eltérés megengedett."
+          },
+          "arms": {
+            "title": "142,7 J marad a karokban",
+            "setting": "Az a lendítés, amellyel az oldal kezdődik.",
+            "reads": "A karok mozgási energiája, amikor az ütő eltalálja a labdát.",
+            "why": "Az átadást ellenőrzi: korábban már 166 J volt a karokban."
+          },
+          "shoulders": {
+            "title": "386 J a vállból",
+            "setting": "Az a lendítés, amellyel az oldal kezdődik.",
+            "reads": "A munka forgatónyomaték szorozva szöggel: 110 N·m, amíg a karok 201°-ot fordulnak.",
+            "why": "Azt ellenőrzi, hol vannak a karok a labdánál: 21°-kal a függőlegesen túl."
+          },
+          "late": {
+            "title": "A késői rásegítés 5,6 %-ot hoz",
+            "setting": "15 N·m a csuklóból, amint a karok 120°-ot fordultak.",
+            "reads": "A legjobb időpontra a forrás 5,6 %-kal többet ad 47,0741 m/s-nál, azaz 49,71 m/s-ot.",
+            "why": "A csukló rásegítését és időzítését ellenőrzi. A forrás a legnagyobb sebességet veszi, amely legfeljebb 0,08 m/s-mal nagyobb a függőleges nyélnél elértnél; ezért 0,2 % megengedett."
+          },
+          "standing": {
+            "title": "1,005 kg-mal a karok megállnának",
+            "setting": "White legegyszerűbb modellje, az ütő derékszögben a karokhoz.",
+            "reads": "Ilyen tömegű fejnél a karok minden energiája átmegy bele.",
+            "why": "A lényeget ellenőrzi: az energia és a perdület egymaga elég ahhoz, hogy az ütő lendületet vegyen el a karoktól. Kézzel: 3 · 0,67 / (2 · 1 · 1) = 1,005."
+          },
+          "stiff": {
+            "title": "Egyenes rúdként csak 34,50 m/s",
+            "setting": "Karok és ütő egy vonalban, 110 N·m, fél fordulat fentről lefelé.",
+            "reads": "A váll és a nehézségi erő minden munkája egyetlen test forgásában köt ki.",
+            "why": "Az összehasonlítást adja: ennyi hiányzik, ha az ütő nem előzheti meg a karokat.",
+            "step": "S = 7,312 · 0,326 + 0,394 · (0,615 + 0,753) = 2,923 kg·m; g′ = 9,80665 · sin 60° = 8,493 m/s². W = π · 110 + 2 · 8,493 · 2,923 = 395,2 J. I = 1,150 + 0,077 + 0,394 · 1,368² = 1,964 kg·m². Tehát v = 1,72 · √(2 · 395,2 / 1,964) = 34,50 m/s."
+          }
+        }
+      }
+    }
+  }
+}

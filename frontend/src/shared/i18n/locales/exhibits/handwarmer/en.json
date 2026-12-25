@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "handwarmer": {
+      "at": {
+        "bag": "A flat cloth bag, packed airtight. Inside are iron powder, water, salt, activated carbon and something that holds the water.",
+        "open": "Once unpacked it gets warm, with no battery and no flame, and stays warm for many hours. After that it is used up.",
+        "you": "Set how much air comes through the cloth and let the time run. Now and then, pack the bag airtight again as well."
+      },
+      "view_scene": "The bag with its grains of iron, grey or already rust-brown; oxygen comes in from the sides",
+      "view_temp": "The temperature of the bag over 48 hours",
+      "view_trick": "The power of the bag over 48 hours with little, medium and much air",
+      "scene": {
+        "rusted": "{{n}} % rusted"
+      },
+      "chart": {
+        "axis_temp": "Temperature (°C)",
+        "axis_power": "Power (W)",
+        "axis_hours": "Hours since unpacking",
+        "air": "{{l}} L/h of air",
+        "caption": "Strong is what has been, pale what is still to come. Dashed: 40 °C, from which the bag counts as warm. The hours in the airtight wrapping are shaded blue.",
+        "trick_caption": "Three times the same iron, three different cloths. If every bag runs to its end, the area under all three curves is the same: 155 kJ."
+      },
+      "play": {
+        "title": "Unpack it and let it rust",
+        "hint": "Start the time. Then try much air, thin clothes and a cold place.",
+        "caption": "The pairs of dots are oxygen. The more is rusting, the faster they come, and the more grains turn brown. In reality the grains are far more and far smaller.",
+        "shut": "Pack airtight",
+        "unpack": "Unpack again",
+        "air": "Air through the cloth",
+        "air_hint": "This much fresh air reaches the iron in an hour. The mark: 2.7 litres, as on this page.",
+        "cloth": "Clothes round the bag",
+        "cloth_hint": "They hold the heat back. In the model they do not change the amount of air.",
+        "around": "Temperature round the clothes",
+        "around_hint": "Close to the body we reckon with 30 °C, in a room with 20 °C. The bag is as warm as this when it is unpacked.",
+        "iron": "Iron in the bag",
+        "iron_hint": "More iron means more heat. The mark: 21 g, as in a bag with 35 g of filling.",
+        "peak": "At its warmest",
+        "peak_after": "That is after",
+        "warm": "Above 40 °C",
+        "warm_note": "still warm after 48 hours",
+        "average": "On average, while above 40 °C",
+        "average_note": "never gets to 40 °C",
+        "heat": "Heat in the iron",
+        "litres": "Air for all the iron",
+        "heavier": "Oxygen it binds",
+        "loss": "Heat loss",
+        "speeds": {
+          "1": "1 h per second",
+          "4": "4 h per second"
+        },
+        "status": {
+          "start": "Just unpacked: {{t}} °C.",
+          "warming": "It is warming up: {{t}} °C. The rusting gives {{w}} W.",
+          "warm": "It is warm: {{t}} °C. The rusting gives {{w}} W.",
+          "cooling": "It is cooling down: {{t}} °C. {{rusted}} % of the iron has rusted.",
+          "shut": "Packed airtight, nothing rusts. The bag is at {{t}} °C, and {{iron}} g of iron are waiting.",
+          "end": "After 48 hours the clock stops: {{t}} °C, {{rusted}} % of the iron has rusted."
+        }
+      },
+      "model": {
+        "answer": "The iron in the bag rusts, and rusting sets heat free. Every four iron atoms take up three oxygen molecules from the air.",
+        "heat": "Below is how much heat that gives: how many moles of iron are in the bag, times half the heat of formation of the oxide, because it contains two irons.",
+        "heat_numbers": "So 21 g of iron give 155 kJ, whether they rust fast or slowly. For that they need the oxygen from 32 litres of air, and bind 9 g of it.",
+        "brakes": "Two things slow it down, one after the other: the air has to get through the cloth, and then the iron has to take it up. The times for both add up.",
+        "brakes_numbers": "At the warmest point, 57 °C, the air alone would allow 3.6 W and the iron alone 6.0 W. Both together come to 2.2 W.",
+        "iron": "The iron itself rusts the faster, the more of it is left and the warmer it is.",
+        "iron_numbers": "At 60 °C it goes 2.7 times as fast as at 30 °C. That follows from the 28 kJ/mol the chemist Peter Bützer estimated from trials with a hand warmer. Only finely ground iron and salt make it fast enough at all.",
+        "cold": "So warmth helps it to get warm. With 20 instead of 30 °C round the clothes, the bag in the model only gets to 42 °C, and at 0 °C only to 11 °C. So in the model it needs the body’s warmth. Bützer’s bag, though, began to react at 5 °C too.",
+        "safe": "Under the Japanese standard a hand warmer may get no hotter than 70 °C. The city of Tokyo requires notices on the packet about burns at low temperature, about sleeping, and about children and people with sensitive skin.",
+        "to_heatpack": "There are also hand warmers that can be recharged. Our pad with 150 g of salt gives off 34 kJ, but again and again:",
+        "to_rust": "Where rust is not welcome, and how to hold it off:"
+      },
+      "symbols": {
+        "Q": "heat the iron gives in all",
+        "m": "mass of the iron",
+        "M": "mass of one mole of iron, 55.845",
+        "H": "heat set free when one mole of iron oxide forms, 824.2",
+        "P": "power of the bag",
+        "Pair": "power if only the cloth held it back",
+        "PFe": "power if only the iron held it back",
+        "k": "number for this iron powder",
+        "m_left": "iron not yet rusted",
+        "E": "activation energy, 28 000",
+        "R": "gas constant, 8.314",
+        "T": "temperature above absolute zero",
+        "C": "heat the bag takes up per degree",
+        "T_bag": "temperature of the bag",
+        "t": "time",
+        "G": "heat loss through the clothes per degree",
+        "Ta": "temperature round the clothes",
+        "q": "heat from one gram of iron, 7380"
+      },
+      "computed": {
+        "system": "The bag gets warmer as long as the rusting gives more than goes out through the clothes. Meanwhile there is less and less iron.",
+        "steps": "Both equations are worked out together, in steps of 30 seconds over 48 hours.",
+        "chosen": "The bag is the one from an American patent: 35 g of filling, 60 % of it iron and 20 % water. There it stayed warm for 18 to 20 hours, at 48 to 52 °C on average. The 2.7 litres of air an hour, the 9 mm of clothes and the 30 °C are not in the patent. We chose them so that the model fits it. The patent does not say from what temperature it counts; we count from 40 °C, as the Japanese standard does.",
+        "second": "One test is the second bag in the patent, whose cloth lets a third more air through. On average the model is right, with 52 °C. But at 65 °C it gets a little too hot, and at 17 hours it stays warm a little too long; 60 to 63 °C and 14 to 16 hours were measured.",
+        "scales": "One thing does not fit: by the reckoning a bag of just under 17 g with 60 % iron should get about 4 g heavier. On Bützer’s scales a bag of that weight gained only 0.2 g. He left open why. If water evaporates meanwhile, that makes the bag lighter.",
+        "left_out": "Left out are the water that evaporates and cools as it does so, the water in the rust, and the air that is already in the powder when it is unpacked. A real bag therefore warms up faster at the start. How fast the iron alone can rust we estimated only roughly from Bützer’s trial in pure oxygen. In air his bag warmed about a third more slowly than our formula for the iron alone gives; there, though, the cloth slowed it too."
+      },
+      "sweet": {
+        "trick": "The trick is the cloth. It lets so little air through that the iron does not rust all at once.",
+        "numbers": "How much heat comes out is settled by the iron. The cloth spreads it out. With 1.5 litres of air an hour the bag in the model gets to 46 °C at most and stays above 40 °C for 23 hours. With 4 litres it is 69 °C, but only 16 hours.",
+        "hot": "Without this brake it would get hot: warm iron rusts faster, and that makes it warmer still. Bützer filled a mixture of his own into a loose weave. In about half an hour it got to over 80 °C.",
+        "shut": "Without air the rusting stops. If you pack the bag airtight, you keep the rest for later. In the model, with a break of eight hours, it stays warm for as long in all as without one."
+      }
+    },
+    "checks": {
+      "cases": {
+        "handwarmer": {
+          "heat": {
+            "title": "Heat from 21 g of iron: 155 kJ",
+            "setting": "21 g of iron, which is 60 % of 35 g of filling.",
+            "reads": "The equation from “Science in School” and the enthalpy of formation of the iron oxide, −824.2 kJ/mol.",
+            "why": "Checks all the heat there is in the bag.",
+            "step": "21 g divided by 55.845 g/mol are 0.376 mol of iron. Two irons form one Fe₂O₃, so each has half of 824.2 kJ. The product is 155.0 kJ."
+          },
+          "oxygen": {
+            "title": "Oxygen in the rust: 9.0 g",
+            "setting": "21 g of iron, rusted completely.",
+            "reads": "By the equation there are three O₂ to four Fe.",
+            "why": "Checks how much oxygen the iron needs; the air follows from it.",
+            "step": "0.376 mol of iron need three quarters of that in O₂, so 0.282 mol. Times 31.998 g/mol that is 9.02 g."
+          },
+          "hours": {
+            "title": "Warm for 19 hours",
+            "setting": "The patent’s first bag, with 2.7 L/h of air, 9 mm of clothes and 30 °C.",
+            "reads": "For ten bags that were worn the patent gives 18 to 20 hours; the middle stands here.",
+            "why": "Checks how long it lasts. Air and clothes were chosen so that it fits; one hour either way is allowed."
+          },
+          "average": {
+            "title": "50 °C on average",
+            "setting": "The same bag, averaged while it is above 40 °C.",
+            "reads": "The patent gives 48 to 52 °C; the middle stands here.",
+            "why": "Checks the temperature together with the hours. Air and clothes were chosen for this too; 2 °C either way are allowed."
+          },
+          "second": {
+            "title": "The bag with more air: 61.5 °C",
+            "setting": "The patent’s second bag: the same filling, 3.6 instead of 2.7 L/h of air.",
+            "reads": "100 cm³ of air take 6000 instead of 8000 seconds through the cloth. The patent measured 60 to 63 °C at most; the middle stands here.",
+            "why": "Checks the model on a bag that nothing was chosen for. It gets almost 4 °C too hot; 7 % is allowed."
+          },
+          "shut": {
+            "title": "Airtight: 11 % left after 20 minutes",
+            "setting": "The bag is packed airtight after 3 hours. The clock stands 20 minutes later.",
+            "reads": "Bützer writes that the rusting stops in a plastic bag. Then the bag only cools.",
+            "why": "Checks that no more heat arises without air. What is compared is how much warmer than its surroundings it still is.",
+            "step": "21 g of iron, 7 g of water and 7 g of the rest take up 45.0 J per degree, and 0.083 W per degree go out. After 1200 seconds e to the minus 2.22 is left, which is 10.9 %."
+          }
+        }
+      },
+      "symbols": {
+        "handwarmer_m": "mass of the iron",
+        "handwarmer_M": "mass of one mole of iron, 55.845",
+        "handwarmer_Q": "heat the iron gives in all",
+        "handwarmer_H": "heat when one mole of iron oxide forms",
+        "handwarmer_mO": "mass of the oxygen",
+        "handwarmer_MO": "mass of one mole of O₂",
+        "handwarmer_t40": "time above 40 °C",
+        "handwarmer_Tmean": "average temperature while it is above 40 °C",
+        "handwarmer_V1": "air through the cloth of the first bag",
+        "handwarmer_V2": "air through the cloth of the second bag",
+        "handwarmer_Tmax": "highest temperature",
+        "handwarmer_T": "temperature of the bag",
+        "handwarmer_Ta": "temperature round the clothes",
+        "handwarmer_T0": "temperature when it was packed",
+        "handwarmer_G": "heat loss through the clothes per degree",
+        "handwarmer_t": "time since it was packed",
+        "handwarmer_C": "heat the bag takes up per degree"
+      }
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "gasthermometer": {
+      "at": {
+        "flasks": "Drei geschlossene Glaskolben, jeder mit einem anderen Gas und einem Druckmesser: Wasserstoff, Stickstoff und Kohlendioxid. Man stellt sie in Bäder zwischen schmelzendem Eis und kochendem Wasser und liest jedes Mal den Druck ab.",
+        "lines": "Je kälter das Bad, desto kleiner der Druck. Trägt man die Werte auf, so liegen sie bei jedem Gas auf einer Geraden. Und jede Gerade läuft auf eine Temperatur zu, bei der gar kein Druck mehr da wäre.",
+        "you": "Schauen Sie dem Kolben beim Abkühlen zu, und vergleichen Sie, wo die drei Geraden enden. Füllen Sie dann einen Kolben viel dichter: Zeigt er immer noch auf dieselbe Stelle?"
+      },
+      "view_flask": "Ein Glaskolben mit herumfliegenden Molekülen und einem Druckmesser, daneben ein Thermometer von 100 bis −273 °C",
+      "view_lines": "Druck über der Temperatur für drei Gase: Messpunkte zwischen 0 °C und dem wärmsten Bad, von dort gestrichelte Geraden bis zum Druck null nahe −273 °C",
+      "view_zeros": "Vergrössert: wo die drei gemessenen Geraden enden, mit ihrer Unsicherheit, und wo die Geraden der Gase selbst enden",
+      "view_thin": "Das Ende der Geraden je nach Füllung: Bei allen drei Gasen rückt es gegen −273 °C, je dünner das Gas ist",
+      "scene": {
+        "measured": "gemessen",
+        "extended": "verlängert",
+        "condensed": "kein Gas mehr"
+      },
+      "chart": {
+        "axis_t": "Temperatur, °C",
+        "axis_fill": "Füllung: Druck bei 0 °C, bar",
+        "lines_caption": "Punkte: abgelesen. Ausgezogen: die beste Gerade durch die Punkte. Gestrichelt: dieselbe Gerade, bloss verlängert; dort hat niemand gemessen. Der Ring ist der gewählte Kolben im Modell. Die senkrechte Linie steht bei −273.15 °C.",
+        "zeros_caption": "Dieselben Enden, stark vergrössert; der Massstab passt sich an. Punkt: Ende der gemessenen Geraden. Balken: So weit streut es typischerweise durch Ablesefehler. Senkrechter Strich: So würde das Gas ohne Ablesefehler zeigen.",
+        "thin_caption": "Linien: die Regel dieser Seite. Volle Punkte: Chappuis’ Messungen, auf denen sie beruht. Ringe: ältere Werte von Regnault, zum Vergleich."
+      },
+      "play": {
+        "title": "Kühlen Sie das Gas ab",
+        "hint": "Achten Sie zuerst auf den Druckmesser und auf die Moleküle. Wählen Sie dann ein anderes Gas, und würfeln Sie neue Ablesefehler.",
+        "caption": "Bild des gewählten Kolbens: gleich viele Punkte je bar in jedem Gas, stark verlangsamt, alle gleich schnell gezeichnet. Der Druckmesser ist bei 100 °C am Anschlag. «Kein Gas mehr» gilt bei 1 Atmosphäre; bei dünnerer Füllung bleibt es etwas länger ein Gas.",
+        "gas": "Gewählter Kolben",
+        "look": "Temperatur des Kolbens",
+        "look_hint": "Unter 0 °C rechnet das Modell auf der Geraden weiter.",
+        "fill": "Füllung: Druck bei 0 °C",
+        "fill_hint": "Sie füllen nur den gewählten Kolben. Mehr Druck bei 0 °C heisst mehr Moleküle im selben Raum.",
+        "hot": "Wärmstes Bad",
+        "hot_hint": "Sechs Bäder in gleichen Abständen, das kälteste ist schmelzendes Eis.",
+        "error": "Ablesefehler",
+        "error_hint": "So weit liegt eine Ablesung typischerweise daneben, einmal zu hoch, einmal zu tief. 5 mbar haben wir angenommen.",
+        "again": "Neue Ablesefehler",
+        "pressure": "Druck im Kolben",
+        "kelvin": "Über dem absoluten Nullpunkt",
+        "speed": "Tempo der Moleküle",
+        "read_zero": "Gemessene Gerade endet bei",
+        "spread": "Unsicherheit davon, ±",
+        "line_zero": "Ohne Ablesefehler endet sie bei",
+        "gases": {
+          "hydrogen": "Wasserstoff",
+          "nitrogen": "Stickstoff",
+          "dioxide": "Kohlendioxid"
+        },
+        "status": {
+          "measured": "In diesem Bereich wird gemessen.",
+          "extended": "Hier misst niemand mehr: Die Gerade ist nur verlängert.",
+          "condensed": "Hier ist die Gerade bloss noch gedacht: Bei 1 Atmosphäre ist dieser Stoff unterhalb von {{boils}} °C kein Gas mehr.",
+          "nothing": "Die Gerade dieses Gases ist zu Ende: Nach ihr wäre kein Druck mehr da."
+        },
+        "zero_errors": "Die sechs Ablesungen dieses Kolbens zeigen auf {{zero}} °C, mit einer Unsicherheit von etwa ±{{spread}} °C.",
+        "zero_exact": "Ohne Ablesefehler zeigt dieser Kolben auf {{zero}} °C."
+      },
+      "model": {
+        "line_intro": "Ein Gas, das sich nicht ausdehnen kann, drückt umso stärker, je wärmer es ist. Zwischen Eis und kochendem Wasser wächst der Druck dabei mit jedem Grad um gleich viel.",
+        "line": "Der Druck im geschlossenen Kolben: eine Gerade über der Temperatur. β sagt, welcher Bruchteil des Drucks bei 0 °C mit jedem Grad dazukommt oder wegfällt.",
+        "line_numbers": "Für ein ideales Gas, dessen Moleküle keinen Platz brauchen und einander nicht anziehen, ist dieser Bruchteil 1/273.15. Nach 273.15 Schritten abwärts wäre also nichts mehr übrig.",
+        "zero": "Die Temperatur, bei der die Gerade keinen Druck mehr hat. Die Füllung p₀ kommt nicht vor: Ein dichter Kolben hat eine steilere Gerade, aber im idealen Fall dasselbe Ende.",
+        "zero_numbers": "Echte Gase weichen etwas ab. Pierre Chappuis mass bei einer Füllung von 1.33 bar so genau, dass man es sieht: Wasserstoff zeigt auf −273.0 °C, Stickstoff auf −272.1 °C, Kohlendioxid auf −268.4 °C.",
+        "push_intro": "Was da drückt, sind Stösse. Die Moleküle fliegen umher und prallen an die Wand; jeder Aufprall gibt ihr einen kleinen Schubs.",
+        "push": "Der Druck aus lauter Stössen: Fliegen die Moleküle halb so schnell, so treffen sie halb so oft und halb so hart. Der Druck fällt auf ein Viertel.",
+        "speed": "Das mittlere Tempo hängt an der Temperatur, gezählt vom absoluten Nullpunkt an. In dieser Rechnung ruht dort alles, und einem Gas, das ruht, lässt sich keine Bewegung mehr nehmen.",
+        "speed_numbers": "Bei 0 °C sind es für Stickstoff 493 m/s, für den leichten Wasserstoff 1838 m/s, für Kohlendioxid 393 m/s. Bei einem Viertel von 273 K ist jedes halb so schnell.",
+        "spread_intro": "Und wie genau trifft man das Ende? Gemessen wird auf 100 Grad, verlängert wird um 273. Ein kleiner Fehler am Druckmesser wird dabei zu einem grossen am Ende der Geraden.",
+        "spread": "So weit streut das Ende der Geraden, wenn jede der sechs Ablesungen zufällig um s danebenliegt. Der Bruch unter der Wurzel wächst mit dem Weg vom Messbereich bis zum Nullpunkt und schrumpft mit der Breite des Bereichs. Die Formel gilt, solange die Streuung klein ist.",
+        "spread_numbers": "Stickstoff mit 1 bar, Bäder bis 100 °C und 5 mbar Fehler, ein halbes Prozent: ±5.3 °C. Ist das wärmste Bad nur 40 °C warm, sind es ±11.9 °C."
+      },
+      "symbols": {
+        "p": "Druck im Kolben",
+        "p0": "Druck bei 0 °C, die Füllung",
+        "beta": "Bruchteil von p₀, um den der Druck je Grad wächst",
+        "t": "Temperatur",
+        "t0": "Temperatur, bei der die Gerade keinen Druck mehr hat",
+        "N": "Zahl der Moleküle",
+        "m": "Masse eines Moleküls",
+        "v": "Tempo der Moleküle (Wurzel aus dem mittleren Quadrat)",
+        "V": "Rauminhalt des Kolbens",
+        "R": "Gaskonstante, 8.314",
+        "T": "Temperatur über dem absoluten Nullpunkt",
+        "M": "Masse von einem Mol des Gases",
+        "s0": "Streuung des Endes der Geraden",
+        "s": "Ablesefehler des Drucks",
+        "ti": "Temperaturen der sechs Bäder und ihr Mittelwert"
+      },
+      "computed": {
+        "source": "Die Eigenheiten der drei Gase stammen von Pierre Chappuis, der sie am Internationalen Büro für Mass und Gewicht zwischen 0 und 100 °C mass. Gedruckt stehen seine Werte im Buch von Burgess und Le Chatelier von 1912.",
+        "rule": "Chappuis’ Werte gelten für eine Füllung von 1.33 bar. Für andere Füllungen nehmen wir an, dass die Abweichung vom idealen Gas im gleichen Verhältnis wächst. Für dichtes Kohlendioxid ist das grob: Bei 4.8 bar mass Regnault ein Ende bei −259.1 °C, unsere Regel gibt −256.7 °C.",
+        "luck": "Die Ablesefehler sind gewürfelt, nach der Glockenkurve. Ein Druckmesser, der immer um gleich viel falsch geht, kommt nicht vor; auch er würde das Ende der Geraden verschieben.",
+        "left_out": "Weggelassen sind die Ausdehnung des Glases, das kühle Gas in der Leitung zum Druckmesser und Fehler am Thermometer der Bäder. Die Geraden echter Gase sind auch zwischen 0 und 100 °C ganz leicht gebogen."
+      },
+      "sweet": {
+        "answer": "Man misst dort, wo man messen kann, und zieht die Gerade weiter. Bis zum Ende kommt man so nicht: Das Gas wird vorher flüssig oder fest. Aber drei verschiedene Gase zeigen auf fast dieselbe Temperatur, und das ist kaum Zufall. Dort hätte ein Gas keinen Druck mehr, und seine Moleküle hätten kein Tempo mehr, das man ihnen nehmen könnte. Heute ist diese Stelle auf −273.15 °C festgelegt.",
+        "amontons": "Auf den Gedanken kam Guillaume Amontons kurz nach 1700, mit Luft und einer Quecksilbersäule. Rechnet man seine Werte um, so landet man bei etwa −240 °C.",
+        "thin": "Warum nur fast? Moleküle ziehen einander an, und das nimmt dem Druck etwas weg, in der Kälte mehr als in der Wärme. Je dünner das Gas, desto seltener kommen sie einander nahe. Kohlendioxid zeigt nach unserer Regel mit 5 bar auf −256.0 °C, mit 1 bar auf −269.5 °C und mit 0.5 bar auf −271.3 °C. Dass alle Enden gegen dieselbe Stelle rücken, setzt unsere Regel voraus. Messungen sprechen dafür: Aus denen von Chappuis und Harker folgt für Stickstoff bei der Füllung null −273.10 °C.",
+        "home": "Mit einem einfachen Druckmesser steckt man dabei in der Klemme. Bei dünner Füllung stimmt das Gas, aber die Ablesung zählt mehr: Stickstoff mit 0.5 bar streut um ±10.6 °C, mit 5 bar um ±1.0 °C. Dichtes Kohlendioxid zeigt mit 5 bar auf ±0.9 °C genau, aber auf eine Stelle, die 17 °C danebenliegt.",
+        "still": "Steht am Nullpunkt alles still? Nicht ganz. Die Quantenmechanik lässt den Teilchen einen Rest Bewegung, den ihnen niemand nehmen kann. Erreichen lässt sich der Nullpunkt nach allem, was man weiss, auch nicht. Man kommt ihm nur immer näher: In einem Versuch von 2021 fehlte weniger als ein Milliardstel Grad.",
+        "condensate": "Was ein Gas so nahe am Nullpunkt tut:",
+        "lasercooling": "Und wie man Atome so weit abbremst:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gasthermometer": {
+          "regnault": {
+            "title": "Stickstoff bei Regnault: −272.6 °C",
+            "setting": "Stickstoff mit 1 Atmosphäre Druck bei 0 °C, ohne Ablesefehler.",
+            "reads": "Regnault mass für Stickstoff β = 0.003668 je Grad; das Buch rechnet daraus 272.6 aus.",
+            "why": "Prüft unsere Regel an einer Messung, auf der sie nicht beruht. Für Kohlendioxid liegt Regnault 1.6 °C weiter unten als sie."
+          },
+          "limit": {
+            "title": "Stickstoff, unendlich dünn: −273.10 °C",
+            "setting": "Stickstoff, so dünn wie möglich. Der Regler reicht nur bis 0.5 bar; gerechnet ist die Füllung null.",
+            "reads": "Chappuis und Harker fanden für die Füllung null β = 0.0036617 je Grad.",
+            "why": "Vergleicht die Grenze, die unsere Regel für jedes Gas voraussetzt, −273.15 °C, mit der aus Messungen an Stickstoff.",
+            "step": "Der Kehrwert von 0.0036617 ist 273.10; mit Minuszeichen ist das die Temperatur, bei der die Gerade endet."
+          },
+          "dioxide": {
+            "title": "Kohlendioxid bei Chappuis: −268.45 °C",
+            "setting": "Kohlendioxid mit einer Füllung von 1000 mm Quecksilber, 1.33 bar.",
+            "reads": "Callendar findet mit Chappuis’ Werten den Nullpunkt bei 273.05 und gibt an, dass das Gas selbst um 4.6 Grad danebenliegt.",
+            "why": "Prüft, wie weit das am stärksten abweichende der drei Gase danebenzeigt.",
+            "step": "273.05 weniger 4.6 gibt 268.45: Dort endet die Gerade des Gases ohne Korrektur."
+          },
+          "amontons": {
+            "title": "Amontons’ Nullpunkt: etwa −240 °C",
+            "setting": "Eine Gerade durch zwei Punkte: 51½ beim Schmelzpunkt des Eises, 73 beim Siedepunkt des Wassers. Der Kolben oben steht dafür bei 0 °C.",
+            "reads": "Laut Wikipedia entspricht der Nullpunkt seiner Skala etwa −240 °C.",
+            "why": "Prüft die Rechnung, die eine Gerade durch die Ablesungen legt und verlängert."
+          },
+          "sound": {
+            "title": "Vom Tempo der Moleküle zum Schall: 353 m/s",
+            "setting": "Stickstoff bei 300 K, also 27 °C.",
+            "reads": "Laut Wikipedia ist der Schall in Stickstoff √(7/15)-mal so schnell wie seine Moleküle, bei 300 K 353 m/s.",
+            "why": "Prüft das Tempo der Moleküle."
+          },
+          "spread": {
+            "title": "Die Streuung daheim: ±5.3 °C",
+            "setting": "Stickstoff mit 1 bar, sechs Bäder von 0 bis 100 °C, 5 mbar Ablesefehler.",
+            "reads": "Wikipedia gibt an, wie weit eine Gerade durch Messpunkte an jeder Stelle streut.",
+            "why": "Prüft, wie unsicher das Ende einer verlängerten Geraden ist.",
+            "step": "Die Streuung des Drucks am Ende der Geraden wird durch ihre Steigung geteilt. Für die Bäder 0, 20, 40, 60, 80 und 100 °C ist die Summe der Quadrate 7000."
+          }
+        }
+      },
+      "symbols": {
+        "gasthermometer_t0": "Temperatur, bei der die Gerade keinen Druck mehr hat",
+        "gasthermometer_beta": "Bruchteil, um den der Druck je Grad wächst",
+        "gasthermometer_theta0": "Nullpunkt nach Callendars Rechnung",
+        "gasthermometer_delta": "Abweichung des Gases vom Nullpunkt",
+        "gasthermometer_h0": "Amontons’ Ablesung in schmelzendem Eis",
+        "gasthermometer_h100": "Amontons’ Ablesung in kochendem Wasser",
+        "gasthermometer_c": "Schallgeschwindigkeit in Stickstoff",
+        "gasthermometer_R": "Gaskonstante",
+        "gasthermometer_T": "Temperatur über dem absoluten Nullpunkt",
+        "gasthermometer_M": "Masse von einem Mol Stickstoff",
+        "gasthermometer_s0": "Streuung des Endes der Geraden",
+        "gasthermometer_s": "Ablesefehler des Drucks",
+        "gasthermometer_p0": "Druck bei 0 °C",
+        "gasthermometer_w": "Wie stark das Verlängern den Fehler vergrössert"
+      }
+    }
+  }
+}

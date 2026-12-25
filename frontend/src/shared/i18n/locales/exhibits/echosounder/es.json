@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "echosounder": {
+      "at": {
+        "ship": "Un barco está quieto en el mar. El fondo se encuentra 3700 m más abajo, más o menos la profundidad media del mar. Ninguna luz llega tan abajo y vuelve; el sonido sí.",
+        "call": "Llame hacia abajo y espere el eco: tarda casi cinco segundos. Con ese tiempo se puede calcular a qué distancia está el fondo.",
+        "look": "Haga después que el barco cruce la fosa y compare: ¿qué profundidad tiene y qué profundidad parece tener por el eco?"
+      },
+      "view_scene": "El mar visto de lado: el barco, su cono de sonido, el fondo y las profundidades oídas.",
+      "view_trick": "Qué profundidad da el eco en el centro de la fosa, según la abertura del cono de sonido.",
+      "scene": {
+        "clock": "{{t}} s",
+        "heard": "eco desde {{e}} m",
+        "depth": "profundidad del fondo {{d}} m"
+      },
+      "trick": {
+        "plain": "llanura: {{d}} m",
+        "bottom": "centro de la fosa: {{d}} m",
+        "axis": "abertura del cono de sonido",
+        "caption": "Sobre el centro de la fosa, para su profundidad del fondo. La curva muestra desde qué distancia llega el primer eco; el punto es su cono. Más profundo está más abajo."
+      },
+      "play": {
+        "title": "Llamar y esperar",
+        "hint": "Llame hacia abajo desde el barco, o déjelo cruzar llamando 41 veces por el camino. Cambie después el cono de sonido.",
+        "call": "Llamar",
+        "sail": "Cruzar",
+        "ground": "Fondo del mar",
+        "grounds": {
+          "trough": "Fosa",
+          "mount": "Montaña",
+          "slope": "Ladera"
+        },
+        "caption": "Visto de lado, con la altura en la misma escala que la anchura. Claro: el cono de sonido. Los puntos muestran la profundidad que da el eco en cada lugar. Una sola llamada dura lo que en la realidad; la travesía va mucho más deprisa.",
+        "place": "Lugar del barco",
+        "place_hint": "A qué distancia del centro está el barco, positiva hacia la derecha.",
+        "beam": "Abertura del cono",
+        "beam_hint": "El ángulo completo en el que sale el sonido y desde el que escucha el barco. Aquí el cono tiene un borde nítido.",
+        "depth": "Profundidad del fondo",
+        "depth_hint": "A qué profundidad está la llanura; en la ladera, su centro. La fosa y la montaña crecen en la misma proporción.",
+        "tilt": "Inclinación de la ladera",
+        "tilt_hint": "Hacia la derecha es más profundo. 0° es un fondo llano.",
+        "surface": "Agua en la superficie",
+        "surface_hint": "Hacia abajo el agua se enfría, hasta 2 °C a gran profundidad. Así lo supone el modelo.",
+        "salt": "Sal",
+        "salt_hint": "En tanto por mil, igual a toda profundidad.",
+        "time_tile": "Tiempo hasta el eco",
+        "echo_tile": "Profundidad oída",
+        "echo_note": "bajo el barco: {{h}} m",
+        "round_tile": "Calculada con 1500 m/s",
+        "mean_tile": "Sonido, media",
+        "top_tile": "Sonido en la superficie",
+        "spot_tile": "Mancha del cono, anchura",
+        "deepest_tile": "Lugar más hondo oído",
+        "deepest_note": "en realidad: {{h}} m",
+        "steepest_tile": "Lugar más empinado oído",
+        "steepest_note": "en realidad: {{a}}°",
+        "status": {
+          "ready": "El barco está quieto. Llame hacia abajo o déjelo navegar.",
+          "under_way": "El sonido lleva {{t}} s de camino.",
+          "right": "El eco llegó a los {{t}} s, desde {{e}} m de distancia. Esa es de verdad la profundidad bajo el barco.",
+          "short": "El eco llegó a los {{t}} s, desde {{e}} m de distancia. Bajo el barco hay {{h}} m: respondió antes un fondo más cercano.",
+          "sailing": "Llamada {{i}} de {{of}}.",
+          "across": "{{of}} llamadas: el lugar más hondo está a {{h}} m; lo máximo que se oyó fueron {{e}} m."
+        }
+      },
+      "model": {
+        "intro": "Una ecosonda no mide una profundidad, sino un tiempo. Entre ambos hay dos preguntas: ¿a qué velocidad corre el sonido en el mar? ¿Y qué fondo respondió?",
+        "half": "El sonido va y vuelve. La mitad del tiempo por su velocidad media da la distancia e al fondo que respondió.",
+        "half_numbers": "Desde 3700 m el eco vuelve a los 4,95 s. La regla aproximada con 1500 m/s da entonces 3710 m, es decir, 10 m de más.",
+        "speed": "La velocidad del sonido depende del calor, la sal y la presión. Esta ecuación de Mackenzie (1981) está ajustada a mediciones; en lugar de la presión lleva la profundidad.",
+        "speed_numbers": "En el mar de esta página son 1507 m/s arriba y 1496 m/s de media hasta los 3700 m. El calor y la sal desplazan el resultado: quien calcula con 1500 m/s lee, en vez de 3700 m, 3762 m en agua fría con poca sal (2 °C, 25 ‰) y 3677 m en agua cálida con mucha sal (30 °C arriba, 40 ‰). Por eso, para los mapas precisos, la velocidad se mide en el lugar.",
+        "spot": "El sonido no baja como un rayo fino, sino como un cono. En un fondo llano alcanza una mancha redonda de anchura d, que crece con la profundidad.",
+        "spot_numbers": "A 3700 m de profundidad la mancha mide casi 2 km de ancho con 30° (1983 m) y todavía 129 m con 2°.",
+        "slope": "Sobre una ladera uniforme el primer eco no llega desde abajo, sino desde donde el sonido da perpendicularmente en la ladera. Eso está más cerca. Pero el cono tiene que llegar hasta allí: la mitad de su abertura debe ser al menos la inclinación θ.",
+        "slope_numbers": "Con 20° de inclinación y un cono de al menos 40°, 3700 m suenan como 3477 m, y en el mapa la ladera parece tener 18,9°. Con un cono más estrecho el error disminuye: con los 30° del principio son 3490 m.",
+        "trough": "Donde mejor se ve es en la fosa. Su centro está 1110 m por debajo de la llanura. Un cono de 30° oye allí 4027 m en vez de 4810 m, pues las paredes están más cerca que el fondo: de la fosa quedan 327 m.",
+        "more": "En qué la ecosonda es más que el modelo: un cono real no tiene un borde nítido, y el aparato busca en el eco un comienzo claro, no simplemente el primer sonido. Los barcos de medición emiten hoy a menudo un abanico de muchos conos estrechos. Así se sabe de cada eco de qué dirección vino.",
+        "link_whalesong": "Que el sonido no sea igual de rápido en todo el mar también lo retiene en un canal:",
+        "link_soundbeam": "Cómo varios altavoces forman juntos un haz lo muestra:",
+        "link_bat": "También este animal oye distancias:"
+      },
+      "computed": {
+        "system": "Para cada dirección φ del cono se busca dónde el rayo da en el fondo. La más corta de esas distancias es la que se oye. El tiempo sale de la velocidad media hasta la profundidad de ese lugar.",
+        "equation": "Arriba: el fondo más cercano del cono. En medio: dónde da en el fondo el rayo de dirección φ. Abajo: la media de la velocidad; el agua lenta cuenta más, porque el sonido pasa más tiempo en ella.",
+        "solved": "Se prueban 61 direcciones y luego, dividiendo por la mitad, se busca dónde el rayo es perpendicular al fondo. Si no hay tal lugar, vale el borde del cono. La integral se calcula con la regla de Simpson y 100 franjas.",
+        "left_out": "Se omite que los rayos inclinados se curvan un poco en el agua cálida, que un fondo inclinado devuelve menos sonido y el balanceo del barco. A lo ancho de la ruta el fondo es igual en todas partes, y las formas de la fosa y la montaña las eligió esta página."
+      },
+      "sweet": {
+        "trick": "El eco no dice qué profundidad hay bajo el barco. Dice a qué distancia está el fondo más cercano del cono de sonido. Sobre una llanura es lo mismo. Sobre una fosa responden primero las paredes, y parece menos honda de lo que es.",
+        "numbers": "Un cono estrecho ayuda. Sobre el centro de la fosa, a 4810 m, un cono de 30° oye 4027 m, uno de 10° 4575 m y uno de 2° 4798 m. A partir de unos 37° ya no empeora: el lugar más cercano de la pared está entonces dentro del cono."
+      },
+      "symbols": {
+        "e": "distancia al fondo que responde primero",
+        "cbar": "velocidad media del sonido en su camino",
+        "t": "tiempo desde la llamada hasta el eco",
+        "c": "velocidad del sonido",
+        "T": "temperatura del agua",
+        "S": "sal en el agua",
+        "z": "profundidad",
+        "a": "nueve números ajustados, de 1448,96 m/s para a₁ a −7,139·10⁻¹³ para a₉",
+        "d": "anchura de la mancha en el fondo",
+        "h": "profundidad bajo el barco",
+        "beta": "abertura completa del cono de sonido",
+        "theta": "inclinación de la ladera",
+        "theta_shown": "inclinación que muestran los ecos",
+        "phi": "dirección en el cono, desde la vertical",
+        "r": "distancia al fondo en esa dirección",
+        "h_at": "profundidad del fondo en el lugar entre paréntesis",
+        "x": "lugar del barco",
+        "z_hit": "profundidad del lugar que responde"
+      }
+    },
+    "checks": {
+      "cases": {
+        "echosounder": {
+          "time": {
+            "title": "El mar medio: 4,9 s",
+            "setting": "Fondo llano a 3682 m de profundidad.",
+            "reads": "Wikipedia: la mitad del tiempo por la velocidad del sonido, aproximadamente 1,5 km/s. La NOAA: el océano tiene de media unos 3682 m de profundidad.",
+            "why": "Comprueba el tiempo hasta el eco: la regla aproximada da 4,91 s, la página 4,92 s. Se admite una centésima, porque 1,5 km/s está redondeado."
+          },
+          "top": {
+            "title": "Agua cálida y salada: 1537,5 m/s",
+            "setting": "25 °C en la superficie, 38 ‰ de sal.",
+            "reads": "Wikipedia imprime la ecuación de Mackenzie (1981) con sus nueve números.",
+            "why": "Comprueba la velocidad en la superficie con los dos términos de la sal. A profundidad cero desaparecen tres términos."
+          },
+          "spot": {
+            "title": "La mancha a 1000 m: 175 m",
+            "setting": "Fondo llano a 1000 m de profundidad, cono de 10°.",
+            "reads": "Simons y Snellen (TU Delft): un cono de 10° distingue 175 m a 1000 m de profundidad.",
+            "why": "Comprueba la anchura de la mancha. La fuente redondea a metros enteros."
+          },
+          "slope": {
+            "title": "Sobre la ladera: 3353 m en vez de 3700 m",
+            "setting": "Ladera inclinada 25°, 3700 m bajo el barco, cono de 60°.",
+            "reads": "Shalowitz (U.S. Coast and Geodetic Survey): el eco mide la perpendicular del barco al fondo; la profundidad verdadera es h = e/cos θ.",
+            "why": "Comprueba que sobre la ladera la página encuentra la perpendicular y no la profundidad bajo el barco."
+          },
+          "shown": {
+            "title": "La ladera en el mapa: 22,9° en vez de 25°",
+            "setting": "Ladera inclinada 25°, cono de 60°.",
+            "reads": "Shalowitz: h = e/cos θ, con e el eco y θ la inclinación.",
+            "why": "Comprueba la travesía sobre la ladera: los 41 ecos dan una inclinación más suave que la real.",
+            "step": "Cuando el barco avanza un metro, la profundidad bajo él crece en tan θ y el eco se alarga en tan θ · cos θ = sen θ. Por eso el mapa muestra una inclinación θ′ con tan θ′ = sen θ."
+          },
+          "wall": {
+            "title": "Sobre el centro de la fosa: 4027 m en vez de 4810 m",
+            "setting": "Fosa, cono de 30°, el barco sobre el centro.",
+            "reads": "Shalowitz: el eco mide la perpendicular al fondo. Simons y Snellen: una fosa más estrecha que la mancha queda tapada por los ecos de sus bordes.",
+            "why": "Comprueba la búsqueda del fondo más cercano, aquí en el borde del cono. Se admite una cienmilésima, porque la segunda vía solo mira lugares separados 9 mm.",
+            "step": "Ninguna fuente calcula esta fosa. La segunda vía mide la distancia a 200 001 lugares del fondo, descarta los que quedan fuera del cono y toma la más corta."
+          }
+        }
+      },
+      "symbols": {
+        "echosounder_e": "distancia desde la que llega el primer eco",
+        "echosounder_h": "profundidad, en este lugar",
+        "echosounder_theta": "inclinación de la ladera",
+        "echosounder_beta": "abertura completa del cono de sonido",
+        "echosounder_t": "tiempo hasta el eco",
+        "echosounder_c": "velocidad del sonido",
+        "echosounder_T": "temperatura del agua",
+        "echosounder_S": "sal en el agua",
+        "echosounder_a": "los números ajustados de Mackenzie",
+        "echosounder_d": "anchura de la mancha en el fondo",
+        "echosounder_shown": "inclinación que muestran los ecos",
+        "echosounder_x": "lugar en el fondo, desde el punto bajo el barco"
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "beerfoam": {
+      "view_foam": "Ein Bierglas mit Schaum, daneben die gemessene Schaumhöhe über sechs Minuten und die Kurve der gewählten Regel",
+      "view_halves": "Die Schaumhöhe der drei Biere über sechs Minuten auf einer Achse, auf der jede Halbierung ein gleich grosser Schritt ist",
+      "at": {
+        "mug": "Frisch eingeschenktes Bier in einem geraden Glas, der Schaum steht 14 bis 17 cm hoch. Er sinkt, und nach einer Weile ist die Hälfte weg.",
+        "guess": "Raten Sie zuerst: Ist nach derselben Zeit noch einmal alles weg, oder nur die Hälfte vom Rest? Die Messpunkte stammen von drei Bieren, die der Münchner Physiker Arnd Leike gemessen hat. Er erhielt dafür 2002 den Ig-Nobelpreis für Physik."
+      },
+      "play": {
+        "title": "Legen Sie die Kurve durch die Punkte",
+        "hint": "Wählen Sie ein Bier und eine Regel und stellen Sie ein, wann die Hälfte des Schaums weg ist. Die Punkte sind gemessen, die Kurve ist gerechnet.",
+        "best": "Beste Kurve",
+        "beer": "Bier",
+        "beer_erdinger": "Erdinger",
+        "beer_augustiner": "Augustiner",
+        "beer_budvar": "Budvar",
+        "law": "In gleicher Zeit geht",
+        "law_halves": "immer die Hälfte",
+        "law_same": "immer gleich viel",
+        "half": "Hälfte weg nach",
+        "half_hint": "In Sekunden (s). «Beste Kurve» sucht den Wert, der den Messpunkten am nächsten kommt.",
+        "time": "Zeit seit dem Anfang",
+        "time_hint": "In Sekunden (s), bis 360. So lange wurde gemessen.",
+        "caption": "Glas und Diagramm haben denselben Massstab, nur das Bier unter dem Schaum ist verkürzt. Kleine Punkte: gemessen, mit Fehlerstrich. Der grosse Punkt zeigt den Schaum im Glas. 1/2, 1/4, 1/8: So viel ist nach der Regel noch da. Die Bläschen sind nur gezeichnet. Sechs Minuten laufen in zwölf Sekunden ab.",
+        "height_tile": "Schaumhöhe",
+        "left_tile": "Noch da",
+        "misfit_tile": "Abweichung χ²",
+        "misfit_note": "8 bis 18 wäre gut",
+        "tau_tile": "Lebensdauer τ",
+        "gone_tile": "Alles weg nach",
+        "status": {
+          "now": "Nach {{time}} s stehen nach der Regel noch {{height}} cm Schaum, am Anfang waren es {{start}} cm.",
+          "best": "Näher kommt diese Regel den Punkten nicht, und sie passt zur Messung: χ² = {{misfit}}.",
+          "best_poor": "Näher kommt diese Regel den Punkten nicht. Mit χ² = {{misfit}} weicht sie trotzdem stärker ab, als die Messfehler erwarten lassen.",
+          "good": "Die Kurve passt zur Messung, es ginge aber noch etwas näher: χ² = {{misfit}}.",
+          "poor": "Die Kurve verfehlt die Punkte: χ² = {{misfit}}. Eine andere Zeit passt besser."
+        }
+      },
+      "chart": {
+        "height": "Höhe des Schaums, cm",
+        "time": "Zeit, min"
+      },
+      "sweet": {
+        "answer": "Einen festen Schluss gibt es nach der besseren Regel nicht, nur eine Halbwertszeit. Im Versuch, bei 19 °C, waren es rund 191 Sekunden beim Erdinger Weissbier, 116 beim Budweiser Budvar und 85 beim Augustinerbräu. Nach sechs Minuten waren von 17 cm noch 5.2 da, von je 14 cm noch 0.9 und 0.7.",
+        "why": "Was in einer Sekunde verschwindet, ist kein fester Betrag, sondern ein fester Anteil vom Rest: Viel Schaum verliert viel, wenig Schaum wenig. Verschwände immer gleich viel, wäre nach der doppelten Zeit alles weg. Diese gerade Linie verfehlt alle drei Biere deutlich.",
+        "caption": "Auf dieser Achse ist jede Halbierung ein gleich grosser Schritt, und die Regel der Hälften wird zur Geraden. Punkte: gemessen, mit Fehlerstrich; er endet unten am Rand. Geraden: die beste Regel der Hälften für jedes Bier.",
+        "end": "Genau nach der Uhr geht es nicht. Beim Budvar fiel der Schaum in zwei Minuten von 14 auf 7 cm und in den nächsten zwei auf 3.5. Zwei Minuten später hätten es 1.75 cm sein sollen, gemessen waren 0.9, mit einem Fehler von 0.4. Der letzte Rest ging also eher schneller.",
+        "dice": "Dieselbe Regel gilt für Atomkerne und für Würfel, von denen man nach jedem Wurf die Sechsen wegnimmt. Dort folgt sie daraus, dass kein Kern und kein Würfel altert. Schaumblasen altern, ihre Wände werden dünner. Dass die Regel beim Bier so gut passt, ist gemessen, nicht hergeleitet:"
+      },
+      "model": {
+        "measured": "Leike füllte ein gerades Glas von 7.2 cm Durchmesser aus einer frisch geöffneten Flasche und las die Schaumhöhe in sechs Minuten 15-mal ab. Beim Erdinger sind die Werte Mittel aus sieben Versuchen, bei den anderen aus je vier. Gezählt wird ab dem Moment, in dem der Schaum schon sinkt.",
+        "share_reads": "Je höher der Schaum, desto schneller sinkt er: Pro Sekunde geht immer derselbe Anteil verloren.",
+        "halves_reads": "Daraus folgt die Regel der Hälften: Nach jeder Halbwertszeit ist die Hälfte vom Rest weg. Nach der Lebensdauer τ sind noch 37 % da.",
+        "line": "Zum Vergleich die einfachere Vermutung, dass jede Sekunde gleich viel Schaum verschwindet:",
+        "line_reads": "Die Höhe fällt auf einer Geraden. Nach der doppelten Halbwertszeit ist nichts mehr da, und dabei bleibt es.",
+        "causes": "Warum Schaum vergeht, sagt keine der beiden Regeln. Zwischen den Blasen läuft Flüssigkeit nach unten ab, die Wände werden dünn, und Blasen verschmelzen. Dazu wandert Gas aus kleinen Blasen in grosse, weil der Druck in kleinen höher ist. Beides lässt sich bremsen, aber nicht aufhalten.",
+        "soda": "Bierschaum hält Minuten, weil Eiweisse aus dem Malz die Wände der Blasen stützen: Wird eine Wand dünn, fliesst dort Flüssigkeit nach. In Limonade oder Champagner perlt es ebenso, der Schaum verschwindet aber rasch. Für sie gibt es hier keine Messung."
+      },
+      "computed": {
+        "search": "Ob eine Kurve passt, sagt die Abweichung χ². Diese Seite rechnet sie aus und sucht durch Halbieren die Zeit, bei der sie am kleinsten ist.",
+        "misfit_reads": "Der Abstand jedes Punkts von der Kurve, gemessen an seinem eigenen Fehler, quadriert und über die 14 Punkte nach dem Anfang addiert. Ein Abstand so gross wie der Fehler zählt 1. Mit einer angepassten Zahl ist rund 13 zu erwarten, 8 bis 18 ist gut.",
+        "results": "Mit der Regel der Hälften findet die Seite für Erdinger, Augustiner und Budvar χ² = 11.1, 12.5 und 24.4, mit der Geraden 129, 86 und 161. Das sind Leikes eigene Werte. Die Gerade scheidet aus. Beim Budvar ist auch die Regel der Hälften knapp: So viel oder mehr Abweichung käme durch Zufall nur in rund 3 % der Fälle vor. Bei drei Bieren trifft es allerdings eher einmal eines, darum hielt Leike die Regel für verträglich mit allen drei.",
+        "pattern": "Die Abweichungen sind auch nicht bunt gemischt. Beim Erdinger liegen die ersten neun Punkte nach dem Anfang unter der besten Kurve und die letzten fünf darüber. Ein Teil davon kommt daher, dass alle Punkte aus denselben Versuchen stammen und gemeinsam zu hoch oder zu tief liegen können.",
+        "other": "Eine Bremer Gruppe, Sauerbrei, Hass und Plath, mass 2006 ebenfalls Bierschaum und widersprach: Er folge keiner einfachen Exponentialfunktion. Sie deutet den Zerfall als zwei Vorgänge: Flüssigkeit läuft ab, und die Blasen ordnen sich neu. Wir konnten nur die Zusammenfassung ihrer Arbeit lesen, darum zeichnet die Seite ihre Kurve nicht.",
+        "left_out": "Es fehlen: die ersten Sekunden, in denen der Schaum noch steigt, die Form und Sauberkeit des Glases, das Einschenken und das Alter des Biers. Eine einzelne Messung bei 11 °C gab beim Erdinger 255 statt 276 s Lebensdauer, bei einem Fehler von 14 s. Über die Güte eines Biers sagt die Halbwertszeit nichts."
+      },
+      "symbols": {
+        "h": "Höhe des Schaums",
+        "t": "Zeit seit dem Anfang",
+        "h0": "Höhe am Anfang, gemessen",
+        "half": "Halbwertszeit: Danach ist die Hälfte weg",
+        "tau": "Lebensdauer: Danach sind noch 37 % da",
+        "chi": "Abweichung der Kurve von den Punkten",
+        "mi": "gemessene Höhe des Punkts i",
+        "hi": "Höhe der Kurve zur Zeit dieses Punkts",
+        "sigma": "Fehler dieser Messung"
+      }
+    },
+    "checks": {
+      "cases": {
+        "beerfoam": {
+          "erdinger": {
+            "title": "Erdinger: Lebensdauer 276 s",
+            "setting": "Erdinger, immer die Hälfte, Hälfte weg nach 191 s.",
+            "reads": "Die beste Kurve hat dieselbe Lebensdauer wie bei Leike. Die Hälfte ist also nach rund 191 s weg.",
+            "why": "Prüft die abgeschriebenen Messwerte, die Regel und die Suche nach der besten Kurve zusammen."
+          },
+          "budvar": {
+            "title": "Budvar: Lebensdauer 168 s",
+            "setting": "Budvar, immer die Hälfte, Hälfte weg nach 116 s.",
+            "reads": "Die Seite findet 167.6 s, Leike gibt ganze Sekunden an.",
+            "why": "Prüft dasselbe an einem Bier, dessen Punkte schlechter zur Regel passen."
+          },
+          "misfit": {
+            "title": "Budvar: Abweichung 24.4",
+            "setting": "Budvar, immer die Hälfte, Hälfte weg nach 116 s.",
+            "reads": "So klein wird die Abweichung im besten Fall. Zu erwarten wären rund 13.",
+            "why": "Prüft die Summe über alle 14 Punkte mit ihren Fehlern."
+          },
+          "straight": {
+            "title": "Erdinger: Die Gerade verfehlt die Punkte",
+            "setting": "Erdinger, immer gleich viel, Hälfte weg nach 207 s.",
+            "reads": "Selbst die beste Gerade hat eine Abweichung von 129, rund zehnmal so viel wie zu erwarten.",
+            "why": "Prüft die zweite Regel samt der Stelle, an der kein Schaum mehr da ist."
+          },
+          "six_minutes": {
+            "title": "Erdinger nach sechs Minuten: 4.6 cm",
+            "setting": "Erdinger, immer die Hälfte, Hälfte weg nach 191 s, Zeit 360 s.",
+            "reads": "Nach der Regel stehen noch 4.60 cm. Gemessen waren 5.2 cm mit einem Fehler von 0.5.",
+            "why": "Prüft, dass die Regel der Hälften dieselbe ist wie Leikes Formel mit der e-Funktion.",
+            "step": "In Leikes Formel wird τ = 191 s / ln 2 = 275.6 s eingesetzt: 17 cm · e hoch −(360 / 275.6) = 4.60 cm."
+          },
+          "line_height": {
+            "title": "Budvar auf der Geraden: 3.5 cm nach 200 s",
+            "setting": "Budvar, immer gleich viel, Hälfte weg nach 133 s, Zeit 200 s.",
+            "reads": "Nach der Geraden stehen noch 3.47 cm.",
+            "why": "Prüft die Gerade an einem Punkt, der nicht die Hälfte ist.",
+            "step": "Nach 2 · 133 = 266 s ist alles weg, also gehen jede Sekunde 14 / 266 = 0.0526 cm. In 200 s sind das 10.53 cm, es bleiben 3.47 cm."
+          }
+        }
+      },
+      "symbols": {
+        "beerfoam_h": "Höhe des Schaums",
+        "beerfoam_t": "Zeit seit dem Anfang",
+        "beerfoam_h0": "Höhe am Anfang, gemessen",
+        "beerfoam_half": "Halbwertszeit: Danach ist die Hälfte weg",
+        "beerfoam_tau": "Lebensdauer: Danach sind noch 37 % da",
+        "beerfoam_chi": "Abweichung der Kurve von den Punkten",
+        "beerfoam_mi": "gemessene Höhe des Punkts i",
+        "beerfoam_hi": "Höhe der Kurve zur Zeit dieses Punkts",
+        "beerfoam_sigma": "Fehler dieser Messung"
+      }
+    }
+  }
+}

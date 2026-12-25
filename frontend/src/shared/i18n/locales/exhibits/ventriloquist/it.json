@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "ventriloquist": {
+      "at": {
+        "stage": "Una persona siede sul palco con un pupazzo accanto. Il pupazzo apre e chiude la bocca, e lo si sente parlare. Eppure ogni parola esce dalla bocca vicina, che si muove appena.",
+        "you": "Qui Lei siede in sala. Ogni parola riceve tre punti: dove la mette il solo orecchio, dove l’occhio vede la bocca e dove la si sente. Poi Lei sfoca l’immagine. I punti vengono da un modello, non dalle Sue orecchie."
+      },
+      "view_stage": "Un ventriloquo e il suo pupazzo, sotto tre curve a campana: dove l’orecchio, l’occhio e i due insieme mettono la voce",
+      "view_trick": "Quanto conta l’occhio secondo la sfocatura dell’immagine: una curva che scende da quasi cento per cento verso zero",
+      "scene": {
+        "performer": "ventriloquo",
+        "puppet": "pupazzo",
+        "heard": "la si sente qui",
+        "ear": "orecchio",
+        "eye": "occhio",
+        "both": "insieme",
+        "axis": "a lato della bocca del ventriloquo, °"
+      },
+      "chart": {
+        "share": "quanto conta l’occhio",
+        "blur": "dispersione dell’occhio, °"
+      },
+      "play": {
+        "title": "Faccia parlare il pupazzo",
+        "hint": "Che cosa ne pensa: da dove viene la voce quando l’immagine si sfoca?",
+        "caption": "Ogni campana mostra quanto spesso un’indicazione cade in ogni punto; più è stretta, più è precisa. Ogni parola mette un punto in ogni riga, l’ultima uno grande. I punti fuori scala mancano. La sfocatura del palco accenna soltanto alla dispersione dell’occhio.",
+        "clear": "Nitido",
+        "equal": "Come l’orecchio",
+        "fog": "Nebbia fitta",
+        "eye": "Dispersione dell’occhio",
+        "eye_hint": "Di tanto sbaglia di solito l’occhio nel dire dove si muove la bocca. Più l’immagine è sfocata, più sbaglia.",
+        "ear": "Dispersione dell’orecchio",
+        "ear_hint": "Di tanto sbaglia di solito il solo orecchio nel dire da dove viene la voce.",
+        "apart": "Distanza tra le due bocche",
+        "apart_hint": "Vista dal Suo posto, di lato. Da 3 m di distanza, 8° sono 42 cm.",
+        "heard_tile": "La si sente a",
+        "heard_note": "in media, dalla bocca del ventriloquo",
+        "share_tile": "Quanto conta l’occhio",
+        "share_note": "il resto spetta all’orecchio",
+        "spread_tile": "Dispersione dei due insieme",
+        "spread_note": "minore che per ciascun senso da solo",
+        "status": {
+          "eye": "L’occhio è più preciso dell’orecchio. In questo modello la voce si sente in media a {{heard}}° dal ventriloquo; la bocca del pupazzo è a {{apart}}°.",
+          "ear": "Ora l’orecchio è più preciso dell’occhio. In questo modello la voce si sente in media a soli {{heard}}° dal ventriloquo; la bocca del pupazzo è a {{apart}}°.",
+          "middle": "Occhio e orecchio sono ugualmente precisi. In questo modello la voce si sente in media a {{heard}}°, a metà strada tra il ventriloquo e la bocca del pupazzo a {{apart}}°."
+        },
+        "silent": "Il pupazzo non ha ancora detto nulla.",
+        "counted": "Parole dette: {{said}}. Sentite più vicino al pupazzo che al ventriloquo: {{heard}}. Con il solo orecchio sarebbero {{ear}}."
+      },
+      "sweet": {
+        "trick": "Nessuno lancia la propria voce. Il cervello ha due indicazioni su da dove viene e ne fa la media, e la più precisa conta di più. Quando si vede bene è quasi sempre l’occhio: in questo modello conta per il 95 %, e la voce si sposta di 7,6 degli 8° verso il pupazzo.",
+        "blur": "Ma l’occhio non vince perché è l’occhio. Se l’immagine è così sfocata che entrambi si disperdono allo stesso modo, la voce si sente a metà. Con una dispersione di 30° l’occhio conta solo per il 9 %, e la voce resta quasi dal ventriloquo.",
+        "caption": "Quanto conta l’occhio in questo modello quando l’orecchio si disperde di 9,2°. I tre punti sono le tre immagini di sopra: nitida, come l’orecchio e nebbia fitta.",
+        "gain": "L’errore è il prezzo di qualcosa di utile. Quando immagine e suono vanno davvero insieme, la media è più precisa di ciascun senso da solo. Qui, quando si vede bene, nel modello 96 parole su 100 cadono più vicino al pupazzo; con il solo orecchio sarebbero 33. Anche la televisione ne approfitta: le voci sembrano venire dalle labbra, non dall’altoparlante."
+      },
+      "model": {
+        "intro": "Se si chiede più volte a qualcuno da dove viene un suono, le risposte non cadono tutte sullo stesso punto. Si disperdono attorno a esso come una curva a campana. Con l’occhio è lo stesso, solo di solito più stretto. La larghezza della campana è data dalla dispersione σ: circa due terzi delle risposte sbagliano al massimo di tanto. All’inizio qui l’occhio si disperde di 2,14° e l’orecchio di 9,2°, 4,3 volte tanto.",
+        "weight": "Quanto conta l’occhio. Ogni senso conta uno diviso il quadrato della sua dispersione. Quando si vede bene, l’occhio conta quindi circa 18 volte più dell’orecchio, 95 % contro 5 %.",
+        "place": "Qui si sente in media la voce, misurando dalla bocca del ventriloquo: spostata verso il pupazzo della quota dell’occhio.",
+        "spread": "Quanto si disperde la media. È sempre meno che per ciascun senso da solo. Quando si vede bene l’orecchio aggiunge poco: 2,08° invece di 2,14°. Se entrambi si disperdono di 9,2°, restano 6,5°.",
+        "measured": "David Alais e David Burr (2004) lo hanno misurato con macchie di luce e clic. Le macchie ben visibili attiravano il suono. Con quelle molto sfocate era il contrario, il suono attirava l’immagine. In mezzo, la risposta stava a metà. Le dispersioni iniziali, 2,14° e 9,2°, vengono da un altro lavoro, di Konrad Körding e altri (2007), con brevi immagini e rumori in laboratorio, non su un palco.",
+        "untrained": "Le persone non calcolano sempre in modo così pulito. David Meijer e altri hanno ripetuto l’esperimento nel 2019 con 36 persone non allenate. In media la dispersione è calata come dice il modello. L’occhio però ha contato più di quanto il modello gli conceda.",
+        "one_source": "Inoltre il modello dà per scontato che bocca e voce vadano insieme. In realtà il cervello deve prima decidere anche questo. Nell’esperimento di Körding e altri l’immagine ha spostato il suono meno che se le persone ne fossero state certe. Per questo sul palco il ventriloquo muove la bocca del pupazzo a tempo con le parole e la propria appena.",
+        "to_locate": "Da che cosa l’orecchio capisce da dove viene un suono:",
+        "to_soundflash": "Anche l’orecchio può ingannare l’occhio, e lì il cervello decide se le due cose vanno insieme:"
+      },
+      "computed": {
+        "closed": "Qui non c’è alcuna equazione differenziale. Luogo e dispersione seguono dalle tre formule dello sfondo. Solo le singole parole sono estratte a sorte.",
+        "word": "Una parola: l’orecchio legge un luogo che si disperde attorno al ventriloquo, l’occhio uno attorno al pupazzo. La parola si sente nella media ponderata dei due.",
+        "draws": "I due numeri casuali di una parola vengono da un generatore e seguono la curva a campana. Restano gli stessi quando Lei muove un cursore: i punti si spostano, la fortuna non cambia. Un riavvio ne estrae di nuovi.",
+        "left_out": "Non è nel modello: se il cervello associ davvero bocca e voce, che chi non è allenato si fida di più dell’occhio, l’altezza e la distanza, e l’arte di parlare quasi senza labbra. Per questo qui l’attrazione verso il pupazzo non cala nemmeno a grande distanza."
+      },
+      "symbols": {
+        "wV": "peso dell’occhio, tra 0 e 1",
+        "sV": "dispersione dell’occhio",
+        "sA": "dispersione dell’orecchio",
+        "sAV": "dispersione dei due insieme",
+        "d": "distanza dalla bocca del ventriloquo a quella del pupazzo",
+        "heard": "dove si sente in media la voce",
+        "both_spreads": "dispersione dell’orecchio e dell’occhio",
+        "xA": "dove l’orecchio mette questa parola",
+        "xV": "dove la vede l’occhio",
+        "s": "dove la si sente",
+        "z": "due numeri casuali dalla curva a campana attorno a zero con dispersione 1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ventriloquist_wV": "peso dell’occhio, tra 0 e 1",
+        "ventriloquist_sV": "dispersione dell’occhio",
+        "ventriloquist_sA": "dispersione dell’orecchio",
+        "ventriloquist_sAV": "dispersione dei due insieme",
+        "ventriloquist_d": "distanza dalla bocca del ventriloquo a quella del pupazzo",
+        "ventriloquist_heard": "dove si sente in media la voce",
+        "ventriloquist_x": "un luogo, dalla bocca del ventriloquo",
+        "ventriloquist_p": "le due curve a campana moltiplicate tra loro",
+        "ventriloquist_w": "un peso qualsiasi dell’occhio, tra 0 e 1"
+      },
+      "cases": {
+        "ventriloquist": {
+          "weight": {
+            "title": "Quando si vede bene l’occhio conta per il 95 %",
+            "setting": "Occhio 2,14°, orecchio 9,2°, distanza 8°.",
+            "reads": "Il peso dell’occhio: il quadrato della dispersione dell’orecchio diviso per la somma dei due quadrati.",
+            "why": "Verifica che conti di più il senso più preciso e non quello meno preciso. Scambiando i due quadrati verrebbe il 5 %."
+          },
+          "spread": {
+            "title": "Insieme i due si disperdono di 2,08°",
+            "setting": "Occhio 2,14°, orecchio 9,2°, distanza 8°.",
+            "reads": "Il prodotto delle due dispersioni diviso per la radice della somma dei loro quadrati.",
+            "why": "Verifica che due sensi insieme siano più precisi del migliore da solo. Una media semplice che li contasse allo stesso modo si disperderebbe qui di 4,7°, più dell’occhio da solo."
+          },
+          "middle": {
+            "title": "Se entrambi si disperdono allo stesso modo, la voce viene dal centro",
+            "setting": "Occhio 9,2°, orecchio 9,2°, distanza 8°.",
+            "reads": "Metà della distanza tra le due bocche.",
+            "why": "Verifica il caso che Alais e Burr hanno trovato in mezzo: nessun senso prevale e la risposta segue la posizione media. Se l’occhio avesse la precedenza di per sé, starebbe dal pupazzo."
+          },
+          "product": {
+            "title": "Due campane moltiplicate danno 7,59°",
+            "setting": "Occhio 2,14°, orecchio 9,2°, distanza 8°.",
+            "reads": "Il centro della curva che si ottiene moltiplicando le due campane punto per punto.",
+            "why": "Verifica la media ponderata per un’altra via: un luogo è probabile se va bene per entrambe le indicazioni.",
+            "step": "Che il prodotto di due curve a campana sia ancora una campana sta nel lavoro di Körding e altri. Qui lo si somma punto per punto, a passi di un centesimo di grado da −80° a 80°, senza la formula del peso."
+          },
+          "least": {
+            "title": "Nessun altro peso disperde meno",
+            "setting": "Occhio 2,14°, orecchio 9,2°, distanza 8°.",
+            "reads": "La più piccola dispersione raggiungibile con un qualche peso dell’occhio.",
+            "why": "Verifica che il modello prenda davvero la media migliore possibile, non soltanto una ragionevole.",
+            "step": "Che questa media si disperda meno di tutte lo dice il lavoro di Meijer e altri. Qui il peso si cerca invece di calcolarlo: l’intervallo da 0 a 1 viene accorciato di un terzo 80 volte, sempre dal lato peggiore."
+          },
+          "swapped": {
+            "title": "Occhio e orecchio scambiati: la voce resta a 0,41°",
+            "setting": "Occhio 9,2°, orecchio 2,14°, distanza 8°.",
+            "reads": "La distanza per il peso che, quando si vedeva bene, restava all’orecchio.",
+            "why": "Verifica che il modello non favorisca alcun senso. Gli stessi numeri, scambiati, devono dare l’immagine speculare, come Alais e Burr hanno trovato con immagini molto sfocate: il suono attira l’immagine.",
+            "step": "La formula dei pesi sta nel lavoro di Meijer e altri. Se occhio e orecchio si scambiano le dispersioni, si scambiano anche i pesi: il 5,1 % di 8°."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "coastline": {
+      "view_walk": "A la izquierda, la costa y los pasos del compás a su alrededor; a la derecha, la longitud medida con cada paso, ambos ejes logarítmicos",
+      "view_trick": "Un lado del copo tres veces, medido con un paso, con 4 y con 16 pasos",
+      "scene": {
+        "length": "Longitud medida en km",
+        "stride": "Paso en km"
+      },
+      "trick": {
+        "sum": "{{n}} × {{km}} = {{total}} km",
+        "caption": "Tres veces el mismo lado. Cada paso mide un tercio del de su izquierda, pero hacen falta cuatro veces más."
+      },
+      "at": {
+        "map": "Un mapa de Gran Bretaña y un compás de dos puntas. Se fija una abertura, se coloca sobre la costa y se le hace dar la vuelta punta tras punta. Se cuentan los pasos, por la abertura: eso mide la costa.",
+        "try": "Luego se cierra un poco el compás y se repite la vuelta. ¿Sale lo mismo?"
+      },
+      "play": {
+        "title": "Con el compás alrededor de la isla",
+        "hint": "Cierre el compás cada vez más y observe la longitud. Después haga lo mismo con el círculo.",
+        "caption": "En color, los pasos del compás. A la derecha, cada punto representa una vuelta entera; el anillo, la suya. La línea discontinua es la recta que mejor pasa por todos los puntos.",
+        "walk": "Iniciar la vuelta",
+        "halve": "Medio paso",
+        "shape": "Qué se mide",
+        "shapes": {
+          "britain": "Gran Bretaña",
+          "west": "Solo la costa oeste",
+          "snowflake": "Copo de nieve",
+          "circle": "Círculo"
+        },
+        "ruler": "Paso del compás",
+        "ruler_hint": "La distancia entre las dos puntas del compás.",
+        "start": "Punto de partida",
+        "start_hint": "Dónde empieza la vuelta, en tanto por ciento de los puntos de la costa. Con 0 % es Land’s End, en el extremo suroeste. La costa oeste empieza siempre allí.",
+        "length_tile": "Longitud medida",
+        "steps_tile": "Pasos enteros",
+        "rest_tile": "Resto al final",
+        "dimension_tile": "Dimensión D",
+        "halving_tile": "Más longitud con medio paso",
+        "status": {
+          "coasts": {
+            "britain": "Gran Bretaña",
+            "west": "Costa oeste",
+            "snowflake": "Copo de nieve",
+            "circle": "Círculo"
+          },
+          "walking": "{{coast}}: el compás está en camino.",
+          "done": "{{coast}}: {{steps}} pasos de {{ruler}} km y un resto de {{rest}} km suman {{length}} km.",
+          "whole": "{{coast}}: {{steps}} pasos de {{ruler}} km suman {{length}} km."
+        }
+      },
+      "model": {
+        "walk": "Una punta del compás está sobre la costa. La otra baja en el primer lugar más adelante que queda exactamente a un paso. Lo que hay en medio, cada bahía y cada cabo, se lo salta.",
+        "sum": "El número de pasos por el paso, más el resto, que al final no llega a un paso entero.",
+        "numbers": "Desde Land’s End, con 100 km hacen falta 30 pasos y sobran 95 km, en total 3095 km. Con 50 km son 3459 km y con 10 km ya son 5310 km.",
+        "richardson": "Lewis Fry Richardson midió así distintas costas y fronteras y encontró siempre la misma fórmula sencilla. No se publicó hasta 1961, ocho años después de su muerte.",
+        "law": "La longitud depende del paso. Cuanto mayor es D, más crece al acortar el paso. Con D = 1 no cambia.",
+        "meaning": "Para nuestro mapa D = 1,26: cada vez que el paso se reduce a la mitad, la costa gana alrededor de un 20 %. En 1967, Benoît Mandelbrot interpretó D como una dimensión. Una línea lisa tiene 1, una superficie 2, y una costa recortada queda en medio.",
+        "snowflake": "En el copo de Helge von Koch, D se puede calcular. Se parte de un triángulo y se pone un pico nuevo en el tercio central de cada lado, una y otra vez.",
+        "koch": "Si la vuelta empieza en una punta del triángulo (punto de partida 0 %), la longitud crece un tercio cada vez que el paso se reduce a un tercio. Con el triángulo de 540 km son 2160, 2880 y 3840 km para 180, 60 y 20 km.",
+        "dimension": "Pasos tres veces más cortos, cuatro veces más pasos: de ahí sale D, sea cual sea el tamaño del copo.",
+        "circle": "En el círculo de 500 km de diámetro el crecimiento se detiene: 1500 km con un paso de 250 km, 1571 km con 10 km, y esa es también su circunferencia verdadera."
+      },
+      "computed": {
+        "solved": "El mapa procede de Natural Earth y consta de 1076 puntos unidos por tramos rectos. Para cada paso, la página busca el primer lugar donde un círculo alrededor de la punta apoyada corta la costa. Lo hace con once pasos de 10 a 320 km y traza una recta por los logaritmos.",
+        "fit": "La pendiente de la recta de mínimos cuadrados es 1 − D.",
+        "scatter": "Una sola vuelta varía. Según el punto de partida, el compás encuentra entre 2746 y 3095 km con 100 km, pero solo entre 5298 y 5337 con 10 km. D queda entre 1,26 y 1,33. A veces, un paso más corto da incluso menos: en el copo, 2415 km con un paso de 40 km y 2880 con 60. Depende de dónde caigan las puntas.",
+        "left_out": "El mapa tiene una precisión de alrededor de 1 km. Por eso la página no mide con menos de 10 km. Solo cuenta la isla principal, sin las muchas islas pequeñas. El copo de la página solo tiene cinco rondas de picos. Tampoco se tienen en cuenta las mareas, que desplazan la costa sin cesar."
+      },
+      "sweet": {
+        "answer": "No existe una única longitud correcta. Siempre hay que decir con qué finura se ha medido. Con un paso de 100 km, nuestro compás encuentra 3095 km; con 10 km, 5310 km. El instituto cartográfico británico, Ordnance Survey, da 17 819 km para la isla principal. Si nuestra recta siguiera así, eso correspondería a pasos de 100 a 350 metros.",
+        "why": "Un paso más corto sigue bahías que el largo se había saltado. En cada bahía hay bahías más pequeñas. Con el círculo es distinto: visto de cerca es casi recto, y ya no queda nada por encontrar.",
+        "real": "No es solo teoría. Para la frontera entre España y Portugal, Richardson encontró en distintas publicaciones unas veces 987 y otras 1214 km. Pero solo el copo imaginario crece sin fin. En una costa real llega un momento en que ya no está claro qué es costa: ¿la roca, el guijarro, la ola?",
+        "map_link": "El propio mapa también deforma lo que se mide en él:",
+        "ink_link": "Otra forma con una dimensión entre línea y superficie:"
+      },
+      "symbols": {
+        "L": "longitud medida",
+        "G": "paso del compás",
+        "n": "número de pasos enteros",
+        "r": "resto al final, más corto que un paso",
+        "F": "valor fijo para cada costa: la longitud que da la fórmula con un paso de 1 km",
+        "D": "dimensión de la costa",
+        "s": "lado del triángulo con el que empieza el copo, aquí 540 km",
+        "k": "cuántas veces se ha reducido el paso a un tercio",
+        "Lk": "longitud con ese paso",
+        "Gk": "paso, reducido k veces a un tercio",
+        "x": "logaritmo del paso número i",
+        "y": "logaritmo de la longitud hallada con él",
+        "mean": "sus medias"
+      }
+    },
+    "checks": {
+      "cases": {
+        "coastline": {
+          "hexagon": {
+            "title": "Seis pasos alrededor del círculo",
+            "setting": "El círculo de 500 km de diámetro, paso de 250 km.",
+            "reads": "Si el paso mide lo mismo que el radio, da la vuelta en seis pasos exactos.",
+            "why": "Comprueba la marcha del compás en una línea lisa: un hexágono regular, 1500 km."
+          },
+          "koch": {
+            "title": "El copo con 60 km",
+            "setting": "El copo sobre un triángulo de 540 km, paso de 60 km.",
+            "reads": "Cada vez que el paso se reduce a un tercio, la longitud pasa a cuatro tercios, aquí dos veces.",
+            "why": "Comprueba la marcha en una línea recortada cuya longitud se conoce: 48 pasos, 2880 km."
+          },
+          "dimension": {
+            "title": "La dimensión del copo",
+            "setting": "El copo, los once pasos.",
+            "reads": "Pasos tres veces más cortos, cuatro veces más pasos: eso da la dimensión.",
+            "why": "Comprueba la recta por once mediciones: da 1,265, el valor exacto es 1,262."
+          },
+          "fifty": {
+            "title": "Gran Bretaña con 50 km",
+            "setting": "Gran Bretaña desde Land’s End, paso de 50 km.",
+            "reads": "El número de pasos por el paso.",
+            "why": "Compara con una medición publicada sobre otro mapa: allí 70 pasos, 3500 km; aquí 69 pasos y un resto, 3459 km."
+          },
+          "hundred": {
+            "title": "Gran Bretaña con 100 km",
+            "setting": "Gran Bretaña desde Land’s End, paso de 100 km.",
+            "reads": "El número de pasos por el paso.",
+            "why": "Compara con la misma fuente: allí 2800 km, aquí 3095. Tanto influye el punto de partida cuando los pasos son largos. Desde la mayoría de los demás lugares, también nuestro compás encuentra de 2750 a 2870 km."
+          },
+          "west": {
+            "title": "La dimensión de la costa oeste",
+            "setting": "La costa oeste, de Land’s End a la punta nordeste, los once pasos.",
+            "reads": "Cuánto crece la longitud al acortar el paso da la dimensión.",
+            "why": "Compara con la medición de Richardson: él halló 1,25, nuestro mapa da 1,30. La fuente no dice qué mapa ni qué pasos usó."
+          }
+        }
+      },
+      "symbols": {
+        "coastline_L": "longitud de la costa",
+        "coastline_G": "paso del compás",
+        "coastline_n": "número de pasos",
+        "coastline_D": "dimensión de la costa",
+        "coastline_F": "valor fijo para cada costa",
+        "coastline_s": "lado del triángulo inicial, 540 km",
+        "coastline_k": "cuántas veces se ha reducido el paso a un tercio, aquí 2",
+        "coastline_R": "radio del círculo, 250 km"
+      }
+    }
+  }
+}

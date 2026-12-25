@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "beerfoam": {
+      "view_foam": "Un bicchiere di birra con la schiuma e, accanto, l’altezza misurata della schiuma per sei minuti e la curva della regola scelta",
+      "view_halves": "L’altezza della schiuma delle tre birre per sei minuti, su un asse in cui ogni dimezzamento è un passo uguale",
+      "at": {
+        "mug": "Birra appena versata in un bicchiere diritto, con 14–17 cm di schiuma. La schiuma cala e dopo un po’ metà è sparita.",
+        "guess": "Provi prima a indovinare: dopo altrettanto tempo è sparito tutto o solo metà del resto? I punti vengono da tre birre misurate dal fisico di Monaco Arnd Leike. Gli valsero il premio Ig Nobel per la fisica 2002."
+      },
+      "play": {
+        "title": "Faccia passare la curva per i punti",
+        "hint": "Scelga una birra e una regola e imposti quando metà della schiuma è sparita. I punti sono misurati, la curva è calcolata.",
+        "best": "Curva migliore",
+        "beer": "Birra",
+        "beer_erdinger": "Erdinger",
+        "beer_augustiner": "Augustiner",
+        "beer_budvar": "Budvar",
+        "law": "Nello stesso tempo se ne va",
+        "law_halves": "sempre metà",
+        "law_same": "sempre altrettanto",
+        "half": "Metà sparita dopo",
+        "half_hint": "In secondi (s). «Curva migliore» cerca il valore che più si avvicina ai punti misurati.",
+        "time": "Tempo dall’inizio",
+        "time_hint": "In secondi (s), fino a 360. Tanto è durata la misura.",
+        "caption": "Bicchiere e grafico hanno la stessa scala, solo la birra sotto la schiuma è accorciata. Punti piccoli: misurati, con la barra d’errore. Il punto grande mostra la schiuma nel bicchiere. 1/2, 1/4, 1/8: quanto resta secondo la regola. Le bolle sono solo disegnate. Sei minuti passano in dodici secondi.",
+        "height_tile": "Altezza della schiuma",
+        "left_tile": "Ancora lì",
+        "misfit_tile": "Scarto χ²",
+        "misfit_note": "da 8 a 18 andrebbe bene",
+        "tau_tile": "Vita media τ",
+        "gone_tile": "Tutto sparito dopo",
+        "status": {
+          "now": "Dopo {{time}} s la regola lascia {{height}} cm di schiuma; all’inizio erano {{start}} cm.",
+          "best": "Questa regola non può avvicinarsi di più ai punti, e concorda con la misura: χ² = {{misfit}}.",
+          "best_poor": "Questa regola non può avvicinarsi di più ai punti. Con χ² = {{misfit}} se ne scosta comunque più di quanto gli errori di misura lascino attendere.",
+          "good": "La curva concorda con la misura, ma potrebbe avvicinarsi ancora un po’: χ² = {{misfit}}.",
+          "poor": "La curva manca i punti: χ² = {{misfit}}. Un altro tempo va meglio."
+        }
+      },
+      "chart": {
+        "height": "Altezza della schiuma, cm",
+        "time": "Tempo, min"
+      },
+      "sweet": {
+        "answer": "Secondo la regola migliore non c’è una fine fissa, solo un tempo di dimezzamento. Nell’esperimento, a 19 °C, era di circa 191 secondi per la Erdinger Weissbier, 116 per la Budweiser Budvar e 85 per la Augustinerbräu. Dopo sei minuti restavano 5,2 dei 17 cm, e dei 14 cm delle altre due 0,9 e 0,7.",
+        "why": "Ciò che sparisce in un secondo non è una quantità fissa, ma una parte fissa di quel che resta: tanta schiuma perde tanto, poca perde poco. Se ne andasse sempre la stessa quantità, dopo il doppio del tempo sarebbe sparito tutto. Quella retta manca nettamente tutte e tre le birre.",
+        "caption": "Su questo asse ogni dimezzamento è un passo uguale, e la regola delle metà diventa una retta. Punti: misurati, con una barra d’errore che si ferma al bordo inferiore. Rette: la migliore regola delle metà per ogni birra.",
+        "end": "Non va proprio come un orologio. La schiuma della Budvar scese da 14 a 7 cm in due minuti e a 3,5 nei due successivi. Due minuti dopo sarebbero dovuti essere 1,75 cm; se ne misurarono 0,9, con un errore di 0,4. L’ultimo resto se ne andò dunque piuttosto più in fretta.",
+        "dice": "La stessa regola vale per i nuclei atomici, e per dei dadi da cui si tolgono i sei dopo ogni lancio. Lì deriva dal fatto che nessun nucleo e nessun dado invecchia. Le bolle della schiuma invecchiano, le loro pareti si assottigliano. Che la regola vada così bene per la birra è misurato, non dedotto:"
+      },
+      "model": {
+        "measured": "Leike riempì un bicchiere diritto di 7,2 cm di diametro da una bottiglia appena aperta e lesse l’altezza della schiuma 15 volte in sei minuti. I valori della Erdinger sono medie di sette prove, quelli delle altre di quattro ciascuna. Si conta dal momento in cui la schiuma sta già calando.",
+        "share_reads": "Più la schiuma è alta, più in fretta cala: ogni secondo se ne perde la stessa parte.",
+        "halves_reads": "Ne segue la regola delle metà: dopo ogni tempo di dimezzamento è sparita metà del resto. Dopo la vita media τ ne resta il 37 %.",
+        "line": "Per confronto, l’ipotesi più semplice che ogni secondo sparisca la stessa quantità di schiuma:",
+        "line_reads": "L’altezza cala lungo una retta. Dopo il doppio del tempo di dimezzamento non resta nulla, e così rimane.",
+        "causes": "Perché la schiuma svanisca non lo dice nessuna delle due regole. Tra le bolle il liquido scola verso il basso, le pareti si assottigliano e le bolle si fondono. Inoltre il gas passa dalle bolle piccole a quelle grandi, perché nelle piccole la pressione è più alta. Entrambe le cose si possono frenare, ma non fermare.",
+        "soda": "La schiuma della birra dura minuti perché proteine del malto sostengono le pareti delle bolle: dove una parete si assottiglia, torna ad affluire liquido. Anche le bibite gassate e lo champagne frizzano, ma la loro schiuma svanisce in fretta. Qui non ce n’è una misura."
+      },
+      "computed": {
+        "search": "Se una curva va bene lo dice lo scarto χ². Questa pagina lo calcola e cerca, dimezzando l’intervallo, il tempo per cui è più piccolo.",
+        "misfit_reads": "La distanza di ogni punto dalla curva, misurata sul suo proprio errore, elevata al quadrato e sommata sui 14 punti dopo l’inizio. Una distanza pari all’errore conta 1. Con un numero adattato ci si aspetta circa 13; da 8 a 18 va bene.",
+        "results": "Con la regola delle metà la pagina trova χ² = 11,1, 12,5 e 24,4 per Erdinger, Augustiner e Budvar, con la retta 129, 86 e 161. Sono i valori di Leike stesso. La retta è esclusa. Per la Budvar anche la regola delle metà è al limite: uno scarto così grande o più grande capiterebbe per caso solo in circa il 3 % dei casi. Con tre birre, però, è più facile che capiti a una; perciò Leike ritenne la regola compatibile con tutte e tre.",
+        "pattern": "Gli scarti non sono nemmeno ben mescolati. Per la Erdinger i primi nove punti dopo l’inizio stanno sotto la curva migliore e gli ultimi cinque sopra. In parte dipende dal fatto che tutti i punti vengono dalle stesse prove e possono essere insieme troppo alti o troppo bassi.",
+        "other": "Un gruppo di Brema, Sauerbrei, Hass e Plath, misurò anch’esso la schiuma di birra nel 2006 e dissentì: non segue una semplice funzione esponenziale. Nel calo legge due processi: il liquido scola e le bolle si ridispongono. Abbiamo potuto leggere solo il riassunto del lavoro, perciò la pagina non disegna la sua curva.",
+        "left_out": "Mancano: i primi secondi, in cui la schiuma sale ancora, la forma e la pulizia del bicchiere, il modo di versare e l’età della birra. Una sola misura a 11 °C diede per la Erdinger una vita media di 255 invece di 276 s, con un errore di 14 s. Il tempo di dimezzamento non dice nulla sulla bontà di una birra."
+      },
+      "symbols": {
+        "h": "altezza della schiuma",
+        "t": "tempo dall’inizio",
+        "h0": "altezza all’inizio, misurata",
+        "half": "tempo di dimezzamento: dopo di esso metà è sparita",
+        "tau": "vita media: dopo di essa resta il 37 %",
+        "chi": "scarto della curva dai punti",
+        "mi": "altezza misurata del punto i",
+        "hi": "altezza della curva al tempo di quel punto",
+        "sigma": "errore di quella misura"
+      }
+    },
+    "checks": {
+      "cases": {
+        "beerfoam": {
+          "erdinger": {
+            "title": "Erdinger: vita media 276 s",
+            "setting": "Erdinger, sempre metà, metà sparita dopo 191 s.",
+            "reads": "La curva migliore ha la stessa vita media di Leike. Metà è dunque sparita dopo circa 191 s.",
+            "why": "Verifica insieme le misure copiate, la regola e la ricerca della curva migliore."
+          },
+          "budvar": {
+            "title": "Budvar: vita media 168 s",
+            "setting": "Budvar, sempre metà, metà sparita dopo 116 s.",
+            "reads": "La pagina trova 167,6 s; Leike dà secondi interi.",
+            "why": "Verifica lo stesso su una birra i cui punti seguono meno bene la regola."
+          },
+          "misfit": {
+            "title": "Budvar: scarto 24,4",
+            "setting": "Budvar, sempre metà, metà sparita dopo 116 s.",
+            "reads": "Più piccolo di così lo scarto non diventa. Ci si aspetterebbe circa 13.",
+            "why": "Verifica la somma sui 14 punti con i loro errori."
+          },
+          "straight": {
+            "title": "Erdinger: la retta manca i punti",
+            "setting": "Erdinger, sempre altrettanto, metà sparita dopo 207 s.",
+            "reads": "Anche la retta migliore ha uno scarto di 129, circa dieci volte quello atteso.",
+            "why": "Verifica la seconda regola, compreso il punto in cui non c’è più schiuma."
+          },
+          "six_minutes": {
+            "title": "Erdinger dopo sei minuti: 4,6 cm",
+            "setting": "Erdinger, sempre metà, metà sparita dopo 191 s, tempo 360 s.",
+            "reads": "Secondo la regola restano 4,60 cm. Se ne misurarono 5,2 con un errore di 0,5.",
+            "why": "Verifica che la regola delle metà sia la stessa formula di Leike con la funzione esponenziale.",
+            "step": "Nella formula di Leike si mette τ = 191 s / ln 2 = 275,6 s: 17 cm · e elevato a −(360 / 275,6) = 4,60 cm."
+          },
+          "line_height": {
+            "title": "Budvar sulla retta: 3,5 cm dopo 200 s",
+            "setting": "Budvar, sempre altrettanto, metà sparita dopo 133 s, tempo 200 s.",
+            "reads": "Secondo la retta restano 3,47 cm.",
+            "why": "Verifica la retta in un punto che non è la metà.",
+            "step": "Dopo 2 · 133 = 266 s è sparito tutto, quindi ogni secondo se ne vanno 14 / 266 = 0,0526 cm. In 200 s sono 10,53 cm, ne restano 3,47."
+          }
+        }
+      },
+      "symbols": {
+        "beerfoam_h": "altezza della schiuma",
+        "beerfoam_t": "tempo dall’inizio",
+        "beerfoam_h0": "altezza all’inizio, misurata",
+        "beerfoam_half": "tempo di dimezzamento: dopo di esso metà è sparita",
+        "beerfoam_tau": "vita media: dopo di essa resta il 37 %",
+        "beerfoam_chi": "scarto della curva dai punti",
+        "beerfoam_mi": "altezza misurata del punto i",
+        "beerfoam_hi": "altezza della curva al tempo di quel punto",
+        "beerfoam_sigma": "errore di quella misura"
+      }
+    }
+  }
+}

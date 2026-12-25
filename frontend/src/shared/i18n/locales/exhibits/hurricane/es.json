@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "hurricane": {
+      "at": {
+        "ring": "Un anillo de aire está en reposo sobre el mar, a 500 km del centro de una baja profunda, 15° al norte del ecuador. En reposo quiere decir: gira junto con la Tierra.",
+        "pull": "Suéltelo. En el centro la presión es 60 hPa más baja que muy lejos, y eso atrae el anillo hacia dentro. Cuanto más se estrecha, más rápido gira, como una patinadora que recoge los brazos.",
+        "look": "Observe cuánto se acerca al centro. Pruebe después en el ecuador."
+      },
+      "view_scene": "El anillo de aire visto desde arriba en su camino hacia dentro, entero a la izquierda y el centro ampliado a la derecha.",
+      "view_chart": "A qué velocidad gira el anillo, según su distancia al centro.",
+      "view_trick": "Velocidad necesaria y velocidad posible, según la distancia al centro.",
+      "scene": {
+        "whole": "En un radio de {{km}} km",
+        "zoom": "Ampliado: radio de {{km}} km",
+        "distance": "a {{km}} km del centro",
+        "round": "gira a {{v}} m/s"
+      },
+      "chart": {
+        "ring": "el anillo",
+        "bare": "un anillo sin rozamiento",
+        "bound": "lo que el mar puede mantener",
+        "axis": "Distancia al centro (km)",
+        "caption": "A qué velocidad gira el anillo alrededor del centro, según su distancia. El punto es el anillo ahora. Punteado: el viento más fuerte que un mar así de cálido puede mantener a la larga, según Emanuel."
+      },
+      "trick": {
+        "demand": "lo que exige el momento angular",
+        "given": "lo máximo que da la presión",
+        "caption": "Sin rozamiento, para su tormenta: a trazos, la velocidad que exige el momento angular; en línea continua, la que puede dar la presión. Donde se cruzan, el anillo ya no avanza. En el ecuador el momento angular no exige nada y la línea a trazos queda en cero."
+      },
+      "play": {
+        "title": "Un anillo de aire",
+        "hint": "Ponga en marcha el anillo y mire cómo va hacia dentro. Con los controles se cambian el lugar, el mar y la baja.",
+        "equator": "En el ecuador",
+        "smooth": "Sin rozamiento",
+        "as_first": "Como al principio",
+        "caption": "Visto desde arriba: 14 trozos del anillo y sus caminos. A la izquierda todo, a la derecha el centro ampliado. El círculo claro del final es el centro que queda libre. El camino entero dura aquí 8 segundos, dure lo que dure en realidad.",
+        "latitude": "Latitud",
+        "latitude_hint": "Grados al norte del ecuador. En el ecuador (0°) el anillo en reposo no gira alrededor del centro.",
+        "drag": "Rozamiento con el mar",
+        "drag_hint": "El coeficiente de rozamiento en milésimas. Smith y Vogl toman 2,0 para vientos de más de 20 m/s; 0 es un mar sin rozamiento.",
+        "low": "Profundidad de la baja",
+        "low_hint": "Cuánto más baja es la presión en el centro que muy lejos. Aquí está dada y no cambia.",
+        "start": "Salida del anillo",
+        "start_hint": "A qué distancia del centro se suelta el anillo.",
+        "sea": "Temperatura del mar",
+        "sea_hint": "Solo cambia el límite punteado, no el camino del anillo: su baja está dada.",
+        "eye_tile": "Centro libre, anchura",
+        "bare_tile": "Sin rozamiento serían",
+        "round_tile": "Al final gira a",
+        "top_tile": "Viento máximo en el camino",
+        "kept_tile": "Momento angular restante",
+        "hours_tile": "Duración",
+        "bound_tile": "Límite del mar",
+        "none": "ninguno: hasta el centro",
+        "no_spin": "no traía ninguno",
+        "bound_note": "según Emanuel",
+        "status": {
+          "ready": "El anillo está en reposo a {{r}} km del centro. La Tierra lo lleva alrededor del centro a {{v}} m/s.",
+          "ready_equator": "El anillo está en reposo a {{r}} km del centro. En el ecuador la Tierra no lo lleva alrededor del centro.",
+          "coming": "Faltan {{r}} km hasta el centro. El anillo gira a {{v}} m/s.",
+          "turned": "Tras {{h}} horas el anillo ya no se acerca más: a {{r}} km del centro gira a {{v}} m/s. Queda libre un centro de {{eye}} km de anchura.",
+          "far": "Tras {{h}} horas el anillo ya no se acerca más, a {{r}} km del centro. La baja es demasiado débil para tanto giro.",
+          "middle": "Tras {{h}} horas el anillo está en el centro, a menos de 5 km. No queda ningún ojo libre."
+        }
+      },
+      "model": {
+        "intro": "El modelo sigue un solo anillo de aire, desde el reposo hasta donde ya no se acerca más. La presión de la baja está dada. Desciende hasta el mismo centro; no lleva ya un ojo escondido.",
+        "spin": "El momento angular M del anillo, por kilogramo de aire, se compone de su propio giro y del de la Tierra. Sin rozamiento se conserva. Si r disminuye, v tiene que aumentar.",
+        "spin_numbers": "A 15° la Tierra ya lleva el anillo en reposo alrededor del centro a 9,4 m/s. Sin rozamiento giraría a 45 m/s, es decir, 163 km/h, a 100 km del centro.",
+        "given": "El anillo solo se acelera porque la presión lo empuja hacia dentro. Cuánta velocidad da eso como máximo hasta la distancia r, sin rozamiento, se deduce de la energía (Bernoulli). La forma p(r) de la baja la ha elegido esta página, con a = 100 km.",
+        "given_numbers": "Hacia el centro, la velocidad que exige el momento angular crece sin límite. La posible no. Sin rozamiento ambas se encuentran a 70 km del centro, con 66 m/s. El anillo no se acerca más.",
+        "friction": "El mar frena el aire y quita momento angular al anillo: tanto más cuanto más rápido va y más agitado está el mar. El coeficiente C_D y el espesor δ de la capa frenada son de Smith y Vogl (2008).",
+        "friction_numbers": "Así, al final el anillo conserva solo el 30 % de su momento angular. Por eso se acerca más: hasta 27 km, a 53 m/s, que son 189 km/h. El rozamiento hace más pequeño el centro libre: 54 km de anchura en vez de 139. Los ojos típicos miden de 30 a 65 km. Lo bien que encaja depende también de la baja elegida.",
+        "sea_intro": "¿Qué mantiene tan profunda la baja? El mar cálido. Su agua se evapora, el vapor sube y cede su calor en las nubes. La tormenta puede describirse como una máquina térmica entre el mar cálido y el aire frío de las alturas. El cálculo del anillo no lo incluye.",
+        "bound": "Con cierto viento, el rozamiento gasta justo lo que la máquina entrega. Más no puede mantener el mar a la larga. Este límite es de Kerry Emanuel.",
+        "bound_numbers": "Sobre agua a 28 °C son aquí 88 m/s, sobre 20 °C 66 y sobre 32 °C 102 m/s. Para ello se toma C_k/C_D = 1 y un aire tan cálido como el mar y con un 75 % de humedad. Con los coeficientes de Smith y Vogl serían solo 66 m/s a 28 °C. Es un límite superior: la gran mayoría de los huracanes no lo alcanza, escribe Emanuel. Y el agua cálida por sí sola no hace una tormenta.",
+        "equator": "En el ecuador el anillo no trae momento angular, pues f es cero. Se precipita derecho al centro, a una velocidad de hasta 67 m/s. A 5° quedan libres en el modelo 16 km, a 10° 34 km, a 20° 75 km. En la realidad los ciclones tropicales rara vez se forman a menos de 5° del ecuador, porque allí falta el giro de la Tierra que los hace girar.",
+        "more": "Donde el huracán es más que el modelo: en un ojo real el aire desciende, y allí hace más calor y casi no llueve. Cómo surge un ojo en detalle no está aclarado; hay varias teorías. El anillo solo muestra por qué el aire de muy lejos no llega al centro. Al sur del ecuador una tormenta así gira al revés.",
+        "link_lows": "Por qué el viento gira alrededor de una baja lo muestra:",
+        "link_tornado": "Cómo el aire que entra hace girar una llama lo muestra:"
+      },
+      "computed": {
+        "system": "Cuatro magnitudes cambian con el tiempo: la distancia, el ángulo y las dos velocidades, hacia fuera y alrededor. Las ecuaciones son las de la capa de rozamiento de Smith y Vogl, aquí para un solo anillo.",
+        "equation": "El giro empuja el anillo hacia fuera (v²/r), la rotación de la Tierra lo desvía (f v y f u), la presión lo empuja hacia dentro. K frena ambas velocidades.",
+        "solved": "Se calcula con el método clásico de Runge-Kutta, 20 s por paso. Pasos diez veces más finos cambian el punto más cercano en menos de un metro. Se termina donde u se hace cero, o a 5 km del centro. Allí el aire tiene que escapar hacia arriba, y la página no sigue calculando.",
+        "left_out": "Se ha omitido: el aire que se suma desde arriba y trae nuevo momento angular; el ascenso en la pared del ojo; que el propio anillo cambia la presión; una tormenta que se desplaza. La capa frenada tiene en todas partes 550 m de espesor."
+      },
+      "sweet": {
+        "trick": "El aire trae consigo el giro de la Tierra y gira tanto más rápido cuanto más se acerca al centro. Llega un punto en que necesitaría para ello más velocidad de la que la presión puede darle. Allí ya no avanza y tiene que subir: ahí está la pared de nubes, y el centro queda libre. Hasta aquí llega la explicación del anillo; cómo surge el ojo en detalle aún no está aclarado.",
+        "numbers": "A 27 km del centro, un anillo que no hubiera perdido nada tendría que girar a 174 m/s. La presión puede darle hasta allí como máximo 80 m/s. Que el anillo del modelo llegue aun así tan lejos se lo debe al rozamiento, que le ha quitado el 70 % de su momento angular."
+      },
+      "symbols": {
+        "M": "momento angular por kilogramo de aire, incluido el de la Tierra",
+        "r": "distancia al centro",
+        "v": "velocidad alrededor del centro",
+        "f": "parámetro de Coriolis: con qué rapidez gira allí la Tierra alrededor de la vertical, por dos",
+        "R": "distancia a la que se suelta el anillo",
+        "Omega": "rotación de la Tierra, 7,292·10⁻⁵ rad/s",
+        "phi": "latitud geográfica",
+        "p": "presión del aire a la distancia entre paréntesis",
+        "rho": "densidad del aire, 1,15 kg/m³",
+        "p0": "presión del aire muy lejos",
+        "dp": "cuánto más baja es la presión en el centro",
+        "a": "anchura de la baja, 100 km",
+        "CD": "coeficiente de rozamiento del mar",
+        "delta": "espesor de la capa de aire frenada, 550 m",
+        "V": "velocidad total del anillo",
+        "t": "tiempo",
+        "vp": "viento más fuerte que el mar mantiene a la larga",
+        "Ck": "coeficiente del calor que pasa del mar al aire",
+        "Ts": "temperatura del mar",
+        "To": "temperatura del aire que sale en las alturas, 200 K",
+        "dk": "cuánto más calor (incluido el del vapor) tiene el aire saturado junto al agua que el aire de encima",
+        "u": "velocidad hacia fuera, negativa hacia dentro",
+        "theta": "ángulo que ha girado el anillo",
+        "K": "frenado por metro de camino"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hurricane": {
+          "spin": {
+            "title": "Sin rozamiento: el momento angular se conserva",
+            "setting": "15° de latitud, 60 hPa, salida a 500 km, sin rozamiento.",
+            "reads": "Emanuel (1991) escribe el momento angular M = rV + ½ f r². Smith y Vogl (2008): sin rozamiento los anillos de aire lo conservan y giran cada vez más rápido.",
+            "why": "Comprueba el giro al final del camino calculado: del momento angular de la salida resultan allí 66,4 m/s, y a esa velocidad va el anillo tras todos los pasos."
+          },
+          "nearest": {
+            "title": "Sin rozamiento: 69,66 km y no más cerca",
+            "setting": "15° de latitud, 60 hPa, salida a 500 km, sin rozamiento.",
+            "reads": "El momento angular según Emanuel; con él, la ecuación de Bernoulli: ½ v² + p/ρ se conserva.",
+            "why": "Comprueba el punto más cercano: calculado paso a paso, el anillo llega exactamente hasta donde lo permiten el momento angular y la energía.",
+            "step": "Ninguna fuente escribe el cálculo así. En el punto más cercano el anillo solo se mueve alrededor. Su velocidad tiene que ser a la vez la del momento angular y la de la presión. Por bisección se halla la distancia en que ambas son iguales: 69,66 km."
+          },
+          "friction": {
+            "title": "Con rozamiento: queda el 30,4 % del momento angular",
+            "setting": "La tormenta del principio, con un coeficiente de rozamiento de 2,0 milésimas.",
+            "reads": "Chen y Chavas (2022): en una capa frenada el momento angular disminuye como C_d |V| r V, dividido por el espesor. El coeficiente y el espesor, 550 m, están en Smith y Vogl.",
+            "why": "Comprueba lo que el rozamiento quita al anillo: queda el 30,4 % por ambos caminos. Se admite una milésima, pues el segundo camino es más basto.",
+            "step": "La fuente escribe el balance para una capa estacionaria. Para un anillo que se mueve con el aire se convierte en una pérdida en el tiempo. Aquí se calcula paso a paso el propio momento angular, cada 5 s con el método de Heun, en vez de deducirlo de la velocidad y el lugar."
+          },
+          "equator": {
+            "title": "En el ecuador: derecho al centro",
+            "setting": "0° de latitud, 60 hPa, salida a 500 km, sin rozamiento.",
+            "reads": "Wikipedia, ecuación de Bernoulli: v²/2 + gz + p/ρ se conserva.",
+            "why": "Comprueba solo la presión: a 5 km del centro es 47,1 hPa más baja que en la salida. Eso da 90,55 m/s, todos hacia dentro. Nada detiene el anillo."
+          },
+          "eye": {
+            "title": "El centro libre: 54 km",
+            "setting": "La tormenta del principio.",
+            "reads": "Wikipedia: el ojo de una tormenta mide típicamente de 30 a 65 km.",
+            "why": "Compara el centro libre con ojos reales: la página halla 54,0 km. Se admite todo el intervalo de la fuente, algo más de un tercio a cada lado de su centro. La forma de la baja la elige la página; que encaje no demuestra el modelo."
+          },
+          "bound": {
+            "title": "Lo que el mar mantiene: unos 80 m/s",
+            "setting": "Un mar a 26,85 °C, que son 300 K.",
+            "reads": "Wikipedia: son característicos 300 K para el mar, 200 K en las alturas, una razón de coeficientes de 1 y un límite de 80 m/s.",
+            "why": "Comprueba el límite de Emanuel: la página halla 84,8 m/s con aire al 75 % de humedad, una suposición propia. Se admite un 10 %."
+          }
+        }
+      },
+      "symbols": {
+        "hurricane_M": "momento angular por kilogramo de aire, incluido el de la Tierra",
+        "hurricane_r": "distancia al centro",
+        "hurricane_v": "velocidad alrededor del centro",
+        "hurricane_f": "parámetro de Coriolis: con qué rapidez gira allí la Tierra alrededor de la vertical, por dos",
+        "hurricane_R": "distancia a la que se suelta el anillo",
+        "hurricane_p": "presión del aire a la distancia entre paréntesis",
+        "hurricane_rho": "densidad del aire, 1,15 kg/m³",
+        "hurricane_CD": "coeficiente de rozamiento del mar",
+        "hurricane_delta": "espesor de la capa de aire frenada, 550 m",
+        "hurricane_V": "velocidad total del anillo",
+        "hurricane_t": "tiempo",
+        "hurricane_vp": "viento más fuerte que el mar mantiene a la larga",
+        "hurricane_Ck": "coeficiente del calor que pasa del mar al aire",
+        "hurricane_Ts": "temperatura del mar",
+        "hurricane_To": "temperatura del aire que sale en las alturas, 200 K",
+        "hurricane_dk": "cuánto más calor (incluido el del vapor) tiene el aire saturado junto al agua que el aire de encima",
+        "hurricane_D": "anchura del centro libre",
+        "hurricane_u": "velocidad hacia dentro, a 5 km del centro"
+      }
+    }
+  }
+}

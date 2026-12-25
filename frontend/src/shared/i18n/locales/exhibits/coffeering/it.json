@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "coffeering": {
+      "at": {
+        "stain": "Una goccia di caffè sul tavolo è marrone dappertutto. Una volta asciutta, lascia una macchia chiara con il bordo scuro. Mentre si asciugava, dunque, il caffè si è spostato verso l’esterno.",
+        "home": "Con l’acqua salata e con l’acquerello succede lo stesso. La gravità non c’entra: un gruppo di ricerca ha fatto asciugare gocce appese a testa in giù e ha ottenuto lo stesso bordo.",
+        "play": "Faccia asciugare la goccia e osservi i granelli. Quando ne arrivano di più al bordo? Poi ci metta sopra un coperchio con un foro."
+      },
+      "view_drop": "La goccia che si asciuga: in alto di lato, con frecce per il vapore e la corrente; in basso dall’alto, con i granelli di caffè",
+      "view_rim": "La parte del caffè al bordo mentre la goccia si asciuga, per tre modi di asciugarsi",
+      "view_balance": "Dal centro al bordo: quanto in fretta scende la superficie e quanta acqua evapora",
+      "scene": {
+        "side": "Di lato, altezze triplicate",
+        "above": "Dall’alto"
+      },
+      "rim": {
+        "done": "tempo di asciugatura passato",
+        "ring": "caffè al bordo",
+        "caption": "Il punto è la Sua goccia. All’aria aperta metà del caffè è al bordo dopo il 70 % del tempo; con acqua tutt’intorno più della metà arriva solo nell’ultimo decimo del tempo."
+      },
+      "balance": {
+        "middle": "centro",
+        "edge": "bordo",
+        "across": "dal centro al bordo",
+        "amount": "multiplo della media",
+        "sinks": "quanto scende la superficie",
+        "leaves": "quanta acqua evapora",
+        "caption": "All’aria aperta, nel modello. A sinistra della linea tratteggiata la superficie scende più in fretta di quanto lì evapori l’acqua: l’eccesso scorre verso l’esterno. A destra la discesa non basta. La curva dell’evaporazione è tagliata poco prima del bordo, dove sale senza limite."
+      },
+      "play": {
+        "title": "Una goccia si asciuga",
+        "hint": "Qui ogni goccia si asciuga in 14 secondi; quanto ci metterebbe davvero si legge tra i valori.",
+        "air": "Dove può andare il vapore",
+        "airs": {
+          "open": "Aria aperta",
+          "bath": "Acqua intorno",
+          "hole": "Coperchio forato"
+        },
+        "done": "Tempo di asciugatura passato",
+        "done_hint": "È anche la parte d’acqua sparita: nel modello ne evapora ogni minuto la stessa quantità.",
+        "radius_mm": "Raggio della goccia",
+        "radius_mm_hint": "Raggio doppio a pari angolo: quattro volte il tempo per asciugarsi.",
+        "angle_deg": "Angolo al bordo",
+        "angle_deg_hint": "Tra il tavolo e la superficie, all’inizio. Più è grande, più la goccia è alta.",
+        "humidity": "Umidità dell’aria",
+        "humidity_hint": "A 20 °C. In aria al 90 % ci vuole cinque volte il tempo che al 50 %. Nel modello questo non cambia nulla al bordo della macchia asciutta.",
+        "caption": "Frecce verso l’alto: quanta acqua evapora in quel punto. Frecce nella goccia: quanto in fretta l’acqua scorre verso l’esterno; non sono mai disegnate più lunghe di circa un quarto del raggio. La larghezza del bordo è disegnata, non calcolata.",
+        "status": {
+          "wet": "La goccia è ancora tutta bagnata, il caffè è ugualmente denso dappertutto.",
+          "moves": "Dopo {{time}} è sparito il {{gone}} % dell’acqua, e il {{ring}} % del caffè è già al bordo.",
+          "stays": "Dopo {{time}} è sparito il {{gone}} % dell’acqua. Il caffè resta dov’è: nel modello sotto questo coperchio non scorre nulla.",
+          "dry_rim": "Asciutta dopo {{time}}. Nel modello tutto il caffè è al bordo.",
+          "dry_even": "Asciutta dopo {{time}}. Una macchia senza bordo: il caffè è dove galleggiava all’inizio, più spesso al centro."
+        },
+        "ring_tile": "Caffè al bordo",
+        "dry_tile": "Tempo per asciugarsi",
+        "speed_tile": "Corrente presso il bordo",
+        "speed_note": "a 0,1 mm dal bordo",
+        "origin_tile": "Già al bordo",
+        "origin_note": "ciò che è partito più lontano dal centro di questa distanza",
+        "height_tile": "Altezza al centro",
+        "volume_tile": "Volume all’inizio",
+        "loss_tile": "Evaporazione"
+      },
+      "model": {
+        "intro": "Anche su un tavolo che sembra liscio il bordo della goccia trova piccole asperità a cui aggrapparsi. La goccia perciò non può restringersi, solo appiattirsi. Il modello la prende come una cupola bassa.",
+        "cap": "La cupola è più alta al centro e nulla al bordo. L’angolo θ al bordo diminuisce in modo uniforme finché la goccia è asciutta, dopo il tempo T. La superficie scende quindi più in fretta al centro, e per nulla al bordo.",
+        "vapour": "Tanta acqua evapora per superficie. Una molecola d’acqua sopra il centro urta spesso di nuovo la goccia; al bordo ha aria libera intorno a sé e sfugge più facilmente. La formula vale per una goccia piatta il cui vapore si diffonde senza vento.",
+        "life": "Tutto insieme dà il tempo di asciugatura. La goccia iniziale ha un raggio di 3 mm e un angolo di 15°, cioè 5,6 µl. In aria al 50 % di umidità si asciuga, nel modello, in 37 minuti.",
+        "gap": "Ora però due cose non vanno d’accordo. Al centro la superficie scende quattro volte più in fretta di quanto lì evapori l’acqua. Al bordo ne evapora molta, e la superficie scende appena. È possibile solo se l’acqua scorre dall’interno verso l’esterno. E porta con sé il caffè.",
+        "flow": "Tanto in fretta scorre, in media sulla profondità. Verso il bordo V tende a zero e l’acqua è sempre più veloce. Lo stesso accade verso la fine del tempo T: quasi altrettanta acqua deve allora passare per una goccia sempre più piatta. Dopo il 90 % del tempo scorre dieci volte più veloce che all’inizio.",
+        "rim": "Questa parte del caffè è al bordo al tempo t. Dopo metà del tempo è il 30 %, dopo il 70 % del tempo la metà. Quasi un quarto arriva nell’ultimo decimo. Alla fine, nel modello, c’è tutto.",
+        "airs": "Robert Deegan e i suoi colleghi hanno messo alla prova la spiegazione con tre gocce uguali. Una si è asciugata all’aria aperta. La seconda aveva acqua intorno ed evaporava più o meno ugualmente dappertutto. A entrambe è venuto un bordo. Sopra la terza c’era un coperchio con un piccolo foro sul centro: evaporava soprattutto lì, e la macchia è venuta uniforme. Sul teflon liscio, dove il bordo non fa presa, la goccia si è ritirata; anche lì nessun bordo.",
+        "real": "Le gocce vere non seguono del tutto il modello. Con sferette di 1 µm, all’inizio è arrivata al bordo solo circa la metà di quanto calcolato. Una parte si è raccolta sulla superficie, che la riportava verso il centro, finché verso la fine è giunta comunque al bordo. Nemmeno il tempo torna sempre: una goccia di Deegan di 2,08 mm di raggio era asciutta dopo 326 s. Il modello impiega 531 s anche in aria del tutto secca a 20 °C. Temperatura e umidità di quella prova non sono indicate.",
+        "long": "Conta anche la forma dei granelli. Nel 2011 Peter Yunker e i suoi colleghi hanno mostrato che le particelle allungate si attirano così forte sulla superficie dell’acqua che lì restano unite e non raggiungono il bordo. La macchia viene uniforme. Questo modello considera solo granelli che si lasciano trasportare.",
+        "history": "Il gruppo di Deegan pubblicò la spiegazione della corrente nel 1997. Nel 2011 Álvaro Marín e i suoi colleghi chiamarono «rush hour», ora di punta, la ressa finale: le sferette che arrivano presto si dispongono in un cristallo; le ultime vi vengono spinte sopra in disordine.",
+        "more": "Che cos’altro succede quando qualcosa evapora, e come l’acqua porta con sé i coloranti:"
+      },
+      "symbols": {
+        "h": "altezza della goccia in quel punto",
+        "r": "distanza dal centro",
+        "R": "raggio della goccia",
+        "theta": "angolo al bordo, in radianti",
+        "theta0": "angolo al bordo all’inizio",
+        "t": "tempo dall’inizio",
+        "T": "tempo finché la goccia è asciutta",
+        "J": "acqua che evapora per superficie e secondo",
+        "D": "quanto in fretta il vapore si diffonde nell’aria",
+        "dc": "vapore che l’aria può ancora accogliere",
+        "rho": "densità dell’acqua",
+        "v": "velocità dell’acqua verso l’esterno",
+        "V": "1 al centro, 0 al bordo",
+        "m": "caffè che è già al bordo",
+        "m0": "caffè in tutta la goccia",
+        "V0": "V nel punto da cui è partito il granello",
+        "q": "esponente che segue da λ",
+        "lambda": "quanto l’evaporazione favorisce il bordo: ½, 0 o −1"
+      },
+      "computed": {
+        "steps": "Si calcola senza passi temporali. Per ciascuno dei 320 granelli disegnati una formula dice dov’è in ogni momento.",
+        "grain": "Appena il lato sinistro arriva a 1, il granello è al bordo. Per i tre modi di asciugarsi cambia solo λ: ½ all’aria aperta, 0 con acqua intorno. Con −1 l’acqua evapora proprio dove scende la superficie; allora q è zero e nulla si muove. Così il modello legge il coperchio forato.",
+        "values": "A 20 °C l’aria satura contiene 17,3 g d’acqua per m³; al 50 % di umidità gliene manca la metà. Il modello suppone lo stesso tempo di asciugatura per tutti e tre i modi, per poterli confrontare. In realtà dovrebbe volerci di più con acqua intorno o sotto un coperchio.",
+        "left_out": "È tralasciato: che l’evaporazione raffredda la goccia, il che muove correnti proprie sulla superficie; che il loro peso appiattisce le gocce grandi; i granelli che affondano; e il momento in cui un bordo vero si stacca. Per gocce alte il calcolo è meno esatto: a 30° la cupola vera contiene il 5 % in più."
+      },
+      "sweet": {
+        "pinned": "Il bordo resta attaccato. Se potesse ritirarsi, la goccia diventerebbe semplicemente più piccola. Così invece l’acqua deve affluire dove ne evapora di più, cioè all’esterno.",
+        "quarrel": "L’immagine mostra il contrasto tra scendere ed evaporare. Entro il 78 % del raggio la goccia cede più acqua di quanta ne evapori lì, oltre ne cede meno.",
+        "rush": "Il bordo aiuta persino sé stesso: il caffè che vi si deposita lo trattiene ancora di più. Chi vuole una macchia uniforme, per esempio nella stampa, deve quindi staccare il bordo, spostare l’evaporazione o fermare le particelle."
+      }
+    },
+    "checks": {
+      "cases": {
+        "coffeering": {
+          "loss": {
+            "title": "Quanta acqua si perde",
+            "setting": "3 mm, 15°, aria secca, aria aperta; all’inizio.",
+            "reads": "Deegan e colleghi, 2000: 16,5 µg al secondo e per centimetro di raggio, calcolati per aria secca a 20 °C.",
+            "why": "Verifica l’evaporazione di tutta la goccia, divisa per il suo raggio. Hanno misurato 16,1 ± 0,4. Il loro valore per il vapore non è indicato, perciò è ammesso l’1 %. Nella stampa manca la µ; si trova sull’asse del grafico."
+          },
+          "life": {
+            "title": "Finché la goccia è asciutta",
+            "setting": "3 mm, 15°, 30,6 % di umidità, aria aperta; alla fine.",
+            "reads": "Popov, 2005, equazione 32, con i valori di Marín e colleghi: all’aria mancano 12 g di vapore per m³.",
+            "why": "Verifica il tempo di asciugatura. La formula è calcolata qui a mano con i numeri del secondo articolo."
+          },
+          "half": {
+            "title": "Metà è al bordo",
+            "setting": "3 mm, 15°, 50 %, aria aperta; dopo il 70 % del tempo.",
+            "reads": "Popov, 2005, equazione 44: la parte del caffè nel bordo al tempo t.",
+            "why": "Verifica la parte che la pagina mostra. Dopo sette decimi del tempo è quasi esattamente la metà."
+          },
+          "origin": {
+            "title": "Da dove viene il bordo",
+            "setting": "3 mm, 15°, 50 %, aria aperta; dopo metà del tempo.",
+            "reads": "Popov, 2005, equazione 43: la distanza dal centro i cui granelli stanno arrivando.",
+            "why": "Verifica il valore «Già al bordo»: ciò che è partito più lontano di 2,02 mm è arrivato dopo metà del tempo."
+          },
+          "bath": {
+            "title": "Con acqua intorno il caffè arriva più tardi",
+            "setting": "3 mm, 15°, 50 %, acqua intorno; dopo il 90 % del tempo.",
+            "reads": "Deegan e colleghi, 2000, equazione 11; per una goccia che evapora ugualmente dappertutto λ = 0.",
+            "step": "Nell’equazione 11 si mette λ = 0. L’esponente (1 + λ)/2 diventa ½, e 2/(1 + λ) diventa 2.",
+            "why": "Verifica il secondo modo di asciugarsi. Dopo nove decimi del tempo non è arrivata nemmeno la metà; all’aria aperta sarebbe il 77 %."
+          },
+          "rush": {
+            "title": "La ressa finale",
+            "setting": "5 mm, 15°, 30,6 % di umidità, aria aperta; dopo il 90 % del tempo.",
+            "reads": "Marín e colleghi, 2011, equazione 1: la velocità media dell’acqua vicino al bordo.",
+            "why": "Verifica la corrente a 0,1 mm dal bordo. L’equazione vale solo vicinissimo al bordo; a questa distanza il calcolo completo dà l’1,7 % in più. È ammesso il 2 %."
+          }
+        }
+      },
+      "symbols": {
+        "coffeering_t": "tempo dall’inizio",
+        "coffeering_T": "tempo finché la goccia è asciutta",
+        "coffeering_m": "caffè che è già al bordo",
+        "coffeering_m0": "caffè in tutta la goccia",
+        "coffeering_D": "quanto in fretta il vapore si diffonde nell’aria",
+        "coffeering_dc": "vapore che l’aria può ancora accogliere",
+        "coffeering_rho": "densità dell’acqua",
+        "coffeering_Mdot": "acqua che evapora al secondo",
+        "coffeering_R": "raggio della goccia",
+        "coffeering_theta0": "angolo al bordo all’inizio, in radianti",
+        "coffeering_theta": "angolo al bordo in quel momento, in radianti",
+        "coffeering_r0": "distanza dal centro i cui granelli stanno arrivando",
+        "coffeering_u": "velocità dell’acqua, in media sulla profondità",
+        "coffeering_r": "distanza dal centro"
+      }
+    }
+  }
+}

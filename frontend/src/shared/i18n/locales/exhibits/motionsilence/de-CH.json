@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "motionsilence": {
+      "at": {
+        "ring": "Rund um ein Kreuz stehen Punkte in einem Ring. Jeder wechselt dauernd seine Farbe, jeder für sich. Schaut man auf das Kreuz, sieht man das Schillern gut, solange der Ring steht.",
+        "do": "Drehen Sie den Ring und bleiben Sie mit dem Blick auf dem Kreuz. Die Punkte wechseln weiter wie zuvor, und doch scheinen sie ihre Farbe zu behalten. Darunter messen Sie, wie stark die Drehung den Wechsel für Sie bremst.",
+        "private": "Ihr Ergebnis bleibt auf dieser Seite: Nichts wird gespeichert, nichts gesendet. Alles lässt sich jederzeit anhalten."
+      },
+      "view": "Ein Kreuz, darum ein Ring von Punkten, die dauernd wechseln",
+      "play": {
+        "title": "Der Ring, der seinen Wechsel verdeckt",
+        "hint": "Schauen Sie nur auf das Kreuz. Am besten sitzen Sie etwa 4.4-mal so weit weg, wie der Ring breit ist: So stand er in der Messung.",
+        "turn": "Ring drehen",
+        "halt": "Ring anhalten",
+        "look": "Es wechselt",
+        "looks": {
+          "colour": "die Farbe",
+          "grey": "die Helligkeit"
+        },
+        "caption": "Die Punkte wechseln immer gleich schnell, ob der Ring steht oder dreht.",
+        "speed": "Drehung",
+        "speed_hint": "360°/s wären eine ganze Drehung in der Sekunde. Der Regler reicht so weit, wie gemessen wurde.",
+        "period": "Zeit für eine Runde",
+        "period_hint": "So lange braucht ein Punkt einmal durch alle Farben oder von hell zu dunkel und zurück.",
+        "dots": "Punkte im Ring",
+        "dots_hint": "Gemessen wurde mit 10, 12, 18 und 24 Punkten.",
+        "threshold_tile": "Schwelle: verdeckt ab",
+        "turns_tile": "Schwelle in Drehungen",
+        "index_tile": "Drehung durch Schwelle",
+        "eye_tile": "Tempo fürs Auge",
+        "threshold_eye_tile": "Schwelle fürs Auge",
+        "replace_tile": "Nächster Punkt nach",
+        "stay_tile": "Ein Punkt deckt eine Stelle",
+        "stay_note": "dabei durchläuft er {{share}} % seiner Runde",
+        "distance_tile": "Abstand in Ringbreiten",
+        "status": {
+          "stands": "Der Ring steht. Jeder Punkt geht in {{period}} s einmal durch seine Runde, und das sieht man.",
+          "seen": "Der Ring dreht mit {{speed}}°/s, langsamer als die Schwelle für graue Punkte, {{threshold}}°/s: Der Wechsel dürfte noch zu sehen sein.",
+          "hidden": "Der Ring dreht mit {{speed}}°/s, schneller als die Schwelle für graue Punkte, {{threshold}}°/s: Die Punkte wechseln wie zuvor, aber wer auf das Kreuz schaut, bemerkt es oft nicht mehr."
+        }
+      },
+      "chart": {
+        "view": "Die Schwelle der Drehung über der Zeit für eine Runde, darüber der Bereich, in dem der Wechsel verdeckt ist, und Ihr Ring als Punkt",
+        "speed": "Drehung in °/s",
+        "hidden": "Wechsel verdeckt",
+        "period": "Zeit für eine Runde in s",
+        "caption": "Je schneller die Punkte wechseln, desto schneller muss der Ring drehen, um es zu verdecken. Gemessen mit grauen Punkten; für Farben ist die Linie ein Anhaltspunkt."
+      },
+      "match": {
+        "title": "Wie stark bremst es für Sie?",
+        "hint": "Es gilt der Ring von oben. Je drei Sekunden dreht er, dann steht er drei. Im Stand bestimmen Sie, wie schnell die Punkte wechseln.",
+        "start": "Vergleich starten",
+        "again": "Noch einmal",
+        "reset": "Von vorne beginnen",
+        "view": "Der Ring dreht und steht abwechselnd",
+        "standing": "Wechsel im Stand",
+        "slower": "Im Stand langsamer",
+        "faster": "Im Stand schneller",
+        "alike": "Sieht gleich aus",
+        "status": {
+          "zero": "Der Ring oben hat die Drehung 0. Stellen Sie dort eine Drehung ein.",
+          "idle": "Schauen Sie auf das Kreuz und starten Sie den Vergleich.",
+          "run": "Machen Sie den Wechsel im Stand langsamer oder schneller, bis er gleich schnell aussieht wie beim Drehen.",
+          "same": "Sie haben das wahre Tempo getroffen: Bei {{speed}}°/s hat die Drehung den Wechsel für Sie nicht gebremst.",
+          "faster": "Sie haben den Wechsel im Stand {{times}}-mal so schnell eingestellt wie beim Drehen. Verdeckt hat die Drehung bei {{speed}}°/s also nichts. Blieb der Blick auf dem Kreuz?",
+          "slower": "Bei {{speed}}°/s sah der Wechsel für Sie {{times}}-mal so langsam aus, wie er war.",
+          "end": "Bei {{speed}}°/s sah der Wechsel für Sie mindestens {{times}}-mal so langsam aus, wie er war. Weiter reicht der Vergleich nicht."
+        }
+      },
+      "symbols": {
+        "vs": "Schwelle: Drehung, ab der der Wechsel als verdeckt gilt",
+        "v": "Drehung des Rings",
+        "dx": "Winkel von einem Punkt zum nächsten",
+        "f": "Runden eines Punktes in der Sekunde",
+        "alpha": "angepasste Zahl für den Einfluss des Abstands",
+        "beta": "angepasste Zahl für die Höhe der Schwelle",
+        "a": "angepasste Hochzahl für das Tempo des Wechsels",
+        "N": "Zahl der Punkte",
+        "T": "Zeit für eine Runde",
+        "k": "Drehung durch Schwelle",
+        "w": "Tempo, mit dem ein Punkt am Auge vorbeizieht",
+        "t": "Zeit, in der ein Punkt eine Stelle des Rings deckt",
+        "d": "Abstand des Auges vom Bild",
+        "B": "Breite des Rings, von Punktmitte zu Punktmitte",
+        "q": "wahres Tempo durch eingestelltes Tempo",
+        "n": "Stufe des Vergleichs, von −4 bis 16"
+      },
+      "model": {
+        "answer": "Weil die Drehung den Blick auf den einzelnen Punkt stört: Wer auf das Kreuz schaut, sieht an jeder Stelle des Rings nur noch rasch wechselnde Punkte, und der langsame Wechsel in jedem einzelnen fällt darin nicht mehr auf. Ab welcher Drehung das geschieht, ist gemessen. Wie das Gehirn es macht, ist umstritten.",
+        "measured": "Jordan Suchow und George Alvarez beschrieben den Effekt 2011. Lark Kwon Choi, Alan Bovik und Lawrence Cormack massen ihn 2014 mit vier Personen, eine davon aus ihrem eigenen Kreis: Graue Punkte wurden heller und dunkler oder auch nicht, und gefragt war, ob sie es tun. Als Schwelle gilt die Drehung, bei der noch drei von vier Antworten stimmten. Blosses Raten trifft jede zweite.",
+        "fit": "Eine Formel, die an die 20 gemessenen Schwellen angepasst ist, kein Naturgesetz: Je weiter die Punkte auseinanderstehen und je schneller sie wechseln, desto schneller muss der Ring drehen.",
+        "setting": "Der Abstand der Punkte folgt aus ihrer Zahl, das Tempo des Wechsels aus der Zeit für eine Runde.",
+        "numbers": "Am Anfang stehen 24 Punkte im Ring und wechseln in 4 s einmal durch. Ihre Schwelle liegt bei 130°/s, das ist gut ein Drittel einer Drehung in der Sekunde. Mit 10 Punkten sind es 183°/s. Brauchen die 24 Punkte 12 s für eine Runde, genügen 97°/s.",
+        "index": "Von 1 an gilt der Wechsel als verdeckt. Die Grenze ist in Wirklichkeit ein Übergang: Je höher der Wert, desto seltener bemerkt man den Wechsel.",
+        "why": "Dafür gibt es mehrere Erklärungen. Eine sagt, das Auge sehe jeden Punkt zu kurz. Eine andere, die Punkte gingen im Gedränge ihrer Nachbarn unter. Jonathan Peirce fand 2013, dass es auch umgekehrt geht: Ein starker gemeinsamer Farbwechsel kann eine Bewegung verdecken. Im Versuch von 2011 sprang die Farbe auch zurück: Grosse Sprünge bemerkten die Versuchspersonen, kleine kaum. Daraus schlossen die Entdecker, dass die Farbe selbst nicht verloren geht und einem nur entgeht, dass sie sich ändert.",
+        "changeblind": "Ein Wechsel lässt sich auch ohne Drehung verstecken, hinter einem kurzen Blinzeln des Bildes:",
+        "crowding": "Wie Nachbarn einen Buchstaben neben dem Blick verschlucken, zeigt:"
+      },
+      "computed": {
+        "degrees": "Zwei Arten von Grad sind hier im Spiel: die, um die sich der Ring dreht, und die, um die ein Punkt am Auge vorbeizieht. Die Messung hatte den Ring 6.42° neben dem Blick.",
+        "eye": "Aus der Drehung folgt so das Tempo fürs Auge. Aus 130°/s werden 14.6°/s; die Quelle nennt als gemessenes Beispiel 14.57°/s.",
+        "seat": "So weit weg sollte das Auge sein, damit der Ring 6.42° neben dem Kreuz liegt. Ist er auf Ihrem Bildschirm 10 cm breit, sind das 44 cm.",
+        "match": "Jede Stufe des Vergleichs macht den Wechsel im Stand um ein Viertel einer Verdopplung langsamer, also rund 19 %. Er reicht von doppelt so schnell bis 16-mal so langsam.",
+        "factor": "Diesen Vergleich machten 2011 auch die Versuchspersonen. Je schneller sich der Ring drehte, desto langsamer erschien ihnen der Wechsel. Eine Formel dafür fanden wir in keiner der gelesenen Quellen, darum sagt die Seite Ihr Ergebnis nicht voraus.",
+        "left_out": "Weggelassen ist, wie weit der Ring vom Blick entfernt liegt. Weiter aussen genügt eine langsamere Drehung: 2016 sank die Schwelle bei 15 Punkten von 240°/s in 4° Abstand auf 98°/s in 13°; dort drehten sich allerdings vier Ringe zugleich. Schwelle und Linie gelten also nur für 6.42°. Auch unterscheiden sich Menschen, und vier Personen sind wenige.",
+        "others": "Ein anderes Labor fand 2013 mit drei Ringen, in deren mittlerem die Punkte ihre Grösse änderten, eine Schwelle von rund 0.2 Drehungen in der Sekunde, also 72°/s. Der Aufbau zählt mit; die Zahlen dieser Seite gelten für ihren einen Ring."
+      },
+      "sweet": {
+        "trick": "Denken Sie sich eine feste Stelle auf dem Ring. Steht er, liegt dort immer derselbe Punkt, und sein langsamer Wechsel ist alles, was geschieht. Dreht er mit 180°/s, zieht zwölfmal in der Sekunde ein neuer Punkt vorbei, jeder in einer anderen Farbe. Jeder deckt die Stelle nur 46 ms lang und kommt dabei um 1.1 % seiner Runde voran. Dieser winzige Schritt steht neben den grossen Sprüngen von Punkt zu Punkt.",
+        "view": "Zwei Streifen über drei Sekunden: oben eine Farbe, die langsam wechselt, unten viele kurze Stücke in verschiedenen Farben",
+        "stands": "Ring steht: ein Punkt, der langsam wechselt",
+        "turns": "Ring dreht: ein Punkt nach dem anderen",
+        "time": "Zeit in s",
+        "caption": "Was eine feste Stelle auf dem Ring in drei Sekunden zu sehen bekommt, mit den Startwerten der Seite. Grau ist der Grund zwischen den Punkten.",
+        "stay": "Die Breite eines Punktes, als Winkel im Ring, durch die Drehung. Im Versuch war ein Punkt 0.92° breit.",
+        "follow": "Das ist Geometrie und noch keine Erklärung des Sehens; die Entdecker selbst hielten den kurzen Blick allein später nicht für genug. Ein Versuch passt aber dazu: Folgen Sie einem Punkt mit den Augen rund um das Kreuz. Dann liegt er im Auge immer auf derselben Stelle, wie im oberen Streifen, und man sieht ihn wieder wechseln."
+      }
+    },
+    "checks": {
+      "cases": {
+        "motionsilence": {
+          "example": {
+            "title": "14.57°/s, das Beispiel der Quelle",
+            "setting": "Die Startwerte der Seite: 24 Punkte, eine Runde in 4 s.",
+            "reads": "Die Schwelle, umgerechnet in das Tempo fürs Auge.",
+            "why": "Prüft die angepasste Formel an einem Messwert, den die Quelle nennt. Sie sagt nicht, in welchen Grad ihre Formel rechnet; nur mit den Grad der Drehung kommt dieser Wert heraus."
+          },
+          "fifteen": {
+            "title": "Fünfzehn Punkte, zwei Jahre später",
+            "setting": "Die Startwerte mit 15 Punkten.",
+            "reads": "Die Schwelle der Drehung.",
+            "why": "Vergleicht die Formel von 2014 mit einem Versuch von 2016 mit 15 Personen. Dort drehten sich vier Ringe zugleich, von denen höchstens einer wechselte, und der verglichene lag 7° neben dem Blick statt 6.42°. Dass es so genau passt, ist auch Glück."
+          },
+          "seat": {
+            "title": "Wie weit weg sitzen?",
+            "setting": "Die Startwerte der Seite.",
+            "reads": "Der Abstand des Auges, geteilt durch die Breite des Rings.",
+            "why": "Prüft den empfohlenen Abstand an Bildschirm und Sitzplatz der Messung: etwa 57 cm vor einem Ring von zweimal 242 Bildpunkten."
+          },
+          "index": {
+            "title": "Das 1.38-Fache der Schwelle",
+            "setting": "Die Startwerte der Seite.",
+            "reads": "Die Drehung, geteilt durch die Schwelle.",
+            "why": "Prüft die Zahl, an der die Meldung auf der Seite umschlägt.",
+            "step": "Die Quelle teilt das Tempo durch die Schwelle und gibt für diese eine Formel. Eingesetzt sind 24 Punkte, eine Viertelrunde in der Sekunde und 180°/s."
+          },
+          "next_dot": {
+            "title": "Alle 83 ms ein neuer Punkt",
+            "setting": "Die Startwerte der Seite.",
+            "reads": "Die Zeit, bis der nächste Punkt am Platz des vorigen steht.",
+            "why": "Prüft das Bild mit den zwei Streifen: So dicht folgen die Punkte aufeinander.",
+            "step": "Die Quelle teilt den Abstand der Punkte durch das Tempo. 24 Punkte stehen 15° auseinander, und 15° durch 180°/s sind ein Zwölftel einer Sekunde."
+          },
+          "quicker": {
+            "title": "Sechsmal so schnell, 1.63-mal die Schwelle",
+            "setting": "Die Startwerte mit einer Runde in 2 s, verglichen mit einer in 12 s.",
+            "reads": "Die eine Schwelle, geteilt durch die andere.",
+            "why": "Prüft, wie die Linie im Diagramm fällt: Ein viel schnellerer Wechsel braucht nur wenig mehr Drehung.",
+            "step": "In der Formel steht das Tempo des Wechsels mit der Hochzahl 0.2725. Alles andere kürzt sich weg, es bleibt 6 hoch 0.2725."
+          }
+        }
+      },
+      "symbols": {
+        "motionsilence_vs": "Schwelle: Drehung, ab der der Wechsel als verdeckt gilt",
+        "motionsilence_dx": "Winkel von einem Punkt zum nächsten",
+        "motionsilence_v": "Drehung des Rings",
+        "motionsilence_N": "Zahl der Punkte",
+        "motionsilence_T": "Zeit für eine Runde",
+        "motionsilence_k": "Drehung durch Schwelle",
+        "motionsilence_d": "Abstand des Auges vom Bild",
+        "motionsilence_B": "Breite des Rings, von Punktmitte zu Punktmitte",
+        "motionsilence_f": "Runden eines Punktes in der Sekunde",
+        "motionsilence_ws": "Schwelle als Tempo fürs Auge",
+        "motionsilence_abc": "die drei angepassten Zahlen −1.4622, 6.9720 und 0.2725",
+        "motionsilence_dt": "Zeit, bis der nächste Punkt am selben Platz steht"
+      }
+    }
+  }
+}

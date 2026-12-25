@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "cyclotron": {
+      "view_machine": "Un disco di due metà cave visto dall’alto, con una particella su semicerchi sempre più larghi",
+      "view_chart": "Linea: quanto ogni spinta accelera o frena la particella",
+      "view_circles": "Tre particelle su tre cerchi, allineate, quella esterna è la più veloce",
+      "at": {
+        "machine": "Tra i poli di un grande magnete c’è una camera piatta e senz’aria. Dentro ci sono due metà cave di un disco, con una stretta fessura in mezzo. Quasi al centro parte una particella carica, per esempio un protone, il nucleo di un atomo di idrogeno.",
+        "push": "Nella fessura c’è una tensione che cambia di continuo verso. Ogni volta che la particella attraversa la fessura riceve una spinta. Nel frattempo il magnete la riporta alla fessura su un semicerchio.",
+        "guess": "Provi prima a indovinare: la particella va sempre più veloce. Anche la tensione deve allora cambiare sempre più in fretta?"
+      },
+      "play": {
+        "title": "Spingere a tempo",
+        "hint": "Guardi prima la macchina piccola. Poi scelga quella grande: che cosa serve perché la particella arrivi al bordo anche lì?",
+        "size": "Macchina",
+        "sizes": {
+          "small": "Piccola",
+          "large": "Grande"
+        },
+        "field": "Campo magnetico",
+        "fields": {
+          "uniform": "Uniforme",
+          "growing": "Più forte fuori"
+        },
+        "particle": "Particella",
+        "particles": {
+          "proton": "Protone",
+          "deuteron": "Deutone",
+          "alpha": "Particella alfa"
+        },
+        "pace": "Andatura",
+        "paces": {
+          "beat": "A tempo",
+          "whole": "Tutto in 10 s"
+        },
+        "captions": {
+          "beat": "Vista dall’alto, senza il magnete. I segni + e − mostrano come sono cariche le metà. Qui un cambio di andata e ritorno dura un secondo, in realtà {{swing}} ns, miliardesimi di secondo.",
+          "whole": "Vista dall’alto, senza il magnete. Il cerchio spesso mostra fin dove è arrivata la particella. Se i giri sono molti, non sono disegnati tutti. In realtà un cambio della tensione di andata e ritorno dura {{swing}} ns, miliardesimi di secondo."
+        },
+        "gap": "Tensione nella fessura",
+        "gap_hint": "Il valore più alto che la tensione raggiunge. Con 4 kV una spinta dà a un protone o a un deutone al massimo 4 keV di energia, a una particella alfa, con la sua carica doppia, 8 keV.",
+        "tuned": "Ritmo spostato di",
+        "tuned_hint": "Di tanto la tensione cambia più in fretta di quanto giri una particella lenta. Meno vuol dire più piano.",
+        "strength": "Campo al centro",
+        "strength_hint": "Più campo rende i cerchi più stretti e il ritmo più veloce.",
+        "radius": "Raggio della camera",
+        "radius_hint": "Quando un cerchio è grande come la camera, la particella è arrivata al bordo.",
+        "top_tile": "Energia più alta",
+        "radius_tile": "Cerchio in quel momento, raggio",
+        "share_tile": "Parte della velocità della luce",
+        "pushes_tile": "Spinte fino ad allora",
+        "time_tile": "Tempo fino ad allora",
+        "beat_tile": "Ritmo di una particella lenta",
+        "turn_tile": "Ritmo della particella in quel momento",
+        "ceiling_tile": "Limite senza spostamento",
+        "ceiling_none": "nessuno: ogni giro dura uguale",
+        "edge_tile": "Energia di un cerchio al bordo",
+        "edge_none": "Dovrebbe andare veloce come la luce",
+        "status": {
+          "running": "La particella è in viaggio.",
+          "edge": "È arrivata al bordo. Spinte: {{pushes}}. La particella ha ora {{energy}} e il {{share}} % della velocità della luce.",
+          "slipped": "È andata fuori tempo. La particella non ha superato {{energy}} su un cerchio di {{radius}} di raggio. Poi la tensione l’ha frenata.",
+          "still": "Dopo {{pushes}} spinte il calcolo si ferma. La particella gira ancora, con {{energy}} su un cerchio di {{radius}} di raggio."
+        }
+      },
+      "scene": {
+        "pushes": "Spinte:"
+      },
+      "chart": {
+        "push": "Spinta, come parte della tensione piena",
+        "drives": "accelera",
+        "brakes": "frena",
+        "count": "Spinte:",
+        "caption": "Ogni spinta dall’inizio alla fine. A 1 la particella arriva esattamente a tempo. Sotto la linea dello zero la tensione la frena."
+      },
+      "circles": {
+        "caption": "Tre protoni nella macchina piccola. Quello esterno fa il triplo della strada di quello interno, al triplo della velocità. Tutti e tre impiegano 62 ns per mezzo giro."
+      },
+      "model": {
+        "intro": "Un campo magnetico non rende più veloce una particella, la devia soltanto di lato. Così nasce un cerchio. Una particella più veloce corre su un cerchio più grande.",
+        "beat": "Ecco quanti giri al secondo fa una particella lenta. Velocità e raggio non compaiono: il ritmo resta lo stesso anche se la particella va più veloce.",
+        "beat_numbers": "Nella macchina piccola, a 0,525 T, un protone fa 8,0 milioni di giri al secondo. Questo campo è nel brevetto di Ernest Lawrence, l’inventore del ciclotrone. Lì mise a tempo dei protoni con un’onda radio lunga 37,5 m.",
+        "push": "Ogni spinta dà tanta energia quanta la tensione ne offre in quell’istante. Se la particella attraversa la fessura proprio al valore più alto, φ è zero e la spinta è piena.",
+        "edge": "Questa è l’energia di una particella lenta su un cerchio di raggio r. La tensione non compare: con meno tensione servono solo più spinte.",
+        "edge_numbers": "Il raggio e la tensione della macchina piccola sono scelti: 11,5 cm e 4 kV. Il protone arriva al bordo dopo 44 spinte, in 2,7 milionesimi di secondo. Ha allora 176 keV. Un chiloelettronvolt, in breve keV, è l’energia che un protone riceve da 1000 volt. Da 4000 volt si è così arrivati a 176 000.",
+        "fast_intro": "Il ritmo resta del tutto uguale solo per particelle lente. Più una particella si avvicina alla velocità della luce, più diventa pigra e più un giro dura.",
+        "fast": "Con l’energia cresce γ, e i giri si fanno più rari. Per un protone con 29 MeV, cioè 29 milioni di elettronvolt, sono il 3 % in meno.",
+        "large": "Tanto basta. La macchina grande ha un raggio di 4,5 m e 1,4 milioni di volt nella fessura. Nel campo uniforme il protone arriva però solo a 29 MeV e a un cerchio di 1,4 m. A ogni giro arriva un po’ più tardi alla fessura, finché la tensione è già cambiata e lo frena.",
+        "growing": "Il rimedio è un campo che diventa più forte verso l’esterno, proprio di quanto la particella diventa più pigra. Allora ogni giro dura di nuovo uguale. Nel modello il protone arriva così al bordo, con 595 MeV e il 79 % della velocità della luce.",
+        "psi": "Il modello è il ciclotrone ad anello dell’Istituto Paul Scherrer a Villigen, in Svizzera. Lì i protoni entrano con 72 MeV a 2,1 m di raggio e lasciano la macchina a 4,5 m con 590 MeV. Il ciclotrone vero è un anello di otto magneti con quattro acceleratori in mezzo. La pagina calcola con un disco intero, una sola fessura e una partenza da ferma."
+      },
+      "computed": {
+        "system": "Tra due spinte il percorso è un semicerchio, e per quello ci sono formule pronte. La pagina calcola quindi spinta per spinta. Dopo ognuna, l’energia dice con quanto ritardo la particella arriva alla successiva.",
+        "slip": "Di tanto la particella va fuori tempo a ogni mezzo giro. δ dice di quanto è spostato il ritmo. Nel campo che cresce verso l’esterno, γ sparisce.",
+        "ceiling_intro": "Per molte piccole spinte nel campo uniforme ne risulta un limite. Vale quando la tensione cambia esattamente al ritmo di una particella lenta. Questa formula è ricavata qui.",
+        "ceiling": "Con quattro volte la tensione si ha solo il doppio dell’energia.",
+        "tuned": "Un trucco aiuta ad andare oltre: far cambiare la tensione un po’ troppo piano. Allora la particella arriva prima troppo presto, recupera l’errore e solo dopo arriva tardi. Nella macchina grande un ritmo più lento del 3 % dà nel modello 70 invece di 29 MeV.",
+        "left_out": "Sono trascurati la larghezza della fessura, i resti di gas e la repulsione tra le particelle. Inoltre un ciclotrone semplice ha bisogno di un campo che si indebolisca un po’ verso l’esterno, altrimenti il fascio lascia il suo piano. Questo lo manda prima fuori tempo. Una lezione della scuola degli acceleratori del CERN indica circa 10 MeV come limite per i protoni. Le cifre del campo uniforme sono quindi qui troppo favorevoli."
+      },
+      "sweet": {
+        "answer": "Si danno loro molte piccole spinte al momento giusto invece di una sola grande. Per questo un magnete le riporta sempre allo stesso punto.",
+        "same": "La tensione può tenere ostinatamente lo stesso ritmo. Una particella due volte più veloce corre su un cerchio due volte più grande. Strada e velocità crescono allo stesso modo, quindi il giro dura uguale.",
+        "limit": "Questo vale finché la particella è molto più lenta della luce. Dopo, ogni giro dura un po’ di più. La particella arriva sempre più tardi alla fessura, e alla fine la tensione frena invece di spingere.",
+        "beam_link": "Lo stesso ritmo in un fascio che si può vedere:"
+      },
+      "symbols": {
+        "f0": "giri al secondo di una particella lenta",
+        "q": "carica della particella",
+        "B": "campo magnetico, nel campo crescente quello al centro",
+        "m": "massa della particella a riposo",
+        "En": "energia dopo la spinta n",
+        "U": "tensione più alta nella fessura",
+        "phi": "di quanto la particella è fuori tempo alla spinta n",
+        "E": "energia cinetica della particella",
+        "r": "raggio del cerchio",
+        "f": "giri al secondo",
+        "gamma": "fattore di cui la particella diventa più pigra",
+        "c": "velocità della luce",
+        "delta": "spostamento del ritmo, 0,01 vuol dire 1 % più veloce",
+        "gamma_n": "γ dopo la spinta n",
+        "Emax": "energia più alta senza spostamento"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cyclotron": {
+          "wave": {
+            "title": "L’onda radio del brevetto: 37,5 m",
+            "setting": "La macchina piccola: un protone a 0,525 T.",
+            "reads": "Questa è la lunghezza dell’onda radio che oscilla al ritmo del protone.",
+            "why": "Controlla il ritmo con il brevetto di Lawrence. Con le costanti di oggi sono 37,46 m, il brevetto dà tre cifre."
+          },
+          "edge": {
+            "title": "Energia al bordo della macchina piccola",
+            "setting": "Un protone a 0,525 T su un cerchio di 11,5 cm di raggio.",
+            "reads": "Questa è l’energia di quel cerchio, finché la particella è lenta.",
+            "why": "Controlla l’energia al bordo. La pagina usa γ anche qui, perciò dà poco meno di un decimillesimo in meno."
+          },
+          "slower": {
+            "title": "I protoni veloci girano meno spesso",
+            "setting": "La macchina grande nel campo uniforme, dove il protone è più veloce.",
+            "reads": "Così stanno insieme giri, campo e raggio, anche vicino alla velocità della luce.",
+            "why": "Controlla per un’altra via che γ entri bene nel ritmo. Sono 8,13 invece di 8,38 milioni di giri al secondo."
+          },
+          "injected": {
+            "title": "72 MeV sono il 37 % della velocità della luce",
+            "setting": "Un protone come entra nel grande anello dell’Istituto Paul Scherrer.",
+            "reads": "Così la velocità segue dall’energia.",
+            "why": "Controlla la velocità con il dato dell’istituto. La pagina calcola il 37,1 %."
+          },
+          "ring": {
+            "title": "A 4,5 m di raggio: 590 MeV",
+            "setting": "La macchina grande con il campo che cresce verso l’esterno.",
+            "reads": "Se ogni giro dura uguale, il raggio cresce come la velocità.",
+            "why": "Controlla il campo crescente con una macchina vera. La pagina ottiene 595 MeV, quasi l’1 % in più. Il raggio di 2,1 m è noto solo con due cifre, perciò è ammesso il 5 %.",
+            "step": "L’istituto dà energia e raggio all’entrata e all’uscita. Dall’entrata, 72 MeV a 2,1 m, segue il campo al centro: 0,55 T. Con questo campo la pagina calcola l’energia a 4,5 m."
+          },
+          "ceiling": {
+            "title": "Il limite nel campo uniforme",
+            "setting": "La macchina grande con soli 10 kV nella fessura, perché le spinte siano molte.",
+            "reads": "Questa è la massima energia possibile quando la tensione cambia al ritmo di una particella lenta.",
+            "why": "Controlla tutto il percorso, 320 spinte di fila, con una sola formula. Entrambi danno 2,44 MeV.",
+            "step": "La fonte dice quanto dà una spinta e di quanto un giro manda fuori tempo la particella. Dividendo l’uno per l’altro e sommando tutte le spinte risulta sin φ = π·E²/(2·q·U·m·c²). A sin φ = 1 comincia la frenata."
+          }
+        }
+      },
+      "symbols": {
+        "cyclotron_lambda": "lunghezza dell’onda radio",
+        "cyclotron_c": "velocità della luce",
+        "cyclotron_f0": "giri al secondo di una particella lenta",
+        "cyclotron_m": "massa della particella a riposo",
+        "cyclotron_q": "carica della particella",
+        "cyclotron_B": "campo magnetico",
+        "cyclotron_E": "energia cinetica",
+        "cyclotron_r": "raggio del cerchio",
+        "cyclotron_f": "giri al secondo",
+        "cyclotron_v": "velocità della particella",
+        "cyclotron_gamma": "fattore di cui la particella diventa più pigra",
+        "cyclotron_v12": "velocità all’entrata e all’uscita",
+        "cyclotron_r12": "raggio all’entrata e all’uscita",
+        "cyclotron_Emax": "energia più alta",
+        "cyclotron_U": "tensione più alta nella fessura"
+      }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "peltier": {
+      "at": {
+        "module": "Entre dos placas de cerámica hay muchas columnitas de semiconductor. Cuando pasa por ellas una corriente continua, una placa se enfría y la otra se calienta. No hay compresor en marcha ni circula ningún refrigerante.",
+        "sink": "En el lado caliente hay un disipador que entrega el calor a la habitación. Aquí la habitación está a 25 °C.",
+        "you": "Suba la corriente despacio. ¿Cuánto se enfría la placa y qué ocurre si sigue subiendo?"
+      },
+      "view_scene": "El módulo: arriba la placa fría, debajo seis columnas con portadores de carga que se desplazan, luego la placa caliente con el disipador",
+      "view_heat": "Dos barras de igual longitud: el calor que sale de la placa fría y el calor que llega a ella",
+      "view_chart": "Temperatura del lado frío y del lado caliente según la corriente; un anillo en el punto más frío",
+      "view_prices": "Electricidad para 10 W de frío: módulo a 1,8 A 7,1 W, módulo a 6,4 A 19,9 W, compresor 1,8 W",
+      "scene": {
+        "cold": "Placa fría",
+        "hot": "Lado caliente",
+        "current": "Corriente",
+        "drawn": "Potencia eléctrica",
+        "given": "Calor cedido a la habitación"
+      },
+      "heat": {
+        "out": "Sale de la placa fría",
+        "into": "Llega a la placa fría",
+        "lifted": "extraído por la corriente",
+        "load": "carga que se enfría",
+        "heating": "mitad del calor propio del módulo",
+        "back": "vuelve por las columnas",
+        "away": "sale por las columnas",
+        "caption": "La temperatura se ajusta de modo que ambas barras miden lo mismo. Suba la corriente: el calor propio del módulo crece con el cuadrado de la corriente."
+      },
+      "chart": {
+        "axis_current": "Corriente en amperios",
+        "cold": "placa fría",
+        "hot": "lado caliente",
+        "caption": "Ambas temperaturas para su carga y su disipador. El anillo marca el punto más frío, el punto su corriente y la línea fuerte los 25 °C de la habitación. Lo que supera los 100 °C no se dibuja."
+      },
+      "prices": {
+        "module": "Módulo a {{amps}}",
+        "compressor": "Compresor",
+        "caption": "Electricidad por cada 10 W de calor extraídos de una caja a 5 °C, con el lado caliente a 25 °C. El compresor se calcula al 40 % de lo teóricamente posible."
+      },
+      "play": {
+        "title": "Suba la corriente",
+        "hint": "Busque el punto más frío. Siga luego hasta 10 A. Por último, empeore el disipador y vuelva a buscar.",
+        "caption": "Los portadores de carga con más y con menos bajan todos por sus columnas y se llevan calor. Se muestra el estado que se alcanza al cabo de un rato; solo se dibujan seis columnas.",
+        "current": "Corriente",
+        "current_hint": "La hoja de datos del módulo la permite hasta 6,4 A. Más allá, el modelo simplemente sigue calculando.",
+        "load": "Carga",
+        "load_hint": "Este es el calor que llega de lo que se enfría y que hay que retirar sin cesar.",
+        "sink": "Disipador",
+        "sink_hint": "Los grados que el lado caliente supera a la habitación por cada vatio. Con 0 se quedaría a 25 °C, cosa que ningún disipador real consigue.",
+        "best_a": "Más frío a",
+        "best_c": "Entonces la placa está a",
+        "drawn": "Potencia eléctrica",
+        "given": "Calor cedido a la habitación",
+        "given_note": "carga y electricidad juntas",
+        "apart": "Diferencia entre los lados",
+        "cop": "Frío por vatio eléctrico",
+        "cop_note": "carga entre potencia eléctrica",
+        "cop_none": "sin corriente",
+        "status": {
+          "off": "No pasa corriente. La placa está a {{cold}} °C.",
+          "helps": "La placa está a {{cold}} °C. Con más corriente se enfría aún más.",
+          "best": "Con esta carga y este disipador no se enfría más: {{cold}} °C.",
+          "over": "Demasiada corriente: la placa está a {{cold}} °C. Lo más frío sería a {{amps}} A.",
+          "warm": "Muchísima corriente de más: con {{cold}} °C la placa ya no está más fría que la habitación.",
+          "solder": "El lado caliente llegaría a {{hot}} °C. A 138 °C se funde la soldadura y el módulo quedaría destruido.",
+          "generates": "La carga calienta la placa a {{cold}} °C, tanto más que el otro lado que el propio módulo produce electricidad. Con más corriente se enfría.",
+          "helps_warm": "La placa está a {{cold}} °C, todavía no más fría que la habitación. Con más corriente se enfría.",
+          "best_warm": "Con esta carga y este disipador, la placa no baja de {{cold}} °C: nunca llega a estar más fría que la habitación."
+        },
+        "cop_generates": "el propio módulo da corriente",
+        "drawn_generates": "negativa: la da el módulo"
+      },
+      "model": {
+        "answer": "Sí, pero la corriente no destruye el calor, solo se lo lleva. Lo que desaparece en el lado frío vuelve a salir por el caliente, junto con la energía eléctrica.",
+        "carriers": "Donde la corriente pasa de un semiconductor al otro, en la placa fría, los portadores de carga absorben calor. En la placa caliente lo ceden. Es el efecto Peltier. Dos cosas trabajan en contra: la corriente calienta el módulo y el calor vuelve por las columnas.",
+        "balance": "Lo que la corriente saca de la placa tiene que cubrir tres cosas: la mitad de su propio calor, el calor que vuelve y la carga. La otra mitad del calor de la corriente va al lado caliente.",
+        "square": "El doble de corriente saca el doble de calor a la misma temperatura, pero calienta cuatro veces más. Por eso al final siempre gana el calentamiento. En el modelo, con una carga de 10 W y un disipador de 0,3 K/W, la placa está a 6 °C con 2 A, a −12 °C con 5,1 A y a 15 °C con 10 A.",
+        "best": "Si el lado caliente se mantiene igual de caliente, la placa está más fría con esta corriente. Con un disipador real, la mejor corriente es menor, porque también se calienta el lado caliente.",
+        "limit_intro": "Ni la mejor corriente llega tan abajo como se quiera. Cuanto más fría está la placa, más calor vuelve.",
+        "limit": "Esta es la mayor diferencia posible entre los lados, sin carga alguna. Es bueno un material que arrastra mucho calor, conduce bien la corriente y mal el calor. En este módulo son 66 grados.",
+        "sink": "El disipador también decide. En el punto más frío tiene que librarse de 70 W para que desaparezca una carga de 10 W. Si el lado caliente se quedara a 25 °C, la placa llegaría con la misma carga a −29 °C en vez de −12 °C. Con 0,5 K/W son solo −3 °C, y por encima de 8,7 A está más caliente que la habitación.",
+        "backwards": "También funciona al revés: una diferencia de temperatura produce una tensión.",
+        "compressor": "Lo mismo con compresor y refrigerante:"
+      },
+      "symbols": {
+        "q": "carga, el calor de fuera",
+        "alpha": "tensión por grado de diferencia (coeficiente de Seebeck), 0,0483 para todo el módulo",
+        "I": "corriente",
+        "Tc": "temperatura de la placa fría, desde el cero absoluto",
+        "Th": "temperatura del lado caliente, desde el cero absoluto",
+        "R": "resistencia eléctrica, 1,75 para todo el módulo",
+        "K": "calor que pasa por las columnas por grado, 0,544 para todo el módulo",
+        "Ibest": "corriente con la que la placa está más fría",
+        "dTmax": "mayor diferencia entre los dos lados",
+        "Tr": "temperatura de la habitación, desde el cero absoluto",
+        "r": "calentamiento del disipador por vatio",
+        "P": "potencia eléctrica"
+      },
+      "computed": {
+        "sheet": "Los tres números del módulo se deducen de tres datos de la hoja del TEC1-12706 de Hebei I.T.: como máximo 66 grados de diferencia, alcanzados con 6,4 A y 14,4 V, con 25 °C en el lado caliente.",
+        "hot_intro": "Para el lado caliente vale un segundo balance. De los dos juntos salen de una vez ambas temperaturas. La mejor corriente se busca dividiendo por la mitad una y otra vez.",
+        "hot": "El disipador recibe la carga y toda la potencia eléctrica que entra, y se calienta en esa medida por encima de la habitación.",
+        "against": "Comprobado con lo que no se introdujo: a 6 A y 20 grados de diferencia, el módulo soporta 40 W según la curva de la hoja de datos y 38,2 W en el modelo. A 3 A sin carga, la curva muestra unos 45 grados de diferencia y el modelo 51. La hoja de datos no concuerda consigo misma: sin diferencia de temperatura, la tabla dice 50 W, la curva de 6 A muestra unos 56 W y el modelo da allí 55 W.",
+        "left_out": "Queda fuera que las propiedades del material cambian con la temperatura, que las uniones frenan el calor y que la humedad del aire se congela en la placa fría. El modelo tampoco muestra cuánto tarda todo en estabilizarse."
+      },
+      "sweet": {
+        "trick": "Lo más frío no es lo más económico. Mantenga una caja 20 grados más fría que el lado caliente: con 1,8 A, un módulo saca de ella en el modelo 10,5 W de calor. Con 6,4 A son 39 W, pero cada vatio cuesta casi el triple de electricidad.",
+        "compressor": "Incluso funcionando suavemente, el módulo solo alcanza el 10 % de lo teóricamente posible. Un informe del Pacific Northwest National Laboratory de 2010 da entre el 10 y el 15 % para estos refrigeradores, y cerca del 40 % para máquinas pequeñas con compresor enfriadas por aire. Con ese valor, el compresor se arregla con alrededor de una cuarta parte de la electricidad.",
+        "why": "A cambio, el módulo no tiene piezas móviles, es pequeño y se regula con precisión mediante la corriente. Si se invierte la corriente, los lados se intercambian y calienta donde antes enfriaba."
+      }
+    },
+    "checks": {
+      "cases": {
+        "peltier": {
+          "largest": {
+            "title": "Como máximo 66 grados de diferencia",
+            "setting": "6,4 A, sin carga, un lado caliente que se queda a 25 °C.",
+            "reads": "Snyder y otros dan la mayor diferencia como la mitad de la cifra de mérito por el cuadrado de la temperatura fría. Los números del módulo proceden de la hoja de datos.",
+            "why": "Comprueba que la búsqueda del punto más frío encuentra lo mismo que la fórmula. Los 66 grados ya están en los números del módulo; este caso no dice nada del módulo real."
+          },
+          "merit": {
+            "title": "La cifra de mérito a 300 K: 0,74",
+            "setting": "6,4 A, sin carga, un lado caliente que se queda a 25 °C.",
+            "reads": "Para los mejores materiales comerciales, Snyder y otros dan una diferencia de 65 grados y una cifra de mérito de 0,74 a 300 K.",
+            "why": "Comprueba el módulo con una segunda fuente. Parte de 65 grados en vez de 66 y redondea; se admite un 1 %."
+          },
+          "curve": {
+            "title": "6 A y 20 grados de diferencia: 40 W",
+            "setting": "6 A, 38,2 W de carga, lado caliente a 25 °C. La placa está entonces a 5 °C.",
+            "reads": "La curva de 6 A en la hoja de datos del módulo pasa por 40 W con 20 grados de diferencia.",
+            "why": "Comprueba el modelo con un valor que no se introdujo. Se ha leído con una precisión de más o menos un vatio, y un módulo real cambia sus propiedades con la temperatura; se admite un 6 %."
+          },
+          "share": {
+            "title": "Solo del 10 al 15 % de lo posible",
+            "setting": "1,8 A, 10,5 W de carga, lado caliente a 25 °C. La placa está entonces a 5 °C.",
+            "reads": "El informe del Pacific Northwest National Laboratory da para los refrigeradores comerciales del 10 al 15 % de lo teóricamente posible.",
+            "why": "Comprueba lo económico que es el módulo en el mejor caso. Se compara con el centro, 12,5 %; se admite todo el intervalo."
+          },
+          "loaded": {
+            "title": "Con 20 W de carga: 43 grados",
+            "setting": "7 A, 20 W de carga, un lado caliente que se queda a 25 °C.",
+            "reads": "El balance de la placa fría y la mejor corriente según Snyder y otros.",
+            "why": "Comprueba el punto más frío allí donde la hoja de datos no da ningún número.",
+            "step": "Al poner la mejor corriente en el balance queda una ecuación de segundo grado para la temperatura fría. Su solución está 43,0 grados por debajo del lado caliente."
+          },
+          "sink": {
+            "title": "El disipador a 3 A: 34,4 °C",
+            "setting": "3 A, 10 W de carga, disipador de 0,3 K/W.",
+            "reads": "Las fórmulas del calor absorbido y de la potencia eléctrica, tal como las da Wikipedia.",
+            "why": "Comprueba que los dos balances se cumplen a la vez.",
+            "step": "Se supone el lado caliente, se calculan con él el frío y la potencia eléctrica, y con ellos otra vez el caliente. Tras unas vueltas ya nada cambia: el disipador cede 31,4 W y está 9,4 grados más caliente que la habitación."
+          }
+        }
+      },
+      "symbols": {
+        "peltier_Z": "cifra de mérito del módulo",
+        "peltier_alpha": "tensión por grado de diferencia",
+        "peltier_R": "resistencia eléctrica del módulo",
+        "peltier_K": "calor que pasa por las columnas por grado",
+        "peltier_Tc": "temperatura de la placa fría",
+        "peltier_Th": "temperatura del lado caliente",
+        "peltier_dTmax": "mayor diferencia entre los dos lados",
+        "peltier_I": "corriente",
+        "peltier_q": "carga",
+        "peltier_g": "parte de lo teóricamente posible",
+        "peltier_P": "potencia eléctrica",
+        "peltier_Tr": "temperatura de la habitación",
+        "peltier_r": "calentamiento del disipador por vatio"
+      }
+    }
+  }
+}

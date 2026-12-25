@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "frets": {
+      "view_neck": "A guitar's neck from above with 20 frets, a finger on one of them, the sounding string up to the saddle",
+      "view_misses": "Chart: by how many cents each fret's note is too high or too low",
+      "view_rows": "The same neck three times, from the nut, from the 5th and from the 12th fret, the rest of the string drawn to one length each time",
+      "scene": {
+        "gap": "{{mm}} mm",
+        "left": "{{mm}} mm left"
+      },
+      "chart": {
+        "axis_cents": "cents too high",
+        "axis_fret": "fret",
+        "caption": "How far each note is from the one wanted: up is too high, down too low. The large dot is your fret. Watch the numbers on the left, they change with the rule."
+      },
+      "rows": {
+        "whole": "The whole neck",
+        "from": "From fret {{fret}}, drawn {{times}} times as large",
+        "caption": "In colour are the fifth and the twelfth fret, counted from the start of each row."
+      },
+      "at": {
+        "neck": "Before you lies the neck of a guitar with 20 frets. From the nut, the end near the tuning pegs, to the saddle on the guitar's body the string measures 648 mm. Press it down behind a fret, and only the piece up to the saddle sounds.",
+        "guess": "The first fret lies 36.4 mm from the nut, the twentieth only 12.1 mm after the nineteenth. Yet from fret to fret the note always rises by a semitone. Why are the steps not the same size?"
+      },
+      "play": {
+        "title": "Press a fret",
+        "hint": "Walk your finger up the neck. Then lay the frets at equal distances and see what becomes of the notes.",
+        "caption": "The nut on the left, the saddle on the right. Above stands the distance from the fret before, below the length up to the saddle before it is moved. With the other rules small triangles show where the frets would lie by the twelfth root.",
+        "rule": "How the frets are laid",
+        "rules": {
+          "root": "Twelfth root",
+          "eighteen": "Rule of 18",
+          "even": "Equal steps"
+        },
+        "fret": "Fret pressed",
+        "setback": "Saddle further away",
+        "setback_hint": "By so much the saddle stands further from the nut than reckoned. Negative means nearer.",
+        "cure": "Put the saddle right",
+        "string": "String, 1 is the highest",
+        "action": "Height of the string over the 12th fret",
+        "action_hint": "The higher it lies, the more the finger has to stretch it.",
+        "scale": "Reckoned string length",
+        "scale_hint": "648 mm are 25½ inches, a usual measure for guitars with steel strings.",
+        "gap_tile": "Distance from the fret before",
+        "left_tile": "Rest up to the saddle",
+        "part_tile": "One part in so many",
+        "length_tile": "Error from the length",
+        "stretch_tile": "Error from the stretch",
+        "stiffness_tile": "Error from the stiffness",
+        "status": {
+          "right": "Fret {{fret}} should give {{hz}} Hz. The note is right to within 1 cent.",
+          "sharp": "Fret {{fret}} should give {{hz}} Hz. The note is {{cents}} cents too high.",
+          "flat": "Fret {{fret}} should give {{hz}} Hz. The note is {{cents}} cents too low.",
+          "even": "With equal steps the octave at most is roughly right."
+        }
+      },
+      "model": {
+        "intro": "A string sounds higher the shorter it is: half the length gives twice the frequency, the octave. The octave has twelve semitones, and each is to be an equally large step for the ear. Then every semitone multiplies the frequency by the same number, the twelfth root of 2, about 1.0595.",
+        "length": "Each fret divides the sounding length by this number. After twelve frets it is halved.",
+        "gap": "This is what a fret takes away: always the same part of what was left before it, 1 part in 17.817 or 5.6 %.",
+        "numbers": "With 648 mm that is 36.4 mm at first, 19.3 mm at the twelfth fret and 12.1 mm at the twentieth. Beyond the octave each step is half as large as twelve frets before.",
+        "eighteen": "Guitar makers used to take simply an eighteenth of the rest. That makes every semitone 1.05 cents too small, and the twelfth fret lies 2.4 mm too near the nut. A cent is a hundredth of a semitone.",
+        "press": "Pressing adds something the bare division does not know. The finger pushes the string down and stretches it. And a real string is stiff. Both make the note higher.",
+        "stretch": "By so much the stretched string sounds higher. A little more length gives much more pull, for steel is hard to stretch.",
+        "stiffness": "Only this far from the fret does the stiff string really begin to swing. The sounding part is shorter by this piece, and the shorter the string, the more it matters.",
+        "sound": "In the model the lowest string sounds 14.9 cents too high at the twelfth fret: 10.6 from the stretch and 4.6 from the stiffness, while the string's slight slant takes off 0.3. At the first fret it is 0.9 cents, at the twentieth 32."
+      },
+      "computed": {
+        "solved": "The page works with closed formulas, without time steps. The open string counts as rightly tuned.",
+        "miss": "A note's whole error: the ratio of the sounding lengths, and the stretch, minus the semitones wanted.",
+        "saddle": "This is how far the saddle has to go back, roughly. The page looks for the exact value at which the twelfth fret meets the octave: 5.4 mm for the lowest string, where the rule of thumb gives 5.7.",
+        "source": "The weight and thickness of the six strings come from the calculator of the guitar maker R. M. Mottola. His own model asks for 4 to 5 % more shift for the same strings. For the wound strings only the steel core counts for stretch and stiffness.",
+        "left_out": "Left out is that at the nut the string mostly lies a little above the frets, and that the finger presses it even lower behind the fret. Both stretch it more. In an experiment at Loyola Marymount University with a steel string all fretted notes sounded too high, the first fret the most; this model does not show that. The bending of the neck is missing too."
+      },
+      "sweet": {
+        "answer": "Because every semitone shortens the string by the same share, not by the same length. A share of less is less.",
+        "same": "That is why the neck from any fret on looks like the whole neck, only smaller. Enlarge the rest to the full length, and the frets lie in the same places again.",
+        "saddle": "One trick cures the finger's error almost everywhere at once. Stretch and stiffness disturb more the shorter the rest is, and a shifted saddle works the same way. For the lowest string 5.4 mm are enough in the model: after that all 20 frets are right to within half a cent. Each string needs a value of its own, which is why many guitars have a slanted saddle.",
+        "forgive": "The old rule of 18 makes the notes too low, the finger makes them too high. On the lowest string the two cancel in the model to within 2.2 cents up to the twelfth fret, without any shifted saddle. On the highest string, 2.4 mm above the twelfth fret, the note there stays 7 cents too low.",
+        "temperament_link": "Why the octave is divided into twelve equal steps at all:",
+        "pluck_link": "What the string does once it is plucked:"
+      },
+      "symbols": {
+        "L": "sounding length from fret n to the saddle",
+        "L0": "length of the open string",
+        "Lb": "sounding length at the fret before",
+        "n": "number of the fret",
+        "g": "distance from the fret before",
+        "S": "error from the stretch",
+        "E": "modulus of elasticity: how hard steel is to stretch",
+        "A": "cross-section of the steel",
+        "T": "pull in the string",
+        "delta": "stretch when pressed, as a share of the string's length",
+        "b": "piece at the fret that hardly swings",
+        "d": "thickness of the steel",
+        "m": "the note's error, in cents",
+        "c": "shift of the saddle",
+        "H": "height of the string over the 12th fret"
+      }
+    },
+    "checks": {
+      "cases": {
+        "frets": {
+          "part": {
+            "title": "One part in 17.817",
+            "setting": "Twelfth root, first fret.",
+            "reads": "The first step fits 17.817 times into the whole string.",
+            "why": "Checks the division against the number guitar makers reckon with today."
+          },
+          "eighteen": {
+            "title": "The twelfth fret by the rule of 18",
+            "setting": "String length 565 mm, an eighteenth of the rest taken twelve times.",
+            "reads": "Twelve times 17 parts in 18 remain, and the fret lies where the missing part ends.",
+            "why": "Checks the old rule against the table James Buckland published with the Guild of American Luthiers."
+          },
+          "third": {
+            "title": "At the 19th fret a third remains",
+            "setting": "Twelfth root, nineteenth fret.",
+            "reads": "An octave and a fifth higher means about a third of the length.",
+            "why": "Checks a fret beyond the octave: 216.2 mm remain, an exact third would be 216.0."
+          },
+          "thin": {
+            "title": "The saddle for the thinnest string",
+            "setting": "Highest string, 2.4 mm over the twelfth fret, string length 647.7 mm.",
+            "reads": "Wanted is the shift at which the octave is right.",
+            "why": "Checks stretch and stiffness together against a guitar maker's model: 2.06 mm here, 2.14 there."
+          },
+          "thick": {
+            "title": "The saddle for the thickest string",
+            "setting": "Lowest string, 3.2 mm over the twelfth fret, string length 647.7 mm.",
+            "reads": "Wanted is the shift at which the octave is right.",
+            "why": "Checks the same at the other end: 5.36 mm here, 5.65 there. The other model tunes the string as if the saddle still stood in its old place."
+          },
+          "flat": {
+            "title": "What the rule of 18 loses in an octave",
+            "setting": "Rule of 18, twelfth fret, the string lying on the frets.",
+            "reads": "Twelve steps of 18 to 17 in cents, minus the 1200 cents of an octave.",
+            "why": "Checks the lengths alone, without a finger: 12.54 cents too low.",
+            "step": "The source gives the ratio 17 to 18 for every fret and the conversion into cents. Applied twelve times and set against the octave, that is the error."
+          }
+        }
+      },
+      "symbols": {
+        "frets_p": "so many parts the rest has, one of them is the step",
+        "frets_x12": "distance from the nut to the twelfth fret",
+        "frets_L0": "length of the open string",
+        "frets_L19": "sounding length from the 19th fret on",
+        "frets_c": "shift of the saddle",
+        "frets_m12": "error of the note at the twelfth fret"
+      }
+    }
+  }
+}

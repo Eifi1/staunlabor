@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "ventriloquist": {
+      "at": {
+        "stage": "Somebody sits on a stage with a puppet beside them. The puppet’s mouth opens and shuts, and one hears it speak. Yet every word comes from the mouth next to it, which hardly moves.",
+        "you": "Here you sit in the audience. Every word gets three dots: where the ear alone puts it, where the eye sees the mouth, and where one hears it. Then you blur the picture. The dots come from a model, not from your own ears."
+      },
+      "view_stage": "A ventriloquist and his puppet, below them three bell curves: where the ear, the eye and both together place the voice",
+      "view_trick": "How much the eye counts, over the blur of the picture: a curve falling from almost a hundred per cent towards nought",
+      "scene": {
+        "performer": "ventriloquist",
+        "puppet": "puppet",
+        "heard": "heard here",
+        "ear": "ear",
+        "eye": "eye",
+        "both": "both",
+        "axis": "to the side of the ventriloquist’s mouth, °"
+      },
+      "chart": {
+        "share": "how much the eye counts",
+        "blur": "the eye’s scatter, °"
+      },
+      "play": {
+        "title": "Let the puppet speak",
+        "hint": "What do you think: where does the voice come from when the picture blurs?",
+        "caption": "Each bell shows how often a reading lands where; the narrower, the sharper. Every word puts a dot in each row, the newest a large one. Dots beyond the scale are left out. The blur drawn on the stage only hints at the eye’s scatter.",
+        "clear": "Clear",
+        "equal": "Like the ear",
+        "fog": "Thick fog",
+        "eye": "The eye’s scatter",
+        "eye_hint": "This is how far off the eye usually is when it has to say where the mouth moves. The blurrier the picture, the more.",
+        "ear": "The ear’s scatter",
+        "ear_hint": "This is how far off the ear alone usually is when it has to say where the voice comes from.",
+        "apart": "Distance between the two mouths",
+        "apart_hint": "As seen from your seat, sideways. From 3 m away, 8° are 42 cm.",
+        "heard_tile": "Heard at",
+        "heard_note": "on average, from the ventriloquist’s mouth",
+        "share_tile": "How much the eye counts",
+        "share_note": "the ear counts for the rest",
+        "spread_tile": "Scatter of both together",
+        "spread_note": "smaller than for either sense alone",
+        "status": {
+          "eye": "The eye is sharper than the ear. In this model the voice is heard on average {{heard}}° beside the ventriloquist; the puppet’s mouth is at {{apart}}°.",
+          "ear": "Now the ear is sharper than the eye. In this model the voice is heard on average only {{heard}}° beside the ventriloquist; the puppet’s mouth is at {{apart}}°.",
+          "middle": "Eye and ear are equally sharp. In this model the voice is heard on average at {{heard}}°, midway between the ventriloquist and the puppet’s mouth at {{apart}}°."
+        },
+        "silent": "The puppet has not said anything yet.",
+        "counted": "Words spoken: {{said}}. Heard nearer the puppet than the ventriloquist: {{heard}}. By the ear alone it would be {{ear}}."
+      },
+      "sweet": {
+        "trick": "Nobody throws their voice. The brain has two readings of where it comes from and averages them, and the sharper one counts for more. With a clear view that is almost always the eye: in this model it counts for 95 %, and the voice moves 7.6 of the 8° over to the puppet.",
+        "blur": "But the eye does not win because it is the eye. Once the picture is so blurred that both scatter equally, the voice is heard midway. At a scatter of 30° the eye counts for only 9 %, and the voice stays almost with the ventriloquist.",
+        "caption": "How much the eye counts in this model when the ear scatters by 9.2°. The three dots are the three pictures above: clear, like the ear and thick fog.",
+        "gain": "The mistake is the price of something useful. When sight and sound really belong together, the average is sharper than either sense alone. Here, with a clear view, 96 of 100 words in the model land nearer the puppet; by the ear alone it would be 33. Television profits from the same thing: the voices seem to come from the lips, not from the loudspeaker."
+      },
+      "model": {
+        "intro": "Ask somebody again and again where a sound comes from, and the answers do not all fall on one spot. They scatter about it like a bell curve. With the eye it is the same, only mostly narrower. How wide the bell is, is told by its scatter σ: some two thirds of the answers are off by no more than that. At the start the eye scatters by 2.14° here and the ear by 9.2°, 4.3 times as widely.",
+        "weight": "How much the eye counts. Each sense counts by one over the square of its scatter. With a clear view the eye therefore counts some 18 times as much as the ear, 95 % against 5 %.",
+        "place": "This is where the voice is heard on average, measured from the ventriloquist’s mouth: moved over to the puppet by the eye’s share.",
+        "spread": "How widely the average scatters. It is always less than for either sense alone. With a clear view the ear adds only little: 2.08° instead of 2.14°. If both scatter by 9.2°, 6.5° are left.",
+        "measured": "David Alais and David Burr (2004) measured this with blobs of light and clicks. Blobs that were easy to see drew the sound to them. With very blurred ones it was the other way round, the sound drew the picture. In between, the answer lay in the middle. The scatters at the start, 2.14° and 9.2°, come from other work, by Konrad Körding and others (2007), with short pictures and noises in a laboratory, not from a stage.",
+        "untrained": "People do not always reckon quite so neatly. David Meijer and others repeated the experiment in 2019 with 36 untrained people. On average the scatter fell as the model says. But the eye counted for more than the model grants it.",
+        "one_source": "And the model takes it for granted that mouth and voice belong together. In reality the brain has to settle that first as well. In the experiment by Körding and others the picture shifted the sound less than if people had been certain of it. That is why on stage the ventriloquist moves the puppet’s mouth in time with the words, and his own hardly at all.",
+        "to_locate": "How the ear tells at all where a sound comes from:",
+        "to_soundflash": "The ear can fool the eye as well, and there the brain decides whether the two belong together:"
+      },
+      "computed": {
+        "closed": "There is no differential equation here. Place and scatter follow from the background’s three formulas. Only the single words are left to chance.",
+        "word": "One word: the ear reads a place that scatters about the ventriloquist, the eye one that scatters about the puppet. The word is heard at the weighted mean of the two.",
+        "draws": "A word’s two random numbers come from a random generator and follow the bell curve. They stay the same when you move a slider: the dots wander, the luck does not change. A restart draws new ones.",
+        "left_out": "Not in the model: whether the brain matches mouth and voice at all, that untrained people trust the eye more, height and distance, and the art of speaking almost without lips. That is why the pull towards the puppet does not slacken here even when the two are far apart."
+      },
+      "symbols": {
+        "wV": "the eye’s weight, between 0 and 1",
+        "sV": "the eye’s scatter",
+        "sA": "the ear’s scatter",
+        "sAV": "scatter of both together",
+        "d": "distance from the ventriloquist’s mouth to the puppet’s",
+        "heard": "where the voice is heard on average",
+        "both_spreads": "the ear’s scatter and the eye’s",
+        "xA": "where the ear puts this word",
+        "xV": "where the eye sees it",
+        "s": "where it is heard",
+        "z": "two random numbers from the bell curve about nought with scatter 1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ventriloquist_wV": "the eye’s weight, between 0 and 1",
+        "ventriloquist_sV": "the eye’s scatter",
+        "ventriloquist_sA": "the ear’s scatter",
+        "ventriloquist_sAV": "scatter of both together",
+        "ventriloquist_d": "distance from the ventriloquist’s mouth to the puppet’s",
+        "ventriloquist_heard": "where the voice is heard on average",
+        "ventriloquist_x": "a place, from the ventriloquist’s mouth",
+        "ventriloquist_p": "the two bell curves multiplied together",
+        "ventriloquist_w": "any weight of the eye, between 0 and 1"
+      },
+      "cases": {
+        "ventriloquist": {
+          "weight": {
+            "title": "With a clear view the eye counts for 95 %",
+            "setting": "Eye 2.14°, ear 9.2°, distance 8°.",
+            "reads": "The eye’s weight: the square of the ear’s scatter, divided by the sum of both squares.",
+            "why": "Checks that the sharper sense counts for more, not the less sharp one. With the two squares swapped, 5 % would come out."
+          },
+          "spread": {
+            "title": "Together the two scatter by 2.08°",
+            "setting": "Eye 2.14°, ear 9.2°, distance 8°.",
+            "reads": "The product of both scatters, divided by the root of the sum of their squares.",
+            "why": "Checks that two senses together are sharper than the better one alone. A plain average that counts both alike would scatter by 4.7° here, more than the eye alone."
+          },
+          "middle": {
+            "title": "If both scatter alike, the voice comes from the middle",
+            "setting": "Eye 9.2°, ear 9.2°, distance 8°.",
+            "reads": "Half the distance between the two mouths.",
+            "why": "Checks the case Alais and Burr found in between: neither sense dominates, and the answer follows the mean position. If the eye had precedence of its own, it would lie with the puppet."
+          },
+          "product": {
+            "title": "Two bells multiplied together give 7.59°",
+            "setting": "Eye 2.14°, ear 9.2°, distance 8°.",
+            "reads": "The middle of the curve that arises when both bells are multiplied place by place.",
+            "why": "Checks the weighted mean by another way: a place is likely if it fits both readings.",
+            "step": "That the product of two bell curves is one again stands in the paper by Körding and others. Here it is summed point by point, in steps of a hundredth of a degree from −80° to 80°, without the formula for the weight."
+          },
+          "least": {
+            "title": "No other weight scatters less",
+            "setting": "Eye 2.14°, ear 9.2°, distance 8°.",
+            "reads": "The smallest scatter any weight of the eye can reach.",
+            "why": "Checks that the model really takes the best possible average, not merely a sensible one.",
+            "step": "That this average scatters least is said by the paper of Meijer and others. Here the weight is searched for instead of worked out: the span from 0 to 1 is shortened by a third 80 times, always on the worse side."
+          },
+          "swapped": {
+            "title": "Eye and ear swapped: the voice stays at 0.41°",
+            "setting": "Eye 9.2°, ear 2.14°, distance 8°.",
+            "reads": "The distance times the weight that was left to the ear with a clear view.",
+            "why": "Checks that the model favours neither sense. The same numbers swapped must give the mirror image, as Alais and Burr found with very blurred pictures: the sound draws the picture.",
+            "step": "The formula for the weights stands in the paper by Meijer and others. If eye and ear swap their scatters, they swap their weights too: 5.1 % of 8°."
+          }
+        }
+      }
+    }
+  }
+}

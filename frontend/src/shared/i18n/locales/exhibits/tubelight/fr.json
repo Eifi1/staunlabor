@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "tubelight": {
+      "view_tube": "Un tube fluorescent ouvert : des électrons passent près d’atomes de mercure, l’ultraviolet va vers la paroi, la lumière visible vers l’extérieur",
+      "view_bars": "Barres : quel pourcentage de l’électricité finit en lumière, en chaleur dans la poudre, en chaleur dans le gaz et les électrodes, et dans le verre",
+      "view_chart": "Courbe : la lumière du tube selon l’épaisseur du revêtement",
+      "view_quantum": "Barres : l’énergie d’un quantum ultraviolet et ce qu’en gardent les lumières rouge, verte et bleue",
+      "scene": {
+        "unseen": "ultraviolet",
+        "seen": "lumière visible",
+        "mercury": "atome de mercure",
+        "electron": "électron"
+      },
+      "bars": {
+        "light": "Lumière qui sort",
+        "coat_heat": "Chaleur dans la poudre",
+        "gas_heat": "Chaleur dans le gaz et les électrodes",
+        "glass": "Ultraviolet perdu dans le verre",
+        "caption": "Voici où finit, dans le modèle, l’électricité que consomme le tube. Le total fait 100 %."
+      },
+      "chart": {
+        "axis": "Épaisseur du revêtement, en couches",
+        "caption": "La lumière en pourcentage du maximum que ce revêtement peut donner. Le point montre votre tube."
+      },
+      "quantum": {
+        "caption": "En haut, un quantum ultraviolet du mercure. Dessous, ce que les lumières rouge, verte et bleue gardent de son énergie. Le reste de la barre devient de la chaleur."
+      },
+      "at": {
+        "tube": "Un tube fluorescent est allumé dans le noir. Il contient un gaz très dilué avec un peu de vapeur de mercure. Le courant est fait d’électrons. Ils heurtent les atomes de mercure, et ceux-ci émettent de la lumière. La plus grande partie est de l’ultraviolet, que personne ne voit.",
+        "coat": "L’intérieur du verre est couvert d’une poudre blanche. Amincissez ce revêtement jusqu’à ce qu’il disparaisse : que reste-t-il de la lumière ? Et le tube brille-t-il toujours plus quand le revêtement s’épaissit ?"
+      },
+      "play": {
+        "title": "Épaissir et amincir le revêtement",
+        "hint": "Mettez l’épaisseur du revêtement à 0, puis augmentez-la lentement. Choisissez ensuite une seule poudre.",
+        "caption": "Le tube, ouvert dans sa longueur. Tout est fortement ralenti, et le revêtement est dessiné bien trop épais. Points gris à la paroi : des quanta qui ne donnent pas de lumière dehors. Dans un tube branché au secteur, les électrons vont et viennent, ici ils ne vont que dans un sens.",
+        "coat": "Poudre",
+        "coats": {
+          "warm": "Blanc chaud",
+          "neutral": "Blanc neutre",
+          "cool": "Blanc froid",
+          "red": "Rouge seul",
+          "green": "Vert seul",
+          "blue": "Bleu seul"
+        },
+        "layers": "Épaisseur du revêtement, en couches de grains",
+        "layers_hint": "0 : verre nu. Les grains se posent au hasard, un revêtement mince a donc des trous.",
+        "power": "Puissance électrique",
+        "lumens_tile": "Lumière",
+        "lumens_w_tile": "Lumière par watt",
+        "quanta_tile": "Sur 100 quanta ultraviolets deviennent lumière",
+        "uv_tile": "Un quantum ultraviolet, en moyenne",
+        "visible_tile": "Un quantum visible, en moyenne",
+        "bulb_tile": "Ampoule donnant autant de lumière",
+        "status": {
+          "bare": "Sans poudre, il fait presque noir : {{lumens}} lm. L’ultraviolet finit dans le verre.",
+          "thin": "Le revêtement a des trous : sur 100 quanta ultraviolets, {{missed}} ne touchent aucun grain. {{out}} quittent le tube en lumière visible.",
+          "good": "Presque chaque quantum ultraviolet touche un grain. Sur 100, {{out}} quittent le tube en lumière visible.",
+          "thick": "Le revêtement capte pratiquement tout l’ultraviolet. Mais il retient aussi plus de lumière visible : sur 100 quanta, {{out}} ressortent en lumière."
+        }
+      },
+      "model": {
+        "gas": "La lumière vient par petites portions, les quanta. Dans le tube, le mercure émet surtout des quanta ultraviolets de 254 nm et de 185 nm. Seules quelques raies faibles sont visibles, elles donnent au tube sans poudre sa lueur bleu-vert.",
+        "quantum": "Plus la longueur d’onde est courte, plus un quantum a d’énergie. À 254 nm, il a 4,89 eV, à 185 nm 6,72 eV. Un quantum visible du tube blanc neutre a 2,25 eV en moyenne.",
+        "one": "Quand un quantum ultraviolet touche un grain de la poudre, le grain l’absorbe et émet en échange au plus un quantum visible. C’est la fluorescence.",
+        "rest": "Ce que le quantum visible a en moins reste dans la poudre sous forme de chaleur.",
+        "coat": "Les grains sont posés au hasard sur le verre. Avec une couche en moyenne, 37 % de la paroi reste nue, avec quatre couches encore 2 %. En contrepartie, chaque couche retient aussi un peu de lumière visible, 1,9 % dans le modèle.",
+        "share": "Voici combien de quanta ressortent en lumière : captés, rendus et passés à travers le revêtement.",
+        "numbers": "Avec quatre couches, 100 quanta ultraviolets donnent 79 quanta visibles dans le modèle. Pourtant, seuls 29 % de l’électricité finissent en lumière. 52 % chauffent la poudre, 17 % le gaz et les électrodes, et 1,5 % se perdent dans le verre. Sans poudre, il reste 3 % de la lumière. Une couche donne 69 %, douze couches donnent 88 %.",
+        "real": "Le modèle est trop lumineux. Avec 40 W, il donne 3941 lm, alors qu’un tube mesuré à trois poudres a donné 3400 lm. Il omet des pertes et compte le même rendement de 87 % pour toutes les poudres.",
+        "start": "Pour s’allumer, un long tube a besoin d’une tension bien plus élevée que pour rester allumé. Dans l’ancien montage, un petit interrupteur, le starter, chauffe d’abord les électrodes. Puis il coupe le courant dans une bobine, le ballast, et celle-ci répond par une pointe de tension. Une fois le tube allumé, le ballast limite le courant. Sans lui, le courant ne cesserait de croître. Le modèle ne commence qu’après.",
+        "franckhertz_link": "Pourquoi un atome de mercure ne prend que des portions entières :",
+        "fluorescence_link": "D’autres substances qui rendent l’ultraviolet visible :",
+        "led_link": "De la lumière sans gaz et sans mercure :"
+      },
+      "computed": {
+        "shares": "Deux tiers de l’électricité deviennent de la lumière de 254 nm. Encore 10 à 20 % deviennent de la lumière de 185 nm, ici 15 %. C’est ce que dit une synthèse de deux chercheurs en lampes, parue en 1998. Pour les raies visibles du mercure, 1 % est supposé.",
+        "lumens": "Les lumens comptent la clarté que l’œil voit. Il est bien plus sensible au vert qu’au rouge ou au bleu. C’est pourquoi la poudre verte seule donne environ 7700 lm, la rouge 3500 lm et la bleue 500 lm, pour autant de quanta.",
+        "colours": "Les trois blancs sont des spectres mesurés de tubes typiques, publiés par la Commission internationale de l’éclairage, la CIE. Les raies visibles du mercure y sont déjà, elles comptent donc ici deux fois. Cela fait environ 3 %. Une poudre seule est calculée avec sa raie la plus forte uniquement : 611, 543 ou 450 nm.",
+        "best": "La synthèse donne environ quatre grains comme meilleure épaisseur. La perte par couche en est tirée, et non l’inverse.",
+        "left_out": "Sont omis l’ultraviolet que le revêtement renvoie, la lumière qui reste aux extrémités, le vieillissement, la température du tube, le scintillement du secteur et la perte dans le ballast. Qu’un quantum de 185 nm agisse aussi bien qu’un quantum de 254 nm est supposé ; ce n’est pas vrai de toutes les poudres."
+      },
+      "sweet": {
+        "answer": "Un tube fluorescent brille en deux étapes. Le courant fait émettre à la vapeur de mercure un ultraviolet invisible. La poudre blanche sur le verre l’absorbe et rend de la lumière visible.",
+        "price": "La poudre échange quantum contre quantum, non énergie contre énergie. Un quantum visible du tube blanc a en moyenne moins de la moitié de l’énergie d’un quantum ultraviolet. Dans le modèle, avec quatre couches, un peu plus de la moitié de l’électricité devient donc de la chaleur dans la poudre, bien que presque chaque quantum touche un grain.",
+        "two": "L’énergie de 4,89 eV suffirait tout juste pour deux quanta visibles. Les poudres d’ici en donnent un au plus."
+      },
+      "symbols": {
+        "E": "énergie d’un quantum",
+        "h": "constante de Planck",
+        "c": "vitesse de la lumière",
+        "lambda": "longueur d’onde",
+        "Q": "chaleur qui reste dans la poudre",
+        "Euv": "énergie du quantum ultraviolet",
+        "El": "énergie du quantum visible",
+        "Nl": "quanta visibles qui sortent",
+        "Nuv": "quanta ultraviolets du mercure",
+        "eta": "rendement : quanta visibles par quantum ultraviolet capté, ici 0,87",
+        "n": "épaisseur du revêtement en couches de grains",
+        "b": "lumière visible perdue par couche",
+        "Phi": "flux lumineux, tel que l’œil le voit",
+        "K": "lumens par watt pour le vert le plus clair, 683",
+        "P": "puissance électrique",
+        "a": "part de l’électricité qui sort en lumière de cette longueur d’onde",
+        "V": "sensibilité de l’œil, au plus 1",
+        "nbest": "épaisseur qui donne le plus de lumière"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tubelight": {
+          "frequency": {
+            "title": "La raie de 253,7 nm : 1182,5 THz",
+            "setting": "Blanc neutre, quatre couches, 40 W.",
+            "reads": "L’énergie d’un quantum dit combien de fois par seconde sa lumière oscille.",
+            "why": "Vérifie l’énergie du quantum le plus important avec la fréquence que donne Wikipédia. La page trouve 1181,7 THz."
+          },
+          "stokes": {
+            "title": "De l’ultraviolet, il reste 45 % de l’énergie",
+            "setting": "Blanc neutre, quatre couches, 40 W.",
+            "reads": "L’énergie moyenne d’un quantum visible divisée par celle d’un quantum ultraviolet.",
+            "why": "Vérifie la plus grande perte du tube. La source compte avec 2,5 et 5,5 eV arrondis, la page avec 2,25 et 5,14 eV. Cela donne 43,8 %."
+          },
+          "output": {
+            "title": "Un tube mesuré : 3400 lm avec 40 W",
+            "setting": "Blanc neutre, quatre couches, 40 W.",
+            "reads": "Chaque longueur d’onde compte autant que l’œil la voit.",
+            "why": "Vérifie tout le calcul, de l’électricité à l’œil, avec un vrai tube. Le modèle est 16 % trop lumineux, car il omet des pertes."
+          },
+          "optimum": {
+            "title": "Le meilleur revêtement : quatre grains d’épaisseur",
+            "setting": "Blanc neutre, 40 W, toutes les épaisseurs de 0 à 12 couches.",
+            "reads": "Plus de grains captent plus d’ultraviolet, mais retiennent plus de lumière. Le mieux est entre les deux.",
+            "why": "Vérifie où le tube est le plus lumineux. La perte par couche a été choisie d’après ce nombre. La seule nouveauté est que la lumière propre du mercure déplace à peine l’optimum, à 3,97."
+          },
+          "colour": {
+            "title": "Le blanc neutre dans le diagramme des couleurs : x = 0,3805",
+            "setting": "Blanc neutre, quatre couches, 40 W.",
+            "reads": "La part de la première des trois valeurs avec lesquelles la CIE décrit toute couleur.",
+            "why": "Vérifie le spectre mesuré du revêtement et sa conversion en couleur avec la valeur publiée pour ce tube (FL11)."
+          },
+          "red": {
+            "title": "Rouge seul : 26,5 % de l’électricité deviennent lumière",
+            "setting": "La poudre rouge seule, quatre couches, 40 W.",
+            "reads": "Pour chaque raie ultraviolette : sa part de l’électricité, fois sa longueur d’onde divisée par celle de la lumière rouge. Puis le rendement, la part captée et la part qui passe. S’y ajoute la lumière propre du mercure.",
+            "why": "Vérifie à la main l’échange quantum contre quantum, avec une seule couleur.",
+            "step": "Le nombre de quanta suit la puissance fois la longueur d’onde. Si un quantum de 253,7 nm devient un quantum de 611 nm, il reste la part 253,7/611 de son énergie. Les parts des raies sont dans la synthèse, 15 % et 1 % sont choisis. La page compte avec un rendement de 87 % pour toutes les poudres. Ce chiffre est celui d’une poudre verte ; celui de la rouge est proche de 1, selon la synthèse."
+          }
+        }
+      },
+      "symbols": {
+        "tubelight_f": "fréquence de la lumière",
+        "tubelight_E": "énergie d’un quantum",
+        "tubelight_h": "constante de Planck",
+        "tubelight_c": "vitesse de la lumière",
+        "tubelight_lambda": "longueur d’onde",
+        "tubelight_El": "énergie moyenne d’un quantum visible",
+        "tubelight_Euv": "énergie moyenne d’un quantum ultraviolet",
+        "tubelight_Phi": "flux lumineux",
+        "tubelight_K": "lumens par watt pour le vert le plus clair, 683",
+        "tubelight_P": "puissance électrique",
+        "tubelight_a": "part de l’électricité qui sort en lumière de cette longueur d’onde",
+        "tubelight_V": "sensibilité de l’œil, au plus 1",
+        "tubelight_n": "épaisseur du revêtement en couches de grains",
+        "tubelight_b": "lumière visible perdue par couche",
+        "tubelight_x": "position horizontale dans le diagramme des couleurs de la CIE",
+        "tubelight_XYZ": "les trois valeurs de couleur de la lumière",
+        "tubelight_s": "part de l’électricité qui sort en lumière",
+        "tubelight_s12": "parts des raies de 253,7 et 184,45 nm, 2/3 et 0,15",
+        "tubelight_s0": "part des raies visibles du mercure, 0,01",
+        "tubelight_l12": "longueurs d’onde des deux raies ultraviolettes",
+        "tubelight_lr": "longueur d’onde de la lumière rouge, 611",
+        "tubelight_eta": "rendement, 0,87",
+        "tubelight_g": "part captée de l’ultraviolet",
+        "tubelight_d": "part de la lumière visible qui passe"
+      }
+    }
+  }
+}

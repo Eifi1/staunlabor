@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "zeroknowledge": {
+      "at": {
+        "game": "Eine Karte ist mit drei Farben so gefärbt, dass zwei Nachbarn nie dieselbe Farbe haben. Ihr Gegenüber behauptet, eine solche Färbung zu kennen, will sie aber nicht zeigen: Über jedem Land liegt eine Kappe. Sie nennen eine Grenze, und die Kappen der beiden Länder daran werden gelüftet. Sind die Farben gleich, war es ein Bluff.",
+        "try": "Danach wird alles wieder zugedeckt, und die drei Farben werden zufällig untereinander getauscht. Dann fragen Sie weiter. Lassen Sie zuerst jemanden antworten, der die Färbung kennt, und dann jemanden, der blufft."
+      },
+      "view_map": "Karte mit verdeckten Ländern: An der gefragten Grenze sind zwei aufgedeckt",
+      "view_notes": "Ihre Notizen auf der Karte: welche Farben jedes Land bisher gezeigt hat",
+      "view_chart": "Diagramm: die Chance eines Bluffs, so viele Runden zu überstehen",
+      "view_tapes": "Zwei Filme mit je acht Runden: immer zwei verschiedene Farben an einer Grenze",
+      "chart": {
+        "axis": "Runden",
+        "map": "auf dieser Karte",
+        "half": "wenn jede zweite Frage den Bluff trifft",
+        "enough": "noch 1 %",
+        "now": "bis hierher"
+      },
+      "play": {
+        "title": "Fragen Sie nach einer Grenze",
+        "hint": "Tippen Sie auf eine Grenze, oder lassen Sie den Zufall fragen. Kreis, Quadrat und Dreieck stehen immer für dieselben drei Farben.",
+        "ask": "Zufällige Grenze",
+        "series": "+{{rounds}} Runden",
+        "caption": "Grau mit Fragezeichen: verdeckt. Dicke Linie: die gefragte Grenze, rot bei zwei gleichen Farben. Leere Flächen sind Seen.",
+        "notes_caption": "Ihre Notizen: wie oft jedes Land welche Farbe gezeigt hat. Weil die Farben jedes Mal getauscht werden, zeigt mit der Zeit jedes Land alle drei, und das sagt nichts.",
+        "notes_caption_known": "Ihre Notizen: Ohne Tausch gilt jede gesehene Farbe auch in der nächsten Runde. Stück für Stück entsteht die Färbung.",
+        "chart_caption": "Wie wahrscheinlich ein Bluff mit nur einer falschen Grenze so viele Runden unentdeckt bleibt.",
+        "prover": "Ihr Gegenüber",
+        "provers": {
+          "knows": "Kennt eine Färbung",
+          "cheats": "Blufft"
+        },
+        "map": "Karte",
+        "map_borders": "{{borders}} Grenzen",
+        "shuffle": "Farben vor jeder Runde tauschen",
+        "shuffle_hint": "Ohne Tausch verrät der Beweis nach und nach das ganze Geheimnis.",
+        "shuffle_cheat": "Wer blufft, tauscht immer: Sonst würden sich die Farben eines Landes mit der Zeit widersprechen.",
+        "peek": "Unter alle Kappen schauen",
+        "peek_hint": "Nur zum Verstehen: Im echten Beweis bekommen Sie das nie zu sehen. Bei einem Bluff ist die falsche Grenze rot.",
+        "rounds_tile": "Gespielte Runden",
+        "cheat_tile": "Chance eines Bluffs, so weit zu kommen",
+        "half_tile": "Dasselbe, wenn jede zweite Frage trifft",
+        "needed_tile": "Runden, bis es höchstens 1 % ist",
+        "status": {
+          "start": "Noch ist alles verdeckt. Nach welcher Grenze fragen Sie?",
+          "running": "Zufällige Grenzen werden aufgedeckt …",
+          "passed": "Runde {{round}} bestanden: zwei verschiedene Farben. Ein Bluff käme bei zufälligen Fragen mit einer Chance von {{percent}} % so weit.",
+          "passed_tiny": "Runde {{round}} bestanden: zwei verschiedene Farben. Ein Bluff käme bei zufälligen Fragen mit einer Chance von weniger als 0.01 % so weit.",
+          "caught": "Runde {{round}}: zweimal dieselbe Farbe. Der Bluff ist aufgeflogen.",
+          "known_some": "Sie kennen aber schon die Farbe von {{known}} der {{countries}} Länder.",
+          "known_all": "Sie kennen aber jetzt die Farben aller {{countries}} Länder: Das Geheimnis ist verraten."
+        }
+      },
+      "model": {
+        "intro": "Eine Karte hat m Grenzen. Bewiesen werden soll nur ein Satz: «Ich kenne eine Färbung mit drei Farben, bei der keine zwei Nachbarn gleich sind.» Die Färbung selbst soll geheim bleiben.",
+        "honest": "Wer eine Färbung kennt, besteht jede Runde: An jeder Grenze liegen zwei verschiedene Farben, auch nach dem Tausch. Wer keine kennt, hat mindestens eine Grenze mit zwei gleichen Farben und kann nur hoffen, dass Sie nicht nach ihr fragen.",
+        "one": "So gross ist die Chance eines Bluffs, eine Runde zu überstehen, wenn nur eine der Grenzen falsch ist und Sie zufällig fragen. Bei 20 Grenzen sind es 95 %.",
+        "many": "Mit jeder Runde schrumpft die Chance um denselben Faktor. Nach 20 Runden sind es bei 20 Grenzen noch 35.8 %. Sicher ist da noch niemand.",
+        "enough": "So viele Runden braucht es, bis die Chance eines Bluffs höchstens 1 % beträgt: 44 bei 10 Grenzen, 90 bei 20 und 136 bei 30. Nach 270 Runden liegt sie bei 20 Grenzen unter einem Millionstel.",
+        "meaning": "Die Zahl sagt, wie oft ein Bluff so weit käme. Sie sagt nicht, wie wahrscheinlich Ihr Gegenüber blufft. Ganz ausgeschlossen ist ein Bluff nie.",
+        "cave": "Schneller geht es, wenn jede zweite Frage einen Bluff trifft. Das bekannte Beispiel ist eine ringförmige Höhle mit einer Tür, die nur ein Zauberwort öffnet: Jemand geht links oder rechts hinein, und Sie rufen erst dann, auf welcher Seite er herauskommen soll. Ohne das Wort klappt das nur jedes zweite Mal.",
+        "half": "In der Höhle halbiert jede Runde die Chance. Nach 20 Runden bleibt rund eins zu einer Million.",
+        "caps": "Alles hängt an den Kappen: Sie dürfen nicht darunter schauen, und Ihr Gegenüber darf darunter nichts mehr ändern, sobald Sie gefragt haben. Zwischen Computern ersetzt sie eine verschlüsselte Nachricht, die man später öffnen, aber nicht mehr austauschen kann. Der Beweis ist dann so sicher wie diese Verschlüsselung.",
+        "history": "Die Idee solcher Beweise ohne Verrat stammt von Shafi Goldwasser, Silvio Micali und Charles Rackoff (1985). Oded Goldreich, Silvio Micali und Avi Wigderson fanden den Beweis mit den drei Farben. Er reicht weit: Für eine ganze Klasse von Aufgaben, deren Lösung sich rasch prüfen lässt, kann man die Aufgabe in eine solche Färbung übersetzen, sofern es sichere Verschlüsselung gibt.",
+        "use": "Mit verwandten Verfahren kann man einer Website beweisen, dass man über 18 ist, ohne Namen oder Herkunftsland zu nennen: Bewiesen wird nur, dass man einen gültig unterschriebenen Pass mit diesem Alter besitzt.",
+        "more": "Mehr zu Karten und zu geteilten Geheimnissen:"
+      },
+      "computed": {
+        "maps": "Die drei Karten sind für diese Seite gezeichnet: 7, 12 und 17 Länder mit 10, 20 und 30 Grenzen. Der Browser sucht eine Färbung Land für Land und nimmt eine Farbe zurück, wenn es nicht weitergeht.",
+        "rounds": "In jeder Runde zieht ein Zufallsgenerator eine der sechs Arten, drei Farben untereinander zu tauschen, und auf Wunsch die Grenze. Nach 400 Runden ist Schluss.",
+        "cheat": "Der Bluff ist hier so gut, wie er sein kann: Nur eine einzige Grenze ist falsch, und welche, wird in jeder Runde neu ausgelost. Ein schlechterer Bluff fliegt schneller auf.",
+        "left_out": "So kleine Karten färbt jeder selbst; hier ist das Geheimnis nur gespielt. Nützlich wird der Beweis bei Aufgaben, deren Lösung auch ein Computer nicht in vernünftiger Zeit findet."
+      },
+      "sweet": {
+        "films": "Was haben Sie nach vielen Runden wirklich gesehen? Hier sind zwei Filme. Der eine zeigt acht Runden mit jemandem, der die Färbung kennt. Der andere ist erfunden: ausgelost ohne jede Karte. Welcher ist echt?",
+        "film_a": "Film A",
+        "film_b": "Film B",
+        "caption": "Über jedem Paar steht die Nummer der gefragten Grenze, darunter die beiden Farben.",
+        "which": "Echt ist Film A, aber sehen kann man das nicht. Durch den Tausch zeigt jede Grenze jedes der sechs möglichen Farbpaare gleich oft, ob jemand eine Färbung kennt oder nur würfelt.",
+        "pairs": "Die erste Farbe ist eine von dreien, die zweite eine der beiden übrigen. Jedes Paar kommt also in einem Sechstel der Runden vor.",
+        "live": "Was Sie auch selbst hätten auslosen können, verrät Ihnen nichts Neues. Überzeugt hat Sie nur, dass Sie selbst gefragt haben, und zwar erst, als alles schon zugedeckt war. Darum überzeugt der Film auch sonst niemanden: Die Fragen könnten abgesprochen sein.",
+        "answer": "Kann man also ein Geheimnis beweisen, ohne es zu verraten? Ja, bis auf einen Rest Zweifel, den Sie mit jeder Runde kleiner machen. Verraten wird nur, dass Ihr Gegenüber die Färbung kennt."
+      },
+      "symbols": {
+        "m": "Zahl der Grenzen auf der Karte",
+        "n": "Zahl der Runden",
+        "N": "nötige Runden, ganze Zahl",
+        "p1": "Chance eines Bluffs, eine Runde zu überstehen",
+        "pn": "Chance eines Bluffs, n Runden zu überstehen",
+        "hn": "dieselbe Chance, wenn jede zweite Frage trifft",
+        "ln": "natürlicher Logarithmus",
+        "w": "Anteil der Runden mit einem bestimmten Farbpaar"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "zeroknowledge_m": "Zahl der Grenzen auf der Karte",
+        "zeroknowledge_n": "Zahl der Runden",
+        "zeroknowledge_N": "nötige Runden, ganze Zahl",
+        "zeroknowledge_p": "Chance eines Bluffs, so viele Runden zu überstehen",
+        "zeroknowledge_R": "bestandene Runden"
+      },
+      "cases": {
+        "zeroknowledge": {
+          "one": {
+            "title": "Eine Runde",
+            "setting": "Karte mit 20 Grenzen, 1 Runde mit jemandem, der eine Färbung kennt.",
+            "reads": "Vorlesungsnotizen der Cornell-Universität (2011): In jeder Runde besteht ein Bluff mit der Chance 1 − 1/m. Bei 20 Grenzen sind das 95 %.",
+            "why": "Prüft den Grundbaustein, aus dem alle anderen Zahlen folgen."
+          },
+          "two": {
+            "title": "Zweimal Glück",
+            "setting": "Karte mit 30 Grenzen, 2 Runden mit jemandem, der eine Färbung kennt.",
+            "reads": "Matthew Green (2014): Zweimal hintereinander gelingt der Bluff mit der Chance (E − 1)/E · (E − 1)/E. Bei 30 statt 1000 Grenzen sind das 93.4 %.",
+            "why": "Prüft, dass sich die Chancen der Runden multiplizieren."
+          },
+          "many": {
+            "title": "Fünfmal so viele Runden wie Grenzen",
+            "setting": "Karte mit 10 Grenzen, 50 Runden mit jemandem, der eine Färbung kennt.",
+            "reads": "Vorlesungsnotizen der Cornell-Universität (2011): (1 − 1/m) hoch die Zahl der Runden. Mit 0.9 hoch 50 bleiben 0.515 %.",
+            "why": "Prüft die Kurve dort, wo sie schon fast am Boden liegt."
+          },
+          "half": {
+            "title": "Zwanzigmal in der Höhle",
+            "setting": "Karte mit 20 Grenzen, 20 Runden mit jemandem, der eine Färbung kennt.",
+            "reads": "Wikipedia: Wer nur jedes zweite Mal durchkommt, schafft es zwanzigmal hintereinander mit einer Chance von 1 zu 2²⁰, rund eins zu einer Million.",
+            "why": "Prüft die gestrichelte Kurve und die Kachel daneben."
+          },
+          "honest": {
+            "title": "Wer es weiss, besteht immer",
+            "setting": "Karte mit 30 Grenzen, 400 Runden mit jemandem, der eine Färbung kennt.",
+            "reads": "Wikipedia: Ist die Behauptung wahr, wird ein ehrlicher Prüfer von einem ehrlichen Gegenüber überzeugt. Es müssen also alle 400 Runden bestanden sein.",
+            "why": "Prüft die Färbung und den Tausch: Ein einziger Fehler würde den Beweis vorher beenden."
+          },
+          "enough": {
+            "title": "Wann genügt es?",
+            "setting": "Karte mit 20 Grenzen, 90 Runden mit jemandem, der eine Färbung kennt.",
+            "reads": "Von Hand: Die Chance 0.95 pro Runde fällt nach 90 Runden erstmals auf höchstens 1 %.",
+            "why": "Prüft die gestrichelte senkrechte Linie im Diagramm.",
+            "step": "Gesucht ist die kleinste ganze Zahl n mit 0.95ⁿ ≤ 0.01. Logarithmiert: n ≥ ln 100 / −ln 0.95 = 4.6052 / 0.051293 = 89.78, also 90 Runden."
+          }
+        }
+      }
+    }
+  }
+}

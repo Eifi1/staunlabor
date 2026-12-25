@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "moonmirror": {
+      "at": {
+        "mirror": "Dal 1969 ci sono specchi sulla Luna: pannelli pieni di piccoli prismi di vetro che rimandano la luce là da dove viene.",
+        "pulse": "Un telescopio manda venti lampi laser verdi al secondo. Dopo poco più di due secondi e mezzo la loro luce è di ritorno. Da questo tempo segue la distanza.",
+        "look": "Guardi quanto poco ritorna, e quanto preciso diventa lo stesso il risultato. Poi tolga lo specchio."
+      },
+      "view_scene": "In alto la Terra e la Luna con un lampo laser in viaggio, in basso la macchia di luce sulla Luna e quella sulla Terra.",
+      "view_bars": "Quanti fotoni di un lampo restano dopo ogni passo.",
+      "view_trick": "Come l’errore della distanza media diminuisce con il tempo di misura.",
+      "scene": {
+        "clock": "{{t}} s",
+        "counted": "{{n}} fotoni contati",
+        "earth": "Terra",
+        "moon": "Luna",
+        "distance": "{{d}} km",
+        "on_moon": "Sulla Luna: {{d}} km",
+        "on_earth": "Sulla Terra: {{d}} km",
+        "everywhere": "Sulla Terra: ovunque"
+      },
+      "bars": {
+        "fired": "inviati",
+        "hit": "sui prismi",
+        "on_ground": "sul suolo lunare",
+        "caught": "di ritorno nel telescopio",
+        "counted": "contati",
+        "caption": "Ciò che resta di un lampo, in media e in questo modello. Le barre misurano in potenze di dieci: ogni tratto uguale vuol dire dieci volte di più. Il segno sta a un solo fotone."
+      },
+      "trick": {
+        "axis": "tempo di misura dalla prima eco",
+        "caption": "Per la Sua impostazione; con il suolo lunare, per il pannello dell’Apollo 15. Entrambi gli assi in potenze di dieci. La linea comincia al primo fotone intero, al più presto a 0,01 s; i punti stanno a 1 cm e a 1 mm."
+      },
+      "play": {
+        "title": "Verso la Luna e ritorno",
+        "hint": "L’orologio va in tempo reale. Cambi il bersaglio, il fascio o il telescopio: il conteggio ricomincia.",
+        "minute": "+1 min",
+        "target": "Bersaglio",
+        "targets": {
+          "apollo15": "Apollo 15",
+          "apollo11": "Apollo 11",
+          "ground": "Suolo lunare"
+        },
+        "prisms": "Prismi",
+        "states": {
+          "dusty": "come oggi",
+          "clean": "come nuovi"
+        },
+        "caption": "In alto, in scala: la Terra, la Luna e la via tra loro; dei venti lampi al secondo ne è disegnato uno alla volta. In basso le macchie di luce, ciascuna nella propria scala; i punti neri o bianchi, specchio e telescopio, sono di gran lunga troppo grandi.",
+        "beam": "Larghezza del fascio",
+        "beam_hint": "In secondi d’arco. Un secondo d’arco è la 3600ª parte di un grado. L’aria inquieta non permette quasi un fascio più stretto.",
+        "telescope": "Telescopio, diametro",
+        "telescope_hint": "Quanto è grande lo specchio che raccoglie la luce. APOLLO, nel Nuovo Messico, ha 3,5 m.",
+        "distance": "Distanza",
+        "distance_hint": "Sulla sua orbita la Luna è ora più vicina, ora più lontana. Qui si intende dal telescopio allo specchio.",
+        "trip_tile": "Andata e ritorno",
+        "rate_tile": "Fotoni contati",
+        "one_in": "uno su {{n}}",
+        "single_tile": "Errore di un fotone",
+        "photons_tile": "Fotoni per 1 cm",
+        "cm_tile": "Contare fino a 1 cm",
+        "mm_tile": "Contare fino a 1 mm",
+        "status": {
+          "ready": "Il laser aspetta.",
+          "out": "La luce è in viaggio da {{t}} s, ancora all’andata.",
+          "back": "La luce è in viaggio da {{t}} s, già al ritorno.",
+          "few": "Lampi di ritorno: {{pulses}}. Fotoni contati in media: {{n}}, non ancora uno intero.",
+          "ground": "Lampi di ritorno: {{pulses}}. Dal suolo nudo si sono contati in media {{n}} fotoni, e vengono da punti alti e bassi.",
+          "known": "Lampi di ritorno: {{pulses}}; fotoni contati in media: {{n}}. Il caso lascia alla distanza ancora ±{{e}} mm."
+        }
+      },
+      "model": {
+        "time": "La luce va e torna. Metà del tempo per la velocità della luce è la distanza.",
+        "time_numbers": "A 385 000 km sono 2,57 s, e da 2,38 a 2,71 s secondo dove si trova la Luna sulla sua orbita. Sono le distanze da centro a centro; dal telescopio allo specchio ci sono fino a 8100 km in meno, cioè fino a 0,05 s. Un centimetro in più vale 67 ps (picosecondi, millesimi di miliardesimo di secondo).",
+        "there": "L’aria inquieta allarga il fascio. Sulla Luna la sua macchia è larga θd, e gli n prismi di diametro D ne raccolgono solo questa parte.",
+        "there_numbers": "Con un secondo d’arco la macchia sulla Luna è larga 1,9 km. Di 8 milioni di fotoni, uno colpisce i 300 prismi dell’Apollo 15.",
+        "back": "A ogni prisma la luce viene diffratta e si allarga di nuovo. Il telescopio ne raccoglie questa parte. Il numero 0,15 vale per prismi di questo tipo, al centro della macchia.",
+        "back_numbers": "Sulla Terra la macchia è larga circa 14 km. Da prismi nuovi il telescopio di 3,5 m riceverebbe un fotone su 16 milioni. Quelli vecchi ne rimandano circa dieci volte meno, con ogni probabilità per la polvere: ne resta uno su 158 milioni.",
+        "fourth": "Entrambe le macchie crescono con la distanza. Perciò la luce cala con la sua quarta potenza: dalla Luna più vicina ne arriva 1,7 volte quella della più lontana.",
+        "ground": "Senza specchio il suolo lunare diffonde la luce da tutte le parti. Quanta ne rimanda lo dice p, l’albedo geometrica. La larghezza del fascio allora non conta: il suolo raccoglie tutto.",
+        "ground_numbers": "In questo modello sono 225 volte meno fotoni che dai vecchi prismi, circa uno ogni 9 secondi. Inoltre il suolo è irregolare: un metro di altezza sposta l’eco di 6,7 ns, e non si sa da quale punto sia venuto un fotone.",
+        "error": "Ogni fotone è una misura a sé, con un errore casuale. Nella media di N fotoni diventa più piccolo. Una parte viene dalla stazione, l’altra dal pannello: di solito è un po’ storto, e alcuni prismi sono più vicini di altri.",
+        "error_numbers": "La stazione aggiunge 14 mm, il pannello dell’Apollo 15 tipicamente 30 mm: insieme 33 mm per un solo fotone. Per un centimetro bastano undici fotoni, per un millimetro ne servono 1096.",
+        "more": "Questo è solo il caso. Chi vuole la distanza vera deve sapere anche quanto l’aria ritarda la luce, come le maree sollevano il suolo sotto il telescopio e come la Luna oscilla leggermente. Inoltre si misura dal telescopio allo specchio, non da centro a centro.",
+        "link_catseye": "Perché un prisma di questo tipo rimanda la luce esattamente indietro:",
+        "link_moonbrake": "La Luna si allontana di 3,8 cm ogni anno, e l’eco arriva allora 0,25 ns più tardi. Perché lo fa:"
+      },
+      "computed": {
+        "system": "I dati sono quelli della stazione APOLLO, nel Nuovo Messico: lampi di 115 mJ a 532 nm, venti al secondo. Tutti i risultati sono medie; un lampo vero a volte non porta nulla, a volte più fotoni.",
+        "equation": "In alto: i fotoni di un lampo, 3,1·10¹⁷. In mezzo: ciò che aria, ottica e rivelatore lasciano passare. In basso: ciò che si somma da tutti i lampi già tornati.",
+        "compared": "η = 0,5 % e il decimo per i vecchi prismi sono ordini di grandezza presi dalla rassegna di Murphy (2013). Con essi il modello conta 1,2 fotoni per lampo. APOLLO stessa riferì 0,25 su tempi più lunghi e 3,15 al suo record.",
+        "left_out": "Tralasciato: che la Terra si sposta durante il viaggio e il centro della macchia manca il telescopio; la luce parassita; che l’aria cattiva sfoca anche l’immagine nel telescopio; che con la luna piena i prismi sono ancora molto peggiori."
+      },
+      "sweet": {
+        "trick": "Aiutano due cose. Un prisma rimanda la luce là da dove è venuta, anche se il pannello è un po’ storto; il suolo la diffonde ovunque. E ogni fotone contato è una misura a sé: con quattro volte i fotoni l’errore casuale si dimezza.",
+        "numbers": "Nel modello il telescopio di 3,5 m conta 24 fotoni al secondo. Dalla prima eco bastano 0,45 s per un centimetro e 45 s per un millimetro. Con un fascio largo il doppio ne arriva solo un quarto, e tutto dura quattro volte tanto."
+      },
+      "symbols": {
+        "d": "distanza dal telescopio allo specchio",
+        "c": "velocità della luce",
+        "t": "tempo di andata e ritorno",
+        "N0": "fotoni in un lampo",
+        "N1": "di questi, sui prismi",
+        "N2": "di questi, di ritorno nel telescopio",
+        "N3": "fotoni contati per lampo",
+        "N": "fotoni contati in tutto",
+        "n": "numero dei prismi",
+        "D": "diametro di un prisma",
+        "theta": "larghezza del fascio come angolo",
+        "a": "diametro del telescopio",
+        "lambda": "lunghezza d’onda della luce",
+        "s": "parte che i prismi rimandano ancora: 1 da nuovi, oggi circa 0,1",
+        "p": "albedo geometrica del suolo lunare, 0,169",
+        "sigma": "errore casuale della distanza media",
+        "sigmaS": "errore di un fotone dovuto alla stazione",
+        "sigmaA": "errore di un fotone dovuto al pannello inclinato",
+        "E": "energia di un lampo",
+        "h": "costante di Planck",
+        "eta": "parte che aria, ottica e rivelatore lasciano passare",
+        "k": "numero di lampi già tornati"
+      }
+    },
+    "checks": {
+      "cases": {
+        "moonmirror": {
+          "trip": {
+            "title": "Andata e ritorno: 2,56 s",
+            "setting": "La distanza media tra i centri, 385 000,6 km.",
+            "reads": "Murphy: la distanza media tra Terra e Luna corrisponde a 2,56 s di viaggio della luce, andata e ritorno.",
+            "why": "Verifica il tempo di viaggio: la pagina dà 2,568 s. È ammessa un’unità dell’ultima cifra della fonte."
+          },
+          "pulse": {
+            "title": "Fotoni in un lampo: 3·10¹⁷",
+            "setting": "L’impostazione della pagina; il lampo è sempre lo stesso.",
+            "reads": "Murphy e altri: lampi di 115 mJ a 532 nm, 3·10¹⁷ fotoni.",
+            "why": "Verifica il numero dei fotoni: la pagina dà 3,08·10¹⁷. La fonte dà una cifra."
+          },
+          "there": {
+            "title": "Ne colpisce uno su 25 milioni",
+            "setting": "Pannello dell’Apollo 11, fascio di un secondo d’arco.",
+            "reads": "Murphy: un fotone ha una probabilità su 25 milioni di trovare il pannello dell’Apollo 11.",
+            "why": "Verifica la parte dell’andata: la pagina dà una su 24,1 milioni. La fonte arrotonda."
+          },
+          "back": {
+            "title": "Di ritorno in un telescopio di 1 m: 5·10⁻⁹",
+            "setting": "Apollo 11, prismi come nuovi, telescopio di 1 m.",
+            "reads": "Murphy: al centro la luce è 0,15 volte quella di una macchia uniforme di angolo λ/D; un’apertura di 1 m ne riceve circa 5·10⁻⁹.",
+            "why": "Verifica la parte del ritorno: la pagina dà 5,16·10⁻⁹. La fonte dà una cifra."
+          },
+          "ground": {
+            "title": "Senza specchio: 1,1 fotoni nel telescopio",
+            "setting": "Suolo lunare, telescopio di 3,5 m.",
+            "reads": "Wikipedia: l’albedo geometrica confronta con un disco bianco e opaco; quella della Luna è 0,169.",
+            "why": "Verifica la luce del suolo nudo, prima delle perdite nell’aria e nello strumento.",
+            "step": "Un disco bianco e opaco rimanda dritto indietro la parte 1/π per unità di angolo solido. Il telescopio ne copre πa²/4 diviso d², e la Luna dà p volte tanto."
+          },
+          "millimetre": {
+            "title": "Fino al millimetro: 45 s",
+            "setting": "L’impostazione della pagina: Apollo 15, prismi come oggi, 3,5 m.",
+            "reads": "Murphy: 14 mm di errore per fotone dovuti alla stazione, tipicamente 30 mm al pannello; 900 misure da 30 mm danno circa 1 mm.",
+            "why": "Verifica tutta la catena, dal lampo all’errore della media.",
+            "step": "L’errore σ/√N è 1 mm quando N è la somma dei quadrati in mm²: 14² + 30² = 1096 fotoni. Diviso per i 24,2 fotoni al secondo dà il tempo."
+          }
+        }
+      },
+      "symbols": {
+        "moonmirror_d": "distanza dal telescopio allo specchio",
+        "moonmirror_theta": "larghezza del fascio come angolo",
+        "moonmirror_D": "diametro di un prisma",
+        "moonmirror_n": "numero dei prismi",
+        "moonmirror_a": "diametro del telescopio",
+        "moonmirror_lambda": "lunghezza d’onda della luce",
+        "moonmirror_c": "velocità della luce",
+        "moonmirror_N0": "fotoni in un lampo",
+        "moonmirror_N1": "di questi, sui prismi",
+        "moonmirror_N2": "di questi, di ritorno nel telescopio",
+        "moonmirror_t": "tempo di andata e ritorno",
+        "moonmirror_E": "energia di un lampo",
+        "moonmirror_h": "costante di Planck",
+        "moonmirror_p": "albedo geometrica del suolo lunare, 0,169",
+        "moonmirror_sigmaS": "errore di un fotone dovuto alla stazione",
+        "moonmirror_sigmaA": "errore di un fotone dovuto al pannello inclinato",
+        "moonmirror_T": "tempo di conteggio fino a un errore di 1 mm",
+        "moonmirror_rate": "fotoni contati al secondo"
+      }
+    }
+  }
+}

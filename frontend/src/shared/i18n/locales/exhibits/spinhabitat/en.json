@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "spinhabitat": {
+      "at": {
+        "ring": "You stand inside, on the rim of a ring turning in space. The floor keeps pushing you round the circle, and that feels like weight. Nobody has built such a ring for people yet; here it turns on the screen.",
+        "ball": "Let go of a ball. Nothing pushes it any more; it simply flies straight on until the floor catches it. In a small ring it lands well away from your feet."
+      },
+      "view_inside": "The ball in the ring, seen from inside",
+      "view_outside": "The ball in the ring, seen from outside",
+      "view_turns": "Turns a minute against the ring’s radius",
+      "view_offset": "The ball’s distance from the feet against the ring’s radius",
+      "drawing": {
+        "turning": "Spin",
+        "never": "The ball does not land.",
+        "feet": "right at the feet",
+        "behind": "{{d}} against the spin",
+        "ahead": "{{d}} with the spin",
+        "drifts": "lands only after more than 5 minutes"
+      },
+      "chart": {
+        "radius": "radius of the ring (m)",
+        "turns": "turns a minute",
+        "behind": "ball behind the feet (cm)",
+        "caption": "Your ring is the dot. On the solid line one weighs as much as on the Earth (1 g). Dashed: 3, 4 and 6 turns, the limits set by five proposals for comfortable rings."
+      },
+      "play": {
+        "title": "The ball in the turning ring",
+        "hint": "Change the ring or the throw, and the ball leaves the hand again.",
+        "seen": "Watch from",
+        "inside": "inside",
+        "outside": "outside",
+        "throw": "The ball is",
+        "throws": {
+          "drop": "let go",
+          "up": "thrown up",
+          "with": "thrown with the spin",
+          "against": "thrown against it"
+        },
+        "one_g": "Set Earth weight",
+        "float": "Make it float",
+        "radius": "Radius",
+        "radius_hint": "From the axis to the floor one stands on.",
+        "rpm": "Turning",
+        "rpm_hint": "Turns a minute. Twice as fast gives four times the weight.",
+        "height": "Height of the hand",
+        "height_hint": "How high above the floor the ball leaves the hand.",
+        "speed": "Throwing speed",
+        "speed_hint": "How fast the ball leaves the hand, measured inside. It does not count when the ball is let go.",
+        "caption_inside": "Riding along, one sees the ball follow a curve. Coloured on the floor: the distance from the feet, the shorter way. In very large rings the figure is drawn larger than it would be.",
+        "caption_outside": "From outside the ball flies straight or hangs still. It is the person who turns with the floor. Faint: where the ball was released. In very large rings the figure is drawn larger than it would be.",
+        "feet_tile": "Weight at the feet",
+        "head_tile": "Weight at the head",
+        "head_note": "{{percent}}% less",
+        "rim_tile": "Speed of the floor",
+        "drop_tile": "Just let go: behind the feet",
+        "one_tile": "Radius for Earth weight at this turning",
+        "status": {
+          "behind": "The ball lands after {{s}} s, {{d}} from your feet, against the spin.",
+          "ahead": "The ball lands after {{s}} s, {{d}} from your feet, with the spin.",
+          "feet": "The ball lands after {{s}} s as good as exactly at your feet.",
+          "never": "The ball does not land: seen from outside it hangs still, and the ring turns away beneath it.",
+          "all": "All five proposals allow turning this slowly.",
+          "some": "{{k}} of five proposals allow this turning.",
+          "none": "None of the five proposals allows turning this fast.",
+          "drifts": "The ball lands only after more than five minutes: seen from outside it just drifts very slowly."
+        }
+      },
+      "model": {
+        "intro": "Yes, one can make weight, but not gravity. Far from any planet nothing pulls you down. When the ring turns, its floor must keep steering you towards the axis, or you would fly off in a straight line. That push on your feet is what you feel as weight.",
+        "weight": "How strongly the floor must accelerate you towards the axis. The radius counts once, the turning squared. The tiles give it as a share of the Earth’s weight; 1 g is 9.81 m/s².",
+        "rings": "Turning slowly therefore takes huge rings. For the Earth’s weight, 6 turns a minute need a radius of 25 m, 4 turns need 56 m, 2 turns already 224 m, and a single one 894 m.",
+        "head": "The head is nearer to the axis, where there is less weight. For a person of 1.75 m it is 17.5 % less than at the feet in a ring of 10 m radius, and still 3 % less in one of 56 m.",
+        "ball": "No floor pushes on a ball that has been let go. It keeps the hand’s speed and flies straight until it meets the floor. The hand is nearer to the axis than the feet and so moves more slowly: the ball falls behind the feet.",
+        "drop": "How far behind the feet a ball lands that is merely let go. The feet travel R·tan φ along the floor, the ball gets only R·φ round. The turning is not in the formula. It is derived here; we found it in no source.",
+        "forces": "Whoever rides along sees the same path as a curve and needs two apparent forces for it: the first pushes outwards, the second, the Coriolis force, across the motion.",
+        "comfort": "Why not simply turn small rings faster? Turning one’s head in a turning ring stimulates the organ of balance in the ear, and that can make one dizzy and sick. The slower the ring, the less so.",
+        "proposals": "How fast is still comfortable is not agreed among the experts. Five proposals from 1962 to 1985 allow at most 3, 4 and, three times, 6 turns a minute. They rest on experiments on the ground, and in experiments people got used to faster turning too. The page counts only this limit. The proposals name others, for the radius for example.",
+        "coriolis": "The Coriolis force on a flat turning platform is shown by"
+      },
+      "symbols": {
+        "a": "acceleration at the floor, the artificial weight per kilogram",
+        "Omega": "angular velocity of the ring",
+        "R": "radius of the ring, from the axis to the floor",
+        "n": "turns a minute",
+        "aH": "acceleration at the head",
+        "H": "height of the person",
+        "d": "distance the ball lands behind the feet",
+        "phi": "angle at the axis between release and landing, seen from outside",
+        "h": "height of the hand above the floor",
+        "r": "place of the ball from the axis, measured in the ring",
+        "rdot": "its velocity and its acceleration in the ring",
+        "p": "place of the hand from the axis, at the release",
+        "v": "velocity of the ball seen from outside, v its size",
+        "vy": "its part towards the axis",
+        "rho": "distance of the hand from the axis, R − h",
+        "t": "time of flight to the floor"
+      },
+      "computed": {
+        "line": "The reckoning is done from outside, where the path is simple: a straight line. The ball starts with the hand’s speed, and the throw is added. It has landed when it is as far from the axis as the floor.",
+        "lands": "A quadratic equation for the time of flight; its later root counts. For v = 0 there is none: throw the ball back exactly as fast as the hand goes round, and it floats.",
+        "back": "For the view from inside, every point is turned back by the angle the ring has gone on meanwhile. The same curve comes out when one reckons step by step with the centrifugal and the Coriolis force; one of the examples checks it so.",
+        "left_out": "Left out is the air, which turns with the ring and would carry the ball along a little. The ring is empty up to its axis, the ball is a point and does not bounce. Whether one gets dizzy is not something the page works out."
+      },
+      "sweet": {
+        "trick": "Turning faster gives more weight, but it does not bring the ball any nearer to the feet. If the ring turns twice as fast, hand, ball and feet are all twice as fast: the same thing happens in half the time, in the same place. Only a larger ring helps.",
+        "numbers": "Let go from 1.5 m up, the ball lands 65 cm behind the feet at a radius of 10 m, 24 cm at 56 m and 12 cm at 224 m: a ring four times as large, about half the distance. In none does it land right at the feet.",
+        "caption": "A ball let go from 1.5 m up: how far behind the feet it lands. The curve holds for any turning."
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinhabitat": {
+          "four_turns": {
+            "title": "56 m and 4 turns",
+            "setting": "Radius 56 m, 4 turns a minute.",
+            "reads": "Clément, Bukley and Paloski, 2015: 4 turns a minute give 1 G at 56 m from the axis.",
+            "why": "Checks the weight at the floor against a number from the literature. The source rounds, so half a per cent is allowed."
+          },
+          "two_turns": {
+            "title": "How large at 2 turns?",
+            "setting": "Radius 224 m, 2 turns a minute.",
+            "reads": "D. W. Jensen: a radius of 224 m gives 1 g at 2 turns a minute.",
+            "why": "Checks the reckoning backwards: from the turning to the ring that gives the Earth’s weight. The source rounds to whole metres."
+          },
+          "wheel": {
+            "title": "The wheel of 1952",
+            "setting": "Radius 38 m, 3 turns a minute.",
+            "reads": "Wernher von Braun’s and Willy Ley’s space station, 76 m across, 3 turns a minute. With a = Ω²R that is 3.75 m/s².",
+            "why": "Checks the formula on a famous design. It comes to 0.38 of the Earth’s weight, where the source speaks of one third."
+          },
+          "hopping": {
+            "title": "The ball that hops all round",
+            "setting": "Radius 25 m, let go from 4.74 m up.",
+            "reads": "P. Fraundorf on his animation: a ball that gets round in five hops falls about one sixth of a revolution behind.",
+            "why": "Checks how far the ball falls behind. Five hops, up and down, are ten falls, together 0.154 of a revolution. “About one sixth” leaves room for eight per cent."
+          },
+          "forces": {
+            "title": "The same path from two forces",
+            "setting": "Radius 10 m, 9.5 turns a minute, thrown against the spin at 3 m/s.",
+            "reads": "Reckoned step by step with the centrifugal and the Coriolis force, the ball lands 4.06 m against the spin.",
+            "why": "Checks the straight path from outside against the curved one from inside. They are two different ways to the same place.",
+            "step": "In the ring the ball starts with exactly the throw’s 3 m/s. Then Ω²r acts outwards and 2Ωv across the motion, in steps of a millisecond after Runge and Kutta, until it is 10 m from the axis."
+          },
+          "head": {
+            "title": "The lighter head",
+            "setting": "Radius 10 m, 9.5 turns a minute, a person of 1.75 m.",
+            "reads": "The centrifugal force grows in proportion to the distance from the axis. At the head 17.5 % is missing.",
+            "why": "Checks the difference between head and feet. On the Earth one feels none; in a small ring it is large.",
+            "step": "The head is 10 − 1.75 = 8.25 m from the axis, the feet 10 m. The weights are as the distances, 8.25/10 = 0.825."
+          }
+        }
+      },
+      "symbols": {
+        "spinhabitat_a": "acceleration at the floor, the artificial weight per kilogram",
+        "spinhabitat_Omega": "angular velocity of the ring",
+        "spinhabitat_R": "radius of the ring, from the axis to the floor",
+        "spinhabitat_n": "turns a minute",
+        "spinhabitat_aH": "acceleration at the head",
+        "spinhabitat_H": "height of the person",
+        "spinhabitat_phi": "angle at the axis between release and landing, seen from outside",
+        "spinhabitat_h": "height of the hand above the floor",
+        "spinhabitat_r": "place of the ball from the axis, measured in the ring",
+        "spinhabitat_g": "gravity of the Earth, 9.80665",
+        "spinhabitat_R1": "radius that gives the Earth’s weight",
+        "spinhabitat_u": "lag after ten falls, in revolutions"
+      }
+    }
+  }
+}

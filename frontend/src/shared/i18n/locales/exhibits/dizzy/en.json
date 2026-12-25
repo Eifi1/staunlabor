@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "dizzy": {
+      "at": {
+        "chair": "You sit on a swivel chair with your eyes closed. It starts and then turns on steadily. You feel the turning clearly at first, then less and less, and at some point the chair seems to stand still.",
+        "stop": "Now it really brakes, and you are convinced that you are turning backwards. Here you see both side by side: what the chair does and what one feels of it."
+      },
+      "view": "The swivel chair, how it feels, and a canal in the ear",
+      "view_chart": "True and felt speed of turning against time",
+      "view_after": "False turning after the stop against how long one turned",
+      "drawing": {
+        "true": "in reality",
+        "felt": "how it feels",
+        "rest": "still",
+        "on": "{{speed}} °/s forwards",
+        "back": "{{speed}} °/s backwards",
+        "cupula": "cupula",
+        "canal": "liquid in the canal",
+        "shift": "shifted by {{angle}}°"
+      },
+      "chart": {
+        "time": "time (s)",
+        "true": "true",
+        "felt": "felt",
+        "turned": "turned for (s)",
+        "after": "felt at rest, backwards (°/s)",
+        "caption": "Below the middle line it goes backwards. In the grey band the turning counts here as no longer felt."
+      },
+      "play": {
+        "title": "The swivel chair in the dark",
+        "hint": "Let the chair run and brake whenever you like. Moving a slider starts the ride afresh.",
+        "stop": "Brake now",
+        "untrained": "Untrained ({{tau}} s)",
+        "dancers": "Ballet ({{tau}} s)",
+        "speed": "Speed of the chair",
+        "speed_hint": "90 °/s is one turn in 4 s.",
+        "turn": "Turning until the brake",
+        "turn_hint": "Counted from the start. Getting up to speed always takes half a second.",
+        "brake": "Braking",
+        "brake_hint": "How long it takes until the chair stands.",
+        "tau": "Fading of the feeling",
+        "tau_hint": "After this time a little over a third of a feeling of turning is left.",
+        "caption": "Seen from above: on the left the chair, on the right the same chair as it feels. Below, a canal as the head turning with it would see it. Its shift is drawn greatly exaggerated; the number beside it is the computed one.",
+        "lasts_tile": "Still felt after the stop",
+        "after_tile": "Felt at rest, backwards",
+        "unfelt_tile": "While turning no longer felt after",
+        "turns_tile": "Turns",
+        "turns_note": "felt: {{felt}} forwards, as many back",
+        "shift_tile": "Liquid shifted at most",
+        "status": {
+          "turns": "The chair is turning.",
+          "brakes": "The chair is braking.",
+          "stands": "The chair stands still.",
+          "nothing": "No turning is felt.",
+          "on": "A turning forwards is felt.",
+          "back": "A turning backwards is felt."
+        }
+      },
+      "model": {
+        "intro": "Because the ear’s sense of turning mostly reports how a turning changes, and that only for a while. After a minute of steady turning its report has almost faded away. The stop is then as big a change as the start, only the other way round. That is why one feels it as a turning backwards.",
+        "canal": "In each ear lie three semicircular canals, small rings full of liquid. The picture shows one of them. At one place it is closed by a soft flap, the cupula, in which fine sensory hairs are set. When the head starts to turn, the liquid lags a little behind and pushes the cupula aside.",
+        "pendulum": "W. Steinhausen described this in 1933 as a heavily damped pendulum, here in our own notation. Every change of the turning gives the liquid a push, friction in the narrow tube brakes it, and the cupula springs back.",
+        "shift": "It is often said that the liquid goes on turning in the ear after the stop. In this model it does so for only a few thousandths of a second. At 90 °/s it shifts by not even half a degree of the ring. Only the way back takes long, for the soft cupula pushes the liquid slowly through the narrow tube. We reckon with T₁ = 5 ms and T₂ = 4.2 s. For T₂ the estimates go up to 20 s.",
+        "feeling": "The feeling fades more slowly than the cupula, for the brain prolongs its signal. It was measured on a swivel chair in the dark: people turned a wheel as fast as they thought they were turning themselves.",
+        "follows": "The felt speed follows every change of the turning and at the same time keeps fading. After the time τ 37 % is left. For untrained people that was 8.89 s on average.",
+        "lasts": "This is how long after the stop the false turning can still be felt. As the limit we take 2.8 °/s, the mean threshold measured in the dark for a very slow turn to the left or the right. Right after the stop it is 87 °/s, which gives 31 s.",
+        "angle": "This is how far one feels turned, derived here from the model. Once the chair stands and the feeling has faded, ω and f are naught, and so is φ. In the model, then, one feels turned back exactly as far as forwards before: of the 15 turns in a minute one feels 2.2 forwards and 2.2 back.",
+        "people": "People differ a great deal. For the untrained people in this study τ lay between 5 and 14.5 s; another study found 25.6 s on average in its comparison group. Ballet dancers came to 7.24 s. With that the after-feeling lasts 25 instead of 31 s in the model.",
+        "eyes": "All this holds with closed eyes. If they are open, the room seems to turn. For the eyes, too, follow the signal from the ear: they drift slowly to the side and jump back, again and again.",
+        "sinking": "The same with sinking instead of turning:"
+      },
+      "symbols": {
+        "z": "shift of the liquid in the ring, as an angle",
+        "omega": "speed of turning; with a dot: how fast it changes",
+        "T1": "short time constant: how quickly the liquid comes to rest",
+        "T2": "long time constant: how slowly the cupula returns",
+        "f": "felt speed of turning, negative backwards",
+        "tau": "time constant of the feeling",
+        "tend": "how long the false turning lasts after the stop",
+        "f0": "felt speed at the moment the chair stands",
+        "fmin": "threshold below which we count the turning as not felt",
+        "phi": "angle by which one feels turned",
+        "fa": "felt speed at the beginning of the phase",
+        "t": "time since the beginning of the phase",
+        "omegadot": "change of the speed per second, the same through the phase"
+      },
+      "computed": {
+        "phases": "The ride has four phases: starting, turning steadily, braking, standing. In each the speed changes evenly or not at all. So there is a ready formula for each.",
+        "phase": "What is left of the feeling from the phase before fades, and the change of speed builds up a new one.",
+        "liquid": "For the liquid the same formula holds with T₂ instead of τ, times −T₁. The first thousandths of a second, in which it gets going, are left out. That makes about one part in a thousand.",
+        "left_out": "Left out are the eyes, a tilted head and nausea. In another study the feeling first stayed equally strong for a while after the stop; here it fades at once. How fast the turning feels at the beginning the study did not measure. The model puts in the true speed for it."
+      },
+      "sweet": {
+        "trick": "How strong the false turning gets depends on how long one turned. After a single turn in 4 s much of the start is still felt, and the stop cancels most of it. In the model 32 °/s backwards are left. After 10 s of turning it is 59 °/s, after 30 s already 85 of at most 90 °/s.",
+        "caption": "90 °/s, stopped in half a second, fading with 8.89 s: how fast one feels turned backwards as the chair stands.",
+        "slowly": "Braking slowly helps, but it takes patience. If after a minute of turning the braking takes 30 s instead of half a second, one still feels 26 °/s backwards at rest, and that for 20 s.",
+        "spotting": "Whoever turns pirouettes keeps the head facing front as long as possible and then whips it round. In a study dancers got less dizzy that way. Our canal does not explain it: if the head rests for half of every turn, which is our assumption, even 99 instead of 89 °/s are left in the model after ten turns of 4 s and a dead stop. So the reason probably lies elsewhere, perhaps with the eyes, which see a fixed point that way."
+      }
+    },
+    "checks": {
+      "cases": {
+        "dizzy": {
+          "untrained": {
+            "title": "Untrained people",
+            "setting": "A minute at 90 °/s, stopped in half a second.",
+            "reads": "Nigmatullina and others, 2015: in untrained people the feeling faded with 8.89 s on average.",
+            "why": "Reads the time constant off the computed feeling, 1 and 6 s after the stop. The mean is put into the model; what is checked is that it really fades that way."
+          },
+          "dancers": {
+            "title": "Ballet dancers",
+            "setting": "The same ride, the feeling fading with 7.24 s.",
+            "reads": "The same study: for ballet dancers it was 7.24 s on average.",
+            "why": "The same reading with the second mean. The values of single people scatter widely, from 3.1 to 11 s."
+          },
+          "cupula": {
+            "title": "The cupula returns",
+            "setting": "A minute at 90 °/s, stopped in half a second.",
+            "reads": "Dai and others, 1999: 4.2 ± 0.6 s as the mean of ten people, estimated from their eye movements.",
+            "why": "Reads the time constant off the computed shift of the liquid. It is shorter than that of the feeling."
+          },
+          "mirror": {
+            "title": "The stop is as strong as the start",
+            "setting": "A minute at 90 °/s, stopped in half a second.",
+            "reads": "Nigmatullina and others: the responses to stop and start are equal in size and opposite.",
+            "why": "Compares the felt speed at the end of the braking with that at the end of the start. After a minute a thousandth of the start is still left, so two thousandths are allowed."
+          },
+          "pendulum": {
+            "title": "The whole pendulum",
+            "setting": "10 s at 90 °/s, stopped in half a second, looked at 2 s after the stop.",
+            "reads": "Steinhausen’s equation, computed step by step: the liquid is shifted by 0.24°.",
+            "why": "Checks the page’s simple formula against the whole pendulum. It leaves out how the liquid gets going and so is off by a little over a thousandth; two are allowed.",
+            "step": "Steinhausen’s m, k and a² appear only in two ratios, k/m = 1/T₁ + 1/T₂ and a²/m = 1/(T₁T₂). Put in are 5 ms and 4.2 s, stepped after Runge and Kutta by a millisecond at a time."
+          },
+          "felt_turns": {
+            "title": "Turns felt",
+            "setting": "10 s at 90 °/s, then braked for 10 s.",
+            "reads": "The felt speed summed up step by step as long as it goes forwards: 1.59 turns.",
+            "why": "Checks the closed formula φ = τ(ω − f). With slow braking the feeling already turns over while the chair is still turning.",
+            "step": "From f′ = ω′ − f/τ follows f = τ(ω′ − f′). Summed up, that gives φ = τ(ω − f). φ is largest at the moment f passes naught."
+          }
+        }
+      },
+      "symbols": {
+        "dizzy_z": "shift of the liquid in the ring, as an angle",
+        "dizzy_omega": "speed of turning; with a dot: how fast it changes",
+        "dizzy_T1": "short time constant: how quickly the liquid comes to rest",
+        "dizzy_T2": "long time constant: how slowly the cupula returns",
+        "dizzy_f": "felt speed of turning, negative backwards",
+        "dizzy_tau": "time constant of the feeling",
+        "dizzy_f0": "felt speed at the beginning",
+        "dizzy_t": "time since the stop",
+        "dizzy_t12": "two times after the stop, 1 and 6 s",
+        "dizzy_z0": "shift at the beginning",
+        "dizzy_fstop": "felt speed at the end of the braking",
+        "dizzy_fstart": "felt speed at the end of the start",
+        "dizzy_N": "turns felt forwards"
+      }
+    }
+  }
+}

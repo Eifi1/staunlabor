@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "moonmirror": {
+      "at": {
+        "mirror": "Desde 1969 hay espejos en la Luna: paneles llenos de pequeños prismas de vidrio que devuelven la luz al lugar de donde viene.",
+        "pulse": "Un telescopio envía veinte destellos láser verdes por segundo. Al cabo de algo más de dos segundos y medio, su luz está de vuelta. Ese tiempo da la distancia.",
+        "look": "Observe qué poco vuelve y qué exacto resulta a pesar de todo. Después quite el espejo."
+      },
+      "view_scene": "Arriba, la Tierra y la Luna con un destello láser en camino; abajo, la mancha de luz en la Luna y la de la Tierra.",
+      "view_bars": "Cuántos fotones de un destello quedan después de cada paso.",
+      "view_trick": "Cómo disminuye el error de la distancia promediada con el tiempo de medida.",
+      "scene": {
+        "clock": "{{t}} s",
+        "counted": "{{n}} fotones contados",
+        "earth": "Tierra",
+        "moon": "Luna",
+        "distance": "{{d}} km",
+        "on_moon": "En la Luna: {{d}} km",
+        "on_earth": "En la Tierra: {{d}} km",
+        "everywhere": "En la Tierra: en todas partes"
+      },
+      "bars": {
+        "fired": "enviados",
+        "hit": "en los prismas",
+        "on_ground": "en el suelo lunar",
+        "caught": "de vuelta en el telescopio",
+        "counted": "contados",
+        "caption": "Lo que queda de un destello, en promedio y en este modelo. Las barras miden en potencias de diez: cada tramo igual significa diez veces más. La marca está en un solo fotón."
+      },
+      "trick": {
+        "axis": "tiempo de medida desde el primer eco",
+        "caption": "Para su ajuste; con el suelo lunar, para el panel del Apolo 15. Ambos ejes en potencias de diez. La línea empieza en el primer fotón entero, como pronto a los 0,01 s; los puntos están en 1 cm y 1 mm."
+      },
+      "play": {
+        "title": "A la Luna y de vuelta",
+        "hint": "El reloj va en tiempo real. Cambie el blanco, el haz o el telescopio y la cuenta empezará de nuevo.",
+        "minute": "+1 min",
+        "target": "Blanco",
+        "targets": {
+          "apollo15": "Apolo 15",
+          "apollo11": "Apolo 11",
+          "ground": "Suelo lunar"
+        },
+        "prisms": "Prismas",
+        "states": {
+          "dusty": "como hoy",
+          "clean": "como nuevos"
+        },
+        "caption": "Arriba, a escala: la Tierra, la Luna y el camino entre ellas; de los veinte destellos por segundo se dibuja uno cada vez. Abajo, las manchas de luz, cada una a su propia escala; los puntos negros o blancos, espejo y telescopio, son demasiado grandes.",
+        "beam": "Anchura del haz",
+        "beam_hint": "En segundos de arco. Un segundo de arco es la parte 3600 de un grado. El aire agitado apenas permite un haz más estrecho.",
+        "telescope": "Telescopio, diámetro",
+        "telescope_hint": "El tamaño del espejo que recoge la luz. APOLLO, en Nuevo México, tiene 3,5 m.",
+        "distance": "Distancia",
+        "distance_hint": "En su órbita, la Luna está unas veces más cerca y otras más lejos. Aquí se toma del telescopio al espejo.",
+        "trip_tile": "Ida y vuelta",
+        "rate_tile": "Fotones contados",
+        "one_in": "uno de cada {{n}}",
+        "single_tile": "Error de un fotón",
+        "photons_tile": "Fotones para 1 cm",
+        "cm_tile": "Contar hasta 1 cm",
+        "mm_tile": "Contar hasta 1 mm",
+        "status": {
+          "ready": "El láser espera.",
+          "out": "La luz lleva {{t}} s en camino, todavía de ida.",
+          "back": "La luz lleva {{t}} s en camino, ya de vuelta.",
+          "few": "Destellos de vuelta: {{pulses}}. Fotones contados en promedio: {{n}}, aún ninguno entero.",
+          "ground": "Destellos de vuelta: {{pulses}}. Del suelo desnudo se han contado en promedio {{n}} fotones, y vienen de lugares altos y bajos.",
+          "known": "Destellos de vuelta: {{pulses}}; fotones contados en promedio: {{n}}. El azar deja a la distancia aún ±{{e}} mm."
+        }
+      },
+      "model": {
+        "time": "La luz va y vuelve. La mitad del tiempo por la velocidad de la luz es la distancia.",
+        "time_numbers": "A 385 000 km son 2,57 s, y entre 2,38 y 2,71 s según dónde esté la Luna en su órbita. Son las distancias de centro a centro; del telescopio al espejo hay hasta 8100 km menos, es decir, hasta 0,05 s. Un centímetro más supone 67 ps (picosegundos, billonésimas de segundo).",
+        "there": "El aire agitado ensancha el haz. En la Luna su mancha mide θd, y los n prismas de diámetro D solo recogen esta parte.",
+        "there_numbers": "Con un segundo de arco, la mancha en la Luna mide 1,9 km. De 8 millones de fotones, uno da en los 300 prismas del Apolo 15.",
+        "back": "En cada prisma la luz se difracta y vuelve a abrirse. El telescopio recoge esta parte. El número 0,15 vale para prismas así, en el centro de la mancha.",
+        "back_numbers": "En la Tierra la mancha mide unos 14 km. De unos prismas nuevos, el telescopio de 3,5 m recibiría un fotón de cada 16 millones. Los viejos devuelven unas diez veces menos, probablemente por el polvo: queda uno de cada 158 millones.",
+        "fourth": "Las dos manchas crecen con la distancia. Por eso la luz cae con su cuarta potencia: de la Luna más cercana llega 1,7 veces lo que llega de la más lejana.",
+        "ground": "Sin espejo, el suelo lunar dispersa la luz hacia todos los lados. Cuánta devuelve lo dice p, el albedo geométrico. Entonces no importa la anchura del haz: el suelo lo recoge todo.",
+        "ground_numbers": "En este modelo son 225 veces menos fotones que con los prismas viejos, más o menos uno cada 9 segundos. Además, el suelo es irregular: un metro de altura desplaza el eco 6,7 ns, y no se sabe de qué lugar vino un fotón.",
+        "error": "Cada fotón es una medida propia con un error al azar. En el promedio de N fotones se hace menor. Una parte viene de la estación y la otra del panel: suele estar algo inclinado, y unos prismas quedan más cerca que otros.",
+        "error_numbers": "La estación aporta 14 mm y el panel del Apolo 15, típicamente, 30 mm: juntos, 33 mm para un solo fotón. Para un centímetro bastan once fotones; para un milímetro hacen falta 1096.",
+        "more": "Eso es solo el azar. Quien quiera la distancia real debe saber también cuánto retrasa el aire la luz, cómo levantan las mareas el suelo bajo el telescopio y cómo se balancea ligeramente la Luna. Además, se mide del telescopio al espejo, no de centro a centro.",
+        "link_catseye": "Por qué un prisma así devuelve la luz exactamente:",
+        "link_moonbrake": "La Luna se aleja 3,8 cm cada año, y el eco llega entonces 0,25 ns más tarde. Por qué lo hace:"
+      },
+      "computed": {
+        "system": "Los datos son los de la estación APOLLO, en Nuevo México: destellos de 115 mJ y 532 nm, veinte por segundo. Todos los resultados son promedios; un destello real unas veces no trae nada y otras trae varios fotones.",
+        "equation": "Arriba: los fotones de un destello, 3,1·10¹⁷. En medio: lo que dejan pasar el aire, la óptica y el detector. Abajo: lo que suman todos los destellos que ya han vuelto.",
+        "compared": "η = 0,5 % y la décima parte para los prismas viejos son órdenes de magnitud del artículo de revisión de Murphy (2013). Con ellos, el modelo cuenta 1,2 fotones por destello. APOLLO comunicó 0,25 durante periodos largos y 3,15 en su récord.",
+        "left_out": "Se omite: que la Tierra sigue moviéndose durante el viaje y el centro de la mancha no cae en el telescopio; la luz parásita; que el aire malo también emborrona la imagen en el telescopio; que con luna llena los prismas son otra vez mucho peores."
+      },
+      "sweet": {
+        "trick": "Ayudan dos cosas. Un prisma devuelve la luz al lugar de donde vino, aunque el panel esté algo inclinado; el suelo la dispersa por todas partes. Y cada fotón contado es una medida propia: con cuatro veces más fotones, el error al azar se reduce a la mitad.",
+        "numbers": "En el modelo, el telescopio de 3,5 m cuenta 24 fotones por segundo. Desde el primer eco, basta con 0,45 s para un centímetro y con 45 s para un milímetro. Con un haz el doble de ancho solo llega la cuarta parte, y ambas cosas tardan cuatro veces más."
+      },
+      "symbols": {
+        "d": "distancia del telescopio al espejo",
+        "c": "velocidad de la luz",
+        "t": "tiempo de ida y vuelta",
+        "N0": "fotones de un destello",
+        "N1": "de ellos, en los prismas",
+        "N2": "de ellos, de vuelta en el telescopio",
+        "N3": "fotones contados por destello",
+        "N": "fotones contados en total",
+        "n": "número de prismas",
+        "D": "diámetro de un prisma",
+        "theta": "anchura del haz como ángulo",
+        "a": "diámetro del telescopio",
+        "lambda": "longitud de onda de la luz",
+        "s": "parte que aún devuelven los prismas: 1 si son nuevos, hoy alrededor de 0,1",
+        "p": "albedo geométrico del suelo lunar, 0,169",
+        "sigma": "error al azar de la distancia promediada",
+        "sigmaS": "error de un fotón debido a la estación",
+        "sigmaA": "error de un fotón debido al panel inclinado",
+        "E": "energía de un destello",
+        "h": "constante de Planck",
+        "eta": "parte que dejan pasar el aire, la óptica y el detector",
+        "k": "número de destellos que ya han vuelto"
+      }
+    },
+    "checks": {
+      "cases": {
+        "moonmirror": {
+          "trip": {
+            "title": "Ida y vuelta: 2,56 s",
+            "setting": "La distancia media entre los centros, 385 000,6 km.",
+            "reads": "Murphy: la distancia media entre la Tierra y la Luna corresponde a 2,56 s de viaje de la luz, ida y vuelta.",
+            "why": "Comprueba el tiempo de viaje: la página da 2,568 s. Se admite una unidad de la última cifra de la fuente."
+          },
+          "pulse": {
+            "title": "Fotones de un destello: 3·10¹⁷",
+            "setting": "El ajuste de la página; el destello es siempre el mismo.",
+            "reads": "Murphy y otros: destellos de 115 mJ a 532 nm, 3·10¹⁷ fotones.",
+            "why": "Comprueba el número de fotones: la página da 3,08·10¹⁷. La fuente da una cifra."
+          },
+          "there": {
+            "title": "Acierta uno de cada 25 millones",
+            "setting": "Panel del Apolo 11, haz de un segundo de arco.",
+            "reads": "Murphy: la probabilidad de que un fotón encuentre el panel del Apolo 11 es de una entre 25 millones.",
+            "why": "Comprueba la parte de la ida: la página da una entre 24,1 millones. La fuente redondea."
+          },
+          "back": {
+            "title": "De vuelta en un telescopio de 1 m: 5·10⁻⁹",
+            "setting": "Apolo 11, prismas como nuevos, telescopio de 1 m.",
+            "reads": "Murphy: en el centro, la luz es 0,15 veces la de una mancha uniforme de ángulo λ/D; una abertura de 1 m recibe unos 5·10⁻⁹.",
+            "why": "Comprueba la parte de la vuelta: la página da 5,16·10⁻⁹. La fuente da una cifra."
+          },
+          "ground": {
+            "title": "Sin espejo: 1,1 fotones en el telescopio",
+            "setting": "Suelo lunar, telescopio de 3,5 m.",
+            "reads": "Wikipedia: el albedo geométrico compara con un disco blanco y mate; el de la Luna es 0,169.",
+            "why": "Comprueba la luz del suelo desnudo, antes de las pérdidas en el aire y el aparato.",
+            "step": "Un disco blanco y mate devuelve en línea recta la parte 1/π por unidad de ángulo sólido. El telescopio cubre πa²/4 dividido por d², y la Luna da p veces eso."
+          },
+          "millimetre": {
+            "title": "Hasta el milímetro: 45 s",
+            "setting": "El ajuste de la página: Apolo 15, prismas como hoy, 3,5 m.",
+            "reads": "Murphy: 14 mm de error por fotón debidos a la estación, típicamente 30 mm al panel; 900 medidas de 30 mm dan alrededor de 1 mm.",
+            "why": "Comprueba toda la cadena, del destello al error del promedio.",
+            "step": "El error σ/√N es 1 mm cuando N es la suma de los cuadrados en mm²: 14² + 30² = 1096 fotones. Dividido por los 24,2 fotones por segundo, da el tiempo."
+          }
+        }
+      },
+      "symbols": {
+        "moonmirror_d": "distancia del telescopio al espejo",
+        "moonmirror_theta": "anchura del haz como ángulo",
+        "moonmirror_D": "diámetro de un prisma",
+        "moonmirror_n": "número de prismas",
+        "moonmirror_a": "diámetro del telescopio",
+        "moonmirror_lambda": "longitud de onda de la luz",
+        "moonmirror_c": "velocidad de la luz",
+        "moonmirror_N0": "fotones de un destello",
+        "moonmirror_N1": "de ellos, en los prismas",
+        "moonmirror_N2": "de ellos, de vuelta en el telescopio",
+        "moonmirror_t": "tiempo de ida y vuelta",
+        "moonmirror_E": "energía de un destello",
+        "moonmirror_h": "constante de Planck",
+        "moonmirror_p": "albedo geométrico del suelo lunar, 0,169",
+        "moonmirror_sigmaS": "error de un fotón debido a la estación",
+        "moonmirror_sigmaA": "error de un fotón debido al panel inclinado",
+        "moonmirror_T": "tiempo de cuenta hasta un error de 1 mm",
+        "moonmirror_rate": "fotones contados por segundo"
+      }
+    }
+  }
+}

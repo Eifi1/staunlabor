@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "peltier": {
+      "at": {
+        "module": "Between two ceramic plates stand many small legs of semiconductor. When a direct current flows through them, one plate gets cold and the other hot. No compressor runs, no refrigerant flows.",
+        "sink": "On the hot side sits a heat sink that gives the heat to the room. The room is at 25 °C here.",
+        "you": "Turn the current up slowly. How cold does the plate get, and what happens if you keep turning?"
+      },
+      "view_scene": "The module: the cold plate on top, below it six legs with wandering charge carriers, then the warm plate with the heat sink",
+      "view_heat": "Two bars of equal length: heat that leaves the cold plate, and heat that comes to it",
+      "view_chart": "Temperature of the cold and the warm side against the current; a ring at the coldest point",
+      "view_prices": "Electricity for 10 W of cooling: module at 1.8 A 7.1 W, module at 6.4 A 19.9 W, compressor 1.8 W",
+      "scene": {
+        "cold": "Cold plate",
+        "hot": "Warm side",
+        "current": "Current",
+        "drawn": "Electrical power",
+        "given": "Waste heat to the room"
+      },
+      "heat": {
+        "out": "Out of the cold plate",
+        "into": "Into the cold plate",
+        "lifted": "lifted out by the current",
+        "load": "load that is being cooled",
+        "heating": "half the module’s own heating",
+        "back": "back through the legs",
+        "away": "out through the legs",
+        "caption": "The temperature settles so that both bars are equally long. Turn the current up: the module’s own heating grows with the square of the current."
+      },
+      "chart": {
+        "axis_current": "Current in amperes",
+        "cold": "cold plate",
+        "hot": "warm side",
+        "caption": "Both temperatures for your load and your heat sink. The ring marks the coldest point, the dot your current, the strong line the room’s 25 °C. Whatever lies above 100 °C is not drawn."
+      },
+      "prices": {
+        "module": "Module at {{amps}}",
+        "compressor": "Compressor",
+        "caption": "Electricity for every 10 W of heat taken out of a box at 5 °C, with the warm side at 25 °C. The compressor is reckoned at 40 % of what is possible in theory."
+      },
+      "play": {
+        "title": "Turn the current up",
+        "hint": "Look for the coldest point. Then turn on up to 10 A. Last of all, make the heat sink worse and look again.",
+        "caption": "Charge carriers with a plus and a minus both wander downwards in their legs and take heat along. What you see is the state that settles after a while; only six legs are drawn.",
+        "current": "Current",
+        "current_hint": "The module’s data sheet allows it up to 6.4 A. Beyond that the model simply goes on reckoning.",
+        "load": "Load",
+        "load_hint": "This much heat comes from whatever is being cooled, and has to be taken away all the time.",
+        "sink": "Heat sink",
+        "sink_hint": "By this many degrees per watt the warm side gets warmer than the room. At 0 it would stay at 25 °C, which no real heat sink manages.",
+        "best_a": "Coldest at",
+        "best_c": "The plate is then at",
+        "drawn": "Electrical power",
+        "given": "Waste heat to the room",
+        "given_note": "load and electricity together",
+        "apart": "Difference of the sides",
+        "cop": "Cooling per watt of electricity",
+        "cop_note": "load over electrical power",
+        "cop_none": "no current",
+        "status": {
+          "off": "No current is flowing. The plate is at {{cold}} °C.",
+          "helps": "The plate is at {{cold}} °C. More current makes it colder still.",
+          "best": "With this load and this heat sink it gets no colder: {{cold}} °C.",
+          "over": "Too much current: the plate is at {{cold}} °C. It would be coldest at {{amps}} A.",
+          "warm": "Far too much current: at {{cold}} °C the plate is no longer colder than the room.",
+          "solder": "The warm side would reach {{hot}} °C. At 138 °C the solder melts, and the module would be ruined.",
+          "generates": "The load heats the plate to {{cold}} °C, so much warmer than the other side that the module itself supplies electricity. More current cools it.",
+          "helps_warm": "The plate is at {{cold}} °C, not yet colder than the room. More current cools it.",
+          "best_warm": "With this load and this heat sink the plate gets no colder than {{cold}} °C: it never gets below the room’s temperature."
+        },
+        "cop_generates": "the module supplies power itself",
+        "drawn_generates": "negative: the module supplies it"
+      },
+      "model": {
+        "answer": "Yes, but the current does not destroy the heat, it only carries it away. What disappears on the cold side comes out again on the warm one, and the electrical energy with it.",
+        "carriers": "Where the current passes from one semiconductor into the other at the cold plate, the charge carriers take up heat. At the warm plate they give it off. That is the Peltier effect. Two things work against it: the current heats the module, and heat flows back through the legs.",
+        "balance": "What the current lifts out of the plate has to cover three things: half of its own heating, the heat that flows back, and the load. The other half of the heating goes to the warm side.",
+        "square": "Twice the current lifts twice as much heat at the same temperature, but heats four times as much. That is why the heating always wins in the end. In the model, with a load of 10 W and a heat sink of 0.3 K/W, the plate is at 6 °C with 2 A, at −12 °C with 5.1 A and at 15 °C with 10 A.",
+        "best": "If the warm side stays equally warm, the plate is coldest at this current. With a real heat sink the best current is lower, because the warm side heats up too.",
+        "limit_intro": "Even the best current does not get as low as one likes. The colder the plate, the more heat flows back.",
+        "limit": "This is the largest difference there can be between the sides, without any load. A good material takes a lot of heat along, conducts current well and heat badly. For this module it is 66 degrees.",
+        "sink": "The heat sink has its say too. At the coldest point it has to get rid of 70 W so that a load of 10 W disappears. If the warm side stayed at 25 °C, the plate would reach −29 °C with the same load instead of −12 °C. With 0.5 K/W it is only −3 °C, and above 8.7 A it is warmer than the room.",
+        "backwards": "It works the other way round as well: a difference in temperature makes a voltage.",
+        "compressor": "The same with a compressor and a refrigerant:"
+      },
+      "symbols": {
+        "q": "load, the heat from outside",
+        "alpha": "voltage per degree of difference (Seebeck coefficient), 0.0483 for the whole module",
+        "I": "current",
+        "Tc": "temperature of the cold plate, from absolute zero",
+        "Th": "temperature of the warm side, from absolute zero",
+        "R": "electrical resistance, 1.75 for the whole module",
+        "K": "heat that flows through the legs per degree, 0.544 for the whole module",
+        "Ibest": "current at which the plate is coldest",
+        "dTmax": "largest difference of the two sides",
+        "Tr": "temperature of the room, from absolute zero",
+        "r": "warming of the heat sink per watt",
+        "P": "electrical power"
+      },
+      "computed": {
+        "sheet": "The module’s three numbers follow from three entries in the data sheet of the TEC1-12706 by Hebei I.T.: at most 66 degrees of difference, reached with 6.4 A and 14.4 V, at 25 °C on the warm side.",
+        "hot_intro": "A second balance holds for the warm side. The two together give both temperatures in one go. The best current is found by halving again and again.",
+        "hot": "The heat sink gets the load and all the electrical power that goes in, and becomes that much warmer than the room.",
+        "against": "Checked against what was not put in: at 6 A and 20 degrees of difference the module bears 40 W by the curve in the data sheet, 38.2 W in the model. At 3 A without a load the curve shows about 45 degrees of difference, the model 51. The data sheet does not agree with itself: without a difference in temperature its table says 50 W, its curve for 6 A shows about 56 W, and the model gives 55 W there.",
+        "left_out": "Left out: that the material’s properties change with the temperature, that joints hold heat up, and that moisture from the air freezes on the cold plate. Nor does the model show how long it takes until everything has settled."
+      },
+      "sweet": {
+        "trick": "Coldest is not thriftiest. Keep a box 20 degrees colder than the warm side: with 1.8 A a module takes 10.5 W of heat out of it in the model. With 6.4 A it is 39 W, but every watt of that costs almost three times as much electricity.",
+        "compressor": "Even run gently, the module gets to only 10 % of what would be possible in theory. A report by the Pacific Northwest National Laboratory of 2010 gives 10 to 15 % for such coolers, and close to 40 % for smaller air-cooled machines with a compressor. Reckoned with that, the compressor manages with about a quarter of the electricity.",
+        "why": "In return the module has no moving parts, is small and can be controlled finely by the current. Reverse the current and the sides change places: it heats where it cooled before."
+      }
+    },
+    "checks": {
+      "cases": {
+        "peltier": {
+          "largest": {
+            "title": "At most 66 degrees of difference",
+            "setting": "6.4 A, no load, a warm side that stays at 25 °C.",
+            "reads": "Snyder and others give the largest difference as half the figure of merit times the square of the cold temperature. The module’s numbers come from the data sheet.",
+            "why": "Checks that the search for the coldest point finds the same as the formula. The 66 degrees are already in the module’s numbers; this case says nothing about the real module."
+          },
+          "merit": {
+            "title": "The figure of merit at 300 K: 0.74",
+            "setting": "6.4 A, no load, a warm side that stays at 25 °C.",
+            "reads": "For the best commercial materials Snyder and others give a difference of 65 degrees and a figure of merit of 0.74 at 300 K.",
+            "why": "Checks the module against a second source. It starts from 65 instead of 66 degrees and rounds; 1 % is allowed."
+          },
+          "curve": {
+            "title": "6 A and 20 degrees of difference: 40 W",
+            "setting": "6 A, a load of 38.2 W, a warm side at 25 °C. The plate is then at 5 °C.",
+            "reads": "The curve for 6 A in the module’s data sheet passes through 40 W at 20 degrees of difference.",
+            "why": "Checks the model against a value that was not put in. It is read off to about a watt, and a real module changes its properties with the temperature; 6 % is allowed."
+          },
+          "share": {
+            "title": "Only 10 to 15 % of what is possible",
+            "setting": "1.8 A, a load of 10.5 W, a warm side at 25 °C. The plate is then at 5 °C.",
+            "reads": "The report by the Pacific Northwest National Laboratory gives 10 to 15 % of what is possible in theory for the coolers one can buy.",
+            "why": "Checks how thrifty the module is at best. It is compared with the middle, 12.5 %; the whole range is allowed."
+          },
+          "loaded": {
+            "title": "With a load of 20 W: 43 degrees",
+            "setting": "7 A, a load of 20 W, a warm side that stays at 25 °C.",
+            "reads": "The balance of the cold plate, and the best current after Snyder and others.",
+            "why": "Checks the coldest point where the data sheet gives no number.",
+            "step": "Put the best current into the balance and a quadratic equation for the cold temperature is left. Its solution lies 43.0 degrees below the warm side."
+          },
+          "sink": {
+            "title": "The heat sink at 3 A: 34.4 °C",
+            "setting": "3 A, a load of 10 W, a heat sink of 0.3 K/W.",
+            "reads": "The formulas for the heat taken up and the electrical power, as Wikipedia gives them.",
+            "why": "Checks that both balances hold at the same time.",
+            "step": "Guess the warm side, work out the cold one and the electrical power from it, and from those the warm side again. After a few rounds nothing changes any more: the heat sink gives off 31.4 W and is 9.4 degrees warmer than the room."
+          }
+        }
+      },
+      "symbols": {
+        "peltier_Z": "figure of merit of the module",
+        "peltier_alpha": "voltage per degree of difference",
+        "peltier_R": "electrical resistance of the module",
+        "peltier_K": "heat that flows through the legs per degree",
+        "peltier_Tc": "temperature of the cold plate",
+        "peltier_Th": "temperature of the warm side",
+        "peltier_dTmax": "largest difference of the two sides",
+        "peltier_I": "current",
+        "peltier_q": "load",
+        "peltier_g": "share of what is possible in theory",
+        "peltier_P": "electrical power",
+        "peltier_Tr": "temperature of the room",
+        "peltier_r": "warming of the heat sink per watt"
+      }
+    }
+  }
+}

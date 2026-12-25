@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "sprinkler": {
+      "at": {
+        "lawn": "Un arroseur à deux bras coudés tourne tout seul : l’eau jaillit d’un côté, le bras recule de l’autre.",
+        "tank": "Le voici entièrement sous l’eau, et la pompe marche à l’envers : il aspire l’eau par ses bras. Tourne-t-il alors dans l’autre sens, dans le même sens ou pas du tout ?",
+        "you": "Devinez d’abord. Faites ensuite souffler et aspirer l’arroseur, et changez son palier."
+      },
+      "play": {
+        "title": "Arroseur dans un bassin",
+        "hint": "Après chaque changement, l’image montre comment l’arroseur tourne à la longue. Lancez la pompe pour voir aussi le démarrage et l’arrêt.",
+        "caption": "Vu d’en haut. Les points sont de l’eau ; dans les bras, ils avancent dix fois plus lentement que l’eau elle-même. La flèche montre le sens de rotation.",
+        "chart_caption": "Vitesse de rotation au fil du temps : au-dessus de zéro, l’arroseur recule devant ses jets ; au-dessous, il tourne vers l’eau qui entre. En tirets, la valeur à la longue.",
+        "pump": "Pompe",
+        "modes": {
+          "blow": "Souffler",
+          "suck": "Aspirer"
+        },
+        "bearing": "Palier",
+        "bearings": {
+          "fine": "Presque sans frottement",
+          "common": "Ordinaire"
+        },
+        "flow": "Eau dans les deux bras",
+        "flow_hint": "Deux fois plus d’eau pousse quatre fois plus fort : il y en a plus, et elle va plus vite.",
+        "arm": "Longueur d’un bras",
+        "offset": "Jets intérieurs hors du centre",
+        "offset_hint": "De combien les deux jets dans le moyeu visent à côté du centre à l’aspiration. À zéro, ils se rencontrent de front. 0,031 mm est choisi pour que l’arroseur tourne environ 50 fois plus lentement, comme celui qui a été mesuré.",
+        "status": {
+          "blow": "L’eau jaillit et l’arroseur recule devant ses jets : à la longue, {{blow}} tours par minute.",
+          "blow_off": "La pompe est arrêtée. L’eau dans les bras s’immobilise et freine l’arroseur d’une secousse ; l’eau du bassin et le palier le freinent aussi.",
+          "jerk": "Une secousse au démarrage : l’eau se met en route et l’arroseur tourne vers elle, jusqu’à {{jerk}} tours par minute.",
+          "suck": "L’arroseur aspire et tourne vers l’eau, à l’inverse de quand il souffle : à la longue, {{suck}} tours par minute, {{slower}} fois plus lentement.",
+          "stands_after": "L’arroseur aspire. Après la secousse du démarrage, il s’immobilise, bien que l’eau continue de le traverser.",
+          "stands": "L’arroseur aspire et ne bouge pas : le palier le retient.",
+          "suck_off": "La pompe est arrêtée. L’eau dans les bras s’immobilise et donne à l’arroseur une secousse dans l’autre sens.",
+          "off": "La pompe est arrêtée, l’arroseur est immobile."
+        },
+        "stands": "immobile",
+        "never": "à aucun débit",
+        "blow_tile": "En soufflant, à la longue",
+        "suck_tile": "En aspirant, à l’envers, à la longue",
+        "slower_tile": "Plus lent à l’envers",
+        "jerk_tile": "Secousse au début de l’aspiration, maximum",
+        "jets_tile": "Couple des jets, bras au repos",
+        "inner_tile": "Couple à l’aspiration",
+        "water_tile": "Eau dans le tube",
+        "least_tile": "Continue de tourner en aspirant dès"
+      },
+      "scene": {
+        "blow": "La pompe souffle",
+        "suck": "La pompe aspire",
+        "off": "Pompe arrêtée",
+        "settled": "à la longue",
+        "per_minute": "tours par minute"
+      },
+      "chart": {
+        "axis_time": "Temps (s)",
+        "axis_speed": "Tours par minute",
+        "off": "gris : pompe arrêtée"
+      },
+      "bend": {
+        "blow": "Souffler",
+        "suck": "Aspirer",
+        "jet": "Recul",
+        "pull": "Vers l’embouchure",
+        "impact": "Impact",
+        "rest_blow": "Le bras est poussé.",
+        "rest_suck": "Les deux s’annulent."
+      },
+      "view_tank": "L’arroseur vu d’en haut dans son bassin, avec l’eau dans ses bras et devant leurs embouchures",
+      "view_chart": "Vitesse de rotation de l’arroseur au fil du temps",
+      "view_bend": "Les forces sur une extrémité coudée : à gauche en soufflant, à droite en aspirant",
+      "model": {
+        "blow": "En soufflant, l’eau emporte du moment cinétique : elle part dans un sens, l’arroseur tourne donc dans l’autre. Le couple est ce que les jets emportent chaque seconde.",
+        "jets": "Le couple est la masse d’eau par seconde multipliée par sa vitesse et par le bras de levier. Dès que l’arroseur tourne, il ôte aux jets une part de leur vitesse, et le couple baisse.",
+        "jets_numbers": "100 mL d’eau par seconde passent à 0,99 m/s dans les deux tubes de 8 mm. Sur des bras de 10 cm au repos, cela agit avec 9947 µN·m. Dans ce modèle, l’eau du bassin freine, et l’arroseur en reste à 40,9 tours par minute.",
+        "start": "À l’aspiration, l’eau part du repos et rend son moment cinétique au bras dans le coude. Tant qu’elle coule régulièrement, il ne reste rien pour l’arroseur. Il ne reçoit une secousse que lorsque l’écoulement change.",
+        "stream": "L’eau dans les deux extrémités coudées porte ce moment cinétique. Quand elle démarre, les bras en reçoivent autant dans l’autre sens ; quand elle s’arrête, ils le rendent.",
+        "start_numbers": "Sans aucun frein, cela donnerait ici 17,9 tours par minute. Avec une pompe qui démarre en une demi-seconde, on en a 11,9 dans l’eau, et bientôt l’élan est presque épuisé.",
+        "measured": "Et pourtant il continue de tourner. En 2024, une équipe de l’université de New York a mesuré un arroseur au palier presque sans frottement : en aspirant, il tourne durablement à l’envers, environ 50 fois plus lentement qu’en soufflant. Dans le coude, la force centrifuge pousse l’eau d’un côté. Les deux jets ne se rencontrent donc pas tout à fait de front dans le moyeu.",
+        "inner": "Le moment cinétique que l’eau garde encore dans le moyeu manque au bras : la masse d’eau par seconde multipliée par sa vitesse et par l’écart des jets intérieurs au centre. Le moins veut dire : vers l’eau.",
+        "fitted": "L’écart de 0,031 mm n’est pas mesuré. Il est choisi pour que notre arroseur tourne lui aussi environ 50 fois plus lentement, à 0,81 tour par minute. Le couple est alors de 3,1 µN·m, plus de 3000 fois plus petit que celui des jets en soufflant. Un palier ordinaire, ici avec 300 µN·m, le retient sans peine.",
+        "history": "Voilà pourquoi on a débattu si longtemps. En 1883, Ernst Mach ne vit pas de rotation nette à l’aspiration. Richard Feynman fit l’essai à Princeton au début des années 1940, jusqu’à ce que sa bouteille éclate. John Wheeler parla plus tard d’un petit tremblement au début, puis d’aucun mouvement."
+      },
+      "computed": {
+        "system": "Une seule équation décrit l’arroseur dans les deux sens : le moment cinétique que gagnent les bras est la somme de tous les couples. À l’aspiration, le débit compte comme négatif.",
+        "balance": "D’abord la secousse tant que le débit change, puis le couple M de l’eau qui s’écoule, vu plus haut. À l’opposé agissent l’eau du bassin, avec le carré de la vitesse de rotation, et le frottement du palier, toujours contre le mouvement.",
+        "drag": "Voilà combien l’eau au repos freine les deux bras, calculés morceau par morceau comme une tige en travers du courant.",
+        "solved": "On calcule par pas de 0,01 s avec la méthode de Runge-Kutta. Si le couple ne dépasse pas le frottement, les bras restent immobiles. La vitesse à la longue découle directement de l’équation quand plus rien ne change.",
+        "left_out": "On suppose des tubes en verre acrylique, de 8 mm à l’intérieur et 10 mm à l’extérieur, des extrémités coudées de 3 cm et un coefficient de traînée de 1,15. On laisse de côté le moyeu, les parois du bassin et les tourbillons que les jets y laissent. Le véritable arroseur tourne irrégulièrement à l’aspiration, et pas du tout à faible débit, car les tourbillons de son moyeu sont alors symétriques. Notre modèle ignore ces tourbillons ; à faible débit, seul le frottement le retient ici."
+      },
+      "sweet": {
+        "backwards": "On aimerait simplement passer le film à l’envers : l’eau entre au lieu de sortir, donc rotation inverse, tout aussi rapide. Mais aspirer n’est pas souffler à l’envers. À l’aspiration, deux forces agissent sur l’extrémité coudée.",
+        "caption": "Les forces le long de l’extrémité coudée, pour un bras à 100 mL/s. À l’aspiration, le petit reste n’est pas dessiné.",
+        "cancel": "Dans le tube, la pression est plus basse que dehors, ce qui tire l’extrémité vers son embouchure, vers l’eau. Mais l’eau qui entre frappe la paroi du coude et repousse tout aussi fort : ici 50 mN de chaque côté. Le jet de l’arroseur qui souffle n’a pas ce contrepoids, car il ne frappe rien qui appartienne à l’arroseur.",
+        "rest": "À l’aspiration, il ne reste qu’une part infime, car l’eau ne rend pas tout son moment cinétique. Elle fait tourner l’arroseur à l’envers, vers l’eau, si le palier le permet.",
+        "hose": "La force avec laquelle un jet repousse, les pompiers la sentent :"
+      },
+      "symbols": {
+        "torque": "couple de l’eau qui s’écoule sur les bras",
+        "rho": "masse volumique de l’eau",
+        "flow": "eau par seconde dans les deux bras ensemble",
+        "flow_signed": "eau par seconde dans les deux bras, négative à l’aspiration",
+        "speed": "vitesse de l’eau dans le tube",
+        "arm": "longueur d’un bras, du centre au coude",
+        "tip": "longueur de l’extrémité coudée",
+        "omega": "vitesse de rotation, positive en s’éloignant des jets",
+        "stream": "moment cinétique de l’eau dans les extrémités coudées",
+        "offset": "écart des jets intérieurs au centre",
+        "inertia": "moment d’inertie des bras avec l’eau qu’ils contiennent et celle qu’ils entraînent",
+        "time": "temps",
+        "drag": "freinage des bras par l’eau au repos",
+        "friction": "frottement dans le palier",
+        "drag_coefficient": "coefficient de traînée d’un tube en travers du courant",
+        "outer": "diamètre extérieur du tube"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sprinkler_m": "couple de l’eau qui s’écoule sur les bras",
+        "sprinkler_rho": "masse volumique de l’eau",
+        "sprinkler_q": "eau par seconde dans les deux bras ensemble",
+        "sprinkler_w": "vitesse de l’eau dans le tube",
+        "sprinkler_r": "longueur d’un bras, du centre au coude",
+        "sprinkler_l": "longueur de l’extrémité coudée",
+        "sprinkler_omega": "vitesse de rotation, positive en s’éloignant des jets",
+        "sprinkler_e": "écart des jets intérieurs au centre",
+        "sprinkler_j": "moment d’inertie des bras avec l’eau qu’ils contiennent et celle qu’ils entraînent",
+        "sprinkler_k": "freinage des bras par l’eau au repos",
+        "sprinkler_friction": "frottement dans le palier",
+        "sprinkler_cd": "coefficient de traînée d’un tube en travers du courant",
+        "sprinkler_d": "diamètre extérieur du tube",
+        "sprinkler_a": "section intérieure d’un tube",
+        "sprinkler_dp": "pression au dehors moins pression dans le tube",
+        "sprinkler_out": "vitesse de rotation en soufflant",
+        "sprinkler_in": "vitesse de rotation en aspirant"
+      },
+      "cases": {
+        "sprinkler": {
+          "suction": {
+            "title": "989 Pa de moins dans le tube qui aspire",
+            "setting": "Aspiration, 100 mL/s, bras de 0,10 m, presque sans frottement.",
+            "reads": "La différence de pression que Jenkins établit pour un tube qui aspire.",
+            "why": "Vérifie la traction qui s’annule avec l’impact."
+          },
+          "jets": {
+            "title": "Les jets le font tourner avec 9947 µN·m",
+            "setting": "Soufflage, 100 mL/s, bras de 0,10 m, presque sans frottement.",
+            "reads": "L’équation d’Euler pour les turbines, bras au repos : l’eau arrive au centre sans moment cinétique.",
+            "why": "Vérifie ce qui entraîne l’arroseur qui souffle."
+          },
+          "blowing": {
+            "title": "En soufflant, 40,9 tours par minute",
+            "setting": "Soufflage, 100 mL/s, bras de 0,10 m, presque sans frottement.",
+            "reads": "L’équation d’Euler pour des bras en rotation et le coefficient de traînée des fils et câbles de Wikipédia.",
+            "why": "Vérifie où l’entraînement et le freinage s’équilibrent.",
+            "step": "Le couple des jets, moins ce que la rotation lui enlève, égale la traînée des deux bras et le frottement du palier. Cela donne une équation du second degré pour la vitesse de rotation."
+          },
+          "start": {
+            "title": "Sans frein, la secousse donnerait 17,9 tours par minute",
+            "setting": "Aspiration, 100 mL/s, bras de 0,10 m, presque sans frottement.",
+            "reads": "Jenkins : quand l’eau se met en route, l’arroseur reçoit le moment cinétique dans l’autre sens.",
+            "why": "Vérifie la secousse du démarrage, avant que l’eau et le palier ne la freinent.",
+            "step": "L’eau dans les deux extrémités court en travers du bras, qui lui sert de levier. Son moment cinétique, divisé par le moment d’inertie des tubes, de leur contenu et de l’eau déplacée, est la vitesse de rotation."
+          },
+          "slower": {
+            "title": "À l’envers, environ 50 fois plus lent",
+            "setting": "Aspiration, 100 mL/s, bras de 0,10 m, presque sans frottement.",
+            "reads": "Ce que l’équipe de l’université de New York a mesuré en 2024.",
+            "why": "Ce n’est pas une prédiction : l’écart des jets intérieurs est choisi pour donner ce rapport. Le cas garantit qu’il y correspond."
+          },
+          "least": {
+            "title": "En dessous de 57 mL/s, le palier le retient",
+            "setting": "Aspiration, 100 mL/s, bras de 0,10 m, presque sans frottement.",
+            "reads": "L’entraînement par le moment cinétique des jets intérieurs, que la mesure de 2024 a trouvé.",
+            "why": "Vérifie à partir de quel débit l’arroseur qui aspire continue de tourner dans ce modèle.",
+            "step": "Le couple croît avec le carré du débit. On cherche le débit auquel il égale tout juste le frottement du palier."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "followinggaze": {
+      "at": {
+        "wall": "A falon egy portré lóg, mellette egy ugyanolyan arcú agyagfej áll. Szemből mindkettő Önre néz.",
+        "walk": "Most sétáljon el mindkettő előtt. A festett szemek Önnel maradnak, az agyagfej továbbra is egyenesen előre néz."
+      },
+      "play": {
+        "title": "Séta a portré előtt",
+        "hint": "Vezettesse magát ide-oda, vagy válassza meg maga a helyét. Utána változtassa meg, merre néznek a festett szemek.",
+        "caption": "Amit a helyéről lát: balra a keretezett kép, jobbra az agyagfej. A szemöldök, a haj és a száj csak rajz; a számítás a szemekkel és az orral dolgozik.",
+        "room_caption": "Felülről: a fehér pont Ön, a világos ék a tekintet, ahogyan Ön értelmezi. A távolságát mindig ugyanakkorának rajzoljuk.",
+        "angle": "Az Ön helye",
+        "angle_hint": "0° pontosan szemben van, a pozitív szögek ettől jobbra esnek.",
+        "gaze": "Festett tekintet",
+        "gaze_hint": "0° egyenesen kifelé néz a falból, a pozitív szögek jobbra. Az agyagfejnek ugyanilyen a szeme.",
+        "distance": "Távolság",
+        "distance_hint": "Az Ön szemétől az arc két szeme közötti középpontig.",
+        "straight": "Egyenes tekintet",
+        "lisa": "Mona Lisa tekintete ({{deg}}°)",
+        "width_tile": "A kép szélessége a szemből látotthoz képest",
+        "reach_tile": "A tekintet ennyire oldalt még eléri",
+        "picture_iris_tile": "Kép: írisz a szemben, balról",
+        "head_iris_tile": "Fej: írisz a szemben, balról",
+        "picture_past_tile": "Kép: a tekintet az Ön szeme mellett",
+        "head_past_tile": "Fej: a tekintet az Ön szeme mellett",
+        "status": {
+          "picture_meets": "A kép Önre néz.",
+          "picture_right": "A kép {{deg}}°-kal jobbra Ön mellé néz.",
+          "picture_left": "A kép {{deg}}°-kal balra Ön mellé néz.",
+          "head_meets": "Az agyagfej Önre néz.",
+          "head_right": "Az agyagfej {{deg}}°-kal jobbra Ön mellé néz.",
+          "head_left": "Az agyagfej {{deg}}°-kal balra Ön mellé néz.",
+          "beyond": "Ezt mondja a modell; a kézzel elforgatott valódi képeknél az érzet átlagosan {{deg}}°-nál megszűnt."
+        }
+      },
+      "view": {
+        "faces": "A portré és az agyagfej az Ön helyéről nézve",
+        "room": "A kép és a fej felülről, a tekintetükkel és az Ön helyével",
+        "picture": "Kép",
+        "head": "Agyagfej",
+        "meets": "Önre néz",
+        "past": "{{deg}}°-kal Ön mellé"
+      },
+      "chart": {
+        "picture": "Kép",
+        "head": "Agyagfej",
+        "gaze": "Tekintet az Ön szeme mellett (°)",
+        "angle": "Az Ön helye (°)",
+        "caption": "A két vízszintes vonal között, 5°-on belül mindkét irányban, az ember úgy érzi, hogy nézik. A függőleges vonal az Ön helye."
+      },
+      "model": {
+        "intro": "Az Ön szeme nem méri a tekinteteket. A képről és a fejről csak egy sík látványt kap, és abból kell kiolvasnia, merre néznek a szemek. Számoljuk ki, mi van ebben a látványban.",
+        "flat": "A kép egy pontja oldalról nézve: a szög koszinusza szerint közelebb kerül a középhez. A nevező a perspektíva; a kép közelebbi fele kicsit nagyobbnak látszik.",
+        "squeezed": "Ha tehát a távolság nagy az archoz képest, minden szinte ugyanannyiszorosára zsugorodik. Az egész portré keskeny lesz, de mindenütt egyformán keskeny.",
+        "share": "Hogy hol áll az írisz a szemben, azt egy arány mondja meg: −1 a bal szemzugnál, 0 középen, 1 a jobbnál. A közös szorzó kiesik. A képen ezért az arány oldalról is olyan marad, amilyennek megfestették.",
+        "solid": "Az agyagfejnél a mélység is számít, itt nagyon távoli nézetre felírva. Ami előrébb áll, az oldalról nézve jobban elmozdul.",
+        "shifted": "Ezért kerül az orr az egyik orca elé, az írisz pedig az egyik szemzugba. Ezek az elmozdulások árulják el, hogy Ön oldalról látja a fejet. A képből hiányoznak: az sík, és mindig a szemből vett látványt mutatja, csak keskenyebben.",
+        "gaze": "Aki csak az arányokat olvassa, az a képen mindenhonnan a megfestett tekintetet találja. A fej tekintete a térben egy helyben marad, és abból levonódik az Ön szöge.",
+        "numbers": "30°-ból és 2 m távolságból a kép szélessége még 87 %, az írisz továbbra is középen áll, és a tekintet csak 0,6°-kal megy az Ön szeme mellé. A fejnél 42 %-nál áll, és a tekintete 30,7°-kal, jó egy méterrel megy el Ön mellett.",
+        "limit": "A modell nem ismer határt, az emberek igen. Amikor valódi képeket forgattak kézzel, átlagosan 38°-ig érezték, hogy nézik őket, képernyőn megdöntött képeknél legfeljebb körülbelül 70°-ig. Ekkor az ember, úgy látszik, már észreveszi, hogy ferde felületet néz.",
+        "screen": "Az agyagfej is sík képernyőn áll itt. Egy képernyős kísérletben a térbeli fejek tekintete is követte kissé a nézőt, de kevésbé, mint a sík képeké. A különbséget egy valódi fej előtt lehet a legjobban kipróbálni."
+      },
+      "computed": {
+        "face": "A számítás hét ponttal dolgozik: szemenként két szemzug és egy írisz, valamint az orrhegy. A szemek 63 mm-re vannak egymástól, a nyílásuk 30 mm széles, a szemgolyó 24 mm-es. Két méretet mi választottunk: az orr 35 mm-re áll előre, a szemgolyó közepe 8 mm-rel van a szemzugok mögött.",
+        "reading": "A látványtól vissza a tekintethez: az orr elárulja, mennyire fordult el a fej, aztán az írisz megmondja, merre néz. A szabályt a geometriából vezettük le, és távoli nézetre pontos.",
+        "near": "Közelről kissé téved, mert belép a perspektíva. A képnél 2 m-ről legfeljebb 1,1°, 0,5 m-ről legfeljebb 4,3° az eltérés, a fejnél 0,8° és 3°. Ezek a hibák az oldal minden számában benne vannak.",
+        "left_out": "Kimarad a fény és az árnyék, a szemöldök és a fej körvonala, az Ön másik szeme, és minden, amit az orr vagy az orca eltakar. Az, hogy az emberek valójában hogyan ítélnek meg egy tekintetet, ezektől is függ."
+      },
+      "sweet": {
+        "answer": "Mert egy képnek csak egyetlen látványa van. A festő szemből festette meg az arcot, olyan szemekkel, amelyek őt nézték. Oldalról a kép keskenyebb lesz, de az írisz a szem közepén marad. Így fest egy arc, amely Önre néz, tehát Önre néz.",
+        "solid": "Az agyagfejnek minden helyről más a látványa. Lépjen oldalra, és az íriszét a szemzugban látja. 2 m-ről elég 17 cm a tekintete vonala mellett, és Ön már nem érzi, hogy nézik.",
+        "lisa": "Fordítva is igaz: ha a modell a festő mellé néz, a kép mindenki mellé néz. A hatást Mona Lisáról nevezték el, pedig éppen ő rossz példa rá. 24 ember mérte meg a tekintetét, és az 15,4°-kal jobbra ment el mellettük.",
+        "proof": "A telefonjával kipróbálhatja. Fényképezzen le valakit, aki a lencsébe néz, állítsa fel a képet, és sétáljon el előtte. Aztán kérje meg az illetőt, hogy nézzen egyenesen előre, és sétáljon el előtte is.",
+        "mask_link": "Egy fej egy helyben marad; egy kép látszólag annyit fordul Önnel, amennyit Ön megy. Egy homorú maszk kétszer annyit is:"
+      },
+      "symbols": {
+        "u": "a pont helye az Ön látványában, középről mérve",
+        "x": "a pont helye az arcon, középről jobbra mérve",
+        "theta": "az Ön helye, a szemközti iránytól mért szögként",
+        "D": "az Ön távolsága",
+        "e": "az írisz helye a szemben, −1-től 1-ig",
+        "um": "az írisz közepének helye az Ön látványában",
+        "ulr": "a bal és a jobb szemzug helye az Ön látványában",
+        "z": "mennyire áll előre a pont",
+        "b1": "a kép tekintete, az Ön szeméhez vezető vonaltól mérve",
+        "b2": "a fej tekintete, ugyanígy mérve",
+        "g": "a festett tekintet, az egyenes iránytól mérve",
+        "k": "a fej kiolvasott elfordulása",
+        "q": "az orrhegy helye: 0 a két szem között középen, 1 a jobb szemnél",
+        "a": "a szemek távolságának fele",
+        "n": "mennyire áll előre az orrhegy",
+        "b": "a kiolvasott tekintet, az Ön szeméhez vezető vonaltól",
+        "w": "a szemnyílás szélességének fele",
+        "t": "mennyivel van a szemgolyó közepe a szemzugok mögött",
+        "R": "a szemgolyó sugara"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "followinggaze_theta": "az Ön helye, a szemközti iránytól mért szögként",
+        "followinggaze_D": "az Ön távolsága",
+        "followinggaze_b1": "a kép tekintete, az Ön szeméhez vezető vonaltól mérve",
+        "followinggaze_b2": "a fej tekintete, ugyanígy mérve",
+        "followinggaze_g": "a festett tekintet, az egyenes iránytól mérve",
+        "followinggaze_Bt": "a kép szélessége oldalról",
+        "followinggaze_B": "a kép szélessége szemből",
+        "followinggaze_s": "ahol a tekintet az első és a második vonalzót éri, a középtől oldalt",
+        "followinggaze_d": "az első és a második vonalzó távolsága a képtől",
+        "followinggaze_r": "a tekintet vonalától milyen messze érzi még az ember, hogy nézik"
+      },
+      "cases": {
+        "followinggaze": {
+          "squeeze": {
+            "title": "60°-ból feleolyan széles",
+            "setting": "Ön 60°-kal jobbra áll, 2 m-re.",
+            "reads": "A szélességből a szög koszinusza marad.",
+            "why": "Azt ellenőrzi, mennyire keskenyedik a kép. Tévedésből szinusszal 87 % jönne ki.",
+            "step": "A forrás a vetített területet adja meg: minden terület szorozva a nézési iránnyal bezárt szög koszinuszával. A magasság megmarad, a koszinusz tehát csak a szélességet érinti. Kézzel: cos 60° = 0,5."
+          },
+          "follows": {
+            "title": "45°-ból is Önre néz",
+            "setting": "Ön 45°-kal jobbra áll, 2 m-re, a tekintetet egyenesen előre festették.",
+            "reads": "A kép tekintete a megfestett tekintet.",
+            "why": "Az oldal fő állítását ellenőrzi egy kísérlettel, amelyben a fényképeket 45°-ig fordították el. A modell 0,8°-ot ad a szem mellett; a megengedett eltérés az az 5°, amelyen belül az ember úgy érzi, hogy nézik. Más mérések mást adtak: kézzel elforgatott képeknél az érzet átlagosan már 38°-nál megszűnt. A modell nem ismer ilyen határt."
+          },
+          "lisa": {
+            "title": "Mona Lisa 15,4°-kal mellénéz",
+            "setting": "Pontosan szemben, 66 cm-re, mint a kísérletben, a tekintet 15,4°-ra állítva.",
+            "reads": "Két vonalzó a kép előtt; a tekintet mindkettőt a középtől oldalt éri.",
+            "why": "Azt ellenőrzi, hogy az oldal visszaolvassa-e a szemekből a nekik adott szöget. Az összehasonlító érték a vonalzókon mért adatokból jön: 14,0 cm és 19,5 cm a középtől."
+          },
+          "head": {
+            "title": "A fej 40°-kal Ön mellé néz",
+            "setting": "Ön 40°-kal jobbra áll, 5 m-re.",
+            "reads": "A fej tekintetéből levonódik az Ön szöge. A mínusz azt jelenti: balra Ön mellett.",
+            "why": "A képpel való ellentétet ellenőrzi. Egy kísérletben, ahol egy lefilmezett térbeli fejet 40°-kal fordítottak el, a legtöbben a kerettel együtt látták fordulni az arcát. Az oldal −40,3°-ot ad, mert 5 m-ről is marad egy kis perspektíva."
+          },
+          "reach": {
+            "title": "17,4 cm-rel mellette vége",
+            "setting": "Ön pontosan szemben áll, 2 m-re.",
+            "reads": "Annak a kúpnak a széle, amelyen belül az ember úgy érzi, hogy nézik.",
+            "why": "Azt ellenőrzi, meddig ér oldalra egy tekintet. A teljes szélesség 10°-ával a duplája jönne ki.",
+            "step": "A forrás a szöget adja meg, 5°-ot mindkét oldalra. Egy derékszögű háromszög, amelynek leghosszabb oldala 200 cm, ebből hosszt csinál. Kézzel: 200 cm · sin 5° = 17,4 cm."
+          }
+        }
+      }
+    }
+  }
+}

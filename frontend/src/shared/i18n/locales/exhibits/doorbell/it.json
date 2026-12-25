@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "doorbell": {
+      "at": {
+        "press": "A questo vecchio campanello basta una pila. Si preme il pulsante una volta, lo si tiene premuto, e suona finché non lo si lascia.",
+        "contact": "La corrente passa per un contatto sul braccio elastico e poi per un elettromagnete. Il magnete tira il braccio verso la campana. Già per strada il contatto si apre: la corrente sparisce, il braccio colpisce ancora e torna indietro, il contatto si chiude e tutto ricomincia.",
+        "you": "Lo si guardi rallentato venti volte, e si tolga alla bobina il suo ritardo: allora il campanello tace."
+      },
+      "view_scene": "Il campanello di fronte: a sinistra pila e contatto, al centro il braccio sospeso con il martelletto, in alto a destra l’elettromagnete, in basso a destra la campana",
+      "view_loop": "La forza del magnete secondo la posizione del martelletto, verso la campana e al ritorno",
+      "view_trace": "La posizione del martelletto nel primo mezzo secondo: con il ritardo colpisce di continuo, senza di esso le oscillazioni si riducono",
+      "scene": {
+        "contact": "Contatto",
+        "gong": "Campana",
+        "magnet": "Magnete",
+        "time": "Tempo: {{n}} s",
+        "current": "Corrente: {{n}} A",
+        "strokes": "Colpi: {{n}}"
+      },
+      "chart": {
+        "axis_place": "Martelletto: mm dal riposo",
+        "axis_time": "Millisecondi dalla pressione",
+        "towards": "verso la campana",
+        "back": "al ritorno",
+        "with": "con ritardo",
+        "without": "senza",
+        "loop_caption": "Quanto tira il magnete quando il campanello ha preso il suo ritmo. A destra della linea tratteggiata il contatto è aperto. Al ritorno la corrente sta ancora crescendo e il magnete frena poco il braccio; all’andata tira di più. L’area colorata è il lavoro che resta al braccio a ogni giro. Senza induttanza la linea è la stessa nei due sensi e l’area manca. Il punto è il campanello adesso.",
+        "trace_caption": "Due volte lo stesso campanello, dalla pressione in poi; la linea in alto è la campana. Con 40 mH colpisce di continuo. Senza induttanza il martelletto non raggiunge la campana nemmeno una volta e si ferma dove si apre il contatto."
+      },
+      "play": {
+        "title": "Premere e tenere",
+        "hint": "Si guardi prima come contatto e magnete si alternano. Poi si porti l’induttanza a 0 e la si rialzi lentamente.",
+        "caption": "Rallentato venti volte, con i movimenti ingranditi. Più intenso è il colore di fili e bobina, più corrente passa. Al contatto brilla la scintilla quando si apre. Ogni nuova impostazione preme di nuovo il pulsante, da fermo.",
+        "inductance": "Induttanza della bobina",
+        "inductance_hint": "Quanto è pigra la corrente nella bobina: più è grande, più tardi arriva. A 0 fili e bobina hanno un colore fisso, altrimenti sfarfallerebbero.",
+        "battery": "Tensione della pila",
+        "battery_hint": "Il doppio della tensione dà alla fine il doppio della corrente e quattro volte la forza.",
+        "spring": "Rigidezza della molla",
+        "spring_hint": "La forza che riporta indietro il martelletto, per metro di percorso.",
+        "gong": "Distanza della campana",
+        "gong_hint": "Dal martelletto a riposo alla campana. Il contatto si apre sempre già dopo 1 mm.",
+        "strikes": "Colpi sulla campana",
+        "breaks": "Il contatto si apre",
+        "own": "Ritmo proprio del braccio",
+        "own_note": "senza magnete né campana",
+        "lag": "Ritardo della corrente",
+        "lag_note": "fino al 63 % della corrente piena",
+        "gain": "Resta al braccio",
+        "gain_note": "lavoro del magnete per giro",
+        "spark": "Energia di una scintilla",
+        "sound_hint": "I colpi al loro ritmo vero, come calcolato, finché scorre il filmato. Il suono della campana è inventato.",
+        "status": {
+          "rings": "Una volta a regime il campanello suona con {{rate}} colpi al secondo.",
+          "hums": "Una volta a regime il braccio oscilla {{swings}} volte al secondo, ma arriva solo a {{reach}} mm. La campana è a {{gong}} mm: ronza, ma non suona.",
+          "stands": "Senza ritardo il braccio si ferma: resta al contatto, che allora non è né del tutto aperto né del tutto chiuso. Il campanello non continua a suonare.",
+          "held": "Il magnete è troppo debole per avviare il braccio da fermo: si ferma a {{reach}} mm, il contatto resta chiuso e nulla ricomincia."
+        }
+      },
+      "model": {
+        "motion_intro": "Tre forze agiscono sul braccio: il magnete lo tira verso la campana, la molla lo riporta indietro e un piccolo attrito lo frena. La sua posizione si conta dal riposo verso la campana.",
+        "motion": "La legge di Newton per il braccio. La forza del magnete cresce con il quadrato della corrente: dipende dal quadrato del campo magnetico, e il campo cresce con la corrente.",
+        "current_intro": "A contatto aperto, nel modello la corrente cessa subito. Quando si chiude, la corrente non c’è all’istante: una bobina si oppone a ogni cambiamento della sua corrente. Si chiama autoinduzione.",
+        "current": "Dopo la chiusura la corrente si avvicina al suo valore pieno, prima in fretta, poi sempre più piano. La costante di tempo dice quanto ci mette.",
+        "current_numbers": "Con 40 mH e 8 Ω la corrente è dopo 5 ms al 63 % del suo valore pieno di 0,75 A.",
+        "work_intro": "Perché il campanello continui a suonare, il magnete deve dare al braccio a ogni giro più lavoro di quanto gliene toglie. Quando il braccio va verso la campana, il magnete dà; quando torna indietro a contatto chiuso, il magnete lo frena e toglie.",
+        "work": "Il lavoro di un giro intero: forza per cammino, sommato all’andata e al ritorno. È l’area racchiusa dalla curva qui sopra.",
+        "work_numbers": "Nel campanello dell’inizio il magnete dà 0,51 mJ a giro e ne riprende 0,21. Restano 0,30 mJ, proprio quanto consumano attrito e campana.",
+        "spark_intro": "Nel campo magnetico della bobina c’è energia. Quando la corrente si interrompe, deve andare da qualche parte.",
+        "spark": "L’energia immagazzinata cresce con il quadrato della corrente. Nel modello va tutta nella scintilla al contatto.",
+        "spark_numbers": "Qui sono 11,2 mJ a ogni apertura, molto più di quanto riceve il braccio. Queste scintille col tempo bruciano il contatto; perciò spesso gli si mette accanto un condensatore che per un attimo si prende la corrente."
+      },
+      "symbols": {
+        "m": "massa del braccio con il martelletto",
+        "x": "posizione del martelletto, dal riposo verso la campana",
+        "K": "forza del magnete per quadrato della corrente",
+        "i": "corrente nella bobina",
+        "k": "rigidezza della molla",
+        "b": "attrito per velocità",
+        "U": "tensione della pila",
+        "R": "resistenza della bobina",
+        "t": "tempo dalla chiusura del contatto",
+        "tau": "costante di tempo, il ritardo della corrente",
+        "L": "induttanza della bobina",
+        "W": "lavoro del magnete sul braccio in un giro",
+        "E": "energia nel campo magnetico della bobina"
+      },
+      "computed": {
+        "pieces": "Tra apertura, chiusura e colpo il moto del braccio si può scrivere come formula; l’istante dell’evento successivo si restringe dimezzando il tempo. Qui è importante: un calcolo che aprisse il contatto un po’ tardi introdurrebbe un ritardo proprio. I valori accanto ai cursori valgono dopo quattro secondi di avviamento.",
+        "chosen": "Tutti i dati di questo campanello li abbiamo scelti noi, nessuno viene da un produttore: il braccio pesa 10 g, la bobina ha 8 Ω e tira con 0,4 N a 1 A, il contatto si apre a 1 mm, e l’attrito è un ventesimo di quello che impedirebbe ogni oscillazione. Alla campana il martelletto conserva metà della sua velocità.",
+        "left_out": "Tralasciato: in realtà la forza cresce quando il braccio si avvicina, e il braccio in moto agisce sulla corrente. La scintilla lascia scorrere la corrente ancora un attimo, e in molti campanelli il contatto sta su una lamina elastica propria, che resta un po’ indietro rispetto al braccio. Entrambe le cose aggiungono ritardo; un campanello vero non dipende quindi solo dalla sua bobina.",
+        "sound": "Il suono riproduce tanti colpi al secondo quanti ne risultano dal calcolo. Resta muto finché non lo si attiva; nulla viene salvato o inviato."
+      },
+      "sweet": {
+        "answer": "Continua a suonare perché a ogni colpo si spegne e si riaccende da solo: il braccio apre il contatto che alimenta il magnete e lo chiude tornando indietro. Ma questa è solo metà della risposta.",
+        "lag": "Se la forza dipendesse solo da dove si trova il braccio, il magnete toglierebbe al ritorno esattamente quanto dà all’andata. Per attrito e campana non resterebbe nulla e il campanello si addormenterebbe. Ma la corrente ha bisogno di tempo per crescere. Perciò il magnete frena poco il braccio che torna e poi tira tanto più forte. Questo piccolo avanzo lo tiene in moto.",
+        "rayleigh": "Lo fece notare Lord Rayleigh nel 1894, nella seconda edizione della sua «Theory of Sound», per un diapason che interrompe la propria corrente: una spiegazione senza il ritardo della corrente è del tutto fuori strada. Nel modello il campanello dell’inizio suona solo da 10 mH in su. Con 9 mH il braccio oscilla ancora ma non raggiunge più la campana; senza induttanza si ferma in meno di due secondi.",
+        "rate": "Quanto in fretta suona dipende nel modello soprattutto dalla pila e dalla distanza della campana. Premuto da fermo, con 2,3 V il contatto non continua ad aprirsi; un braccio che già oscilla va avanti fino a circa 2,1 V. Con 4 V i colpi sono 16 al secondo, con 6 V 21 e con 12 V 37. Una molla sei volte più rigida, 180 invece di 30 N/m, ne dà solo 25 invece di 20. Da solo il braccio oscillerebbe 12 volte al secondo con 60 N/m: la campana lo rimanda prima, e il magnete lo riprende prima.",
+        "ticking": "Anche la freccia dell’auto e il cuore si danno il ritmo da soli:",
+        "vacuum": "E così un campanello tace anche se il martelletto continua a battere:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "doorbell": {
+          "undone": {
+            "title": "Senza ritardo non resta nulla",
+            "setting": "6 V, 60 N/m, senza induttanza, campana a 3 mm; il braccio ripassa a 0,2 m/s dal contatto che si chiude e ritorna.",
+            "reads": "Rayleigh: se la forza dipendesse solo dalla posizione, il lavoro fatto in ogni punto sarebbe disfatto al ritorno.",
+            "why": "Verifica che il calcolo non introduca un ritardo proprio: quanto il magnete toglie al braccio diviso per quanto gli dà deve fare esattamente 1."
+          },
+          "stands": {
+            "title": "Fermo al contatto: 1 mm",
+            "setting": "6 V, 60 N/m, senza induttanza, campana a 3 mm; dopo quattro secondi.",
+            "reads": "La Wikipedia tedesca descrive per il martello di Wagner come, senza retroazione ritardata, si instauri un equilibrio in cui la pressione tra i contatti è quasi nulla.",
+            "why": "Verifica che senza ritardo il campanello taccia, e dove: proprio dove il contatto si apre."
+          },
+          "lag": {
+            "title": "Dopo 5 ms è il 63 %",
+            "setting": "6 V, 60 N/m, 40 mH, campana a 3 mm; 5 ms dopo la pressione.",
+            "reads": "Secondo Wikipedia la costante di tempo è il tempo in cui la tensione sulla resistenza sale a 1 − 1/e del valore finale; la corrente la segue.",
+            "why": "Verifica il ritardo della corrente, da cui nel modello dipende il suono."
+          },
+          "fourfold": {
+            "title": "Tensione doppia, forza quadrupla",
+            "setting": "60 N/m, 40 mH, campana a 3 mm; il braccio a riposo a 2 V confrontato con 1 V, entrambi troppo deboli per il contatto.",
+            "reads": "Secondo Wikipedia la forza di un elettromagnete cresce con il quadrato del campo, e il campo con la corrente.",
+            "why": "Verifica la forza del magnete: la molla cede quattro volte tanto."
+          },
+          "spark": {
+            "title": "La prima scintilla: 10,3 mJ",
+            "setting": "6 V, 60 N/m, 40 mH, campana a 3 mm; la prima apertura dopo la pressione, dopo 16 ms.",
+            "reads": "Wikipedia dà l’energia del campo magnetico di una bobina come ½·L·I², e per la corrente la curva con la costante di tempo.",
+            "why": "Verifica quanta energia finisce nella scintilla a ogni apertura.",
+            "step": "L’istante dell’apertura viene dalla simulazione. Da esso si ha la corrente, e da questa l’energia immagazzinata; che vada tutta nella scintilla è un’ipotesi del modello."
+          },
+          "balance": {
+            "title": "L’avanzo copre le perdite: 0,297 mJ",
+            "setting": "6 V, 60 N/m, 40 mH, campana a 3 mm; un giro dopo quattro secondi.",
+            "reads": "Rayleigh: per il ritardo si guadagna in un verso più lavoro di quanto se ne perda nell’altro, e questo resto compensa l’attrito.",
+            "why": "Verifica l’intero bilancio del campanello a regime: il magnete da una parte, attrito e campana dall’altra.",
+            "step": "Le perdite si leggono dal solo moto: attrito per velocità al quadrato, sommato su un giro, e tre quarti dell’energia di moto al colpo, perché il martelletto conserva metà della velocità. La somma su 5000 passi spiega la piccola tolleranza."
+          }
+        }
+      },
+      "symbols": {
+        "doorbell_m": "massa del braccio con il martelletto",
+        "doorbell_x": "posizione del martelletto, dal riposo verso la campana",
+        "doorbell_i": "corrente nella bobina",
+        "doorbell_U": "tensione della pila",
+        "doorbell_R": "resistenza della bobina",
+        "doorbell_tau": "costante di tempo, il ritardo della corrente",
+        "doorbell_L": "induttanza della bobina",
+        "doorbell_W": "lavoro del magnete sul braccio in un giro",
+        "doorbell_E": "energia nel campo magnetico della bobina",
+        "doorbell_b": "attrito per velocità",
+        "doorbell_t": "tempo",
+        "doorbell_Wplus": "lavoro del magnete sul braccio verso la campana",
+        "doorbell_Wminus": "lavoro del magnete sul braccio al ritorno, negativo",
+        "doorbell_xK": "posizione in cui il contatto si apre",
+        "doorbell_B": "campo magnetico",
+        "doorbell_T": "tempo dalla pressione alla prima apertura",
+        "doorbell_vG": "velocità al colpo sulla campana"
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "rulerbuzz": {
+      "at": {
+        "pluck": "Posez une règle sur la table de façon qu’une partie dépasse. Appuyez-la au bord, pliez l’extrémité libre vers le bas et lâchez. Si elle dépasse beaucoup, vous la voyez osciller ; reculez-la, l’oscillation devient un son, et ce son monte.",
+        "you": "Ici, vous pincez deux règles à la fois : celle que vous réglez et, dessous, la même qui dépasse deux fois moins. Comptez combien de fois la courte oscille pendant que la longue oscille une fois."
+      },
+      "view_scene": "Deux règles vues de côté, chacune maintenue sur une table par un doigt ; celle du bas dépasse deux fois moins que celle du haut, et les deux oscillent",
+      "view_trace": "La position des deux pointes pendant deux oscillations de la longue règle",
+      "view_tones": "La fréquence selon la longueur qui dépasse pour l’acier, le hêtre et le polystyrène : elle chute d’abord vite, puis de plus en plus doucement",
+      "scene": {
+        "table": "Table",
+        "finger": "Doigt",
+        "tone": "{{long}} cm : {{hz}} Hz"
+      },
+      "chart": {
+        "axis_time": "millisecondes depuis le lâcher",
+        "axis_length": "cm au-delà du bord",
+        "whole": "la règle réglée",
+        "half": "deux fois plus courte",
+        "trace_caption": "Où se trouvent les deux pointes : 0 est le plan de la table, −1 l’endroit du lâcher. Avec le doigt au bord, les oscillations sont lisses. Avec le doigt en retrait, l’arc du haut dure plus longtemps que celui du bas et, à partir de 1 cm de retrait environ, il monte aussi plus haut.",
+        "tones_caption": "La fréquence selon la longueur pour trois règles de 1 mm d’épaisseur, tenues au bord. En tirets, 20 Hz : en dessous, l’oreille n’entend plus de son continu."
+      },
+      "play": {
+        "title": "Pincer et compter",
+        "hint": "Changez d’abord la longueur et comparez les deux fréquences. Éloignez ensuite le doigt du bord.",
+        "caption": "Ralenti {{times}} fois, l’oscillation agrandie. Après 40 oscillations de la longue règle, les deux sont pincées à nouveau.",
+        "length": "Longueur qui dépasse",
+        "length_hint": "Du bord de la table à la pointe de la règle du haut. Celle du bas dépasse deux fois moins.",
+        "gap": "Doigt en retrait du bord",
+        "gap_hint": "À 0, le doigt appuie juste au bord. Sinon la règle décolle du bord en montant et le frappe au retour.",
+        "thickness": "Épaisseur",
+        "thickness_hint": "Deux fois plus épaisse veut dire deux fois plus rapide. La largeur ne compte pas.",
+        "material": "Matériau",
+        "steel": "Acier",
+        "beech": "Hêtre",
+        "polystyrene": "Polystyrène",
+        "whole": "Règle réglée",
+        "half": "Règle deux fois plus courte",
+        "up": "Pointe en haut",
+        "up_note": "fréquence de la règle en l’air",
+        "down": "Pointe en bas",
+        "down_note": "fréquence de la règle sur le bord",
+        "lost": "En harmoniques, longue",
+        "lost_half": "En harmoniques, courte",
+        "lost_note": "de l’énergie à chaque changement",
+        "sound_hint": "D’abord la longue règle, puis la courte, à leur vraie hauteur et aussi fort, tant que le film tourne. Les petits haut-parleurs rendent à peine les sons graves.",
+        "status": {
+          "edge": "Le doigt appuie au bord : la règle deux fois plus courte oscille exactement quatre fois plus vite.",
+          "behind": "Le doigt appuie en retrait du bord : la règle deux fois plus courte n’oscille que {{ratio}} fois plus vite."
+        },
+        "heard": {
+          "both": "Les deux oscillent assez vite pour donner un son audible.",
+          "short": "La longue oscille moins de 20 fois par seconde, son fondamental est trop grave pour être entendu ; celui de la courte s’entend.",
+          "none": "Les deux oscillent moins de 20 fois par seconde, leur fondamental est trop grave pour être entendu."
+        }
+      },
+      "model": {
+        "tone_intro": "La partie qui dépasse est une poutre tenue à une extrémité et libre à l’autre. Pliée, elle est ramenée par sa raideur ; sa masse l’emporte au-delà du milieu.",
+        "tone": "La fréquence de l’oscillation la plus lente. La longueur est au carré au dénominateur : deux fois plus courte, quatre fois plus rapide. L’épaisseur compte simplement, la largeur pas du tout, car une règle plus large est plus raide et plus lourde dans la même mesure.",
+        "tone_numbers": "Une règle d’acier de 1 mm d’épaisseur qui dépasse de 15 cm oscille à 36,1 Hz ; à 7,5 cm, à 144,5 Hz.",
+        "round_intro": "Si le doigt appuie un peu en retrait du bord, deux règles se relaient. Pointe en haut, la règle décolle du bord et oscille à partir du doigt : elle est plus longue. En redescendant, elle frappe le bord, et seule la partie qui dépasse oscille encore largement.",
+        "round": "Une oscillation entière est faite d’une moitié de chaque sorte. Elle dure la moyenne des deux périodes.",
+        "round_numbers": "Avec le doigt à 1 cm du bord, la règle du début a 31,7 Hz en haut et 35,0 Hz en bas, soit ensemble 33,3 Hz. Celle deux fois plus courte atteint 123,0 Hz, 3,7 fois plus au lieu de quatre.",
+        "slap": "À chaque changement, le mouvement ne correspond pas tout à fait à la nouvelle forme. Le reste passe dans des vibrations plus rapides, les harmoniques supérieurs. Dans le modèle, avec le doigt à 1 cm du bord, c’est 0,1 % de l’énergie pour la longue règle et 0,5 % pour la courte ; à 3 cm, déjà 1,0 % et 3,6 %."
+      },
+      "computed": {
+        "edge_intro": "Quand la règle repose sur le bord, elle est encastrée au doigt, appuyée au bord et libre à la pointe. L’inclinaison et la flexion doivent être les mêmes des deux côtés du bord. Il en sort une équation pour la fréquence qui ne se résout qu’en encadrant la réponse.",
+        "edge": "On cherche le plus petit x. Son carré prend la place de 3,516 dans la formule de la fréquence. Quand le doigt arrive au bord, x devient 1,8751, dont le carré est 3,516.",
+        "chosen": "Nous avons choisi la vitesse à laquelle l’oscillation s’éteint : un facteur de qualité de 50, le bas de ce que Selfridge et ses coauteurs laissent régler dans leur modèle sonore. Raideur et densité sont des valeurs de tables ; votre règle peut s’en écarter.",
+        "left_out": "Laissés de côté : ce que font les harmoniques après un choc et comment ils changent le suivant, le mouvement de la règle derrière le doigt, le doigt qui cède, et le son de la table. Une vraie règle sonne donc plus rauque.",
+        "sound": "On entend l’accélération de la pointe, sans les harmoniques du choc. Le son reste coupé jusqu’à ce que vous l’activiez ; rien n’est enregistré ni envoyé."
+      },
+      "sweet": {
+        "answer": "Une règle plus courte est bien plus raide, et plus légère aussi. À moitié longueur, il faut huit fois plus de force pour plier autant la pointe, et seule la moitié de la masse oscille. Ensemble cela fait seize, et la fréquence croît comme sa racine carrée : quatre fois plus haut, soit deux octaves.",
+        "string": "Une corde réduite de moitié ne sonne que deux fois plus haut, une octave. Elle est ramenée par sa tension, la règle par sa propre raideur.",
+        "material": "L’acier est 17 fois plus raide que le hêtre, mais aussi 11 fois plus lourd. À épaisseur et longueur égales, il ne sonne donc que 1,24 fois plus haut. Le polystyrène est léger, mais très souple, et reste loin derrière. Une règle d’acier de 1 mm d’épaisseur, tenue au bord, oscille moins de 20 fois par seconde à partir de 20 cm environ : son fondamental est alors trop grave pour être entendu.",
+        "table": "Et le grésillement ? Il vient de la table. Si le doigt n’appuie pas juste au bord, la règle le frappe à chaque oscillation. C’est ce jeu qui donne à la règle son timbre particulier, écrivent Selfridge et ses coauteurs, qui l’ont recréé en 2022 comme effet sonore.",
+        "fork": "Deux poutres de ce genre qui oscillent l’une contre l’autre forment un diapason :",
+        "bars": "Et voici comment sonnent des barres libres aux deux bouts :"
+      },
+      "symbols": {
+        "f": "fréquence, oscillations par seconde",
+        "d": "épaisseur de la règle",
+        "L": "longueur au-delà du bord",
+        "E": "module de Young, la raideur du matériau",
+        "rho": "masse volumique du matériau",
+        "fo": "fréquence de la règle, pointe en haut",
+        "fu": "fréquence de la règle, pointe en bas",
+        "x": "nombre décrivant l’oscillation de la partie qui dépasse",
+        "p": "le même nombre pour la partie entre le doigt et le bord",
+        "a": "distance du doigt au bord"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rulerbuzz_f": "fréquence, oscillations par seconde",
+        "rulerbuzz_d": "épaisseur de la règle",
+        "rulerbuzz_L": "longueur au-delà du bord",
+        "rulerbuzz_E": "module de Young, la raideur du matériau",
+        "rulerbuzz_rho": "masse volumique du matériau",
+        "rulerbuzz_fo": "fréquence de la règle, pointe en haut",
+        "rulerbuzz_fu": "fréquence de la règle, pointe en bas",
+        "rulerbuzz_a": "distance du doigt au bord",
+        "rulerbuzz_Lo": "longueur du doigt à la pointe",
+        "rulerbuzz_Lu": "longueur d’une règle tenue au bord qui oscille aussi vite"
+      },
+      "cases": {
+        "rulerbuzz": {
+          "tone": {
+            "title": "Le son de 15 cm d’acier : 36,1 Hz",
+            "setting": "Acier, 1 mm d’épaisseur, 15 cm au-delà du bord, le doigt au bord.",
+            "reads": "Wikipédia donne le nombre 3,5160 pour la poutre encastrée à une extrémité, et le moment quadratique b·h³/12 pour une section rectangulaire.",
+            "why": "Vérifie le son le plus grave de la règle, d’où part tout le reste."
+          },
+          "half": {
+            "title": "Deux fois plus courte, quatre fois plus haut",
+            "setting": "Acier, 1 mm d’épaisseur, 15 cm et 7,5 cm au-delà du bord, le doigt au bord.",
+            "reads": "D’après Wikipédia, la longueur est au carré au dénominateur.",
+            "why": "Vérifie la réponse à la question de cette page."
+          },
+          "thick": {
+            "title": "Deux fois plus épaisse, deux fois plus haut",
+            "setting": "Acier, 2 mm au lieu de 1 mm d’épaisseur, 15 cm au-delà du bord, le doigt au bord.",
+            "reads": "Selfridge et ses coauteurs utilisent le rayon de giration h/√12 d’un rectangle ; la fréquence lui est proportionnelle.",
+            "why": "Vérifie comment compte l’épaisseur."
+          },
+          "beech": {
+            "title": "Une règle en bois : 87,4 Hz",
+            "setting": "Hêtre, 3 mm d’épaisseur, 15 cm au-delà du bord, le doigt au bord.",
+            "reads": "Selfridge et ses coauteurs donnent le nombre 1,8751 pour la barre encastrée, la Wood Database 11,86 GPa et 720 kg/m³ pour le hêtre américain.",
+            "why": "Vérifie un deuxième matériau avec une deuxième source."
+          },
+          "edge": {
+            "title": "Sur le bord : plus longue d’un quart de l’écart",
+            "setting": "Acier, 1 mm d’épaisseur, 15 cm au-delà du bord, le doigt 0,5 cm en retrait ; la pointe en bas.",
+            "reads": "Selfridge et ses coauteurs décrivent comment la règle frappe la table et comment le bord forme une deuxième poutre, plus courte.",
+            "why": "Vérifie la règle posée sur le bord : 35,5 Hz.",
+            "step": "Derrière le bord, jusqu’au doigt, la règle cède un peu. Pour un petit écart a, cela baisse la fréquence de la part a/(2L), comme si la règle était plus longue de a/4. Ce n’est que le premier pas d’une approximation, d’où la tolérance de 0,1 %."
+          },
+          "round": {
+            "title": "Deux demi-oscillations : 33,3 Hz",
+            "setting": "Acier, 1 mm d’épaisseur, 15 cm au-delà du bord, le doigt 1 cm en retrait.",
+            "reads": "Selfridge et ses coauteurs : en haut, la règle oscille sur toute sa longueur ; au passage, elle frappe la table ; en bas, c’est la partie qui dépasse qui oscille.",
+            "why": "Vérifie le son quand l’air et la table se relaient.",
+            "step": "En haut, la règle mesure 16 cm ; en bas, elle agit comme 15,25 cm. De chaque période compte la moitié. Le quart étant une approximation, un écart de 0,1 % est admis."
+          }
+        }
+      }
+    }
+  }
+}

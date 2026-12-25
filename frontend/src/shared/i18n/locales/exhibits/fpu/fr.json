@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "fpu": {
+      "view_chain": "Une rangée de masses entre deux parois, seize instants d’une oscillation superposés",
+      "view_shares": "Courbes : quelle part de l’énergie détiennent les cinq premières formes et toutes les autres, oscillation après oscillation",
+      "view_return": "La rangée aux oscillations 0, 73 et 146 : un arc, deux arcs, de nouveau un arc",
+      "scene": {
+        "swing": "Oscillation {{value}}",
+        "first": "Première forme : {{value}} %"
+      },
+      "shares": {
+        "others": "toutes les autres",
+        "swings": "Oscillations",
+        "caption": "Voilà la part de l’énergie dans chaque forme. Le numéro est le nombre d’arcs."
+      },
+      "at": {
+        "chain": "31 masses sont alignées entre 32 ressorts, et les extrémités sont fixes. Une telle rangée peut vibrer selon certaines formes : avec un arc, avec deux, avec trois, et ainsi de suite jusqu’à 31. Au début, toute l’énergie est dans la première forme.",
+        "expected": "Tous les ressorts sont identiques. Si chacun tirait exactement deux fois plus fort quand on l’étire deux fois plus, donc en proportion, l’énergie y resterait. Ces ressorts s’en écartent un peu : étirés, ils tirent un peu plus fort ; comprimés, ils poussent un peu moins. L’énergie peut donc passer d’une forme à l’autre. En 1955, des chercheurs s’attendaient à la voir se répartir peu à peu entre toutes les formes. Regardez ce qui se passe."
+      },
+      "play": {
+        "title": "Où va l’énergie ?",
+        "hint": "Laissez la rangée osciller environ 160 fois. Augmentez ensuite l’écart à la proportionnalité.",
+        "pace": "Affichage",
+        "pace_fast": "Beaucoup d’oscillations",
+        "pace_slow": "Une seule, au ralenti",
+        "caption_fast": "Chaque image montre 16 instants d’une oscillation superposés. Huit oscillations défilent par seconde. Dans le calcul, les masses bougent le long de la rangée ; le dessin le montre vers le haut et vers le bas.",
+        "caption_slow": "Ici, une oscillation dure quatre secondes. Dans le calcul, les masses bougent le long de la rangée ; le dessin le montre vers le haut et vers le bas.",
+        "strength": "Écart à la proportionnalité",
+        "strength_hint": "À 0, chaque ressort tire exactement deux fois plus fort quand il est étiré deux fois plus. 0,25 est la valeur de 1955.",
+        "swing": "Oscillation numéro",
+        "swing_hint": "Une oscillation est un aller-retour de la première forme.",
+        "springs": "Nombre de ressorts",
+        "method": "Calcul",
+        "method_fine": "à pas fins",
+        "method_maniac": "comme en 1955",
+        "first_tile": "Première forme maintenant",
+        "lowest_tile": "Première forme, minimum jusqu’ici",
+        "second_tile": "Deuxième forme, maximum jusqu’ici",
+        "at_swing": "à l’oscillation {{swing}}",
+        "holders_tile": "Formes qui détiennent neuf dixièmes",
+        "even_note": "À parts égales, chacune aurait {{share}} %.",
+        "back_tile": "Premier retour à l’oscillation",
+        "back_note": "avec {{share}} % de l’énergie",
+        "not_yet": "aucun jusqu’ici",
+        "toda_tile": "Retour d’après la formule de Toda",
+        "energy_tile": "Énergie de toute la rangée, sans unité",
+        "status": {
+          "even": "Oscillation {{swing}} : les ressorts tirent en proportion exacte. Toute l’énergie reste dans la première forme.",
+          "start": "Toute l’énergie est dans la première forme.",
+          "leads": "Oscillation {{swing}} : la première forme a encore {{first}} % de l’énergie, plus que toute autre.",
+          "out": "Oscillation {{swing}} : la première forme a {{first}} % de l’énergie. C’est la forme {{other}} qui en a maintenant le plus, {{most}} %.",
+          "back": "Oscillation {{swing}} : la première forme a {{first}} % de l’énergie. À l’oscillation {{back}}, elle en avait récupéré {{share}} %."
+        }
+      },
+      "model": {
+        "intro": "Chaque masse ne sent que les deux ressorts voisins. Cela suffit pour tout ce qui se passe ici.",
+        "motion": "L’accélération d’une masse. La première ligne correspond à des ressorts dont la force est exactement proportionnelle à l’étirement. Les deux lignes avec α sont nouvelles : étiré, un ressort tire un peu plus fort ; comprimé, il pousse un peu moins. Avec α = 0,25, cela fait au plus 2,5 % au début.",
+        "arcs": "Voilà combien de la forme à k arcs se trouve dans la rangée, et à quelle vitesse cette forme vibre avec des ressorts exactement proportionnels. Les physiciens parlent de modes propres.",
+        "energy": "L’énergie d’une forme : celle de son mouvement et celle de son écart. Les courbes montrent sa part dans la somme de toutes les formes. Ce partage laisse de côté la petite contribution de α, comme en 1955.",
+        "toda": "L’énergie revient après environ autant d’oscillations, selon l’estimation de Morikazu Toda. Pour la rangée de 1955, cela donne 138 ; le calcul de cette page donne 146. Plus l’écart à la proportionnalité est grand, plus c’est tôt.",
+        "strong": "Avec un écart à la proportionnalité huit fois plus grand, α = 2, l’issue est différente dans ce modèle. À l’oscillation 52, 83 % reviennent encore. Ensuite, l’énergie se répartit entre de plus en plus de formes. Entre les oscillations 200 et 400, la première forme a 9 % en moyenne, et il faut en moyenne 16 formes pour neuf dixièmes de l’énergie. Même alors, le partage n’est pas tout à fait égal.",
+        "open": "Même avec un petit écart à la proportionnalité, l’énergie finirait par se répartir, mais seulement après un temps beaucoup, beaucoup plus long. Cette page ne calcule pas jusque-là.",
+        "coupled_link": "Avec deux partenaires seulement, la vibration va et vient sans cesse :",
+        "string_link": "Une corde montre aussi les formes à un, deux et trois arcs :"
+      },
+      "computed": {
+        "steps": "La page déplace toutes les masses par petits pas de temps, 256 par oscillation. Après chaque oscillation entière, elle décompose la rangée en ses 31 formes. Avec deux fois plus de pas, l’énergie revient à la même oscillation.",
+        "old": "C’est sans doute ainsi qu’on a calculé en 1955 : la position suivante découle de l’actuelle, de la précédente et de l’accélération. Le rapport indique δ² = 1/8. Cela fait 181 pas par oscillation. Il ne donne pas la formule exacte ; nous la déduisons de cette indication.",
+        "eleven": "Cela fait une différence. On lit dans la littérature que l’énergie revient après 157 oscillations. Avec les pas grossiers de l’époque, cette page trouve aussi 157 ; avec un calcul fin, 146. Le retour lui-même n’en dépend pas.",
+        "units": "La masse, la raideur des ressorts et la hauteur du premier arc valent 1. C’est pourquoi les nombres n’ont pas d’unité. Une oscillation est le temps d’un aller-retour de la première forme avec des ressorts exactement proportionnels.",
+        "left_out": "Sont laissés de côté le frottement, la chaleur et tout mouvement en travers de la rangée. Le curseur s’arrête avant qu’un ressort très comprimé puisse pousser dans le mauvais sens."
+      },
+      "sweet": {
+        "answer": "Non, du moins pas aussi vite qu’on le croit. La première forme ne donne pas son énergie à toutes les autres, mais à la deuxième, à la troisième et aux suivantes. Celles-ci la rendent, un peu comme des pendules couplés. À l’oscillation 73, la deuxième forme a 87 %. Toutes les formes à partir de la sixième n’ont jamais plus de 8 % ensemble. Avec si peu de partenaires, on retrouve presque exactement le début après 146 oscillations : la première forme a de nouveau 98 %.",
+        "caption": "Trois fois une oscillation entière, en 16 instants : un arc au début, deux à 73, de nouveau un à 146.",
+        "pulses": "En 1965, Norman Zabusky et Martin Kruskal l’ont vu encore autrement. Dans une équation très proche, l’arc se décompose en impulsions séparées. Elles se traversent et gardent leur forme. De temps à autre, elles se retrouvent presque comme au début. Depuis, on appelle ces impulsions des solitons.",
+        "tsingou": "C’est Mary Tsingou qui a programmé le calcul, sur l’ordinateur MANIAC à Los Alamos. Le rapport de 1955 la cite en première page parmi ceux qui ont fait le travail, mais pas parmi les auteurs. Pendant des décennies, le problème n’a porté que les noms de Fermi, Pasta et Ulam. En 2008, Thierry Dauxois a proposé d’y ajouter le sien."
+      },
+      "symbols": {
+        "N": "nombre de ressorts",
+        "alpha": "écart des ressorts à la proportionnalité, sans unité",
+        "n": "oscillations jusqu’au retour",
+        "delta": "pas de temps, sans unité",
+        "x": "écart de la masse i par rapport au repos, mesuré à la hauteur du premier arc",
+        "xdd": "son accélération",
+        "xt": "son écart à l’instant t",
+        "a": "part de la forme à k arcs dans l’écart",
+        "k": "nombre d’arcs, de 1 à N − 1",
+        "omega": "pulsation de la forme k avec des ressorts exactement proportionnels",
+        "E": "énergie de la forme k",
+        "adot": "vitesse à laquelle sa part change"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fpu_N": "nombre de ressorts",
+        "fpu_alpha": "écart des ressorts à la proportionnalité, sans unité",
+        "fpu_n": "oscillations jusqu’au retour",
+        "fpu_delta": "pas de temps, sans unité",
+        "fpu_e1": "part de la première forme dans l’énergie",
+        "fpu_e2": "part maximale de la deuxième forme dans l’énergie",
+        "fpu_E": "énergie de toute la rangée, sans unité",
+        "fpu_A": "hauteur du premier arc, ici 1",
+        "fpu_E2": "énergie maximale de la deuxième forme, dans les unités de la figure",
+        "fpu_E1": "énergie de la première forme au début",
+        "fpu_TR": "temps jusqu’au retour dans la source : 1660, sans unité",
+        "fpu_omega1": "pulsation de la première forme"
+      },
+      "cases": {
+        "fpu": {
+          "even": {
+            "title": "Ressorts exactement proportionnels : tout reste",
+            "setting": "32 ressorts, α = 0, après 100 oscillations.",
+            "reads": "Si chaque ressort tire en proportion exacte de son étirement, la première forme garde toute l’énergie.",
+            "why": "Vérifie que le calcul lui-même ne déplace pas d’énergie."
+          },
+          "start": {
+            "title": "L’énergie au début : 0,15372",
+            "setting": "16 ressorts, α = 0,25, avant la première oscillation.",
+            "reads": "L’énergie d’un seul arc de hauteur A.",
+            "why": "Vérifie les ressorts, les masses et la forme de départ. La source donne cinq chiffres."
+          },
+          "second": {
+            "title": "La deuxième forme atteint 88 %",
+            "setting": "32 ressorts, α = 0,25, calculé comme en 1955, 100 oscillations.",
+            "reads": "Lu sur la première figure du rapport : la deuxième courbe monte à 265, la première part de 300.",
+            "why": "Vérifie le chemin de l’énergie, pas seulement son retour. Sur papier, on lit à environ 1 % près."
+          },
+          "maniac": {
+            "title": "Retour après 157 oscillations",
+            "setting": "32 ressorts, α = 0,25, calculé comme en 1955.",
+            "reads": "La valeur que la littérature donne pour le premier calcul.",
+            "why": "Vérifie tout le calcul sur son modèle. Avec des pas fins, ce serait 146."
+          },
+          "toda": {
+            "title": "Formule de Toda : 138 oscillations",
+            "setting": "32 ressorts, α = 0,25, à pas fins.",
+            "reads": "Le temps jusqu’au retour, estimé à partir d’une chaîne apparentée.",
+            "why": "Vérifie le retour sans le calcul de 1955. C’est une estimation : la page trouve 146, soit 5,9 % de plus ; 7 % sont admis."
+          },
+          "short": {
+            "title": "Deux fois moins de ressorts : 52 oscillations",
+            "setting": "16 ressorts, α = 0,25, à pas fins.",
+            "reads": "Le temps jusqu’au retour, divisé par la durée d’une oscillation.",
+            "why": "Vérifie une autre chaîne sur un calcul plus récent. La source fait la moyenne de nombreux retours, la page compte le premier, à 51 ; 2 % sont admis.",
+            "step": "La source donne le temps, 1660. Une oscillation dure 2π/ω₁ = 32,05. En divisant, on obtient 51,8 oscillations."
+          }
+        }
+      }
+    }
+  }
+}

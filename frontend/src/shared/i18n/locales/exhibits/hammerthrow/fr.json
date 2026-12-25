@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "hammerthrow": {
+      "at": {
+        "ring": "Un lanceur de marteau tourne dans le cercle. Il tient une boule de métal au bout d’un câble ; le marteau entier pèse 7,26 kg. À gauche, vous le voyez de côté, et la caméra tourne avec lui. À droite, vous les voyez tous deux d’en haut.",
+        "you": "Faites-le tourner et observez la traction du câble. Changez ensuite la vitesse et la masse du lanceur. Qu’est-ce qui déplace le point dans son corps, et qu’est-ce qui ne le déplace pas ?",
+        "real": "Le lanceur et la boule sont calculés, la silhouette est une esquisse. Dans le modèle, la boule tourne à l’horizontale. Dans un vrai lancer, sa trajectoire est inclinée."
+      },
+      "view_scene": "À gauche, le lanceur de côté : il se penche derrière un axe en tirets, et la boule tourne devant au bout de son câble. À droite, les deux d’en haut sur leurs cercles",
+      "view_chart": "La traction du câble au fil des tours, mesurée en poids du lanceur : une droite qui monte",
+      "view_trick": "Deux silhouettes soumises aux deux mêmes forces : celle qui est debout est presque couchée au sol, celle qui tourne ne se penche qu’un peu",
+      "scene": {
+        "behind": "{{cm}} cm derrière l’axe",
+        "axis": "axe commun"
+      },
+      "chart": {
+        "axis_pull": "traction, en poids du corps",
+        "axis_turns": "tours",
+        "caption": "Chaque tour ajoute autant de traction. Le gain de vitesse, lui, diminue d’un tour à l’autre."
+      },
+      "trick": {
+        "standing": "debout : {{deg}}°",
+        "turning": "en tournant : {{deg}}°",
+        "caption": "Les deux fois la même traction (longue flèche) et le même poids (courte flèche), comme dans le lancer du début au moment du lâcher. Les angles valent pour un corps rigide dont le centre de masse est à 1 m de haut."
+      },
+      "play": {
+        "title": "Tourner et lâcher",
+        "hint": "Lancez les tours ou déplacez-les à la main. Sur les curseurs, la vitesse est celle du lâcher.",
+        "caption": "Le point dans le corps est le centre de masse, les flèches sur le câble sont la traction à ses deux bouts. Le dessin est à l’échelle, mais la posture est simplifiée : les vrais lanceurs plient les genoux et reculent les hanches ou les épaules.",
+        "hammer": "Marteau",
+        "hammers": {
+          "men": "hommes, 7,26 kg",
+          "women": "femmes, 4 kg"
+        },
+        "turns": "Tours",
+        "release": "Vitesse au lâcher",
+        "release_hint": "La vitesse de la boule à la fin du dernier tour. 28 m/s font 101 km/h.",
+        "mass": "Masse du lanceur",
+        "mass_hint": "Plus le lanceur est léger, plus son centre de masse doit être loin derrière l’axe.",
+        "radius": "Distance de la boule à l’axe",
+        "radius_hint": "Elle dépend du câble, des bras et de la posture. 1,7 m est une hypothèse.",
+        "angle": "Angle au lâcher",
+        "angle_hint": "Il ne change que la portée.",
+        "turned": "Tours effectués",
+        "turned_hint": "À la main, en avant et en arrière : du début du premier tour au lâcher.",
+        "speed_tile": "Vitesse de la boule",
+        "speed_note": "= {{kmh}} km/h",
+        "pull_tile": "Traction du câble",
+        "pull_note": "{{weights}} fois le poids du lanceur",
+        "back_tile": "Centre de masse derrière l’axe",
+        "centre_tile": "Vitesse de son centre de masse",
+        "stand_tile": "Inclinaison qu’il faudrait debout",
+        "turns_tile": "Tours par seconde",
+        "time_tile": "Temps depuis le premier tour",
+        "time_note": "sur {{total}} s",
+        "range_tile": "Portée",
+        "range_note": "sans air, depuis le lâcher",
+        "status": {
+          "start": "Le premier tour commence : la boule va déjà à {{speed}} m/s et tire avec {{pull}} N, {{weights}} fois le poids du lanceur.",
+          "turning": "Après {{turned}} tours, la boule va à {{speed}} m/s et tire avec {{pull}} N, {{weights}} fois le poids du lanceur.",
+          "end": "Lâcher à {{speed}} m/s : le câble tire avec {{pull}} N, {{weights}} fois le poids du lanceur. Sans air, la boule volerait sur {{far}} m."
+        }
+      },
+      "sweet": {
+        "trick": "Le lanceur ne retient pas la boule, il tourne avec elle. Tous deux tournent autour d’un axe commun, et son centre de masse doit être de l’autre côté que la boule. Il l’y amène en se penchant en arrière.",
+        "standing": "Debout, cela n’irait pas. Au lâcher, le câble tire avec trois fois son poids. Qui resterait immobile devrait être penché de 72°, et ses chaussures devraient accrocher avec trois fois son poids. En tournant, 11 cm suffisent : la traction ne le renverse pas, elle le maintient sur son propre petit cercle.",
+        "speed": "La surprise : les 11 cm sont les mêmes à toute vitesse. Si la boule va plus vite, la traction augmente. Mais le lanceur tourne plus vite lui aussi, et il lui faut exactement ce surplus. Seules comptent les deux masses et la taille du cercle."
+      },
+      "model": {
+        "intro": "Une boule qui tourne en cercle veut continuer tout droit. Le câble la tire sans cesse vers le centre.",
+        "pull": "Voilà la force avec laquelle le câble doit tirer. Une vitesse double demande une traction quadruple.",
+        "pull_numbers": "Avec les valeurs du début, c’est 837 N au début du premier tour et 3348 N au lâcher. C’est ce que pèsent environ 340 kg.",
+        "measured": "Une thèse de doctorat a mesuré la trajectoire de la boule chez cinq hommes et cinq femmes et en a tiré la traction. La plus forte traction était en moyenne de 2399 N chez les hommes et de 1376 N chez les femmes. À leurs vitesses, le modèle donne 2399 et 1367 N. Un accord aussi bon tient en partie de la chance : le cercle de 1,7 m est une hypothèse.",
+        "centre": "Le câble tire le lanceur aussi fort que la boule. Cette traction le maintient lui aussi sur un cercle, mais bien plus petit. La vitesse se simplifie, il reste le rapport des masses.",
+        "centre_numbers": "À 110 kg, son centre de masse est à 11,2 cm derrière l’axe. Un lanceur deux fois plus léger aurait besoin de 22,4 cm. Avec le marteau des femmes, ce n’est que 6,2 cm pour 110 kg.",
+        "wobble": "Une étoile et sa planète tournent elles aussi autour d’un centre commun :",
+        "stand_intro": "Pour comparer : quelqu’un reste immobile et on le tire aussi fort, à la hauteur de son centre de masse.",
+        "stand": "Seul son poids s’y oppose. À cette inclinaison, il ne bascule ni en avant ni en arrière.",
+        "stand_numbers": "Au début du premier tour, ce serait déjà 38°, au lâcher 72°."
+      },
+      "computed": {
+        "system": "Pendant les tours, le modèle tire la boule vers l’avant avec une force toujours égale. Le carré de la vitesse augmente alors d’autant à chaque tour.",
+        "turns": "La vitesse après n tours sur N. Avec les valeurs du début : 14,0, 18,5, 22,1, 25,2 et 28,0 m/s.",
+        "time": "Le temps découle du chemin et de la vitesse moyenne : 2,0 s pour quatre tours. Des lancers filmés de 26 femmes, de 62,4 m en moyenne, ont pris 2,12 s ; pour cette portée, le modèle donne 2,23 s.",
+        "flight": "Après le lâcher, la boule décrit une parabole, ici de 81,4 m. Le calcul est sans air : il coûte environ 3 % à un lancer de 75 m.",
+        "assumed": "Sont supposés les 14 m/s des moulinets, la force constante, le cercle de 1,7 m et les 110 kg du lanceur. Chez 26 femmes, on a mesuré de 1,71 à 1,80 m, mais de la boule au milieu des épaules, qui se trouve un peu derrière l’axe.",
+        "left_out": "Le modèle néglige l’inclinaison de la trajectoire : dans un vrai lancer, la boule accélère puis ralentit à chaque tour. Il manque aussi le chemin à travers le cercle et la poussée latérale des pieds, faible face à la traction. Et le vrai recul des hanches et des épaules dépend de l’endroit du corps où la traction agit : le modèle ne le calcule pas."
+      },
+      "symbols": {
+        "F": "traction du câble",
+        "m": "masse du marteau",
+        "v": "vitesse de la boule",
+        "r": "distance de la boule à l’axe commun",
+        "omega": "vitesse de rotation, la même pour les deux",
+        "M": "masse du lanceur",
+        "b": "distance de son centre de masse à l’axe, de l’autre côté",
+        "alpha": "inclinaison par rapport à la verticale, debout",
+        "g": "accélération de la pesanteur, 9,80665 m/s²",
+        "vn": "vitesse de la boule après n tours",
+        "v0": "vitesse au début du premier tour",
+        "v1": "vitesse au lâcher",
+        "n": "tours effectués",
+        "N": "tours de tout le lancer",
+        "L": "portée sans air",
+        "phi": "angle au lâcher, au-dessus de l’horizontale",
+        "h": "hauteur du lâcher, 1,7 m",
+        "q": "abréviation de la racine de la deuxième ligne"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hammerthrow": {
+          "flight": {
+            "title": "81,3 m sans air",
+            "setting": "Lâcher à 28 m/s, 42° et 1,7 m de haut.",
+            "reads": "Le tableau d’une thèse de doctorat donne 81,32 m.",
+            "why": "Vérifie la portée. Le tableau ne dit pas quelle accélération de la pesanteur il utilise ; d’où le petit écart."
+          },
+          "men": {
+            "title": "Hommes : 2399 N sur le câble",
+            "setting": "Lâcher à 23,7 m/s, la moyenne de cinq hommes ; 106 kg.",
+            "reads": "La plus forte traction, tirée de la trajectoire mesurée de la boule, en moyenne : 2399 N.",
+            "why": "Vérifie la traction sur de vrais lancers. On admet 5 %, car le poids de la boule manque et le cercle est supposé."
+          },
+          "women": {
+            "title": "Femmes : 1376 N sur le câble",
+            "setting": "Marteau de 4 kg, lâcher à 24,1 m/s, la moyenne de cinq femmes ; 102 kg.",
+            "reads": "La plus forte traction, tirée de la trajectoire mesurée de la boule, en moyenne : 1376 N.",
+            "why": "Vérifie la traction avec le marteau plus léger. On admet 5 %, comme pour les hommes."
+          },
+          "time": {
+            "title": "Quatre tours en 2,1 s",
+            "setting": "Marteau de 4 kg, lâcher à 24,4 m/s : la boule vole alors sur 62 m dans le modèle.",
+            "reads": "Des lancers filmés de 26 femmes, de 62,4 m en moyenne : 0,645, 0,516, 0,475 et 0,486 s, en tout 2,12 s.",
+            "why": "Vérifie le déroulement des tours. On admet 10 %, car la vitesse initiale et la force constante sont supposées."
+          },
+          "centre": {
+            "title": "Centre de masse à 11,2 cm derrière l’axe",
+            "setting": "Le lancer du début.",
+            "reads": "La traction du câble maintient le lanceur sur son cercle autour du centre de masse commun.",
+            "why": "Vérifie de combien le lanceur doit se pencher en arrière.",
+            "step": "Le câble tire aussi fort à ses deux bouts. On calcule la traction sur la boule et on cherche sur quel cercle elle maintient 110 kg à la même vitesse de rotation."
+          },
+          "standing": {
+            "title": "Debout, ce serait 72°",
+            "setting": "Le lancer du début, au lâcher.",
+            "reads": "Sur le lanceur agissent son poids, le sol et la traction du câble.",
+            "why": "Vérifie la comparaison avec quelqu’un d’immobile.",
+            "step": "Autour des pieds, la traction fait tourner le corps vers l’avant et le poids vers l’arrière. Si les deux agissent au centre de masse, ils s’équilibrent quand la tangente de l’inclinaison vaut F sur M·g."
+          }
+        }
+      },
+      "symbols": {
+        "hammerthrow_F": "traction du câble",
+        "hammerthrow_m": "masse du marteau",
+        "hammerthrow_M": "masse du lanceur",
+        "hammerthrow_v": "vitesse de la boule",
+        "hammerthrow_r": "distance de la boule à l’axe commun",
+        "hammerthrow_g": "accélération de la pesanteur, 9,80665 m/s²",
+        "hammerthrow_L": "portée sans air",
+        "hammerthrow_phi": "angle au lâcher, au-dessus de l’horizontale",
+        "hammerthrow_h": "hauteur du lâcher, 1,7 m",
+        "hammerthrow_q": "abréviation de la racine de la deuxième ligne",
+        "hammerthrow_v0": "vitesse au début du premier tour",
+        "hammerthrow_b": "distance de son centre de masse à l’axe, de l’autre côté",
+        "hammerthrow_omega": "vitesse de rotation, la même pour les deux",
+        "hammerthrow_alpha": "inclinaison par rapport à la verticale, debout",
+        "hammerthrow_T": "durée des quatre tours"
+      }
+    }
+  }
+}

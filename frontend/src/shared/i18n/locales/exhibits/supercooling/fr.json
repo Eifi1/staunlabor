@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "supercooling": {
+      "at": {
+        "tubes": "Dix petits tubes de verre remplis d’eau très pure se trouvent dans un bain froid. Le bain est sous zéro, l’eau aussi, et pourtant elle est liquide : elle est en surfusion. Si l’on tape sur un tel tube, des aiguilles de glace le traversent souvent aussitôt.",
+        "page": "Ici, vous refroidissez ou réchauffez le bain, vous tapez, vous jetez un grain de glace ou vous attendez une heure. La durée d’attente de l’eau a été mesurée sur un tube de 0,2 ml, gelé et dégelé plus de 290 fois. À partir de −3,15 °C et en dessous, un coup agit ici à chaque fois ; c’est nous qui l’avons fixé ainsi."
+      },
+      "view_rack": "Dix tubes de verre dans un bain froid : bleus tant que l’eau est liquide, pleins d’aiguilles dès qu’il y a de la glace",
+      "view_chance": "La probabilité de glace en une heure selon la température du bain : deux courbes raides, celle de l’iodure d’argent vers −5 °C, celle de l’eau pure vers −12 °C ; un point montre le bain",
+      "view_seed": "Le plus petit germe de glace qui grandit, selon la température : environ 54 nm à −1 °C, 6,7 nm à −8 °C, un peu plus de 3 nm à −16 °C",
+      "scene": {
+        "bath": "Bain : {{cold}} °C",
+        "clock": "{{minutes}} min d’attente",
+        "liquid": "Liquides : {{still}}, à {{cold}} °C",
+        "frozen": "Gelés : {{iced}}, à 0 °C, {{ice}} % de glace",
+        "no_ice": "Gelés : aucun"
+      },
+      "chart": {
+        "axis_bath": "bain, °C",
+        "axis_chance": "probabilité de glace en une heure, par tube",
+        "axis_seed": "plus petit germe qui grandit : rayon en nm",
+        "iodide": "avec iodure d’argent",
+        "glass": "eau pure",
+        "grows": "germe plus grand : grandit",
+        "melts": "fond",
+        "caption": "Avec quelle facilité un tube gèle de lui-même, dans le modèle : en deux ou trois degrés, on passe de presque jamais à presque sûr. Les mesures vont d’environ −4 à −7 °C avec l’iodure d’argent et de −12 à −15 °C sans ; le reste est la formule prolongée.",
+        "seed_caption": "Sous la courbe, un germe refond ; au-dessus, il grandit. Plus l’eau est froide, plus il peut être petit."
+      },
+      "play": {
+        "title": "Tapez sur l’eau froide",
+        "hint": "Tapez d’abord à −8 °C. Laissez ensuite passer une heure sans taper, et refroidissez le bain pas à pas.",
+        "caption": "L’heure passe en 15 secondes. Plus il y a d’aiguilles, plus la part de glace est grande ; le dessin ne montre ni la vraie vitesse de la glace, ni que le bain gèle ensuite lentement ces tubes de part en part.",
+        "tap": "Taper",
+        "ice": "Grain de glace",
+        "water": "Dans le tube",
+        "glass": "eau pure",
+        "iodide": "avec iodure d’argent",
+        "below": "Degrés sous zéro",
+        "below_hint": "La température du bain et de l’eau. 8 veut dire −8 °C.",
+        "chance": "Probabilité de glace en une heure, par tube",
+        "seed": "Plus petit germe qui grandit : rayon",
+        "molecules": "Molécules dans ce germe, environ",
+        "ice_tile": "Glace juste après la prise",
+        "status": {
+          "start": "Dix tubes à −{{below}} °C, tous liquides. Tapez, ou laissez passer l’heure.",
+          "liquid": "Après {{minutes}} minutes à −{{below}} °C, les dix sont encore liquides.",
+          "some": "Après {{minutes}} minutes à −{{below}} °C, gelés d’eux-mêmes : {{frozen}} sur dix.",
+          "all": "Les dix ont gelé d’eux-mêmes. Chacun s’est réchauffé à 0 °C, et {{ice}} % de son eau est de la glace.",
+          "tap": "Un petit coup, et il y a de la glace dans les dix. Ils sont passés de −{{below}} à 0 °C, et {{ice}} % de l’eau est de la glace.",
+          "ice": "Un grain de glace dans chaque tube, et la glace grandit dans les dix. Ils sont passés de −{{below}} à 0 °C, et {{ice}} % de l’eau est de la glace.",
+          "weak": "Vous avez tapé, et rien ne se passe : au-dessus de −{{limit}} °C, cette page ne laisse agir aucun coup. Un grain de glace agit toujours."
+        }
+      },
+      "model": {
+        "intro": "La glace a besoin d’un début : un germe de plusieurs milliers de molécules au moins, calculé ici comme une boule ; combien il en faut dépend du froid. Son intérieur économise de l’énergie, car sous zéro la glace est l’état le plus favorable. Sa surface en coûte. Dans un petit germe, la surface l’emporte.",
+        "energy": "Ce qu’un germe coûte en énergie : sa surface fois son prix, moins son volume fois le gain. Le gain grandit avec les degrés sous zéro.",
+        "critical": "Le sommet de cette colline d’énergie : le rayon à partir duquel un germe grandit, et l’énergie jusque-là.",
+        "critical_numbers": "À −8 °C, cela fait 6,7 nm, environ 39 000 molécules, et la colline est quelque 1500 fois plus haute que l’énergie thermique : au milieu de l’eau, un tel germe ne se forme jamais. Le calcul prend 0,030 J/m² ; les mesures vont de 0,025 à 0,035, le rayon donc de 5,6 à 7,8 nm.",
+        "rate": "Combien de fois par seconde un tube gèle, et la probabilité que ce soit arrivé au temps t. Sur une surface, il ne reste de la colline que la part f.",
+        "measured": "La glace commence donc sur le verre ou sur un cristal. En 2002, Heneghan, Wilson et Haymet ont laissé geler le même tube de 0,2 ml d’eau pure 294 fois, et 354 fois avec un cristal d’iodure d’argent. P et f sont des nombres d’ajustement, pas des essais comptés. Ils découlent de deux temps d’attente lus sur les courbes des chercheurs : avec l’iodure d’argent, l’eau attend en moyenne 4100 s à −4,8 °C et 770 s à −5,6 °C. Sans le cristal, il en va de même 7,65 degrés plus bas.",
+        "rate_numbers": "Tout bascule donc vite : dans le modèle, l’eau pure gèle en une heure avec une probabilité de 2 % à −11 °C, de 26 % à −12 °C et de 94 % à −13 °C. À −8 °C, elle attendrait par le calcul quelque 80 000 ans. C’est la formule prolongée bien au-delà des mesures, pas une promesse : un grain de poussière suffit, et cela va plus vite.",
+        "ice": "Ce qui devient glace aussitôt : l’eau qui gèle dégage de la chaleur. La glace grandit jusqu’à ce que cette chaleur ait porté le reste à 0 °C. À partir de −8 °C, un dixième est alors de la glace ; l’eau ne gèlerait entièrement d’un coup qu’à −79 °C.",
+        "tap": "Le coup n’est pas calculé mais posé : ici, il agit à chaque fois à partir de −3,15 °C et au-dessous. Dans d’anciennes expériences réunies par Claudia Marcolli en 2017, des chocs et des secousses ont fait geler l’eau jusqu’à −3 °C. Comment, on en débat ; peut-être le choc étire-t-il l’eau un instant, ou de petites bulles s’y effondrent-elles."
+      },
+      "computed": {
+        "closed": "Tout découle directement des formules, sans pas de temps. Les deux inconnues P et f sont fixées pour chaque eau de sorte que la courbe passe par les deux attentes lues.",
+        "draw": "La page tire au sort le moment où un tube gèle : à chaque instant, la probabilité est la même, quelle que soit l’attente passée. Un nouveau départ refait le tirage.",
+        "cooled": "Il reste un désaccord. Les chercheurs ont refroidi l’eau régulièrement, de 1,08 degré par minute, et en ont calculé les courbes à température fixe. La moitié était gelée à −13,78 °C, et à −6,13 °C avec l’iodure d’argent. En remontant le calcul avec les temps d’attente lus, nous trouvons −14,9 et −7,7 °C. Nous ne savons pas pourquoi.",
+        "left_out": "Laissés de côté : la poussière, d’autres récipients et de plus grandes quantités d’eau, qui gèlent le plus souvent plus tôt ; la capacité thermique et la surface, qui changent un peu avec le froid ; la vitesse de la glace ; et la lente prise complète qui suit."
+      },
+      "sweet": {
+        "trick": "Oui : l’eau peut rester liquide sous zéro tant qu’il lui manque un début. Zéro degré est la température à laquelle la glace fond. Pour que l’eau gèle, il faut d’abord un germe, et un germe trop petit n’est presque que surface et refond, même sous zéro. À −1 °C, il lui faut 54 nm de rayon, à −8 °C encore 6,7 nm.",
+        "help": "Un grain de glace visible est de loin assez grand et dispense d’attendre. Sur certaines surfaces, comme l’iodure d’argent, un germe se forme bien plus facilement. C’est pourquoi la même eau gèle avec lui à une température plus élevée d’environ huit degrés. L’eau du robinet et la pluie contiennent presque toujours de quoi faire commencer la glace ; Wikipédia donne −5 °C ou plus pour une eau impure.",
+        "tenth": "Après le coup, le tube est plus chaud qu’avant. L’eau dégage de la chaleur en gelant, et à partir de −8 °C cela suffit à tout porter à 0 °C dès qu’un dixième est de la glace. Il n’en gèle davantage que lorsque le bain emporte cette chaleur.",
+        "to_crystalgrow": "Un cristal de sel dans sa solution a le même obstacle :",
+        "to_heatpack": "Un coussin que l’on utilise pour cette chaleur :",
+        "to_lakefreeze": "Comment cela continue sur un lac en hiver :"
+      },
+      "symbols": {
+        "dG": "énergie que coûte un germe",
+        "r": "rayon du germe",
+        "gamma": "prix de la surface entre glace et eau, 0,030 J/m²",
+        "dg": "gain par volume de glace",
+        "L": "chaleur dégagée en gelant, 333 550 J/kg",
+        "rho": "masse volumique de la glace, 916,7 kg/m³",
+        "dT": "degrés sous zéro",
+        "Tm": "température de fusion, 273,15 K",
+        "rc": "rayon à partir duquel un germe grandit",
+        "dGc": "hauteur de la colline d’énergie",
+        "kT": "énergie thermique, 3,66·10⁻²¹ J à −8 °C",
+        "t": "temps d’attente",
+        "x": "part qui devient glace",
+        "c": "capacité thermique de l’eau, 4217,6 J/(kg·K)",
+        "k": "taux auquel un tube gèle",
+        "P": "un nombre par seconde, ajusté à la mesure",
+        "f": "part de la colline qui reste sur la surface : environ 1/44 sur le verre, 1/665 sur l’iodure d’argent",
+        "p": "probabilité qu’il ait gelé d’ici là"
+      }
+    },
+    "checks": {
+      "cases": {
+        "supercooling": {
+          "middle": {
+            "title": "Entre les points d’appui : 13,9 % encore liquide",
+            "setting": "Avec iodure d’argent, 5,1 degrés sous zéro.",
+            "reads": "Heneghan et al. 2002, figure 4, la courbe pour 5,1 K : après 4000 s, 13,9 % sont encore liquides, lu sur la figure.",
+            "why": "Vérifie la forme de la courbe entre les deux attentes qui la règlent. La page donne 13,5 %."
+          },
+          "held": {
+            "title": "Une heure à −4,9 °C : 38 % encore liquide",
+            "setting": "Avec iodure d’argent, 4,9 degrés sous zéro.",
+            "reads": "Heneghan et al. 2002 : 248 essais à 4,9 ± 0,1 K sous zéro ; après 3600 s, 38,3 % étaient encore liquides, lu sur la figure.",
+            "why": "Vérifie le modèle sur des essais comptés. La page donne 32 %. Un dixième de degré compte beaucoup : à −4,8 °C ce serait 42 %, à −5,0 °C 24 % ; d’où la tolérance."
+          },
+          "cooled": {
+            "title": "Refroidie régulièrement : à moitié gelée à −13,78 °C",
+            "setting": "Eau pure, 13,8 degrés sous zéro.",
+            "reads": "Heneghan et al. 2002 : en refroidissant de 1,08 degré par minute, la moitié était gelée à 13,78 ± 1,4 K sous zéro.",
+            "why": "Remonte à la mesure dont les chercheurs ont tiré leurs courbes : les taux de la page sont additionnés pendant le refroidissement. On obtient 14,9 K, 1,1 degré trop froid ; avec l’iodure d’argent 7,7 au lieu de 6,13 K, 1,6 degré trop froid."
+          },
+          "radius": {
+            "title": "Germe à −15 °C : 4 nm de rayon",
+            "setting": "Eau pure, 15,0 degrés sous zéro.",
+            "reads": "Sanz et al. 2013 : dans une simulation des molécules d’eau une à une, le germe critique a 4 nm de rayon à 15 K sous la fusion.",
+            "why": "Vérifie la taille du germe sur un calcul qui se passe de notre formule. La page donne 3,57 nm ; le 4 est arrondi à un chiffre, et le prix de la surface dans cette simulation est exact à 10 % près."
+          },
+          "hill": {
+            "title": "La colline à −8 °C : 1541 fois l’énergie thermique",
+            "setting": "Eau pure, 8,0 degrés sous zéro.",
+            "reads": "Wikipédia donne la hauteur de la colline sans passer par le rayon, ainsi que la chaleur de fusion ; le prix de la surface vient de Heneghan et al.",
+            "why": "Vérifie la hauteur de la colline par un second calcul. Exact à l’arrondi près.",
+            "step": "Δg = 333 550 · 916,7 · 8 / 273,15 = 8,96·10⁶ J/m³. Alors 16π · 0,030³ / (3 · (8,96·10⁶)²) = 5,64·10⁻¹⁸ J, soit 1541 une fois divisé par 3,66·10⁻²¹ J."
+          },
+          "ice": {
+            "title": "À partir de −8 °C : 10,1 % de glace",
+            "setting": "Eau pure, 8,0 degrés sous zéro.",
+            "reads": "Wikipédia donne la chaleur de fusion, 333,55 kJ/kg, et la capacité thermique de l’eau à 0 °C, 4,2176 J/(g·K).",
+            "why": "Vérifie le bilan de chaleur après la prise : ce qui est dégagé contre ce qui réchauffe l’eau.",
+            "step": "Pour se réchauffer de 8 degrés, un kilogramme demande 4,2176 · 8 = 33,7 kJ. Divisé par 333,55 kJ par kilogramme de glace, cela fait 10,1 %."
+          }
+        }
+      },
+      "symbols": {
+        "supercooling_t": "temps d’attente",
+        "supercooling_dT": "degrés sous zéro",
+        "supercooling_L": "chaleur dégagée en gelant, 333 550 J/kg",
+        "supercooling_r": "rayon à partir duquel un germe grandit",
+        "supercooling_dG": "hauteur de la colline d’énergie",
+        "supercooling_kT": "énergie thermique, 3,66·10⁻²¹ J à −8 °C",
+        "supercooling_gamma": "prix de la surface entre glace et eau, 0,030 J/m²",
+        "supercooling_dg": "gain par volume de glace",
+        "supercooling_rho": "masse volumique de la glace, 916,7 kg/m³",
+        "supercooling_x": "part qui devient glace",
+        "supercooling_c": "capacité thermique de l’eau, 4217,6 J/(kg·K)",
+        "supercooling_u": "part encore liquide"
+      }
+    }
+  }
+}

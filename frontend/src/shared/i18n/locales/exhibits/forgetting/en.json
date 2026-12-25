@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "forgetting": {
+      "view_cards": "32 cards for 32 facts, once with a gap before the repeat and once without: filled are those still known",
+      "view_gap": "How much is still known on the test day, over the gap before the repeat",
+      "view_saved": "How much time is saved in learning again, over the time since the first",
+      "view_curves": "Two curves of forgetting after the repeat, without a gap and with one of 24 days",
+      "view_best": "The best gap over the time to the test: in the model and measured",
+      "at": {
+        "repeat": "You have learned 32 facts and repeat them exactly once. Then time passes, and the test comes. You choose how long to wait before you repeat.",
+        "guess": "Guess first: when does most stay, if you repeat at once, after a day or after weeks? The numbers come from a model fitted to a large experiment. This page does not measure your own memory."
+      },
+      "play": {
+        "title": "Repeat once, but when?",
+        "hint": "At the top the days from learning to the test. Below, 32 facts twice: repeated after your gap and without a gap. Let the days after the repeat pass.",
+        "best": "Best gap",
+        "gap": "Gap before the repeat",
+        "gap_hint": "Days (d) from the first learning to the repeat. 0 means straight afterwards.",
+        "delay": "From the repeat to the test",
+        "delay_hint": "Days (d) after the repeat. The marks stand at the four times that were measured.",
+        "with_gap": "Repeated after {{gap}} days",
+        "with_a_day": "Repeated after one day",
+        "without": "Repeated at once",
+        "known": "{{known}} of {{all}} still there",
+        "learned": "learned",
+        "repeated": "repeated",
+        "test": "test",
+        "caption_cards": "Filled: still there. Dashed: forgotten. The model says how many are missing, not which; rounded to whole facts.",
+        "caption_gap": "Still there on the test day, over the gap. The full dot is your gap, the ring the best one in the model.",
+        "recall_tile": "Still there on the test day",
+        "none_tile": "Repeated at once",
+        "half_tile": "Half gone after",
+        "half_none_tile": "Half gone, repeated at once",
+        "overtakes_tile": "Gap ahead from day",
+        "status": {
+          "running": "Day {{day}} after the repeat: {{known}} of {{all}} facts left, {{without}} if repeated at once.",
+          "none": "Repeated at once, {{known}} of {{all}} facts are left on the test day. With the best gap, {{best}} days, it is {{most}} in the model.",
+          "early": "On the test day {{known}} of {{all}} facts are left in the model, {{without}} if repeated at once. A longer gap would be better.",
+          "late": "On the test day {{known}} of {{all}} facts are left in the model, {{without}} if repeated at once. A shorter gap would be better.",
+          "best": "On the test day {{known}} of {{all}} facts are left in the model, {{without}} if repeated at once. No other gap does better."
+        }
+      },
+      "left": {
+        "title": "Learned once, then left",
+        "hint": "Around 1880 Hermann Ebbinghaus learned nonsense syllables by heart and later learned them again. He measured how much time he saved the second time. Set how long ago the learning was.",
+        "after": "Time since learning",
+        "after_hint": "In hours (h), up to 744, which is 31 days.",
+        "saved_tile": "Time saved",
+        "lost_tile": "To learn anew",
+        "caption": "Line: Ebbinghaus’s formula. Small full dots: his measurements. Open dots: three other people, the latest published in 2015. The large dot is your setting. The time axis is compressed: each equal step multiplies the time."
+      },
+      "chart": {
+        "known": "still there, in %",
+        "saved": "time saved, in %",
+        "best": "best gap, days",
+        "gap": "gap before the repeat, days",
+        "after": "since learning",
+        "day": "days after the repeat",
+        "delay": "from the repeat to the test, days",
+        "none": "repeated at once",
+        "with": "after {{gap}} days",
+        "tick_min": "{{v}} min",
+        "tick_h": "{{v}} h",
+        "tick_d": "{{v}} d"
+      },
+      "sweet": {
+        "answer": "It depends on how long you want to keep something. In the experiment the best gap was about 3 days for a test after a week, and about 27 days for one after almost a year. Repeating at once was never best.",
+        "why": "In the model, if you repeat at once, you know everything afterwards but forget it fast. If you wait, some is already lost and you start lower; but the curve then falls more gently. Repeating at once is ahead for a week, then the gap of 24 days is better.",
+        "caption": "The model after the repeat. At the open dot the gap overtakes. Half is gone after 36 days when repeated at once, and after 76 with the gap.",
+        "late": "In the experiment too late cost less than too early: with the gap the curve climbs steeply, and beyond the best point it sinks only slowly.",
+        "sevendigits": "How much one can keep in mind at once:"
+      },
+      "model": {
+        "saved": "First, forgetting without a repeat. Ebbinghaus learned rows of nonsense syllables until he could recite them, and learned them again after 20 minutes to 31 days. Saved is the time the second learning takes less. That is not the share of syllables one can still recite.",
+        "saved_reads": "The longer ago the learning, the less is saved. Time enters only through its logarithm: much is lost at first, little later.",
+        "saved_numbers": "After an hour the formula has 47 % saved, so a good half must be learned anew. After a day it is 30 %, after 31 days still 21 %. From Ebbinghaus’s own values the formula departs by at most 3.3 percentage points. They are one single person’s: Joeri Dros, who repeated the experiment for the study of 2015, saved only 4 % after 31 days. But over the 75 days he took longer and longer to learn; corrected for that, it would be about 14 %.",
+        "surface": "Now with one repeat. Nicholas Cepeda and colleagues had 1,354 people learn 32 facts, repeat them after 0 to 105 days, and tested them 7 to 350 days later. In 2008 they laid a formula in three parts through the results. It describes this experiment; it does not explain memory.",
+        "known_reads": "So much is still there after the time T: the starting value divided by a power of time. Forgetting therefore slows down.",
+        "fresh_reads": "Right after the repeat: everything without a gap, less after a long one, but never below 76 %.",
+        "rate_reads": "How fast it is lost afterwards. Fastest without a gap, slowest after a gap of about a month, then a little faster again.",
+        "numbers": "Example: with a gap of 24 days you know 92 % right after the repeat in the model, and R is 1.01. Repeated at once it is 100 %, but R is 2.10. In a test after 70 days, 12 facts are left with a gap of one day, 17 with the best gap of 17 days, and 10 when repeated at once."
+      },
+      "computed": {
+        "measured": "The best gap grows with the time to the test, but more slowly than that time. From their points Cepeda and colleagues read best gaps of about 3, 8, 12 and 27 days for tests after 7, 35, 70 and 350 days. That is 43 % of the time to the test for a week and 8 % for 350 days.",
+        "caption": "Line: the formula’s best gap. Dots: read from the measurements. Both axes in days, the lower one compressed.",
+        "best": "The formula gives 5, 13, 17 and 24 days. This page finds the value by halving: a longer gap lowers the starting value A and slows the forgetting R. Where the two cancel lies the best gap.",
+        "half_reads": "After so many days half of all the facts are gone in the model.",
+        "overtakes_reads": "From this day on, repeating after a gap is ahead of repeating at once.",
+        "misses": "The formula does not fit everywhere. After 350 days it leaves only 4 % when repeated at once and 19 % with the best gap, about five times as much. The measured gain was much smaller: 77 % more. After 70 days it is the other way round, 73 % more in the formula and 111 % in the measurement.",
+        "fixed_date": "The time is always counted from the repeat. If the day of the test is fixed, say 30 days after learning, it is another question: then repeating right before the test wins in the model. For that one day this is best, for the time after not necessarily.",
+        "left_out": "Left out: more than one repeat, how well you learned, what the facts mean to you, sleep, and the differences between people. The values are means over groups, not a forecast for you. No gap at all meant about 3 minutes in the experiment."
+      },
+      "symbols": {
+        "Q": "share of the learning time saved the second time",
+        "t": "time since learning, counted from a minute before its end",
+        "P": "share of the facts still there",
+        "T": "time since the repeat",
+        "A": "share right after the repeat",
+        "R": "how fast it is forgotten afterwards",
+        "g": "gap before the repeat; in the logarithm the number of days",
+        "b": "scale of time, 0.011",
+        "p": "smallest value of A, 0.76",
+        "a": "how fast A falls with the gap, 0.017",
+        "cd": "fitted numbers, 0.092 and 3.453",
+        "half": "time until half is gone",
+        "cross": "day after the repeat from which the gap is ahead",
+        "AR": "starting value and forgetting with the gap",
+        "R0": "how fast what was repeated at once is forgotten, 2.10"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "forgetting_Q": "share of the learning time saved the second time",
+        "forgetting_t": "time since learning, counted from a minute before its end",
+        "forgetting_P": "share of the facts still there",
+        "forgetting_T": "time since the repeat",
+        "forgetting_A": "share right after the repeat",
+        "forgetting_R": "how fast it is forgotten afterwards",
+        "forgetting_g": "gap before the repeat; in the logarithm the number of days",
+        "forgetting_R0": "how fast what was repeated at once is forgotten, 2.10",
+        "forgetting_gbest": "best gap"
+      },
+      "cases": {
+        "forgetting": {
+          "hour": {
+            "title": "After an hour: 46.7 % saved",
+            "setting": "Time since learning 1.05 h, which is 63 minutes; Ebbinghaus counts 64.",
+            "reads": "Just under half the learning time is saved. So says his table, worked out by hand; he had measured 44.2 %.",
+            "why": "Tests the formula at its steep start, and the minute by which Ebbinghaus starts counting earlier."
+          },
+          "month": {
+            "title": "After 31 days: 21.2 % saved",
+            "setting": "Time since learning 744 h.",
+            "reads": "After a month a good fifth is still saved. Ebbinghaus had measured 21.1 %.",
+            "why": "Tests the flat end of the curve. With the natural logarithm instead of the common one it would be 8.7 %."
+          },
+          "ridge": {
+            "title": "Test after 350 days: a gap of 23 days",
+            "setting": "Gap 23 d, to the test 350 d.",
+            "reads": "This is the formula’s best gap as its authors give it, 7 % of the time to the test.",
+            "why": "Tests all five numbers of the formula and the search for the best gap. The page finds 23.6; the source gives whole days, so one day is allowed."
+          },
+          "by_hand": {
+            "title": "By hand: one day’s gap, test after 70 days",
+            "setting": "Gap 1 d, to the test 70 d: how the page starts.",
+            "reads": "37.7 % are still there, 12 of 32 facts.",
+            "why": "Tests that the formula’s three parts are put together correctly.",
+            "step": "The source’s numbers put in: A = 0.76 + 0.24 · e to the −0.017 = 0.996. R = 1 + 0.092 · (0.693 − 3.453)² = 1.70. And 0.011 · 70 + 1 = 1.77. So 0.996 · 1.77 to the −1.70 = 0.377."
+          },
+          "crossing": {
+            "title": "From day 7 the gap is ahead",
+            "setting": "Gap 24 d, to the test 7 d.",
+            "reads": "The two curves cross 7.3 days after the repeat.",
+            "why": "Tests the formula for the overtaking, which is not in the source.",
+            "step": "Both curves of the source are compared day by day and the crossing is closed in on by halving: A = 0.920 and R = 1.005 against A = 1 and R = 2.097."
+          },
+          "half_gone": {
+            "title": "Repeated at once: half is gone after 36 days",
+            "setting": "Gap 0 d, to the test 36 d.",
+            "reads": "After 35.6 days 50 % are still there.",
+            "why": "Tests the formula for the half on the curve that falls fastest.",
+            "step": "Without a gap A = 1 and R = 1 + 0.092 · 3.453² = 2.097. Half is reached when 0.011 · T + 1 is the R-th root of 2, 1.392. That gives T = 35.6."
+          }
+        }
+      }
+    }
+  }
+}

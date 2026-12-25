@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "sofa": {
+      "view_corner": "Vu d’en haut : un couloir à angle droit et le canapé qui passe le tournant",
+      "view_ride": "Vu du canapé : il reste immobile et le couloir tourne autour de lui",
+      "view_trick": "L’aire du canapé selon le rayon du creux : elle monte, culmine à 0,64 et redescend ; le canapé de Gerver est juste au-dessus",
+      "scene": {
+        "width": "couloir {{m}} m",
+        "area": "{{area}} m²",
+        "passes": "passe",
+        "stuck": "reste coincé"
+      },
+      "trick": {
+        "area": "aire en carrés de couloir",
+        "hole": "rayon du creux en largeurs de couloir",
+        "half": "demi-disque {{area}}",
+        "best": "meilleur creux {{area}}",
+        "gerver": "Gerver {{area}}",
+        "caption": "Chaque point de la courbe est un canapé dont la pièce du milieu est aussi longue que le creux le permet."
+      },
+      "at": {
+        "corridor": "Un couloir tourne à angle droit, aussi large avant qu’après. Un canapé attend devant. On peut le pousser et le tourner, mais ni le basculer ni le soulever.",
+        "shape": "Vu d’en haut, le canapé n’est qu’une forme plate. Combien de place assise peut-elle offrir et passer quand même le tournant ?"
+      },
+      "play": {
+        "title": "Pousser le canapé",
+        "hint": "Poussez le canapé dans le tournant. Allongez ensuite la pièce du milieu du combiné et regardez quel creux il lui faut.",
+        "caption": "Le point est le coin intérieur, le tireté son chemin sur le canapé. En rouge, ce qui serait dans le mur.",
+        "push": "Pousser le canapé",
+        "best": "Meilleur creux",
+        "shape": "La forme",
+        "shapes": {
+          "square": "Carré",
+          "halfdisc": "Demi-disque",
+          "handset": "Combiné",
+          "gerver": "Gerver"
+        },
+        "ride": "Accompagner le canapé",
+        "ride_hint": "Le canapé reste alors immobile et le couloir tourne.",
+        "way": "Chemin dans le tournant",
+        "way_hint": "Pousser à la main, en avant et en arrière.",
+        "middle": "Pièce du milieu en largeurs de couloir",
+        "middle_hint": "La distance dont on écarte les deux bouts ronds.",
+        "hole": "Rayon du creux en largeurs de couloir",
+        "hole_hint": "Un creux en demi-cercle au milieu de l’avant.",
+        "width": "Largeur du couloir",
+        "width_hint": "Toutes les formes grandissent avec le couloir.",
+        "area_tile": "Aire du canapé",
+        "squares_tile": "Aire en carrés de couloir",
+        "length_tile": "Longueur du canapé",
+        "neck_tile": "Épaisseur au milieu",
+        "cut_tile": "De combien le coin entrerait",
+        "status": {
+          "square": "Le carré passe sans tourner du tout : {{area}} m².",
+          "halfdisc": "Le demi-disque tourne autour du coin intérieur et passe : {{area}} m².",
+          "gerver": "Le canapé de Gerver passe : {{area}} m². Personne ne connaît de forme plus grande.",
+          "cut": "Ainsi, il ne passe pas. Le coin intérieur devrait entrer de {{cut}} cm dans le canapé. Le rayon du creux doit valoir au moins la moitié de la pièce du milieu.",
+          "spare": "Il passe : {{area}} m². Le creux est plus grand que nécessaire.",
+          "fits": "Il passe : {{area}} m². Le creux ne pourrait pas être plus petit.",
+          "best": "Il passe : {{area}} m². Un creux rond ne permet pas mieux."
+        }
+      },
+      "model": {
+        "square": "Un carré aussi large que le couloir glisse jusqu’au mur du fond, puis repart de côté. Il ne tourne jamais. Un demi-disque est plus grand parce qu’il tourne : son centre reste au coin intérieur et son bord frôle les murs extérieurs.",
+        "half": "L’aire du demi-disque. Son rayon est la largeur du couloir. Pour 1 m, cela fait 1,57 m².",
+        "handset": "Maintenant, on scie le demi-disque en deux, on écarte les moitiés et on comble le vide par une pièce au milieu. En tournant, les bouts ronds touchent les deux murs extérieurs, ce qui fixe la place du coin intérieur : en plein dans le canapé. Il y faut donc un creux. John Hammersley a proposé une telle forme en 1968. Elle ressemble à un vieux combiné de téléphone.",
+        "path": "Le chemin du coin intérieur, vu du canapé et mesuré depuis le milieu de l’avant : un demi-cercle sur la pièce du milieu. Quand le canapé a tourné de φ, le coin y a déjà avancé du double.",
+        "fits": "Le creux doit contenir tout ce demi-cercle, sinon le canapé se coince en tournant.",
+        "area": "Deux quarts de disque, plus la pièce du milieu, moins le creux en demi-cercle.",
+        "best": "Ici, gain et perte s’équilibrent. Si le rayon augmente un peu, la pièce du milieu peut s’allonger du double, et le creux enlève πr fois ce peu. Les deux sont égaux pour r = 2/π, soit 0,64 largeur de couloir."
+      },
+      "computed": {
+        "solved": "La page utilise des formules closes, sans pas de temps. Elle dessine le contour point par point, et l’aire découle de ces points.",
+        "largest": "Voilà la taille du combiné avec le meilleur creux : 2,2074 carrés de la largeur du couloir.",
+        "gerver": "Pour le canapé de Gerver, la page reprend les nombres de Dan Romik (2016). Le chemin du coin intérieur s’y compose de cinq morceaux au lieu d’un demi-cercle. Là où les murs touchent le canapé en route se trouve son bord.",
+        "left_out": "On a laissé de côté ce qu’ont les vrais meubles : hauteur, pieds et coussins mous. Un vrai canapé se bascule, se soulève ou se dresse. Et ici tout passe au plus juste ; en réalité, il faut un peu de jeu."
+      },
+      "sweet": {
+        "answer": "Dans un couloir de 1 m de large, un canapé plat de 2,22 m² passe le tournant. C’est plus du double du carré, et on ne connaît pas de forme plus grande.",
+        "hole": "L’astuce est d’enlever quelque chose. En tournant, le coin intérieur trace un arc dans le canapé. Si on le découpe, le canapé peut s’allonger, et cela rapporte d’abord plus que le creux ne coûte.",
+        "gerver": "Le creux rond n’est pas tout à fait le mieux. En 1992, Joseph Gerver a trouvé une forme plus grande d’un bon demi pour cent. Son bord se compose de 3 morceaux droits et de 15 courbes.",
+        "proof": "On a longtemps ignoré s’il en existait un plus grand. Un calcul de 2018 montre seulement qu’on ne dépasse pas 2,37 carrés de couloir. En novembre 2024, Jineon Baek a présenté une preuve de 119 pages que le canapé de Gerver est le plus grand. En décembre 2026, Jerry Anunrojwong est arrivé au même résultat dans un travail sur les couloirs d’angle quelconque. Les deux travaux ont paru en prépublication.",
+        "rupert_link": "Autre chose qui passe par une ouverture où cela ne semble pas passer :"
+      },
+      "symbols": {
+        "A": "aire du canapé",
+        "w": "largeur du couloir",
+        "m": "longueur de la pièce du milieu en largeurs de couloir",
+        "r": "rayon du creux en largeurs de couloir",
+        "x": "place du coin intérieur le long de l’avant, en largeurs de couloir",
+        "y": "place du coin intérieur de l’avant vers l’arrière, en largeurs de couloir",
+        "phi": "angle dont le canapé a tourné"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sofa_A": "aire du canapé",
+        "sofa_w": "largeur du couloir",
+        "sofa_m": "longueur de la pièce du milieu en largeurs de couloir",
+        "sofa_r": "rayon du creux en largeurs de couloir",
+        "sofa_d": "profondeur dont le coin entrerait dans le canapé",
+        "sofa_G": "aire du canapé de Gerver en carrés de couloir, 2,21953166"
+      },
+      "cases": {
+        "sofa": {
+          "half": {
+            "title": "Le demi-disque",
+            "setting": "Demi-disque, couloir de 1 m de large.",
+            "reads": "La moitié d’un disque dont le rayon est la largeur du couloir.",
+            "why": "Vérifie l’aire que la page tire du contour dessiné : 1,571 m²."
+          },
+          "family": {
+            "title": "Combiné au creux plus petit",
+            "setting": "Pièce du milieu 1, creux 0,5, couloir de 1 m de large.",
+            "reads": "Deux quarts de disque et la pièce du milieu, moins le creux.",
+            "why": "Vérifie la formule de Hammersley sur une forme qui n’est pas la meilleure : 2,178 m²."
+          },
+          "largest": {
+            "title": "Le meilleur creux rond",
+            "setting": "Pièce du milieu 4/π, creux 2/π, couloir de 1 m de large.",
+            "reads": "Le demi-disque plus ce que rapporte le meilleur creux.",
+            "why": "Vérifie le canapé de Hammersley de 1968 : 2,207 m²."
+          },
+          "gerver": {
+            "title": "Le canapé de Gerver",
+            "setting": "La forme de Gerver, couloir de 1 m de large.",
+            "reads": "Le nombre de la source fois la largeur du couloir au carré.",
+            "why": "Vérifie le contour en 18 morceaux : son aire est de 2,2195 m², comme dans la source."
+          },
+          "stuck": {
+            "title": "Le creux est trop petit",
+            "setting": "Pièce du milieu 1, creux 0,3, couloir de 1 m de large.",
+            "reads": "La moitié de la pièce du milieu moins le rayon du creux, fois la largeur du couloir.",
+            "why": "Vérifie de combien le coin entrerait : 0,2 m. Ce canapé aurait 2,43 m², mais il ne passe pas.",
+            "step": "La source dit que les murs extérieurs touchent deux quarts de cercle de rayon 1. À 45°, ces murs se rencontrent à 0,5 + √2 au-dessus du milieu de l’avant. Le coin intérieur est √2 plus bas, donc à 0,5. Le creux ne va que jusqu’à 0,3."
+          },
+          "narrow": {
+            "title": "Un couloir plus étroit",
+            "setting": "La forme de Gerver, couloir de 0,8 m de large.",
+            "reads": "Le nombre de la source fois la largeur du couloir au carré.",
+            "why": "Vérifie à quelle vitesse la place fond : un cinquième de largeur en moins ne laisse que 1,42 m², un bon tiers de moins.",
+            "step": "Une source donne l’aire pour un couloir de largeur 1. L’autre dit que les aires de figures semblables varient comme le carré des longueurs. 0,8 au carré fait 0,64."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "golfswing": {
+      "at": {
+        "swing": "Un golpe de golf reducido a dos péndulos: los brazos giran en torno a los hombros y el palo en torno a las muñecas. Arriba todo está quieto y el palo forma un ángulo con los brazos.",
+        "page": "Después los hombros hacen girar los brazos hacia abajo. Usted ve el movimiento a cámara lenta y decide cuánto se dobla el palo y si las muñecas empujan, y cuándo."
+      },
+      "view_scene": "Un golpe de golf visto de frente: brazos y palo desde arriba hasta la bola, con las posiciones anteriores tenues detrás, y la rapidez de la cabeza del palo y de las manos",
+      "view_speeds": "Rapidez de la cabeza del palo y de las manos a lo largo del tiempo, desde arriba hasta la bola",
+      "view_timing": "Rapidez de la cabeza del palo en la bola según el giro de los brazos a partir del cual empujan las muñecas",
+      "view_energy": "Energía cinética del palo y de los brazos a lo largo del tiempo, desde arriba hasta la bola",
+      "scene": {
+        "head": "cabeza",
+        "hands": "manos",
+        "target": "al objetivo"
+      },
+      "chart": {
+        "speed": "rapidez en m/s",
+        "energy": "energía en J",
+        "impact": "cabeza en la bola, m/s",
+        "time": "tiempo en segundos",
+        "from": "giro de los brazos al empezar el empuje",
+        "release": "el palo se abre",
+        "free": "sin empuje",
+        "push": "empuje {{push}} N·m",
+        "club": "palo",
+        "arms": "brazos"
+      },
+      "play": {
+        "title": "Desde arriba hasta la bola",
+        "hint": "Fíjese primero en las manos justo antes de la bola. Después haga empujar a las muñecas: una vez desde el principio y otra tarde.",
+        "cock": "Ángulo entre brazos y palo",
+        "cock_hint": "Mientras las muñecas sujetan. 90° es un ángulo recto; con 180° brazos y palo formarían una línea recta.",
+        "push": "Empuje de las muñecas",
+        "push_hint": "El momento con que las muñecas giran el palo hacia delante. Con 0 solo lo sueltan.",
+        "from": "Empuje a partir de un giro de los brazos de",
+        "from_hint": "Arriba es 0°; con 180° los brazos apuntan hacia abajo. Desde ese momento las muñecas empujan hasta la bola.",
+        "shoulder": "Momento de los hombros",
+        "shoulder_hint": "Es el mismo durante todo el movimiento. 110 N·m dan una rapidez como la de los profesionales.",
+        "way_free": "Solo soltar",
+        "way_early": "Empujar desde el principio",
+        "way_late": "Empujar tarde",
+        "status": {
+          "slowing": "Cuando los brazos han girado {{deg}}°, el palo se abre solo. En la bola, su cabeza va a {{head}} m/s en este modelo; para entonces las manos ya van más despacio, a {{hands}} en vez de {{top}} m/s.",
+          "steady": "Cuando los brazos han girado {{deg}}°, el palo se abre solo. En la bola, su cabeza va a {{head}} m/s en este modelo. Tan poco doblado no frena las manos: van más rápido justo en la bola, a {{hands}} m/s.",
+          "gain": "Empujar aporta aquí {{change}} m/s: la cabeza llega a la bola a {{head}} en vez de {{free}} m/s.",
+          "loss": "Empujar cuesta aquí {{change}} m/s: la cabeza llega a la bola a solo {{head}} en vez de {{free}} m/s.",
+          "alike": "Empujando así no cambia casi nada: la cabeza llega a la bola a {{head}} m/s, como sin empuje."
+        },
+        "speed": "Cabeza del palo en la bola",
+        "speed_note": "{{kmh}} km/h, hacia el objetivo",
+        "hands": "Manos en la bola",
+        "hands_note": "{{top}} m/s como máximo",
+        "release": "Giro de los brazos al abrirse el palo",
+        "release_note": "a los {{time}} de {{whole}} s",
+        "share": "Energía cinética en el palo",
+        "share_note": "en la bola: {{club}} J, en los brazos {{arms}} J",
+        "work": "Trabajo de los hombros",
+        "work_note": "más muñecas {{wrist}} J, gravedad {{gravity}} J",
+        "stiff": "Brazos y palo como una vara recta",
+        "stiff_note": "el mismo momento de los hombros",
+        "coast": "Sin impulso: energía en la cabeza",
+        "coast_note": "modelo más sencillo; con una cabeza de {{kg}} kg los brazos quedarían quietos",
+        "caption": "Visto perpendicularmente al plano del movimiento. Entre dos imágenes tenues pasan siempre 0,02 s. La persona de detrás solo está insinuada y no se mueve.",
+        "speeds_caption": "La rapidez en cada momento. Abajo a la derecha, el tiempo hasta la bola.",
+        "timing_caption": "¿Cuándo empujar? Rapidez en la bola para un empuje que empieza con distintos giros de los brazos. Mientras las muñecas no empujan, la curva se dibuja para 15 N·m."
+      },
+      "model": {
+        "intro": "Dos varas rígidas con una bisagra: los hombros hacen girar la primera, los brazos, con un momento constante. La segunda, el palo, cuelga de las muñecas.",
+        "hold": "Al principio las muñecas tienen que sostener el palo; si no, caería hacia dentro. Cuanto más rápido gira todo, más tira hacia fuera y menos hay que sujetarlo. Cuando ya no hace falta, se abre solo; en este movimiento, tras girar los brazos 54°.",
+        "hold_reads": "El momento con que deben sujetar las muñecas. La parte central es negativa y crece con el cuadrado de la velocidad de giro. Cuando M baja hasta lo que ya empujan, el palo queda libre.",
+        "free": "Desde ese momento ocurren dos cosas a la vez: los hombros siguen impulsando y el palo se adelanta a los brazos. Al hacerlo tira de las manos hacia atrás. Él se acelera, ellas se frenan.",
+        "energy_reads": "De dónde viene la energía cinética de brazos y palo: de los hombros, de las muñecas si empujan, y de la caída. En este movimiento son 386 J de los hombros y 46 J de la caída; en la bola, el 67 % está en el palo.",
+        "push": "¿Y si las muñecas empujan? Con 15 N·m desde el principio, el palo se abre ya a los 20°. Entonces los brazos solo han girado 175° al llegar a la bola en vez de 201°, los hombros hacen menos trabajo y la cabeza, a 45,8 m/s, va más lenta que sin empuje. Empujando desde 120° son 49,7 m/s.",
+        "coast": "¿Hacen falta siquiera los hombros para que se adelante? No, mostró Rod White en 2006 con el modelo más sencillo: dos masas que primero giran juntas y a las que después nada impulsa. El palo se abre, y la energía y el momento angular bastan para fijar su rapidez final.",
+        "coast_reads": "Antes ambos giran igual de rápido; después el palo está estirado y cada uno gira a su ritmo. Dos ecuaciones para dos incógnitas. Con un ángulo recto y una cabeza de 0,2 kg, el 67 % de la energía acaba en la cabeza; con 150°, solo el 42 %.",
+        "stop_reads": "Así de pesada tendría que ser la cabeza para que los brazos quedaran del todo quietos al final y ella se lo llevara todo. Con un ángulo recto serían 1,005 kg, cinco veces los 0,2 kg del modelo.",
+        "coast_real": "En el movimiento de arriba los hombros siguen tirando hasta la bola. Por eso los brazos solo se frenan un poco y no se detienen."
+      },
+      "computed": {
+        "system": "Dos ángulos, dos ecuaciones: una para el conjunto en torno a los hombros y otra para el palo en torno a las muñecas. Están ligadas, pues cada una contiene ambas aceleraciones.",
+        "system_reads": "A la izquierda la inercia; a la derecha los momentos: hombros, muñecas, gravedad y las partes con k, por las que brazos y palo tiran uno de otro. Mientras las muñecas sujetan, θ₂ no cambia y solo vale la primera ecuación.",
+        "values": "Las ecuaciones y las medidas proceden de un trabajo de Chen, Inoue y Shibara de 2007: brazos 7,312 kg y 0,615 m, palo 0,394 kg y 1,105 m, plano del movimiento inclinado 60°, comienzo en reposo con los brazos hacia arriba. Los autores eligieron los 110 N·m de los hombros para que el movimiento se pareciera al de un profesional; no están medidos.",
+        "solved": "Se calcula en pasos de un milisegundo con el método clásico de Runge-Kutta. El instante en que el palo queda libre y aquel en que la varilla está vertical en la bola se buscan dentro de un paso por bisección.",
+        "left_out": "Se omiten el tronco, que en realidad también gira, la flexión de la varilla, el aire y la propia bola. Los músculos tiran con menos fuerza cuando se mueven rápido; aquí el momento no cambia. Y el modelo no sabe hasta dónde puede girar una muñeca."
+      },
+      "sweet": {
+        "answer": "Porque al final todo el trabajo que aún hacen los hombros va al palo, que es ligero. Al principio todo gira junto y sin prisa. Después el palo se abre, se adelanta y tira de los brazos hacia atrás. Así les quita además algo de su propio impulso.",
+        "handover": "Las curvas muestran el traspaso en el movimiento con que empieza la página. En los últimos 0,065 s los hombros aún aportan 116 J. Aun así, los brazos pierden 24 J. Ambas cosas van al palo, más algo de la caída: en total 147 J. Si brazos y palo fueran una vara recta, la cabeza solo llegaría a 34,5 en vez de 47,1 m/s con el mismo momento.",
+        "caption": "Energía cinética en el movimiento con que empieza la página. Poco antes de la bola, la curva de los brazos baja mientras la del palo sube con fuerza.",
+        "early": "Por eso la impaciencia no ayuda: quien en este movimiento empuja desde el principio abre el palo antes de que haya mucha energía que traspasar. Esto vale para un palo muy doblado; con poco ángulo, en este modelo también ayuda empujar pronto. Que las muñecas solo suelten algo antes o después importa poco, según White.",
+        "near": "El impulso que pasa de una parte pesada a una ligera también aparece aquí:"
+      },
+      "symbols": {
+        "arm": "ángulo de los brazos, medido desde la dirección al objetivo",
+        "wrist": "ángulo del palo respecto a la prolongación de los brazos",
+        "arm_rate": "velocidad de giro de los brazos",
+        "arm_gain": "aceleración angular de los brazos",
+        "wrist_rate": "velocidad de giro del palo respecto a los brazos",
+        "wrist_gain": "aceleración angular del palo respecto a los brazos",
+        "club": "momento de inercia del palo respecto a las muñecas, aquí 0,300",
+        "coupling": "acoplamiento: masa del palo por longitud de los brazos por distancia de su centro de masas a las manos, aquí 0,182",
+        "club_weight": "mayor momento del peso del palo respecto a las muñecas, en el plano inclinado",
+        "arm_weight": "lo mismo para los brazos respecto a los hombros, con el palo en las manos",
+        "shoulder": "momento de los hombros",
+        "push": "momento con que empujan las muñecas",
+        "holding": "momento con que deben sujetar las muñecas",
+        "arm_energy": "energía cinética de los brazos",
+        "club_energy": "energía cinética del palo",
+        "arm_turned": "ángulo que han girado los brazos",
+        "wrist_turned": "ángulo que se ha abierto el palo mientras empujan las muñecas",
+        "gravity": "trabajo de la gravedad",
+        "arm_mass": "masa de los brazos, aquí 3 kg en un punto",
+        "head_mass": "masa de la cabeza del palo",
+        "arm_length": "longitud de los brazos, aquí 0,67 m",
+        "club_length": "longitud del palo, aquí 1 m",
+        "inertia": "momento de inercia de ambas masas respecto a los hombros mientras el palo está doblado",
+        "together": "velocidad de giro común al principio",
+        "arm_after": "velocidad de giro de los brazos al final",
+        "club_after": "velocidad de giro de la cabeza en torno a los hombros al final",
+        "cock": "ángulo entre brazos y palo al principio",
+        "whole": "momento de inercia de brazos y palo respecto a los hombros; depende de θ₂",
+        "both": "la parte que une ambos giros: J + k cos θ₂"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "golfswing_v": "rapidez de la cabeza del palo en la bola, hacia el objetivo",
+        "golfswing_a1": "longitud de los brazos, 0,615 m",
+        "golfswing_a2": "longitud del palo, 1,105 m",
+        "golfswing_MS": "momento de los hombros",
+        "golfswing_arm_rate": "velocidad de giro de los brazos",
+        "golfswing_wrist_rate": "velocidad de giro del palo respecto a los brazos",
+        "golfswing_arm": "ángulo de los brazos, medido desde la dirección al objetivo",
+        "golfswing_E1": "energía cinética de los brazos",
+        "golfswing_turned": "ángulo que han girado los brazos",
+        "golfswing_cock": "ángulo entre brazos y palo al principio",
+        "golfswing_m2": "masa de la cabeza del palo",
+        "golfswing_m1": "masa de los brazos, aquí 3 kg en un punto",
+        "golfswing_L1": "longitud de los brazos, aquí 0,67 m",
+        "golfswing_L2": "longitud del palo, aquí 1 m",
+        "golfswing_I1": "momento de inercia de los brazos respecto a los hombros, 1,150 kg·m²",
+        "golfswing_W": "trabajo de los hombros",
+        "golfswing_W_all": "trabajo de los hombros y de la gravedad en media vuelta",
+        "golfswing_I": "momento de inercia de la vara recta respecto a los hombros",
+        "golfswing_g": "aceleración de la gravedad en el plano inclinado 60°",
+        "golfswing_S": "suma de cada masa por su distancia a los hombros"
+      },
+      "cases": {
+        "golfswing": {
+          "speed": {
+            "title": "47,07 m/s en la bola",
+            "setting": "El movimiento con que empieza la página.",
+            "reads": "En la bola la varilla está vertical; la rapidez de la cabeza se compone del giro de los brazos y del giro del palo. La fuente da 47,0741 m/s.",
+            "why": "Comprueba todo el cálculo con uno publicado, con las mismas masas y longitudes. Allí figura la rapidez máxima y no el valor de la gravedad; por eso se admite una desviación del 0,05 %."
+          },
+          "arms": {
+            "title": "142,7 J quedan en los brazos",
+            "setting": "El movimiento con que empieza la página.",
+            "reads": "La energía cinética de los brazos cuando el palo golpea la bola.",
+            "why": "Comprueba el traspaso: antes había en los brazos 166 J."
+          },
+          "shoulders": {
+            "title": "386 J de los hombros",
+            "setting": "El movimiento con que empieza la página.",
+            "reads": "El trabajo es momento por ángulo: 110 N·m hasta que los brazos han girado 201°.",
+            "why": "Comprueba dónde están los brazos en la bola: 21° más allá de la vertical."
+          },
+          "late": {
+            "title": "Empujar tarde aporta un 5,6 %",
+            "setting": "15 N·m de las muñecas en cuanto los brazos han girado 120°.",
+            "reads": "Para el mejor momento la fuente da un 5,6 % más que 47,0741 m/s, es decir, 49,71 m/s.",
+            "why": "Comprueba el empuje de las muñecas y su momento. La fuente toma la rapidez máxima, hasta 0,08 m/s por encima de la que hay con la varilla vertical; por eso se admite un 0,2 %."
+          },
+          "standing": {
+            "title": "Con 1,005 kg los brazos quedarían quietos",
+            "setting": "El modelo más sencillo de White, con el palo en ángulo recto con los brazos.",
+            "reads": "Con una cabeza de esta masa, toda la energía de los brazos pasa a ella.",
+            "why": "Comprueba el núcleo: bastan la energía y el momento angular para que el palo quite impulso a los brazos. A mano: 3 · 0,67 / (2 · 1 · 1) = 1,005."
+          },
+          "stiff": {
+            "title": "Como vara recta, solo 34,50 m/s",
+            "setting": "Brazos y palo en línea, 110 N·m, media vuelta de arriba abajo.",
+            "reads": "Todo el trabajo de los hombros y de la gravedad acaba en el giro de un único cuerpo.",
+            "why": "Da la comparación: esto falta cuando el palo no puede adelantarse a los brazos.",
+            "step": "S = 7,312 · 0,326 + 0,394 · (0,615 + 0,753) = 2,923 kg·m; g′ = 9,80665 · sen 60° = 8,493 m/s². W = π · 110 + 2 · 8,493 · 2,923 = 395,2 J. I = 1,150 + 0,077 + 0,394 · 1,368² = 1,964 kg·m². Así, v = 1,72 · √(2 · 395,2 / 1,964) = 34,50 m/s."
+          }
+        }
+      }
+    }
+  }
+}

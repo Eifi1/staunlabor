@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "watchbalance": {
+      "at": {
+        "watch": "Dans une montre mécanique, une petite roue tourne dans un sens puis dans l’autre : le balancier. Un spiral fin comme un cheveu la ramène chaque fois. On entend un tic à chaque passage au milieu, dans cette montre huit fois par seconde.",
+        "you": "Vous voyez ici le balancier agrandi et dix fois ralenti. Sa serge porte un point lourd, comme si 5,4 millionièmes de gramme étaient collés à un centimètre de l’axe. Tournez la montre, posez-la à plat, chauffez-la. De combien de secondes par jour se trompe-t-elle ?"
+      },
+      "view_scene": "Le balancier dans sa montre : une roue avec un spiral et un point lourd sur la serge ; à côté, la direction de la pesanteur, la position de la roue et la marche",
+      "view_rate": "La marche de la montre selon l’amplitude du balancier, telle que réglée et à l’envers ; les deux courbes se croisent à 220°",
+      "view_warmth": "La marche selon la température : avec un spiral en acier et un balancier en laiton, elle chute nettement ; avec un alliage, elle change à peine",
+      "scene": {
+        "gravity": "Pesanteur",
+        "wheel": "Balancier à",
+        "rate": "Marche par jour"
+      },
+      "chart": {
+        "axis_rate": "s/jour",
+        "axis_swing": "amplitude de chaque côté (°)",
+        "axis_warmth": "température (°C)",
+        "set": "telle que réglée",
+        "over": "à l’envers",
+        "steel": "acier et laiton",
+        "alloy": "alliage",
+        "rate_caption": "En haut la montre avance, en bas elle retarde ; le point est votre réglage. À la verticale en tirets, à 220°, le point lourd n’a pas d’effet.",
+        "warmth_caption": "Ce que fait la température seule, pour une montre juste à 20 °C. Pour l’alliage, les valeurs d’une montre mesurée ; pour l’acier et le laiton, un calcul."
+      },
+      "play": {
+        "title": "Tourner, poser, chauffer",
+        "hint": "Mettez d’abord la montre à l’envers. Cherchez ensuite l’amplitude pour laquelle la position ne compte plus.",
+        "caption": "Dix fois ralenti. Le point coloré sur la serge est trop lourd ; le trait montre où il se tient au repos. Une flèche : la pesanteur tire vers le bas du dessin. Une croix : la montre est posée et vous la voyez d’en haut.",
+        "over": "À l’envers",
+        "posture": "La montre",
+        "upright": "est debout",
+        "flat": "est à plat",
+        "amplitude": "Amplitude",
+        "amplitude_hint": "L’angle dont la roue tourne de chaque côté. Fraîchement remontée, 270 à 310° sont habituels ; quand le ressort moteur faiblit, c’est moins.",
+        "turn": "Montre tournée de",
+        "turn_hint": "À 0°, le point lourd est en bas au repos ; à 180°, en haut.",
+        "imbalance": "Balourd",
+        "imbalance_hint": "Masse du point lourd multipliée par sa distance à l’axe. Le repère : un exemple tiré d’un brevet de Rolex.",
+        "temperature": "Température",
+        "temperature_hint": "La montre est réglée juste à 20 °C.",
+        "spring": "Spiral et balancier",
+        "alloy": "alliage",
+        "steel": "acier et laiton",
+        "beats": "Tics par seconde",
+        "rate": "Marche par jour",
+        "rate_note": "plus : avance, moins : retard",
+        "month": "En 30 jours",
+        "spot_tile": "Point lourd",
+        "over_tile": "À l’envers",
+        "warmth_tile": "Température",
+        "day_note": "par jour",
+        "share": "Effet du point",
+        "share_note": "de celui du spiral à 57° de rotation",
+        "stiffness": "Force du spiral",
+        "stiffness_note": "couple à 57° de rotation",
+        "status": {
+          "right": "Dans ce modèle, la montre est juste à moins de 0,05 s par jour.",
+          "gains": "La montre avance de {{s}} s par jour.",
+          "loses": "La montre retarde de {{s}} s par jour."
+        },
+        "why": {
+          "both": "Le point lourd y contribue pour {{spot}} s, la température pour {{warmth}} s.",
+          "spot": "C’est l’effet du point lourd.",
+          "warmth": "C’est l’effet de la température.",
+          "none": "Ni le point lourd ni la température ne la dérèglent sensiblement."
+        }
+      },
+      "model": {
+        "period_intro": "Quand on écarte le balancier du milieu, le spiral le ramène, deux fois plus fort pour un angle double. La roue a de l’inertie et dépasse le milieu. Elle oscille ainsi d’un côté à l’autre.",
+        "period": "La durée d’une oscillation aller et retour, donc de deux tics. L’angle dont tourne la roue n’y figure pas, et la pesanteur non plus.",
+        "period_numbers": "La roue de cette page a le moment d’inertie d’un balancier de Rolex, 15 mg·cm², et oscille quatre fois par seconde, aller et retour. Cela fait 691 200 tics par jour. Si la montre se trompe d’une seconde par jour, sa cadence est décalée de 12 millionièmes.",
+        "spot_intro": "Si la roue est trop lourde d’un côté, le poids y tire aussi. Avec le point en bas, il aide le spiral tant que la roue ne dépasse pas 180°, puis il le contrarie.",
+        "spot": "C’est le nombre de secondes dont la montre avance par jour. La dernière fraction est la moyenne sur une oscillation : positive à faible amplitude, nulle à 219,5°, négative au-delà.",
+        "spot_numbers": "Avec 5,4 µg·cm, une valeur tirée d’un brevet de Rolex, et le point en bas, la montre avance de 16,0 s par jour à 100° d’amplitude et de 4,4 s à 180°, mais retarde de 2,9 s à 270°. Avec cinq tics par seconde, ce serait 7,4 s à 270°, avec dix seulement 1,8 s : une cadence rapide est moins sensible.",
+        "warmth_intro": "La chaleur change un peu tout : la roue grandit et gagne en inertie, le spiral devient plus long et plus épais, mais surtout l’acier s’assouplit.",
+        "warmth": "Une oscillation s’allonge dans cette proportion. L’inertie et la longueur du spiral ralentissent, la rigidité et la section accélèrent.",
+        "warmth_numbers": "Pour un spiral en acier et un balancier en laiton, cela donne un retard de 8,7 s par jour et par degré. Ferdinand Berthoud a trouvé en 1773 l’équivalent de 11,8 s, un bon tiers de plus ; nous ignorons de quoi étaient faits son acier et son laiton."
+      },
+      "computed": {
+        "motion_intro": "Derrière tout cela, il y a une équation pour la rotation du balancier.",
+        "motion": "Le couple du spiral croît avec l’angle, celui du point lourd varie comme son sinus.",
+        "first": "Dans la montre du début, le point lourd tire au plus avec un 1800e de ce que tire le spiral à 57°. Un premier pas suffit donc : on laisse osciller la roue comme si le point n’existait pas et on fait la moyenne de son effet sur une oscillation. Dans quatre cas, nous avons résolu l’équation pas à pas pour comparer ; l’écart était inférieur à 1 %.",
+        "alloy": "Pour l’alliage, nous n’utilisons pas de données du matériau. Nous faisons passer une parabole par trois valeurs mesurées sur une montre d’un brevet, à 4, 20 et 36 °C.",
+        "left_out": "Laissés de côté : l’impulsion de l’échappement à chaque tic, le frottement, qui réduit l’amplitude en position verticale, les secousses du poignet et le spiral lui-même, qui se déplace un peu en respirant. Une vraie montre garde donc, même avec un balancier équilibré, des erreurs qui dépendent de la position et de l’amplitude."
+      },
+      "sweet": {
+        "answer": "C’est un ressort qui ramène le balancier, et non son poids comme pour un pendule. Tourné deux fois plus loin, le ressort tire deux fois plus fort ; une grande oscillation dure donc autant qu’une petite. Et comme la roue est équilibrée autour de son axe, elle ne sent pas où est le bas. La montre peut ainsi être couchée, pendre et tourner au poignet.",
+        "spot": "Aucune roue n’est parfaitement équilibrée. Si le point lourd se tient en bas au repos, son poids ramène la roue vers le milieu et la montre avance. Mais si la roue tourne de plus de 180°, le point bascule par le haut et son poids l’éloigne encore du milieu. À une amplitude de 220°, les deux se compensent. Si elle oscille encore plus loin, la montre retarde.",
+        "cancel": "À l’envers, tout s’inverse. En moyenne sur quatre positions verticales, à un quart de tour l’une de l’autre, il ne reste rien dans ce modèle. Une montre portée n’est pas tenue aussi régulièrement ; une partie de l’erreur peut tout de même se compenser.",
+        "warm": "Reste la chaleur. Dans ce modèle, une montre ancienne avec spiral en acier et balancier en laiton retarde de 87 s par jour à 30 au lieu de 20 °C. Les spiraux en alliages comme le Nivarox s’assouplissent à peine à la chaleur : ici, la montre au spiral en alliage retarde de 2,3 s.",
+        "push": "Le frottement arrêterait vite la roue. Ce qui la pousse à chaque tic, c’est l’échappement ; l’horloge à pendule montre comment il travaille :",
+        "pendulum": "Un pendule, lui, sent chaque changement de la pesanteur :",
+        "quartz": "Et voici comment compte une montre sans balancier :"
+      },
+      "symbols": {
+        "T": "durée d’une oscillation aller et retour",
+        "I": "moment d’inertie du balancier",
+        "kappa": "couple du spiral par radian (57,3°)",
+        "M": "marche : secondes par jour, positive si la montre avance",
+        "q": "effet du point lourd comparé à celui du spiral à un radian",
+        "b": "balourd : masse du point lourd multipliée par sa distance à l’axe",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "phi": "rotation de la montre : 0 si le point est en bas au repos",
+        "A": "amplitude de chaque côté",
+        "J1": "fonction de Bessel d’ordre un, une sorte d’onde qui s’éteint",
+        "L": "longueur du spiral",
+        "E": "module de Young, la rigidité du matériau",
+        "S": "moment quadratique de la section du spiral",
+        "delta": "variation due à la chaleur",
+        "theta": "rotation de la roue depuis le milieu"
+      }
+    },
+    "checks": {
+      "cases": {
+        "watchbalance": {
+          "spring": {
+            "title": "Le spiral pour 15 mg·cm² et 4 Hz",
+            "setting": "La montre du début.",
+            "reads": "Wikipédia donne la période T = 2π·√(I/κ), SJX Watches 15 mg·cm² et 4 Hz pour un mouvement de Rolex.",
+            "why": "Vérifie quelle force doit avoir le spiral pour que la roue oscille à la bonne cadence."
+          },
+          "spot": {
+            "title": "Le point lourd à 180° : 4,4 s d’avance",
+            "setting": "Debout, le point lourd en bas, 5,4 µg·cm, amplitude de 180°.",
+            "reads": "Le brevet de Rolex calcule le balourd à partir de la marche dans quatre positions. Résolu pour la marche, avec une amplitude et deux positions opposées, il donne cette formule.",
+            "why": "Vérifie la marche causée par un point lourd."
+          },
+          "still": {
+            "title": "À 220°, le point n’a pas d’effet",
+            "setting": "Debout, le point lourd en bas, amplitude de 220°.",
+            "reads": "Le brevet de Rolex écrit que l’effet du balourd s’annule à une amplitude proche de 220°.",
+            "why": "Vérifie où la marche de la page change de signe : à 219,5°. Comme la source dit « proche de 220° », un écart de 0,5 % est admis."
+          },
+          "steel": {
+            "title": "Un degré de plus, acier et laiton : 8,7 s de retard",
+            "setting": "Spiral en acier et balancier en laiton, 21 au lieu de 20 °C, la roue équilibrée.",
+            "reads": "Un brevet du CSEM indique comment l’inertie, la longueur, la rigidité et la section changent la période. Les valeurs du laiton, de l’acier et de sa rigidité figurent dans les trois sources.",
+            "why": "Vérifie comment la chaleur freine une montre ancienne.",
+            "step": "Le moment d’inertie de la roue croît comme le carré de sa taille, donc deux fois plus vite. Le spiral s’allonge une fois, et le moment de sa section (largeur fois épaisseur au cube) croît quatre fois : il reste trois parts qui accélèrent."
+          },
+          "berthoud": {
+            "title": "La mesure de Berthoud en 1773",
+            "setting": "Spiral en acier et balancier en laiton, 21 au lieu de 20 °C, la roue équilibrée.",
+            "reads": "Berthoud a trouvé un retard de 393 s par jour pour 60 °F de plus. Cela fait 33,3 °C, donc 11,8 s par degré.",
+            "why": "Compare le modèle à une mesure ancienne. Il donne un bon quart de moins ; 30 % sont admis, car l’acier et le laiton d’alors ne sont pas connus."
+          },
+          "alloy": {
+            "title": "L’alliage à 36 °C : 7 s de retard",
+            "setting": "Spiral en alliage, 36 °C, la roue équilibrée.",
+            "reads": "La montre du brevet avance de 4 s par jour à 20 °C et retarde de 3 s à 36 °C.",
+            "why": "Vérifie que la parabole de la page passe par les valeurs mesurées. Notre montre est réglée juste à 20 °C, c’est donc la différence qui compte."
+          }
+        }
+      },
+      "symbols": {
+        "watchbalance_I": "moment d’inertie du balancier",
+        "watchbalance_kappa": "couple du spiral par radian",
+        "watchbalance_f": "oscillations par seconde, aller et retour",
+        "watchbalance_M": "marche : secondes par jour, positive si la montre avance",
+        "watchbalance_A": "amplitude de chaque côté",
+        "watchbalance_J1": "fonction de Bessel d’ordre un",
+        "watchbalance_g": "accélération de la pesanteur, 9,80665 m/s²",
+        "watchbalance_b": "balourd : masse multipliée par la distance à l’axe",
+        "watchbalance_am": "dilatation thermique du laiton",
+        "watchbalance_as": "dilatation thermique de l’acier",
+        "watchbalance_e": "variation de la rigidité de l’acier"
+      }
+    }
+  }
+}

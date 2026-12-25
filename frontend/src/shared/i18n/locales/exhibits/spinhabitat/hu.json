@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "spinhabitat": {
+      "at": {
+        "ring": "Egy űrben forgó gyűrű peremén áll, belül. A padló folyton körbe tolja, és ezt súlynak érzi. Embereknek még senki sem épített ilyen gyűrűt, itt a képernyőn forog.",
+        "ball": "Engedjen el egy labdát. Már semmi sem tolja, egyszerűen egyenesen repül tovább, amíg a padló el nem kapja. Kis gyűrűben jól láthatóan a lába mellett ér földet."
+      },
+      "view_inside": "A labda a gyűrűben, belülről nézve",
+      "view_outside": "A labda a gyűrűben, kívülről nézve",
+      "view_turns": "Percenkénti fordulatok a gyűrű sugara szerint",
+      "view_offset": "A labda távolsága a lábtól a gyűrű sugara szerint",
+      "drawing": {
+        "turning": "Forgásirány",
+        "never": "A labda nem ér földet.",
+        "feet": "éppen a lábnál",
+        "behind": "{{d}} a forgással szemben",
+        "ahead": "{{d}} a forgás irányában",
+        "drifts": "csak több mint 5 perc múlva ér földet"
+      },
+      "chart": {
+        "radius": "a gyűrű sugara (m)",
+        "turns": "fordulat percenként",
+        "behind": "labda a láb mögött (cm)",
+        "caption": "Az Ön gyűrűje a pont. A folytonos vonalon annyi az ember súlya, mint a Földön (1 g). Szaggatva: 3, 4 és 6 fordulat, a kényelmes gyűrűkre tett öt javaslat határai."
+      },
+      "play": {
+        "title": "Labda a forgó gyűrűben",
+        "hint": "Változtassa meg a gyűrűt vagy a dobást, és a labda újra elhagyja a kezet.",
+        "seen": "Nézőpont",
+        "inside": "belülről",
+        "outside": "kívülről",
+        "throw": "A labdát",
+        "throws": {
+          "drop": "elengedjük",
+          "up": "feldobjuk",
+          "with": "a forgással dobjuk",
+          "against": "a forgás ellen dobjuk"
+        },
+        "one_g": "Földi súly beállítása",
+        "float": "Lebegjen",
+        "radius": "Sugár",
+        "radius_hint": "A forgástengelytől a padlóig, amelyen állunk.",
+        "rpm": "Forgás",
+        "rpm_hint": "Fordulat percenként. Kétszer olyan gyorsan négyszeres a súly.",
+        "height": "A kéz magassága",
+        "height_hint": "Ilyen magasan a padló felett hagyja el a labda a kezet.",
+        "speed": "A dobás gyorsasága",
+        "speed_hint": "Milyen gyorsan hagyja el a labda a kezet, belülről mérve. Elengedésnél nem számít.",
+        "caption_inside": "Aki együtt forog a gyűrűvel, íven látja repülni a labdát. Színesen a padlón: a távolság a lábtól, a rövidebb úton. Nagyon nagy gyűrűkben az alak a valósnál nagyobbra van rajzolva.",
+        "caption_outside": "Kívülről a labda egyenesen repül vagy egy helyben áll. Az ember forog a padlóval. Halványan: ahol elengedte. Nagyon nagy gyűrűkben az alak a valósnál nagyobbra van rajzolva.",
+        "feet_tile": "Súly a lábnál",
+        "head_tile": "Súly a fejnél",
+        "head_note": "{{percent}} %-kal kevesebb",
+        "rim_tile": "A padló gyorsasága",
+        "drop_tile": "Csak elengedve: a láb mögött",
+        "one_tile": "Sugár a földi súlyhoz ennél a forgásnál",
+        "status": {
+          "behind": "A labda {{s}} s múlva ér földet, a lábától {{d}} távolságra, a forgással szemben.",
+          "ahead": "A labda {{s}} s múlva ér földet, a lábától {{d}} távolságra, a forgás irányában.",
+          "feet": "A labda {{s}} s múlva szinte pontosan a lábánál ér földet.",
+          "never": "A labda nem ér földet: kívülről nézve egy helyben áll, és a gyűrű elfordul alatta.",
+          "all": "Mind az öt javaslat megenged ilyen lassú forgást.",
+          "some": "Az öt javaslatból {{k}} engedi meg ezt a forgást.",
+          "none": "Az öt javaslat egyike sem enged meg ilyen gyors forgást.",
+          "drifts": "A labda csak több mint öt perc múlva ér földet: kívülről nézve épp csak lassan sodródik."
+        }
+      },
+      "model": {
+        "intro": "Igen, súlyt lehet csinálni, de gravitációt nem. Bolygóktól távol semmi sem húz lefelé. Ha a gyűrű forog, a padlójának folyton a tengely felé kell terelnie Önt, különben egyenesen elrepülne. Ezt a talpnyomást érzi súlynak.",
+        "weight": "Ennyire kell a padlónak a tengely felé gyorsítania Önt. A sugár egyszerűen számít, a forgás négyzetesen. A mezőkben ez a földi súly hányadaként áll; 1 g 9,81 m/s².",
+        "rings": "A lassú forgáshoz ezért óriási gyűrű kell. A földi súlyhoz percenként 6 fordulatnál 25 m sugár szükséges, 4-nél 56 m, 2-nél már 224 m, egyetlen fordulatnál pedig 894 m.",
+        "head": "A fej közelebb van a tengelyhez, ott kisebb a súly. Egy 1,75 m magas embernél 10 m sugarú gyűrűben 17,5 % a különbség a lábhoz képest, 56 m sugarúban még 3 %.",
+        "ball": "Az elengedett labdát nem nyomja padló. Megtartja a kéz gyorsaságát, és egyenesen repül, amíg a padlóhoz nem ér. A kéz közelebb van a tengelyhez, mint a láb, ezért lassabb: a labda lemarad a láb mögött.",
+        "drop": "Ennyivel a láb mögött ér földet az a labda, amelyet csak elengedünk. A láb R·tan φ utat tesz meg a padló mentén, a labda csak R·φ-vel jut körbe. A forgás nem szerepel a képletben. Itt vezettük le, forrásban nem találtuk meg.",
+        "forces": "Aki együtt forog, ugyanezt a pályát ívnek látja, és két látszólagos erőre van szüksége hozzá: az első kifelé nyom, a második, a Coriolis-erő, a mozgásra keresztben.",
+        "comfort": "Miért nem forgatjuk egyszerűen gyorsabban a kis gyűrűket? Aki forgó gyűrűben elfordítja a fejét, ingerli a fülben lévő egyensúlyszervet, és ettől szédülhet, émelyeghet. Minél lassabb a gyűrű, annál kevésbé.",
+        "proposals": "A szakértők nem értenek egyet abban, milyen gyors forgás kényelmes még. Öt javaslat 1962 és 1985 között legfeljebb 3, 4, illetve háromszor 6 fordulatot enged percenként. Földi kísérletekre épülnek, és kísérletekben az emberek gyorsabb forgáshoz is hozzászoktak. Az oldal csak ezt a határt számolja. A javaslatok másokat is megadnak, például a sugárra.",
+        "coriolis": "A Coriolis-erőt egy lapos forgó korongon ez mutatja be:"
+      },
+      "symbols": {
+        "a": "gyorsulás a padlónál, a mesterséges súly kilogrammonként",
+        "Omega": "a gyűrű szögsebessége",
+        "R": "a gyűrű sugara, a tengelytől a padlóig",
+        "n": "fordulat percenként",
+        "aH": "gyorsulás a fejnél",
+        "H": "testmagasság",
+        "d": "ennyivel ér földet a labda a láb mögött",
+        "phi": "szög a tengelynél az elengedés és a földet érés között, kívülről nézve",
+        "h": "a kéz magassága a padló felett",
+        "r": "a labda helye a tengelytől, a gyűrűben mérve",
+        "rdot": "a sebessége és a gyorsulása a gyűrűben",
+        "p": "a kéz helye a tengelytől, az elengedéskor",
+        "v": "a labda sebessége kívülről nézve, v a nagysága",
+        "vy": "a tengely felé eső része",
+        "rho": "a kéz távolsága a tengelytől, R − h",
+        "t": "a repülés ideje a padlóig"
+      },
+      "computed": {
+        "line": "Kívülről számolunk, mert onnan egyszerű a pálya: egyenes. A labda a kéz sebességével indul, ehhez jön a dobás. Akkor ért földet, amikor olyan messze van a tengelytől, mint a padló.",
+        "lands": "Másodfokú egyenlet a repülés idejére; a későbbi megoldása számít. Ha v = 0, nincs megoldás: aki pontosan olyan gyorsan dobja hátra a labdát, ahogy a keze körbejár, az lebegve hagyja.",
+        "back": "A belső nézethez minden pontot visszaforgatunk annyival, amennyit a gyűrű közben továbbfordult. Ugyanez az ív jön ki, ha lépésről lépésre számolunk a centrifugális és a Coriolis-erővel; az egyik példa így ellenőrzi.",
+        "left_out": "Kimarad a levegő, amely a gyűrűvel együtt forog, és kissé magával vinné a labdát. A gyűrű a tengelyéig üres, a labda pont, és nem pattan. Hogy szédül-e valaki, azt az oldal nem számolja ki."
+      },
+      "sweet": {
+        "trick": "A gyorsabb forgás több súlyt ad, de a labda ettől nem ér földet közelebb a lábhoz. Ha a gyűrű kétszer olyan gyorsan forog, a kéz, a labda és a láb is kétszer olyan gyors: ugyanaz történik fele idő alatt, ugyanott. Csak a nagyobb gyűrű segít.",
+        "numbers": "1,5 m magasból elengedve a labda 10 m sugárnál 65 cm távolságra ér földet a láb mögött, 56 m-nél 24 cm, 224 m-nél 12 cm a távolság: négyszer akkora gyűrű, nagyjából fele távolság. Pontosan a lábnál egyikben sem ér földet.",
+        "caption": "1,5 m magasból elengedett labda: mennyivel a láb mögött ér földet. A görbe minden forgásra érvényes."
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinhabitat": {
+          "four_turns": {
+            "title": "56 m és 4 fordulat",
+            "setting": "Sugár 56 m, percenként 4 fordulat.",
+            "reads": "Clément, Bukley és Paloski, 2015: percenként 4 fordulat 56 m-re a tengelytől 1 G-t ad.",
+            "why": "A padlónál mért súlyt a szakirodalom egy számával veti össze. A forrás kerekít, ezért fél százalék megengedett."
+          },
+          "two_turns": {
+            "title": "Mekkora 2 fordulatnál?",
+            "setting": "Sugár 224 m, percenként 2 fordulat.",
+            "reads": "D. W. Jensen: 224 m sugár percenként 2 fordulatnál 1 g-t ad.",
+            "why": "A számítást visszafelé ellenőrzi: a forgástól a földi súlyt adó gyűrűig. A forrás egész méterre kerekít."
+          },
+          "wheel": {
+            "title": "Az 1952-es kerék",
+            "setting": "Sugár 38 m, percenként 3 fordulat.",
+            "reads": "Wernher von Braun és Willy Ley űrállomása, 76 m átmérő, percenként 3 fordulat. Az a = Ω²R képlettel ez 3,75 m/s².",
+            "why": "A képletet egy híres terven ellenőrzi. A földi súly 0,38-szorosa jön ki, a forrás egyharmadot említ."
+          },
+          "hopping": {
+            "title": "A labda, amely körbepattog",
+            "setting": "Sugár 25 m, 4,74 m magasból elengedve.",
+            "reads": "P. Fraundorf az animációjáról: az öt ugrással körbeérő labda nagyjából hatodfordulatnyit marad le.",
+            "why": "Azt ellenőrzi, mennyit marad le a labda. Öt ugrás fel és le tíz esés, összesen 0,154 fordulat. A „nagyjából egyhatod” nyolc százalékot enged meg."
+          },
+          "forces": {
+            "title": "Ugyanaz a pálya két erőből",
+            "setting": "Sugár 10 m, percenként 9,5 fordulat, a forgással szemben dobva 3 m/s-mal.",
+            "reads": "A centrifugális és a Coriolis-erővel lépésről lépésre számolva a labda 4,06 m-re, a forgással szemben ér földet.",
+            "why": "A kívülről egyenes pályát a belülről íveltel veti össze. Két különböző út ugyanahhoz a helyhez.",
+            "step": "A gyűrűben a labda pontosan a dobás 3 m/s sebességével indul. Ezután Ω²r hat kifelé és 2Ωv keresztben, ezredmásodperces Runge–Kutta-lépésekben, amíg 10 m-re nem kerül a tengelytől."
+          },
+          "head": {
+            "title": "A könnyebb fej",
+            "setting": "Sugár 10 m, percenként 9,5 fordulat, 1,75 m magas ember.",
+            "reads": "A centrifugális erő a tengelytől mért távolsággal arányosan nő. A fejnél 17,5 % hiányzik.",
+            "why": "A fej és a láb közti különbséget ellenőrzi. A Földön nem érezni, kis gyűrűben nagy.",
+            "step": "A fej 10 − 1,75 = 8,25 m-re van a tengelytől, a láb 10 m-re. A súlyok úgy aránylanak, mint a távolságok: 8,25/10 = 0,825."
+          }
+        }
+      },
+      "symbols": {
+        "spinhabitat_a": "gyorsulás a padlónál, a mesterséges súly kilogrammonként",
+        "spinhabitat_Omega": "a gyűrű szögsebessége",
+        "spinhabitat_R": "a gyűrű sugara, a tengelytől a padlóig",
+        "spinhabitat_n": "fordulat percenként",
+        "spinhabitat_aH": "gyorsulás a fejnél",
+        "spinhabitat_H": "testmagasság",
+        "spinhabitat_phi": "szög a tengelynél az elengedés és a földet érés között, kívülről nézve",
+        "spinhabitat_h": "a kéz magassága a padló felett",
+        "spinhabitat_r": "a labda helye a tengelytől, a gyűrűben mérve",
+        "spinhabitat_g": "földi nehézségi gyorsulás, 9,80665",
+        "spinhabitat_R1": "a földi súlyt adó sugár",
+        "spinhabitat_u": "lemaradás tíz esés után, fordulatban"
+      }
+    }
+  }
+}

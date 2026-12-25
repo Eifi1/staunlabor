@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "glassbreak": {
+      "view_glass": "Ein Lautsprecher vor einem Weinglas, daneben der Rand des Glases von oben, der sich zum Oval verformt",
+      "view_stress": "Kurve der Spannung im Rand über der Zeit, darüber die Linie, bei der er bricht",
+      "view_need": "Zwei Kurven: wie laut es sein muss, je nachdem, wie weit der Ton neben der Note des Glases liegt",
+      "at": {
+        "glass": "Tippt man ein Weinglas an, klingt es mit einer bestimmten Note. Hier wird es mit genau diesem Ton beschallt, höchstens 10 s lang.",
+        "guess": "Raten Sie zuerst: Reicht eine sehr laute Stimme mit 105 dB, um das Glas zu zerbrechen?"
+      },
+      "scene": {
+        "side": "Glas von der Seite",
+        "top": "Rand von oben"
+      },
+      "stress": {
+        "limit": "Das hält der Rand aus: {{mpa}} MPa",
+        "seconds": "Sekunden"
+      },
+      "need": {
+        "ordinary": "Gewöhnliches Glas, 1 mm Wand, 15 µm Kratzer",
+        "thin": "Dünnes Glas, 0.5 mm Wand, 100 µm Kratzer",
+        "voice": "Stimme, 105 dB",
+        "axis": "Abstand von der Note, Hz",
+        "caption": "Nach oben die Lautstärke in Dezibel, bei der das Glas in diesem Modell innert 10 s bricht. Nur ganz nahe an seiner Note braucht es wenig."
+      },
+      "play": {
+        "title": "Den Ton halten",
+        "hint": "Raten Sie, dann starten Sie den Ton. Vergleichen Sie danach die vier Fälle. Zu hören ist nichts: Diese Lautstärken würden dem Ohr schaden.",
+        "kind": "Fall",
+        "caption": "Der Ausschlag ist fünffach vergrössert gezeichnet, aber höchstens 30 % des Radius, und stark verlangsamt. Die Zahl nennt ihn von einem Ende zum andern. Der gestrichelte Kreis ist der ruhende Rand. Wo die Scherben liegen, ist gezeichnet, nicht berechnet.",
+        "stress_caption": "Die Spannung im Rand, solange der Ton klingt. Erreicht sie die gestrichelte Linie, bricht das Glas.",
+        "level": "Lautstärke am Glas",
+        "level_hint": "105 dB mass man bei einem Rocksänger, der ein Glas zerbrach. Wo gemessen wurde, ist nicht bekannt; die Seite nimmt an: am Glas. Bei rund 125 dB zerspringen dünne Gläser vor einem Lautsprecher.",
+        "off": "Abstand von der Note",
+        "off_hint": "0 heisst: genau die Note, die das Glas gerade hat. 6.5 Hz sind hier 1 % daneben.",
+        "quality": "Güte des Glases",
+        "quality_hint": "Je höher, desto länger klingt das Glas nach. Gemessen wurden rund 1800 bis 4200.",
+        "wall": "Dicke der Wand",
+        "scratch": "Tiefster Kratzer am Rand",
+        "scratch_hint": "Mit blossem Auge sieht man die meisten nicht.",
+        "own_tile": "Note des Glases",
+        "width_tile": "Breite der Resonanz",
+        "ring_tile": "Nachklang bis auf 37 %",
+        "bears_tile": "Das hält der Rand aus",
+        "stress_tile": "Grösste Spannung im Rand",
+        "needed_tile": "Nötige Lautstärke bei diesem Ton",
+        "kinds": {
+          "voice": "Stimme",
+          "speaker": "Lautsprecher",
+          "beside": "1 % daneben",
+          "thin": "Dünnes Glas, Stimme"
+        },
+        "status": {
+          "guess": "Es ist still. Bricht das Glas?",
+          "sounds": "Der Ton klingt, der Rand schwingt.",
+          "holds": "Das Glas hält 10 s lang. In diesem Modell bricht es bei diesem Ton erst ab {{needed}} dB.",
+          "breaks": "Nach {{time}} s bricht das Glas. Der Rand schwang {{swing}} mm weit, von einem Ende zum andern."
+        }
+      },
+      "model": {
+        "intro": "Der Rand eines Weinglases kann wie eine Feder schwingen: vom Kreis zum Oval und zum quer liegenden Oval. Trifft ein Ton genau seine Note, kommt jeder Druck der Schallwelle im richtigen Augenblick.",
+        "note": "Diese Note folgt aus Steifheit, Dichte und Form. Für das Glas der Seite sind es 647 Hz. Eine doppelt so dicke Wand klingt doppelt so hoch, also eine Oktave höher.",
+        "grow": "So wächst der Ausschlag. Der Ton gibt laufend Energie hinein, das Glas verliert laufend welche. Liegt der Ton daneben, entsteht zudem eine Schwebung.",
+        "grow_numbers": "Beim Glas der Seite ist die Zeit τ 1.5 s. Nach dieser Zeit sind auf der Note 63 % des grössten Ausschlags erreicht. Darum muss man den Ton sekundenlang halten.",
+        "beside": "Neben der Note bleibt fast nichts übrig, denn dann kommen die Stösse bald im falschen Augenblick.",
+        "beside_numbers": "Die Resonanz ist nur 0.22 Hz breit. 1 % daneben, bei 6.5 Hz, bleibt ein Sechzigstel. Das Glas bricht dann erst bei 30 dB mehr, das wären 155 dB.",
+        "bend": "Das Oval biegt die Wand. Aussen wird sie gedehnt, und zwar umso mehr, je dicker die Wand und je enger der Rand ist.",
+        "scratch": "Glas bricht an seinem schlimmsten Kratzer. An dessen Spitze sammelt sich die Spannung. Ein viermal so tiefer Kratzer halbiert, was der Rand aushält.",
+        "scratch_numbers": "Angenommen ist ein Kratzer von 15 µm. Damit hält der Rand 97 MPa aus. Die Stimme mit 105 dB bringt ihn auf 10 MPa, bei 0.2 mm Ausschlag. Der Lautsprecher mit 125 dB bricht ihn nach 5.4 s, bei 1.9 mm.",
+        "real": "Verschiedene Gläser halten sehr verschieden viel aus: Manche liessen sich fast 1 cm weit schwingen, andere brachen schon bei gut 2 mm. Welches Glas wann bricht, lässt sich darum nicht voraussagen.",
+        "glass_link": "Warum ein Glas überhaupt singt, und warum Wasser den Ton tiefer macht:"
+      },
+      "computed": {
+        "loud": "Alles ausser der Lautstärke folgt aus Formeln. Wie stark ein Ton das Glas packt, ist dagegen einer Messung entnommen: Forschende in Glasgow sahen dünne Gläser meist bei 125 dB zerspringen, die schwächsten bei gut 2 mm Ausschlag.",
+        "scale": "Die Seite setzt beides zusammen, für eine Wand von 1 mm und eine Güte von 3000. 20 dB mehr heisst zehnmal so viel Schalldruck, also zehnmal so viel Ausschlag. Eine halb so dicke Wand schwingt achtmal so weit und wird viermal so stark gespannt.",
+        "doubt": "Wie unsicher das ist, zeigt eine zweite Messung derselben Gruppe: rund 0.5 mm bei etwa 120 dB, noch während der Ausschlag wuchs. Dieses Modell kommt am Ende auf 1.1 mm. Das entspricht 7 dB.",
+        "follow": "Ein echtes Glas wird beim starken Schwingen tiefer, gemessen um 1 bis 2 Hz. Das ist mehr als die Breite der Resonanz. Auf der Seite folgt der Ton der Note; wer starr auf der Anfangsnote bliebe, hätte es schwerer.",
+        "left_out": "Angenommen sind ein Rand von 3 cm Radius, eine Kelchhöhe von 6.7 cm, ein Atem von 10 s und beim gewöhnlichen Glas ein Kratzer von 15 µm. Weggelassen sind die zweite, leicht andere Note eines nicht ganz runden Glases, Kratzer, die beim Schwingen wachsen, und wie Grösse und Tonhöhe ändern, wie gut der Schall das Glas packt."
+      },
+      "sweet": {
+        "answer": "Ja, aber kaum irgendein Glas. In diesem Modell bringt eine Stimme mit 105 dB ein gewöhnliches Glas nur auf ein Zehntel dessen, was es aushält. Angenommen ist dabei ein Kratzer von 15 µm. Ist die Wand halb so dick und der Kratzer am Rand 0.1 mm tief, bricht es nach 8.4 s. Eines von beidem allein genügt nicht.",
+        "swing": "Es ist wie bei einer Schaukel: Kleine Stösse genügen, wenn jeder zur rechten Zeit kommt. Hier sind es rund 650 in der Sekunde. Fast ebenso wichtig ist, dass das Glas lange nachklingt und so wenig davon verliert.",
+        "record": "2005 zerbrach der Rocksänger Jamie Vendera in der Sendung MythBusters ein Weinglas mit blosser Stimme, gemessen mit 105 dB. Wo gemessen wurde, ist nicht bekannt; die Seite nimmt an: am Glas. Laut «Scientific American» war es der erste Beweis auf Video. Er versuchte es an zwölf Gläsern, bis er das richtige fand.",
+        "care": "Bitte nicht nachmachen: Splitter fliegen weg, und solcher Lärm schadet dem Gehör. Das US-Institut NIDCD nennt für Sirenen 110 bis 129 dBA und warnt schon ab 85 dBA vor Hörverlust, wenn man dem Lärm lange oder wiederholt ausgesetzt ist."
+      },
+      "symbols": {
+        "f": "Note des Glases",
+        "E": "Elastizitätsmodul des Glases",
+        "rho": "Dichte des Glases",
+        "a": "Dicke der Wand",
+        "R": "Radius des Randes",
+        "H": "Höhe des gleichmässig dicken Kelchs",
+        "k": "Formzahl des Kelchs",
+        "A": "Ausschlag des Randes aus der Ruhe",
+        "Ainf": "Ausschlag, bei dem es bleibt",
+        "t": "Zeit seit Beginn des Tons",
+        "tau": "Zeit, in der der Nachklang auf 37 % sinkt",
+        "Q": "Güte des Glases",
+        "df": "Abstand des Tons von der Note",
+        "i": "imaginäre Einheit",
+        "A0": "Ausschlag, bei dem es genau auf der Note bleibt",
+        "sigma": "Spannung an der Oberfläche der Wand",
+        "sigmaB": "Spannung, bei der das Glas bricht",
+        "K": "Risszähigkeit des Glases, 0.75 MPa·√m",
+        "c": "Tiefe des Kratzers",
+        "L": "Schallpegel am Glas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glassbreak": {
+          "note": {
+            "title": "Die Note des Glases: 650 Hz",
+            "setting": "Das Glas der Seite: 1 mm Wand, 3 cm Radius.",
+            "reads": "Die Formel für die tiefste Schwingung eines Kelchs, nach A. P. French.",
+            "why": "Prüft die Note gegen die, welche die Glasgower Gruppe für ein solches Glas angibt. Sie nennt die Höhe des Kelchs nicht, daher 0.4 % Unterschied."
+          },
+          "width": {
+            "title": "So schmal ist die Resonanz",
+            "setting": "Das Glas der Seite, der Ton wird langsam verstimmt.",
+            "reads": "Die Breite der Resonanz ist die Note geteilt durch die Güte.",
+            "why": "Prüft, bei welcher Verstimmung noch die halbe Leistung übrig ist. Die Gruppe nennt für ihre Gläser typisch 0.25 Hz."
+          },
+          "ring": {
+            "title": "So lange klingt es nach: 1.5 s",
+            "setting": "Das Glas der Seite mit Güte 3000.",
+            "reads": "Die Zeit, in der der Ausschlag auf 37 % sinkt.",
+            "why": "Prüft den Nachklang gegen den gemessenen. Dort lag die Note bei rund 630 Hz, daher der kleine Unterschied."
+          },
+          "voice": {
+            "title": "Die Stimme: ein Zehntel des Ausschlags",
+            "setting": "105 dB statt 125 dB, gleiches Glas, genau auf der Note.",
+            "reads": "20 dB weniger sind ein Zehntel des Schalldrucks.",
+            "why": "Prüft, wie der Ausschlag mit der Lautstärke geht.",
+            "step": "10 dB weniger sind ein Zehntel der Schallleistung, 20 dB ein Hundertstel. Der Ausschlag geht mit der Wurzel daraus, also ein Zehntel: 0.2 mm statt 2 mm."
+          },
+          "bend": {
+            "title": "Der gebogene Rand: 100 MPa",
+            "setting": "1 mm Wand, 2 mm Ausschlag von einem Ende zum andern.",
+            "reads": "Dehnung mal Elastizitätsmodul. Der Ausschlag aus der Ruhe ist die Hälfte, 1 mm.",
+            "why": "Prüft die Biegeformel an der Kurve selbst.",
+            "step": "Die Krümmung des Ovals wird dort berechnet, wo es am weitesten schwingt, nach aussen und nach innen, und mit der des Kreises verglichen. Mal halbe Wanddicke und Elastizitätsmodul gibt das 100.4 MPa. Die Seite lässt die kleinen höheren Glieder weg."
+          },
+          "scratch": {
+            "title": "Der Kratzer entscheidet: 97 MPa",
+            "setting": "Ein Kratzer von 15 µm, 125 dB.",
+            "reads": "Die Spannung, bei der ein Riss am Rand einer Platte losläuft.",
+            "why": "Prüft, bei welcher Spannung das Glas der Seite bricht.",
+            "step": "Die Risszähigkeit von 0.75 MPa·√m stammt vom US-Eichamt, der Faktor 1.122 aus der Formel für einen kurzen Riss am Rand. Beides eingesetzt gibt 97.4 MPa."
+          }
+        }
+      },
+      "symbols": {
+        "glassbreak_f": "Note des Glases",
+        "glassbreak_Q": "Güte des Glases",
+        "glassbreak_E": "Elastizitätsmodul, 60 GPa",
+        "glassbreak_rho": "Dichte, 2700 kg/m³",
+        "glassbreak_a": "Dicke der Wand",
+        "glassbreak_R": "Radius des Randes",
+        "glassbreak_H": "Höhe des gleichmässig dicken Kelchs",
+        "glassbreak_k": "Formzahl des Kelchs",
+        "glassbreak_A": "Ausschlag aus der Ruhe",
+        "glassbreak_width": "Breite der Resonanz",
+        "glassbreak_tau": "Zeit, in der der Nachklang auf 37 % sinkt",
+        "glassbreak_s": "Ausschlag von einem Ende zum andern, bei den beiden Pegeln",
+        "glassbreak_L": "die beiden Schallpegel",
+        "glassbreak_sigma": "Spannung an der Oberfläche der Wand",
+        "glassbreak_sigmaB": "Spannung, bei der das Glas bricht",
+        "glassbreak_K": "Risszähigkeit des Glases",
+        "glassbreak_c": "Tiefe des Kratzers"
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "flag": {
+      "at": {
+        "hold": "Tartson egy papírlapot az élénél fogva ventilátor elé, függőlegesen, mint zászlót a rúdon. Gyenge szélben szinte mozdulatlan. Erősítse a szelet, és egyszer csak csapkodni kezd.",
+        "you": "Itt a zászló egy 16 cm hosszú papírlap, felülről nézve. Már van rajta egy domborulat, olyan lapos, hogy alig látszik. Állítsa be a szelet, és nézze meg, mi lesz belőle."
+      },
+      "view_scene": "A zászló felülről: balra a rúd, a szél jobbra fúj, hullámok futnak hátrafelé a lapon, és a levegő kitér előlük",
+      "view_threshold": "Az a szél, amelytől a domborulatok nőnek, a zászló hossza szerint, egy ponttal a beállított zászlónak",
+      "view_push": "Mekkora erővel löki kifelé a domborulatot a levegő és a tehetetlenség aszerint, hogy milyen gyorsan fut, 3 és 5 m/s szélben, a merevséghez mérve",
+      "scene": {
+        "wind": "Szél {{wind}} m/s",
+        "pole": "Rúd"
+      },
+      "chart": {
+        "limit": "határ",
+        "grows": "itt nőnek a domborulatok",
+        "axis_length": "a zászló hossza, cm",
+        "threshold_caption": "A határszél a hossz szerint a beállított lapra. A pont az Ön zászlója: ha a színezett részen van, a domborulat nő.",
+        "wind": "{{wind}} m/s szél",
+        "stiffness": "merevség",
+        "axis_push": "a domborulat sebessége a szél %-ában",
+        "push_caption": "A kifelé ható lökés egy 16 cm hosszú papíron, a merevség húzásához mérve (szaggatott: 1). A pontok a legkedvezőbb sebességet jelölik."
+      },
+      "play": {
+        "title": "Szél a lapra",
+        "hint": "Kezdje kevés széllel, és lassan növelje. Utána ugyanabban a szélben tegye hosszabbá vagy nehezebbé a lapot.",
+        "caption": "{{times}}-szer lassítva. A hossz 12 %-ánál a rajz megállítja a domborulatot; a modellben tovább nőne. A halvány vonalak azt mutatják, hogyan tér ki a levegő.",
+        "wind": "Szél",
+        "wind_hint": "5 m/s az 18 km/h.",
+        "length": "A zászló hossza",
+        "length_hint": "A rúdtól a szabad végéig. A modellben pontosan egy hullám fér a zászlóra.",
+        "mass": "A lap tömege",
+        "mass_hint": "Négyzetméterenként, azonos merevség mellett, mintha keskeny fémcsíkokat ragasztottak volna a lapra. A másolópapír többnyire 80 g.",
+        "sheet": "Anyag",
+        "paper": "Papír",
+        "film": "Fólia, 0,16 mm",
+        "thick": "Fólia, 0,28 mm",
+        "cotton": "Pamut",
+        "threshold": "Határszél",
+        "least": "Legkisebb lökés",
+        "least_note": "merevség = 1; 1 fölött a domborulat nő",
+        "wave": "A domborulat sebessége",
+        "beat": "Domborulat másodpercenként",
+        "double": "Kétszerese ennyi idő alatt",
+        "status": {
+          "calm": "Nincs szél: a domborulat ott marad, ahol van, és nem lesz nagyobb.",
+          "still": "A határ alatt: a domborulat hátrafelé fut, és nem lesz nagyobb. A zászló nyugodt.",
+          "grows": "A határ fölött: minden domborulat nő. A zászló lobog."
+        },
+        "cloth": "A számítás simán kifeszített szövetre szól. Az igazi gyenge szélben a súlyánál fogva lelóg."
+      },
+      "model": {
+        "push_intro": "Egy kis domborulat áll a szélben. Fölötte gyorsabban áramlik a levegő, és csökken a nyomás; a homorú oldalon fordítva van. Így a levegő még jobban kifelé nyomja a domborulatot, a lap merevsége pedig visszahúzza.",
+        "run_intro": "A domborulat kitérhet úgy, hogy a széllel fut: ekkor kevesebb levegő áramlik el mellette. Csakhogy mint az autó a bukkanón, most a mozgó lap is kifelé igyekszik. Az a domborulat, amely változatlanul fut, egyensúlyban tartja a két lökést és a húzást:",
+        "balance": "A levegő nyomása és a lap tehetetlensége kifelé lök, a merevség visszahúz.",
+        "threshold_intro": "Gyenge szélben ez két V sebességnél teljesül. Erősben egynél sem: még a legkedvezőbb sebességnél is nagyobb a lökés a húzásnál, és a domborulat nő. A határ ennél a szélnél van:",
+        "threshold": "Minél merevebb a lap és minél rövidebb a hullám, annál több szél kell. A nagyobb tömeg és a sűrűbb levegő lejjebb viszi a határt.",
+        "numbers": "Ebben a modellben a 16 cm hosszú papír 3,9 m/s-tól lobog, a 10 cm hosszú 7,2 m/s-tól, egy A4-es lap hosszában 1,8 m/s-tól. 5 m/s szélben a domborulat 2,2 m/s sebességgel fut végig a 16 cm-en, és a lap másodpercenként 13,5-szer csap ide-oda, kétszeres szélben kétszer olyan gyorsan.",
+        "real": "Az igazi lapok csak nagyjából tartják magukat ehhez. A lausanne-i EPFL szélcsatornájában egy ilyen, 16 cm hosszú papír csak 6,7 m/s-nál kezdett lobogni. Marseille-ben viszont egy 8,6 cm hosszú fólia már 5,5 m/s-nál lobogott, ahol a modell 9,8 m/s-ot kíván. A modell megmondja, miért van határ és mitől függ, de azt nem pontosan, hogy hol van."
+      },
+      "computed": {
+        "equation_intro": "A modell Shelley, Vandenberghe és Zhang munkája (2005): végtelen lap, mindkét oldalán ugyanaz a szél, súrlódás nélküli levegő. Egy lapos hullámra ez áll:",
+        "equation": "Ha ennek az egyenletnek ω-ra már nincs valós megoldása, a hullám nő, és nem csak fut.",
+        "length": "A zászló hossza csak azáltal számít, hogy pontosan egy hullám fér rá. Ez feltevés; a Lausanne-ban lobogó papíron a hullámok hosszabbak voltak a lapnál.",
+        "values": "A merevségek mért értékek: a papíré Lausanne-ból, a fóliáké Marseille-ből, a pamuté, a szálakhoz képest ferdén, Kaunasból. A levegő sűrűsége 1,2 kg/m³. Mi választottuk az első domborulatot, amelynek magassága a hossz 1 %-a, és azt a magasságot, amelynél a rajz megállítja. Hogy a hullám a rúdnál kicsi, hátrafelé pedig magasabb, az rajz, nem számítás.",
+        "left_out": "Nincs a modellben a zászló két vége és magassága, a mögötte lévő örvények, a súrlódás, amely kifeszíti, a súlya és az, ami véget vet a növekedésnek. A határ alatt a modell domborulata vég nélkül dagad és apad; az igazi megnyugszik. A szélcsatornában pedig a zászló akkor is tovább lobog, amikor a szél kissé ismét a határ alá csökken, ahol elkezdte."
+      },
+      "sweet": {
+        "answer": "Mert a szél minden kis domborulatot még jobban kifelé nyom. Amíg a merevség az erősebb, a zászló nyugodt. Egy bizonyos széltől kezdve a lökés a domborulat minden sebességénél nagyobb a húzásnál, és a domborulat nő.",
+        "chart": "3 m/s szélben van olyan sebesség, amelynél a lökés csak 0,59 része a merevségnek: a domborulat fut, és kicsi marad. 5 m/s szélben a legkedvezőbb esetben is 1,65.",
+        "heavy": "A meglepetés a tömeg. A modellben egy kétszer olyan nehéz, ugyanolyan merev lap nem később lobog, hanem hamarabb: 3,9 helyett 3,4 m/s-tól. Egy egészen tömeg nélküli lap ott sohasem lobogna: domborulatai elfutnának a széllel, és akkor már semmi sem lök.",
+        "cloth": "És a szövetzászló? Az itteni pamut mintegy 35-ször kevésbé merev, mint a papír. Ha simán feküdne a szélben, 16 cm hosszan a modellben már 0,6 m/s-tól lobogna. Hogy a zászló gyenge szélben nyugodt, a súlyán múlik, amely itt hiányzik: lelóg, amíg a szél fel nem emeli.",
+        "pole": "Gyakran mondják, hogy a rúd mögötti örvények rázzák a zászlót. Nincs rájuk szükség: levegőben és áramló szappanhártyában végzett kísérletek megmutatták, hogy ilyen örvények nélkül is lobog.",
+        "bridge": "A szél egy hidat is így lengethet be:",
+        "hose": "Így csapkod pedig a tömlő, amelyben víz áramlik:"
+      },
+      "symbols": {
+        "rho": "a levegő sűrűsége",
+        "k": "hullámszám: 2π osztva egy hullám hosszával",
+        "U": "szél",
+        "V": "a domborulat sebessége",
+        "m": "a lap tömege felületenként",
+        "B": "a lap hajlítómerevsége",
+        "L": "a zászló hossza",
+        "Uc": "határszél, amelytől a domborulatok nőnek",
+        "omega": "a hullám körfrekvenciája, 2π-szer a másodpercenkénti csapások száma"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "flag_rho": "a levegő sűrűsége",
+        "flag_k": "hullámszám: 2π osztva egy hullám hosszával",
+        "flag_U": "szél",
+        "flag_V": "a domborulat sebessége",
+        "flag_m": "a lap tömege felületenként",
+        "flag_B": "a lap hajlítómerevsége",
+        "flag_L": "a zászló hossza",
+        "flag_Uc": "határszél, amelytől a domborulatok nőnek",
+        "flag_omega": "a hullám körfrekvenciája, 2π-szer a másodpercenkénti csapások száma",
+        "flag_Us": "mért határszél mértékegység nélkül, 10,9",
+        "flag_ws": "mért körfrekvencia mértékegység nélkül, 2,5",
+        "flag_f": "csapások másodpercenként",
+        "flag_eta": "a domborulat magassága",
+        "flag_t": "idő"
+      },
+      "cases": {
+        "flag": {
+          "threshold": {
+            "title": "A határszél 16 cm papírra: 3,9 m/s",
+            "setting": "Papír, 80 g/m², 16 cm hosszú.",
+            "reads": "Shelley és szerzőtársai a képletet mértékegységek nélkül adják meg, Raynaud és Mulleners a papír mért merevségét.",
+            "why": "Azt a határt ellenőrzi, amelyről ez az oldal szól."
+          },
+          "film": {
+            "title": "Fólia a szélcsatornában: 2,8 m/s",
+            "setting": "Fólia, 0,16 mm vastag, 140 g/m², 22,6 cm hosszú.",
+            "reads": "Eloy és szerzőtársai erre a fóliára 10,9 határszelet mértek, hosszból, tömegből és merevségből képzett egységekben.",
+            "why": "Méréssel veti össze a modellt. A fóliának vannak végei, a modellnek nincsenek, ezért 10 % eltérés megengedett. Nem minden lapot talál el ilyen jól: a papírnál jóval alacsonyabb."
+          },
+          "film_beat": {
+            "title": "Milyen gyorsan csap a fólia: 4,9 Hz",
+            "setting": "Fólia, 0,16 mm vastag, 140 g/m², 22,6 cm hosszú, 2,8 m/s szél.",
+            "reads": "Eloy és szerzőtársai a határnál 2,5 körfrekvenciát mértek, a szél és a hossz hányadosának egységében.",
+            "why": "A domborulatok ütemét ellenőrzi a határnál, 10 % megengedett eltéréssel."
+          },
+          "paper_beat": {
+            "title": "Milyen gyorsan csap a papír: 24,8 Hz",
+            "setting": "Papír, 80 g/m², 16 cm hosszú, 7,5 m/s szél.",
+            "reads": "Raynaud és Mulleners azt mérték, hogy a frekvencia szorozva a hosszal és osztva a széllel mindig 0,53 körüli.",
+            "why": "A teljes csapkodást ellenőrzi: a szélcsatornában a 7,5 m/s alig van a mért határ fölött, a modellben messze fölötte. A modell csak az első kis domborulatot ismeri, és 18 %-kal lassabb; 20 % a megengedett."
+          },
+          "least": {
+            "title": "A legkisebb lökés 3 m/s szélben: 0,59",
+            "setting": "Papír, 80 g/m², 16 cm hosszú, 3 m/s szél.",
+            "reads": "Shelley és szerzőtársai megadják a hullámok egyenletét, ebből következik a két lökés.",
+            "why": "Azt ellenőrzi, miért marad minden nyugodt a határ alatt.",
+            "step": "Ha ω = kV, a hullámok egyenlete a lökés és a húzás egyensúlyává válik. Megkeressük a legkisebb lökéshez tartozó V sebességet, a határ képlete nélkül, és osztunk a húzással. Az eredmény a szél és a határszél hányadosának négyzete."
+          },
+          "grown": {
+            "title": "Egy domborulat 30 ms múlva: a hossz 3,2 %-a",
+            "setting": "Papír, 80 g/m², 16 cm hosszú, 5 m/s szél; a domborulat a hossz 1 %-ával indul.",
+            "reads": "Shelley és szerzőtársai megadják a hullámok egyenletét.",
+            "why": "Azt ellenőrzi, milyen gyorsan nő a domborulat a határ fölött.",
+            "step": "A hullámok egyenletéből a domborulat magasságának időbeli egyenlete lesz. Ezt 2000 kis lépésben végigszámoljuk, és összevetjük az oldal képletével."
+          }
+        }
+      }
+    }
+  }
+}

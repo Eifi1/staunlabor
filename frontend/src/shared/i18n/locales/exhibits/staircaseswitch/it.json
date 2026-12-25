@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "staircaseswitch": {
+      "at": {
+        "stairs": "Ai piedi delle scale c’è un interruttore, in cima ce n’è un altro, e tutti e due appartengono alla stessa lampada. Sotto si accende la luce, sopra la si spegne. La volta dopo forse è tutto al contrario, eppure funziona.",
+        "play": "Qui il circuito è allo scoperto, con una pila al posto della rete elettrica: due interruttori e una coppia di fili in mezzo. Potete montarne fino a sei e prendere interruttori semplici per confronto. Si vede il principio, non come si cabla una casa."
+      },
+      "view_circuit": "Schema del circuito: a sinistra la pila, in mezzo gli interruttori, a destra la lampada",
+      "view_map": "La lampada in ogni posizione degli interruttori: giallo dove è accesa, con un anello alla posizione attuale",
+      "map_caption": "Ogni casella è una posizione di tutti gli interruttori, giallo vuol dire luce. Anello: la vostra posizione. Punti: dove porta un solo scatto.",
+      "scene": {
+        "up": "Interruttore {{k}}: su",
+        "down": "Interruttore {{k}}: giù",
+        "one": "Interruttore {{k}}",
+        "range": "Interruttori da {{from}} a {{to}}"
+      },
+      "play": {
+        "title": "Fate scattare gli interruttori",
+        "hint": "Toccate un interruttore. Con la tastiera: tabulatore e Invio. È giallo ogni filo collegato al polo positivo della pila e, quando c’è luce, l’intero circuito.",
+        "someone": "Qualcuno ne fa scattare uno",
+        "wiring": "Collegamento",
+        "wirings": {
+          "stairs": "Luce delle scale",
+          "series": "In fila",
+          "parallel": "Fianco a fianco"
+        },
+        "count": "Interruttori",
+        "flips": "Scatti",
+        "changed": "di cui con effetto",
+        "working": "Interruttori che agiscono ora",
+        "of": "su {{n}}",
+        "this_wiring": "Questo collegamento, su tutte le posizioni",
+        "share": "Scatti con effetto",
+        "light": "Posizioni con luce",
+        "contacts": "Contatti",
+        "caption": {
+          "stairs": "Il primo interruttore sceglie uno di due fili, e così l’ultimo. Quelli in mezzo lasciano passare la coppia diritta o la scambiano.",
+          "series": "Interruttori semplici uno dopo l’altro, giù vuol dire chiuso: alla lampada servono tutti.",
+          "parallel": "Interruttori semplici fianco a fianco, giù vuol dire chiuso: alla lampada ne basta uno."
+        },
+        "status": {
+          "stairs_on": "Luce. Interruttori giù: {{n}}, un numero pari.",
+          "stairs_off": "Buio. Interruttori giù: {{n}}, un numero dispari.",
+          "series_on": "Luce. Tutti gli interruttori sono giù.",
+          "series_off": "Buio. Almeno un interruttore è su e interrompe il circuito.",
+          "parallel_on": "Luce. Almeno un interruttore è giù e chiude il circuito.",
+          "parallel_off": "Buio. Tutti gli interruttori sono su.",
+          "idle": "L’ultimo scatto è rimasto senza effetto."
+        }
+      },
+      "model": {
+        "intro": "Un interruttore semplice interrompe un filo. I due delle scale fanno un’altra cosa: scelgono. Tra loro corrono due fili. Il primo interruttore collega la pila a uno dei due, l’ultimo prende la corrente per la lampada da uno dei due. Se entrambi hanno scelto lo stesso filo, il circuito è chiuso.",
+        "between": "Questi interruttori si chiamano deviatori. Per ogni posto in più si mette in mezzo un invertitore. Lascia passare la coppia di fili diritta o la scambia. Così uno scatto porta sempre la corrente sull’altro filo.",
+        "rule": "Seguendo il filo attraverso tutti gli interruttori resta una regola semplice: la lampada è accesa quando il numero di interruttori giù è pari. Anche lo zero è pari. Il segno ⊕ somma e tiene conto solo se il risultato è pari o dispari. Si chiama «o esclusivo». L’1 davanti viene dal cablaggio: se si scambiano i due fili all’ultimo interruttore, sparisce, e c’è luce con i numeri dispari.",
+        "flip": "Uno scatto di un interruttore qualsiasi cambia di uno il numero di quelli giù. Il pari diventa dispari e viceversa. Per questo la lampada cambia sempre, senza riguardo agli altri interruttori.",
+        "many": "Dopo più scatti conta solo se il loro numero era pari o dispari. Chi li ha fatti, e in quale ordine, non importa.",
+        "alone": "Il prezzo: da un singolo interruttore non si vede se la luce è accesa. Se è su, la lampada è accesa esattamente nella metà delle posizioni degli altri.",
+        "rules": "Ci sono altre regole per cui ogni scatto agisce? Con due interruttori si può stabilire in 16 modi in quali posizioni c’è luce, con tre in 256. Ogni volta ne vanno bene solo due: luce con i pari o luce con i dispari. Infatti, appena la lampada è fissata per una posizione, lo è scatto dopo scatto per tutte le altre.",
+        "history": "Nel 1937, nella sua tesi al MIT, Claude Shannon mostrò che con gli interruttori si può calcolare. Uno dei suoi esempi è «il noto circuito per comandare una luce da n punti». Sulla stessa idea si basa il fatto che i computer sappiano sommare con interruttori.",
+        "others": "Anche lì decide il pari o il dispari:"
+      },
+      "computed": {
+        "system": "Qui non c’è nessuna equazione differenziale. La pagina segue il filo dalla pila attraverso ogni interruttore e guarda se arriva alla lampada. Le cifre su tutte le posizioni sono contate una per una: con sei interruttori, 64 posizioni con sei scatti ciascuna.",
+        "contacts": "Ecco quanti contatti servono alla luce delle scale: due in ognuno dei due deviatori alle estremità, quattro in ogni invertitore in mezzo. Con due interruttori sono 4, con sei sono 20.",
+        "share": "Con interruttori semplici in fila uno scatto agisce solo se tutti gli altri sono chiusi, e fianco a fianco solo se tutti gli altri sono aperti. È ogni volta una sola posizione degli altri. Con due interruttori agisce la metà degli scatti, con sei soltanto circa uno su trenta, se ogni posizione capita con la stessa frequenza.",
+        "map": "Il riquadro sotto il circuito ordina le posizioni in modo che le vicine differiscano in un solo interruttore. Quest’ordine si chiama codice Gray. Anche il bordo sinistro e quello destro sono vicini, e così quello in alto e quello in basso.",
+        "left_out": "Tralasciati: tensione e corrente, l’attimo in cui un contatto si trova tra due fili e tutte le norme per gli impianti domestici. In molte scale, al posto di questi interruttori, ci sono pulsanti che azionano tutti lo stesso relè. Lì è il relè a ricordare se la luce è accesa. Qui la memoria sta negli interruttori."
+      },
+      "symbols": {
+        "L": "1 se la lampada è accesa, altrimenti 0",
+        "s": "1 se l’interruttore con quel numero è giù, altrimenti 0",
+        "n": "numero di interruttori",
+        "xor": "«o esclusivo»: sommare, 1 se dispari, 0 se pari",
+        "after": "la lampada dopo uno scatto, 1 o 0",
+        "Lm": "la lampada dopo m scatti, 1 o 0",
+        "L0": "la lampada all’inizio, 1 o 0",
+        "m": "numero di scatti",
+        "mod": "resto della divisione: 1 se m è dispari, altrimenti 0",
+        "K": "numero di contatti",
+        "w": "quota degli scatti che cambiano la lampada, con interruttori semplici"
+      },
+      "trick": {
+        "stairs": "Luce delle scale: ogni vicina è diversa.",
+        "series": "In fila: luce in una posizione su 16.",
+        "parallel": "Fianco a fianco: buio in una posizione su 16.",
+        "view_stairs": "Sedici caselle a scacchiera, otto delle quali gialle",
+        "view_series": "Sedici caselle, una delle quali gialla",
+        "view_parallel": "Sedici caselle, tutte gialle tranne una"
+      },
+      "sweet": {
+        "trick": "Nessuno dei due interruttori accende o spegne. Ognuno sceglie soltanto uno di due fili, e la lampada è accesa quando entrambi hanno scelto lo stesso. Uno scatto trasforma sempre «uguale» in «diverso» e «diverso» in «uguale».",
+        "map": "Se si disegnano tutte le posizioni di quattro interruttori come caselle, in modo che uno scatto porti sempre a una casella vicina, si vede la differenza. Con la luce delle scale nasce una scacchiera: ogni passo cambia colore. Con gli interruttori semplici la maggior parte dei passi porta dal buio al buio o dalla luce alla luce.",
+        "answer": "Come fanno dunque due interruttori a comandare la stessa lampada? Tra loro corrono due fili invece di uno, e a ogni capo se ne sceglie uno. Così non importa come sta l’altro interruttore."
+      }
+    },
+    "checks": {
+      "cases": {
+        "staircaseswitch": {
+          "two": {
+            "title": "Due interruttori: luce in due posizioni",
+            "setting": "Luce delle scale con due interruttori, entrambi giù; il numero è sotto «Posizioni con luce».",
+            "reads": "Wikipedia, Multiway switching: di quattro posizioni due hanno luce e due no.",
+            "why": "Verifica il filo seguito con due interruttori. C’è luce quando entrambi sono su o entrambi giù. Esattamente uguale."
+          },
+          "three": {
+            "title": "Tre interruttori: luce in quattro posizioni",
+            "setting": "Luce delle scale con tre interruttori, due giù; il numero è sotto «Posizioni con luce».",
+            "reads": "Wikipedia, Multiway switching: di otto posizioni quattro hanno luce e quattro no.",
+            "why": "Verifica l’invertitore in mezzo. C’è luce senza interruttori giù, una posizione, e con due di essi giù, tre posizioni. Esattamente uguale."
+          },
+          "parity": {
+            "title": "Il filo segue il pari e il dispari",
+            "setting": "Luce delle scale con cinque interruttori, tre giù: buio.",
+            "reads": "Wikipedia, Exclusive or: con più ingressi il risultato è vero se e solo se è dispari il numero di quelli veri.",
+            "why": "Verifica la regola senza usarla: in tutte le 32 posizioni si segue il filo e, a parte, si contano gli interruttori giù. Tutte e 32 concordano. Esattamente uguale."
+          },
+          "any": {
+            "title": "Ogni scatto agisce",
+            "setting": "Luce delle scale con sei interruttori, due giù; il numero è sotto «Scatti con effetto».",
+            "reads": "Shannon, 1937: se si cambia l’interruttore in uno qualsiasi dei punti, la luce si spegne se era accesa e si accende se era spenta.",
+            "why": "Verifica la frase di Shannon su tutti i 384 scatti possibili con sei interruttori. Tutti cambiano la lampada, quindi il 100 %. Esattamente uguale."
+          },
+          "contacts": {
+            "title": "Sei posti, 20 contatti",
+            "setting": "Luce delle scale con sei interruttori; il numero è sotto «Contatti».",
+            "reads": "Shannon, 1937: il circuito per n punti richiede 4(n − 1) elementi.",
+            "why": "Verifica i pezzi del circuito disegnato: due contatti a ogni estremità, quattro volte quattro in mezzo. Esattamente uguale."
+          },
+          "series": {
+            "title": "In fila agisce uno scatto su otto",
+            "setting": "Quattro interruttori semplici in fila, tre dei quali giù; il numero è sotto «Scatti con effetto».",
+            "reads": "Wikipedia, Series and parallel circuits: gli interruttori in serie lasciano passare corrente solo se tutti sono chiusi.",
+            "why": "Verifica il confronto con interruttori semplici, contato su tutte le posizioni. Esattamente uguale.",
+            "step": "Uno scatto agisce solo se gli altri tre interruttori sono chiusi. È una delle loro otto posizioni, quindi il 12,5 %."
+          }
+        }
+      },
+      "symbols": {
+        "staircaseswitch_H": "numero di posizioni con luce",
+        "staircaseswitch_n": "numero di interruttori",
+        "staircaseswitch_L": "1 se la lampada è accesa, altrimenti 0",
+        "staircaseswitch_s": "1 se l’interruttore è giù, altrimenti 0",
+        "staircaseswitch_xor": "sommare, 1 se dispari, 0 se pari",
+        "staircaseswitch_after": "la lampada dopo uno scatto",
+        "staircaseswitch_K": "numero di contatti",
+        "staircaseswitch_w": "quota degli scatti con effetto"
+      }
+    }
+  }
+}

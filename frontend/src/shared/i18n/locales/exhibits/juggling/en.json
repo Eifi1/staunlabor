@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "juggling": {
+      "view_scene": "Two hands juggling, seen from the front, with a scale from the hands up",
+      "view_ladder": "The throws as arcs over the beats",
+      "view_chart": "Height of the throws for three to nine balls",
+      "at": {
+        "juggler": "Someone is juggling: two hands throw in turn, and there are more balls in play than hands. Whatever no hand is holding must be in the air.",
+        "you": "You choose a row of numbers. Each number is a throw and says after how many beats that ball is thrown again. 3 is the ordinary pattern with three balls, 5 the one with five.",
+        "real": "In the model beat and throws are perfectly even. A person scatters and makes up for it with the next throw. According to Beek and Lewbel three balls are often learnt in hours or days, five in months or years."
+      },
+      "play": {
+        "title": "Two hands, many balls",
+        "hint": "Choose 3 first, then 5. Or type a row of your own and see whether it works.",
+        "caption": "From the front, to scale; only the balls are a little too big. Dashed: how far the highest throw rises above the hands.",
+        "rows": "Row",
+        "own": "Your own row",
+        "own_hint": "1 to 7 digits. 0: empty hand, 1: hand across, 2: hold, from 3: throw. Odd throws go to the other hand, even ones to the same.",
+        "at": "Beat",
+        "at_hint": "So many beats have passed since the first throw.",
+        "rate": "Throws per hand",
+        "rate_hint": "Tiemann and Magnusson call 2.5 a second typical. Faster hands get by with lower throws.",
+        "dwell": "Ball in the hand",
+        "dwell_hint": "Share of the time a hand holds a ball; Beek measured roughly 50 to 80 %. At the same beat a ball held longer flies shorter and lower.",
+        "status": {
+          "works": "The row works. Balls: {{balls}}. Highest throw: the {{top}}, {{height}} cm above the hands.",
+          "low": "The row works. Balls: {{balls}}. None has to fly: they are only held or handed across.",
+          "none": "Nothing but empty hands: this row needs no ball.",
+          "crash": "The row crashes: on beat {{beat}}, {{landing}} balls land in the same hand at once.",
+          "gap": "The row crashes: on beat {{beat}} the hand should be empty, but a ball lands there."
+        },
+        "tile": {
+          "balls": "Balls",
+          "mean": "Mean of the numbers: {{mean}}",
+          "height": "Highest throw",
+          "times": "Against a 3",
+          "times_note": "as high as the throw 3",
+          "flight": "Flight time",
+          "hold": "Hold time",
+          "empty": "Hand empty",
+          "launch": "Launch speed",
+          "aim": "1° off",
+          "aim_note": "so far beside the hand"
+        }
+      },
+      "table": {
+        "throw": "Throw",
+        "place": "Place",
+        "lands": "lands on",
+        "caption": "Throw plus place, counted from 0; past the end one counts on from the front. If no landing place comes twice, the row works."
+      },
+      "ladder": {
+        "caption": "Each arc is a ball, from one throw to its next. Upper numbers: throws, lower: beats. Full dot: right hand, open dot: left."
+      },
+      "model": {
+        "intro": "A hand is full and empty in turn, a ball in the hand and in the air in turn. Claude Shannon compared the two views. If all throws are alike, a simple sum follows.",
+        "shannon": "Flight time plus hold time, times the number of hands, equals empty time plus hold time, times the number of balls.",
+        "flight": "A throw with the number n is thrown again after n beats. At the end of them the ball lies in the hand for the hold time; the rest it flies. This holds from n = 3.",
+        "numbers": "With 2.5 throws per hand and second a beat lasts 0.2 s. If the hand is full half the time, hold and empty time are 0.2 s each too. Three balls then fly for 0.4 s, five for 0.8 s.",
+        "height": "For half the flight time the ball rises, for the other half it falls. Twice the flight time therefore means four times the height.",
+        "height_numbers": "0.4 s make 20 cm, 0.8 s make 78 cm. If the hand is full two thirds of the time, it is 14 and 66 cm: 4.8 times as high.",
+        "rows_intro": "Throws can be mixed, but not every row works. Two balls must never land in the same hand at once.",
+        "rule": "Add to each throw’s number its place in the row. The remainder on dividing by the row’s length is the landing place, and no two throws may have the same.",
+        "mean": "If the row works, it needs as many balls as the mean of its numbers.",
+        "rows_numbers": "441 lands on the places 1, 2 and 0 and needs three balls. 543 has the mean 4, but all three throws land on place 2: the mean alone is not enough. The same throws as 534 work.",
+        "tapping": "How well people keep a beat is shown by another exhibit:"
+      },
+      "computed": {
+        "system": "The computer plays the row beat by beat. If a ball lies ready it is thrown, otherwise the hand takes a new one. So it counts the balls instead of relying on the mean. For all rows of up to three digits we have checked that the two agree.",
+        "ratio": "Five balls against three at the same beat; k is the share of the time the hand is full. For k = 1/2 the result is 4, for k = 2/3 it is 4.84. Only if the hands did not hold the balls at all would it be 2.8.",
+        "aim": "This is how far beside the hand a throw lands that was meant to go straight up and goes off by the small angle δ.",
+        "aim_numbers": "At the page’s first beat one degree makes 1.4 cm with three balls and 5.5 cm with five.",
+        "assumed": "Beat and hold time at the start are the values Tiemann and Magnusson call typical. The distance between the hands and the time it takes to hand a ball across are our choice; they do not affect the heights.",
+        "left_out": "Not computed: the air, collisions on the way, a person’s scatter and corrections, and throws of several balls at once."
+      },
+      "sweet": {
+        "trick": "One juggles five balls by throwing higher. Height is time: if the hand is full half the time, each ball must at the same beat fly twice as long as with three, and twice as long means four times as high, in the model 78 instead of 20 cm. If the hand holds the balls longer, the ratio grows further.",
+        "price": "This has its price: one degree off lands 5.5 instead of 1.4 cm beside the hand. Whoever does not want to throw higher must, with the same share of holding, throw twice as fast, 5 instead of 2.5 times per hand and second.",
+        "learn": "As a preparation for five balls Beek and Lewbel name the row 5551. It needs only four balls, yet three throws in four are already as high as with five."
+      },
+      "chart": {
+        "caption": "How high above the hands the throw must go: 2.5 throws per hand and second, the hand full half the time.",
+        "balls": "Number of balls",
+        "height": "Height in cm"
+      },
+      "symbols": {
+        "F": "flight time of a ball",
+        "D": "hold time: how long a ball lies in the hand",
+        "V": "time a hand is empty",
+        "H": "number of hands",
+        "N": "number of balls",
+        "tau": "one beat, from throw to throw",
+        "h": "height of the throw above the hand",
+        "g": "acceleration of gravity",
+        "a": "number of the throw at place i",
+        "i": "place in the row, counted from 0",
+        "k": "share of the time a hand is full",
+        "h5": "height with five balls",
+        "h3": "height with three balls",
+        "n": "number of the throw: after so many beats the ball is thrown again",
+        "j": "another place in the row",
+        "p": "length of the row",
+        "mod": "remainder on dividing by p",
+        "dx": "distance beside the hand",
+        "delta": "angle by which the throw goes off"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "juggling_F": "flight time of a ball",
+        "juggling_D": "hold time: how long a ball lies in the hand",
+        "juggling_V": "time a hand is empty",
+        "juggling_H": "number of hands",
+        "juggling_N": "number of balls",
+        "juggling_tau": "one beat, from throw to throw",
+        "juggling_h": "height of the throw above the hand",
+        "juggling_g": "acceleration of gravity",
+        "juggling_a": "number of the throw at place i",
+        "juggling_i": "place in the row, counted from 0",
+        "juggling_k": "share of the time a hand is full",
+        "juggling_h5": "height with five balls",
+        "juggling_h3": "height with three balls"
+      },
+      "cases": {
+        "juggling": {
+          "two_inches": {
+            "title": "The tossed 2",
+            "setting": "Row 2: 2.5 throws per hand and second, hand full half the time.",
+            "reads": "Tiemann and Magnusson (1991): a tossed 2 would go up only two inches, 5.1 cm.",
+            "why": "Checks flight time and height against a figure from the source. The model gives 4.9 cm; the source rounds. On the page the 2 is held, as is usual."
+          },
+          "twice": {
+            "title": "Twice as long in the air",
+            "setting": "Row 3: 2.5 throws per hand and second, hand full half the time.",
+            "reads": "Beek and Lewbel (1995): with three balls a ball may spend up to twice as much time in the air as in the hands.",
+            "why": "Checks flight against hold time at the shortest hold Beek measured, about half the time."
+          },
+          "shannon": {
+            "title": "Shannon’s theorem",
+            "setting": "Row 3: 2.5 throws per hand and second, hand full three quarters of the time.",
+            "reads": "Wikipedia works it out: (3 + 3) · 2 = (1 + 3) · 3. Flight and hold time are equal, three quarters of a hand’s cycle of 0.4 s each, so 0.3 s.",
+            "why": "Checks the flight time against a worked example of the theorem."
+          },
+          "higher": {
+            "title": "Five against three",
+            "setting": "Row 5: 2.5 throws per hand and second, hand full two thirds of the time.",
+            "reads": "From Shannon’s theorem and free fall: 4.84 times as high as with three balls.",
+            "why": "Checks the page’s answer at a share of holding that Beek often observed.",
+            "step": "In units of a hand’s cycle the flight time is N/2 − 2/3: 11/6 with five balls, 5/6 with three. The height grows with the square: (11/5)² = 4.84."
+          },
+          "three_balls": {
+            "title": "45141 needs three balls",
+            "setting": "Row 45141: 2.5 throws per hand and second, hand full half the time.",
+            "reads": "Beek and Lewbel (1995): (4 + 5 + 1 + 4 + 1)/5, or three balls.",
+            "why": "Checks the mean against the balls the computer counts as it plays the row."
+          },
+          "together": {
+            "title": "543 crashes",
+            "setting": "Row 543: 2.5 throws per hand and second, hand full half the time.",
+            "reads": "Wikipedia: 543 has the whole-number mean 4, but its three throws all land at the same time.",
+            "why": "Checks that the model notices a crash and counts how many balls come together."
+          }
+        }
+      }
+    }
+  }
+}

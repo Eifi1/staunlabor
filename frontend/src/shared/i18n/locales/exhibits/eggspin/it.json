@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "eggspin": {
+      "names": {
+        "raw": "crudo",
+        "boiled": "sodo"
+      },
+      "view_scene": "Un uovo crudo e uno sodo visti dall’alto, interi e tagliati",
+      "view_speed": "La velocità dei gusci e del liquido nel tempo",
+      "view_hold": "Quanta velocità ritorna dopo arresti di durata diversa",
+      "view_thickness": "Quanta velocità ritorna secondo la viscosità del contenuto",
+      "at": {
+        "turn": "Sul tavolo girano due uova, uno crudo e uno sodo. Una mano le tiene ferme per un attimo e subito le lascia andare.",
+        "look": "Quello sodo resta fermo. Quello crudo riprende a girare, anche se nessuno lo spinge. Sotto si vedono anche tagliati e si può seguire che cosa succede all’interno."
+      },
+      "play": {
+        "title": "Fermare un attimo e lasciare",
+        "hint": "Provi prima a indovinare quale uovo riprende a girare quando lo si lascia. Poi lo tenga fermo più a lungo.",
+        "turns": "{{value}} giri/s",
+        "hold": "Tenuto fermo per",
+        "hold_hint": "Per questo tempo il guscio sta fermo. In laboratorio erano da 0,1 a 0,5 s.",
+        "before": "Fatto girare prima per",
+        "before_hint": "Per questo tempo il guscio viene fatto girare in modo uniforme prima di essere fermato. Il liquido ha bisogno di tempo per seguirlo.",
+        "viscosity": "Viscosità del contenuto",
+        "viscosity_hint": "0,032 Pa·s si accorda con misure su un uovo di gallina. Più è viscoso, più l’uovo crudo somiglia a quello sodo.",
+        "radius": "Raggio dell’uovo",
+        "radius_hint": "Il calcolo usa una sfera. 25 mm stanno per un uovo di gallina.",
+        "caption": "In alto le uova intere, in basso un taglio a metà, disegnato sempre della stessa grandezza. Il punto grosso sta sul guscio. La linea interna è diritta nell’istante dell’arresto.",
+        "back_tile": "Velocità che ritorna",
+        "end_tile": "Uovo crudo alla fine",
+        "spun_tile": "Slancio del liquido all’arresto",
+        "kept_tile": "Slancio del liquido al rilascio",
+        "layer_tile": "Strato frenato, parte del raggio",
+        "fade_tile": "Dopo un arresto più lungo: tempo in cui lo slancio scende ogni volta al 37 %",
+        "full_tile": "Energia se tutto gira",
+        "rest_tile": "Energia alla fine",
+        "status": {
+          "turning": "I due gusci girano alla stessa velocità. La mano sta per afferrarli.",
+          "held": "La mano tiene fermi i due gusci. Nell’uovo crudo il liquido ha ancora il {{left}} % dello slancio pieno.",
+          "free": "Lasciati. L’uovo crudo riprende a girare e raggiunge il {{back}} % della velocità di prima. Quello sodo resta fermo.",
+          "hardly": "Lasciati. Anche l’uovo crudo quasi non gira più: con queste impostazioni, dopo {{hold}} s di arresto i due si distinguono a stento."
+        }
+      },
+      "speed": {
+        "along": "Secondi dall’arresto",
+        "shell": "Guscio, crudo",
+        "liquid": "Liquido",
+        "boiled": "sodo",
+        "caption": "Velocità rispetto a quella prima dell’arresto. In grigio: la mano tiene fermo. Poi il liquido trascina il guscio finché vanno alla stessa velocità. Per il liquido è indicata una media che corrisponde al suo slancio."
+      },
+      "hold": {
+        "up": "Velocità che ritorna",
+        "along": "Tenuto fermo per, s",
+        "caption": "Curva: il modello con le Sue impostazioni. Cerchi: misure su un uovo di gallina fatto girare prima per minuti (Bertho e altri 2022, lette dalla loro figura)."
+      },
+      "thickness": {
+        "along": "Viscosità del contenuto, Pa·s",
+        "caption": "Il modello per un uovo fatto girare per 3 s e tenuto fermo 0,2 s. Il punto è l’uovo di questa pagina."
+      },
+      "sweet": {
+        "hand": "La mano ferma solo il guscio. Nell’uovo sodo tutto è unito, quindi si ferma l’uovo intero. In quello crudo il liquido continua a girare. Quando la mano lascia, sfrega contro il guscio e lo trascina di nuovo.",
+        "short": "Per questo la presa deve essere breve. Nel modello ritorna il 43 % della velocità dopo 0,2 s di arresto, il 28 % dopo 0,5 s, il 15 % dopo 1 s e solo il 5 % dopo 2 s. E prima bisogna far girare l’uovo abbastanza a lungo: dopo solo 0,1 s è il 7 % invece del 43 %, perché il liquido all’interno ha appena cominciato a seguire.",
+        "thickness": "Conta anche la viscosità, e doppiamente. Un contenuto viscoso segue presto, ma viene anche frenato presto durante l’arresto. Con 0,1 Pa·s ritorna ancora il 25 %, con 1 Pa·s solo lo 0,1 %. L’uovo crudo si comporta allora come uno sodo. Un contenuto fluido conserva a lungo lo slancio, ma impiega anche molto a seguire. In mezzo c’è una viscosità migliore, per quest’uovo circa 0,02 Pa·s con il 46 %."
+      },
+      "model": {
+        "intro": "Il modello considera l’uovo una sfera piena di liquido in un guscio sottile. Il liquido si può immaginare come una cipolla: ogni strato gira per conto suo e sfrega contro i vicini.",
+        "layers": "Così cambia la velocità di rotazione ω di uno strato. Se gira diversamente dai vicini, l’attrito pareggia la differenza, tanto più in fretta quanto più è viscoso il liquido. Presso il guscio il liquido gira veloce come il guscio.",
+        "left": "Con il guscio fermo, dopo il tempo t resta nel liquido questa parte dello slancio (più esattamente del momento angolare). La quiete avanza dall’esterno verso l’interno.",
+        "fade": "Dopo un arresto più lungo resta solo il primo termine. Nell’uovo di questa pagina lo slancio scende allora al 37 % ogni secondo. Con un raggio doppio ci vuole quattro volte tanto.",
+        "share": "Una volta lasciato, nel modello nulla lo frena più dall’esterno. Lo slancio del liquido si divide tra liquido e guscio finché i due girano alla stessa velocità.",
+        "shell": "Il guscio è il 10,5 % del peso. Poiché sta all’esterno, prende il 16 % dello slancio. Dell’energia resta meno che della velocità: quando gira del tutto, il liquido ha 0,54 mJ, e alla fine l’uovo intero ha 0,12 mJ. La maggior parte del resto è diventata calore per attrito.",
+        "fitted": "La viscosità di 0,032 Pa·s non è misurata, ma adattata. Nel 2022 Yann Bertho e due colleghi hanno fermato in laboratorio un uovo crudo per 0,1–0,5 s. Dopo circa 0,16 s ritornava più o meno la metà della velocità, nel modello è il 48 %. I loro 14 punti distano in media circa 4 punti percentuali dalla curva.",
+        "thin": "Nel loro strumento l’albume era molto più viscoso, da 0,17 a 0,38 Pa·s. Con 0,23 Pa·s, il valore del loro calcolo più grossolano, in questo modello dopo 0,16 s ritornerebbe solo il 14 %. Il modello non dice perché. Forse aiuta il fatto che l’albume più esterno è fluido. Qui non è stato calcolato.",
+        "soup_link": "Anche in una lattina che rotola il liquido segue solo a poco a poco:",
+        "tippe_link": "Un uovo sodo fatto girare molto più in fretta può perfino drizzarsi. Qualcosa di simile fa questa trottola:"
+      },
+      "computed": {
+        "two": "Trascinare e frenare sono lo stesso processo, al contrario. Perciò i due si possono semplicemente sommare. S è la somma dello sfondo matematico.",
+        "sum": "Questa parte dello slancio pieno è ancora nel liquido al momento del rilascio. Il secondo termine toglie ciò che non aveva ancora ricevuto prima dell’arresto.",
+        "steps": "Per il disegno e la curva nel tempo la pagina calcola a piccoli passi, con 60 strati e il guscio. All’esterno gli strati sono più sottili, perché lì cambia di più. Alla fine i passi e la formula coincidono.",
+        "left_out": "Sono trascurati: il tuorlo, gli strati di albume di diversa viscosità e il fatto che l’albume diventa più fluido quando scorre, la camera d’aria, la forma dell’uovo, la lenta corrente tra poli ed equatore e l’attrito sul tavolo. Per questo qui l’uovo crudo gira senza fine, mentre uno vero si ferma."
+      },
+      "symbols": {
+        "omega": "velocità di rotazione di uno strato",
+        "t": "tempo",
+        "r": "distanza dal centro",
+        "nu": "viscosità divisa per densità (viscosità cinematica)",
+        "S": "parte dello slancio ancora presente",
+        "xn": "soluzioni di tan x = x: 4,49, 7,73, 10,90…",
+        "R": "raggio dell’uovo",
+        "th": "tempo in cui il guscio è tenuto fermo",
+        "tv": "tempo di rotazione precedente",
+        "we": "velocità finale dell’uovo crudo",
+        "w0": "velocità prima dell’arresto, 8 rad/s",
+        "A": "parte dello slancio pieno al rilascio",
+        "Il": "momento d’inerzia del liquido: quanto è difficile farlo girare",
+        "Is": "momento d’inerzia del guscio"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "eggspin_wf": "velocità dopo il rilascio",
+        "eggspin_wi": "velocità prima dell’arresto, 8 rad/s",
+        "eggspin_t": "tempo in cui il guscio è tenuto fermo",
+        "eggspin_tv": "tempo di rotazione precedente",
+        "eggspin_R": "raggio dell’uovo",
+        "eggspin_nu": "viscosità divisa per densità (viscosità cinematica)",
+        "eggspin_xn": "soluzioni di tan x = x: 4,49, 7,73, 10,90…",
+        "eggspin_S": "parte dello slancio ancora presente",
+        "eggspin_Is": "momento d’inerzia del guscio",
+        "eggspin_Il": "momento d’inerzia del liquido",
+        "eggspin_delta": "spessore dello strato frenato",
+        "eggspin_eta": "viscosità dinamica",
+        "eggspin_rho": "densità del liquido, 1037 kg/m³",
+        "eggspin_K": "energia di rotazione del liquido",
+        "eggspin_T": "tempo in cui lo slancio scende al 37 %"
+      },
+      "cases": {
+        "eggspin": {
+          "half": {
+            "title": "Dopo 0,16 s: circa la metà",
+            "setting": "Fatto girare 30 s, tenuto fermo 0,16 s.",
+            "reads": "Se si ferma l’uovo crudo per circa 160 ms, poi gira a circa metà della velocità.",
+            "why": "Verifica il modello sulla misura. La viscosità è stata adattata agli stessi punti, quindi il caso mostra solo quanto bene riesce. Il modello dà il 48 %."
+          },
+          "layer": {
+            "title": "Strato frenato: 19 % del raggio",
+            "setting": "Tenuto fermo 0,1 s, viscosità 0,23 Pa·s.",
+            "reads": "Fin qui è penetrata all’incirca la quiete nel liquido dopo il tempo t.",
+            "why": "Verifica lo spessore dello strato frenato con la viscosità della fonte. A mano: √(0,23/1037 · 0,1)/0,025 = 0,188, che la fonte arrotonda al 19 %."
+          },
+          "energy": {
+            "title": "Energia di rotazione: 0,54 mJ",
+            "setting": "L’uovo della pagina: fatto girare 3 s, tenuto fermo 0,2 s.",
+            "reads": "Questa è l’energia di una sfera piena di liquido che gira tutta insieme.",
+            "why": "Verifica l’energia del liquido che gira del tutto. A mano: 4π/15 · 1037 · 0,025⁵ · 8² = 0,000543 J."
+          },
+          "spun": {
+            "title": "1 s di rotazione: 81 % dello slancio",
+            "setting": "Fatto girare 1 s, tenuto fermo 0,2 s.",
+            "reads": "Questa parte dello slancio pieno ha ricevuto il liquido dopo un secondo di rotazione.",
+            "why": "Verifica quanto in fretta segue il liquido. Bastano cinque termini della somma: 1 − 0,192 = 0,808.",
+            "step": "Le fonti danno gli zeri della funzione di Bessel e la viscosità come diffusione dello slancio. L’equazione degli strati ha soluzioni che si annullano al guscio con j₁. La parte di ciascuna nello slancio di una sfera è 10/x²."
+          },
+          "back": {
+            "title": "1 s di arresto: 1,22 rad/s",
+            "setting": "Fatto girare 3 s, tenuto fermo 1 s.",
+            "reads": "Così veloce gira alla fine l’uovo crudo: lo slancio che il liquido conserva, diviso con il guscio.",
+            "why": "Verifica l’intero svolgimento: girare, fermare, lasciare. A mano: 8 · (0,1918 − 0,0092)/(1 + 0,196) = 1,22 rad/s.",
+            "step": "L’equazione è lineare, quindi girare e fermare sono due somme da sottrarre. Senza forze esterne lo slancio si conserva. I momenti d’inerzia della sfera piena e di quella cava e la parte del guscio vengono dalle fonti."
+          },
+          "fade": {
+            "title": "Lo slancio svanisce: 1,00 s",
+            "setting": "L’uovo della pagina: fatto girare 3 s, tenuto fermo 0,2 s.",
+            "reads": "In questo tempo lo slancio di un liquido tenuto fermo scende al 37 %, quando resta solo il termine più lento.",
+            "why": "Verifica il ritmo con cui la quiete avanza verso l’interno. A mano: 0,025² · 1037/(20,19 · 0,032) = 1,00 s.",
+            "step": "Dal primo zero 4,493409: il termine più lento della somma scende come e^(−x₁²νt/R²), quindi a 1/e = 37 % nel tempo R²/(x₁²ν)."
+          }
+        }
+      }
+    }
+  }
+}

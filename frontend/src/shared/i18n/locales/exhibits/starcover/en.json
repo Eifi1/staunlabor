@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "starcover": {
+      "view_shadow": "On the left an asteroid’s shadow sweeps over a row of observers, on the right stands for each of them from when to when the star was gone",
+      "view_trick": "The same bars twice: on the left with right clocks as the stone’s outline, on the right with wrong clocks, slid against one another",
+      "scene": {
+        "ground": "On the ground",
+        "record": "The star is gone",
+        "seconds": "seconds before and after the middle",
+        "km": "{{km}} km"
+      },
+      "trick": {
+        "right": "Clocks right",
+        "wrong": "Clocks wrong",
+        "size": "Diameter {{km}} km",
+        "caption": "On the right every clock is wrong in its own way, mostly by up to 1 s. Every bar slides, none gets longer or shorter."
+      },
+      "at": {
+        "night": "Night, somewhere on earth. Twenty people stand in a long row, all looking at the same star. An asteroid passes in front of it. The asteroid itself cannot be seen with the naked eye, but its shadow sweeps over the ground.",
+        "watch": "For some the star goes out for a few seconds, for others it does not. Each of them times only that. What do they know about the stone afterwards?"
+      },
+      "play": {
+        "title": "Time the shadow",
+        "hint": "Let the shadow pass. Then make the clocks wrong and see which number does not move.",
+        "caption": "On the left, from above: the shadow and the observers, filled in as long as they see the star. On the right each bar is as long as the piece of stone that hid the star. With very wrong clocks bars slide over the edge.",
+        "pass": "Let the shadow pass",
+        "redraw": "Draw new errors",
+        "shape": "The stone",
+        "shapes": {
+          "ellipse": "Oval",
+          "twin": "Two lumps"
+        },
+        "outline": "Show the stone’s outline",
+        "outline_hint": "The true outline, which the observers do not know.",
+        "count": "Observers",
+        "count_hint": "They stand evenly spaced. In the model the row is one and a half times as long as the stone.",
+        "clock": "Clocks are wrong by",
+        "clock_hint": "A clock’s typical error. It hits beginning and end alike.",
+        "press": "Pressing is off by",
+        "press_hint": "The typical error of every single press, now too early, now too late.",
+        "tilt": "The stone’s turn",
+        "tilt_hint": "Angle between the long axis and the shadow’s path.",
+        "length": "The stone’s length",
+        "length_hint": "The longest its shadow can measure.",
+        "ratio": "Width to length",
+        "ratio_hint": "1 is round.",
+        "speed": "The shadow’s speed",
+        "speed_hint": "It follows from the orbits of the earth and the asteroid and is known beforehand.",
+        "measured_tile": "Measured diameter",
+        "measured_note": "±{{km}} km from the pressing",
+        "measured_none": "needs at least two times",
+        "true_tile": "True diameter",
+        "time_tile": "Longest time",
+        "chord_tile": "Longest piece of stone",
+        "strip_tile": "Distance between people",
+        "area_tile": "Measured shadow area",
+        "shift_tile": "Slide from the clock",
+        "status": {
+          "passing": "The shadow is passing.",
+          "none": "Nobody reported a time. The shadow went through between the people.",
+          "one": "A single time: {{time}} s, so {{km}} km of stone at this place. It tells no more.",
+          "sized": "{{hits}} of {{of}} reported a usable time. Their times give {{km}} km mean diameter, the truth is {{real}} km.",
+          "clock": "The wrong clocks have shifted the bars, not lengthened them.",
+          "press": "The inexact pressing makes bars longer or shorter.",
+          "lost": "The shadow did pass over somebody, but no usable time came of it: the pressing was too inexact."
+        }
+      },
+      "model": {
+        "shadow": "The star is so far away that its light arrives in parallel. So the shadow on the earth is as large as the asteroid itself. It moves at some kilometres a second. How fast exactly, the orbits tell.",
+        "chord": "Speed times time is a length: this much stone passed in front of the star. As everybody stands in a different place, everybody measures a different piece.",
+        "line": "Lay the pieces side by side at the right distance, and the outline appears. Each piece stands for the strip of ground around its person.",
+        "area": "All the pieces added up, times the width of a strip, give roughly the area of the shadow.",
+        "size": "The mean diameter is that of a round disc of the same area.",
+        "numbers": "At the start of the page the stone is 100 km long and 70 km wide, and the people stand 7.5 km apart. Ten of twenty see the star vanish, for 4.43 s at the longest. That is 88.7 km of stone. Together they give a mean diameter of 83.4 km, the truth is 83.7.",
+        "clocks": "A clock that is wrong shifts beginning and end equally far. The piece slides forwards or backwards in the picture.",
+        "shift": "This is how far it slides. At 20 km/s and an error of 1 s it is 20 km already."
+      },
+      "computed": {
+        "solved": "The page works with closed formulas, without time steps. The errors of the clocks and of the pressing are drawn from bell curves.",
+        "spread": "This is how uncertain the pressing makes the diameter, roughly. With 0.2 s a press and twenty people it is 1.0 km.",
+        "more": "With ten people it is 1.5 km, with forty 0.7 km: four times as many people halve the error, more or less. On top of that come the gaps between the people.",
+        "left_out": "Left out are clouds, the turning of the stone, the light that bends round its edge, and a wrong prediction of the path. Whoever times by eye reacts up to about 1.5 s late with a bright star. Today mostly video cameras with exact time record it. And a shadow is flat: it does not tell how thick the stone is along the line of sight."
+      },
+      "sweet": {
+        "answer": "You time how long it hides a star. The shadow’s speed times this time is the stone’s length at that place. Many people side by side measure many such pieces, and these draw its outline.",
+        "slide": "The beauty of it: for the size the clocks need not even agree. A wrong clock shifts a piece but does not make it longer. The sum stays, and so does the area. Only for the shape do all the clocks have to be right.",
+        "real": "On 29 May 1983 the asteroid Pallas was followed from 130 places as it hid a star. In July 2017 24 stations waited for the shadow of Arrokoth, far beyond Neptune. Five met it, and their five pieces betrayed two lumps stuck together. On 1 January 2019 a spacecraft flew past and confirmed it.",
+        "transit_link": "A distant planet, too, gives itself away when it passes in front of its star:",
+        "rubble_link": "What many asteroids are made of:"
+      },
+      "symbols": {
+        "L": "length of stone that person number i measures",
+        "v": "speed of the shadow",
+        "T": "time for which the star is gone for person number i",
+        "A": "area of the shadow",
+        "w": "width of the strip a person stands for",
+        "d": "mean diameter",
+        "x": "distance by which a piece slides",
+        "u": "error of a clock",
+        "sd": "uncertainty of the diameter",
+        "s": "typical error of a press",
+        "n": "number of people who reported a time"
+      }
+    },
+    "checks": {
+      "cases": {
+        "starcover": {
+          "diomedes": {
+            "title": "6 seconds for 101.5 km",
+            "setting": "A round stone of 101.504 km, 16.49 km/s, one person in the middle.",
+            "reads": "Length divided by speed gives the time for which the star is gone.",
+            "why": "Checks against a real measurement: K. Bender timed 6.157 s for the asteroid Diomedes on 1 November 2020. The model says 6.155 s."
+          },
+          "central": {
+            "title": "Dark for four frames",
+            "setting": "A round stone of 40 km, 20 km/s, one person in the middle.",
+            "reads": "Length divided by speed gives the time for which the star is gone.",
+            "why": "Checks against the planning for Arrokoth: four frames of 0.5 s each."
+          },
+          "clock": {
+            "title": "0.86 seconds are 21 km",
+            "setting": "25 km/s, the clocks are wrong by 0.86 s.",
+            "reads": "Speed times the error in time gives the distance by which a piece slides.",
+            "why": "Checks what an error in time does to the place: 21.5 km here, 21 in the source, rounded."
+          },
+          "mathilde": {
+            "title": "The diameter of Mathilde",
+            "setting": "An oval stone of 68.1 by 44.0 km, forty people.",
+            "reads": "For an oval the mean diameter is the root of length times width.",
+            "why": "Checks the way by the area: 54.8 km from the times taken, 54.7 km in the source."
+          },
+          "band": {
+            "title": "As wide as the stone",
+            "setting": "A round stone of 100 km, forty people, 3.75 km apart.",
+            "reads": "The number of people in the shadow times their distance gives the width of the band.",
+            "why": "Checks that the band of shadow is as wide as the stone. 26 people stand in it, which makes 97.5 km; it cannot be finer than one distance."
+          },
+          "slid": {
+            "title": "Wrong clocks, same size",
+            "setting": "A round stone of 100 km, twenty people, the clocks wrong by 1 s.",
+            "reads": "The sum of the lengths times the distance gives the area, and from it follows the diameter.",
+            "why": "Checks that the wrong clocks change nothing in the diameter: 100.4 km with and without them.",
+            "step": "The sources say that only the place of the pieces suffers, not their length, and that areas made of equally long pieces are equal. Each piece of a round stone follows from Pythagoras."
+          }
+        }
+      },
+      "symbols": {
+        "starcover_T": "time for which the star is gone",
+        "starcover_L": "length of the stone at this place",
+        "starcover_v": "speed of the shadow",
+        "starcover_x": "distance by which a piece slides",
+        "starcover_u": "error of the clock",
+        "starcover_d": "mean diameter",
+        "starcover_a": "length of the oval",
+        "starcover_b": "width of the oval",
+        "starcover_n": "number of people in the shadow",
+        "starcover_w": "distance between the people",
+        "starcover_Li": "length of stone that person number i measures"
+      }
+    }
+  }
+}

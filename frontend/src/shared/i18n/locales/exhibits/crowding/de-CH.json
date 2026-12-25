@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "crowding": {
+      "at": {
+        "look": "In der Mitte steht ein Kreuz. Links davon steht ein Buchstabe allein, rechts, gleich weit weg, derselbe Buchstabe zwischen zwei Nachbarn. Wer nur auf das Kreuz schaut, erkennt den linken. Der rechte vermengt sich mit seinen Nachbarn, wenn sie zu nahe stehen.",
+        "test": "Oben verschieben Sie die Buchstaben, und das Modell sagt, wie viel Platz der mittlere braucht. Darunter finden Sie Ihre eigene Grenze: Buchstaben blitzen neben dem Kreuz auf, und Sie sagen, welcher es war.",
+        "private": "Ihre Ergebnisse bleiben auf dieser Seite: Nichts wird gespeichert, nichts gesendet. Der Versuch ist kein Sehtest."
+      },
+      "view_line": "Ein Kreuz, links davon ein Buchstabe allein, rechts derselbe zwischen zwei Nachbarn in einer Reihe, um ihn das Oval, das er für sich braucht",
+      "view_across": "Ein Kreuz, links davon ein Buchstabe allein, rechts derselbe mit je einem Nachbarn darüber und darunter, um ihn das Oval, das er für sich braucht",
+      "view_test": "Ein Kreuz, links und rechts davon Platz für Buchstaben",
+      "view_rows": "Reihen von Buchstaben mit dem Blick auf dem mittleren; unterstrichen sind die, die auf einen Blick frei sind",
+      "play": {
+        "title": "Derselbe Buchstabe, allein und mit Nachbarn",
+        "hint": "Schauen Sie nur auf das Kreuz. Alle Buchstaben sind gleich scharf gezeichnet; das Gedränge entsteht erst beim Sehen.",
+        "alone": "allein",
+        "flanked": "mit Nachbarn",
+        "neighbours": "Die Nachbarn stehen",
+        "where": {
+          "line": "in einer Reihe",
+          "across": "darüber und darunter"
+        },
+        "caption": "Das Oval: So viel Platz braucht der Buchstabe im Modell. Steht die Mitte eines Nachbarn darin, geht er unter.",
+        "status": {
+          "lost": "Zu eng: Im Modell geht der mittlere Buchstabe rechts im Gedränge unter. Der gleich grosse links ist lesbar.",
+          "free": "Genug Platz: Im Modell ist der mittlere Buchstabe rechts so gut lesbar wie der links."
+        },
+        "angle_deg": "Abstand vom Kreuz",
+        "angle_deg_hint": "Als Winkel für das Auge. Näher geht es nur so weit, dass der innere Nachbar das Kreuz nicht erreicht.",
+        "spacing_deg": "Von Mitte zu Mitte",
+        "spacing_deg_hint": "Vom Buchstaben zu seinem Nachbarn. Weiter geht es, wenn die Buchstaben weiter vom Kreuz stehen.",
+        "letter_deg": "Höhe der Buchstaben",
+        "letter_deg_hint": "Machen Sie sie grösser: Das Oval bleibt, wie es ist. Höher geht es nur, solange sie sich nicht berühren.",
+        "factor": "Platzbedarf b",
+        "factor_hint": "Anteil am Abstand vom Kreuz. Boumas Faustregel: 0.5. Auf gleiche Weise umgerechnet: 0.35 bei Bouma, 0.24 bei 50 Personen.",
+        "needed_tile": "Nötiger Platz",
+        "ratio_tile": "Platz durch Abstand vom Kreuz",
+        "free_to_tile": "Mit Nachbarn frei bis (höchstens 10°)",
+        "size_to_tile": "Allein gross genug bis (höchstens 30°)",
+        "least_tile": "Nötige Höhe, allein",
+        "span_tile": "Buchstaben auf einen Blick"
+      },
+      "test": {
+        "title": "Ihre eigene Grenze",
+        "hint": "Schauen Sie auf das Kreuz und bleiben Sie dabei. Links oder rechts blitzt ein Buchstabe auf, allein oder zwischen zwei Nachbarn. Gefragt ist immer der mittlere.",
+        "mode": "Der Buchstabe steht",
+        "modes": {
+          "alone": "allein",
+          "flanked": "zwischen zwei Nachbarn"
+        },
+        "start": "Ersten Buchstaben zeigen",
+        "again": "Nächster Buchstabe",
+        "reset": "Von vorne beginnen",
+        "answers": "Welcher Buchstabe war es?",
+        "status": {
+          "idle": "Schauen Sie auf das Kreuz und lassen Sie sich einen Buchstaben zeigen.",
+          "look": "Auf das Kreuz schauen …",
+          "ask_alone": "Welcher Buchstabe war es? Raten ist erlaubt.",
+          "ask_flanked": "Welcher Buchstabe stand in der Mitte? Raten ist erlaubt.",
+          "right": "Richtig, es war {{letter}}.",
+          "wrong": "Nein, es war {{letter}}.",
+          "result": "Es war {{letter}}. Ihre Grenze liegt bei etwa {{mine}} des Abstands vom Kreuz, Boumas Faustregel sagt 0.5. Weitere Buchstaben machen den Wert genauer.",
+          "narrow": "Es war {{letter}}. Sie waren am engsten Abstand, den der Versuch zeigen kann: Ihre Grenze liegt bei {{mine}} oder tiefer. Haben Sie wirklich auf das Kreuz geschaut?",
+          "wide": "Es war {{letter}}. Auch beim weitesten Abstand ging es nicht immer: Ihre Grenze liegt bei {{mine}} oder höher. Vielleicht sind die Buchstaben zu klein; prüfen Sie es mit einem allein."
+        },
+        "right_tile": "Allein: richtig",
+        "shown_tile": "Allein: gezeigt",
+        "now_tile": "Mit Nachbarn: Platz jetzt",
+        "mine_tile": "Ihr Platzbedarf b",
+        "rule_tile": "Boumas Faustregel"
+      },
+      "symbols": {
+        "sc": "nötiger Platz zu Nachbarn in der Linie zum Kreuz, von Mitte zu Mitte",
+        "sq": "nötiger Platz zu Nachbarn darüber und darunter",
+        "b": "Platzbedarf als Anteil am Abstand vom Kreuz",
+        "E": "Winkel zwischen Blick und Buchstabe",
+        "S": "Höhe, ab der ein Buchstabe allein dort lesbar ist",
+        "Ec": "Winkel zum Blick, bis zu dem der Buchstabe frei bleibt",
+        "s": "Platz zu den Nachbarn, von Mitte zu Mitte",
+        "n": "Zahl der Buchstaben, die auf einen Blick frei sind",
+        "bk": "Platz im Versuch als Anteil am Abstand vom Kreuz",
+        "k": "Stufe des Versuchs, von 2 (weit) bis −5 (eng)"
+      },
+      "model": {
+        "answer": "Nicht weil die Buchstaben dort zu klein sind, sondern weil ihre Nachbarn zu nahe stehen. 8° neben dem Blick genügt einem Buchstaben allein eine Höhe von 0.42°. Zwischen zwei Nachbarn in einer Reihe braucht er nach der Faustregel 4° Platz auf jeder Seite, von Mitte zu Mitte, ganz gleich, wie gross er ist.",
+        "rule": "Je weiter vom Blick, desto mehr Platz: in der Linie zum Kreuz b mal der Winkel, quer dazu nur 0.55 davon.",
+        "people": "Herman Bouma fand 1970 für b rund die Hälfte und meinte den freien Raum zwischen den Buchstaben. Wir nehmen die Hälfte, wie man sie heute meist liest, von Mitte zu Mitte; bei Bouma käme noch eine Buchstabenbreite dazu. Bei 50 Personen kam 2023 rechts vom Blick 0.24 heraus. Diese Zahl ist auf Boumas Versuch umgerechnet: auf seine Auswahl an Buchstaben, seine Trefferquote und seine Anordnung der Nachbarn. Boumas eigene Messung ergibt so 0.35, das Mittel aus fünf neueren Studien, dieser eingeschlossen, 0.30. Von Mensch zu Mensch unterschied sich der Platzbedarf etwa um das Doppelte. Die Hälfte ist also eine Faustregel, die eher zu viel Platz verlangt.",
+        "gaze": "Umgekehrt gelesen: Der Buchstabe wird frei, sobald der Blick nahe genug kommt. Am Anfang stehen die Nachbarn 2.5° entfernt, also bei der Faustregel ab 5°.",
+        "size": "So hoch muss ein Buchstabe allein sein, in Bogenminuten (60 sind 1°). Ist er 1° hoch, reicht das bis 22° neben den Blick, mehr als viermal so weit wie am Anfang zwischen den Nachbarn.",
+        "fovea": "Wie die Sehschärfe selbst zum Rand hin nachlässt, zeigt:",
+        "why": "Warum das so ist, ist noch nicht im Einzelnen geklärt. Nach der verbreiteten Erklärung findet das Sehen zuerst einfache Merkmale wie Striche und setzt sie dann zusammen. Neben dem Blick tut es das über eine zu grosse Fläche und nimmt die Striche der Nachbarn mit. Man sieht, dass etwas dasteht, aber nicht, was."
+      },
+      "computed": {
+        "ratio": "Keine Zeichnung hier ist in wahrer Grösse, und das macht nichts. Die Regel vergleicht zwei Abstände, den zum Nachbarn und den zum Kreuz. Gehen Sie vom Bildschirm zurück, schrumpfen beide für das Auge praktisch im gleichen Verhältnis.",
+        "test": "Der Versuch beginnt weit, bei 0.79 des Abstands vom Kreuz. Nach jeder richtigen Antwort stehen die Nachbarn eine Stufe enger, nach jeder falschen eine weiter; enger als 0.16 geht es nicht. Ist gleich die erste Antwort falsch, zählt sie nicht.",
+        "result": "Nach vier Umkehrpunkten steht ihr Mittel da: ungefähr der Abstand, bei dem Sie jeden zweiten Buchstaben erkennen. Das ist ein kurzer, grober Versuch. Wer doch hinschaut, bekommt einen zu kleinen Wert. Die Buchstaben sind 0.14 des Abstands hoch; allein sind sie damit im Modell gross genug, sobald sie 1° oder mehr vom Kreuz entfernt sind.",
+        "left_out": "Weggelassen ist ein kleiner fester Zuschlag, ohne den die Regel ganz beim Blick keinen Platz mehr verlangt; bei 2° macht er bis zu 12 % aus. Jenseits von 10° wächst der Bedarf schneller als hier. Links und rechts, oben und unten sind nicht gleich, und der äussere Nachbar stört mehr als der innere. Die Grenze ist in Wirklichkeit ein Übergang. Gemessen sind nur die beiden Richtungen; das Oval dazwischen ist gezeichnet.",
+        "grouping": "Auch das Aussehen der Nachbarn zählt, und das kennt das Modell nicht: Sind sie dem Buchstaben unähnlich oder fügen sie sich mit ihrer Umgebung zu einer eigenen Gruppe, kann das Gedränge schwächer werden oder ganz verschwinden."
+      },
+      "sweet": {
+        "trick": "Eine grössere Schrift hilft nicht, wenn die Abstände mitwachsen. Ruht der Blick auf einem Buchstaben, steht der dritte daneben dreimal so weit weg wie der erste und braucht dreimal so viel Platz. Der Platz ist aber in der ganzen Reihe gleich. So fasst ein Blick immer gleich viele Buchstaben, solange sie gross genug sind: fünf nach der Faustregel, neun beim Wert der 50 Personen.",
+        "caption": "Der Blick liegt auf dem mittleren Buchstaben, unterstrichen sind die freien. Ihr eigener Wert kommt dazu, sobald Sie ihn oben gefunden haben.",
+        "rows": {
+          "rule_small": "Faustregel {{factor}}: {{letters}} Buchstaben",
+          "rule_large": "Doppelt so gross, {{factor}}: wieder {{letters}}",
+          "survey": "Wert der 50 Personen, {{factor}}: {{letters}}",
+          "mine": "Ihr eigener Wert, {{factor}}: {{letters}}"
+        },
+        "span": "Auf jeder Seite so viele ganze Buchstaben, wie 1/b fasst, dazu der mittlere. Die Schriftgrösse kommt nicht vor.",
+        "reading": "Darum wandert das Auge beim Lesen: Es holt sich mit jedem Sprung die nächsten Buchstaben ins Freie. Forschende berichten, dass viele das Wort «uncrowded», neun Buchstaben, auf einen Blick lesen. Das passt zu 0.24; mit 0.30 wären es sieben. Ein Wort ist aber leichter als eine endlose Reihe, denn an seinen Enden fehlt ein Nachbar."
+      }
+    },
+    "checks": {
+      "cases": {
+        "crowding": {
+          "half": {
+            "title": "Die Hälfte des Abstands",
+            "setting": "Die Startwerte der Seite.",
+            "reads": "Der nötige Platz durch den Winkel zum Blick.",
+            "why": "Prüft die Faustregel, auf der die Seite steht. Boumas eigener Aufsatz war nicht frei zugänglich; zitiert ist die Übersicht von Pelli und Tillman."
+          },
+          "across": {
+            "title": "Darüber und darunter: nur 0.55",
+            "setting": "Die Startwerte, die Nachbarn darüber und darunter.",
+            "reads": "Der nötige Platz quer zur Linie durch den in der Linie zum Kreuz.",
+            "why": "Prüft das Oval: Dieselben Nachbarn stören übereinander weniger als in einer Reihe."
+          },
+          "size": {
+            "title": "Halb so gross, gleich viel Platz",
+            "setting": "Die Startwerte mit Buchstaben von 0.5° statt 1°.",
+            "reads": "Der nötige Platz bei halber Höhe durch den bei ganzer.",
+            "why": "Prüft, dass die Grösse der Buchstaben im Gedränge nicht zählt."
+          },
+          "alone": {
+            "title": "Allein genügen bei 4° 15 Bogenminuten",
+            "setting": "Die Startwerte, die Buchstaben 4° vom Kreuz.",
+            "reads": "Die Höhe, ab der ein Buchstabe allein dort lesbar ist.",
+            "why": "Prüft die linke Seite der Zeichnung: Allein ist jeder Buchstabe der Seite gross genug.",
+            "step": "Geradeaus sind 5 Bogenminuten nötig. Bei 4° beträgt die Sehschärfe ein Drittel, also muss der Buchstabe dreimal so hoch sein."
+          },
+          "gaze": {
+            "title": "Frei ab 5°",
+            "setting": "Die Startwerte der Seite.",
+            "reads": "So nahe muss der Blick kommen, damit der mittlere Buchstabe frei wird.",
+            "why": "Prüft den Winkel, bei dem die Meldung auf der Seite umschlägt.",
+            "step": "Die Quelle sagt: Der nötige Platz ist die Hälfte des Winkels. Stehen die Nachbarn 2.5° entfernt, genügt das bis zu einem Winkel von 2.5 durch 0.5."
+          },
+          "word": {
+            "title": "Neun Buchstaben auf einen Blick",
+            "setting": "Die Startwerte mit dem Platzbedarf der 50 Personen, 0.24.",
+            "reads": "Die Zahl der freien Buchstaben in einer Reihe, der Blick auf dem mittleren.",
+            "why": "Vergleicht zwei Dinge, die nichts miteinander zu tun hatten: die Messung an 50 Personen und das Wort mit neun Buchstaben, das viele auf einen Blick lesen. Die Übereinstimmung ist grob, denn Menschen unterscheiden sich, und Wortenden sind freier."
+          }
+        }
+      },
+      "symbols": {
+        "crowding_sc": "nötiger Platz zu Nachbarn in der Linie zum Kreuz, von Mitte zu Mitte",
+        "crowding_sq": "nötiger Platz zu Nachbarn darüber und darunter",
+        "crowding_b": "Platzbedarf als Anteil am Abstand vom Kreuz",
+        "crowding_E": "Winkel zwischen Blick und Buchstabe",
+        "crowding_S": "Höhe, ab der ein Buchstabe allein dort lesbar ist",
+        "crowding_Ec": "Winkel zum Blick, bis zu dem der Buchstabe frei bleibt",
+        "crowding_s": "Platz zu den Nachbarn, von Mitte zu Mitte",
+        "crowding_n": "Zahl der Buchstaben, die auf einen Blick frei sind",
+        "crowding_q": "Verhältnis der beiden Platzbedürfnisse",
+        "crowding_h": "Höhe der Buchstaben"
+      }
+    }
+  }
+}

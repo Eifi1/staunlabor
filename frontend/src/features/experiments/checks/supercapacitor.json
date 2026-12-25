@@ -1,0 +1,132 @@
+[
+ {
+  "key": "energy",
+  "unit": "Wh",
+  "expected": 3.0375,
+  "measured": 3.0375,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "task": "drain",
+   "power_w": 100.0
+  },
+  "sources": [
+   {
+    "cite": "Maxwell Technologies, “2.7V 3000F Ultracapacitor Cell BCAP3000 P270 K04/K05”, 3003279-EN.2, 2021, note 5",
+    "url": "https://maxwell.com/wp-content/uploads/2021/09/3003279.2_Final-DS_New-2.7V-3000F-Cell_20210406.pdf",
+    "quote": "Maximum Stored Energy, EMAX (Wh) = ½CR × VR² / 3600"
+   },
+   {
+    "cite": "Maxwell Technologies, “2.7V 3000F Ultracapacitor Cell BCAP3000 P270 K04/K05”, 3003279-EN.2, 2021, page 2",
+    "url": "https://maxwell.com/wp-content/uploads/2021/09/3003279.2_Final-DS_New-2.7V-3000F-Cell_20210406.pdf",
+    "quote": "VR Rated Voltage … 2.7 V … CR Rated Capacitance … Min 3,000 … F … RS Equivalent Series Resistance (ESRDC) … Max 0.23 mΩ"
+   }
+  ]
+ },
+ {
+  "key": "usable",
+  "unit": "Wh",
+  "expected": 2.278125,
+  "measured": 2.27488010369,
+  "deviation": 0.00142437149519,
+  "tolerance": 0.002,
+  "derived": false,
+  "setting": {
+   "task": "drain",
+   "power_w": 10.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Supercapacitor”, section “Energy capacity”",
+    "url": "https://en.wikipedia.org/wiki/Supercapacitor#Energy_capacity",
+    "quote": "The effective realized amount of energy Weff is reduced by the used voltage difference between Vmax and Vmin and can be represented as: Weff = 1/2 C · (Vmax² − Vmin²)"
+   }
+  ]
+ },
+ {
+  "key": "matched",
+  "unit": "kW/kg",
+  "expected": 16.7,
+  "measured": 16.6819221968,
+  "deviation": 0.00108250318585,
+  "tolerance": 0.003,
+  "derived": false,
+  "setting": {
+   "task": "drain",
+   "power_w": 2000.0
+  },
+  "sources": [
+   {
+    "cite": "Maxwell Technologies, “2.7V 3000F Ultracapacitor Cell BCAP3000 P270 K04/K05”, 3003279-EN.2, 2021, page 3 and note 5",
+    "url": "https://maxwell.com/wp-content/uploads/2021/09/3003279.2_Final-DS_New-2.7V-3000F-Cell_20210406.pdf",
+    "quote": "PMAX Impedance Match Specific Power … Min 16.7 … kW/kg … Impedance Match Specific Power, PMAX (W/kg) = 0.25VR² / (RS × m)"
+   }
+  ]
+ },
+ {
+  "key": "battery",
+  "unit": "Wh",
+  "expected": 103.0,
+  "measured": 102.847541324,
+  "deviation": 0.00148018132227,
+  "tolerance": 0.002,
+  "derived": false,
+  "setting": {
+   "task": "drain",
+   "power_w": 10.0
+  },
+  "sources": [
+   {
+    "cite": "E-One Moli Energy, “Product Data Sheet: Lithium-ion Rechargeable Battery, Model INR-18650-P28A”",
+    "url": "https://www.molicel.com/wp-content/uploads/INR18650P28A-V2-80093.pdf",
+    "quote": "Capacity Typical 2800 mAh 10.3 Wh"
+   }
+  ]
+ },
+ {
+  "key": "summed",
+  "unit": "s",
+  "expected": 7.04422598763,
+  "measured": 7.04422598763,
+  "deviation": 1.26086020133e-16,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "task": "drain",
+   "power_w": 1000.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Supercapacitor”, section “Current load and cycle stability”",
+    "url": "https://en.wikipedia.org/wiki/Supercapacitor#Current_load_and_cycle_stability",
+    "quote": "Internal resistance “Ri” and charge/discharge currents or peak currents “I” generate internal heat losses “Ploss” according to: Ploss = Ri · I²"
+   },
+   {
+    "cite": "Maxwell Technologies, “2.7V 3000F Ultracapacitor Cell BCAP3000 P270 K04/K05”, 3003279-EN.2, 2021, page 2",
+    "url": "https://maxwell.com/wp-content/uploads/2021/09/3003279.2_Final-DS_New-2.7V-3000F-Cell_20210406.pdf",
+    "quote": "VR Rated Voltage … 2.7 V … CR Rated Capacitance … Min 3,000 … F … RS Equivalent Series Resistance (ESRDC) … Max 0.23 mΩ"
+   }
+  ]
+ },
+ {
+  "key": "charging",
+  "unit": "min",
+  "expected": 20.0,
+  "measured": 20.0,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "task": "fill",
+   "power_w": 1000.0
+  },
+  "sources": [
+   {
+    "cite": "E-One Moli Energy, “Product Data Sheet: Lithium-ion Rechargeable Battery, Model INR-18650-P28A”",
+    "url": "https://www.molicel.com/wp-content/uploads/INR18650P28A-V2-80093.pdf",
+    "quote": "Capacity Typical 2800 mAh … Charge Current Standard 2.8 A Maximum 8.4 A"
+   }
+  ]
+ }
+]

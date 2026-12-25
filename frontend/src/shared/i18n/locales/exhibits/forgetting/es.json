@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "forgetting": {
+      "view_cards": "32 tarjetas para 32 datos, una vez con pausa antes del repaso y otra sin ella: llenas, las que aún se saben",
+      "view_gap": "Cuánto se sabe aún el día de la prueba, según la pausa antes del repaso",
+      "view_saved": "Cuánto tiempo se ahorra al volver a aprender, según el tiempo transcurrido",
+      "view_curves": "Dos curvas del olvido tras el repaso, sin pausa y con 24 días de pausa",
+      "view_best": "La mejor pausa según el tiempo hasta la prueba: en el modelo y medida",
+      "at": {
+        "repeat": "Ha aprendido 32 datos y los repasa exactamente una vez. Después pasa el tiempo y llega la prueba. Usted elige cuánto espera antes de repasar.",
+        "guess": "Adivine primero: ¿cuándo queda más, si repasa enseguida, al cabo de un día o de unas semanas? Los números salen de un modelo ajustado a un gran experimento. La página no mide su propia memoria."
+      },
+      "play": {
+        "title": "Repasar una vez, pero ¿cuándo?",
+        "hint": "Arriba, los días desde el aprendizaje hasta la prueba. Debajo, 32 datos dos veces: repasados tras su pausa y sin pausa. Deje pasar los días tras el repaso.",
+        "best": "Mejor pausa",
+        "gap": "Pausa antes del repaso",
+        "gap_hint": "Días (d) desde el primer aprendizaje hasta el repaso. 0 significa justo después.",
+        "delay": "Del repaso a la prueba",
+        "delay_hint": "Días (d) tras el repaso. Las marcas están en los cuatro plazos que se midieron.",
+        "with_gap": "Repaso tras {{gap}} días",
+        "with_a_day": "Repaso tras un día",
+        "without": "Repaso inmediato",
+        "known": "quedan {{known}} de {{all}}",
+        "learned": "aprendido",
+        "repeated": "repasado",
+        "test": "prueba",
+        "caption_cards": "Llenas: aún se saben. De trazos: olvidadas. El modelo dice cuántas faltan, no cuáles; redondeado a datos enteros.",
+        "caption_gap": "Lo que queda el día de la prueba según la pausa. El punto lleno es su pausa; el anillo, la mejor del modelo.",
+        "recall_tile": "Queda el día de la prueba",
+        "none_tile": "Con repaso inmediato",
+        "half_tile": "La mitad se va tras",
+        "half_none_tile": "La mitad, con repaso inmediato",
+        "overtakes_tile": "La pausa gana desde el día",
+        "status": {
+          "running": "Día {{day}} tras el repaso: quedan {{known}} de {{all}} datos, {{without}} con repaso inmediato.",
+          "none": "Con repaso inmediato quedan {{known}} de {{all}} datos el día de la prueba. Con la mejor pausa, {{best}} días, son {{most}} en el modelo.",
+          "early": "El día de la prueba quedan en el modelo {{known}} de {{all}} datos, {{without}} con repaso inmediato. Una pausa más larga sería mejor.",
+          "late": "El día de la prueba quedan en el modelo {{known}} de {{all}} datos, {{without}} con repaso inmediato. Una pausa más corta sería mejor.",
+          "best": "El día de la prueba quedan en el modelo {{known}} de {{all}} datos, {{without}} con repaso inmediato. Ninguna otra pausa da más."
+        }
+      },
+      "left": {
+        "title": "Aprendido una vez y nada más",
+        "hint": "Hacia 1880 Hermann Ebbinghaus memorizó sílabas sin sentido y más tarde volvió a aprenderlas. Midió cuánto tiempo ahorraba la segunda vez. Ajuste cuánto hace del aprendizaje.",
+        "after": "Tiempo desde el aprendizaje",
+        "after_hint": "En horas (h), hasta 744, que son 31 días.",
+        "saved_tile": "Tiempo ahorrado",
+        "lost_tile": "Por aprender de nuevo",
+        "caption": "Línea: la fórmula de Ebbinghaus. Puntos pequeños llenos: sus medidas. Puntos abiertos: otras tres personas, la última en 2015. El punto grande es su ajuste. El eje del tiempo está comprimido: cada paso igual multiplica el tiempo."
+      },
+      "chart": {
+        "known": "queda, en %",
+        "saved": "tiempo ahorrado, en %",
+        "best": "mejor pausa, días",
+        "gap": "pausa antes del repaso, días",
+        "after": "desde el aprendizaje",
+        "day": "días tras el repaso",
+        "delay": "del repaso a la prueba, días",
+        "none": "repaso inmediato",
+        "with": "tras {{gap}} días",
+        "tick_min": "{{v}} min",
+        "tick_h": "{{v}} h",
+        "tick_d": "{{v}} d"
+      },
+      "sweet": {
+        "answer": "Depende de cuánto tiempo quiera conservarlo. En el experimento, la mejor pausa fue de unos 3 días para una prueba al cabo de una semana y de unos 27 días para una al cabo de casi un año. Repasar enseguida nunca fue lo mejor.",
+        "why": "En el modelo, quien repasa enseguida lo sabe todo después, pero lo olvida deprisa. Quien espera ya ha perdido algo y empieza más abajo; a cambio, la curva baja luego con más suavidad. El repaso inmediato va por delante una semana; después gana la pausa de 24 días.",
+        "caption": "El modelo tras el repaso. En el punto abierto la pausa se adelanta. La mitad se ha ido a los 36 días con repaso inmediato y a los 76 con la pausa.",
+        "late": "En el experimento, llegar tarde costó menos que llegar pronto: con la pausa la curva sube deprisa y, pasado el mejor punto, baja despacio.",
+        "sevendigits": "Cuánto se puede retener de una vez:"
+      },
+      "model": {
+        "saved": "Primero, el olvido sin repaso. Ebbinghaus aprendía series de sílabas sin sentido hasta poder recitarlas y las volvía a aprender tras un plazo de 20 minutos a 31 días. Lo ahorrado es el tiempo que el segundo aprendizaje necesita de menos. No es la proporción de sílabas que aún se pueden recitar.",
+        "saved_reads": "Cuanto más lejos queda el aprendizaje, menos se ahorra. El tiempo entra solo por su logaritmo: al principio se pierde mucho, después poco.",
+        "saved_numbers": "Al cabo de una hora, la fórmula da un ahorro del 47 %: hay que volver a aprender algo más de la mitad. Tras un día es el 30 %, tras 31 días todavía el 21 %. De los valores del propio Ebbinghaus la fórmula se aparta como mucho 3,3 puntos porcentuales. Son los de una sola persona: Joeri Dros, que repitió el experimento para el estudio de 2015, ahorró solo el 4 % tras 31 días. Pero a lo largo de los 75 días tardaba cada vez más en aprender; corregido eso, sería alrededor del 14 %.",
+        "surface": "Ahora con un repaso. Nicholas Cepeda y sus colegas hicieron que 1354 personas aprendieran 32 datos, los repasaran al cabo de 0 a 105 días y los examinaron de 7 a 350 días después. En 2008 ajustaron a los resultados una fórmula de tres partes. Describe este experimento; no explica la memoria.",
+        "known_reads": "Esto queda tras el tiempo T: el valor inicial dividido por una potencia del tiempo. El olvido, por tanto, se va frenando.",
+        "fresh_reads": "Justo tras el repaso: todo sin pausa, menos tras una pausa larga, pero nunca por debajo del 76 %.",
+        "rate_reads": "Con qué rapidez se pierde después. Lo más rápido sin pausa, lo más lento tras una pausa de un mes más o menos, luego otra vez algo más deprisa.",
+        "numbers": "Ejemplo: con 24 días de pausa, en el modelo sabe el 92 % justo tras el repaso y R es 1,01. Con repaso inmediato es el 100 %, pero R es 2,10. En una prueba a los 70 días quedan 12 datos con un día de pausa, 17 con la mejor pausa, de 17 días, y 10 con repaso inmediato."
+      },
+      "computed": {
+        "measured": "La mejor pausa crece con el tiempo hasta la prueba, pero más despacio. De sus puntos, Cepeda y sus colegas leyeron mejores pausas de unos 3, 8, 12 y 27 días para pruebas a los 7, 35, 70 y 350 días. Es el 43 % del plazo para una semana y el 8 % para 350 días.",
+        "caption": "Línea: la mejor pausa de la fórmula. Puntos: leídos de las medidas. Ambos ejes en días, el inferior comprimido.",
+        "best": "La fórmula da 5, 13, 17 y 24 días. Esta página busca el valor dividiendo por la mitad: una pausa más larga baja el valor inicial A y frena el olvido R. Donde ambos efectos se compensan está la mejor pausa.",
+        "half_reads": "Tras estos días se ha ido, en el modelo, la mitad de todos los datos.",
+        "overtakes_reads": "Desde este día, repasar con pausa supera al repaso inmediato.",
+        "misses": "La fórmula no acierta en todo. Tras 350 días deja solo el 4 % con repaso inmediato y el 19 % con la mejor pausa, unas cinco veces más. La ventaja medida fue mucho menor: un 77 % más. A los 70 días ocurre lo contrario: un 73 % más en la fórmula y un 111 % en la medida.",
+        "fixed_date": "El tiempo se cuenta siempre desde el repaso. Si el día de la prueba es fijo, por ejemplo 30 días después de aprender, la pregunta es otra: entonces gana en el modelo repasar justo antes de la prueba. Para ese único día es lo mejor; para después, no necesariamente.",
+        "left_out": "Faltan: más de un repaso, lo bien que aprendió, lo que los datos significan para usted, el sueño y las diferencias entre personas. Los valores son medias de grupos, no un pronóstico para usted. Sin pausa quería decir en el experimento unos 3 minutos."
+      },
+      "symbols": {
+        "Q": "parte del tiempo de aprendizaje que se ahorra la segunda vez",
+        "t": "tiempo desde el aprendizaje, contado desde un minuto antes de su final",
+        "P": "parte de los datos que aún quedan",
+        "T": "tiempo desde el repaso",
+        "A": "parte justo tras el repaso",
+        "R": "con qué rapidez se olvida después",
+        "g": "pausa antes del repaso; en el logaritmo, el número de días",
+        "b": "escala del tiempo, 0,011",
+        "p": "valor mínimo de A, 0,76",
+        "a": "con qué rapidez baja A con la pausa, 0,017",
+        "cd": "números ajustados, 0,092 y 3,453",
+        "half": "tiempo hasta que se va la mitad",
+        "cross": "día tras el repaso desde el que gana la pausa",
+        "AR": "valor inicial y olvido con pausa",
+        "R0": "con qué rapidez se olvida lo repasado enseguida, 2,10"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "forgetting_Q": "parte del tiempo de aprendizaje que se ahorra la segunda vez",
+        "forgetting_t": "tiempo desde el aprendizaje, contado desde un minuto antes de su final",
+        "forgetting_P": "parte de los datos que aún quedan",
+        "forgetting_T": "tiempo desde el repaso",
+        "forgetting_A": "parte justo tras el repaso",
+        "forgetting_R": "con qué rapidez se olvida después",
+        "forgetting_g": "pausa antes del repaso; en el logaritmo, el número de días",
+        "forgetting_R0": "con qué rapidez se olvida lo repasado enseguida, 2,10",
+        "forgetting_gbest": "mejor pausa"
+      },
+      "cases": {
+        "forgetting": {
+          "hour": {
+            "title": "Tras una hora: 46,7 % ahorrado",
+            "setting": "Tiempo desde el aprendizaje 1,05 h, es decir, 63 minutos; Ebbinghaus cuenta 64.",
+            "reads": "Se ahorra algo menos de la mitad del tiempo. Así figura en su tabla, calculada a mano; había medido el 44,2 %.",
+            "why": "Comprueba la fórmula en su comienzo empinado y el minuto en que Ebbinghaus se adelanta al contar."
+          },
+          "month": {
+            "title": "Tras 31 días: 21,2 % ahorrado",
+            "setting": "Tiempo desde el aprendizaje 744 h.",
+            "reads": "Tras un mes aún se ahorra algo más de un quinto. Ebbinghaus había medido el 21,1 %.",
+            "why": "Comprueba el final plano de la curva. Con el logaritmo natural en vez del decimal saldría el 8,7 %."
+          },
+          "ridge": {
+            "title": "Prueba a los 350 días: 23 días de pausa",
+            "setting": "Pausa 23 d, hasta la prueba 350 d.",
+            "reads": "Es la mejor pausa de la fórmula según sus autores, el 7 % del tiempo hasta la prueba.",
+            "why": "Comprueba los cinco números de la fórmula y la búsqueda de la mejor pausa. La página halla 23,6; la fuente da días enteros, así que se admite un día."
+          },
+          "by_hand": {
+            "title": "A mano: un día de pausa, prueba a los 70 días",
+            "setting": "Pausa 1 d, hasta la prueba 70 d: así empieza la página.",
+            "reads": "Queda el 37,7 %, es decir, 12 de 32 datos.",
+            "why": "Comprueba que las tres partes de la fórmula están bien unidas.",
+            "step": "Con los números de la fuente: A = 0,76 + 0,24 · e elevado a −0,017 = 0,996. R = 1 + 0,092 · (0,693 − 3,453)² = 1,70. Y 0,011 · 70 + 1 = 1,77. Así, 0,996 · 1,77 elevado a −1,70 = 0,377."
+          },
+          "crossing": {
+            "title": "Desde el día 7 gana la pausa",
+            "setting": "Pausa 24 d, hasta la prueba 7 d.",
+            "reads": "Las dos curvas se cruzan 7,3 días después del repaso.",
+            "why": "Comprueba la fórmula del adelantamiento, que no está en la fuente.",
+            "step": "Se comparan las dos curvas de la fuente día a día y el cruce se acota dividiendo por la mitad: A = 0,920 y R = 1,005 frente a A = 1 y R = 2,097."
+          },
+          "half_gone": {
+            "title": "Repaso inmediato: a los 36 días se ha ido la mitad",
+            "setting": "Pausa 0 d, hasta la prueba 36 d.",
+            "reads": "Tras 35,6 días queda el 50 %.",
+            "why": "Comprueba la fórmula de la mitad en la curva que cae más deprisa.",
+            "step": "Sin pausa, A = 1 y R = 1 + 0,092 · 3,453² = 2,097. La mitad se alcanza cuando 0,011 · T + 1 es la raíz R-ésima de 2, es decir, 1,392. Eso da T = 35,6."
+          }
+        }
+      }
+    }
+  }
+}

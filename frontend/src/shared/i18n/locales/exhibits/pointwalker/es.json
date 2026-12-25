@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "pointwalker": {
+      "view_walker": "Puntos luminosos en las articulaciones de una persona que camina, vista de lado",
+      "view_left": "Gráfico: cuántos pares de puntos han conservado su distancia desde el inicio",
+      "view_loops": "La misma figura de pie y cabeza abajo, con el recorrido de los tobillos y su sentido de giro",
+      "at": {
+        "dark": "Alguien lleva en la oscuridad pequeñas lámparas en las articulaciones. De la persona no se ve nada, solo once puntos.",
+        "guess": "Mire primero la imagen quieta. Después ponga los puntos en movimiento: ¿cuánto tarda en ver caminar a alguien?"
+      },
+      "play": {
+        "title": "Puntos en la oscuridad",
+        "hint": "Deje primero los puntos quietos y luego hágalos caminar. Después póngalos cabeza abajo o dispérselos.",
+        "caption": "Vista de lado, como en una cinta de andar, mirando a la derecha. Hay un punto en la cabeza, uno entre los hombros y uno entre las caderas; los demás están en codos, muñecas, rodillas y tobillos.",
+        "which": "Qué puntos se encienden",
+        "choices": {
+          "all": "Los once",
+          "inner": "Sin manos ni pies",
+          "ends": "Solo manos y pies",
+          "ankles": "Solo tobillos"
+        },
+        "upside_down": "Poner cabeza abajo",
+        "scattered": "Dispersar",
+        "scattered_hint": "Cada punto se mueve como antes, pero en otro lugar.",
+        "again": "Dispersar de nuevo",
+        "lines": "Mostrar líneas",
+        "lines_hint": "Une los puntos que van juntos en el cuerpo.",
+        "cycle": "Duración de un ciclo de pasos",
+        "cycle_hint": "Un ciclo son dos pasos, desde que un talón toca el suelo hasta que vuelve a tocarlo el mismo pie.",
+        "dots_tile": "Puntos encendidos",
+        "pairs_tile": "Pares en la imagen quieta",
+        "look_tile": "Misma distancia tras 0,2 s",
+        "cycle_tile": "Misma distancia tras un ciclo",
+        "status": {
+          "still": "Los puntos están quietos. Cualquier par podría ir junto: {{all}} de {{pairs}}.",
+          "moving": "Pares que conservan su distancia durante un ciclo entero: {{kept}} de {{pairs}}.",
+          "clockwise": "Los tobillos giran en el sentido de las agujas del reloj.",
+          "counter": "Los tobillos giran en sentido contrario a las agujas del reloj."
+        }
+      },
+      "left": {
+        "title": "Pares con la misma distancia",
+        "time": "Tiempo desde el inicio, s",
+        "caption": "Se cuenta desde el inicio, durante un ciclo de pasos. El punto sobre la curva muestra hasta dónde ha caminado la figura. Tras el primer ciclo se queda al final."
+      },
+      "loops": {
+        "upright": "De pie",
+        "inverted": "Cabeza abajo",
+        "caption": "Ambas figuras miran a la derecha. De pie, los tobillos giran en el sentido de las agujas del reloj; cabeza abajo, al revés."
+      },
+      "model": {
+        "johansson": "El psicólogo Gunnar Johansson dio a conocer estas imágenes en 1973. Sujetó lámparas a actores y los filmó en la oscuridad. Cuando los puntos se movían, los espectadores reconocían lo que alguien hacía. Cuando estaban quietos, no. Aquí usted ya sabe lo que viene, así que quizá vea a una persona también en la imagen quieta.",
+        "intro": "Esta figura no está filmada, sino calculada. Cada articulación oscila en ondas sencillas.",
+        "hip": "Cuando el talón toca el suelo, el muslo apunta 30° hacia delante. Medio ciclo después apunta 10° hacia atrás.",
+        "knee": "La rodilla se dobla dos veces por ciclo: 10° mientras el pie está en el suelo y 60° mientras la pierna oscila hacia delante.",
+        "moving": "¿Qué revela el movimiento? Dos articulaciones del mismo hueso están siempre a la misma distancia. Casi todos los demás pares cambian la suya.",
+        "pair": "Un par cuenta mientras su distancia haya cambiado desde el inicio como mucho 2 milésimas de la estatura. Con una estatura de 1,75 m son 3,5 mm.",
+        "count": "En la imagen quieta son posibles los 55 pares. Si la figura camina un ciclo por segundo, tras 0,2 s quedan 13 y tras un ciclo entero 11. Son los ocho huesos de brazos y piernas y tres pares del tronco: cabeza, hombros y caderas.",
+        "no_eye": "Este recuento muestra lo que contiene el movimiento. No es un modelo de cómo trabaja el ojo o el cerebro.",
+        "triangle_link": "También aquí se ve más de lo que está dibujado:"
+      },
+      "computed": {
+        "system": "Aquí no hay ninguna ecuación diferencial. Para cada instante se calculan directamente los ángulos y, con ellos, los puntos.",
+        "limb": "Desde el punto entre las caderas se sigue el muslo hasta la rodilla, y desde allí la pantorrilla hasta el tobillo. Los brazos se calculan igual.",
+        "arm": "Cada brazo oscila con la pierna del otro lado. El hombro y el codo alcanzan los valores extremos medios de 36 adultos sanos: 16,7° hacia delante y 7,7° hacia atrás, y el codo doblado 27,4° y extendido 0,6° de más.",
+        "hips": "El cuerpo sube y baja dos veces por ciclo. Está más alto cuando las piernas se cruzan. Con una estatura de 1,75 m son 5 cm. Este valor está elegido, no medido.",
+        "lengths": "Las longitudes de las partes del cuerpo proceden de una tabla para maniquíes articulados. También está elegido el momento del ciclo en que la rodilla está más doblada: el 72 %.",
+        "scattered": "Al dispersar, cada recorrido recibe un nuevo lugar al azar. Entonces suelen quedar solo los tres pares del tronco, porque esos puntos suben y bajan exactamente igual.",
+        "left_out": "Se dejan fuera el cabeceo, el giro de hombros y pelvis, los movimientos laterales y que el cuerpo tape alguna lámpara. Una persona real camina de forma menos regular."
+      },
+      "sweet": {
+        "answer": "Basta con muy poco: una docena de puntos en las articulaciones, y tienen que moverse. En los experimentos bastaron para ello unos 0,2 s.",
+        "bones": "Los puntos por sí solos no dicen casi nada. Solo el movimiento revela cuáles están unidos de forma rígida.",
+        "mirror": "Cabeza abajo, la figura está reflejada. Todas las distancias siguen iguales. Si solo contaran las distancias, sería igual de fácil reconocerla.",
+        "harder": "En los experimentos, sin embargo, la gente la reconoce peor. Así que la vista usa algo más que las distancias.",
+        "feet": "Una pista está en los pies. Con los puntos dispersos, los participantes aún podían decir bastante bien hacia dónde miraba la figura. Si los pies giraban en el sentido de las agujas del reloj, veían un movimiento hacia la derecha. Con todo cabeza abajo ya no lo lograban. Así resultó con grabaciones de personas reales. Con esta figura calculada puede ser distinto."
+      },
+      "symbols": {
+        "theta": "ángulo del muslo, positivo hacia delante",
+        "p": "parte del ciclo desde que el talón tocó el suelo",
+        "kappa": "flexión de la rodilla",
+        "phi": "posición en el ciclo, contada desde la flexión máxima",
+        "d": "distancia entre los dos puntos, en estaturas",
+        "first": "lugar del primer punto, en estaturas",
+        "second": "lugar del segundo punto, en estaturas",
+        "d_ends": "distancia máxima y mínima desde el inicio",
+        "hips": "lugar del punto entre las caderas, en estaturas",
+        "knee": "lugar de la rodilla",
+        "ankle": "lugar del tobillo",
+        "lengths": "longitud del muslo y de la pantorrilla, 0,245 y 0,246 estaturas",
+        "sigma": "ángulo del brazo superior, positivo hacia delante",
+        "epsilon": "flexión del codo",
+        "p_opposite": "parte del ciclo desde que tocó el suelo el talón del otro lado",
+        "hips_up": "altura del punto entre las caderas, en estaturas",
+        "y_both": "altura de un punto antes y después, en estaturas",
+        "d_both": "distancia entre dos puntos antes y después"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pointwalker": {
+          "hip": {
+            "title": "La cadera al apoyar el talón: 30°",
+            "setting": "El instante en que el talón toca el suelo.",
+            "reads": "Cuando el talón toca el suelo, la cadera está más flexionada que nunca.",
+            "why": "Comprueba el ángulo del muslo, leído en los puntos dibujados de cadera y rodilla."
+          },
+          "knee": {
+            "title": "La rodilla en la oscilación: 60°",
+            "setting": "Un ciclo entero de una pierna.",
+            "reads": "Dos ondas juntas dan la flexión de la rodilla. Su valor máximo es 21° + 25° + 14°.",
+            "why": "Comprueba la flexión máxima, leída en cadera, rodilla y tobillo."
+          },
+          "arm": {
+            "title": "El brazo hacia delante: 16,7°",
+            "setting": "Un ciclo entero de un brazo.",
+            "reads": "El brazo superior oscila alrededor de un centro situado un poco por delante de la vertical.",
+            "why": "Comprueba la oscilación máxima hacia delante con la media de 36 adultos sanos."
+          },
+          "turn": {
+            "title": "Hacia la derecha es en sentido horario",
+            "setting": "Solo los tobillos de la figura de pie, que mira a la derecha.",
+            "reads": "El signo del área rodeada da el sentido de giro. +1 es el de las agujas del reloj; −1, el contrario.",
+            "why": "Comprueba que los tobillos giran como cuando los participantes veían un movimiento hacia la derecha."
+          },
+          "bones": {
+            "title": "Quedan once pares",
+            "setting": "Los once puntos, durante un ciclo entero.",
+            "reads": "Cuatro extremidades con dos huesos cada una, más los tres pares de cabeza, hombros y caderas.",
+            "why": "Comprueba que el recuento encuentra exactamente las uniones rígidas y ninguna más.",
+            "step": "La fuente solo dice dónde están los once puntos. De ahí se sigue qué pares están en un mismo hueso o en el tronco rígido: ocho y tres."
+          },
+          "mirror": {
+            "title": "Cabeza abajo, los tobillos giran al revés",
+            "setting": "Los once puntos, puestos cabeza abajo.",
+            "reads": "El reflejo invierte la altura. Por eso el área rodeada cambia de signo.",
+            "why": "Comprueba el sentido de giro de los tobillos en la figura invertida.",
+            "step": "La fuente describe la inversión como un reflejo en un eje horizontal. Un reflejo invierte todo sentido de giro: +1 pasa a ser −1."
+          }
+        }
+      },
+      "symbols": {
+        "pointwalker_p": "parte del ciclo desde que el talón tocó el suelo",
+        "pointwalker_theta": "ángulo del muslo, positivo hacia delante",
+        "pointwalker_kappa": "flexión de la rodilla",
+        "pointwalker_phi": "posición en el ciclo, contada desde la flexión máxima",
+        "pointwalker_sigma": "ángulo del brazo superior y su valor máximo",
+        "pointwalker_p_opposite": "parte del ciclo desde que tocó el suelo el talón del otro lado",
+        "pointwalker_A": "área que rodea el tobillo, positiva en sentido antihorario",
+        "pointwalker_xy": "lugar del tobillo, en estaturas",
+        "pointwalker_u": "sentido de giro, +1 el de las agujas del reloj",
+        "pointwalker_n": "número de pares que conservan su distancia",
+        "pointwalker_y": "altura de un punto antes y después, en estaturas"
+      }
+    }
+  }
+}

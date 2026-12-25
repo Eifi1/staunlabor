@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "microphone": {
+      "view_scene": "Un microphone ouvert : air, membrane tendue, plaque chargée, et l’évolution de la pression et de la tension",
+      "view_chart": "Diagramme : tension par pascal pour des sons de 10 à 100 000 Hz",
+      "view_atoms": "La membrane en couches d’atomes de nickel et le chemin qu’elle parcourt, à la même échelle",
+      "scene": {
+        "skin": "Membrane",
+        "plate": "Plaque",
+        "pressure": "Pression",
+        "voltage": "Tension"
+      },
+      "chart": {
+        "axis_mv": "mV par Pa",
+        "start": "tirets : au début",
+        "resonance": "Résonance",
+        "axis_hz": "son, Hz",
+        "caption": "La tension que donne le microphone à chaque son pour 1 Pa de pression sonore. Le point est votre son. Ce qui est sous 0,1 mV longe le bord inférieur."
+      },
+      "atoms": {
+        "caption": "À gauche, la membrane au bout de sa course ; en tirets, sa couche extérieure au repos. En dessous, la largeur d’un atome de nickel et la course au son d’une conversation à voix forte (60 dB). Les deux sont à la même échelle."
+      },
+      "at": {
+        "skin": "Devant vous se trouve un microphone de mesure, ouvert. Derrière une membrane de métal tendue, large de 9 mm et épaisse de quelques millièmes de millimètre, se tient une plaque chargée. Entre les deux, un cinquantième de millimètre d’air.",
+        "guess": "Devinez : de combien la membrane bouge-t-elle quand quelqu’un parle à un mètre ?"
+      },
+      "play": {
+        "title": "Regarder le microphone entendre",
+        "hint": "Changez le son et le niveau. Laissez ensuite fuir la charge, ou tendez davantage la membrane.",
+        "caption": "La course de la membrane est agrandie des milliers de fois et croît avec les décibels. La courbe de la tension croît elle aussi par facteurs de dix. Le temps est fortement ralenti.",
+        "level": "Niveau sonore",
+        "level_hint": "Une conversation à un mètre a de 40 à 60 dB. À 94 dB, la pression sonore est de 1 Pa.",
+        "tone": "Hauteur du son",
+        "tone_hint": "L’oreille entend au plus jusqu’à environ 20 000 Hz. Le curseur va une octave plus haut, pour que vous puissiez aussi dépasser la résonance de la membrane très tendue.",
+        "tension": "Traction dans la membrane",
+        "tension_hint": "Plus tendue, la membrane cède moins et oscille plus vite. 513 N/m correspondent au microphone de la page, 3160 N/m à un autre microphone de mesure, le type 4134.",
+        "gap": "Distance à la plaque",
+        "gap_hint": "Plus la distance est petite, plus la même course donne de tension.",
+        "volts": "Tension sur la plaque",
+        "volts_hint": "Elle amène la charge sur la membrane et la plaque. À 0 V, il n’y en a pas.",
+        "resistor": "Résistance",
+        "resistor_hint": "La charge arrive sur la plaque à travers elle, et pourrait repartir par là. On utilise d’ordinaire 1 à 10 GΩ.",
+        "to_resonance": "À la résonance",
+        "to_leak": "Fuite de charge",
+        "sensitivity": "Tension par pascal, pression lente",
+        "resonance": "Résonance de la membrane",
+        "quality": "Facteur de qualité",
+        "cutoff": "En dessous, la charge fuit",
+        "charge": "Charge",
+        "hiss": "Souffle de la membrane, jusqu’à 20 kHz",
+        "status": {
+          "moves": "La membrane va et vient de {{travel}}, soit {{atoms}} largeurs d’atome de chaque côté. Le microphone donne {{volts}}.",
+          "mute": "La membrane bouge de {{travel}}, soit {{atoms}} largeurs d’atome. Sans charge, aucune tension ne sort pour autant.",
+          "leaks": "Sous environ {{cutoff}} Hz, la charge passe par la résistance au rythme du son. Ici, il reste {{kept}} % de la tension.",
+          "hiss": "Ce son est plus faible que le souffle de la membrane, {{hiss}} dB en tout.",
+          "overshoots": "La résonance à {{resonance}} kHz aide : la membrane oscille {{gain}} fois plus que ce qu’elle cède à une pression lente.",
+          "heavy": "Le son est au-dessus de la résonance de {{resonance}} kHz. La masse retient la membrane, qui ne fait plus que {{share}} % de sa course sous une pression lente."
+        }
+      },
+      "model": {
+        "intro": "La membrane et la plaque forment un condensateur. Il porte une charge qui ne peut pas s’échapper. Le son pousse la membrane d’avant en arrière et change ainsi la distance.",
+        "voltage": "La charge q reste la même. Quand la distance grandit, le condensateur contient moins de charge à tension égale, donc la tension doit monter. Elle suit exactement la course de la membrane, même grande. Quand le son pousse la membrane vers la plaque, la tension baisse.",
+        "travel": "Voilà de combien la membrane cède à une pression lente, en moyenne sur sa surface. Elle est tendue comme la peau d’un tambour. L’air enfermé derrière fait aussi ressort ; il compte pour un dixième de la raideur.",
+        "numbers": "Un son de 60 dB, aussi fort qu’une conversation à voix forte à un mètre, déplace la membrane de 0,13 nm dans le modèle. Un atome de nickel est large de 0,25 nm : c’est donc une demi-largeur d’atome. C’est la moyenne ; le milieu de la membrane va deux fois plus loin. Il en sort 0,9 mV. À 0 dB, la course est environ 2000 fois plus petite qu’un atome ; à 140 dB, elle est de 1,3 µm et le microphone donne 8,9 V.",
+        "resonance": "La membrane et l’air qui bouge avec elle ont une masse, et la traction de la membrane sert de ressort. Jusque près de cette fréquence, la membrane suit le son. Au-dessus, elle ne suit plus : à 20 000 Hz, elle ne fait plus que 28 % de la course.",
+        "tension": "Une membrane plus tendue entend des sons plus aigus et donne moins de tension. Avec six fois plus de traction, la résonance monte dans le modèle de 10 à 24 kHz, et la tension par pascal tombe à moins d’un cinquième.",
+        "cutoff": "Les sons sous cette fréquence laissent à la charge le temps de partir par la résistance. Avec 10 GΩ, elle est à 0,9 Hz, bien en dessous de tout ce qui s’entend. Avec un millième de cela, elle est à 940 Hz, et un son de 100 Hz ne garde que 11 % de sa tension.",
+        "electret": "Beaucoup de microphones se passent de tension appliquée : un électret, un plastique qui porte une charge à demeure, maintient le champ. Gerhard Sessler et James West ont inventé le microphone à électret à film au début des années 1960 aux Laboratoires Bell.",
+        "coil_link": "Un microphone dynamique fonctionne autrement. À sa membrane est fixée une bobine dans un champ magnétique, comme un haut-parleur à l’envers :"
+      },
+      "computed": {
+        "system": "La page calcule avec des formules toutes faites, sans pas de temps. La membrane compte comme un seul corps sur un ressort, freiné par l’air de l’interstice.",
+        "response": "Voilà jusqu’où va la membrane pour un son, comparé à une pression lente. La courbe du diagramme est cette formule, multipliée par la part de la tension que laisse la résistance.",
+        "hiss": "L’air de l’interstice freine la membrane, et ce même air la heurte sans cesse par sa chaleur. Additionné sur 20 kHz, cela équivaut dans le modèle à un son de 17 dB. Il manque ici que l’amplificateur et la résistance soufflent aussi. Dans le domaine audible, la résistance souffle moins que la membrane à 10 GΩ, et déjà plus à 1 GΩ.",
+        "source": "Masse, souplesse et frottement viennent du manuel de Brüel & Kjær, pour un microphone de mesure d’un demi-pouce. Le fabricant indique 50 mV par pascal, le modèle arrive à 44. Avec une membrane très tendue, l’écart est plus grand : 7,9 mV au lieu des 12,5 mV que l’Université d’Aalborg indique pour le type 4134.",
+        "left_out": "Le modèle laisse de côté que la charge attire la membrane : au repos, elle se creuse d’un bon micromètre, 1,4 µm selon le calcul. Il laisse aussi de côté que la plaque est plus petite que la membrane et sent surtout son milieu, qu’un interstice plus étroit freine davantage, les vibrations supérieures de la membrane et le boîtier dans le champ sonore."
+      },
+      "sweet": {
+        "answer": "Un microphone entend avec une membrane qui suit le son. Sa course est minuscule. Au son d’une conversation à voix forte, elle vaut dans le modèle la moitié d’un atome de la membrane, en moyenne sur toute la membrane.",
+        "charge": "L’astuce est la charge qui ne peut pas s’échapper, dans le modèle 3,4 nC, soit environ 21 milliards d’électrons. Comme elle reste, chaque micromètre de course devient une tension de 10 V, sans que la membrane ait à toucher quoi que ce soit.",
+        "field": "Entre la membrane et la plaque, il y a 200 V sur 20 µm, soit 10 kV par millimètre. D’ordinaire, une étincelle jaillit dans l’air dès un tiers à un quart de cela. Dans un interstice aussi étroit, dit le manuel, elle ne s’amorce pas."
+      },
+      "symbols": {
+        "q": "charge de la plaque",
+        "Cm": "capacité de la membrane et de la plaque",
+        "E": "tension entre membrane et plaque",
+        "epsilon": "permittivité de l’air",
+        "A": "surface de la plaque",
+        "D": "distance au repos",
+        "x": "course de la membrane, en moyenne sur sa surface ; dans la première formule, en s’éloignant de la plaque",
+        "e": "variation de la tension, le signal",
+        "E0": "tension au repos",
+        "p": "pression sonore",
+        "C": "souplesse : volume déplacé par pression",
+        "a": "rayon de la membrane",
+        "T": "traction dans la membrane, force par longueur",
+        "Cc": "souplesse de l’air enfermé",
+        "f0": "fréquence de résonance de la membrane",
+        "L": "masse déplacée, divisée par le carré de la surface",
+        "Q": "facteur de qualité : combien peu la membrane est freinée",
+        "Ra": "frottement de l’air dans l’interstice",
+        "fc": "fréquence de coupure, sous laquelle la charge s’en va",
+        "R": "résistance",
+        "xf": "course de la membrane au son f",
+        "x0": "course de la membrane sous une pression lente",
+        "r": "son rapporté à la résonance",
+        "f": "fréquence du son",
+        "pn": "souffle en pression sonore",
+        "k": "constante de Boltzmann",
+        "Tr": "température ambiante",
+        "df": "largeur de la plage de fréquences"
+      }
+    },
+    "checks": {
+      "cases": {
+        "microphone": {
+          "resonance": {
+            "title": "La résonance du manuel : 10 kHz",
+            "setting": "Le microphone de la page, un son de 10 000 Hz.",
+            "reads": "Masse et souplesse donnent la fréquence à laquelle la membrane oscille d’elle-même.",
+            "why": "Vérifie que la traction et le rayon de la membrane, avec l’air enfermé, donnent la résonance indiquée par le fabricant."
+          },
+          "quality": {
+            "title": "Freinée juste comme il faut : facteur de qualité 1",
+            "setting": "Le microphone de la page, comme au début.",
+            "reads": "Masse et souplesse face au frottement de l’air dans l’interstice.",
+            "why": "Vérifie le frottement : avec un facteur de qualité de 1, la courbe reste presque plate jusque près de la résonance, au plus environ 15 % au-dessus."
+          },
+          "sensitivity": {
+            "title": "50 mV par pascal, presque",
+            "setting": "Le microphone de la page, comme au début.",
+            "reads": "La course pour 1 Pa, fois la tension par course.",
+            "why": "Vérifie ensemble la membrane et la tension. Le modèle arrive à 44, soit 11 % de moins : il prend la course moyenne de toute la membrane, alors que la vraie plaque sent surtout le milieu."
+          },
+          "gap": {
+            "title": "10 mV par nanomètre",
+            "setting": "140 dB et 100 Hz : la membrane bouge de plus d’un micromètre.",
+            "reads": "200 V sur 20 µm : chaque nanomètre de course donne 10 mV.",
+            "why": "Vérifie que la tension suit la course en ligne droite même pour un son très fort."
+          },
+          "travel": {
+            "title": "La course au son d’une conversation à voix forte",
+            "setting": "60 dB, 100 Hz.",
+            "reads": "60 dB font 0,02 Pa. La pression fois la souplesse, divisée par la surface, donne la course moyenne ; la racine de 2 fait passer de la valeur efficace au point le plus lointain.",
+            "why": "Vérifie à la main la réponse à la question de la page : 0,126 nm.",
+            "step": "Le manuel donne la souplesse comme un volume par pression, la documentation de COMSOL le rayon de 4,5 mm. Le volume divisé par la surface est la course."
+          },
+          "hiss": {
+            "title": "Le souffle de la membrane : 16,6 dB",
+            "setting": "Un son de 17 dB, juste au-dessus du souffle.",
+            "reads": "Frottement, chaleur et plage de fréquences donnent une pression de souffle, exprimée en décibels.",
+            "why": "Vérifie à partir de quand un son est plus fort que la membrane elle-même.",
+            "step": "La formule est dans le manuel. Le frottement vient de son tableau, avec 20 °C et une plage de 20 kHz que la page choisit."
+          }
+        }
+      },
+      "symbols": {
+        "microphone_f0": "fréquence de résonance de la membrane",
+        "microphone_L": "masse déplacée, divisée par le carré de la surface",
+        "microphone_C": "souplesse : volume déplacé par pression",
+        "microphone_Q": "facteur de qualité",
+        "microphone_Ra": "frottement de l’air dans l’interstice",
+        "microphone_S": "tension par pression sonore",
+        "microphone_E0": "tension au repos",
+        "microphone_D": "distance entre membrane et plaque",
+        "microphone_a": "rayon de la membrane",
+        "microphone_e": "tension du signal",
+        "microphone_x": "course de la membrane, en moyenne sur sa surface",
+        "microphone_p": "pression sonore, valeur efficace",
+        "microphone_pn": "souffle en pression sonore",
+        "microphone_k": "constante de Boltzmann",
+        "microphone_T": "température ambiante",
+        "microphone_df": "largeur de la plage de fréquences",
+        "microphone_Ln": "niveau du souffle"
+      }
+    }
+  }
+}

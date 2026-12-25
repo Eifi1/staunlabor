@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "ventriloquist": {
+      "at": {
+        "stage": "Valaki egy színpadon ül, mellette egy báb. A báb nyitja-csukja a száját, és beszélni halljuk. Pedig minden szó a mellette lévő szájból jön, amely alig mozog.",
+        "you": "Itt Ön a nézőtéren ül. Minden szó három pontot kap: hová teszi a fül egyedül, hol látja a szem a szájat, és hol halljuk. Aztán Ön elmossa a képet. A pontok egy modellből jönnek, nem az Ön füléből."
+      },
+      "view_stage": "Egy hasbeszélő és a bábja, alattuk három haranggörbe: hová teszi a hangot a fül, a szem és a kettő együtt",
+      "view_trick": "Mennyit számít a szem a kép elmosódottsága szerint: egy görbe, amely majdnem száz százalékról nulla felé esik",
+      "scene": {
+        "performer": "hasbeszélő",
+        "puppet": "báb",
+        "heard": "itt halljuk",
+        "ear": "fül",
+        "eye": "szem",
+        "both": "együtt",
+        "axis": "oldalt a hasbeszélő szájától, °"
+      },
+      "chart": {
+        "share": "ennyit számít a szem",
+        "blur": "a szem szórása, °"
+      },
+      "play": {
+        "title": "Szólaltassa meg a bábot",
+        "hint": "Mit gondol: honnan jön a hang, amikor a kép elmosódik?",
+        "caption": "Minden harang azt mutatja, milyen gyakran hová esik egy jelzés; minél keskenyebb, annál pontosabb. Minden szó egy pontot tesz minden sorba, a legújabb egy nagyot. A skálán kívüli pontok hiányoznak. A színpad elmosódottsága csak jelzi a szem szórását.",
+        "clear": "Tiszta",
+        "equal": "Mint a fül",
+        "fog": "Sűrű köd",
+        "eye": "A szem szórása",
+        "eye_hint": "Általában ennyit téved a szem, amikor meg kell mondania, hol mozog a száj. Minél elmosódottabb a kép, annál többet.",
+        "ear": "A fül szórása",
+        "ear_hint": "Általában ennyit téved a fül egyedül, amikor meg kell mondania, honnan jön a hang.",
+        "apart": "A két száj távolsága",
+        "apart_hint": "Az Ön helyéről nézve, oldalirányban. 3 m távolságból 8° éppen 42 cm.",
+        "heard_tile": "Itt halljuk",
+        "heard_note": "átlagosan, a hasbeszélő szájától",
+        "share_tile": "Ennyit számít a szem",
+        "share_note": "a többi a fülé",
+        "spread_tile": "A kettő együttes szórása",
+        "spread_note": "kisebb, mint bármelyik érzéké külön",
+        "status": {
+          "eye": "A szem pontosabb a fülnél. Ebben a modellben a hangot átlagosan {{heard}}°-kal a hasbeszélő mellett halljuk; a báb szája {{apart}}°-nál van.",
+          "ear": "Most a fül pontosabb a szemnél. Ebben a modellben a hangot átlagosan csak {{heard}}°-kal a hasbeszélő mellett halljuk; a báb szája {{apart}}°-nál van.",
+          "middle": "A szem és a fül egyformán pontos. Ebben a modellben a hangot átlagosan {{heard}}°-nál halljuk, félúton a hasbeszélő és a báb {{apart}}°-nál lévő szája között."
+        },
+        "silent": "A báb még nem szólt semmit.",
+        "counted": "Kimondott szavak: {{said}}. A bábhoz közelebb hallottuk, mint a hasbeszélőhöz: {{heard}}. Csak füllel ennyi lenne: {{ear}}."
+      },
+      "sweet": {
+        "trick": "Senki sem dobja el a hangját. Az agynak két jelzése van arról, honnan jön, és ezeket átlagolja; a pontosabb többet számít. Tiszta látásnál ez szinte mindig a szem: ebben a modellben 95 % a súlya, és a hang a 8°-ból 7,6°-ot csúszik át a bábhoz.",
+        "blur": "De a szem nem azért győz, mert szem. Ha a kép annyira elmosódott, hogy mindkettő egyformán szór, a hangot középen halljuk. 30°-os szórásnál a szem már csak 9 %-ot számít, és a hang szinte a hasbeszélőnél marad.",
+        "caption": "Ennyit számít a szem ebben a modellben, ha a fül szórása 9,2°. A három pont a fenti három kép: tiszta, mint a fül és sűrű köd.",
+        "gain": "A tévedés valami hasznosnak az ára. Ha a kép és a hang tényleg összetartozik, az átlag pontosabb, mint bármelyik érzék külön. Itt tiszta látásnál a modellben 100 szóból 96 esik közelebb a bábhoz; csak füllel 33 lenne. A tévé is ebből él: a hangok mintha az ajkakról jönnének, nem a hangszóróból."
+      },
+      "model": {
+        "intro": "Ha valakit újra meg újra megkérdezünk, honnan jön egy hang, a válaszok nem mind ugyanarra a pontra esnek. Haranggörbeként szóródnak körülötte. A szemnél ugyanez a helyzet, csak többnyire szűkebben. A harang szélességét a σ szórás adja meg: a válaszok körülbelül kétharmada legfeljebb ennyit téved. Kezdetben itt a szem szórása 2,14°, a fülé 9,2°, vagyis 4,3-szer akkora.",
+        "weight": "Ennyit számít a szem. Minden érzék súlya egy osztva a szórása négyzetével. Tiszta látásnál ezért a szem körülbelül 18-szor annyit számít, mint a fül, 95 % áll 5 %-kal szemben.",
+        "place": "Átlagosan itt halljuk a hangot, a hasbeszélő szájától mérve: a szem hányadával eltolva a báb felé.",
+        "spread": "Ennyire szór az átlag. Mindig kevésbé, mint bármelyik érzék külön. Tiszta látásnál a fül csak keveset tesz hozzá: 2,14° helyett 2,08°. Ha mindkettő 9,2°-ot szór, 6,5° marad.",
+        "measured": "David Alais és David Burr (2004) fényfoltokkal és kattanásokkal mérte ezt meg. A jól látható foltok magukhoz húzták a hangot. A nagyon elmosódottaknál fordítva volt, a hang húzta a képet. A kettő között a válasz középre esett. A kezdeti szórások, 2,14° és 9,2°, egy másik munkából valók, Konrad Körding és mások (2007) mérték laboratóriumban, rövid képekkel és zajokkal, nem színpadon.",
+        "untrained": "Az ember nem mindig számol ilyen tisztán. David Meijer és mások 2019-ben 36 gyakorlatlan emberrel ismételték meg a kísérletet. A szórás átlagosan úgy csökkent, ahogy a modell mondja. A szem viszont többet számított, mint amennyi a modell szerint jár neki.",
+        "one_source": "A modell ráadásul adottnak veszi, hogy a száj és a hang összetartozik. A valóságban az agynak előbb ezt is el kell döntenie. Körding és mások kísérletében a kép kevésbé tolta el a hangot, mint ha az emberek biztosak lettek volna ebben. A színpadon ezért mozgatja a hasbeszélő a báb száját a szavak ütemére, a sajátját pedig alig.",
+        "to_locate": "Miből veszi észre egyáltalán a fül, honnan jön egy hang:",
+        "to_soundflash": "A fül is becsaphatja a szemet, és ott az agy eldönti, összetartozik-e a kettő:"
+      },
+      "computed": {
+        "closed": "Itt nincs differenciálegyenlet. A hely és a szórás a háttér három képletéből következik. Csak az egyes szavakat sorsoljuk.",
+        "word": "Egy szó: a fül egy helyet olvas le, amely a hasbeszélő körül szór, a szem egy másikat, amely a báb körül. A szót a kettő súlyozott átlagánál halljuk.",
+        "draws": "Egy szó két véletlen száma véletlengenerátorból jön, és a haranggörbét követi. Ugyanazok maradnak, amikor Ön egy csúszkát mozgat: a pontok vándorolnak, a szerencse nem változik. Az újraindítás újakat húz.",
+        "left_out": "Nincs a modellben: hogy az agy egyáltalán összekapcsolja-e a szájat és a hangot, hogy a gyakorlatlanok jobban bíznak a szemükben, a magasság és a távolság, és a szinte ajkak nélküli beszéd művészete. Ezért itt a báb vonzása nagy távolságnál sem gyengül."
+      },
+      "symbols": {
+        "wV": "a szem súlya, 0 és 1 között",
+        "sV": "a szem szórása",
+        "sA": "a fül szórása",
+        "sAV": "a kettő együttes szórása",
+        "d": "távolság a hasbeszélő szájától a bábéig",
+        "heard": "ahol átlagosan halljuk a hangot",
+        "both_spreads": "a fül és a szem szórása",
+        "xA": "ahová a fül ezt a szót teszi",
+        "xV": "ahol a szem látja",
+        "s": "ahol halljuk",
+        "z": "két véletlen szám a nulla körüli, 1 szórású haranggörbéből"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ventriloquist_wV": "a szem súlya, 0 és 1 között",
+        "ventriloquist_sV": "a szem szórása",
+        "ventriloquist_sA": "a fül szórása",
+        "ventriloquist_sAV": "a kettő együttes szórása",
+        "ventriloquist_d": "távolság a hasbeszélő szájától a bábéig",
+        "ventriloquist_heard": "ahol átlagosan halljuk a hangot",
+        "ventriloquist_x": "egy hely, a hasbeszélő szájától mérve",
+        "ventriloquist_p": "a két haranggörbe összeszorozva",
+        "ventriloquist_w": "a szem tetszőleges súlya, 0 és 1 között"
+      },
+      "cases": {
+        "ventriloquist": {
+          "weight": {
+            "title": "Tiszta látásnál a szem 95 %-ot számít",
+            "setting": "Szem 2,14°, fül 9,2°, távolság 8°.",
+            "reads": "A szem súlya: a fül szórásának négyzete osztva a két négyzet összegével.",
+            "why": "Azt ellenőrzi, hogy a pontosabb érzék számít többet, nem a pontatlanabb. A két négyzetet felcserélve 5 % jönne ki."
+          },
+          "spread": {
+            "title": "Együtt 2,08° a szórásuk",
+            "setting": "Szem 2,14°, fül 9,2°, távolság 8°.",
+            "reads": "A két szórás szorzata osztva négyzetösszegük gyökével.",
+            "why": "Azt ellenőrzi, hogy két érzék együtt pontosabb, mint a jobbik egyedül. Egy egyszerű átlag, amely mindkettőt egyformán veszi, itt 4,7°-ot szórna, többet, mint a szem egyedül."
+          },
+          "middle": {
+            "title": "Ha mindkettő egyformán szór, a hang középről jön",
+            "setting": "Szem 9,2°, fül 9,2°, távolság 8°.",
+            "reads": "A két száj távolságának fele.",
+            "why": "Azt az esetet ellenőrzi, amelyet Alais és Burr a kettő között talált: egyik érzék sem uralkodik, és a válasz a középső helyzetet követi. Ha a szemnek eleve elsőbbsége volna, a bábnál lenne."
+          },
+          "product": {
+            "title": "Két harang szorzata 7,59°-ot ad",
+            "setting": "Szem 2,14°, fül 9,2°, távolság 8°.",
+            "reads": "Annak a görbének a közepe, amely a két harang helyenkénti szorzásából adódik.",
+            "why": "Más úton ellenőrzi a súlyozott átlagot: egy hely akkor valószínű, ha mindkét jelzéshez illik.",
+            "step": "Hogy két haranggörbe szorzata ismét haranggörbe, Körding és mások munkájában áll. Itt pontonként összegezzük, századfokos lépésekben −80°-tól 80°-ig, a súly képlete nélkül."
+          },
+          "least": {
+            "title": "Semmilyen más súly nem szór kevésbé",
+            "setting": "Szem 2,14°, fül 9,2°, távolság 8°.",
+            "reads": "A legkisebb szórás, amely a szem bármely súlyával elérhető.",
+            "why": "Azt ellenőrzi, hogy a modell tényleg a lehető legjobb átlagot veszi, nem csak egy észszerűt.",
+            "step": "Hogy ez az átlag szór a legkevésbé, Meijer és mások munkája mondja. Itt a súlyt keressük, nem kiszámítjuk: a 0-tól 1-ig tartó szakaszt 80-szor rövidítjük harmadával, mindig a rosszabbik oldalon."
+          },
+          "swapped": {
+            "title": "Szem és fül felcserélve: a hang 0,41°-nál marad",
+            "setting": "Szem 9,2°, fül 2,14°, távolság 8°.",
+            "reads": "A távolság szorozva azzal a súllyal, amely tiszta látásnál a fülnek maradt.",
+            "why": "Azt ellenőrzi, hogy a modell egyik érzéket sem részesíti előnyben. Ugyanazok a számok felcserélve a tükörképet kell adják, ahogy Alais és Burr nagyon elmosódott képeknél találta: a hang húzza a képet.",
+            "step": "A súlyok képlete Meijer és mások munkájában áll. Ha a szem és a fül szórást cserél, súlyt is cserél: a 8° 5,1 %-a."
+          }
+        }
+      }
+    }
+  }
+}

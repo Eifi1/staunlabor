@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "zeroknowledge": {
+      "at": {
+        "game": "Egy térképet három színnel úgy színeztek ki, hogy két szomszéd soha ne legyen egyforma. Az Önnel szemben ülő azt állítja, hogy ismer ilyen színezést, de nem mutatja meg: minden országot sapka takar. Ön megnevez egy határt, és a két országáról leveszik a sapkát. Ha a színek egyformák, blöff volt.",
+        "try": "Ezután mindent újra letakarnak, és a három színt véletlenszerűen felcserélik egymással. Aztán Ön tovább kérdez. Először olyasvalaki feleljen, aki ismeri a színezést, aztán olyan, aki blöfföl."
+      },
+      "view_map": "Térkép letakart országokkal: a kérdezett határnál kettő látszik",
+      "view_notes": "Az Ön jegyzetei a térképen: melyik ország milyen színeket mutatott eddig",
+      "view_chart": "Diagram: mekkora eséllyel vészel át egy blöff ennyi kört",
+      "view_tapes": "Két film, nyolc-nyolc kör: egy határnál mindig két különböző szín",
+      "chart": {
+        "axis": "Körök",
+        "map": "ezen a térképen",
+        "half": "ha minden második kérdés leleplezi a blöfföt",
+        "enough": "még 1 %",
+        "now": "eddig"
+      },
+      "play": {
+        "title": "Kérdezzen rá egy határra",
+        "hint": "Koppintson egy határra, vagy kérdezzen a véletlen. A kör, a négyzet és a háromszög mindig ugyanazt a három színt jelöli.",
+        "ask": "Véletlen határ",
+        "series": "+{{rounds}} kör",
+        "caption": "Szürke kérdőjellel: letakarva. Vastag vonal: a kérdezett határ, piros, ha a két szín egyforma. Az üres foltok tavak.",
+        "notes_caption": "Az Ön jegyzetei: melyik ország hányszor mutatta az egyes színeket. Mivel a színeket minden körben felcserélik, idővel minden ország mindhármat megmutatja, és ez semmit sem árul el.",
+        "notes_caption_known": "Az Ön jegyzetei: csere nélkül minden látott szín a következő körben is érvényes. Darabról darabra kirajzolódik a színezés.",
+        "chart_caption": "Mekkora eséllyel marad ennyi körön át rejtve egy blöff, amelyben csak egy határ hibás.",
+        "prover": "Az Önnel szemben ülő",
+        "provers": {
+          "knows": "Ismer egy színezést",
+          "cheats": "Blöfföl"
+        },
+        "map": "Térkép",
+        "map_borders": "{{borders}} határ",
+        "shuffle": "Színcsere minden kör előtt",
+        "shuffle_hint": "Csere nélkül a bizonyítás lassanként az egész titkot elárulja.",
+        "shuffle_cheat": "Aki blöfföl, mindig cserél: különben egy ország színei idővel ellentmondanának egymásnak.",
+        "peek": "Benézni minden sapka alá",
+        "peek_hint": "Csak a megértéshez: az igazi bizonyításban ezt soha nem látja. Blöffnél a hibás határ piros.",
+        "rounds_tile": "Lejátszott körök",
+        "cheat_tile": "Esély, hogy egy blöff idáig jut",
+        "half_tile": "Ugyanez, ha minden második kérdés talál",
+        "needed_tile": "Ennyi kör, míg legfeljebb 1 % lesz",
+        "status": {
+          "start": "Még minden le van takarva. Melyik határra kérdez rá?",
+          "running": "Véletlen határok kerülnek sorra …",
+          "passed": "A(z) {{round}}. kör sikerült: két különböző szín. Véletlen kérdéseknél egy blöff {{percent}} % eséllyel jutna idáig.",
+          "passed_tiny": "A(z) {{round}}. kör sikerült: két különböző szín. Véletlen kérdéseknél egy blöff 0,01 %-nál kisebb eséllyel jutna idáig.",
+          "caught": "{{round}}. kör: kétszer ugyanaz a szín. A blöff lelepleződött.",
+          "known_some": "De már {{known}} ország színét ismeri a {{countries}} közül.",
+          "known_all": "De most már mind a {{countries}} ország színét ismeri: a titok kiderült."
+        }
+      },
+      "model": {
+        "intro": "Egy térképnek m határa van. Egyetlen mondatot kell bizonyítani: „Ismerek olyan háromszínű színezést, amelyben nincs két egyforma szomszéd.” Maga a színezés titok marad.",
+        "honest": "Aki ismer egy színezést, minden kört teljesít: minden határnál két különböző szín van, a csere után is. Aki nem ismer, annál legalább egy határnál két egyforma szín van, és csak remélheti, hogy Ön nem arra kérdez rá.",
+        "one": "Ekkora eséllyel vészel át egy blöff egy kört, ha csak egy határ hibás, és Ön véletlenszerűen kérdez. 20 határnál ez 95 %.",
+        "many": "Az esély minden körben ugyanannyiszorosára csökken. 20 határnál 20 kör után még 35,8 %. Ekkor még senki sem lehet biztos.",
+        "enough": "Ennyi kör kell, míg egy blöff esélye legfeljebb 1 % lesz: 10 határnál 44, 20-nál 90, 30-nál 136. 20 határnál 270 kör után egymilliomod alatt van.",
+        "meaning": "A szám azt mondja meg, milyen gyakran jutna el idáig egy blöff. Nem azt, hogy mekkora eséllyel blöfföl az Önnel szemben ülő. Teljesen kizárni a blöfföt sosem lehet.",
+        "cave": "Gyorsabban megy, ha minden második kérdés leleplezi a blöfföt. Az ismert példa egy gyűrű alakú barlang, amelynek ajtaját csak egy varázsszó nyitja: valaki balról vagy jobbról bemegy, és Ön csak ezután kiáltja be, melyik oldalon jöjjön ki. A szó nélkül ez csak minden második alkalommal sikerül.",
+        "half": "A barlangban minden kör felezi az esélyt. 20 kör után nagyjából egy a millióhoz marad.",
+        "caps": "Minden a sapkákon múlik: Ön nem nézhet be alájuk, és a másik a kérdés után már semmit sem változtathat alattuk. Számítógépek között titkosított üzenet lép a helyükre, amelyet később fel lehet nyitni, de kicserélni már nem. A bizonyítás ekkor annyira biztos, mint ez a titkosítás.",
+        "history": "Az ilyen, semmit el nem áruló bizonyítások ötlete Shafi Goldwassertől, Silvio Micalitól és Charles Rackofftól származik (1985). A háromszínű bizonyítást Oded Goldreich, Silvio Micali és Avi Wigderson találta meg. Messzire visz: a feladatok egész osztálya, amelyeknek a megoldása gyorsan ellenőrizhető, lefordítható ilyen színezésre, feltéve, hogy létezik biztonságos titkosítás.",
+        "use": "Rokon eljárásokkal bizonyítható egy webhelynek, hogy valaki elmúlt 18 éves, anélkül hogy megadná a nevét vagy a származási országát: csak azt bizonyítja, hogy érvényesen aláírt útlevele van ezzel a korral.",
+        "more": "Még több a térképekről és a megosztott titkokról:"
+      },
+      "computed": {
+        "maps": "A három térkép ehhez az oldalhoz készült: 7, 12 és 17 ország 10, 20 és 30 határral. A böngésző országról országra keres színezést, és visszavesz egy színt, ha elakad.",
+        "rounds": "Egy véletlengenerátor minden körben kihúzza a három szín hat lehetséges cseréjének egyikét és kérésre a határt is. 400 kör után vége.",
+        "cheat": "A blöff itt olyan jó, amilyen csak lehet: egyetlen határ hibás, és ezt minden körben újra kisorsolják. Egy rosszabb blöff hamarabb lelepleződik.",
+        "left_out": "Ilyen kis térképet bárki kiszínez; a titok itt csak játék. A bizonyítás olyan feladatoknál válik hasznossá, amelyeknek a megoldását számítógép sem találja meg ésszerű idő alatt."
+      },
+      "sweet": {
+        "films": "Mit látott valójában sok kör után? Íme két film. Az egyik nyolc kört mutat valakivel, aki ismeri a színezést. A másik kitalált: térkép nélkül sorsolták. Melyik az igazi?",
+        "film_a": "A film",
+        "film_b": "B film",
+        "caption": "Minden pár fölött a kérdezett határ száma áll, alatta a két szín.",
+        "which": "Az A film az igazi, de ezt nem lehet látni. A csere miatt minden határ egyforma gyakran mutatja a hat lehetséges színpár mindegyikét, akár ismer valaki egy színezést, akár csak kockát dob.",
+        "pairs": "Az első szín három közül az egyik, a második a maradék kettő egyike. Így minden pár a körök hatodában fordul elő.",
+        "live": "Amit Ön maga is kisorsolhatott volna, az semmi újat nem árul el. Csak az győzte meg, hogy Ön kérdezett, mégpedig akkor, amikor már minden le volt takarva. Ezért a film senki mást nem győz meg: a kérdésekben előre megegyezhettek.",
+        "answer": "Bizonyítható tehát egy titok anélkül, hogy elárulnánk? Igen, egy kis kétség marad csak, amelyet Ön minden körrel tovább csökkent. Csak az derül ki, hogy a másik ismeri a színezést."
+      },
+      "symbols": {
+        "m": "a térkép határainak száma",
+        "n": "a körök száma",
+        "N": "a szükséges körök száma, egész szám",
+        "p1": "esély, hogy egy blöff átvészel egy kört",
+        "pn": "esély, hogy egy blöff átvészel n kört",
+        "hn": "ugyanez az esély, ha minden második kérdés talál",
+        "ln": "természetes logaritmus",
+        "w": "egy adott színpár aránya a körökben"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "zeroknowledge_m": "a térkép határainak száma",
+        "zeroknowledge_n": "a körök száma",
+        "zeroknowledge_N": "a szükséges körök száma, egész szám",
+        "zeroknowledge_p": "esély, hogy egy blöff átvészel ennyi kört",
+        "zeroknowledge_R": "teljesített körök"
+      },
+      "cases": {
+        "zeroknowledge": {
+          "one": {
+            "title": "Egy kör",
+            "setting": "Térkép 20 határral, 1 kör valakivel, aki ismer egy színezést.",
+            "reads": "A Cornell Egyetem jegyzete (2011): egy blöff minden körben 1 − 1/m eséllyel jut tovább. 20 határnál ez 95 %.",
+            "why": "Azt az alapelemet ellenőrzi, amelyből minden más szám következik."
+          },
+          "two": {
+            "title": "Kétszer szerencse",
+            "setting": "Térkép 30 határral, 2 kör valakivel, aki ismer egy színezést.",
+            "reads": "Matthew Green (2014): a blöff kétszer egymás után (E − 1)/E · (E − 1)/E eséllyel sikerül. 1000 helyett 30 határnál ez 93,4 %.",
+            "why": "Azt ellenőrzi, hogy a körök esélyei összeszorzódnak."
+          },
+          "many": {
+            "title": "Ötször annyi kör, mint határ",
+            "setting": "Térkép 10 határral, 50 kör valakivel, aki ismer egy színezést.",
+            "reads": "A Cornell Egyetem jegyzete (2011): (1 − 1/m) a körök számára mint hatványra emelve. A 0,9 ötvenedik hatványa 0,515 %.",
+            "why": "Ott ellenőrzi a görbét, ahol már majdnem leért."
+          },
+          "half": {
+            "title": "Hússzor a barlangban",
+            "setting": "Térkép 20 határral, 20 kör valakivel, aki ismer egy színezést.",
+            "reads": "Wikipédia: akinek csak minden második alkalommal sikerül, annak hússzor egymás után 1 a 2²⁰-hoz eséllyel, vagyis nagyjából egy a millióhoz.",
+            "why": "A szaggatott görbét és a hozzá tartozó csempét ellenőrzi."
+          },
+          "honest": {
+            "title": "Aki tudja, mindig teljesít",
+            "setting": "Térkép 30 határral, 400 kör valakivel, aki ismer egy színezést.",
+            "reads": "Wikipédia: ha az állítás igaz, egy becsületes ellenőrt egy becsületes bizonyító meggyőz. Tehát mind a 400 körnek sikerülnie kell.",
+            "why": "A színezést és a cserét ellenőrzi: egyetlen hiba hamarabb véget vetne a bizonyításnak."
+          },
+          "enough": {
+            "title": "Mikor elég?",
+            "setting": "Térkép 20 határral, 90 kör valakivel, aki ismer egy színezést.",
+            "reads": "Kézzel: körönként 0,95 eséllyel 90 kör után csökken először legfeljebb 1 %-ra.",
+            "why": "A diagram szaggatott függőleges vonalát ellenőrzi.",
+            "step": "A legkisebb egész n-t keressük, amelyre 0,95ⁿ ≤ 0,01. Logaritmussal: n ≥ ln 100 / −ln 0,95 = 4,6052 / 0,051293 = 89,78, tehát 90 kör."
+          }
+        }
+      }
+    }
+  }
+}

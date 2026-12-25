@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "handwarmer": {
+      "at": {
+        "bag": "Un sacchetto piatto di tessuto, confezionato senz’aria. Dentro ci sono polvere di ferro, acqua, sale, carbone attivo e qualcosa che trattiene l’acqua.",
+        "open": "Una volta aperto si scalda, senza pila e senza fiamma, e resta caldo per molte ore. Poi è esaurito.",
+        "you": "Scelga quanta aria passa dal tessuto e lasci correre il tempo. Ogni tanto richiuda anche il sacchetto senz’aria."
+      },
+      "view_scene": "Il sacchetto con i suoi granelli di ferro, grigi o già bruni di ruggine; dai lati arriva ossigeno",
+      "view_temp": "La temperatura del sacchetto in 48 ore",
+      "view_trick": "La potenza del sacchetto in 48 ore con poca aria, con aria media e con molta aria",
+      "scene": {
+        "rusted": "{{n}} % arrugginito"
+      },
+      "chart": {
+        "axis_temp": "Temperatura (°C)",
+        "axis_power": "Potenza (W)",
+        "axis_hours": "Ore dall’apertura",
+        "air": "{{l}} L/h di aria",
+        "caption": "Marcato è ciò che è già stato, pallido ciò che deve venire. Tratteggiati: 40 °C, da lì il sacchetto conta come caldo. In azzurro le ore nell’involucro senz’aria.",
+        "trick_caption": "Tre volte lo stesso ferro, tre tessuti diversi. Se ogni sacchetto arriva alla fine, l’area sotto le tre curve è la stessa: 155 kJ."
+      },
+      "play": {
+        "title": "Aprire e lasciare arrugginire",
+        "hint": "Faccia partire il tempo. Provi poi molta aria, abiti sottili e un posto freddo.",
+        "caption": "Le coppie di punti sono ossigeno. Più ferro arrugginisce, più in fretta arrivano e più granelli diventano bruni. In realtà i granelli sono molti di più e molto più piccoli.",
+        "shut": "Chiudere senz’aria",
+        "unpack": "Aprire di nuovo",
+        "air": "Aria attraverso il tessuto",
+        "air_hint": "Quanta aria fresca raggiunge il ferro in un’ora. Il segno: 2,7 litri, come in questa pagina.",
+        "cloth": "Abiti intorno al sacchetto",
+        "cloth_hint": "Trattengono il calore. Nel modello non cambiano la quantità d’aria.",
+        "around": "Temperatura intorno agli abiti",
+        "around_hint": "Vicino al corpo contiamo 30 °C, in una stanza 20 °C. Così caldo è anche il sacchetto all’apertura.",
+        "iron": "Ferro nel sacchetto",
+        "iron_hint": "Più ferro vuol dire più calore. Il segno: 21 g, come in un sacchetto con 35 g di contenuto.",
+        "peak": "Al massimo",
+        "peak_after": "Succede dopo",
+        "warm": "Sopra i 40 °C",
+        "warm_note": "dopo 48 ore è ancora caldo",
+        "average": "In media, finché supera i 40 °C",
+        "average_note": "non arriva mai a 40 °C",
+        "heat": "Calore nel ferro",
+        "litres": "Aria per tutto il ferro",
+        "heavier": "Ossigeno che lega",
+        "loss": "Perdita di calore",
+        "speeds": {
+          "1": "1 h al secondo",
+          "4": "4 h al secondo"
+        },
+        "status": {
+          "start": "Appena aperto: {{t}} °C.",
+          "warming": "Si sta scaldando: {{t}} °C. La ruggine dà {{w}} W.",
+          "warm": "È caldo: {{t}} °C. La ruggine dà {{w}} W.",
+          "cooling": "Si raffredda: {{t}} °C. È arrugginito il {{rusted}} % del ferro.",
+          "shut": "Chiuso senz’aria, non arrugginisce niente. Il sacchetto è a {{t}} °C e {{iron}} g di ferro aspettano.",
+          "end": "Dopo 48 ore l’orologio si ferma: {{t}} °C, è arrugginito il {{rusted}} % del ferro."
+        }
+      },
+      "model": {
+        "answer": "Il ferro nel sacchetto arrugginisce, e arrugginire libera calore. Ogni quattro atomi di ferro prendono dall’aria tre molecole di ossigeno.",
+        "heat": "Sotto c’è quanto calore ne viene: le moli di ferro nel sacchetto, per metà del calore di formazione dell’ossido, perché dentro ci sono due ferri.",
+        "heat_numbers": "Così 21 g di ferro danno 155 kJ, che arrugginiscano in fretta o piano. Per questo serve l’ossigeno di 32 litri d’aria, di cui legano 9 g.",
+        "brakes": "Due cose frenano, una dopo l’altra: l’aria deve attraversare il tessuto, e poi il ferro deve prenderla. I tempi delle due si sommano.",
+        "brakes_numbers": "Nel punto più caldo, a 57 °C, l’aria da sola permetterebbe 3,6 W, il ferro da solo 6,0 W. Insieme fanno 2,2 W.",
+        "iron": "Il ferro stesso arrugginisce tanto più in fretta quanto più ne resta e quanto più è caldo.",
+        "iron_numbers": "A 60 °C va 2,7 volte più in fretta che a 30 °C. Lo si ricava dai 28 kJ/mol che il chimico Peter Bützer ha stimato su uno scaldamani. Solo il ferro macinato fine e il sale lo rendono abbastanza rapido.",
+        "cold": "Perciò il caldo aiuta a scaldarsi. Con 20 invece di 30 °C intorno agli abiti, il sacchetto del modello arriva solo a 42 °C, e a 0 °C solo a 11 °C. Nel modello ha quindi bisogno del calore del corpo. Il sacchetto di Bützer, però, cominciò a reagire anche a 5 °C.",
+        "safe": "Secondo la norma giapponese uno scaldamani non deve superare i 70 °C. La città di Tokyo esige sulla confezione avvertenze sulle ustioni a bassa temperatura, sul sonno, e sui bambini e le persone con pelle sensibile.",
+        "to_heatpack": "Ci sono anche scaldamani che si ricaricano. Il nostro cuscinetto con 150 g di sale dà 34 kJ, ma ogni volta di nuovo:",
+        "to_rust": "Dove la ruggine non è gradita, e come trattenerla:"
+      },
+      "symbols": {
+        "Q": "calore che il ferro dà in tutto",
+        "m": "massa del ferro",
+        "M": "massa di una mole di ferro, 55,845",
+        "H": "calore liberato quando si forma una mole di ossido di ferro, 824,2",
+        "P": "potenza del sacchetto",
+        "Pair": "potenza se frenasse solo il tessuto",
+        "PFe": "potenza se frenasse solo il ferro",
+        "k": "numero proprio di questa polvere di ferro",
+        "m_left": "ferro non ancora arrugginito",
+        "E": "energia di attivazione, 28 000",
+        "R": "costante dei gas, 8,314",
+        "T": "temperatura sopra lo zero assoluto",
+        "C": "calore che il sacchetto prende per grado",
+        "T_bag": "temperatura del sacchetto",
+        "t": "tempo",
+        "G": "perdita di calore attraverso gli abiti per grado",
+        "Ta": "temperatura intorno agli abiti",
+        "q": "calore da un grammo di ferro, 7380"
+      },
+      "computed": {
+        "system": "Il sacchetto si scalda finché la ruggine dà più di quanto esce dagli abiti. Intanto il ferro è sempre meno.",
+        "steps": "Le due equazioni si calcolano insieme, a passi di 30 secondi per 48 ore.",
+        "chosen": "Il sacchetto è quello di un brevetto americano: 35 g di contenuto, di cui 60 % ferro e 20 % acqua. Lì restò caldo da 18 a 20 ore, in media a 48-52 °C. I 2,7 litri d’aria all’ora, i 9 mm di abiti e i 30 °C non stanno nel brevetto. Li abbiamo scelti perché il modello vi corrisponda. Il brevetto non dice da quale temperatura conta; noi contiamo da 40 °C, come la norma giapponese.",
+        "second": "Una prova è il secondo sacchetto del brevetto, il cui tessuto lascia passare un terzo di aria in più. Nella media il modello ha ragione, con 52 °C. Ma con 65 °C si scalda un po’ troppo, e con 17 ore resta caldo un po’ troppo a lungo; si misurarono da 60 a 63 °C e da 14 a 16 ore.",
+        "scales": "Una cosa non torna: secondo il calcolo un sacchetto di quasi 17 g con il 60 % di ferro dovrebbe pesare circa 4 g in più. Sulla bilancia di Bützer un sacchetto di quel peso guadagnò solo 0,2 g. Lui lasciò aperto il perché. Se intanto evapora acqua, il sacchetto diventa più leggero.",
+        "left_out": "Restano fuori l’acqua che evapora e così raffredda, l’acqua nella ruggine e l’aria già presente nella polvere all’apertura. Un sacchetto vero perciò all’inizio si scalda più in fretta. Quanto in fretta può arrugginire il ferro da solo l’abbiamo stimato solo in modo approssimativo dalla prova di Bützer in ossigeno puro. In aria il suo sacchetto si scaldò circa un terzo più lentamente di quanto dia la nostra formula per il ferro da solo; lì però frenava anche il tessuto."
+      },
+      "sweet": {
+        "trick": "Il trucco è il tessuto. Lascia passare così poca aria che il ferro non arrugginisce tutto in una volta.",
+        "numbers": "Quanto calore esce lo decide il ferro. Il tessuto lo distribuisce. Con 1,5 litri d’aria all’ora il sacchetto del modello arriva al massimo a 46 °C e resta 23 ore sopra i 40 °C. Con 4 litri sono 69 °C, ma solo 16 ore.",
+        "hot": "Senza questo freno scotterebbe: il ferro caldo arrugginisce più in fretta, e questo lo scalda ancora di più. Bützer mise una miscela sua in un tessuto rado. In circa mezz’ora superò gli 80 °C.",
+        "shut": "Senz’aria la ruggine si ferma. Chi chiude il sacchetto senz’aria tiene il resto per dopo. Nel modello, con una pausa di otto ore, resta caldo in tutto quanto senza pausa."
+      }
+    },
+    "checks": {
+      "cases": {
+        "handwarmer": {
+          "heat": {
+            "title": "Calore da 21 g di ferro: 155 kJ",
+            "setting": "21 g di ferro, cioè il 60 % di 35 g di contenuto.",
+            "reads": "L’equazione di «Science in School» e l’entalpia di formazione dell’ossido di ferro, −824,2 kJ/mol.",
+            "why": "Verifica tutto il calore che c’è nel sacchetto.",
+            "step": "21 g divisi per 55,845 g/mol sono 0,376 mol di ferro. Due ferri formano un Fe₂O₃, quindi a ciascuno tocca la metà di 824,2 kJ. Il prodotto è 155,0 kJ."
+          },
+          "oxygen": {
+            "title": "Ossigeno nella ruggine: 9,0 g",
+            "setting": "21 g di ferro, del tutto arrugginiti.",
+            "reads": "Secondo l’equazione ci sono tre O₂ per quattro Fe.",
+            "why": "Verifica quanto ossigeno serve al ferro; da lì segue l’aria.",
+            "step": "A 0,376 mol di ferro servono tre quarti di altrettanto O₂, cioè 0,282 mol. Per 31,998 g/mol fa 9,02 g."
+          },
+          "hours": {
+            "title": "Caldo per 19 ore",
+            "setting": "Il primo sacchetto del brevetto, con 2,7 L/h di aria, 9 mm di abiti e 30 °C.",
+            "reads": "Per dieci sacchetti indossati il brevetto dà da 18 a 20 ore; qui c’è il centro.",
+            "why": "Verifica la durata. Aria e abiti sono scelti perché corrisponda; è ammessa un’ora da entrambe le parti."
+          },
+          "average": {
+            "title": "50 °C in media",
+            "setting": "Lo stesso sacchetto, in media finché supera i 40 °C.",
+            "reads": "Il brevetto dà da 48 a 52 °C; qui c’è il centro.",
+            "why": "Verifica la temperatura insieme alla durata. Anche per questa sono scelti aria e abiti; sono ammessi 2 °C da entrambe le parti."
+          },
+          "second": {
+            "title": "Il sacchetto con più aria: 61,5 °C",
+            "setting": "Il secondo sacchetto del brevetto: stesso contenuto, 3,6 invece di 2,7 L/h di aria.",
+            "reads": "100 cm³ d’aria impiegano 6000 invece di 8000 secondi ad attraversare il tessuto. Il brevetto misurò al massimo da 60 a 63 °C; qui c’è il centro.",
+            "why": "Verifica il modello su un sacchetto per cui non si è scelto nulla. Si scalda quasi 4 °C di troppo; è ammesso il 7 %."
+          },
+          "shut": {
+            "title": "Senz’aria: dopo 20 minuti ancora l’11 %",
+            "setting": "Il sacchetto viene chiuso senz’aria dopo 3 ore. L’orologio sta 20 minuti più avanti.",
+            "reads": "Bützer scrive che la ruggine si ferma in un sacchetto di plastica. Allora il sacchetto si raffredda soltanto.",
+            "why": "Verifica che senz’aria non nasca più calore. Si confronta di quanto è ancora più caldo di ciò che ha intorno.",
+            "step": "21 g di ferro, 7 g d’acqua e 7 g del resto prendono 45,0 J per grado, e ne escono 0,083 W per grado. Dopo 1200 secondi resta e alla meno 2,22, cioè il 10,9 %."
+          }
+        }
+      },
+      "symbols": {
+        "handwarmer_m": "massa del ferro",
+        "handwarmer_M": "massa di una mole di ferro, 55,845",
+        "handwarmer_Q": "calore che il ferro dà in tutto",
+        "handwarmer_H": "calore quando si forma una mole di ossido di ferro",
+        "handwarmer_mO": "massa dell’ossigeno",
+        "handwarmer_MO": "massa di una mole di O₂",
+        "handwarmer_t40": "tempo sopra i 40 °C",
+        "handwarmer_Tmean": "temperatura media finché supera i 40 °C",
+        "handwarmer_V1": "aria attraverso il tessuto del primo sacchetto",
+        "handwarmer_V2": "aria attraverso il tessuto del secondo sacchetto",
+        "handwarmer_Tmax": "temperatura più alta",
+        "handwarmer_T": "temperatura del sacchetto",
+        "handwarmer_Ta": "temperatura intorno agli abiti",
+        "handwarmer_T0": "temperatura alla chiusura",
+        "handwarmer_G": "perdita di calore attraverso gli abiti per grado",
+        "handwarmer_t": "tempo dalla chiusura",
+        "handwarmer_C": "calore che il sacchetto prende per grado"
+      }
+    }
+  }
+}

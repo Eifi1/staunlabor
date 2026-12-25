@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "gasthermometer": {
+      "at": {
+        "flasks": "Trois ballons de verre fermés, chacun avec un gaz différent et un manomètre : hydrogène, azote et dioxyde de carbone. On les plonge dans des bains entre la glace fondante et l’eau bouillante, et l’on relève chaque fois la pression.",
+        "lines": "Plus le bain est froid, plus la pression est faible. Reportées sur un graphique, les mesures de chaque gaz tombent sur une droite. Et chaque droite se dirige vers une température où il n’y aurait plus aucune pression.",
+        "you": "Regardez le ballon refroidir et comparez où finissent les trois droites. Remplissez ensuite un ballon beaucoup plus : vise-t-il toujours le même endroit ?"
+      },
+      "view_flask": "Un ballon de verre où volent des molécules, avec un manomètre ; à côté, un thermomètre de 100 à −273 °C",
+      "view_lines": "Pression selon la température pour trois gaz : mesures entre 0 °C et le bain le plus chaud, puis droites en tirets jusqu’à la pression nulle près de −273 °C",
+      "view_zeros": "Agrandi : où finissent les trois droites mesurées, avec leur incertitude, et où finissent les droites propres aux gaz",
+      "view_thin": "La fin de la droite selon le remplissage : pour les trois gaz, elle se rapproche de −273 °C quand le gaz se raréfie",
+      "scene": {
+        "measured": "mesuré",
+        "extended": "prolongé",
+        "condensed": "plus un gaz"
+      },
+      "chart": {
+        "axis_t": "température, °C",
+        "axis_fill": "remplissage : pression à 0 °C, bar",
+        "lines_caption": "Points : mesures. Trait plein : la meilleure droite par les points. Tirets : la même droite, simplement prolongée ; personne n’y a mesuré. L’anneau est le ballon choisi dans le modèle. La ligne verticale est à −273,15 °C.",
+        "zeros_caption": "Les mêmes fins de droite, très agrandies ; l’échelle s’adapte. Point : fin de la droite mesurée. Barre : dispersion typique due aux erreurs de lecture. Trait vertical : là où viserait le gaz sans erreurs de lecture.",
+        "thin_caption": "Lignes : la règle de cette page. Points pleins : les mesures de Chappuis sur lesquelles elle repose. Anneaux : valeurs plus anciennes de Regnault, pour comparer."
+      },
+      "play": {
+        "title": "Refroidissez le gaz",
+        "hint": "Observez d’abord le manomètre et les molécules. Choisissez ensuite un autre gaz et tirez au sort de nouvelles erreurs de lecture.",
+        "caption": "Image du ballon choisi : autant de points par bar dans chaque gaz, très ralentis, tous dessinés à la même vitesse. Le manomètre est en butée à 100 °C. « Plus un gaz » vaut à 1 atmosphère ; moins rempli, il reste un gaz un peu plus longtemps.",
+        "gas": "Ballon choisi",
+        "look": "Température du ballon",
+        "look_hint": "Au-dessous de 0 °C, le modèle continue sur la droite.",
+        "fill": "Remplissage : pression à 0 °C",
+        "fill_hint": "Vous ne remplissez que le ballon choisi. Plus de pression à 0 °C, c’est plus de molécules dans le même espace.",
+        "hot": "Bain le plus chaud",
+        "hot_hint": "Six bains à intervalles égaux ; le plus froid est de la glace fondante.",
+        "error": "Erreur de lecture",
+        "error_hint": "L’écart typique d’une lecture, tantôt trop haute, tantôt trop basse. Les 5 mbar sont notre hypothèse.",
+        "again": "Nouvelles erreurs de lecture",
+        "pressure": "Pression dans le ballon",
+        "kelvin": "Au-dessus du zéro absolu",
+        "speed": "Vitesse des molécules",
+        "read_zero": "La droite mesurée finit à",
+        "spread": "Son incertitude, ±",
+        "line_zero": "Sans erreur, elle finirait à",
+        "gases": {
+          "hydrogen": "Hydrogène",
+          "nitrogen": "Azote",
+          "dioxide": "Dioxyde de carbone"
+        },
+        "status": {
+          "measured": "Dans cette zone, on mesure.",
+          "extended": "Ici, plus personne ne mesure : la droite est seulement prolongée.",
+          "condensed": "Ici, la droite n’est plus qu’imaginée : à 1 atmosphère, cette substance n’est plus un gaz au-dessous de {{boils}} °C.",
+          "nothing": "La droite de ce gaz est arrivée au bout : d’après elle, il n’y aurait plus de pression."
+        },
+        "zero_errors": "Les six lectures de ce ballon visent {{zero}} °C, avec une incertitude d’environ ±{{spread}} °C.",
+        "zero_exact": "Sans erreur de lecture, ce ballon vise {{zero}} °C."
+      },
+      "model": {
+        "line_intro": "Un gaz qui ne peut pas se dilater presse d’autant plus fort qu’il est chaud. Entre la glace et l’eau bouillante, sa pression augmente d’autant à chaque degré.",
+        "line": "La pression dans le ballon fermé : une droite selon la température. β dit quelle fraction de la pression à 0 °C s’ajoute ou se perd à chaque degré.",
+        "line_numbers": "Pour un gaz idéal, dont les molécules n’occupent pas de place et ne s’attirent pas, cette fraction vaut 1/273,15. Après 273,15 pas vers le bas, il ne resterait donc rien.",
+        "zero": "La température où la droite n’a plus de pression. Le remplissage p₀ n’y figure pas : un ballon très rempli a une droite plus raide mais, dans le cas idéal, la même fin.",
+        "zero_numbers": "Les gaz réels s’en écartent un peu. Pierre Chappuis a mesuré assez finement pour le voir, avec un remplissage de 1,33 bar : l’hydrogène vise −273,0 °C, l’azote −272,1 °C, le dioxyde de carbone −268,4 °C.",
+        "push_intro": "Ce qui presse, ce sont des chocs. Les molécules volent et heurtent la paroi, et chaque choc lui donne une petite poussée.",
+        "push": "La pression faite uniquement de chocs : deux fois moins rapides, les molécules frappent deux fois moins souvent et deux fois moins fort. La pression tombe au quart.",
+        "speed": "La vitesse moyenne dépend de la température comptée depuis le zéro absolu. Dans ce calcul, tout y est au repos, et à un gaz au repos on ne peut plus prendre de mouvement.",
+        "speed_numbers": "À 0 °C, c’est 493 m/s pour l’azote, 1838 m/s pour le léger hydrogène et 393 m/s pour le dioxyde de carbone. Au quart de 273 K, chacun va deux fois moins vite.",
+        "spread_intro": "Et avec quelle précision atteint-on la fin ? On mesure sur 100 degrés et l’on prolonge de 273. Une petite erreur au manomètre devient grande au bout de la droite.",
+        "spread": "Dispersion de la fin de la droite si chacune des six lectures s’écarte au hasard de s. La fraction sous la racine augmente avec le chemin de la zone mesurée au zéro et diminue avec la largeur de cette zone. La formule vaut tant que la dispersion est petite.",
+        "spread_numbers": "Azote à 1 bar, bains jusqu’à 100 °C et erreur de 5 mbar, un demi pour cent : ±5,3 °C. Si le bain le plus chaud n’est qu’à 40 °C, c’est ±11,9 °C."
+      },
+      "symbols": {
+        "p": "pression dans le ballon",
+        "p0": "pression à 0 °C, le remplissage",
+        "beta": "fraction de p₀ dont la pression augmente par degré",
+        "t": "température",
+        "t0": "température où la droite n’a plus de pression",
+        "N": "nombre de molécules",
+        "m": "masse d’une molécule",
+        "v": "vitesse des molécules (racine de la moyenne des carrés)",
+        "V": "volume du ballon",
+        "R": "constante des gaz, 8,314",
+        "T": "température au-dessus du zéro absolu",
+        "M": "masse d’une mole du gaz",
+        "s0": "dispersion de la fin de la droite",
+        "s": "erreur de lecture de la pression",
+        "ti": "températures des six bains et leur moyenne"
+      },
+      "computed": {
+        "source": "Ce qui distingue les trois gaz vient de Pierre Chappuis, qui l’a mesuré au Bureau international des poids et mesures entre 0 et 100 °C. Ses valeurs sont imprimées dans le livre de Burgess et Le Chatelier de 1912.",
+        "rule": "Les valeurs de Chappuis valent pour un remplissage de 1,33 bar. Pour les autres, nous supposons que l’écart au gaz idéal croît en proportion. Pour le dioxyde de carbone dense, c’est grossier : à 4,8 bar, Regnault a mesuré une fin à −259,1 °C, notre règle donne −256,7 °C.",
+        "luck": "Les erreurs de lecture sont tirées au sort selon la courbe en cloche. Un manomètre qui se trompe toujours d’autant n’est pas prévu ; lui aussi déplacerait la fin de la droite.",
+        "left_out": "Nous avons laissé de côté la dilatation du verre, le gaz frais dans le tube du manomètre et les erreurs du thermomètre des bains. Les droites des gaz réels sont très légèrement courbées, même entre 0 et 100 °C."
+      },
+      "sweet": {
+        "answer": "On mesure là où l’on peut mesurer, et l’on prolonge la droite. On n’arrive pas ainsi jusqu’au bout : le gaz devient liquide ou solide avant. Mais trois gaz différents visent presque la même température, et ce n’est guère un hasard. Là, un gaz n’aurait plus de pression, et ses molécules n’auraient plus de vitesse qu’on puisse leur prendre. Aujourd’hui, cet endroit est fixé à −273,15 °C.",
+        "amontons": "L’idée vint à Guillaume Amontons peu après 1700, avec de l’air et une colonne de mercure. Converties, ses valeurs mènent à environ −240 °C.",
+        "thin": "Pourquoi presque ? Les molécules s’attirent, ce qui retire un peu de pression, davantage dans le froid que dans le chaud. Plus le gaz est raréfié, moins elles s’approchent souvent. Selon notre règle, le dioxyde de carbone vise −256,0 °C à 5 bar, −269,5 °C à 1 bar et −271,3 °C à 0,5 bar. Que toutes les fins se rapprochent du même endroit, notre règle le suppose. Les mesures l’appuient : de celles de Chappuis et Harker, on tire pour l’azote à remplissage nul −273,10 °C.",
+        "home": "Avec un manomètre simple, on est devant un dilemme. Peu rempli, le gaz se comporte bien, mais la lecture pèse davantage : l’azote à 0,5 bar se disperse de ±10,6 °C, à 5 bar de ±1,0 °C. Le dioxyde de carbone dense, à 5 bar, vise à ±0,9 °C près, mais un endroit situé à 17 °C du bon.",
+        "still": "Tout est-il immobile au zéro absolu ? Pas tout à fait. La mécanique quantique laisse aux particules un reste de mouvement que personne ne peut leur prendre. Et d’après tout ce que l’on sait, le zéro ne peut pas être atteint. On ne fait que s’en approcher : dans une expérience de 2021, il manquait moins d’un milliardième de degré.",
+        "condensate": "Ce que fait un gaz si près du zéro :",
+        "lasercooling": "Et comment on freine autant des atomes :"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gasthermometer": {
+          "regnault": {
+            "title": "L’azote de Regnault : −272,6 °C",
+            "setting": "Azote à 1 atmosphère de pression à 0 °C, sans erreur de lecture.",
+            "reads": "Regnault a mesuré pour l’azote β = 0,003668 par degré ; le livre en tire 272,6.",
+            "why": "Vérifie notre règle sur une mesure sur laquelle elle ne repose pas. Pour le dioxyde de carbone, Regnault est 1,6 °C plus bas qu’elle."
+          },
+          "limit": {
+            "title": "Azote infiniment raréfié : −273,10 °C",
+            "setting": "Azote aussi raréfié que possible. Le curseur ne descend qu’à 0,5 bar ; le calcul prend un remplissage nul.",
+            "reads": "Chappuis et Harker ont trouvé pour un remplissage nul β = 0,0036617 par degré.",
+            "why": "Compare la limite que notre règle suppose pour tout gaz, −273,15 °C, à celle tirée de mesures sur l’azote.",
+            "step": "L’inverse de 0,0036617 est 273,10 ; avec le signe moins, c’est la température où finit la droite."
+          },
+          "dioxide": {
+            "title": "Le dioxyde de carbone de Chappuis : −268,45 °C",
+            "setting": "Dioxyde de carbone avec un remplissage de 1000 mm de mercure, 1,33 bar.",
+            "reads": "Avec les valeurs de Chappuis, Callendar trouve le zéro à 273,05 et indique que le gaz lui-même s’en écarte de 4,6 degrés.",
+            "why": "Vérifie de combien s’écarte celui des trois gaz qui diffère le plus.",
+            "step": "273,05 moins 4,6 donne 268,45 : là finit la droite du gaz sans la correction."
+          },
+          "amontons": {
+            "title": "Le zéro d’Amontons : environ −240 °C",
+            "setting": "Une droite par deux points : 51½ au point de fusion de la glace, 73 au point d’ébullition de l’eau. Le ballon ci-dessus est alors à 0 °C.",
+            "reads": "Selon Wikipédia, le zéro de son échelle correspond à environ −240 °C.",
+            "why": "Vérifie le calcul qui fait passer une droite par les lectures et la prolonge."
+          },
+          "sound": {
+            "title": "De la vitesse des molécules au son : 353 m/s",
+            "setting": "Azote à 300 K, soit 27 °C.",
+            "reads": "Selon Wikipédia, le son dans l’azote va √(7/15) fois aussi vite que ses molécules, 353 m/s à 300 K.",
+            "why": "Vérifie la vitesse des molécules."
+          },
+          "spread": {
+            "title": "La dispersion à la maison : ±5,3 °C",
+            "setting": "Azote à 1 bar, six bains de 0 à 100 °C, erreur de lecture de 5 mbar.",
+            "reads": "Wikipédia indique de combien une droite tracée par des points mesurés se disperse en chaque endroit.",
+            "why": "Vérifie combien la fin d’une droite prolongée est incertaine.",
+            "step": "La dispersion de la pression au bout de la droite est divisée par sa pente. Pour les bains à 0, 20, 40, 60, 80 et 100 °C, la somme des carrés est 7000."
+          }
+        }
+      },
+      "symbols": {
+        "gasthermometer_t0": "température où la droite n’a plus de pression",
+        "gasthermometer_beta": "fraction dont la pression augmente par degré",
+        "gasthermometer_theta0": "zéro d’après le calcul de Callendar",
+        "gasthermometer_delta": "écart du gaz au zéro",
+        "gasthermometer_h0": "lecture d’Amontons dans la glace fondante",
+        "gasthermometer_h100": "lecture d’Amontons dans l’eau bouillante",
+        "gasthermometer_c": "vitesse du son dans l’azote",
+        "gasthermometer_R": "constante des gaz",
+        "gasthermometer_T": "température au-dessus du zéro absolu",
+        "gasthermometer_M": "masse d’une mole d’azote",
+        "gasthermometer_s0": "dispersion de la fin de la droite",
+        "gasthermometer_s": "erreur de lecture de la pression",
+        "gasthermometer_p0": "pression à 0 °C",
+        "gasthermometer_w": "de combien le prolongement agrandit l’erreur"
+      }
+    }
+  }
+}

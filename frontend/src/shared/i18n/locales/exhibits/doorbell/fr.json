@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "doorbell": {
+      "at": {
+        "press": "Cette vieille sonnette n’a besoin que d’une pile. Vous appuyez une fois sur le bouton, vous le tenez, et elle sonne jusqu’à ce que vous le lâchiez.",
+        "contact": "Le courant passe par un contact sur le bras élastique, puis par un électroaimant. L’aimant tire le bras vers le timbre. En chemin déjà, le contact s’ouvre : plus de courant, le bras frappe encore et revient, le contact se ferme, et tout recommence.",
+        "you": "Regardez-la vingt fois ralentie, et ôtez son retard à la bobine : la sonnette se tait."
+      },
+      "view_scene": "La sonnette de face : à gauche la pile et le contact, au milieu le bras suspendu avec le marteau, en haut à droite l’électroaimant, en bas à droite le timbre",
+      "view_loop": "La force de l’aimant selon la position du marteau, vers le timbre et au retour",
+      "view_trace": "La position du marteau pendant la première demi-seconde : avec le retard il frappe encore et encore, sans lui les oscillations diminuent",
+      "scene": {
+        "contact": "Contact",
+        "gong": "Timbre",
+        "magnet": "Aimant",
+        "time": "Temps : {{n}} s",
+        "current": "Courant : {{n}} A",
+        "strokes": "Coups : {{n}}"
+      },
+      "chart": {
+        "axis_place": "Marteau : mm depuis le repos",
+        "axis_time": "Millisecondes depuis l’appui",
+        "towards": "vers le timbre",
+        "back": "retour",
+        "with": "avec retard",
+        "without": "sans",
+        "loop_caption": "La force de l’aimant une fois la sonnette dans son rythme. À droite de la ligne en tirets, le contact est ouvert. Au retour, le courant ne fait que croître et l’aimant retient peu le bras ; à l’aller il tire plus fort. La surface colorée est le travail qui reste au bras à chaque tour. Sans inductance, la ligne est la même dans les deux sens et la surface disparaît. Le point est la sonnette maintenant.",
+        "trace_caption": "Deux fois la même sonnette, depuis l’appui ; la ligne du haut est le timbre. Avec 40 mH elle frappe encore et encore. Sans inductance, le marteau n’atteint pas le timbre une seule fois et s’arrête là où le contact s’ouvre."
+      },
+      "play": {
+        "title": "Appuyer et tenir",
+        "hint": "Regardez d’abord le contact et l’aimant agir à tour de rôle. Mettez ensuite l’inductance à 0, puis remontez-la lentement.",
+        "caption": "Vingt fois ralentie, les mouvements agrandis. Plus les fils et la bobine sont colorés, plus il passe de courant. L’étincelle brille au contact quand il s’ouvre. Chaque nouveau réglage appuie de nouveau sur le bouton, depuis le repos.",
+        "inductance": "Inductance de la bobine",
+        "inductance_hint": "L’inertie du courant dans la bobine : plus elle est grande, plus il arrive tard. À 0, fils et bobine gardent la même couleur, sinon ils clignoteraient.",
+        "battery": "Tension de la pile",
+        "battery_hint": "Une tension double donne à la fin un courant double et une force quatre fois plus grande.",
+        "spring": "Raideur du ressort",
+        "spring_hint": "La force qui ramène le marteau, par mètre de déplacement.",
+        "gong": "Distance du timbre",
+        "gong_hint": "Du marteau au repos jusqu’au timbre. Le contact s’ouvre toujours déjà après 1 mm.",
+        "strikes": "Coups sur le timbre",
+        "breaks": "Le contact s’ouvre",
+        "own": "Rythme propre du bras",
+        "own_note": "sans aimant ni timbre",
+        "lag": "Retard du courant",
+        "lag_note": "jusqu’à 63 % du courant plein",
+        "gain": "Reste au bras",
+        "gain_note": "travail de l’aimant par tour",
+        "spark": "Énergie d’une étincelle",
+        "sound_hint": "Les coups à leur vraie cadence, telle qu’elle est calculée, tant que le film tourne. Le son du timbre est inventé.",
+        "status": {
+          "rings": "Une fois dans son rythme, la sonnette donne {{rate}} coups par seconde.",
+          "hums": "Une fois dans son rythme, le bras oscille {{swings}} fois par seconde mais n’avance que de {{reach}} mm. Le timbre est à {{gong}} mm : ça bourdonne, mais ça ne sonne pas.",
+          "stands": "Sans retard, le bras s’immobilise : il reste au contact, qui n’est alors ni tout à fait ouvert ni tout à fait fermé. La sonnette ne continue pas.",
+          "held": "L’aimant est trop faible pour lancer le bras depuis le repos : il s’arrête à {{reach}} mm, le contact reste fermé, et rien ne recommence."
+        }
+      },
+      "model": {
+        "motion_intro": "Trois forces agissent sur le bras : l’aimant le tire vers le timbre, le ressort le ramène, et un petit frottement le freine. Sa position se compte depuis le repos vers le timbre.",
+        "motion": "La loi de Newton pour le bras. La force de l’aimant croît avec le carré du courant : elle dépend du carré du champ magnétique, et le champ croît avec le courant.",
+        "current_intro": "Contact ouvert, il ne passe aussitôt plus de courant dans le modèle. Quand il se ferme, le courant n’est pas là d’un coup : une bobine s’oppose à tout changement de son courant. C’est l’auto-induction.",
+        "current": "Après la fermeture, le courant approche de sa pleine valeur, d’abord vite, puis de plus en plus lentement. La constante de temps dit combien cela dure.",
+        "current_numbers": "Avec 40 mH et 8 Ω, le courant est après 5 ms à 63 % de sa pleine valeur de 0,75 A.",
+        "work_intro": "Pour que la sonnette continue, l’aimant doit donner au bras à chaque tour plus de travail qu’il ne lui en prend. Quand le bras va vers le timbre, l’aimant donne ; quand il revient, contact fermé, l’aimant le freine et prend.",
+        "work": "Le travail d’un tour entier : force fois chemin, additionné à l’aller et au retour. C’est la surface qu’entoure la courbe ci-dessus.",
+        "work_numbers": "Dans la sonnette du début, l’aimant donne 0,51 mJ par tour et reprend 0,21 mJ. Il reste 0,30 mJ, juste ce que consomment le frottement et le timbre.",
+        "spark_intro": "Le champ magnétique de la bobine contient de l’énergie. Quand le courant est coupé, elle doit aller quelque part.",
+        "spark": "L’énergie emmagasinée croît avec le carré du courant. Dans le modèle, elle passe tout entière dans l’étincelle au contact.",
+        "spark_numbers": "Cela fait ici 11,2 mJ à chaque ouverture, bien plus que ce que reçoit le bras. De telles étincelles brûlent peu à peu le contact ; souvent, un condensateur placé à côté reprend le courant un instant."
+      },
+      "symbols": {
+        "m": "masse du bras avec le marteau",
+        "x": "position du marteau, du repos vers le timbre",
+        "K": "force de l’aimant par carré du courant",
+        "i": "courant dans la bobine",
+        "k": "raideur du ressort",
+        "b": "frottement par vitesse",
+        "U": "tension de la pile",
+        "R": "résistance de la bobine",
+        "t": "temps depuis la fermeture du contact",
+        "tau": "constante de temps, le retard du courant",
+        "L": "inductance de la bobine",
+        "W": "travail de l’aimant sur le bras en un tour",
+        "E": "énergie dans le champ magnétique de la bobine"
+      },
+      "computed": {
+        "pieces": "Entre l’ouverture, la fermeture et le coup, le mouvement du bras s’écrit comme une formule ; l’instant de l’événement suivant est cerné en coupant le temps en deux. C’est important ici : un calcul qui ouvrirait le contact un peu trop tard introduirait lui-même un retard. Les valeurs à côté des curseurs valent après quatre secondes de rodage.",
+        "chosen": "Toutes les données de cette sonnette sont choisies par nous, aucune ne vient d’un fabricant : le bras pèse 10 g, la bobine a 8 Ω et tire avec 0,4 N à 1 A, le contact s’ouvre à 1 mm, et le frottement est un vingtième de celui qui empêcherait toute oscillation. Au timbre, le marteau garde la moitié de sa vitesse.",
+        "left_out": "Laissé de côté : en réalité, la force croît quand le bras s’approche, et le bras en mouvement réagit sur le courant. L’étincelle laisse passer le courant un instant de plus, et dans beaucoup de sonnettes le contact est sur sa propre lame élastique, en retard sur le bras. Les deux ajoutent du retard ; une vraie sonnette ne dépend donc pas de sa seule bobine.",
+        "sound": "Le son joue autant de coups par seconde que calculé. Il reste muet jusqu’à ce que vous l’activiez ; rien n’est enregistré ni envoyé."
+      },
+      "sweet": {
+        "answer": "Elle continue parce qu’à chaque coup elle se coupe et se rallume elle-même : le bras ouvre le contact qui alimente l’aimant, et le referme en revenant. Mais ce n’est que la moitié de la réponse.",
+        "lag": "Si la force ne dépendait que de la position du bras, l’aimant reprendrait au retour exactement ce qu’il donne à l’aller. Il ne resterait rien pour le frottement et le timbre, et la sonnette s’endormirait. Mais le courant met du temps à croître. L’aimant freine donc peu le bras qui revient, puis tire d’autant plus fort. Ce petit surplus l’entretient.",
+        "rayleigh": "Lord Rayleigh l’a signalé en 1894, dans la deuxième édition de sa « Theory of Sound », pour un diapason qui interrompt son propre courant : une explication sans le retard du courant passe complètement à côté. Dans le modèle, la sonnette du début ne sonne qu’à partir de 10 mH. Avec 9 mH, le bras oscille encore mais n’atteint plus le timbre ; sans inductance, il s’immobilise en moins de deux secondes.",
+        "rate": "Sa cadence dépend dans le modèle surtout de la pile et de la distance du timbre. Depuis le repos, avec 2,3 V, le contact ne continue pas à s’ouvrir ; un bras qui oscille déjà continue jusque vers 2,1 V. Avec 4 V, ce sont 16 coups par seconde, avec 6 V 21 et avec 12 V 37. Un ressort six fois plus raide, 180 au lieu de 30 N/m, ne donne que 25 coups au lieu de 20. Seul, le bras oscillerait 12 fois par seconde avec 60 N/m : le timbre le renvoie plus tôt, et l’aimant le reprend plus tôt.",
+        "ticking": "Un clignotant et le cœur se donnent eux aussi leur propre rythme :",
+        "vacuum": "Et voici comment une sonnette se tait alors que son marteau frappe toujours :"
+      }
+    },
+    "checks": {
+      "cases": {
+        "doorbell": {
+          "undone": {
+            "title": "Sans retard, il ne reste rien",
+            "setting": "6 V, 60 N/m, sans inductance, timbre à 3 mm; le bras repasse à 0,2 m/s par le contact qui se ferme, puis revient.",
+            "reads": "Rayleigh : si la force ne dépendait que de la position, le travail fait en chaque point serait défait au retour.",
+            "why": "Vérifie que le calcul n’introduit pas de retard à lui : ce que l’aimant prend au bras divisé par ce qu’il lui donne doit valoir exactement 1."
+          },
+          "stands": {
+            "title": "À l’arrêt au contact : 1 mm",
+            "setting": "6 V, 60 N/m, sans inductance, timbre à 3 mm; après quatre secondes.",
+            "reads": "La Wikipédia allemande décrit pour le marteau de Wagner comment, sans rétroaction retardée, s’établit un équilibre où la pression entre les contacts est presque nulle.",
+            "why": "Vérifie que sans retard la sonnette se tait, et où : juste là où le contact s’ouvre."
+          },
+          "lag": {
+            "title": "Après 5 ms, 63 %",
+            "setting": "6 V, 60 N/m, 40 mH, timbre à 3 mm; 5 ms après l’appui.",
+            "reads": "Selon Wikipédia, la constante de temps est le temps que met la tension aux bornes de la résistance pour atteindre 1 − 1/e de sa valeur finale ; le courant la suit.",
+            "why": "Vérifie le retard du courant, dont dépend la sonnerie dans le modèle."
+          },
+          "fourfold": {
+            "title": "Tension double, force quadruple",
+            "setting": "60 N/m, 40 mH, timbre à 3 mm ; le bras au repos à 2 V comparé à 1 V, tous deux trop faibles pour le contact.",
+            "reads": "Selon Wikipédia, la force d’un électroaimant croît avec le carré du champ, et le champ avec le courant.",
+            "why": "Vérifie la force de l’aimant : le ressort cède quatre fois plus loin."
+          },
+          "spark": {
+            "title": "La première étincelle : 10,3 mJ",
+            "setting": "6 V, 60 N/m, 40 mH, timbre à 3 mm; la première ouverture après l’appui, après 16 ms.",
+            "reads": "Wikipédia donne l’énergie du champ magnétique d’une bobine par ½·L·I², et pour le courant la courbe avec la constante de temps.",
+            "why": "Vérifie combien d’énergie finit dans l’étincelle à chaque ouverture.",
+            "step": "L’instant de l’ouverture vient de la simulation. Il donne le courant, et celui-ci l’énergie emmagasinée ; qu’elle passe toute dans l’étincelle est une hypothèse du modèle."
+          },
+          "balance": {
+            "title": "Le surplus couvre les pertes : 0,297 mJ",
+            "setting": "6 V, 60 N/m, 40 mH, timbre à 3 mm; un tour après quatre secondes.",
+            "reads": "Rayleigh : grâce au retard, on gagne dans un sens plus de travail qu’on n’en perd dans l’autre, et ce reste compense le frottement.",
+            "why": "Vérifie tout le bilan de la sonnette en régime : l’aimant d’un côté, le frottement et le timbre de l’autre.",
+            "step": "Les pertes se lisent sur le seul mouvement : frottement fois vitesse au carré, additionné sur un tour, et trois quarts de l’énergie de mouvement au coup, car le marteau garde la moitié de sa vitesse. La somme sur 5000 pas explique la petite tolérance."
+          }
+        }
+      },
+      "symbols": {
+        "doorbell_m": "masse du bras avec le marteau",
+        "doorbell_x": "position du marteau, du repos vers le timbre",
+        "doorbell_i": "courant dans la bobine",
+        "doorbell_U": "tension de la pile",
+        "doorbell_R": "résistance de la bobine",
+        "doorbell_tau": "constante de temps, le retard du courant",
+        "doorbell_L": "inductance de la bobine",
+        "doorbell_W": "travail de l’aimant sur le bras en un tour",
+        "doorbell_E": "énergie dans le champ magnétique de la bobine",
+        "doorbell_b": "frottement par vitesse",
+        "doorbell_t": "temps",
+        "doorbell_Wplus": "travail de l’aimant sur le bras vers le timbre",
+        "doorbell_Wminus": "travail de l’aimant sur le bras au retour, négatif",
+        "doorbell_xK": "position où le contact s’ouvre",
+        "doorbell_B": "champ magnétique",
+        "doorbell_T": "temps entre l’appui et la première ouverture",
+        "doorbell_vG": "vitesse au moment de frapper le timbre"
+      }
+    }
+  }
+}

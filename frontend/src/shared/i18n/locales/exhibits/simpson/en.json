@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "simpson": {
+      "at": {
+        "stones": "A study of 1986 compared several ways of removing kidney stones. Two of them, in 350 people each, stand here. Open surgery (A) succeeded more often with small stones, and with large ones too. Counted together, though, keyhole surgery (B) was ahead: 83 % against 78 %. Nobody had miscalculated.",
+        "try": "Shift how many hard cases each side has, and see when the result turns round. Or give both the same mix."
+      },
+      "view_mix": "Two squares, A and B: the width shows how many cases are easy and how many hard, the filled height how many succeed",
+      "view_lines": "Chart: what A and B reach altogether, by their share of hard cases",
+      "view_departments": "Chart: admissions of women and men in six departments at Berkeley in 1973, and together",
+      "axis_share": "hard cases, %",
+      "kinds": {
+        "easy": "easy",
+        "hard": "hard"
+      },
+      "table": {
+        "caption": "So many succeed",
+        "kind": "Cases",
+        "ahead": "ahead",
+        "easy": "easy",
+        "hard": "hard",
+        "all": "all"
+      },
+      "status": {
+        "reversed": "{{winner}} is better with the easy cases and with the hard ones too. Counted together, {{other}} is ahead all the same: A {{a}}, B {{b}}.",
+        "level": "{{winner}} is better with both kinds of cases. Counted together, nothing of it shows: A {{a}}, B {{b}}.",
+        "agree": "{{winner}} is better with both kinds of cases, and ahead counted together too: A {{a}}, B {{b}}.",
+        "split": "Neither side is better with both kinds of cases. Counted together: A {{a}}, B {{b}}."
+      },
+      "play": {
+        "title": "Two sides, two kinds of cases",
+        "hint": "First the mix: how many of each side’s cases are hard? Then, if you like, the four rates.",
+        "caption_mix": "Width: how many cases of each kind. Filled height: how many of them succeed. Dashed: where the filling would stand if it were levelled out, and that is the rate of all cases.",
+        "easy_key": "easy cases",
+        "hard_key": "hard cases",
+        "caption_lines": "How many of all cases succeed (%), by the mix. On the left a side would have easy cases only, on the right hard ones only; the point shows where it stands. Dashed: A’s height.",
+        "level_at": "B would be level with A at {{share}} hard cases.",
+        "level_none": "At no single mix would B be exactly level with A.",
+        "same_mix": "Mix B like A",
+        "swap": "Swap the mixes",
+        "same_tiles": "Both with the same mix, the middle one",
+        "share_a": "A: hard cases",
+        "share_b": "B: hard cases",
+        "share_hint": "Of all this side’s cases. How many there are in all does not change the rates.",
+        "easy_a": "A: easy ones succeed",
+        "easy_b": "B: easy ones succeed",
+        "hard_a": "A: hard ones succeed",
+        "hard_b": "B: hard ones succeed",
+        "rate_hint": "So many out of a hundred cases of this kind succeed. “Easy” is only a name: you may turn it upside down.",
+        "examples": "From real life:"
+      },
+      "examples": {
+        "stones": {
+          "name": "Kidney stones",
+          "who": "Kidney stones, a study of 1986. A: open surgery, B: keyhole surgery. Easy: small stones, hard: large ones."
+        },
+        "berkeley": {
+          "name": "Berkeley 1973",
+          "who": "Admission to graduate study at Berkeley in 1973, six departments. A: women, B: men. Easy: the two departments that admit most, hard: the four others."
+        },
+        "baseball": {
+          "name": "Baseball 1995/96",
+          "who": "Two baseball players, hits per at bat. A: David Justice, B: Derek Jeter. Easy: the season of 1996, hard: 1995."
+        },
+        "own": {
+          "who": "Your own setting."
+        }
+      },
+      "model": {
+        "mean": "Yes, a figure can say the opposite of its parts. For what a side reaches altogether is not simply the middle of its two rates. Each rate counts as often as there are cases of its kind.",
+        "total": "The rate of all cases is the weighted mean: the more hard cases a side has, the closer it lies to the rate of the hard ones.",
+        "why": "Two things have to come together for the picture to turn round. The mixes must differ: if both sides have the same one, nothing ever turns round.",
+        "needs": "And the kind of case must matter enough: the side that loses in each part has to do better with its easy cases than the other does with its hard ones. For the kidney stones that is 87 % against 73 %.",
+        "stones": "That is how it was there: whether the stone was small or large made 20 and 18 percentage points of difference, the choice of operation only 6 and 4. And 75 % of those treated with A had large stones, with B 23 %. A had mostly the hard cases, and that pulls the overall figure down.",
+        "which": "Which figure holds? With the stones, whoever wants to know what an operation does compares like with like, small stones with small ones. But that is no proof either: who got which operation was not drawn by lot, and the groups may differ in other ways too. The study of 1986 says nothing about treatments of today.",
+        "other_way": "Splitting up is not always right. If the groups only arise from the treatment, say “blood pressure low or high afterwards”, the overall figure may be the right one. Which holds is not written in the table: one has to know what is the consequence of what.",
+        "names": "The statistician Edward Simpson described this in 1951. Karl Pearson and Udny Yule had mentioned similar effects around 1900 already; Colin Blyth gave it the name in 1972.",
+        "links": "Here, too, a look at the figures deceives:"
+      },
+      "computed": {
+        "closed": "Only weighted means are computed, one for each side; nothing runs in time and no dice are thrown. The rates of the examples are rounded to three decimals.",
+        "level": "At this share of hard cases B would be level with A. One sets B’s weighted mean equal to A’s rate and solves for it.",
+        "random": "How often does this happen? If such a table is filled purely at random, every possible one equally likely, the picture turns round in one of 60, as Pavlides and Perlman set out in 2009 with a proof by Hadjicostas. Real tables are not filled at random; about them the figure says nothing.",
+        "left_out": "Chance is left out. 55 out of 80 is an uncertain figure in itself; whether a small lead means anything is not tested here. And there are only two kinds of cases here, in reality as many as one cares to distinguish."
+      },
+      "sweet": {
+        "trick": "The trick is to give both sides the same mix and only then add up. What comes from the rates stays; what comes from the mix alone drops out. It works with more than two groups, too.",
+        "same": "The rate with the same mix: each group counts equally for both sides, by all the cases of both together.",
+        "berkeley": "In 1973 the university at Berkeley admitted 45 % of the men and 30 % of the women in its six largest departments. Look into the departments, and the women are ahead in four of six. But 51 % of the men applied to A and B, where many were admitted, and 7 % of the women.",
+        "result": "With the same spread over the departments it would be 43 % of the women and 39 % of the men. For the whole university Peter Bickel and his colleagues found in 1975, properly pooled, a small advantage for women. That women rather applied where it was hard had, in their judgement, to do with upbringing and schooling before. So the right sum does not end the question, it moves it."
+      },
+      "departments": {
+        "name": "dept {{name}}",
+        "all": "together",
+        "same": "same mix",
+        "axis": "admitted, %",
+        "women": "women",
+        "men": "men",
+        "caption": "The larger the dot, the more of all women or all men applied to that department. Below, all six together, as it was and with the same mix."
+      },
+      "symbols": {
+        "p": "rate of all of a side’s cases",
+        "pe": "rate of the easy cases",
+        "ph": "rate of the hard cases",
+        "s": "share of hard cases, from 0 to 1",
+        "level": "share of hard cases at which B would be level with A",
+        "pA": "rate of all of A’s cases",
+        "peB": "rate of B’s easy cases",
+        "phB": "rate of B’s hard cases",
+        "same": "a side’s rate with the same mix",
+        "pi": "this side’s rate in group i",
+        "ni": "number of cases of both sides in group i"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "simpson_p": "rate of all of a side’s cases",
+        "simpson_level": "share of hard cases at which B would be level with A",
+        "simpson_pA": "rate of all of A’s cases",
+        "simpson_peB": "rate of B’s easy cases",
+        "simpson_phB": "rate of B’s hard cases",
+        "simpson_same": "a side’s rate with the same mix",
+        "simpson_rates": "A’s rates with small and with large stones",
+        "simpson_counts": "number of all those treated with small and with large stones"
+      },
+      "cases": {
+        "simpson": {
+          "open": {
+            "setting": "Kidney stones, the figures of 1986.",
+            "title": "Open surgery",
+            "reads": "The study counts 273 successes out of 350, which is 78 %.",
+            "why": "Tests A’s weighted mean against the overall figure stated in the study itself. The page’s rates are rounded, so a small deviation is allowed."
+          },
+          "keyhole": {
+            "setting": "Kidney stones, the figures of 1986.",
+            "title": "Keyhole surgery",
+            "reads": "The study counts 289 out of 350, 83 %: more than with open surgery.",
+            "why": "Tests the other side and with it the reversal: B is ahead altogether although it is behind with small and with large stones."
+          },
+          "level": {
+            "setting": "Kidney stones, the figures of 1986.",
+            "title": "The point where it tips",
+            "reads": "By hand: B would be level with A at 48.4 % large stones.",
+            "why": "Tests where the picture turns round. It is where the dashed line meets B’s straight line.",
+            "step": "B has 234/270 = 0.8667 with small stones and 55/80 = 0.6875 with large ones; A has 273/350 = 0.78 altogether. From B’s small stones down to A it is 0.0867, and the whole way from small to large is 0.1792: 0.0867/0.1792 = 0.484."
+          },
+          "same_mix": {
+            "setting": "Kidney stones, the figures of 1986.",
+            "title": "A with everyone’s mix",
+            "reads": "By hand: had A had the average of small and large stones of all 700 treated, 83.3 % would have succeeded.",
+            "why": "Tests the page’s trick. With the same mix A is ahead, as it is with each size of stone on its own.",
+            "step": "Small stones were 87 + 270 = 357 of 700, large ones 263 + 80 = 343. So: (357 · 81/87 + 343 · 192/263)/700 = (332.4 + 250.4)/700 = 0.8325."
+          },
+          "berkeley": {
+            "title": "The women at Berkeley",
+            "setting": "Berkeley 1973, the six departments in two groups.",
+            "reads": "The data set has 557 women admitted out of 1835, which is 30 %.",
+            "why": "Tests that gathering the departments into two groups leaves the overall figure as it was."
+          },
+          "baseball": {
+            "title": "Two baseball players",
+            "setting": "Baseball, the seasons of 1995 and 1996.",
+            "reads": "Derek Jeter had 195 hits in 630 at bats over both years, 31.0 %.",
+            "why": "Tests a quite different case with very unequal mixes: Jeter is behind in each of the two years and ahead altogether."
+          }
+        }
+      }
+    }
+  }
+}

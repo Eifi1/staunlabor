@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "gasthermometer": {
+      "at": {
+        "flasks": "Three closed glass flasks, each with a different gas and a pressure gauge: hydrogen, nitrogen and carbon dioxide. They are put into baths between melting ice and boiling water, and each time the pressure is read.",
+        "lines": "The colder the bath, the lower the pressure. Plotted, the readings of each gas lie on a straight line. And each line heads for a temperature at which there would be no pressure left at all.",
+        "you": "Watch the flask cool, and compare where the three lines end. Then fill one flask much more densely: does it still point to the same place?"
+      },
+      "view_flask": "A glass flask with molecules flying about and a pressure gauge, beside it a thermometer from 100 to −273 °C",
+      "view_lines": "Pressure against temperature for three gases: readings between 0 °C and the warmest bath, from there dashed lines down to no pressure near −273 °C",
+      "view_zeros": "Enlarged: where the three measured lines end, with their uncertainty, and where the gases’ own lines end",
+      "view_thin": "The end of the line for each filling: for all three gases it moves towards −273 °C the thinner the gas is",
+      "scene": {
+        "measured": "measured",
+        "extended": "extended",
+        "condensed": "no gas left"
+      },
+      "chart": {
+        "axis_t": "temperature, °C",
+        "axis_fill": "filling: pressure at 0 °C, bar",
+        "lines_caption": "Dots: read off. Solid: the best straight line through the dots. Dashed: the same line, merely extended; nobody measured there. The ring is the chosen flask in the model. The upright line stands at −273.15 °C.",
+        "zeros_caption": "The same ends, much enlarged; the scale adapts. Dot: end of the measured line. Bar: how far errors of reading typically scatter it. Upright stroke: where the gas would point without errors of reading.",
+        "thin_caption": "Lines: this page’s rule. Full dots: Chappuis’ measurements, on which it rests. Rings: older values by Regnault, for comparison."
+      },
+      "play": {
+        "title": "Cool the gas",
+        "hint": "Watch the gauge and the molecules first. Then choose another gas, and draw new errors of reading.",
+        "caption": "Picture of the chosen flask: equally many dots per bar in every gas, much slowed down, all drawn at the same speed. The gauge is at its end at 100 °C. “No gas left” holds at 1 atmosphere; at a thinner filling it stays a gas a little longer.",
+        "gas": "Chosen flask",
+        "look": "Temperature of the flask",
+        "look_hint": "Below 0 °C the model goes on along the straight line.",
+        "fill": "Filling: pressure at 0 °C",
+        "fill_hint": "You fill only the chosen flask. More pressure at 0 °C means more molecules in the same space.",
+        "hot": "Warmest bath",
+        "hot_hint": "Six baths evenly spaced; the coldest is melting ice.",
+        "error": "Error of reading",
+        "error_hint": "How far a reading is typically off, now too high, now too low. The 5 mbar are our assumption.",
+        "again": "New errors of reading",
+        "pressure": "Pressure in the flask",
+        "kelvin": "Above absolute zero",
+        "speed": "Speed of the molecules",
+        "read_zero": "Measured line ends at",
+        "spread": "Its uncertainty, ±",
+        "line_zero": "Without errors it ends at",
+        "gases": {
+          "hydrogen": "Hydrogen",
+          "nitrogen": "Nitrogen",
+          "dioxide": "Carbon dioxide"
+        },
+        "status": {
+          "measured": "This is the range that is measured.",
+          "extended": "Nobody measures here any more: the line is only extended.",
+          "condensed": "Here the line is only imagined: at 1 atmosphere this substance is no longer a gas below {{boils}} °C.",
+          "nothing": "This gas’s line has come to its end: by it, no pressure would be left."
+        },
+        "zero_errors": "The six readings of this flask point to {{zero}} °C, with an uncertainty of about ±{{spread}} °C.",
+        "zero_exact": "Without errors of reading this flask points to {{zero}} °C."
+      },
+      "model": {
+        "line_intro": "A gas that cannot expand presses the harder the warmer it is. Between ice and boiling water its pressure grows by the same amount with every degree.",
+        "line": "The pressure in the closed flask: a straight line over the temperature. β says what fraction of the pressure at 0 °C is added or lost with every degree.",
+        "line_numbers": "For an ideal gas, whose molecules need no room and do not attract one another, this fraction is 1/273.15. After 273.15 steps down nothing would be left.",
+        "zero": "The temperature at which the line has no pressure left. The filling p₀ does not appear: a dense flask has a steeper line but, in the ideal case, the same end.",
+        "zero_numbers": "Real gases differ a little. Pierre Chappuis measured precisely enough to see it, at a filling of 1.33 bar: hydrogen points to −273.0 °C, nitrogen to −272.1 °C, carbon dioxide to −268.4 °C.",
+        "push_intro": "What presses there are knocks. The molecules fly about and strike the wall, and each impact gives it a small push.",
+        "push": "The pressure made of nothing but knocks: molecules flying half as fast strike half as often and half as hard. The pressure falls to a quarter.",
+        "speed": "The average speed depends on the temperature, counted from absolute zero. In this calculation everything rests there, and a gas at rest has no motion left to be taken away.",
+        "speed_numbers": "At 0 °C it is 493 m/s for nitrogen, 1838 m/s for light hydrogen and 393 m/s for carbon dioxide. At a quarter of 273 K each is half as fast.",
+        "spread_intro": "And how well does one hit the end? The measuring covers 100 degrees, the extending 273. A small error at the gauge becomes a large one at the end of the line.",
+        "spread": "How far the end of the line scatters if each of the six readings is off at random by s. The fraction under the root grows with the way from the measured range to the zero and shrinks with the width of the range. The formula holds as long as the scatter is small.",
+        "spread_numbers": "Nitrogen at 1 bar, baths up to 100 °C and an error of 5 mbar, half a per cent: ±5.3 °C. If the warmest bath is only 40 °C, it is ±11.9 °C."
+      },
+      "symbols": {
+        "p": "pressure in the flask",
+        "p0": "pressure at 0 °C, the filling",
+        "beta": "fraction of p₀ by which the pressure grows per degree",
+        "t": "temperature",
+        "t0": "temperature at which the line has no pressure left",
+        "N": "number of molecules",
+        "m": "mass of one molecule",
+        "v": "speed of the molecules (root of the mean square)",
+        "V": "volume of the flask",
+        "R": "gas constant, 8.314",
+        "T": "temperature above absolute zero",
+        "M": "mass of one mole of the gas",
+        "s0": "scatter of the line’s end",
+        "s": "error of reading the pressure",
+        "ti": "temperatures of the six baths and their mean"
+      },
+      "computed": {
+        "source": "What sets the three gases apart comes from Pierre Chappuis, who measured it at the International Bureau of Weights and Measures between 0 and 100 °C. His values are printed in Burgess and Le Chatelier’s book of 1912.",
+        "rule": "Chappuis’ values hold for a filling of 1.33 bar. For other fillings we assume that the departure from the ideal gas grows in proportion. For dense carbon dioxide that is crude: at 4.8 bar Regnault measured an end at −259.1 °C, our rule gives −256.7 °C.",
+        "luck": "The errors of reading are drawn at random, from the bell curve. A gauge that is always wrong by the same amount does not occur; it too would shift the end of the line.",
+        "left_out": "Left out are the expansion of the glass, the cool gas in the tube to the gauge, and errors of the thermometer in the baths. The lines of real gases are very slightly bent even between 0 and 100 °C."
+      },
+      "sweet": {
+        "answer": "One measures where one can and draws the line on. That does not take one to the end: the gas turns liquid or solid before. But three different gases point to nearly the same temperature, and that is hardly chance. There a gas would have no pressure left, and its molecules no speed left that could be taken from them. Today this place is fixed at −273.15 °C.",
+        "amontons": "The idea came to Guillaume Amontons shortly after 1700, with air and a column of mercury. Converted, his values lead to about −240 °C.",
+        "thin": "Why only nearly? Molecules attract one another, and that takes away some of the pressure, more in the cold than in the warmth. The thinner the gas, the more rarely they come close. By our rule carbon dioxide points to −256.0 °C at 5 bar, to −269.5 °C at 1 bar and to −271.3 °C at 0.5 bar. That all ends move towards the same place is an assumption of our rule. Measurements support it: from those of Chappuis and Harker, nitrogen at a filling of naught comes out at −273.10 °C.",
+        "home": "With a simple gauge this is a dilemma. With a thin filling the gas is right, but the reading counts for more: nitrogen at 0.5 bar scatters by ±10.6 °C, at 5 bar by ±1.0 °C. Dense carbon dioxide at 5 bar points to within ±0.9 °C, but to a place that is 17 °C off.",
+        "still": "Does everything stand still at absolute zero? Not quite. Quantum mechanics leaves the particles a remainder of motion that nobody can take from them. Nor, by all that is known, can the zero be reached. One only gets ever closer: in an experiment of 2021 less than a billionth of a degree was missing.",
+        "condensate": "What a gas does so close to the zero:",
+        "lasercooling": "And how atoms are slowed that far:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gasthermometer": {
+          "regnault": {
+            "title": "Regnault’s nitrogen: −272.6 °C",
+            "setting": "Nitrogen with a pressure of 1 atmosphere at 0 °C, no errors of reading.",
+            "reads": "Regnault measured β = 0.003668 per degree for nitrogen; the book works out 272.6 from it.",
+            "why": "Checks our rule against a measurement it does not rest on. For carbon dioxide Regnault lies 1.6 °C lower than the rule."
+          },
+          "limit": {
+            "title": "Nitrogen, infinitely thin: −273.10 °C",
+            "setting": "Nitrogen as thin as possible. The slider goes down only to 0.5 bar; worked out is a filling of naught.",
+            "reads": "Chappuis and Harker found β = 0.0036617 per degree for a filling of naught.",
+            "why": "Compares the limit our rule assumes for every gas, −273.15 °C, with the one from measurements on nitrogen.",
+            "step": "The reciprocal of 0.0036617 is 273.10; with a minus sign that is the temperature at which the line ends."
+          },
+          "dioxide": {
+            "title": "Chappuis’ carbon dioxide: −268.45 °C",
+            "setting": "Carbon dioxide at a filling of 1000 mm of mercury, 1.33 bar.",
+            "reads": "With Chappuis’ values Callendar finds the zero at 273.05 and says that the gas itself is off by 4.6 degrees.",
+            "why": "Checks how far off the gas that differs most of the three points.",
+            "step": "273.05 less 4.6 is 268.45: there the gas’s line ends without the correction."
+          },
+          "amontons": {
+            "title": "Amontons’ zero: about −240 °C",
+            "setting": "A straight line through two points: 51½ at the melting point of ice, 73 at the boiling point of water. The flask above stands at 0 °C for it.",
+            "reads": "According to Wikipedia the zero of his scale corresponds to about −240 °C.",
+            "why": "Checks the calculation that lays a line through the readings and extends it."
+          },
+          "sound": {
+            "title": "From the molecules’ speed to sound: 353 m/s",
+            "setting": "Nitrogen at 300 K, that is 27 °C.",
+            "reads": "According to Wikipedia sound in nitrogen is √(7/15) times as fast as its molecules, 353 m/s at 300 K.",
+            "why": "Checks the speed of the molecules."
+          },
+          "spread": {
+            "title": "The scatter at home: ±5.3 °C",
+            "setting": "Nitrogen at 1 bar, six baths from 0 to 100 °C, 5 mbar error of reading.",
+            "reads": "Wikipedia says how far a line through measured points scatters at every place.",
+            "why": "Checks how uncertain the end of an extended line is.",
+            "step": "The scatter of the pressure at the end of the line is divided by the line’s slope. For the baths 0, 20, 40, 60, 80 and 100 °C the sum of squares is 7000."
+          }
+        }
+      },
+      "symbols": {
+        "gasthermometer_t0": "temperature at which the line has no pressure left",
+        "gasthermometer_beta": "fraction by which the pressure grows per degree",
+        "gasthermometer_theta0": "zero by Callendar’s calculation",
+        "gasthermometer_delta": "how far the gas is off the zero",
+        "gasthermometer_h0": "Amontons’ reading in melting ice",
+        "gasthermometer_h100": "Amontons’ reading in boiling water",
+        "gasthermometer_c": "speed of sound in nitrogen",
+        "gasthermometer_R": "gas constant",
+        "gasthermometer_T": "temperature above absolute zero",
+        "gasthermometer_M": "mass of one mole of nitrogen",
+        "gasthermometer_s0": "scatter of the line’s end",
+        "gasthermometer_s": "error of reading the pressure",
+        "gasthermometer_p0": "pressure at 0 °C",
+        "gasthermometer_w": "how much the extending enlarges the error"
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "hammerthrow": {
+      "at": {
+        "ring": "A hammer thrower spins in the ring, holding a metal ball on a wire. The whole hammer weighs 7.26 kg. On the left you see the thrower from the side, with the camera turning along. On the right you see both from above.",
+        "you": "Set the thrower spinning and watch the pull on the wire. Then change the speed and the thrower’s mass. Which of them moves the dot in the body, and which does not?",
+        "real": "Thrower and ball are computed, the figure is a sketch. In the model the ball circles level. In a real throw its path is tilted."
+      },
+      "view_scene": "On the left the thrower from the side, leaning back behind a dashed axis while the ball circles in front of it on its wire. On the right both from above on their circles",
+      "view_chart": "The pull on the wire over the turns, measured in the thrower’s weight: a rising straight line",
+      "view_trick": "Two figures with the same two forces: the one standing lies almost on the ground, the one turning leans back only a little",
+      "scene": {
+        "behind": "{{cm}} cm behind the axis",
+        "axis": "common axis"
+      },
+      "chart": {
+        "axis_pull": "pull, in body weights",
+        "axis_turns": "turns",
+        "caption": "Every turn adds the same amount of pull. The gain in speed gets smaller from turn to turn."
+      },
+      "trick": {
+        "standing": "standing: {{deg}}°",
+        "turning": "turning: {{deg}}°",
+        "caption": "Both times the same pull (long arrow) and the same weight (short arrow), as in the throw from the start at its release. The angles are for a stiff body with its centre of mass 1 m up."
+      },
+      "play": {
+        "title": "Spin and let go",
+        "hint": "Start the turns or move them by hand. On the sliders, the speed is the one at the release.",
+        "caption": "The dot in the body is the centre of mass, the arrows on the wire are the pull at its two ends. The picture is to scale, but the posture is simplified: real throwers bend their knees and push their hips or shoulders back.",
+        "hammer": "Hammer",
+        "hammers": {
+          "men": "men’s, 7.26 kg",
+          "women": "women’s, 4 kg"
+        },
+        "turns": "Turns",
+        "release": "Speed at the release",
+        "release_hint": "How fast the ball is at the end of the last turn. 28 m/s is 101 km/h.",
+        "mass": "Mass of the thrower",
+        "mass_hint": "The lighter the thrower, the further the centre of mass has to go behind the axis.",
+        "radius": "Distance of the ball from the axis",
+        "radius_hint": "It depends on wire, arms and posture. 1.7 m is assumed.",
+        "angle": "Angle at the release",
+        "angle_hint": "It only changes the distance.",
+        "turned": "Turns so far",
+        "turned_hint": "Back and forth by hand: from the beginning of the first turn to the release.",
+        "speed_tile": "Speed of the ball",
+        "speed_note": "= {{kmh}} km/h",
+        "pull_tile": "Pull on the wire",
+        "pull_note": "{{weights}} times the thrower’s weight",
+        "back_tile": "Centre of mass behind the axis",
+        "centre_tile": "Speed of the thrower’s centre of mass",
+        "stand_tile": "Lean it would take standing still",
+        "turns_tile": "Turns a second",
+        "time_tile": "Time since the first turn began",
+        "time_note": "of {{total}} s",
+        "range_tile": "Distance",
+        "range_note": "without air, from the release",
+        "status": {
+          "start": "The first turn begins: the ball already moves at {{speed}} m/s and pulls with {{pull}} N, {{weights}} times the thrower’s weight.",
+          "turning": "After {{turned}} turns the ball moves at {{speed}} m/s and pulls with {{pull}} N, {{weights}} times the thrower’s weight.",
+          "end": "Letting go at {{speed}} m/s: the wire pulls with {{pull}} N, {{weights}} times the thrower’s weight. Without air the ball would fly {{far}} m."
+        }
+      },
+      "sweet": {
+        "trick": "The thrower does not hold the ball in place but circles with it. Both turn about a common axis, and the thrower’s centre of mass has to be on the other side of it from the ball. Leaning back brings it there.",
+        "standing": "Standing still would not work. At the release the wire pulls with three times the thrower’s weight. Anyone who stood there would have to lie 72° aslant, on shoes that grip with three times that weight. Turning, 11 cm are enough: the pull does not topple the thrower, it keeps the thrower on a small circle of their own.",
+        "speed": "The surprise: the 11 cm stay the same at every speed. As the ball gets faster, the pull grows. But the thrower circles faster too and needs exactly that much more. Only the two masses and the size of the circle count."
+      },
+      "model": {
+        "intro": "A ball running in a circle wants to go straight on. The wire keeps pulling it towards the middle.",
+        "pull": "This is how hard the wire has to pull. Twice the speed takes four times the pull.",
+        "pull_numbers": "With the values from the start it is 837 N as the first turn begins and 3348 N at the release. That is what about 340 kg weigh.",
+        "measured": "A doctoral thesis tracked the ball in throws by five men and five women and worked out the pull from its path. The strongest pull was 2399 N on average for the men and 1376 N for the women. At their speeds the model gives 2399 and 1367 N. That it fits so closely is partly luck: the circle of 1.7 m is assumed.",
+        "centre": "The wire pulls at the thrower just as hard as at the ball. That pull keeps the thrower on a circle too, only a much smaller one. The speed cancels out, and the ratio of the masses is left.",
+        "centre_numbers": "At 110 kg the thrower’s centre of mass is 11.2 cm behind the axis. A thrower of half that mass would need 22.4 cm. With the women’s hammer it is only 6.2 cm at 110 kg.",
+        "wobble": "A star and its planet circle a common middle in the same way:",
+        "stand_intro": "For comparison: someone stands still and is pulled just as hard, at the height of the centre of mass.",
+        "stand": "Only the weight holds against it. At this lean the body tips neither forwards nor backwards.",
+        "stand_numbers": "As the first turn begins it would already be 38°, at the release 72°."
+      },
+      "computed": {
+        "system": "During the turns the model draws the ball forwards with a force that stays the same. The square of the speed then grows by the same amount in every turn.",
+        "turns": "The speed after n of N turns. With the values from the start: 14.0, 18.5, 22.1, 25.2 and 28.0 m/s.",
+        "time": "The time follows from the path and the mean speed: 2.0 s for four turns. Filmed throws by 26 women, 62.4 m long on average, took 2.12 s; for that distance the model gives 2.23 s.",
+        "flight": "After the release the ball flies along a parabola, here 81.4 m far. This is without air, which costs a throw of 75 m about 3 %.",
+        "assumed": "Assumed are the 14 m/s from the first swings, the steady force, the circle of 1.7 m and the thrower’s 110 kg. Measured on 26 women were 1.71 to 1.80 m, but from the ball to the middle of the shoulders, and that lies a little behind the axis.",
+        "left_out": "Left out is that the path is tilted: in a real throw the ball speeds up and slows down again in every turn. Also missing are the way across the ring and the sideways push of the feet, which is small against the pull. And how far hips and shoulders really go back depends on where the pull acts on the body: the model does not work that out."
+      },
+      "symbols": {
+        "F": "pull on the wire",
+        "m": "mass of the hammer",
+        "v": "speed of the ball",
+        "r": "distance of the ball from the common axis",
+        "omega": "rate of turning, the same for both",
+        "M": "mass of the thrower",
+        "b": "distance of the thrower’s centre of mass from the axis, on the other side",
+        "alpha": "lean from the upright, standing still",
+        "g": "gravitational acceleration, 9.80665 m/s²",
+        "vn": "speed of the ball after n turns",
+        "v0": "speed as the first turn begins",
+        "v1": "speed at the release",
+        "n": "turns so far",
+        "N": "turns in the whole throw",
+        "L": "distance without air",
+        "phi": "angle at the release, above the horizontal",
+        "h": "height of the release, 1.7 m",
+        "q": "short for the root in the second line"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hammerthrow": {
+          "flight": {
+            "title": "81.3 m without air",
+            "setting": "Release at 28 m/s, 42° and a height of 1.7 m.",
+            "reads": "The table in a doctoral thesis gives 81.32 m for it.",
+            "why": "Checks the distance. The table does not say which gravitational acceleration it uses; hence the small deviation."
+          },
+          "men": {
+            "title": "Men: 2399 N on the wire",
+            "setting": "Release at 23.7 m/s, the mean of five men; 106 kg.",
+            "reads": "The strongest pull, worked out from the ball’s tracked path and averaged: 2399 N.",
+            "why": "Checks the pull against real throws. 5 % are allowed, for the ball’s weight is missing and the circle is assumed."
+          },
+          "women": {
+            "title": "Women: 1376 N on the wire",
+            "setting": "Hammer of 4 kg, release at 24.1 m/s, the mean of five women; 102 kg.",
+            "reads": "The strongest pull, worked out from the ball’s tracked path and averaged: 1376 N.",
+            "why": "Checks the pull with the lighter hammer. 5 % are allowed, as for the men."
+          },
+          "time": {
+            "title": "Four turns in 2.1 s",
+            "setting": "Hammer of 4 kg, release at 24.4 m/s: with it the ball flies 62 m in the model.",
+            "reads": "Filmed throws by 26 women, 62.4 m long on average: 0.645, 0.516, 0.475 and 0.486 s, together 2.12 s.",
+            "why": "Checks how the turns run. 10 % are allowed, for the first speed and the steady force are assumed."
+          },
+          "centre": {
+            "title": "Centre of mass 11.2 cm behind the axis",
+            "setting": "The throw from the start.",
+            "reads": "The pull on the wire keeps the thrower on a circle about the common centre of mass.",
+            "why": "Checks how far back the thrower has to lean.",
+            "step": "The wire pulls equally hard at both ends. Work out the pull on the ball and ask on which circle it holds 110 kg at the same rate of turning."
+          },
+          "standing": {
+            "title": "Standing still it would be 72°",
+            "setting": "The throw from the start, at the release.",
+            "reads": "The thrower’s weight, the ground and the pull of the wire act on the thrower.",
+            "why": "Checks the comparison with someone who stands still.",
+            "step": "About the feet the pull turns the body forwards and the weight turns it backwards. If both act at the centre of mass, they are equal when the tangent of the lean is F over M·g."
+          }
+        }
+      },
+      "symbols": {
+        "hammerthrow_F": "pull on the wire",
+        "hammerthrow_m": "mass of the hammer",
+        "hammerthrow_M": "mass of the thrower",
+        "hammerthrow_v": "speed of the ball",
+        "hammerthrow_r": "distance of the ball from the common axis",
+        "hammerthrow_g": "gravitational acceleration, 9.80665 m/s²",
+        "hammerthrow_L": "distance without air",
+        "hammerthrow_phi": "angle at the release, above the horizontal",
+        "hammerthrow_h": "height of the release, 1.7 m",
+        "hammerthrow_q": "short for the root in the second line",
+        "hammerthrow_v0": "speed as the first turn begins",
+        "hammerthrow_b": "distance of the thrower’s centre of mass from the axis, on the other side",
+        "hammerthrow_omega": "rate of turning, the same for both",
+        "hammerthrow_alpha": "lean from the upright, standing still",
+        "hammerthrow_T": "time of all four turns"
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "kettlewhistle": {
+      "at": {
+        "whistle": "The cap on a whistling kettle’s spout is hollow: two plates close behind each other, a small hole in the middle of each. It takes no more than that. When the water boils, the steam sings.",
+        "page": "Here the whistle is cut open. You set how hard the water boils and rebuild the whistle. If you like, you hear the tone."
+      },
+      "view_scene": "A kettle whistle cut open: on the left the spout with the steam, in the middle two plates with a hole each, on the right what comes out of the second hole",
+      "view_chart": "The pitch over the heat: level at first, from the switch on a rising straight line; across it, dashed, the spout’s own tones",
+      "view_trick": "Three jets of steam at 200, 400 and 800 W, each as long as what comes out in a thousandth of a second; a mark after every beat, the same distance apart everywhere",
+      "play": {
+        "title": "Make the kettle whistle",
+        "hint": "Double the heat, then drill the holes one millimetre wider. And then turn the heat almost off: what does the tone do?",
+        "sound_hint": "The tone as a pure sine, kept low, since high tones are shrill. How loud a kettle whistles is not worked out here.",
+        "power": "Heat into the steam",
+        "power_hint": "What the hob gives the boiling water. It is less than the dial says: part of it warms the kettle and the kitchen.",
+        "hole": "Holes",
+        "hole_hint": "Across, both the same. Marked are 3 and 4 mm.",
+        "gap": "Distance of the plates",
+        "gap_hint": "How deep the chamber between them is. In the model it counts only while the boil is weak.",
+        "width": "Width of the chamber",
+        "width_hint": "In the model this, too, counts only while the boil is weak.",
+        "spout": "Length of the spout",
+        "spout_hint": "The pipe before the whistle has tones of its own. Longer means lower.",
+        "to_spout": "Heat to the spout’s tone",
+        "scene_rings": "Rings set the beat",
+        "scene_chamber": "The chamber sets the beat",
+        "caption": "The whistle cut open, the spout shortened. One beat takes a second and a half here, however high the tone. The rings travel more slowly than the steam; how fast exactly, we do not compute.",
+        "tone": "Tone",
+        "speed": "Speed in the hole",
+        "steam": "Steam",
+        "reynolds": "Reynolds number",
+        "switch": "Switches at",
+        "chamber": "The chamber’s tone",
+        "path": "Steam’s way in a beat",
+        "own": "Nearest spout tone",
+        "off": "Off the spout’s tone",
+        "status": {
+          "rings": "Rings of steam set the tone: {{hz}} Hz. More heat makes it higher.",
+          "chamber": "The boil is still weak. The chamber sets the tone: {{hz}} Hz, for now the same at any heat.",
+          "spout": "The spout’s nearest own tone is at {{own}} Hz.",
+          "on": "That is exactly one of the spout’s own tones."
+        }
+      },
+      "chart": {
+        "tone": "the whistle’s tone",
+        "spout": "the spout’s tones",
+        "caption": "The dot is your kettle. Left of the switch the tone stands still in this model, right of it it rises with the heat."
+      },
+      "trick": {
+        "caption": "The steam that comes out of a 3 mm hole in a thousandth of a second. The marks show how far it goes in each beat: always 15 mm. With more heat there are only more beats in the same time."
+      },
+      "model": {
+        "loop": "A jet of steam shoots from the first hole. A jet is never quite calm: small waves grow on it. Where they meet the rim of the second hole, the steam falters for a moment and leaves it as a ring that swirls. That small push of pressure acts back on the first hole and sets off the next wave there. So the beat keeps itself going, and every ring gives the air outside a push: that is what we hear.",
+        "rings": "Faster steam brings more rings a second, a wider hole fewer. The Strouhal number, the measure of this beat, is about 0.2 for kettle whistles.",
+        "numbers": "In this model, with 300 W going into the steam and holes of 3 mm, 2098 rings leave every second. The steam there does 31.5 m/s, 113 km/h. At 600 W it is 4196 Hz, an octave higher.",
+        "early": "While the water boils only weakly, the jet is too tame for this beat. Kettles whistle even then, and nearly always at the same pitch. Ross Henrywood and Anurag Agarwal found this in Cambridge in 2013 with model whistles they blew air through. Here it is the chamber between the plates that answers:",
+        "chamber": "The steam in the hole swings to and fro like a weight, that in the chamber is its spring. A deeper or wider chamber sounds lower. How fast the steam flows does not come into it.",
+        "bottle": "A bottle blown across its mouth sounds in the same way:",
+        "wire": "Behind a wire in the wind, too, swirls set the tone, there without a second hole:"
+      },
+      "computed": {
+        "intro": "All of it is closed formulas, nothing is worked out in steps of time. All of the heat makes steam at 100 °C, and all of the steam fills the hole and goes through it.",
+        "speed": "Twice the heat gives steam twice as fast and a tone twice as high. The hole counts with its cube: twice as wide, at the same heat the tone’s frequency is an eighth.",
+        "switch": "The switch is at a Reynolds number of about 2000, as found in Cambridge. With holes of 3 mm that is 130 W. Before it the chamber’s tone holds, after it the rings’; in reality the change is not so sharp.",
+        "spout": "The spout is a pipe. We take it to be closed at the whistle and open towards the kettle. Then these are its own tones, for 60 mm the lowest at 1967 Hz.",
+        "pull": "According to the work from Cambridge the rings couple with the spout’s tones: the longer it is, the lower the kettle whistles. How far it pulls the tone towards its own is not worked out here; we only show where its nearest tone lies. Other pipes with tones of their own:",
+        "sizes": "The whistle’s sizes are assumed, and so that the two tones nearly meet at the switch: 939 Hz before it, 916 Hz just after. With other sizes the tone jumps there in the model, with holes of 6 mm from 1328 to 228 Hz. Whether a real whistle jumps like that we have not read anywhere: of the work from Cambridge only the summary is free to read.",
+        "recorded": "A tinkerer recorded his kettle: the tone rose from about 1500 towards 3000 Hz, the hole was some 6.35 mm wide. Our formula would ask for 2 to 4 kW in the steam. That is a great deal. There the spout or the chamber probably sets the tone. The tinkerer made a rough estimate of each. The chamber roughly fitted the beginning. For the spout he assumed the same as we do, but the overtones in his recording did not fit that; he did not want to commit himself.",
+        "left_out": "Left out: how loud it whistles, and from how little steam on; the air that escapes with the steam at first; drops and leaky lids; that the jet narrows behind the hole; the overtones and the jumps between different beats."
+      },
+      "sweet": {
+        "two_holes": "One hole alone hisses. It takes the second to make a tone of it: what happens at the second hole sets off the next thing at the first. And once the water boils hard enough, the steam goes equally far in every beat, however hot the hob.",
+        "path": "In one beat the steam goes five hole widths, 15 mm for a hole of 3 mm. That way does not change with the heat. Faster steam covers it sooner, and the tone rises.",
+        "hole": "That is why the hole matters most. One millimetre more, 4 instead of 3 mm, and in this model the same kettle whistles at 885 instead of 2098 Hz at 300 W."
+      },
+      "symbols": {
+        "f": "the whistle’s tone",
+        "St": "Strouhal number, here 0.2",
+        "U": "speed of the steam in the hole",
+        "delta": "width of the holes",
+        "fK": "the chamber’s tone",
+        "c": "speed of sound in steam, 472 m/s",
+        "A": "area of the hole",
+        "V": "volume of the chamber",
+        "D": "width of the chamber",
+        "h": "distance of the plates",
+        "P": "heat that goes into the steam",
+        "rho": "density of the steam, 0.598 kg/m³",
+        "Lv": "energy a kilogram of water takes to become steam, 2.256 MJ/kg",
+        "Re": "Reynolds number",
+        "mu": "viscosity of the steam, 0.0000122 Pa·s",
+        "fn": "the spout’s own tone no. n",
+        "n": "its number, odd only",
+        "L": "length of the spout",
+        "lambda": "way of the steam in one beat"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kettlewhistle": {
+          "rings": {
+            "title": "A kettle at full boil: 1770 Hz",
+            "setting": "600 W into the steam, holes of 4 mm.",
+            "reads": "Above a Reynolds number of about 2000 swirls set the tone, with a Strouhal number of about 0.2.",
+            "why": "Checks the rings’ law with the value from a review of flows in the kitchen. It is rounded to one digit, so the tone is not right to the semitone."
+          },
+          "chamber": {
+            "title": "The chamber’s tone: 939 Hz",
+            "setting": "100 W into the steam, holes of 3 mm, a chamber 40 mm wide and 12 mm deep.",
+            "reads": "For a hole in a thin wall the hole’s width counts as the length of the neck.",
+            "why": "Checks the tone while the boil is weak. The rule for the thin wall is from a study of other whistles; the model from Cambridge may differ from it."
+          },
+          "spout": {
+            "title": "A long spout’s third tone: 2999 Hz",
+            "setting": "400 W into the steam, a spout of 120 mm.",
+            "reads": "A pipe closed at one end sounds at n times c over 4L; in an ideal gas c is the root of γRT/M.",
+            "why": "Checks the pipe and the speed of sound. By hand the steam is taken for an ideal gas, the page takes the steam table’s value and gives 2951 Hz, 1.6 % less."
+          },
+          "speed": {
+            "title": "How fast the steam goes: 31.5 m/s",
+            "setting": "300 W into the steam, holes of 3 mm.",
+            "reads": "The steam table of the NIST gives the steam’s density and the energy in the water and in the steam.",
+            "why": "Checks the way from the heat to the speed, on which all the rest depends.",
+            "step": "A kilogram of steam takes 2675.5 − 419.06 = 2256.44 kJ. So 300 W make 0.133 g a second, which at 0.598 kg/m³ is 0.2225 L. Over the hole’s area of 7.07 mm² that is 31.5 m/s."
+          },
+          "switch": {
+            "title": "Where the tone switches: 130 W",
+            "setting": "Holes of 3 mm, the heat exactly at the switch.",
+            "reads": "Below a Reynolds number of about 2000 the tone hardly changes, above it the Strouhal number stays the same.",
+            "why": "Checks at which heat the page goes from the chamber to the rings.",
+            "step": "Put the speed into the Reynolds number and the density drops out: Re = 4P/(π · μ · δ · Lᵥ). Solved for the heat: 2000 · π · 0.000012231 · 0.003 · 2256440/4 = 130 W."
+          },
+          "meet": {
+            "title": "Right on the spout’s tone: 1967 Hz",
+            "setting": "A spout of 60 mm, holes of 3 mm, 281 W into the steam.",
+            "reads": "The lowest tone of a pipe closed at one end is c over 4L.",
+            "why": "Checks both formulas together and the button that sets the heat to the spout’s tone.",
+            "step": "The spout: 472.18/(4 · 0.06) = 1967.4 Hz. For that the rings need 1967.4 · 0.003/0.2 = 29.5 m/s, and that is how fast the steam goes at 281 W."
+          }
+        }
+      },
+      "symbols": {
+        "kettlewhistle_f": "the whistle’s tone",
+        "kettlewhistle_P": "heat that goes into the steam",
+        "kettlewhistle_delta": "width of the holes",
+        "kettlewhistle_U": "speed of the steam in the hole",
+        "kettlewhistle_rho": "density of the steam, 0.598 kg/m³",
+        "kettlewhistle_Lv": "energy a kilogram of water takes to become steam, 2.256 MJ/kg",
+        "kettlewhistle_c": "speed of sound in steam, 472 m/s",
+        "kettlewhistle_L": "length of the spout",
+        "kettlewhistle_fK": "the chamber’s tone",
+        "kettlewhistle_A": "area of the hole",
+        "kettlewhistle_V": "volume of the chamber",
+        "kettlewhistle_mu": "viscosity of the steam, 0.0000122 Pa·s",
+        "kettlewhistle_f1": "the spout’s lowest own tone",
+        "kettlewhistle_f3": "the spout’s own tone no. 3",
+        "kettlewhistle_gamma": "ratio of the steam’s heat capacities, 1.337",
+        "kettlewhistle_R": "gas constant",
+        "kettlewhistle_T": "temperature of the steam",
+        "kettlewhistle_M": "mass of a mole of water"
+      }
+    }
+  }
+}

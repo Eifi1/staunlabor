@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "harddisk": {
+      "at": {
+        "disc": "Dentro de un disco duro gira un plato liso, en este caso 120 veces por segundo. Los datos están en él como imanes diminutos, sobre círculos llamados pistas.",
+        "head": "Un brazo lleva un cabezal por encima del plato. Al leer no lo toca: el aire arrastrado lo mantiene a unos pocos nanómetros.",
+        "you": "Reparta 100 MB en un trozo o en muchos. El brazo los va a buscar uno tras otro, aquí muy ralentizado."
+      },
+      "view_scene": "El plato visto desde arriba con el brazo que gira hacia la pista, el trozo buscado y los tiempos de girar, esperar y leer",
+      "view_head": "El cabezal de lado sobre los imanes del plato, con la altura y la longitud de los bits a la misma escala",
+      "view_trick": "Cuánto tardan 100 MB en uno a 20 000 trozos, repartidos por todo el disco y por su décimo exterior",
+      "scene": {
+        "swing": "Girar",
+        "wait": "Esperar",
+        "read": "Leer",
+        "together": "Para este trozo",
+        "head": "Cabezal",
+        "disc": "Plato",
+        "bit": "1 bit: {{length}}",
+        "signal": "Señal: {{percent}} %"
+      },
+      "chart": {
+        "axis_time": "Tiempo para 100 MB",
+        "axis_pieces": "Número de trozos",
+        "whole": "todo el disco",
+        "tenth": "décimo exterior",
+        "even": "mitad buscar, mitad leer",
+        "caption": "Hasta unos diez trozos cambia poco. Después manda cada vez más la búsqueda, y a partir de mil, diez veces más trozos tardan casi diez veces más. Cada marca de los ejes es diez veces la anterior."
+      },
+      "play": {
+        "title": "Ir a buscar cien megabytes",
+        "hint": "Mueva el número de trozos de 1 a 20 000. Limite después los trozos al 10 % del disco: ¿cuánto ayuda?",
+        "next": "Trozo siguiente",
+        "caption": "Trozo {{number}}, de {{size}}. Aquí una vuelta dura un segundo; en realidad, 8,3 ms. De la lectura se muestra como mucho una vuelta; una lectura muy corta se alarga un poco.",
+        "head_caption": "La altura y la longitud de los bits están a la misma escala; el cabezal real es mucho mayor. La señal se compara con la de un cabezal que toca el plato.",
+        "pieces": "Número de trozos",
+        "pieces_hint": "Los 100 MB están cortados en este número de trozos, repartidos al azar.",
+        "used": "Parte del disco en uso",
+        "used_hint": "Contada de fuera hacia dentro. Si todos los trozos están cerca, los recorridos son cortos.",
+        "height": "Altura de vuelo del cabezal",
+        "height_hint": "No cambia lo que tarda la búsqueda, sino con qué fuerza nota aún el cabezal los imanes.",
+        "total": "Tiempo para todos los trozos",
+        "together": "De una pieza",
+        "together_note": "los 100 MB seguidos",
+        "swing": "Girar",
+        "mean": "de media",
+        "wait": "Esperar",
+        "wait_note": "media vuelta de media",
+        "even": "Mitad buscar, mitad leer",
+        "even_unit": "trozos",
+        "even_note": "con esta cantidad",
+        "signal": "Señal",
+        "signal_note": "respecto al contacto",
+        "status": "Encontrar un trozo tarda de media {{find}} ms; leerlo, {{read}} ms. La búsqueda ocupa el {{share}} % de todo el tiempo.",
+        "size_kb": "{{value}} kB",
+        "size_mb": "{{value}} MB"
+      },
+      "model": {
+        "answer": "El disco duro sabe de cada trozo en qué pista está y en qué punto del círculo. El brazo lleva el cabezal a la pista. Luego el cabezal espera a que el plato haga pasar el trozo por debajo.",
+        "find_intro": "La búsqueda tiene, pues, dos pasos.",
+        "find": "Al tiempo del giro del brazo se suma una espera. A veces el trozo está justo ahí, a veces acaba de pasar. De media, el cabezal espera media vuelta.",
+        "find_numbers": "En el modelo el brazo tarda de media 9,5 ms y la espera es de 4,2 ms, en total unos 14 ms. Leer después un trozo de 100 kB tarda solo 0,8 ms.",
+        "total_intro": "Cada trozo más cuesta otra búsqueda. La lectura no cambia, estén como estén repartidos los datos.",
+        "total": "El tiempo total es el número de trozos por el tiempo de búsqueda, más la lectura de todos los datos.",
+        "total_numbers": "En un trozo, 100 MB tardan 0,79 s; en mil trozos, 14,4 s, y en 20 000 trozos, 274 s. Con mil trozos, el 95 % del tiempo se va en buscar.",
+        "height_intro": "¿Y por qué tiene que volar tan bajo el cabezal? Los imanes vecinos apuntan a menudo en sentidos opuestos. A poca distancia, sus campos casi se anulan.",
+        "height": "Esto queda de la señal a la altura h. Cuanto más cortos los bits, más deprisa se pierde.",
+        "height_numbers": "Un bit de este disco mide en el borde exterior unos 24 nm. Según esta regla, a 3 nm de altura queda el 67 % de la señal, a 10 nm el 27 % y a 50 nm solo el 0,13 %. Mientras tanto, el plato pasa bajo el cabezal a 48 km/h en el interior y a 124 km/h en el exterior.",
+        "domains": "De qué están hechos los pequeños imanes del hierro:"
+      },
+      "computed": {
+        "drive": "Todos los números son de un disco duro real de 1 TB, el Samsung HD103SJ. Henry Wong lo midió desde fuera en 2019, cronometrando órdenes de lectura sueltas. El giro más largo que midió fue de 17,3 ms.",
+        "swing": "En un recorrido corto el brazo solo acelera y frena, y el tiempo crece con la raíz del recorrido. En uno largo se mueve además a velocidad constante. Esta forma es de Ruemmler y Wilkes (1994). Los números están ajustados a la medición de Wong; los 0,8 ms y el límite de 0,12 se han leído en su gráfico.",
+        "swing_numbers": "Una centésima del recorrido más largo cuesta ya 2,8 ms; la mitad, 11,8 ms. La página calcula las medias sobre todas las parejas posibles de trozos.",
+        "tracks": "Las pistas exteriores son más largas y guardan más: en el modelo, 2937 bloques de 512 bytes en la más exterior, 1637 en la más interior y 2287 de media. Eso da exactamente el tamaño del disco; en la más interior, Wong midió 1546. Tras cada pista completa el modelo cuenta 0,8 ms hasta la siguiente.",
+        "compare": "Samsung indica un giro medio de 8,9 ms; el modelo da 9,5 ms. Con los accesos limitados a medio disco, Wong obtuvo alrededor de un 20 % más por segundo; el modelo da un 22 %. En el décimo exterior midió un 55 %, y el modelo promete un 73 %, demasiado.",
+        "left_out": "No se calculan la memoria intermedia, la reordenación de varios encargos ni el cambio de una superficie a otra. Tampoco el colchón de aire: la altura la elige usted. Wikipedia da para estos cabezales distancias de hasta solo 3 nm. La regla de la señal viene de discos antiguos con imanes tumbados; para los actuales, de pie, es una aproximación."
+      },
+      "sweet": {
+        "trick": "Lo que va junto conviene guardarlo junto. Con 57 trozos, de unos 1,8 MB cada uno, buscar tarda en el modelo tanto como leer. Con mil trozos todo tarda 18 veces más que de una pieza.",
+        "near": "Los recorridos cortos ayudan menos de lo que se piensa. Si todos los trozos están en el décimo exterior, la búsqueda solo baja de unos 14 a 7,9 ms. La media vuelta sigue ahí, y hasta un giro corto tiene que arrancar, frenar y estabilizarse.",
+        "flash": "Una memoria sin brazo ni plato no tiene que esperar a ninguno de los dos:"
+      },
+      "symbols": {
+        "find": "tiempo hasta encontrar un trozo, de media",
+        "swing": "tiempo del giro del brazo, estabilización incluida",
+        "turn": "duración de una vuelta, 8,3 ms",
+        "total": "tiempo para todos los datos",
+        "n": "número de trozos",
+        "read": "tiempo para leer todos los datos",
+        "A": "señal a la altura h",
+        "A0": "señal en contacto",
+        "h": "altura del cabezal sobre la capa magnética",
+        "lambda": "longitud de dos bits",
+        "w": "recorrido del cabezal como parte del más largo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "harddisk": {
+          "average": {
+            "title": "El giro medio: 8,9 ms",
+            "setting": "Todo el disco, trozos repartidos al azar.",
+            "reads": "La hoja de datos de Samsung para el HD103SJ da 8,9 ms como media típica.",
+            "why": "Comprueba el giro con un número que no entró en el modelo. La hoja no dice cómo se hizo la media; se admite un 7 %."
+          },
+          "half": {
+            "title": "Solo medio disco: 1,2 veces más rápido",
+            "setting": "Todos los trozos en la mitad exterior, comparado con todo el disco.",
+            "reads": "Henry Wong midió en el mismo disco alrededor de un 20 % más de accesos por segundo.",
+            "why": "Comprueba que los recorridos cortos aportan poco. Wong escribe «alrededor»; se admite un 3 %."
+          },
+          "middle": {
+            "title": "Del medio hacia dentro: 2,47 vueltas",
+            "setting": "Del bloque central del disco a la pista más interior, donde el trozo acaba de pasar. El brazo hace este recorrido en el cálculo, no en el dibujo.",
+            "reads": "Wong midió unas 2,47 vueltas.",
+            "why": "Comprueba el giro junto con el reparto de los datos en las pistas. La medición incluye también el tiempo de la electrónica; se admite un 2 %. Hacia fuera concuerda peor: Wong midió 2,42 vueltas y el modelo da 2,32."
+          },
+          "bit": {
+            "title": "Un bit: 24 nm",
+            "setting": "La pista más exterior, de 91 mm de diámetro, con 2937 bloques de 512 bytes.",
+            "reads": "La tabla de Wong da 24 nm por bit.",
+            "why": "Comprueba la longitud usada para la señal. La tabla redondea a nanómetros enteros; se admite un 2 %."
+          },
+          "spacing": {
+            "title": "A 10 nm de altura queda el 27 %",
+            "setting": "Altura de vuelo de 10 nm.",
+            "reads": "Una patente para medir la altura de vuelo escribe la regla de Wallace en decibelios: 54,6 por cada longitud de onda de distancia.",
+            "why": "Comprueba la fórmula por un segundo camino. El 54,6 está redondeado; se admite un 0,1 %."
+          },
+          "pieces": {
+            "title": "Mil trozos: 14,4 s",
+            "setting": "100 MB en mil trozos, repartidos por todo el disco.",
+            "reads": "Las mediciones de Wong y la forma del giro según Ruemmler y Wilkes.",
+            "why": "Comprueba la media, que la página suma en muchos pasos pequeños.",
+            "step": "La frecuencia con que dos trozos distan un recorrido w es un polinomio en w. Multiplicado por el tiempo del giro, cada término se integra a mano. A eso se añaden la media vuelta, el factor mil y la lectura."
+          }
+        }
+      },
+      "symbols": {
+        "harddisk_swing_mean": "tiempo medio del giro del brazo",
+        "harddisk_find": "tiempo hasta encontrar un trozo, de media",
+        "harddisk_swing": "tiempo del giro para el recorrido w",
+        "harddisk_way": "recorrido del cabezal como parte del más largo",
+        "harddisk_turn": "duración de una vuelta, 8,3 ms",
+        "harddisk_bit": "longitud de un bit en la pista más exterior",
+        "harddisk_A": "señal a la altura h",
+        "harddisk_A0": "señal en contacto",
+        "harddisk_L": "pérdida en decibelios",
+        "harddisk_h": "altura del cabezal",
+        "harddisk_lambda": "longitud de dos bits",
+        "harddisk_total": "tiempo para todos los datos",
+        "harddisk_n": "número de trozos",
+        "harddisk_read": "tiempo para leer todos los datos",
+        "harddisk_p": "frecuencia del recorrido w entre todas las parejas de trozos"
+      }
+    }
+  }
+}

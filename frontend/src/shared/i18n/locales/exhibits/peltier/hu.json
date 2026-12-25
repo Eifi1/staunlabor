@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "peltier": {
+      "at": {
+        "module": "Két kerámialap között sok apró félvezető oszlop áll. Ha egyenáram folyik át rajtuk, az egyik lap hideg lesz, a másik forró. Nem jár kompresszor, nem kering hűtőközeg.",
+        "sink": "A forró oldalon hűtőborda ül, amely a hőt a szobának adja le. A szoba itt 25 °C-os.",
+        "you": "Növelje lassan az áramot. Mennyire hűl le a lap, és mi történik, ha tovább növeli?"
+      },
+      "view_scene": "A modul: felül a hideg lap, alatta hat oszlop vándorló töltéshordozókkal, majd a meleg lap a hűtőbordával",
+      "view_heat": "Két egyforma hosszú sáv: a hideg lapot elhagyó hő és a hozzá érkező hő",
+      "view_chart": "A hideg és a meleg oldal hőmérséklete az áram szerint; gyűrű a leghidegebb pontnál",
+      "view_prices": "Áram 10 W hűtéshez: modul 1,8 A-nél 7,1 W, modul 6,4 A-nél 19,9 W, kompresszor 1,8 W",
+      "scene": {
+        "cold": "Hideg lap",
+        "hot": "Meleg oldal",
+        "current": "Áram",
+        "drawn": "Elektromos teljesítmény",
+        "given": "A szobának leadott hő"
+      },
+      "heat": {
+        "out": "Elhagyja a hideg lapot",
+        "into": "A hideg laphoz érkezik",
+        "lifted": "az áram emeli ki",
+        "load": "a hűtendő terhelés",
+        "heating": "a modul saját hőjének fele",
+        "back": "visszafolyik az oszlopokon",
+        "away": "elfolyik az oszlopokon",
+        "caption": "A hőmérséklet úgy áll be, hogy a két sáv egyforma hosszú legyen. Növelje az áramot: a modul saját hője az áram négyzetével nő."
+      },
+      "chart": {
+        "axis_current": "Áram amperben",
+        "cold": "hideg lap",
+        "hot": "meleg oldal",
+        "caption": "A két hőmérséklet az Ön terhelésével és hűtőbordájával. A gyűrű a leghidegebb pontot jelöli, a pont az Ön áramát, az erős vonal a szoba 25 °C-át. Ami 100 °C fölött van, azt nem rajzoltuk meg."
+      },
+      "prices": {
+        "module": "Modul, {{amps}}",
+        "compressor": "Kompresszor",
+        "caption": "Áram minden 10 W hőhöz, amelyet egy 5 °C-os dobozból veszünk ki, 25 °C-os meleg oldallal. A kompresszort az elméletileg lehetséges 40 %-ával számoltuk."
+      },
+      "play": {
+        "title": "Növelje az áramot",
+        "hint": "Keresse meg a leghidegebb pontot. Aztán menjen tovább 10 A-ig. Végül válasszon rosszabb hűtőbordát, és keressen újra.",
+        "caption": "A plusz és a mínusz jelű töltéshordozók mind lefelé vándorolnak az oszlopukban, és hőt visznek magukkal. Az az állapot látszik, amely egy idő után beáll; csak hat oszlopot rajzoltunk.",
+        "current": "Áram",
+        "current_hint": "A modul adatlapja 6,4 A-ig engedi. Afölött a modell egyszerűen tovább számol.",
+        "load": "Terhelés",
+        "load_hint": "Ennyi hő érkezik abból, amit hűtünk, és ezt folyamatosan el kell vinni.",
+        "sink": "Hűtőborda",
+        "sink_hint": "Wattonként ennyi fokkal lesz a meleg oldal melegebb a szobánál. 0-nál 25 °C-on maradna, amire egyetlen valódi hűtőborda sem képes.",
+        "best_a": "A leghidegebb ennél",
+        "best_c": "Ekkor a lap",
+        "drawn": "Elektromos teljesítmény",
+        "given": "A szobának leadott hő",
+        "given_note": "terhelés és áram együtt",
+        "apart": "Az oldalak különbsége",
+        "cop": "Hűtés egy watt áramra",
+        "cop_note": "terhelés osztva az elektromos teljesítménnyel",
+        "cop_none": "nincs áram",
+        "status": {
+          "off": "Nem folyik áram. A lap {{cold}} °C-os.",
+          "helps": "A lap {{cold}} °C-os. Több áramtól még hidegebb lesz.",
+          "best": "Ezzel a terheléssel és hűtőbordával ennél hidegebb nem lesz: {{cold}} °C.",
+          "over": "Túl sok áram: a lap {{cold}} °C-os. A leghidegebb {{amps}} A-nél lenne.",
+          "warm": "Jóval túl sok áram: a lap {{cold}} °C-on már nem hidegebb a szobánál.",
+          "solder": "A meleg oldal {{hot}} °C-ra jutna. 138 °C-on megolvad a forrasz, a modul tönkremenne.",
+          "generates": "A terhelés {{cold}} °C-ra melegíti a lapot, annyival melegebbre a másik oldalnál, hogy a modul maga termel áramot. Több áram lehűti.",
+          "helps_warm": "A lap {{cold}} °C-os, még nem hidegebb a szobánál. Több áram lehűti.",
+          "best_warm": "Ezzel a terheléssel és hűtőbordával a lap nem lesz hidegebb {{cold}} °C-nál: sosem kerül a szoba hőmérséklete alá."
+        },
+        "cop_generates": "a modul maga termel",
+        "drawn_generates": "negatív: a modul adja le"
+      },
+      "model": {
+        "answer": "Igen, de az áram nem tünteti el a hőt, csak elviszi. Ami a hideg oldalon eltűnik, a melegen újra kijön, és vele az elektromos energia is.",
+        "carriers": "Ahol az áram a hideg lapnál az egyik félvezetőből a másikba lép, a töltéshordozók hőt vesznek fel. A meleg lapnál leadják. Ez a Peltier-hatás. Két dolog dolgozik ellene: az áram melegíti a modult, és hő folyik vissza az oszlopokon át.",
+        "balance": "Amit az áram a lapból kiemel, annak három dologra kell elégnie: a saját hője felére, a visszafolyó hőre és a terhelésre. Az áram hőjének másik fele a meleg oldalra megy.",
+        "square": "Kétszer annyi áram azonos hőmérsékleten kétszer annyi hőt emel ki, de négyszer annyira melegít. Ezért a végén mindig a melegítés nyer. A modellben 10 W terheléssel és 0,3 K/W-os hűtőbordával a lap 2 A-nél 6 °C-os, 5,1 A-nél −12 °C-os, 10 A-nél 15 °C-os.",
+        "best": "Ha a meleg oldal hőmérséklete nem változik, ennél az áramnál a leghidegebb a lap. Valódi hűtőbordával a legjobb áram kisebb, mert a meleg oldal is felmelegszik.",
+        "limit_intro": "A legjobb áram sem visz akármilyen mélyre. Minél hidegebb a lap, annál több hő folyik vissza.",
+        "limit": "Legfeljebb ekkora lehet a két oldal különbsége, minden terhelés nélkül. Az az anyag jó, amely sok hőt visz magával, jól vezeti az áramot, és rosszul a hőt. Ennél a modulnál ez 66 fok.",
+        "sink": "A hűtőborda is beleszól. A leghidegebb pontnál 70 W-ot kell leadnia, hogy 10 W terhelés eltűnjön. Ha a meleg oldal 25 °C-on maradna, a lap ugyanezzel a terheléssel −12 °C helyett −29 °C-ra jutna. 0,5 K/W-nál már csak −3 °C-ra, és 8,7 A fölött melegebb a szobánál.",
+        "backwards": "Fordítva is működik: a hőmérséklet-különbség feszültséget kelt.",
+        "compressor": "Ugyanez kompresszorral és hűtőközeggel:"
+      },
+      "symbols": {
+        "q": "terhelés, a kívülről jövő hő",
+        "alpha": "feszültség fokonkénti különbségre (Seebeck-együttható), 0,0483 az egész modulra",
+        "I": "áram",
+        "Tc": "a hideg lap hőmérséklete, az abszolút nullától",
+        "Th": "a meleg oldal hőmérséklete, az abszolút nullától",
+        "R": "elektromos ellenállás, 1,75 az egész modulra",
+        "K": "az oszlopokon fokonként átfolyó hő, 0,544 az egész modulra",
+        "Ibest": "az áram, amelynél a lap a leghidegebb",
+        "dTmax": "a két oldal legnagyobb különbsége",
+        "Tr": "a szoba hőmérséklete, az abszolút nullától",
+        "r": "a hűtőborda melegedése wattonként",
+        "P": "elektromos teljesítmény"
+      },
+      "computed": {
+        "sheet": "A modul három száma a Hebei I.T. TEC1-12706 jelű elemének adatlapján álló három adatból következik: legfeljebb 66 fok különbség, 6,4 A-rel és 14,4 V-tal elérve, 25 °C-os meleg oldalnál.",
+        "hot_intro": "A meleg oldalra egy második mérleg érvényes. A kettőből egy lépésben adódik mindkét hőmérséklet. A legjobb áramot ismételt felezéssel keressük meg.",
+        "hot": "A hűtőborda megkapja a terhelést és az összes bevitt elektromos teljesítményt, és ennek megfelelően melegszik a szoba fölé.",
+        "against": "Olyasmin ellenőrizve, amit nem mi tettünk bele: 6 A-nél és 20 fok különbségnél a modul az adatlap görbéje szerint 40 W-ot bír, a modellben 38,2 W-ot. 3 A-nél terhelés nélkül a görbe mintegy 45 fok különbséget mutat, a modell 51-et. Az adatlap önmagával sem ért egyet: hőmérséklet-különbség nélkül a táblázat 50 W-ot ír, a 6 A-es görbe mintegy 56 W-ot mutat, a modell ott 55 W-ot ad.",
+        "left_out": "Kimaradt, hogy az anyag tulajdonságai változnak a hőmérséklettel, hogy az érintkezések fékezik a hőt, és hogy a levegő nedvessége ráfagy a hideg lapra. A modell azt sem mutatja, mennyi idő alatt áll be minden."
+      },
+      "sweet": {
+        "trick": "A leghidegebb nem a legtakarékosabb. Tartson egy dobozt 20 fokkal hidegebben a meleg oldalnál: 1,8 A-rel egy modul a modellben 10,5 W hőt vesz ki belőle. 6,4 A-rel 39 W-ot, de ennek minden wattja csaknem háromszor annyi áramba kerül.",
+        "compressor": "Kíméletesen járatva is csak az elméletileg lehetséges 10 %-át éri el a modul. A Pacific Northwest National Laboratory 2010-es jelentése 10–15 %-ot ír az ilyen hűtőkre, és közel 40 %-ot a kisebb, léghűtéses, kompresszoros gépekre. Ezzel számolva a kompresszor nagyjából negyedannyi árammal beéri.",
+        "why": "Cserébe a modulnak nincs mozgó alkatrésze, kicsi, és az árammal finoman szabályozható. Ha megfordítjuk az áramot, az oldalak helyet cserélnek, és ott fűt, ahol előbb hűtött."
+      }
+    },
+    "checks": {
+      "cases": {
+        "peltier": {
+          "largest": {
+            "title": "Legfeljebb 66 fok különbség",
+            "setting": "6,4 A, terhelés nélkül, 25 °C-on maradó meleg oldallal.",
+            "reads": "Snyder és társai a legnagyobb különbséget a jósági szám felének és a hideg hőmérséklet négyzetének szorzataként adják meg. A modul számai az adatlapról valók.",
+            "why": "Azt ellenőrzi, hogy a leghidegebb pont keresése ugyanazt találja-e, mint a képlet. A 66 fok már benne van a modul számaiban; a valódi modulról ez az eset nem mond semmit."
+          },
+          "merit": {
+            "title": "A jósági szám 300 K-en: 0,74",
+            "setting": "6,4 A, terhelés nélkül, 25 °C-on maradó meleg oldallal.",
+            "reads": "Snyder és társai a legjobb kapható anyagokra 65 fok különbséget és 300 K-en 0,74-es jósági számot adnak meg.",
+            "why": "Egy második forrással veti össze a modult. Az 66 helyett 65 fokból indul ki, és kerekít; 1 % eltérés megengedett."
+          },
+          "curve": {
+            "title": "6 A és 20 fok különbség: 40 W",
+            "setting": "6 A, 38,2 W terhelés, 25 °C-os meleg oldal. A lap ekkor 5 °C-os.",
+            "reads": "A modul adatlapján a 6 A-es görbe 20 fok különbségnél 40 W-on megy át.",
+            "why": "Olyan értékkel veti össze a modellt, amelyet nem mi tettünk bele. A leolvasás nagyjából egy wattra pontos, és a valódi modul tulajdonságai változnak a hőmérséklettel; 6 % megengedett."
+          },
+          "share": {
+            "title": "Csak a lehetséges 10–15 %-a",
+            "setting": "1,8 A, 10,5 W terhelés, 25 °C-os meleg oldal. A lap ekkor 5 °C-os.",
+            "reads": "A Pacific Northwest National Laboratory jelentése a kapható hűtőkre az elméletileg lehetséges 10–15 %-át adja meg.",
+            "why": "Azt ellenőrzi, mennyire takarékos a modul a legjobb esetben. A középpel, 12,5 %-kal vetjük össze; az egész tartomány megengedett."
+          },
+          "loaded": {
+            "title": "20 W terheléssel: 43 fok",
+            "setting": "7 A, 20 W terhelés, 25 °C-on maradó meleg oldal.",
+            "reads": "A hideg lap mérlege és a legjobb áram Snyder és társai szerint.",
+            "why": "Ott ellenőrzi a leghidegebb pontot, ahol az adatlap nem ad számot.",
+            "step": "A legjobb áramot a mérlegbe írva másodfokú egyenlet marad a hideg hőmérsékletre. A megoldása 43,0 fokkal van a meleg oldal alatt."
+          },
+          "sink": {
+            "title": "A hűtőborda 3 A-nél: 34,4 °C",
+            "setting": "3 A, 10 W terhelés, 0,3 K/W-os hűtőborda.",
+            "reads": "A felvett hő és az elektromos teljesítmény képlete, ahogy a Wikipédia megadja.",
+            "why": "Azt ellenőrzi, hogy a két mérleg egyszerre teljesül-e.",
+            "step": "Megtippeljük a meleg oldalt, kiszámítjuk belőle a hideget és az elektromos teljesítményt, ezekből pedig újra a meleget. Néhány kör után már semmi sem változik: a hűtőborda 31,4 W-ot ad le, és 9,4 fokkal melegebb a szobánál."
+          }
+        }
+      },
+      "symbols": {
+        "peltier_Z": "a modul jósági száma",
+        "peltier_alpha": "feszültség fokonkénti különbségre",
+        "peltier_R": "a modul elektromos ellenállása",
+        "peltier_K": "az oszlopokon fokonként átfolyó hő",
+        "peltier_Tc": "a hideg lap hőmérséklete",
+        "peltier_Th": "a meleg oldal hőmérséklete",
+        "peltier_dTmax": "a két oldal legnagyobb különbsége",
+        "peltier_I": "áram",
+        "peltier_q": "terhelés",
+        "peltier_g": "az elméletileg lehetséges hányada",
+        "peltier_P": "elektromos teljesítmény",
+        "peltier_Tr": "a szoba hőmérséklete",
+        "peltier_r": "a hűtőborda melegedése wattonként"
+      }
+    }
+  }
+}

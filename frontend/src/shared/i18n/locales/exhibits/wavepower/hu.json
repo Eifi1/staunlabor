@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "wavepower": {
+      "at": {
+        "sea": "A nyílt tengeren egy kerek, 10 m széles bója úszik. Minden hullám felemeli és leengedi. Kötél köti a tengerfenéken álló generátorhoz: ha a bója mozog, a generátor fékezi, és áramot nyer belőle.",
+        "you": "Ön választja meg a hullámot, a bója merülését és a generátor fékezését. Hasonlítsa össze, mennyit hoz a hullám egy métere, és mennyit vesz ki belőle a bója. Azután hozza a bóját ütembe a hullámmal."
+      },
+      "view_scene": "Bója a hullámban, oldalról, kötéllel a tengerfenéken álló generátorhoz; fölötte a teljesítmény, amelyet egy méter hullámtaréj hoz, és a teljesítmény a generátorban",
+      "view_trace": "A víz magassága és a bója magassága két hullám alatt",
+      "view_capture": "Legfeljebb milyen széles taréjsávot tud kiüríteni a bója a hullám periódusától függően: két merüléssel, és a határ",
+      "scene": {
+        "deep": "{{m}} m mélyen",
+        "generator": "Generátor",
+        "crest": "Egy méter hullám",
+        "taken": "A generátorban",
+        "kw": "{{kw}} kW"
+      },
+      "chart": {
+        "axis_time": "másodperc",
+        "axis_period": "a hullám periódusa másodpercben",
+        "wave": "Víz",
+        "buoy": "Bója",
+        "limit": "határ",
+        "deep": "{{m}} m mély",
+        "trace_caption": "A víz magassága bója nélkül és a bója magassága. Ütemben a bója negyed periódussal késve követi a hullámot, és nagyobbat leng nála.",
+        "capture_caption": "Hány méter hullámtaréjt ürít ki a bója a legjobb fékkel, 1,5 m magas hullámokban. Minden merülésnek megvan a maga periódusa. Szaggatva: a bója szélessége, 10 m."
+      },
+      "play": {
+        "title": "Hozza ütembe a bóját",
+        "hint": "Kezdje az „Ütembe” gombbal. Azután keresse meg a legjobb féket, végül változtassa a hullám magasságát.",
+        "caption": "A hossz és a mélység azonos léptékű, a fel-le mozgás kétszeres nagyítású. A hullám úgy van rajzolva, ahogy bója nélkül futna. Ha a beállítás 3 m-nél több utat kívánna, a bója fent és lent ütközik. Hosszú hullámokhoz a tengerfenék túl közel van rajzolva.",
+        "height": "A hullám magassága",
+        "height_hint": "A völgytől a taréjig. Kétszer olyan magas négyszer annyit hoz.",
+        "period": "A hullám periódusa",
+        "period_hint": "Az egyik taréjtól a következőig eltelt idő. Hosszabb periódus hosszabb hullámhoz tartozik.",
+        "draft": "A bója merülése",
+        "draft_hint": "Ilyen mélyen ér a bója a vízbe. Minél mélyebben, annál nehezebb, és annál lassabban leng magától.",
+        "brake": "A generátor fékje",
+        "brake_hint": "Az erő kilonewtonban, másodpercenként egy méternél. Ha túl gyenge, keveset hoz, ha túl erős, megfogja a bóját.",
+        "tune": "Ütembe",
+        "best": "Legjobb fék",
+        "flux": "Egy méter taréj ennyit hoz",
+        "power": "A generátor ennyit vesz ki",
+        "capture": "Annyi, mint ekkora taréj",
+        "capture_note": "határ: {{most}} m",
+        "own": "A magára hagyott bója periódusa",
+        "own_note": "hullám: {{period}} s",
+        "swing": "A bója kilengése",
+        "swing_note": "út: {{most}} m felfelé és lefelé",
+        "late": "A bója késése",
+        "late_note": "periódusban; 0,25 az ütem",
+        "status": {
+          "stops": "Itt a bójának {{swing}} m-t kellene kilengenie, de csak 3 m útja van. Fékezzen erősebben.",
+          "step": "Ütemben: a bója annyit vesz ki, amennyit {{wide}} m hullámtaréj hoz.",
+          "quick": "Túl fürge: a bója magától {{own}} s alatt leng egyet, a hullámnak {{period}} s kell. Annyit vesz ki, amennyit {{wide}} m hullámtaréj hoz.",
+          "slow": "Túl lomha: a bója magától {{own}} s alatt leng egyet, a hullámnak csak {{period}} s kell. Annyit vesz ki, amennyit {{wide}} m hullámtaréj hoz."
+        }
+      },
+      "model": {
+        "flux_intro": "A hullám energiát visz: a nyugalmi szint fölé emelt vizet és a mozgó vizet. Ez az energia a hullámmal halad. A kérdés az, mennyi érkezik belőle másodpercenként egy méter hullámtaréjon.",
+        "flux": "A magasság négyzetesen számít: kétszer olyan magas, négyszer annyi. A periódus egyszeresen számít, mert a hosszabb hullámok gyorsabban viszik az energiájukat. A képlet mély vízen futó, egyenletes hullámra érvényes.",
+        "flux_numbers": "A kezdeti hullám, 1,5 m magas és 8 s periódusú, minden méterre 17,7 kW-ot hoz. 3 m magassággal 71 kW-ot.",
+        "sea": "A tengeren sok hullám fut összevissza. Ilyenkor a „szignifikáns” magasságot adják meg, és az ilyen tenger feleannyit hoz, mint egy ugyanolyan magas egyenletes hullám. A Wikipédia 3 m-re és 8 s-ra méterenként 36 kW-ot ad meg, a legnagyobb viharokra, 15 m-rel és 15 s-mal, körülbelül 1,7 MW-ot.",
+        "own_intro": "Ha egy úszó bóját lenyomunk és elengedünk, fel-le leng. A felhajtóerő visszahúzza, a tömege továbbviszi. Van tehát saját periódusa.",
+        "own": "Csak az számít, milyen mélyre ér a bója, meg egy darab az alatta vele lengő víz miatt. Ennél a 10 m széles bójánál ez 2,1 m.",
+        "own_numbers": "5 m merüléssel 5,4 s alatt leng egyet, túl gyorsan egy 8 s-os hullámhoz. 13,8 m-rel 8,0 s kell neki. Akkor viszont 403 t helyett 1111 t vizet szorít ki, és ugyanannyit nyom.",
+        "limit_intro": "Ami fel-le mozog, maga is hullámokat kelt, mégpedig minden irányba. Ez teljesítménybe kerül. Ezért egy keskeny bója nem vehet ki akármennyit a hullámból.",
+        "limit": "Puszta fel-le mozgással ennél a taréjsávnál többet nem lehet kapni. A bója szélessége nem szerepel benne, csak a hullám hossza.",
+        "limit_numbers": "8 s-nál a hullám 100 m hosszú, a határ 15,9 m. Egy 10 m széles bója tehát többet vehet ki, mint amennyi egyenesen felé fut."
+      },
+      "computed": {
+        "motion_intro": "A bója csillapított lengő test, amelyet a hullám hajt.",
+        "motion": "Bal oldalon a tehetetlenség, a fékezés és a felhajtóerő áll, jobb oldalon a hullám ereje. A bóját két dolog fékezi: a generátor és a hullámok, amelyeket maga kelt.",
+        "push_intro": "A hullám nyomása a bója alján a mélységgel gyengül. Hogy mibe kerülnek a saját hullámok, egyedül ebből az erőből következik, Falnes és Kurniawan szerint.",
+        "push": "A mélyebb bója tehát kevesebbet érez: 5 m merülésnél a kezdeti hullám legfeljebb 433 kN erővel nyomja, 13,8 m-nél már csak 249 kN-nal.",
+        "power_intro": "Ebből következik, mennyit vesz ki átlagosan a generátor.",
+        "power": "X az, ami a tehetetlenségből és a felhajtóerőből egymás után megmarad. Ütemben kioltják egymást, és X nulla.",
+        "best": "A legjobb fék éppen olyan erős, mint minden más, ami a bóját visszatartja. Ha ehhez kevés az út, akkor épp annyira fékez, hogy a bója 3 m-ig jusson.",
+        "chosen": "A mi választásunk a 10 m szélesség és a 3 m út felfelé és lefelé. A vele lengő víz annyi, amennyi egy teljesen lapos test alatt van, Kuchly és szerzőtársai nyomán. Mivel a bója alja lapos, ezt minden merülésnél így vesszük. A forrás ilyen mély testre adott alakjával a 13,8 m merülésű bója 8,0 s helyett 7,8 s alatt lengene.",
+        "left_out": "Kimaradt: sok hullám összevissza, a meredek és a megtörő hullámok, a súrlódás és az örvények, a generátor veszteségei. Az is hiányzik, hogy a hullám a vizet a bója alja körül is mozgatja; ez ütemben, 8 s-nál körülbelül 13 %-kal gyengítené az erőt. 6 s-nál a hullám csak 56 m hosszú, és mellette a bója már nem keskeny: ott a legdurvábbak a számok. A kötél csak húzni tud; a számítás úgy veszi, mintha mindig feszes maradna, és mindkét irányban fékezne. A tengerfenék pedig itt nem hat a hullámra: ez akkor igaz, ha fél hullámhossznál mélyebben van, 12 s-nál tehát 112 m-nél mélyebben."
+      },
+      "sweet": {
+        "answer": "Egy hullámban sok van: a kezdetiben minden méterre 17,7 kW érkezik, szünet nélkül. Az 5 m merülésű bója ebből a modellben 27 kW-ot vesz ki, annyit, amennyit 1,5 m hullámtaréj hoz.",
+        "step": "Ütembe hozva ugyanaz a bója ugyanazzal a fékkel 190 kW-ot vesz ki, nagyjából hétszer annyit, pedig a hullám gyengébben nyomja. 2,5 m-t leng ki, maga a hullám csak 0,75 m-t. Az időzítés dönt: a bója akkor emelkedik a leggyorsabban, amikor a hullám a legerősebben emeli. Ekkor negyed periódust késik.",
+        "waves": "Hogyan vesz ki egy bója többet, mint amennyi felé fut? Saját hullámokat kelt, és ezek mögötte kioltják az érkezők egy részét. Ami ott hiányzik, az a bójában van. A határon annyit ad vissza a saját hullámaiban, amennyit a generátor kivesz.",
+        "way": "A legjobb fékkel ez 217 kW, vagyis 12,3 m hullámtaréj. A határhoz kevés az út. 0,5 m-es hullámokban elég, és akkor 15,9 m. 3 m-es hullámokban már csak 7,2 m, bár összesen több teljesítmény.",
+        "real": "A tenger periódusa változik, és senki sem épít minden alkalommal másik bóját. Ehelyett a mozgást lehet irányítani. A Wikipédia szerint a CorPower bójájában „negatív rugó” van, és szabályozza, mekkora késéssel követi a hullámot. Ezt ez az oldal nem számolja.",
+        "swell": "Miért érkeznek meg előbb egy vihar hosszú hullámai:",
+        "wind": "A szél sem ad oda mindent:"
+      },
+      "symbols": {
+        "J": "teljesítmény a hullámtaréj egy méterén",
+        "rho": "a tengervíz sűrűsége",
+        "g": "nehézségi gyorsulás",
+        "H": "a hullám magassága a völgytől a taréjig",
+        "T": "a hullám periódusa",
+        "T0": "a magára hagyott bója periódusa",
+        "d": "a bója merülése",
+        "dw": "ráadás a vele lengő víz miatt",
+        "wmax": "a legszélesebb taréjsáv, amelyet a bója ki tud üríteni",
+        "lambda": "a hullám hossza",
+        "z": "a bója magassága a nyugalmi helyzet fölött; egy pont: sebesség, kettő: gyorsulás",
+        "M": "a bója és a vele lengő víz tömege",
+        "R": "fékezés a saját hullámok miatt",
+        "B": "a generátor fékezése",
+        "stiff": "felhajtóerő méterenként, S keresztmetszettel",
+        "F": "a hullám legnagyobb ereje",
+        "omega": "a hullám körfrekvenciája, 2π osztva a periódussal",
+        "S": "a bója keresztmetszete",
+        "k": "hullámszám, 2π osztva a hullám hosszával",
+        "P": "átlagos teljesítmény a generátorban",
+        "X": "ami a tehetetlenségből és a felhajtóerőből megmarad"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wavepower": {
+          "flux": {
+            "title": "Egy méter hullám: 17,7 kW",
+            "setting": "1,5 m magas hullám, 8 s periódus.",
+            "reads": "Khedkar és szerzőtársai megadják a méterenkénti teljesítmény képletét mély vízre.",
+            "why": "Az oldal kérdésére adott választ ellenőrzi."
+          },
+          "sea": {
+            "title": "3 m-es tenger: 36 kW",
+            "setting": "2,12 m magas egyenletes hullám, 8 s periódus.",
+            "reads": "A Wikipédia 3 m szignifikáns magasságra és 8 s-ra méterenként 36 kW-ot számol. Gambarini és szerzőtársai szerint egy egyenletes hullám ugyanannyit visz, ha √2-ször alacsonyabb.",
+            "why": "A teljesítményt hullámzó tengeren ellenőrzi. A Wikipédia a 0,49-es szorzót 0,5-re kerekíti, ezért 2,5 % megengedett."
+          },
+          "length": {
+            "title": "A hullám hossza: 99,9 m",
+            "setting": "8 s periódus, mély víz.",
+            "reads": "Khedkar és szerzőtársai megadják a hosszt mély vízre.",
+            "why": "Azt a hosszt ellenőrzi, amelyből a bója határa következik."
+          },
+          "own": {
+            "title": "A bója periódusa: 8,0 s",
+            "setting": "10 m széles bója, 13,8 m merülés.",
+            "reads": "Kuchly és szerzőtársai kiszámolják az úszó hengerrel együtt lengő vizet, és ebből a henger periódusát.",
+            "why": "Azt ellenőrzi, mikor van ütemben a bója.",
+            "step": "A képletüket egy nagyon lapos testre alkalmazzuk. A vele lengő víz ekkor úgy hat, mintha a bója 4a/(3π)-vel, itt 2,1 m-rel mélyebbre érne. A „nagyon lapos” nem egészen lapos, ezért 0,01 % eltérés megengedett. A bója azonban csaknem háromszor olyan mélyre ér, mint a sugara. Ilyen mély testre maga a forrás 7,8 s-ot ad. Az oldal a laposat veszi, mert a bója alja lapos."
+          },
+          "widest": {
+            "title": "A legszélesebb sáv: 15,9 m",
+            "setting": "0,5 m magas hullám, 8 s periódus, 13,8 m merülés, legjobb fék.",
+            "reads": "Stansell és Pizer: egy fel-le mozgó keskeny bója határa a hullám hossza osztva 2π-vel.",
+            "why": "Azt ellenőrzi, hogy az ütemben lengő bója eléri a határt. A merülés 10 cm-re kerekített, ezért 0,1 % megengedett."
+          },
+          "short": {
+            "title": "Ha kevés az út: 12,3 m",
+            "setting": "1,5 m magas hullám, 8 s periódus, 13,8 m merülés, legjobb fék.",
+            "reads": "Stansell és Pizer megadják, mi marad korlátozott térfogatnál; Falnes és Kurniawan a hullám nyomását a mélységgel gyengíti.",
+            "why": "A bóját ellenőrzi, amely eléri a 3 m-es útja végét.",
+            "step": "A térfogat a keresztmetszet szorozva 3 m-rel, ugyanazzal a tényezővel csökkentve, mint a hullám nyomása a bója alján, 0,42-vel. A merülés kerekített, ezért 0,1 % eltérés megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "wavepower_J": "teljesítmény a hullámtaréj egy méterén",
+        "wavepower_rho": "a tengervíz sűrűsége",
+        "wavepower_g": "nehézségi gyorsulás",
+        "wavepower_H": "az egyenletes hullám magassága",
+        "wavepower_T": "a hullám periódusa",
+        "wavepower_lambda": "a hullám hossza",
+        "wavepower_d": "a bója merülése",
+        "wavepower_a": "a bója sugara",
+        "wavepower_w": "taréjsáv, amely annyit hoz, amennyit a bója kivesz",
+        "wavepower_J_kw": "teljesítmény a hullámtaréj egy méterén, kilowattban",
+        "wavepower_Hs": "a tenger szignifikáns magassága",
+        "wavepower_T0": "a magára hagyott bója periódusa",
+        "wavepower_dw": "ráadás a vele lengő víz miatt",
+        "wavepower_wmax": "a legszélesebb taréjsáv",
+        "wavepower_k": "hullámszám",
+        "wavepower_V": "hatásos térfogat",
+        "wavepower_s": "a bója útja a nyugalmi helyzettől"
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "welding": {
+      "at": {
+        "arc": "Két acéllemez fekszik szorosan egymás mellett. Egy huzal és az acél között villamos ív ég: az áram a levegőn át folyik, és annyira hevít, hogy alatta az acél megolvad.",
+        "joint": "Az ív végighalad az illesztésen. Alatta a két perem egyetlen közös olvadékfürdővé válik, mögötte pedig egy darabbá szilárdul.",
+        "you": "Válassza meg a tempót, az áramot és a lemezek vastagságát, majd hegesszen. Leér a fürdő az alsó oldalig anélkül, hogy kiesne?"
+      },
+      "view_scene": "Fent a két lemez felülnézetben, az ívvel az illesztésen és mögötte a varrattal; lent a varrat keresztmetszete",
+      "view_current": "Melyik két tempó között sikerül a varrat az egyes áramoknál, és hol van az Ön beállítása",
+      "view_plate": "Melyik két tempó között sikerül a varrat az egyes lemezvastagságoknál: a sáv a vastagsággal egyre keskenyebb",
+      "scene": {
+        "above": "Felülről",
+        "across": "A varrat metszete",
+        "bears": "A hártya {{mm}} mm-ig tart"
+      },
+      "chart": {
+        "axis_pace": "Tempó, mm/s",
+        "axis_current_a": "Áram, amper",
+        "axis_plate_mm": "A lemezek vastagsága, mm",
+        "shallow": "nem ér át",
+        "falls": "kiesik",
+        "current_caption": "A színes sávban sikerül a varrat: a folytonos vonal fölött a fürdő nem ér le, a szaggatott alatt kiesik. A pont az Ön beállítása. A tempó minden jelölése az előző többszöröse.",
+        "plate_caption": "Ugyanez a sáv 200 A-nél különböző vastagságú lemezekre. 2 mm-nél széles, 8 mm-nél már szinte csak egy vonal."
+      },
+      "play": {
+        "title": "Jó a tempója?",
+        "hint": "Először hegesszen úgy, ahogy be van állítva. Aztán próbálja ki a 10 és a 3 mm/s-ot. Végül vegyen 8 mm-es lemezeket, és keresse meg a tempót.",
+        "weld": "Hegesztés",
+        "caption": "Ami fényesen izzik, az folyékony. A varrat középszürke; mellette, a lemeznél kissé sötétebben, az az acél, amely 727 °C fölé került. Ahol hiányzik egy darab, ott kiesett. Az ív itt háromszor olyan gyors, mint a valóságban.",
+        "speed": "Tempó",
+        "speed_hint": "Ennyit halad az ív egy másodperc alatt.",
+        "current": "Áram",
+        "current_hint": "A feszültség 24 V marad. Több áram több hőt jelent.",
+        "plate": "A lemezek vastagsága",
+        "plate_hint": "A két lemez egyforma vastag, és hézag nélkül ér össze.",
+        "depth": "Megolvadt eddig",
+        "energy": "Hő a varrat egy milliméterére",
+        "energy_note": "ami az acélba jut",
+        "top": "Szélesség felül",
+        "root": "Szélesség alul",
+        "least": "Leglassabb tempó",
+        "least_note": "ez alatt a fürdő kiesik",
+        "most": "Leggyorsabb tempó",
+        "most_note": "e fölött nem ér át",
+        "status": {
+          "off": "Az ív még nem ég. A lemezek között illesztés van.",
+          "runs": "Az ív végighalad az illesztésen.",
+          "shallow": "Túl gyors ehhez az áramhoz: {{plate}} mm-ből csak {{depth}} mm olvadt meg. Lejjebb az illesztés még nyitott.",
+          "good": "Teljesen áthegesztve: alul a fürdő {{root}} mm széles, a hártyája pedig {{bears}} mm-ig tart.",
+          "falls": "Túl lassú ehhez az áramhoz: alul a fürdő {{root}} mm széles, a hártya csak {{bears}} mm-t tart meg. A folyékony acél kiesik."
+        }
+      },
+      "model": {
+        "answer": "Maga az áram semmit sem köt össze. Csak hőt termel, de olyan kis helyen olyan sokat, hogy mindkét lemez pereme megolvad. Az olvadék összefolyik és megszilárdul. Utána nincs többé illesztés, csak egyetlen acéldarab.",
+        "heat_intro": "Hogy mennyi olvad meg, az áramtól függ, és attól, mennyi ideig áll az ív egy hely fölött.",
+        "heat": "Ennyi hőt kap a varrat minden millimétere: az ív teljesítménye osztva a tempójával. Védőgázos, leolvadó huzalos hegesztésnél a teljesítmény 80 %-ával számolnak, a többi a környezetbe megy.",
+        "heat_numbers": "200 A-nél és 24 V-nál 3840 W jut az acélba, 5,5 mm/s-nál tehát milliméterenként 0,70 kJ. De az ugyanannyi hő nem jelent ugyanolyan mélységet. 100 A-rel a varrat csak 2,4 mm/s-nál vagy lassabban ér át 5 mm acélon, és milliméterenként 0,80 kJ kell hozzá. 200 A-rel ez már 6,1 mm/s-nál sikerül, és elég hozzá 0,63 kJ: kevesebb idő marad, amíg a hő oldalra elfolyik.",
+        "skin_intro": "Ha a fürdő eléri az alsó oldalt, ott már nincs alatta szilárd acél. Az olvadék csak a felületén függ, amely úgy viselkedik, mint egy kifeszített hártya.",
+        "skin": "Alul legfeljebb ilyen széles lehet a folyékony sáv. A hártya a két szélén fölfelé húz, az acél súlya lefelé. Kétszer olyan vastag lemezek csak fele akkora szélességet engednek meg.",
+        "skin_numbers": "5 mm acélnál ez 5,1 mm, 2 mm-nél 12,8 mm. A számítás revével, a lemez oxidrétegével számol. Ez gyengíti a hártyát: a tiszta vas több mint kétszer ennyit tartana meg.",
+        "altered": "A varrat melletti acél is felforrósodik, bár nem olvad meg. 727 °C fölött megváltozik a belső szerkezete. A kezdeti beállításnál ez a sáv felül mindkét oldalon 3,0 mm széles.",
+        "link_steel": "Mit tesz a gyors hűtés az izzó acéllal:",
+        "link_solder": "Összekötés úgy, hogy maguk a darabok nem olvadnak meg:"
+      },
+      "symbols": {
+        "Q": "hő a varrat egy milliméterére",
+        "q": "az acélba jutó teljesítmény",
+        "v": "az ív tempója",
+        "eta": "az acélba jutó rész, itt 0,8",
+        "U": "feszültség, itt 24 V",
+        "I": "áram",
+        "w": "a legnagyobb szélesség, amely alul még megmarad",
+        "gamma": "a hártya húzása, itt 0,88",
+        "rho": "a folyékony acél sűrűsége, 7030",
+        "g": "nehézségi gyorsulás, 9,81",
+        "d": "a lemezek vastagsága",
+        "T": "hőmérséklet egy helyen",
+        "T0": "a hideg lemez hőmérséklete, 23",
+        "k": "az acél hővezető képessége, 44",
+        "R": "távolság az ívtől",
+        "xi": "távolság az ív előtt; mögötte negatív",
+        "a": "az acél hőmérséklet-vezető képessége, 0,0000062"
+      },
+      "computed": {
+        "source": "Az ív itt egy pont, amely már régóta egyenletes tempóban halad. Erre az esetre Daniel Rosenthal talált képletet.",
+        "rosenthal": "Ilyen meleg van az ív körül egy nagyon vastag lemezben. Előtte a hőmérséklet meredeken esik, mögötte hosszú csóvát húz.",
+        "mirror": "Egy vékony lemeznek van alsó oldala, amelyen itt nem távozik hő. Ezt a lemez fölé és alá tükrözött ívekkel számoljuk, és összeadjuk a hőjüket. Az olvadt meg, ami valamikor eléri az 1503 °C-ot.",
+        "steel": "Az acél két számértéke kísérletekből származik: Phillip Fuerschbach és Richard Eisler HY-80 acélban megmért varratokhoz igazította Rosenthal képletét.",
+        "measured": "Harold Gurev 1962-ben 25,4 mm-es acéllemezen mért varratokat. 300 A-nél és 6,35 mm/s-nál az acél 5,3 mm mélyen olvadt meg, a modellben ez 4,2 mm. 4,2 és 14 mm/s között a varratai 13–47 %-kal mélyebbek voltak, mint a modellben, és jó másfélszer, majdnem kétszer olyan szélesek. Még lassabban megfordul a helyzet: 1,27 mm/s-nál 5,3 mm maradt, Gurev szerint azért, mert az ív alatti folyékony fém védi az alatta lévő acélt. A modell erről nem tud, és ott 12 mm-t olvaszt át.",
+        "left_out": "Kimarad a varratba olvadó huzal, a lemezek közötti hézag, a fürdő áramlása és az ív nyomása. Ez a nyomás segíti a kiesést. A hártya által megtartott szélesség ezért felső határ, a jó tempók sávja pedig becslés, nem hegesztési utasítás."
+      },
+      "sweet": {
+        "trick": "Nem egyetlen jó tempó van, hanem egy sáv, és hogy milyen széles, azt a vastagság dönti el. 200 A-nél a 2 mm a modellben 6,8 és 42 mm/s között sikerül, ez több mint hatszoros. 5 mm-nél már csak 4,8 és 6,1 mm/s között. 8 mm-nél a két határ között mindössze 4 % a különbség.",
+        "why": "Két dolog adódik össze. Vastag lemezben a fürdő nehezebb, ezért alul kevésbé lehet széles. Ott viszont nagyon gyorsan kiszélesedik: amint eléri az alsó oldalt, a hő nem tud továbbmenni, és feltorlódik. 8 mm-es acélnál ekkor már egy kicsivel lassabb tempó is elég.",
+        "passes": "Hasonló történt, amikor csak lézerrel hegesztettek: Jared Blecher és munkatársai a 4,8 mm-es lemezeket veszteség nélkül hegesztették át, 9,5 mm-nél viszont alul acél folyt ki. A vastag lemezhez azonban nagyobb teljesítmény és lassabb tempó is kellett, és a fürdő nehezebb volt. A vastag darabokat ezért gyakran nem egyszerre hegesztik. A peremeket V alakú horonnyá munkálják le, és rétegről rétegre töltik fel."
+      }
+    },
+    "checks": {
+      "cases": {
+        "welding": {
+          "heat": {
+            "title": "Hő milliméterenként: 0,70 kJ",
+            "setting": "200 A, 24 V, 5,5 mm/s, vagyis percenként 330 mm.",
+            "reads": "A bevitt hő képlete, ahogy a Wikipédia a TWI hegesztési intézet nyomán közli, 0,8-es hatásfokkal.",
+            "why": "Ellenőrzi a teljesítményt, a hatásfokot és a tempó átváltását."
+          },
+          "thick": {
+            "title": "Vastag lemez: 3,4 mm mélyen",
+            "setting": "12 mm acél, 300 A, 10 mm/s.",
+            "reads": "Rosenthal képlete nagyon vastag lemezre, kézzel megoldva a fürdő szélére. A legnagyobb távolságot keressük az ív útjától.",
+            "why": "Ellenőrzi, hogyan találja meg a modell a fürdő szélét. A 12 mm mélyen lévő alsó oldal ennél a tempónál alig számít."
+          },
+          "measured": {
+            "title": "Mérve 1962-ben: 5,3 mm mélyen",
+            "setting": "12 mm acél, 300 A, 24 V, 6,35 mm/s, vagyis percenként 15 hüvelyk.",
+            "reads": "Gurev A-8 jelű varrata egy 25,4 mm vastag lemezen 0,207 hüvelyk mélyen olvadt meg.",
+            "why": "Valódi varraton ellenőrzi a modellt. A modell 4,2 mm-t ad; a valóságban a fürdő áramlik, és az ív belenyom. Ezért 25 % eltérés megengedett."
+          },
+          "thin": {
+            "title": "Vékony lemez: 8,7 mm széles",
+            "setting": "2 mm acél, 200 A, 10 mm/s.",
+            "reads": "Rosenthal második képlete olyan vékony lemezre, amely felül és alul egyforma meleg. Pont helyett egy, az egész lemezen átmenő vonal hevít.",
+            "why": "Ellenőrzi a tükrözött íveket: együtt szinte úgy kell hatniuk, mint egy vonal. Felül a fürdő kissé szélesebb; 1 % megengedett."
+          },
+          "skin": {
+            "title": "Amit a hártya megtart: 5,1 mm",
+            "setting": "5 mm acél, 200 A, 4,5 mm/s.",
+            "reads": "Nunes és Coan szerint a felületi feszültség tartja a fürdőt az alsó oldalon. Blecher és munkatársai revés lemezre 0,88 N/m-rel számolnak.",
+            "why": "Ellenőrzi a határt a megmaradás és a kiesés között.",
+            "step": "Egy méter varraton a hártya a két szélen együtt legfeljebb 2 · 0,88 N erővel húz fölfelé. Egy 1 mm széles sáv súlya ott 7030 · 9,81 · 0,005 · 0,001 N, vagyis 0,345 N. Az 1,76 N tehát 5,1 mm-t tart meg."
+          },
+          "pace": {
+            "title": "Leggyorsabb tempó: 6,1 mm/s",
+            "setting": "5 mm acél, 200 A. Azt a tempót keressük, amelynél az alsó oldal éppen csak megolvad; 6 mm/s van beállítva.",
+            "reads": "Nunes és Coan a lemezt ívek sorával helyettesíti, amelyek a vastagság kétszeresére vannak egymástól.",
+            "why": "Ugyanazt a hőt ellenőrzi egy második úton.",
+            "step": "Az egyenlő távolságra lévő pontok sora felírható átlagként és a vastagságon átmenő hullámokként is. Az átlag Rosenthal képlete vékony lemezre, minden hullám a maga K₀ függvényével cseng le. Tizenkét hullám elég. Aztán azt a tempót keressük, amelynél az alsó oldal legfeljebb 1503 °C-ot ér el."
+          }
+        }
+      },
+      "symbols": {
+        "welding_Q": "hő a varrat egy milliméterére",
+        "welding_U": "feszültség",
+        "welding_I": "áram",
+        "welding_S": "tempó milliméter per percben",
+        "welding_eta": "hatásfok, 0,8",
+        "welding_r": "a megolvadt sáv mélysége",
+        "welding_TS": "olvadáspont, 1503",
+        "welding_T0": "a hideg lemez hőmérséklete, 23",
+        "welding_q": "az acélba jutó teljesítmény",
+        "welding_k": "hővezető képesség, 44",
+        "welding_a": "hőmérséklet-vezető képesség, 0,0000062",
+        "welding_v": "az ív tempója",
+        "welding_R": "távolság az ívtől",
+        "welding_xi": "távolság az ív előtt",
+        "welding_t": "mért mélység",
+        "welding_b": "a megolvadt sáv szélessége",
+        "welding_K0": "Bessel-függvény, a távolsággal csökken",
+        "welding_d": "a lemezek vastagsága",
+        "welding_w": "a legnagyobb szélesség, amely alul megmarad",
+        "welding_gamma": "a hártya húzása, 0,88",
+        "welding_rho": "a folyékony acél sűrűsége, 7030",
+        "welding_g": "nehézségi gyorsulás, 9,81",
+        "welding_v_most": "a keresett tempó",
+        "welding_c": "milyen gyorsan cseng le az átlag és a hullámok",
+        "welding_n": "a hullám sorszáma"
+      }
+    }
+  }
+}

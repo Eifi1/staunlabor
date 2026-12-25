@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "flag": {
+      "at": {
+        "hold": "Sostenga una hoja de papel por un borde delante de un ventilador, vertical como una bandera en su mástil. Con viento flojo queda casi quieta. Súbalo, y de pronto empieza a batir.",
+        "you": "Aquí la bandera es una hoja de papel de 16 cm de largo, vista desde arriba. Ya tiene una comba, tan plana que apenas se ve. Ajuste el viento y observe qué pasa con ella."
+      },
+      "view_scene": "La bandera desde arriba: a la izquierda el mástil, el viento sopla hacia la derecha, unas ondas recorren la hoja hacia atrás y el aire las esquiva",
+      "view_threshold": "El viento a partir del cual crecen las combas según la longitud de la bandera, con un punto para la bandera elegida",
+      "view_push": "Con qué fuerza el aire y la inercia empujan una comba hacia fuera según lo rápido que corre, con vientos de 3 y 5 m/s, comparado con la rigidez",
+      "scene": {
+        "wind": "Viento {{wind}} m/s",
+        "pole": "Mástil"
+      },
+      "chart": {
+        "limit": "límite",
+        "grows": "aquí crecen las combas",
+        "axis_length": "longitud de la bandera en cm",
+        "threshold_caption": "El viento límite según la longitud para la hoja elegida. El punto es su bandera: si está en la zona teñida, la comba crece.",
+        "wind": "viento {{wind}} m/s",
+        "stiffness": "rigidez",
+        "axis_push": "velocidad de la comba en % del viento",
+        "push_caption": "El empuje hacia fuera en un papel de 16 cm de largo, medido con el tirón de la rigidez (línea discontinua: 1). Los puntos marcan la velocidad más favorable."
+      },
+      "play": {
+        "title": "Viento sobre la hoja",
+        "hint": "Empiece con poco viento y auméntelo despacio. Después haga la hoja más larga o más pesada con el mismo viento.",
+        "caption": "{{times}} veces más lento. Al 12 % de la longitud el dibujo detiene la comba; en el modelo seguiría creciendo. Las líneas claras muestran cómo se aparta el aire.",
+        "wind": "Viento",
+        "wind_hint": "5 m/s son 18 km/h.",
+        "length": "Longitud de la bandera",
+        "length_hint": "Del mástil al extremo libre. En el modelo cabe exactamente una onda en la bandera.",
+        "mass": "Masa de la hoja",
+        "mass_hint": "Por metro cuadrado, con la misma rigidez, como si llevara pegadas tiras estrechas de metal. El papel de copia suele tener 80 g.",
+        "sheet": "Material",
+        "paper": "Papel",
+        "film": "Lámina, 0,16 mm",
+        "thick": "Lámina, 0,28 mm",
+        "cotton": "Algodón",
+        "threshold": "Viento límite",
+        "least": "Empuje mínimo",
+        "least_note": "rigidez = 1; por encima de 1 la comba crece",
+        "wave": "Velocidad de la comba",
+        "beat": "Combas por segundo",
+        "double": "Se duplica en",
+        "status": {
+          "calm": "Sin viento: la comba se queda donde está y no aumenta.",
+          "still": "Por debajo del límite: la comba corre hacia atrás y no aumenta. La bandera está quieta.",
+          "grows": "Por encima del límite: toda comba crece. La bandera ondea."
+        },
+        "cloth": "El cálculo vale para una tela bien extendida. Una de verdad cuelga por su peso cuando el viento es flojo."
+      },
+      "model": {
+        "push_intro": "Una pequeña comba está en el viento. Sobre ella el aire va más rápido y la presión baja; en el lado hueco ocurre lo contrario. Así el aire empuja la comba aún más hacia fuera, y la rigidez de la hoja tira de ella hacia atrás.",
+        "run_intro": "La comba puede esquivarlo corriendo con el viento: entonces pasa menos aire junto a ella. Pero, como un coche en un cambio de rasante, la hoja en movimiento también tiende hacia fuera. Una comba que corre sin cambiar mantiene en equilibrio los dos empujes y el tirón:",
+        "balance": "La presión del aire y la inercia de la hoja empujan hacia fuera; la rigidez tira hacia atrás.",
+        "threshold_intro": "Con viento flojo esto se cumple a dos velocidades V. Con viento fuerte, a ninguna: incluso a la velocidad más favorable el empuje supera al tirón y la comba crece. El límite está en este viento:",
+        "threshold": "Cuanto más rígida es la hoja y más corta la onda, más viento hace falta. Más masa y un aire más denso bajan el límite.",
+        "numbers": "En este modelo, un papel de 16 cm de largo ondea a partir de 3,9 m/s, uno de 10 cm a partir de 7,2 m/s y una hoja A4 a lo largo a partir de 1,8 m/s. A 5 m/s la comba recorre los 16 cm a 2,2 m/s, y la hoja bate 13,5 veces por segundo, el doble de rápido con el doble de viento.",
+        "real": "Las hojas de verdad solo lo cumplen a grandes rasgos. En el túnel de viento de la EPFL, en Lausana, un papel así de 16 cm de largo no empezó a ondear hasta 6,7 m/s. En cambio, en Marsella una lámina de 8,6 cm ya ondeaba a 5,5 m/s, donde el modelo pide 9,8 m/s. El modelo dice por qué hay un límite y de qué depende, pero no exactamente dónde está."
+      },
+      "computed": {
+        "equation_intro": "El modelo es de Shelley, Vandenberghe y Zhang (2005): una hoja sin fin, el mismo viento por ambos lados, aire sin rozamiento. Para una onda plana y baja se cumple:",
+        "equation": "Cuando esta ecuación ya no tiene solución real para ω, la onda crece en vez de solo correr.",
+        "length": "La longitud de la bandera solo interviene porque en ella cabe exactamente una onda. Es una suposición; en el papel que ondeaba en Lausana las ondas eran más largas que la hoja.",
+        "values": "Las rigideces están medidas: el papel en Lausana, las láminas en Marsella, el algodón, al bies de los hilos, en Kaunas. El aire pesa 1,2 kg/m³. Hemos elegido nosotros la primera comba, de una altura del 1 % de la longitud, y la altura a la que el dibujo la detiene. Que la onda sea pequeña junto al mástil y más alta hacia atrás está dibujado, no calculado.",
+        "left_out": "No están en el modelo los dos extremos ni la altura de la bandera, los remolinos detrás de ella, el rozamiento que la tensa, su peso ni lo que pone fin al crecimiento. Por debajo del límite, la comba del modelo sube y baja sin fin; una de verdad se calma. Y en el túnel de viento una bandera sigue ondeando cuando el viento vuelve a bajar un poco por debajo del límite en el que empezó."
+      },
+      "sweet": {
+        "answer": "Porque el viento empuja cualquier pequeña comba aún más hacia fuera. Mientras la rigidez es más fuerte, la bandera está quieta. A partir de cierto viento el empuje supera al tirón a cualquier velocidad de la comba, y esta crece.",
+        "chart": "A 3 m/s hay una velocidad a la que el empuje es solo 0,59 de la rigidez: la comba corre y sigue pequeña. A 5 m/s es 1,65 incluso en el caso más favorable.",
+        "heavy": "Lo sorprendente es la masa. En el modelo, una hoja el doble de pesada e igual de rígida no ondea más tarde, sino antes: a partir de 3,4 en vez de 3,9 m/s. Una hoja sin masa alguna no ondearía ahí nunca: sus combas se irían con el viento, y entonces ya nada empuja.",
+        "cloth": "¿Y una bandera de tela? El algodón de aquí es unas 35 veces menos rígido que el papel. Si estuviera extendido en el viento, con 16 cm de largo ondearía en el modelo ya a partir de 0,6 m/s. Que una bandera esté quieta con viento flojo se debe a su peso, que aquí falta: cuelga hasta que el viento la levanta.",
+        "pole": "A menudo se dice que los remolinos detrás del mástil sacuden la bandera. No hacen falta: experimentos en aire y en una película de jabón en movimiento mostraron que ondea también sin esos remolinos.",
+        "bridge": "También a un puente puede balancearlo así el viento:",
+        "hose": "Y así se agita una manguera por la que corre agua:"
+      },
+      "symbols": {
+        "rho": "densidad del aire",
+        "k": "número de onda: 2π entre la longitud de una onda",
+        "U": "viento",
+        "V": "velocidad de la comba",
+        "m": "masa de la hoja por superficie",
+        "B": "rigidez a la flexión de la hoja",
+        "L": "longitud de la bandera",
+        "Uc": "viento límite, a partir del cual crecen las combas",
+        "omega": "frecuencia angular de la onda, 2π por los batidos por segundo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "flag_rho": "densidad del aire",
+        "flag_k": "número de onda: 2π entre la longitud de una onda",
+        "flag_U": "viento",
+        "flag_V": "velocidad de la comba",
+        "flag_m": "masa de la hoja por superficie",
+        "flag_B": "rigidez a la flexión de la hoja",
+        "flag_L": "longitud de la bandera",
+        "flag_Uc": "viento límite, a partir del cual crecen las combas",
+        "flag_omega": "frecuencia angular de la onda, 2π por los batidos por segundo",
+        "flag_Us": "viento límite medido, sin unidad, 10,9",
+        "flag_ws": "frecuencia angular medida, sin unidad, 2,5",
+        "flag_f": "batidos por segundo",
+        "flag_eta": "altura de la comba",
+        "flag_t": "tiempo"
+      },
+      "cases": {
+        "flag": {
+          "threshold": {
+            "title": "El viento límite para 16 cm de papel: 3,9 m/s",
+            "setting": "Papel, 80 g/m², 16 cm de largo.",
+            "reads": "Shelley y sus coautores dan la fórmula sin unidades; Raynaud y Mulleners, la rigidez medida del papel.",
+            "why": "Comprueba el límite del que trata esta página."
+          },
+          "film": {
+            "title": "Una lámina en el túnel de viento: 2,8 m/s",
+            "setting": "Lámina de 0,16 mm de grosor, 140 g/m², 22,6 cm de largo.",
+            "reads": "Eloy y sus coautores midieron para esta lámina el viento límite 10,9, en unidades hechas de longitud, masa y rigidez.",
+            "why": "Compara el modelo con una medición. La lámina tiene extremos y el modelo no; por eso se admite una desviación del 10 %. No acierta tan bien con todas las hojas: con el papel queda muy por debajo."
+          },
+          "film_beat": {
+            "title": "Lo rápido que bate la lámina: 4,9 Hz",
+            "setting": "Lámina de 0,16 mm de grosor, 140 g/m², 22,6 cm de largo, viento de 2,8 m/s.",
+            "reads": "Eloy y sus coautores midieron en el límite la frecuencia angular 2,5, en unidades de viento entre longitud.",
+            "why": "Comprueba el ritmo de las combas en el límite, con una desviación admitida del 10 %."
+          },
+          "paper_beat": {
+            "title": "Lo rápido que bate el papel: 24,8 Hz",
+            "setting": "Papel, 80 g/m², 16 cm de largo, viento de 7,5 m/s.",
+            "reads": "Raynaud y Mulleners midieron que la frecuencia por la longitud entre el viento da siempre alrededor de 0,53.",
+            "why": "Comprueba el batido pleno: en el túnel de viento, 7,5 m/s quedan apenas por encima del límite medido; en el modelo, muy por encima. El modelo solo conoce la primera comba pequeña y es un 18 % demasiado lento; se admite un 20 %."
+          },
+          "least": {
+            "title": "El empuje mínimo a 3 m/s: 0,59",
+            "setting": "Papel, 80 g/m², 16 cm de largo, viento de 3 m/s.",
+            "reads": "Shelley y sus coautores dan la ecuación de las ondas, de la que se siguen los dos empujes.",
+            "why": "Comprueba por qué todo queda quieto por debajo del límite.",
+            "step": "Con ω = kV, la ecuación de las ondas se convierte en el equilibrio de empuje y tirón. Buscamos la velocidad V con el empuje mínimo, sin usar la fórmula del límite, y dividimos entre el tirón. Sale el cuadrado del viento entre el viento límite."
+          },
+          "grown": {
+            "title": "Una comba tras 30 ms: 3,2 % de la longitud",
+            "setting": "Papel, 80 g/m², 16 cm de largo, viento de 5 m/s; la comba empieza con el 1 % de la longitud.",
+            "reads": "Shelley y sus coautores dan la ecuación de las ondas.",
+            "why": "Comprueba lo rápido que crece la comba por encima del límite.",
+            "step": "La ecuación de las ondas se convierte en una ecuación para la altura de la comba en el tiempo. La calculamos en 2000 pasos pequeños y la comparamos con la fórmula de la página."
+          }
+        }
+      }
+    }
+  }
+}

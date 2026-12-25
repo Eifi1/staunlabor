@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "pitchfinder": {
+      "notes": "Do Do♯ Re Re♯ Mi Fa Fa♯ Sol Sol♯ La La♯ Si",
+      "view": "Il suono, la sua copia spostata e il display dell’accordatore",
+      "view_match": "Quanto combacia la copia a ogni spostamento",
+      "view_trick": "Risposte giuste e sbagliate secondo ciò che basta",
+      "at": {
+        "numbers": "Suona una corda di chitarra e l’accordatore mostra la nota. Non ha orecchio per la musica. Ha solo una lunga fila di numeri, qui 22 050 al secondo: quanto oscillava il suono adesso e quanto un attimo dopo.",
+        "shift": "Qui ne vede 25 millisecondi e, sopra, una copia. Sposti la copia finché combacia con il suono. Allora avrà trovato la durata di una vibrazione, o di due."
+      },
+      "play": {
+        "title": "Spostare finché combacia",
+        "hint": "Sposti la copia con il primo cursore e confronti con ciò che trova l’accordatore.",
+        "snap": "Far combaciare",
+        "fresh": "Nuovo fruscio",
+        "string": "Corda",
+        "sound": "Suono",
+        "sound_pure": "Suono puro",
+        "sound_full": "Molti parziali",
+        "sound_octave": "Ottava forte",
+        "sound_missing": "Senza fondamentale",
+        "sound_hint": "La corda come suono continuo, senza il fruscio.",
+        "shift": "Spostamento",
+        "cents": "Scordatura della corda",
+        "cents_hint": "100 cent sono un semitono.",
+        "hiss": "Fruscio",
+        "hiss_hint": "La sua forza media, rispetto al suono.",
+        "enough": "Basta a partire da",
+        "enough_hint": "L’accordatore prende il primo picco che raggiunge questa quota del più alto.",
+        "hand_match": "La Sua copia combacia al",
+        "hand_hz": "Tono del Suo spostamento",
+        "found_hz": "L’accordatore sente",
+        "whole": "Solo con campioni interi",
+        "caption": "In grigio il suono, a colori la sua copia, mossa a sinistra del Suo spostamento. Sopra, l’accordatore mostra ciò che trova da solo: la nota, la frequenza e la distanza dalla nota in cent. Il numero conta l’ottava; La4 è 440 Hz.",
+        "match_caption": "Quanto combacia la copia: 100 % è perfetto, a 0 le due non hanno nulla in comune, sotto è piuttosto capovolta. Cerchi: i picchi. Tratteggio: quanto basta. Nell’anello: il picco scelto dall’accordatore. Punto colorato: il Suo spostamento.",
+        "status": {
+          "right": "L’accordatore mostra {{note}}, {{cents}} cent. È proprio la corda, accordata a {{truth}} cent. La copia combacia abbastanza per la prima volta dopo {{ms}} ms, al {{match}} %.",
+          "edge": "L’accordatore sbaglia di meno di mezzo semitono, ma ora la nota vicina è più prossima: mostra {{note}}, {{cents}} cent, invece di {{played}}, {{truth}} cent.",
+          "pushed": "Il fruscio ha spostato il picco: l’accordatore mostra {{note}}, {{cents}} cent; la nota suonata è {{played}}, {{truth}} cent.",
+          "high": "Troppo alto. Già dopo {{ms}} ms la copia combacia al {{match}} %, e all’accordatore basta. Mostra {{note}} invece di {{played}}.",
+          "low": "Troppo basso. L’accordatore prende solo il picco dopo {{ms}} ms: sono {{periods}} vibrazioni invece di una. Mostra {{note}} invece di {{played}}."
+        }
+      },
+      "model": {
+        "intro": "Una nota è una vibrazione che si ripete. Chi sa dopo quanto tempo conosce l’altezza. L’accordatore di questa pagina prova tutti i tempi: mette un pezzo del suono su quello che comincia un po’ più tardi e misura quanto si somigliano.",
+        "match": "La coincidenza n: i due pezzi moltiplicati punto per punto e sommati, diviso per ciò che darebbe l’uguaglianza completa. Vale 1 se tutto combacia e −1 se un pezzo è l’altro capovolto.",
+        "again": "Dopo due vibrazioni la copia combacia bene come dopo una, e dopo tre anche. Quale picco sia il più alto lo decidono casi come il fruscio. Perciò l’accordatore non prende il più alto, ma il primo abbastanza alto.",
+        "choice": "Tra tutti i picchi che raggiungono almeno la quota k del più alto, vale quello con lo spostamento minore.",
+        "half": "Non deve nemmeno accontentarsi di poco. Nel suono «Ottava forte» il secondo parziale è quattro volte più forte della fondamentale. Già dopo mezza vibrazione la copia combacia all’85 %, e chi se ne accontenta sente l’ottava sopra.",
+        "pitch": "L’altezza: i campioni di un secondo divisi per quelli di una vibrazione.",
+        "keys": "Quale nota sia lo dice il temperamento equabile: da un tasto all’altro del pianoforte la frequenza cresce dello stesso fattore, e dodici tasti la raddoppiano. L’accordatore prende il tasto più vicino.",
+        "cents": "Di quanto la corda è fuori si dice in cent: 100 sono un semitono, 1200 un’ottava.",
+        "real": "Philip McLeod e Geoff Wyvill descrissero questo modo per la musica nel 2005; Alain de Cheveigné e Hideki Kawahara ne avevano pubblicato uno affine per la voce e la musica nel 2002. Secondo Wikipedia anche gli accordatori comuni misurano quanto dura in media una vibrazione; con quale metodo lo faccia un certo apparecchio, le fonti di questa pagina non lo dicono. Ci sono altri modi: un accordatore stroboscopico fa lampeggiare delle lampade al ritmo del suono davanti a un disco che gira in modo uniforme.",
+        "links": "Come l’orecchio completa una fondamentale mancante, quanto fitti devono essere i campioni, e un suono quasi senza parziali:"
+      },
+      "computed": {
+        "steps": "Il suono è calcolato, con 22 050 campioni al secondo. La pagina ne confronta 551, cioè 25 ms, con i 551 che cominciano 0, 1, 2 e fino a 551 campioni dopo. Ogni arco della curva sopra lo zero dà un picco; il primo, quasi senza spostamento, non conta. Non cerca oltre, perciò non trova suoni sotto i 40 Hz.",
+        "parabola": "Il vero picco sta per lo più tra due campioni. Per il punto più alto e i suoi due vicini passa esattamente una parabola; il suo vertice è spostato di δ.",
+        "whole": "Con i soli campioni interi, la corda {{note}} sarebbe fuori di 5,7 cent senza fruscio; con la parabola, di meno di 0,1.",
+        "left_out": "È tralasciato ciò che fa una corda vera: si spegne, i suoi parziali a velocità diverse, e quelli superiori sono un po’ troppo alti. Le forze dei parziali le ha scelte questa pagina, non sono misurate su una chitarra. Gli accordatori veri considerano più vibrazioni e fanno la media."
+      },
+      "sweet": {
+        "answer": "Un accordatore può trovare la nota senza sapere nulla di musica: cerca il tempo dopo il quale il suono si ripete. Per la corda {{note}} sono 9,1 ms, cioè 110 vibrazioni al secondo. Poi guarda quale nota è più vicina.",
+        "first": "Il trucco sta in una parola: non prende la coincidenza migliore, ma la prima che basta. Perché due vibrazioni combaciano bene come una.",
+        "caption": "Cento frammenti della corda {{note}} con ottava forte, ciascuno con il proprio fruscio del 20 %. In basso: da quale quota del picco più alto basta.",
+        "right": "giusto",
+        "high": "troppo alto",
+        "low": "troppo basso",
+        "between": "In questo calcolo, fino all’82 % l’accordatore si accontenta ogni volta troppo presto e dice l’ottava sopra. Dall’88 al 98 % ogni risposta è giusta. Se pretende il meglio in assoluto, il 100 %, tira a indovinare: 48 risposte su cento sono troppo basse."
+      },
+      "symbols": {
+        "n": "coincidenza di suono e copia, 1 è perfetta",
+        "tau": "spostamento, in campioni",
+        "x": "oscillazione del suono al campione j",
+        "j": "numero del campione",
+        "taustar": "spostamento scelto, in campioni",
+        "taui": "spostamento al picco numero i (o j)",
+        "k": "quota del picco più alto che basta",
+        "f": "altezza trovata",
+        "fs": "campioni al secondo, qui 22 050",
+        "fm": "altezza del tasto m",
+        "m": "numero del tasto del pianoforte da sinistra, 49 è La4",
+        "c": "distanza dalla nota",
+        "delta": "distanza del vertice dal campione più alto, in campioni",
+        "n0": "coincidenza al campione più alto",
+        "npm": "coincidenza un campione prima e dopo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "pitchfinder_fm": "altezza del tasto m",
+        "pitchfinder_m": "numero del tasto del pianoforte da sinistra, 49 è La4",
+        "pitchfinder_f": "altezza trovata",
+        "pitchfinder_n": "coincidenza di suono e copia, 1 è perfetta",
+        "pitchfinder_c": "distanza dalla nota",
+        "pitchfinder_fs": "campioni al secondo, qui 22 050",
+        "pitchfinder_gcd": "massimo comune divisore",
+        "pitchfinder_G": "forze dei parziali pari, al quadrato e sommate",
+        "pitchfinder_U": "forze dei parziali dispari, al quadrato e sommate",
+        "pitchfinder_r": "forza del fruscio rispetto al suono"
+      },
+      "cases": {
+        "pitchfinder": {
+          "lowe": {
+            "title": "La corda più bassa: 82,4 Hz",
+            "setting": "Corda più bassa, molti parziali, nessun fruscio, basta dal 90 %.",
+            "reads": "Il tasto 20 del pianoforte sta 29 tasti sotto La4.",
+            "why": "Verifica tutta la strada dal suono all’altezza sulla vibrazione più lunga. Il resto è della parabola."
+          },
+          "missing": {
+            "title": "Senza fondamentale: comunque 110 Hz",
+            "setting": "Seconda corda più bassa, senza fondamentale, nessun fruscio, basta dal 90 %.",
+            "reads": "Il massimo comune divisore dei cinque parziali da 220 a 660 Hz.",
+            "why": "Verifica che si cerchi quando il suono si ripete, non quale parziale sia il più basso. La fonte parla dell’udito e dice che questa altezza non sempre si percepisce."
+          },
+          "half": {
+            "title": "Mezza vibrazione combacia a 0,845",
+            "setting": "Seconda corda più bassa, ottava forte, nessun fruscio, basta dall’80 %.",
+            "reads": "Dopo mezza vibrazione i parziali pari combaciano esattamente, i dispari sono capovolti.",
+            "why": "Verifica perché qui l’accordatore sale di un’ottava. 25 ms non sono un multiplo intero della vibrazione, perciò resta qualcosa.",
+            "step": "La fonte mostra il caso solo in una figura. La potenza di ogni parziale è il quadrato della sua forza; i pari contano per intero, i dispari in negativo, diviso per tutti."
+          },
+          "hiss": {
+            "title": "Un terzo di fruscio lascia 0,90",
+            "setting": "Seconda corda più bassa, molti parziali, 33 % di fruscio, basta dal 90 %.",
+            "reads": "Si ripete solo il suono, non il fruscio: resta la quota del suono nella potenza totale.",
+            "why": "Verifica come il fruscio abbassa la coincidenza. È ammesso l’1 %, perché ogni fruscio riesce un po’ diverso.",
+            "step": "La fonte divide la potenza in una parte che si ripete e una che non lo fa. Con il suono come 1 e il fruscio come r², la prima è 1/(1 + r²)."
+          },
+          "second": {
+            "title": "Solo il meglio: un’ottava troppo bassa",
+            "setting": "Terza corda più bassa, molti parziali, nessun fruscio, basta solo il 100 %.",
+            "reads": "Il secondo picco sta dopo due vibrazioni, cioè metà dell’altezza.",
+            "why": "Verifica l’errore che «quanto basta» evita. Senza fruscio decide quale picco è più vicino a un campione; qui è il secondo.",
+            "step": "La fonte dà picchi a tutti i multipli della vibrazione. Al doppio, l’altezza è la metà di 146,8324 Hz."
+          },
+          "whole": {
+            "title": "Solo campioni interi: 5,7 cent di errore",
+            "setting": "Seconda corda più alta, molti parziali, nessun fruscio, basta dal 90 %.",
+            "reads": "Una vibrazione dura 89,29 campioni; senza la parabola ne restano 89.",
+            "why": "Verifica il riquadro «Solo con campioni interi» e quindi a che cosa serve la parabola.",
+            "step": "La fonte dice che l’errore arriva a mezzo campione. Qui è 0,29: 22 050 diviso 89 dà 247,75 Hz, 5,7 cent sopra 246,9417."
+          }
+        }
+      }
+    }
+  }
+}

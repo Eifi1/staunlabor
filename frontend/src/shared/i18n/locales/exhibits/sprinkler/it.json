@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "sprinkler": {
+      "at": {
+        "lawn": "Un irrigatore con due bracci piegati gira da solo: l’acqua schizza da una parte e il braccio arretra dall’altra.",
+        "tank": "Ora sta tutto sott’acqua e la pompa lavora al contrario: aspira l’acqua attraverso i bracci. Girerà allora al contrario, come prima o per niente?",
+        "you": "Prima provi a indovinare. Poi faccia soffiare e aspirare l’irrigatore, e cambi il cuscinetto."
+      },
+      "play": {
+        "title": "Irrigatore nella vasca",
+        "hint": "Dopo ogni modifica l’immagine mostra come gira l’irrigatore a regime. Avvii la pompa per vedere anche l’inizio e la fine.",
+        "caption": "Visto dall’alto. I punti sono acqua; nei bracci scorrono dieci volte più piano dell’acqua stessa. La freccia mostra da che parte gira l’irrigatore.",
+        "chart_caption": "Velocità di rotazione nel tempo: sopra lo zero l’irrigatore arretra davanti ai getti, sotto lo zero gira verso l’acqua che entra. Tratteggiato, il valore a regime.",
+        "pump": "Pompa",
+        "modes": {
+          "blow": "Soffiare",
+          "suck": "Aspirare"
+        },
+        "bearing": "Cuscinetto",
+        "bearings": {
+          "fine": "Quasi senza attrito",
+          "common": "Comune"
+        },
+        "flow": "Acqua nei due bracci",
+        "flow_hint": "Il doppio dell’acqua spinge quattro volte di più: è di più ed è più veloce.",
+        "arm": "Lunghezza di un braccio",
+        "offset": "Getti interni fuori dal centro",
+        "offset_hint": "Di quanto i due getti nel mozzo mancano il centro durante l’aspirazione. A zero si scontrano frontalmente. 0,031 mm è scelto perché l’irrigatore giri circa 50 volte più piano, come quello misurato.",
+        "status": {
+          "blow": "L’acqua schizza fuori e l’irrigatore arretra davanti ai suoi getti: a regime {{blow}} giri al minuto.",
+          "blow_off": "La pompa è spenta. L’acqua nei bracci si ferma e frena l’irrigatore con uno strappo; lo frenano anche l’acqua della vasca e il cuscinetto.",
+          "jerk": "Uno strappo all’avvio: l’acqua si mette in moto e l’irrigatore le gira incontro, fino a {{jerk}} giri al minuto.",
+          "suck": "L’irrigatore aspira e gira verso l’acqua, al contrario di quando soffia: a regime {{suck}} giri al minuto, {{slower}} volte più piano.",
+          "stands_after": "L’irrigatore aspira. Dopo lo strappo iniziale si ferma, anche se l’acqua continua a scorrervi dentro.",
+          "stands": "L’irrigatore aspira e non si muove: il cuscinetto lo trattiene.",
+          "suck_off": "La pompa è spenta. L’acqua nei bracci si ferma e dà all’irrigatore uno strappo nell’altro senso.",
+          "off": "La pompa è spenta, l’irrigatore è fermo."
+        },
+        "stands": "è fermo",
+        "never": "con nessuna portata",
+        "blow_tile": "Soffiando, a regime",
+        "suck_tile": "Aspirando, al contrario, a regime",
+        "slower_tile": "Più lento al contrario",
+        "jerk_tile": "Strappo all’inizio dell’aspirazione, massimo",
+        "jets_tile": "Momento dei getti, bracci fermi",
+        "inner_tile": "Momento in aspirazione",
+        "water_tile": "Acqua nel tubo",
+        "least_tile": "Continua a girare aspirando da"
+      },
+      "scene": {
+        "blow": "La pompa soffia",
+        "suck": "La pompa aspira",
+        "off": "Pompa spenta",
+        "settled": "a regime",
+        "per_minute": "giri al minuto"
+      },
+      "chart": {
+        "axis_time": "Tempo (s)",
+        "axis_speed": "Giri al minuto",
+        "off": "grigio: pompa spenta"
+      },
+      "bend": {
+        "blow": "Soffiare",
+        "suck": "Aspirare",
+        "jet": "Rinculo",
+        "pull": "Verso la bocca",
+        "impact": "Impatto",
+        "rest_blow": "Il braccio è spinto.",
+        "rest_suck": "I due si annullano."
+      },
+      "view_tank": "L’irrigatore visto dall’alto nella vasca, con l’acqua nei bracci e davanti alle bocche",
+      "view_chart": "Velocità di rotazione dell’irrigatore nel tempo",
+      "view_bend": "Le forze su un’estremità piegata: a sinistra soffiando, a destra aspirando",
+      "model": {
+        "blow": "Soffiando, l’acqua porta via momento angolare: vola da una parte, quindi l’irrigatore gira dall’altra. Il momento torcente è ciò che i getti si portano via ogni secondo.",
+        "jets": "Il momento è la massa d’acqua al secondo per la sua velocità per il braccio di leva. Quando l’irrigatore già gira, toglie ai getti parte della velocità e il momento cala.",
+        "jets_numbers": "100 mL d’acqua al secondo scorrono a 0,99 m/s nei due tubi da 8 mm. Su bracci fermi di 10 cm agiscono 9947 µN·m. In questo modello l’acqua della vasca frena, e l’irrigatore resta a 40,9 giri al minuto.",
+        "start": "In aspirazione l’acqua parte da ferma e nella curva restituisce al braccio il suo momento angolare. Finché scorre in modo costante, all’irrigatore non resta nulla. Solo quando il flusso cambia riceve uno strappo.",
+        "stream": "L’acqua nelle due estremità piegate porta questo momento angolare. Quando parte, i bracci ne ricevono altrettanto in senso opposto; quando si ferma, lo restituiscono.",
+        "start_numbers": "Senza alcun freno qui sarebbero 17,9 giri al minuto. Con la pompa che si avvia in mezzo secondo, nell’acqua sono 11,9, e presto lo slancio è quasi esaurito.",
+        "measured": "Eppure continua a girare. Nel 2024 un gruppo della New York University ha misurato un irrigatore con un cuscinetto quasi senza attrito: aspirando gira stabilmente al contrario, circa 50 volte più piano di quando soffia. Nella curva la forza centrifuga spinge l’acqua da un lato. Perciò i due getti nel mozzo non si scontrano proprio frontalmente.",
+        "inner": "Il momento angolare che l’acqua conserva ancora nel mozzo è quello che manca al braccio: la massa d’acqua al secondo per la sua velocità per la distanza dei getti interni dal centro. Il meno significa: verso l’acqua.",
+        "fitted": "La distanza di 0,031 mm non è misurata. È scelta perché anche il nostro irrigatore giri circa 50 volte più piano, a 0,81 giri al minuto. Il momento è allora di 3,1 µN·m, oltre 3000 volte più piccolo di quello dei getti quando soffia. Un cuscinetto comune, qui con 300 µN·m, lo trattiene senza fatica.",
+        "history": "Ecco perché si è discusso così a lungo. Nel 1883 Ernst Mach non vide alcuna rotazione netta durante l’aspirazione. Richard Feynman ci provò a Princeton all’inizio degli anni Quaranta, finché la bottiglia scoppiò. John Wheeler raccontò poi di un piccolo tremito all’inizio e di nessun movimento in seguito."
+      },
+      "computed": {
+        "system": "Una sola equazione descrive l’irrigatore nei due versi: il momento angolare che i bracci guadagnano è la somma di tutti i momenti torcenti. In aspirazione la portata conta come negativa.",
+        "balance": "Prima lo strappo finché la portata cambia, poi il momento M dell’acqua che scorre, visto sopra. In senso contrario agiscono l’acqua della vasca, con il quadrato della velocità di rotazione, e l’attrito del cuscinetto, sempre contro il moto.",
+        "drag": "Ecco quanto l’acqua ferma frena i due bracci, calcolati pezzo per pezzo come un’asta di traverso alla corrente.",
+        "solved": "Si calcola a passi di 0,01 s con il metodo di Runge-Kutta. Se il momento non supera l’attrito, i bracci restano fermi. La velocità a regime segue direttamente dall’equazione quando nulla cambia più.",
+        "left_out": "Si assumono tubi di vetro acrilico, 8 mm dentro e 10 mm fuori, estremità piegate di 3 cm e un coefficiente di resistenza di 1,15. Sono tralasciati il mozzo, le pareti della vasca e i vortici che i getti vi lasciano. L’irrigatore vero gira in modo irregolare quando aspira, e con poca acqua non gira affatto, perché allora i vortici nel mozzo sono simmetrici. Il nostro modello non conosce questi vortici; con poca acqua qui lo trattiene solo l’attrito."
+      },
+      "sweet": {
+        "backwards": "Verrebbe da far scorrere il film al contrario: acqua dentro invece che fuori, quindi rotazione opposta e altrettanto veloce. Ma aspirare non è soffiare al contrario. In aspirazione due forze agiscono sull’estremità piegata.",
+        "caption": "Le forze lungo l’estremità piegata, per un braccio a 100 mL/s. In aspirazione il piccolo resto non è disegnato.",
+        "cancel": "Nel tubo la pressione è più bassa che fuori, e questo tira l’estremità verso la bocca, verso l’acqua. Ma l’acqua che entra urta la parete della curva e spinge indietro con la stessa forza: qui 50 mN ciascuna. Il getto, quando soffia, non ha questo contrappeso, perché non urta nulla che appartenga all’irrigatore.",
+        "rest": "In aspirazione resta solo una minima parte, perché l’acqua non restituisce tutto il suo momento angolare. Fa girare l’irrigatore al contrario, verso l’acqua, se il cuscinetto lo permette.",
+        "hose": "Con quanta forza spinge indietro un getto lo sentono i pompieri:"
+      },
+      "symbols": {
+        "torque": "momento dell’acqua che scorre sui bracci",
+        "rho": "densità dell’acqua",
+        "flow": "acqua al secondo nei due bracci insieme",
+        "flow_signed": "acqua al secondo nei due bracci, negativa in aspirazione",
+        "speed": "velocità dell’acqua nel tubo",
+        "arm": "lunghezza di un braccio, dal centro alla curva",
+        "tip": "lunghezza dell’estremità piegata",
+        "omega": "velocità di rotazione, positiva allontanandosi dai getti",
+        "stream": "momento angolare dell’acqua nelle estremità piegate",
+        "offset": "distanza dei getti interni dal centro",
+        "inertia": "momento d’inerzia dei bracci con l’acqua che contengono e quella che trascinano",
+        "time": "tempo",
+        "drag": "freno dell’acqua ferma sui bracci",
+        "friction": "attrito nel cuscinetto",
+        "drag_coefficient": "coefficiente di resistenza di un tubo di traverso alla corrente",
+        "outer": "diametro esterno del tubo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sprinkler_m": "momento dell’acqua che scorre sui bracci",
+        "sprinkler_rho": "densità dell’acqua",
+        "sprinkler_q": "acqua al secondo nei due bracci insieme",
+        "sprinkler_w": "velocità dell’acqua nel tubo",
+        "sprinkler_r": "lunghezza di un braccio, dal centro alla curva",
+        "sprinkler_l": "lunghezza dell’estremità piegata",
+        "sprinkler_omega": "velocità di rotazione, positiva allontanandosi dai getti",
+        "sprinkler_e": "distanza dei getti interni dal centro",
+        "sprinkler_j": "momento d’inerzia dei bracci con l’acqua che contengono e quella che trascinano",
+        "sprinkler_k": "freno dell’acqua ferma sui bracci",
+        "sprinkler_friction": "attrito nel cuscinetto",
+        "sprinkler_cd": "coefficiente di resistenza di un tubo di traverso alla corrente",
+        "sprinkler_d": "diametro esterno del tubo",
+        "sprinkler_a": "sezione interna di un tubo",
+        "sprinkler_dp": "pressione esterna meno pressione nel tubo",
+        "sprinkler_out": "velocità di rotazione soffiando",
+        "sprinkler_in": "velocità di rotazione aspirando"
+      },
+      "cases": {
+        "sprinkler": {
+          "suction": {
+            "title": "989 Pa in meno nel tubo che aspira",
+            "setting": "Aspirare, 100 mL/s, bracci di 0,10 m, quasi senza attrito.",
+            "reads": "La differenza di pressione che Jenkins ricava per un tubo che aspira.",
+            "why": "Verifica la trazione che si annulla con l’impatto."
+          },
+          "jets": {
+            "title": "I getti lo fanno girare con 9947 µN·m",
+            "setting": "Soffiare, 100 mL/s, bracci di 0,10 m, quasi senza attrito.",
+            "reads": "L’equazione di Eulero per le turbine, con i bracci fermi: l’acqua arriva al centro senza momento angolare.",
+            "why": "Verifica che cosa spinge l’irrigatore quando soffia."
+          },
+          "blowing": {
+            "title": "Soffiando, 40,9 giri al minuto",
+            "setting": "Soffiare, 100 mL/s, bracci di 0,10 m, quasi senza attrito.",
+            "reads": "L’equazione di Eulero per bracci in rotazione e il coefficiente di resistenza di fili e cavi di Wikipedia.",
+            "why": "Verifica dove spinta e freno si bilanciano.",
+            "step": "Il momento dei getti, meno ciò che la rotazione gli toglie, è uguale alla resistenza dei due bracci e all’attrito del cuscinetto. Ne segue un’equazione di secondo grado per la velocità di rotazione."
+          },
+          "start": {
+            "title": "Senza freno lo strappo darebbe 17,9 giri al minuto",
+            "setting": "Aspirare, 100 mL/s, bracci di 0,10 m, quasi senza attrito.",
+            "reads": "Jenkins: quando l’acqua si mette in moto, l’irrigatore riceve il momento angolare in senso opposto.",
+            "why": "Verifica lo strappo iniziale, prima che acqua e cuscinetto lo frenino.",
+            "step": "L’acqua nelle due estremità scorre di traverso al braccio, che le fa da leva. Il suo momento angolare, diviso per il momento d’inerzia di tubi, contenuto e acqua spostata, è la velocità di rotazione."
+          },
+          "slower": {
+            "title": "Al contrario, circa 50 volte più piano",
+            "setting": "Aspirare, 100 mL/s, bracci di 0,10 m, quasi senza attrito.",
+            "reads": "Ciò che il gruppo della New York University ha misurato nel 2024.",
+            "why": "Non è una previsione: la distanza dei getti interni è scelta perché risulti questo rapporto. Il caso garantisce che vi corrisponda."
+          },
+          "least": {
+            "title": "Sotto 57 mL/s lo trattiene il cuscinetto",
+            "setting": "Aspirare, 100 mL/s, bracci di 0,10 m, quasi senza attrito.",
+            "reads": "La spinta del momento angolare dei getti interni, trovata dalla misura del 2024.",
+            "why": "Verifica da quale portata l’irrigatore che aspira continua a girare in questo modello.",
+            "step": "Il momento cresce con il quadrato della portata. Si cerca la portata alla quale eguaglia esattamente l’attrito del cuscinetto."
+          }
+        }
+      }
+    }
+  }
+}

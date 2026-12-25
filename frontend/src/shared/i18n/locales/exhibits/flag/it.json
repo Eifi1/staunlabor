@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "flag": {
+      "at": {
+        "hold": "Tenga un foglio di carta per un bordo davanti a un ventilatore, verticale come una bandiera all’asta. Con vento debole resta quasi fermo. Aumenti il vento, e di colpo comincia a sbattere.",
+        "you": "Qui la bandiera è un foglio di carta lungo 16 cm, visto dall’alto. Ha già una gobba, così piatta che si vede appena. Regoli il vento e guardi che cosa ne diventa."
+      },
+      "view_scene": "La bandiera dall’alto: a sinistra l’asta, il vento soffia verso destra, delle onde corrono all’indietro sul foglio e l’aria le scansa",
+      "view_threshold": "Il vento dal quale le gobbe crescono secondo la lunghezza della bandiera, con un punto per la bandiera scelta",
+      "view_push": "Con quanta forza l’aria e l’inerzia spingono una gobba verso l’esterno secondo la sua velocità, con venti di 3 e 5 m/s, a confronto con la rigidezza",
+      "scene": {
+        "wind": "Vento {{wind}} m/s",
+        "pole": "Asta"
+      },
+      "chart": {
+        "limit": "limite",
+        "grows": "qui le gobbe crescono",
+        "axis_length": "lunghezza della bandiera in cm",
+        "threshold_caption": "Il vento limite secondo la lunghezza per il foglio scelto. Il punto è la Sua bandiera: se sta nella zona colorata, la gobba cresce.",
+        "wind": "vento {{wind}} m/s",
+        "stiffness": "rigidezza",
+        "axis_push": "velocità della gobba in % del vento",
+        "push_caption": "La spinta verso l’esterno su una carta lunga 16 cm, misurata con il richiamo della rigidezza (tratteggio: 1). I punti segnano la velocità più favorevole."
+      },
+      "play": {
+        "title": "Vento sul foglio",
+        "hint": "Cominci con poco vento e lo aumenti lentamente. Poi renda il foglio più lungo o più pesante con lo stesso vento.",
+        "caption": "Rallentato {{times}} volte. Al 12 % della lunghezza il disegno ferma la gobba; nel modello crescerebbe ancora. Le linee chiare mostrano come l’aria si scansa.",
+        "wind": "Vento",
+        "wind_hint": "5 m/s sono 18 km/h.",
+        "length": "Lunghezza della bandiera",
+        "length_hint": "Dall’asta al bordo libero. Nel modello sulla bandiera sta esattamente un’onda.",
+        "mass": "Massa del foglio",
+        "mass_hint": "Per metro quadrato, a pari rigidezza, come se sul foglio fossero incollate strette strisce di metallo. La carta da fotocopie ha per lo più 80 g.",
+        "sheet": "Materiale",
+        "paper": "Carta",
+        "film": "Foglia, 0,16 mm",
+        "thick": "Foglia, 0,28 mm",
+        "cotton": "Cotone",
+        "threshold": "Vento limite",
+        "least": "Spinta minima",
+        "least_note": "rigidezza = 1; sopra 1 la gobba cresce",
+        "wave": "Velocità della gobba",
+        "beat": "Gobbe al secondo",
+        "double": "Raddoppia in",
+        "status": {
+          "calm": "Niente vento: la gobba resta dov’è e non aumenta.",
+          "still": "Sotto il limite: la gobba corre all’indietro e non aumenta. La bandiera resta ferma.",
+          "grows": "Sopra il limite: ogni gobba cresce. La bandiera sventola."
+        },
+        "cloth": "Il calcolo vale per una stoffa ben distesa. Una vera, con vento debole, pende per il suo peso."
+      },
+      "model": {
+        "push_intro": "Una piccola gobba sta nel vento. Sopra di essa l’aria va più veloce e la pressione cala; dal lato cavo è il contrario. Così l’aria spinge la gobba ancora più in fuori, e la rigidezza del foglio la richiama.",
+        "run_intro": "La gobba può sottrarsi correndo con il vento: allora le passa accanto meno aria. Ma, come un’auto su un dosso, anche il foglio in moto tende verso l’esterno. Una gobba che corre senza cambiare tiene in equilibrio le due spinte e il richiamo:",
+        "balance": "La pressione dell’aria e l’inerzia del foglio spingono in fuori, la rigidezza richiama.",
+        "threshold_intro": "Con vento debole questo riesce a due velocità V. Con vento forte a nessuna: anche alla velocità più favorevole la spinta supera il richiamo, e la gobba cresce. Il limite sta a questo vento:",
+        "threshold": "Più il foglio è rigido e l’onda corta, più vento ci vuole. Più massa e aria più densa abbassano il limite.",
+        "numbers": "In questo modello una carta lunga 16 cm sventola da 3,9 m/s in su, una di 10 cm da 7,2 m/s, un foglio A4 per il lungo da 1,8 m/s. A 5 m/s la gobba percorre i 16 cm a 2,2 m/s, e il foglio sbatte 13,5 volte al secondo, due volte più in fretta con il doppio del vento.",
+        "real": "I fogli veri vi si attengono solo all’incirca. Nella galleria del vento dell’EPFL di Losanna una carta così, lunga 16 cm, ha cominciato a sventolare solo a 6,7 m/s. A Marsiglia invece una foglia di plastica di 8,6 cm sventolava già a 5,5 m/s, dove il modello chiede 9,8 m/s. Il modello dice perché c’è un limite e da che cosa dipende, ma non esattamente dove sta."
+      },
+      "computed": {
+        "equation_intro": "Il modello è di Shelley, Vandenberghe e Zhang (2005): un foglio senza fine, lo stesso vento sui due lati, aria senza attrito. Per un’onda bassa vale:",
+        "equation": "Quando questa equazione non ha più una soluzione reale per ω, l’onda cresce invece di correre soltanto.",
+        "length": "La lunghezza della bandiera entra solo perché vi sta esattamente un’onda. È un’ipotesi; sulla carta che sventolava a Losanna le onde erano più lunghe del foglio.",
+        "values": "Le rigidezze sono misurate: la carta a Losanna, le foglie di plastica a Marsiglia, il cotone, di sbieco rispetto ai fili, a Kaunas. L’aria pesa 1,2 kg/m³. Abbiamo scelto noi la prima gobba, alta l’1 % della lunghezza, e l’altezza a cui il disegno la ferma. Che l’onda sia piccola all’asta e più alta verso il fondo è disegnato, non calcolato.",
+        "left_out": "Non sono nel modello i due estremi e l’altezza della bandiera, i vortici dietro di essa, l’attrito che la tende, il suo peso e ciò che pone fine alla crescita. Sotto il limite la gobba del modello si gonfia e si sgonfia senza fine; una vera si calma. E nella galleria del vento una bandiera continua a sventolare quando il vento scende di nuovo un po’ sotto il limite al quale ha cominciato."
+      },
+      "sweet": {
+        "answer": "Perché il vento spinge ogni piccola gobba ancora più in fuori. Finché la rigidezza è più forte, la bandiera resta ferma. Da un certo vento in su la spinta supera il richiamo a ogni velocità della gobba, e questa cresce.",
+        "chart": "A 3 m/s c’è una velocità alla quale la spinta è solo 0,59 della rigidezza: la gobba corre e resta piccola. A 5 m/s è 1,65 anche nel caso più favorevole.",
+        "heavy": "La sorpresa è la massa. Nel modello un foglio pesante il doppio e altrettanto rigido non sventola più tardi, ma prima: da 3,4 invece che da 3,9 m/s. Un foglio del tutto senza massa lì non sventolerebbe mai: le sue gobbe se ne andrebbero con il vento, e allora nulla spinge più.",
+        "cloth": "E una bandiera di stoffa? Il cotone di qui è circa 35 volte meno rigido della carta. Se stesse disteso nel vento, lungo 16 cm, nel modello sventolerebbe già da 0,6 m/s. Che una bandiera stia ferma con vento debole dipende dal suo peso, che qui manca: pende finché il vento la solleva.",
+        "pole": "Spesso si dice che i vortici dietro l’asta scuotono la bandiera. Non servono: esperimenti in aria e in una lamina di sapone in moto hanno mostrato che sventola anche senza quei vortici.",
+        "bridge": "Anche un ponte può essere fatto oscillare così dal vento:",
+        "hose": "E così si agita un tubo in cui scorre acqua:"
+      },
+      "symbols": {
+        "rho": "densità dell’aria",
+        "k": "numero d’onda: 2π diviso la lunghezza di un’onda",
+        "U": "vento",
+        "V": "velocità della gobba",
+        "m": "massa del foglio per superficie",
+        "B": "rigidezza a flessione del foglio",
+        "L": "lunghezza della bandiera",
+        "Uc": "vento limite, dal quale le gobbe crescono",
+        "omega": "pulsazione dell’onda, 2π per i battiti al secondo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "flag_rho": "densità dell’aria",
+        "flag_k": "numero d’onda: 2π diviso la lunghezza di un’onda",
+        "flag_U": "vento",
+        "flag_V": "velocità della gobba",
+        "flag_m": "massa del foglio per superficie",
+        "flag_B": "rigidezza a flessione del foglio",
+        "flag_L": "lunghezza della bandiera",
+        "flag_Uc": "vento limite, dal quale le gobbe crescono",
+        "flag_omega": "pulsazione dell’onda, 2π per i battiti al secondo",
+        "flag_Us": "vento limite misurato, senza unità, 10,9",
+        "flag_ws": "pulsazione misurata, senza unità, 2,5",
+        "flag_f": "battiti al secondo",
+        "flag_eta": "altezza della gobba",
+        "flag_t": "tempo"
+      },
+      "cases": {
+        "flag": {
+          "threshold": {
+            "title": "Il vento limite per 16 cm di carta: 3,9 m/s",
+            "setting": "Carta, 80 g/m², lunga 16 cm.",
+            "reads": "Shelley e coautori danno la formula senza unità, Raynaud e Mulleners la rigidezza misurata della carta.",
+            "why": "Verifica il limite di cui parla questa pagina."
+          },
+          "film": {
+            "title": "Una foglia di plastica nella galleria del vento: 2,8 m/s",
+            "setting": "Foglia di plastica spessa 0,16 mm, 140 g/m², lunga 22,6 cm.",
+            "reads": "Per questa foglia Eloy e coautori hanno misurato il vento limite 10,9, in unità fatte di lunghezza, massa e rigidezza.",
+            "why": "Confronta il modello con una misura. La foglia ha degli estremi, il modello no; perciò è ammesso uno scarto del 10 %. Non coglie così bene ogni foglio: per la carta sta molto troppo in basso."
+          },
+          "film_beat": {
+            "title": "Quanto in fretta sbatte la foglia: 4,9 Hz",
+            "setting": "Foglia di plastica spessa 0,16 mm, 140 g/m², lunga 22,6 cm, vento di 2,8 m/s.",
+            "reads": "Al limite Eloy e coautori hanno misurato la pulsazione 2,5, in unità di vento diviso lunghezza.",
+            "why": "Verifica il ritmo delle gobbe al limite, con uno scarto ammesso del 10 %."
+          },
+          "paper_beat": {
+            "title": "Quanto in fretta sbatte la carta: 24,8 Hz",
+            "setting": "Carta, 80 g/m², lunga 16 cm, vento di 7,5 m/s.",
+            "reads": "Raynaud e Mulleners hanno misurato che la frequenza per la lunghezza divisa per il vento dà sempre circa 0,53.",
+            "why": "Verifica lo sbattere pieno: in galleria del vento 7,5 m/s sono appena sopra il limite misurato, nel modello molto sopra. Il modello conosce solo la prima piccola gobba ed è del 18 % troppo lento; è ammesso il 20 %."
+          },
+          "least": {
+            "title": "La spinta minima a 3 m/s: 0,59",
+            "setting": "Carta, 80 g/m², lunga 16 cm, vento di 3 m/s.",
+            "reads": "Shelley e coautori danno l’equazione delle onde, dalla quale seguono le due spinte.",
+            "why": "Verifica perché sotto il limite tutto resta fermo.",
+            "step": "Con ω = kV l’equazione delle onde diventa l’equilibrio di spinta e richiamo. Cerchiamo la velocità V con la spinta minima, senza usare la formula del limite, e dividiamo per il richiamo. Ne esce il quadrato del vento diviso il vento limite."
+          },
+          "grown": {
+            "title": "Una gobba dopo 30 ms: 3,2 % della lunghezza",
+            "setting": "Carta, 80 g/m², lunga 16 cm, vento di 5 m/s; la gobba comincia con l’1 % della lunghezza.",
+            "reads": "Shelley e coautori danno l’equazione delle onde.",
+            "why": "Verifica quanto in fretta cresce la gobba sopra il limite.",
+            "step": "L’equazione delle onde diventa un’equazione per l’altezza della gobba nel tempo. La calcoliamo in 2000 piccoli passi e la confrontiamo con la formula della pagina."
+          }
+        }
+      }
+    }
+  }
+}

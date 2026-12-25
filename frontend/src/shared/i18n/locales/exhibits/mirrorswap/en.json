@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "mirrorswap": {
+      "at": {
+        "mirror": "You stand before a mirror and stretch your right arm out sideways. The arm in the image points to the same side, and the head is at the top. Only the nose points towards you.",
+        "turn": "To say what is swapped you compare the image with yourself. For that you would have to stand where the image stands and look the way it looks. At the right of the drawing you turn to do so: you walk round, or you tip head over heels.",
+        "look": "Watch which of the three coloured parts is still wrong at the end. Then lay the mirror on the floor, or take two mirrors that form a corner."
+      },
+      "view_scene": "At the left you before the mirror and your image behind it, at the right you yourself, as far as you have turned. Head, nose and right hand are coloured.",
+      "view_sheets": "What the mirror shows of the writing R7: on a foil, on a sheet turned round and on a sheet tipped over.",
+      "scene": {
+        "head": "head",
+        "nose": "nose",
+        "hand": "right hand",
+        "you": "You",
+        "image": "Mirror image",
+        "turned": "You, turned"
+      },
+      "sheets": {
+        "foil": "Foil",
+        "round": "Sheet, turned",
+        "over": "Sheet, tipped",
+        "caption": "What a mirror on the wall shows. The foil stays as you read it; the sheet you must first turn towards the mirror."
+      },
+      "play": {
+        "title": "In the image’s place",
+        "hint": "Turn until you stand like the image. What is still wrong then?",
+        "mirror": "Mirror",
+        "mirrors": {
+          "wall": "on the wall",
+          "floor": "on the floor",
+          "side": "beside you",
+          "corner": "corner of two"
+        },
+        "turn": "You turn",
+        "turns": {
+          "round": "round",
+          "over": "head over heels"
+        },
+        "caption": "At the left you and the image, where it seems to stand. At the right you alone, turned on the spot. The dashed line is the direction in which the image is swapped against the turned you.",
+        "angle": "Turned by",
+        "angle_hint": "At 180° you have made half a turn.",
+        "joint": "Corner’s edge, tilted by",
+        "joint_hint": "At 0° the edge between the two mirrors stands upright, at 90° it lies level.",
+        "head_tile": "Head: difference",
+        "nose_tile": "Nose: difference",
+        "hand_tile": "Right hand: difference",
+        "hands_tile": "Determinant",
+        "becomes_left": "In the image the right hand becomes a left one.",
+        "stays_right": "In the image the right hand stays a right one.",
+        "sight_tile": "Swapped direction, from the line of sight",
+        "status": {
+          "only_nose": "Head and right hand agree, only the nose points the opposite way: front and back are swapped.",
+          "only_hand": "Head and nose agree, only the right hand points to the other side: left and right are swapped.",
+          "only_head": "Nose and right hand agree, only the head points the opposite way: up and down are swapped.",
+          "between": "Not everything agrees yet. One direction always stays swapped: the dashed one.",
+          "all_opposite": "Head, nose and right hand all point the opposite way: turned like this, every direction is swapped.",
+          "rotatable": "Nothing is mirrored here, only turned: with a fitting turn everything would agree.",
+          "all_same": "Head, nose and right hand agree: the image shows you, only turned and not mirrored."
+        }
+      },
+      "sweet": {
+        "trick": "The mirror knows neither left nor right. On the wall it turns round front and back alone. You speak of left and right only once you imagine yourself in the image’s place. If you walk round to get there, head and nose agree, and the difference is left with the hand. If you tip head over heels, nose and hand agree, and the same mirror would have swapped up and down.",
+        "sheet": "With writing you really do turn something. A sheet that you are reading has its back to the mirror. Turn it like the page of a book, and the writing in the mirror runs backwards; tip it upwards, and it stands on its head. Writing on a clear foil need not be turned, and in the mirror it stays readable.",
+        "people": "So much for the geometry. What goes on in the mind is disputed. In experiments by Takano and Tanaka (2007) nearly everyone saw mirrored characters as reversed left to right, but a substantial part did not see a mirrored person so. By their findings this suggests that not one process lies behind it, but different ones."
+      },
+      "model": {
+        "flip": "A mirror in front of you leaves right and up as they are and turns the line of sight round.",
+        "flip_more": "On the floor it turns y round instead: the image stands on its head, like a mountain in a lake. Beside you it turns x round, and then it really does swap left and right.",
+        "normal": "For a mirror at any angle: of every direction, the part at right angles to the mirror is turned round.",
+        "normal_more": "The mirror knows no more than that: the way it stands singles out this one direction alone.",
+        "turn": "Above, you after walking round; below, the mirror image. The two differ in x alone, in left and right.",
+        "turn_more": "If you tip head over heels, y and z are turned round, and the difference sits in y, in up and down. No turn gets rid of it: the mirror makes a right hand a left one, and a turn cannot do that.",
+        "corner": "Two mirrors one after the other are a rotation by twice the angle between them. At a right angle that is half a turn round their edge.",
+        "corner_more": "With the edge upright you see yourself as others see you. Tilt the edge, and the image tilts by twice the angle; with the edge level it stands on its head.",
+        "more": "Not in the model: light and its paths, the glass, and the images that each mirror of the corner shows by itself at the sides.",
+        "link_kaleidoscope": "How many images two mirrors show as they are closed:",
+        "link_mirrormolecule": "What it matters whether a molecule is left- or right-handed:"
+      },
+      "computed": {
+        "system": "Every pose is a table of three by three numbers, a matrix: its columns say where the right hand, the head and the nose point. The angles in the tiles lie between your columns and the image’s.",
+        "left_over": "A leads from you, turned, to the image. Its determinant is −1 however you turn. So there is always a direction that is exactly reversed: it is the eigenvector with the eigenvalue −1.",
+        "half": "Before the mirror on the wall this direction moves half as far as you turn. After half a turn it has moved by 90° from the line of sight: from front and back to left and right, or to up and down.",
+        "compared": "The angles and the rule of twice the edge’s angle are compared with Wikipedia; the rule of half the angle is derived.",
+        "left_out": "It is geometry alone, in closed form. How a person reads the image is not worked out here."
+      },
+      "symbols": {
+        "xyz": "direction: to the right, up, along the line of sight",
+        "v": "a direction on you",
+        "v_image": "the same direction in the image",
+        "n": "direction at right angles to the mirror, length 1",
+        "R": "your turn",
+        "M": "the mirror",
+        "rho": "rotation of the image",
+        "alpha": "angle between the mirrors",
+        "A": "what is still missing after your turn",
+        "d": "swapped direction",
+        "delta": "angle of the swapped direction from the line of sight",
+        "phi": "angle by which you have turned"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mirrorswap": {
+          "front": {
+            "title": "On the wall: the nose, 180°",
+            "setting": "Mirror on the wall, you have not turned.",
+            "reads": "Wikipedia: the mirror reverses only the axis at right angles to its surface.",
+            "why": "Checks the mirror in front of you: only the nose points the opposite way in the image."
+          },
+          "lake": {
+            "title": "On the floor: the head, 180°",
+            "setting": "Mirror on the floor, you have not turned.",
+            "reads": "Wikipedia, on the reflection in a lake: right and left stay on their sides, the image is upside down.",
+            "why": "Checks the mirror on the floor: the head points down in the image."
+          },
+          "round": {
+            "title": "Walked round: the hand, 180°",
+            "setting": "Mirror on the wall, you have walked all the way round.",
+            "reads": "Wikipedia: the image appears reversed from left to right because we compare it with what we would see if we were rotated into its place.",
+            "why": "Checks the comparison after the turn: now the right hand points to the other side."
+          },
+          "hands": {
+            "title": "Right becomes left: −1",
+            "setting": "Mirror beside you; the same holds for every single mirror.",
+            "reads": "Wikipedia: the matrix of a reflection has the determinant −1.",
+            "why": "Checks the sign that tells a reflection from a rotation; a rotation has +1."
+          },
+          "rolled": {
+            "title": "Edge tilted by 30°: the image by 60°",
+            "setting": "Corner of two mirrors, the edge tilted by 30°, you have walked round.",
+            "reads": "Wikipedia: as the corner rotates once around the line of sight, the image rotates twice.",
+            "why": "Checks the corner: the image tilts by twice the angle."
+          },
+          "half": {
+            "title": "Turned by 60°: the direction by 30°",
+            "setting": "Mirror on the wall, you have walked round by 60°.",
+            "reads": "Wikipedia: a mirror reverses the axis at right angles to it; the comparison is with the turned viewer.",
+            "why": "Checks where the swapped direction goes while you turn.",
+            "step": "Seen from above your nose points to (sin 60°, cos 60°), the image’s to (0, −1). What is reversed is the direction in which the two differ: (sin 60°, 1 + cos 60°). Its angle from the line of sight is 30°."
+          }
+        }
+      },
+      "symbols": {
+        "mirrorswap_xyz": "direction: to the right, up, along the line of sight",
+        "mirrorswap_M": "the mirror, as a matrix",
+        "mirrorswap_R": "your half turn, walking round",
+        "mirrorswap_gamma": "angle by which the image tilts",
+        "mirrorswap_beta": "angle by which the edge is tilted",
+        "mirrorswap_delta": "angle of the swapped direction from the line of sight",
+        "mirrorswap_phi": "angle by which you have turned"
+      }
+    }
+  }
+}

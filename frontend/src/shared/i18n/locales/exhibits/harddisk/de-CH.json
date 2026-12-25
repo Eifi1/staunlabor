@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "harddisk": {
+      "at": {
+        "disc": "In einer Festplatte dreht sich eine glatte Scheibe, bei dieser hier 120-mal in der Sekunde. Die Daten liegen darauf als winzige Magnete auf Kreisen, den Spuren.",
+        "head": "Ein Arm trägt einen Kopf über die Scheibe. Er berührt sie beim Lesen nicht: Die mitgerissene Luft hält ihn wenige Nanometer darüber.",
+        "you": "Verteilen Sie 100 MB auf ein Stück oder auf viele. Der Arm holt sie der Reihe nach, hier stark verlangsamt."
+      },
+      "view_scene": "Die Scheibe von oben mit dem Arm, der zur Spur schwenkt, dem gesuchten Stück darauf und den Zeiten für Schwenken, Warten und Lesen",
+      "view_head": "Der Kopf von der Seite über den Magneten der Scheibe, Abstand und Länge der Bits im selben Massstab",
+      "view_trick": "Wie lange 100 MB in einem bis 20 000 Stücken brauchen, verstreut über die ganze Platte und über ihr äusseres Zehntel",
+      "scene": {
+        "swing": "Schwenken",
+        "wait": "Warten",
+        "read": "Lesen",
+        "together": "Für dieses Stück",
+        "head": "Kopf",
+        "disc": "Scheibe",
+        "bit": "1 Bit: {{length}}",
+        "signal": "Signal: {{percent}} %"
+      },
+      "chart": {
+        "axis_time": "Zeit für 100 MB",
+        "axis_pieces": "Anzahl Stücke",
+        "whole": "ganze Platte",
+        "tenth": "äusseres Zehntel",
+        "even": "halb suchen, halb lesen",
+        "caption": "Bis zu etwa zehn Stücken ändert sich wenig. Dann bestimmt immer mehr das Suchen die Zeit, und ab tausend dauern zehnmal so viele Stücke fast zehnmal so lang. Jeder Strich auf den Achsen ist das Zehnfache des vorigen."
+      },
+      "play": {
+        "title": "Hundert Megabyte holen",
+        "hint": "Schieben Sie die Anzahl Stücke von 1 bis 20 000. Beschränken Sie die Stücke dann auf 10 % der Platte: Wie viel hilft das?",
+        "next": "Nächstes Stück",
+        "caption": "Stück {{number}}, {{size}} gross. Eine Umdrehung dauert hier eine Sekunde, in Wirklichkeit 8.3 ms. Vom Lesen wird höchstens eine Umdrehung gezeigt; sehr kurzes Lesen ist etwas gedehnt.",
+        "head_caption": "Abstand und Länge der Bits im selben Massstab; der Kopf ist in Wirklichkeit viel grösser. Das Signal bezieht sich auf einen Kopf, der die Scheibe berührt.",
+        "pieces": "Anzahl Stücke",
+        "pieces_hint": "In so viele Stücke sind die 100 MB zerlegt. Sie liegen zufällig verstreut.",
+        "used": "Benutzter Teil der Platte",
+        "used_hint": "Von aussen nach innen gerechnet. Liegen alle Stücke nahe beisammen, werden die Wege kurz.",
+        "height": "Flughöhe des Kopfs",
+        "height_hint": "Sie ändert nicht, wie lange das Suchen dauert, sondern wie stark der Kopf die Magnete noch spürt.",
+        "total": "Zeit für alle Stücke",
+        "together": "Am Stück",
+        "together_note": "alle 100 MB in einem Stück",
+        "swing": "Schwenken",
+        "mean": "im Mittel",
+        "wait": "Warten",
+        "wait_note": "im Mittel eine halbe Umdrehung",
+        "even": "Halb suchen, halb lesen",
+        "even_unit": "Stücke",
+        "even_note": "bei so vielen",
+        "signal": "Signal",
+        "signal_note": "gegenüber einer Berührung",
+        "status": "Ein Stück zu finden dauert im Mittel {{find}} ms, es zu lesen {{read}} ms. Das Suchen braucht {{share}} % der ganzen Zeit.",
+        "size_kb": "{{value}} kB",
+        "size_mb": "{{value}} MB"
+      },
+      "model": {
+        "answer": "Die Festplatte weiss von jedem Stück, auf welcher Spur und an welcher Stelle des Kreises es liegt. Der Arm schwenkt den Kopf auf die Spur. Dann wartet der Kopf, bis die Scheibe das Stück unter ihm vorbeidreht.",
+        "find_intro": "Gesucht wird also in zwei Schritten.",
+        "find": "Zur Zeit für den Schwenk kommt eine Wartezeit. Manchmal ist das Stück gerade da, manchmal eben vorbei. Im Mittel wartet der Kopf eine halbe Umdrehung.",
+        "find_numbers": "Im Modell dauert der Schwenk im Mittel 9.5 ms und das Warten 4.2 ms, zusammen rund 14 ms. Ein Stück von 100 kB zu lesen dauert danach nur 0.8 ms.",
+        "total_intro": "Jedes weitere Stück kostet einmal Suchen. Das Lesen bleibt gleich, wie auch immer die Daten verteilt sind.",
+        "total": "Die ganze Zeit ist die Anzahl Stücke mal die Suchzeit, dazu das Lesen aller Daten.",
+        "total_numbers": "100 MB in einem Stück brauchen 0.79 s, in tausend Stücken 14.4 s und in 20 000 Stücken 274 s. Bei tausend Stücken entfallen 95 % der Zeit auf das Suchen.",
+        "height_intro": "Und warum muss der Kopf so tief fliegen? Benachbarte Magnete zeigen oft in entgegengesetzte Richtung. Schon in kleinem Abstand heben sich ihre Felder fast auf.",
+        "height": "So viel bleibt vom Signal in der Höhe h. Je kürzer die Bits, desto schneller schwindet es.",
+        "height_numbers": "Ein Bit dieser Platte ist aussen rund 24 nm lang. In 3 nm Höhe bleiben nach dieser Regel 67 % des Signals, in 10 nm 27 %, in 50 nm nur 0.13 %. Dabei zieht die Scheibe innen mit 48 km/h unter dem Kopf durch, aussen mit 124 km/h.",
+        "domains": "Woraus die kleinen Magnete im Eisen bestehen, zeigt:"
+      },
+      "computed": {
+        "drive": "Alle Zahlen gehören zu einer wirklichen Festplatte von 1 TB, der Samsung HD103SJ. Henry Wong hat sie 2019 von aussen vermessen, indem er stoppte, wie lange einzelne Lesebefehle dauern. Den längsten Schwenk mass er mit 17.3 ms.",
+        "swing": "Bei kurzen Wegen beschleunigt und bremst der Arm nur; dann wächst die Zeit mit der Wurzel des Wegs. Bei langen fährt er dazwischen gleichmässig. Diese Form stammt von Ruemmler und Wilkes (1994). Die Zahlen sind an Wongs Messung angepasst, die 0.8 ms und die Grenze bei 0.12 aus seinem Diagramm abgelesen.",
+        "swing_numbers": "Ein Hundertstel des längsten Wegs kostet schon 2.8 ms, der halbe Weg 11.8 ms. Die Mittelwerte rechnet die Seite über alle möglichen Paare von Stücken aus.",
+        "tracks": "Äussere Spuren sind länger und fassen mehr: im Modell 2937 Blöcke zu 512 Bytes ganz aussen, 1637 ganz innen, im Mittel 2287. Das ergibt genau die Grösse der Platte; gemessen hat Wong ganz innen 1546. Nach jeder vollen Spur rechnet das Modell mit 0.8 ms bis zur nächsten.",
+        "compare": "Samsung nennt für den Schwenk im Mittel 8.9 ms, das Modell kommt auf 9.5 ms. Beschränkt man die Zugriffe auf die halbe Platte, wurden sie bei Wong rund 20 % häufiger, im Modell sind es 22 %. Beim äussersten Zehntel mass er 55 %, das Modell verspricht 73 %, also zu viel.",
+        "left_out": "Nicht gerechnet sind der Zwischenspeicher, das Umsortieren mehrerer Aufträge und der Wechsel zwischen den Oberflächen. Auch das Luftpolster wird nicht berechnet, die Flughöhe stellen Sie ein. Wikipedia nennt für Leseköpfe Abstände bis hinunter zu 3 nm. Die Regel für das Signal stammt von älteren Platten mit liegenden Magneten; für die heutigen stehenden ist sie eine Näherung."
+      },
+      "sweet": {
+        "trick": "Was zusammengehört, legt man besser nebeneinander. Bei 57 Stücken, je rund 1.8 MB gross, dauert das Suchen im Modell so lang wie das Lesen. Bei tausend Stücken dauert alles 18-mal so lang wie am Stück.",
+        "near": "Kurze Wege helfen weniger, als man denkt. Liegen alle Stücke im äussersten Zehntel, sinkt die Suchzeit nur von rund 14 auf 7.9 ms. Die halbe Umdrehung bleibt, und auch ein kurzer Schwenk muss anfahren, bremsen und einpendeln.",
+        "flash": "Ein Speicher ohne Arm und ohne Scheibe muss auf beides nicht warten:"
+      },
+      "symbols": {
+        "find": "Zeit, bis ein Stück gefunden ist, im Mittel",
+        "swing": "Zeit für den Schwenk samt Einpendeln",
+        "turn": "Dauer einer Umdrehung, 8.3 ms",
+        "total": "Zeit für alle Daten",
+        "n": "Anzahl Stücke",
+        "read": "Zeit zum Lesen aller Daten",
+        "A": "Signal in der Höhe h",
+        "A0": "Signal bei Berührung",
+        "h": "Höhe des Kopfs über der Magnetschicht",
+        "lambda": "Länge von zwei Bits",
+        "w": "Weg des Kopfs als Anteil des längsten Wegs"
+      }
+    },
+    "checks": {
+      "cases": {
+        "harddisk": {
+          "average": {
+            "title": "Der mittlere Schwenk: 8.9 ms",
+            "setting": "Die ganze Platte, Stücke zufällig verstreut.",
+            "reads": "Samsungs Datenblatt für die HD103SJ nennt 8.9 ms als typischen Mittelwert.",
+            "why": "Prüft den Schwenk an einer Zahl, die nicht ins Modell eingegangen ist. Das Blatt sagt nicht, wie gemittelt wurde; erlaubt sind 7 %."
+          },
+          "half": {
+            "title": "Nur die halbe Platte: 1.2-mal so schnell",
+            "setting": "Alle Stücke in der äusseren Hälfte, verglichen mit der ganzen Platte.",
+            "reads": "Henry Wong mass an derselben Platte rund 20 % mehr Zugriffe pro Sekunde.",
+            "why": "Prüft, dass kürzere Wege nur wenig bringen. Wong schreibt «rund»; erlaubt sind 3 %."
+          },
+          "middle": {
+            "title": "Von der Mitte nach innen: 2.47 Umdrehungen",
+            "setting": "Vom mittleren Block der Platte zur innersten Spur, wo das Stück gerade vorbei ist. Diesen Weg fährt der Arm in der Rechnung, nicht im Bild.",
+            "reads": "Wong mass dafür rund 2.47 Umdrehungen.",
+            "why": "Prüft den Schwenk zusammen mit der Verteilung der Daten auf die Spuren. In der Messung steckt auch die Zeit der Elektronik; erlaubt sind 2 %. Nach aussen geht es weniger gut auf: Wong mass 2.42 Umdrehungen, das Modell gibt 2.32."
+          },
+          "bit": {
+            "title": "Ein Bit: 24 nm",
+            "setting": "Die äusserste Spur, 91 mm im Durchmesser, 2937 Blöcke zu 512 Bytes.",
+            "reads": "Wongs Tabelle gibt 24 nm pro Bit an.",
+            "why": "Prüft die Länge, mit der das Signal gerechnet wird. Die Tabelle rundet auf ganze Nanometer; erlaubt sind 2 %."
+          },
+          "spacing": {
+            "title": "In 10 nm Höhe bleiben 27 %",
+            "setting": "Flughöhe 10 nm.",
+            "reads": "Ein Patent zur Messung der Flughöhe schreibt Wallaces Regel in Dezibel: 54.6 für jede Wellenlänge Abstand.",
+            "why": "Prüft die Formel auf einem zweiten Weg. Die 54.6 sind gerundet; erlaubt ist 0.1 %."
+          },
+          "pieces": {
+            "title": "Tausend Stücke: 14.4 s",
+            "setting": "100 MB in tausend Stücken, über die ganze Platte verstreut.",
+            "reads": "Wongs Messwerte und die Form des Schwenks nach Ruemmler und Wilkes.",
+            "why": "Prüft den Mittelwert, den die Seite über viele kleine Schritte aufsummiert.",
+            "step": "Wie oft zwei Stücke um den Weg w auseinanderliegen, ist ein Polynom in w. Mal die Schwenkzeit genommen, lässt sich jeder Term von Hand integrieren. Dazu kommen die halbe Umdrehung, das Tausendfache davon und das Lesen."
+          }
+        }
+      },
+      "symbols": {
+        "harddisk_swing_mean": "Schwenkzeit im Mittel",
+        "harddisk_find": "Zeit, bis ein Stück gefunden ist, im Mittel",
+        "harddisk_swing": "Zeit für den Schwenk über den Weg w",
+        "harddisk_way": "Weg des Kopfs als Anteil des längsten Wegs",
+        "harddisk_turn": "Dauer einer Umdrehung, 8.3 ms",
+        "harddisk_bit": "Länge eines Bits auf der äussersten Spur",
+        "harddisk_A": "Signal in der Höhe h",
+        "harddisk_A0": "Signal bei Berührung",
+        "harddisk_L": "Verlust in Dezibel",
+        "harddisk_h": "Höhe des Kopfs",
+        "harddisk_lambda": "Länge von zwei Bits",
+        "harddisk_total": "Zeit für alle Daten",
+        "harddisk_n": "Anzahl Stücke",
+        "harddisk_read": "Zeit zum Lesen aller Daten",
+        "harddisk_p": "Häufigkeit des Wegs w unter allen Paaren von Stücken"
+      }
+    }
+  }
+}

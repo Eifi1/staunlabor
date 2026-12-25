@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "doorbell": {
+      "at": {
+        "press": "This old doorbell needs nothing but a battery. You press the button once and hold it, and it rings until you let go.",
+        "contact": "The current runs through a contact on the springy arm and then through an electromagnet. The magnet pulls the arm towards the gong. On the way the contact opens: the current is gone, the arm still strikes and springs back, the contact closes, and it all begins again.",
+        "you": "Watch it slowed down twenty times, and take the coil’s lag away: then the bell falls silent."
+      },
+      "view_scene": "The bell from the front: battery and contact on the left, the hanging arm with the clapper in the middle, the electromagnet at the upper right, the gong at the lower right",
+      "view_loop": "The magnet’s pull at each place of the clapper, on the way to the gong and back",
+      "view_trace": "The clapper’s place in the first half second: with the lag it strikes again and again, without it the swings grow smaller",
+      "scene": {
+        "contact": "Contact",
+        "gong": "Gong",
+        "magnet": "Magnet",
+        "time": "Time: {{n}} s",
+        "current": "Current: {{n}} A",
+        "strokes": "Strokes: {{n}}"
+      },
+      "chart": {
+        "axis_place": "Clapper: mm from rest",
+        "axis_time": "Milliseconds since the press",
+        "towards": "to the gong",
+        "back": "back",
+        "with": "with the lag",
+        "without": "without",
+        "loop_caption": "How hard the magnet pulls once the bell has settled into its rhythm. Right of the dashed line the contact is open. On the way back the current is only growing, and the magnet holds the arm up weakly; on the way to the gong it pulls harder. The coloured area is the work the arm keeps from each round. Without inductance the line is the same both ways and there is no area. The dot is the bell now.",
+        "trace_caption": "The same bell twice, from the press on; the line at the top is the gong. With 40 mH it strikes again and again. Without inductance the clapper does not reach the gong even once and settles where the contact opens."
+      },
+      "play": {
+        "title": "Press and hold",
+        "hint": "First watch the contact and the magnet take turns. Then set the inductance to 0, and after that slowly up again.",
+        "caption": "Slowed down twenty times, the movements enlarged. The stronger the colour of wires and coil, the more current flows. The spark lights up at the contact when it opens. Every new setting presses the button afresh, from rest.",
+        "inductance": "Inductance of the coil",
+        "inductance_hint": "How sluggish the current in the coil is: the larger, the later it arrives. At 0 wires and coil keep one colour, since they would flicker otherwise.",
+        "battery": "Voltage of the battery",
+        "battery_hint": "Twice the voltage gives in the end twice the current and four times the pull.",
+        "spring": "Stiffness of the spring",
+        "spring_hint": "The force that draws the clapper back, per metre of way.",
+        "gong": "Distance of the gong",
+        "gong_hint": "From the clapper at rest to the gong. The contact always opens after 1 mm already.",
+        "strikes": "Strokes on the gong",
+        "breaks": "Contact opens",
+        "own": "The arm’s own beat",
+        "own_note": "without magnet and gong",
+        "lag": "Lag of the current",
+        "lag_note": "up to 63 % of the full current",
+        "gain": "Left to the arm",
+        "gain_note": "the magnet’s work per round",
+        "spark": "Energy of one spark",
+        "sound_hint": "The strokes at their true rate as calculated, for as long as the film runs. The sound of the gong is made up.",
+        "status": {
+          "rings": "Once settled the bell rings with {{rate}} strokes a second.",
+          "hums": "Once settled the arm swings {{swings}} times a second but comes only {{reach}} mm far. The gong stands at {{gong}} mm: it buzzes but does not ring.",
+          "stands": "Without the lag the arm comes to rest: it stays at the contact, which is then neither quite open nor quite closed. There is no ringing on.",
+          "held": "The magnet is too weak to set the arm going from rest: it comes to rest at {{reach}} mm, the contact stays closed, and nothing begins again."
+        }
+      },
+      "model": {
+        "motion_intro": "Three forces act on the arm: the magnet pulls it to the gong, the spring draws it back, and a little friction slows it. Its place is counted from rest towards the gong.",
+        "motion": "Newton’s law for the arm. The magnet’s pull grows with the square of the current: it goes by the square of the magnetic field, and the field grows with the current.",
+        "current_intro": "When the contact is open, no current flows in the model from that moment. When it closes, the current is not there at once: a coil resists every change of its current. This is called self-induction.",
+        "current": "After the closing the current approaches its full value, first fast, then ever more slowly. The time constant says how long this takes.",
+        "current_numbers": "With 40 mH and 8 Ω the current is at 63 % of its full value of 0.75 A after 5 ms.",
+        "work_intro": "For the bell to ring on, the magnet must give the arm more work in each round than it takes from it. While the arm moves to the gong, the magnet gives; while it springs back with the contact closed, the magnet slows it and takes.",
+        "work": "The work of a whole round: pull times way, added up over the way there and back. It is the area the curve above encloses.",
+        "work_numbers": "In the bell from the start the magnet gives 0.51 mJ a round and takes back 0.21 mJ. What remains is 0.30 mJ, just as much as friction and the gong use up.",
+        "spark_intro": "There is energy in the coil’s magnetic field. When the current breaks off, it has to go somewhere.",
+        "spark": "The stored energy grows with the square of the current. In the model all of it goes into the spark at the contact.",
+        "spark_numbers": "Here this is 11.2 mJ at every opening, far more than the arm gets. Such sparks burn the contact away in time; so a capacitor is often put beside the contact to take over the current for a moment."
+      },
+      "symbols": {
+        "m": "mass of the arm with the clapper",
+        "x": "place of the clapper, from rest towards the gong",
+        "K": "pull of the magnet per square of the current",
+        "i": "current in the coil",
+        "k": "stiffness of the spring",
+        "b": "friction per speed",
+        "U": "voltage of the battery",
+        "R": "resistance of the coil",
+        "t": "time since the contact closed",
+        "tau": "time constant, the lag of the current",
+        "L": "inductance of the coil",
+        "W": "work of the magnet on the arm in one round",
+        "E": "energy in the coil’s magnetic field"
+      },
+      "computed": {
+        "pieces": "Between opening, closing and striking the arm’s motion can be written down as a formula; when the next of them happens is closed in on by halving the time. This matters here: a calculation that opened the contact a little too late would bring in a lag of its own. The values beside the sliders hold after four seconds of running in.",
+        "chosen": "All the numbers of this bell are our choice, none is a maker’s: the arm weighs 10 g, the coil has 8 Ω, it pulls with 0.4 N at 1 A, the contact opens at 1 mm, and the friction is a twentieth of what would prevent any swinging. At the gong the clapper keeps half its speed.",
+        "left_out": "Left out: in reality the pull grows as the arm comes nearer, and the moving arm acts back on the current. The spark lets the current flow on for a moment, and in many bells the contact sits on a leaf spring of its own that limps behind the arm. Both add to the lag; so a real bell does not depend on its coil alone.",
+        "sound": "The sound plays as many strokes a second as calculated. It stays silent until you switch it on; nothing is stored or sent."
+      },
+      "sweet": {
+        "answer": "It rings on because with every stroke it switches itself off and on again: the arm opens the contact that feeds the magnet, and closes it as it springs back. But that is only half the answer.",
+        "lag": "If the pull depended only on where the arm is, the magnet would take on the way back exactly what it gives on the way there. Nothing would be left for friction and the gong, and the bell would fall asleep. But the current needs time to grow. So the magnet slows the returning arm only weakly and then pulls all the harder. This small surplus keeps the bell going.",
+        "rayleigh": "Lord Rayleigh pointed this out, in 1894 in the second edition of his “Theory of Sound”, for a tuning fork that interrupts its own current: an explanation without the retardation of the current was “wholly beside the mark”. In the model the bell from the start rings only from 10 mH on. With 9 mH the arm still swings but no longer reaches the gong; without inductance it stands still after less than two seconds.",
+        "rate": "How fast it rings depends in the model mostly on the battery and the gong’s distance. Pressed from rest, the contact does not go on opening with 2.3 V; an arm already swinging keeps on down to about 2.1 V. With 4 V there are 16 strokes a second, with 6 V 21 and with 12 V 37. A spring six times as stiff, 180 instead of 30 N/m, makes only 25 out of 20. By itself the arm would swing 12 times a second with 60 N/m: the gong throws it back earlier, and the magnet fetches it earlier again.",
+        "ticking": "An indicator and the heart, too, set their own beat:",
+        "vacuum": "And this is how a bell falls silent though its clapper strikes on:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "doorbell": {
+          "undone": {
+            "title": "Without the lag nothing is left",
+            "setting": "6 V, 60 N/m, no inductance, gong at 3 mm; the arm springs back through the closing contact at 0.2 m/s and returns.",
+            "reads": "Rayleigh: if the force depended only on the position, the work done in passing through any position would be undone on the return.",
+            "why": "Checks that the calculation brings in no lag of its own: what the magnet takes from the arm over what it gives must be exactly 1."
+          },
+          "stands": {
+            "title": "Standstill at the contact: 1 mm",
+            "setting": "6 V, 60 N/m, no inductance, gong at 3 mm; after four seconds.",
+            "reads": "German Wikipedia describes for Wagner’s hammer how without delayed feedback an equilibrium sets in, in which the pressure between the contacts is nearly naught.",
+            "why": "Checks that without the lag the bell falls silent, and where: just where the contact opens."
+          },
+          "lag": {
+            "title": "After 5 ms it is 63 %",
+            "setting": "6 V, 60 N/m, 40 mH, gong at 3 mm; 5 ms after the press.",
+            "reads": "According to Wikipedia the time constant is the time in which the voltage across the resistor rises to 1 − 1/e of its end; the current goes with it.",
+            "why": "Checks the lag of the current, on which the ringing hangs in the model."
+          },
+          "fourfold": {
+            "title": "Twice the voltage, four times the pull",
+            "setting": "60 N/m, 40 mH, gong at 3 mm; the arm at rest at 2 V compared with 1 V, both too weak for the contact.",
+            "reads": "According to Wikipedia the force of an electromagnet grows with the square of the field, and the field with the current.",
+            "why": "Checks the magnet’s pull: the spring gives way four times as far."
+          },
+          "spark": {
+            "title": "The first spark: 10.3 mJ",
+            "setting": "6 V, 60 N/m, 40 mH, gong at 3 mm; the first opening after the press, after 16 ms.",
+            "reads": "Wikipedia gives the energy in a coil’s magnetic field as ½·L·I², and for the current the curve with the time constant.",
+            "why": "Checks how much energy ends in the spark at each opening.",
+            "step": "The moment of the opening comes from the run. It gives the current, and this the stored energy; that all of it goes into the spark is an assumption of the model."
+          },
+          "balance": {
+            "title": "The surplus covers the losses: 0.297 mJ",
+            "setting": "6 V, 60 N/m, 40 mH, gong at 3 mm; one round after four seconds.",
+            "reads": "Rayleigh: through the retardation more work is gained on the one way than is lost on the other, and this balance is set off against friction.",
+            "why": "Checks the whole account of the settled bell: the magnet on one side, friction and the gong on the other.",
+            "step": "The losses are read off the motion alone: friction times speed squared, added up over a round, and three quarters of the energy of motion at the stroke, as the clapper keeps half its speed. The sum over 5000 steps explains the small tolerance."
+          }
+        }
+      },
+      "symbols": {
+        "doorbell_m": "mass of the arm with the clapper",
+        "doorbell_x": "place of the clapper, from rest towards the gong",
+        "doorbell_i": "current in the coil",
+        "doorbell_U": "voltage of the battery",
+        "doorbell_R": "resistance of the coil",
+        "doorbell_tau": "time constant, the lag of the current",
+        "doorbell_L": "inductance of the coil",
+        "doorbell_W": "work of the magnet on the arm in one round",
+        "doorbell_E": "energy in the coil’s magnetic field",
+        "doorbell_b": "friction per speed",
+        "doorbell_t": "time",
+        "doorbell_Wplus": "work of the magnet on the arm on the way to the gong",
+        "doorbell_Wminus": "work of the magnet on the arm on the way back, negative",
+        "doorbell_xK": "place where the contact opens",
+        "doorbell_B": "magnetic field",
+        "doorbell_T": "time from the press to the first opening",
+        "doorbell_vG": "speed at the stroke on the gong"
+      }
+    }
+  }
+}

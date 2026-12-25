@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "threephase": {
+      "at": {
+        "pylon": "La corrente ha bisogno di un’andata e di un ritorno, quindi di due fili. Sui grandi tralicci però i fili vanno a tre a tre: tre, sei o dodici. In cima corre spesso una fune più sottile, che protegge dai fulmini e non porta corrente alle case. Dov’è il ritorno?",
+        "you": "Qui un trasformatore alimenta tre case. I suoi tre avvolgimenti danno 230 V ciascuno, ognuno un terzo di periodo dopo il precedente. Cominci con sei fili, unisca i tre ritorni in uno solo e poi lo tolga. Dopo, dia alle case compiti diversi."
+      },
+      "view_wires": "A sinistra i tre avvolgimenti del trasformatore, a destra tre case, in mezzo i fili con una freccia per ogni corrente",
+      "view_curves": "Sopra, le tre correnti e la loro somma in un periodo; sotto, la potenza delle tre case insieme",
+      "view_chain": "Le tre correnti come frecce, ognuna posta sulla punta della precedente",
+      "scene": {
+        "transformer": "Trasformatore",
+        "houses": "Case",
+        "shared": "ritorno comune",
+        "no_back": "nessun ritorno"
+      },
+      "chart": {
+        "currents": "Corrente in A; linea spessa: tutte e tre insieme",
+        "power": "Potenza delle tre case insieme, in kW",
+        "nothing": "Non scorre corrente.",
+        "chain_caption": "Le correnti delle Sue tre case, freccia dopo freccia. Tratteggiata: la corrente che chiude il vuoto. La porta il ritorno.",
+        "curves_caption": "Un periodo, 20 ms. La linea tratteggiata segna l’istante mostrato sopra."
+      },
+      "play": {
+        "title": "Risparmiare il ritorno",
+        "hint": "Scelga il numero dei fili e regoli quanto consuma ogni casa a 230 V. L’immagine va 250 volte più lenta che nella presa.",
+        "alike": "Tutte come la prima",
+        "wires": "Fili",
+        "wires_six": "6 fili",
+        "wires_four": "4 fili",
+        "wires_three": "3 fili",
+        "caption": "Le frecce mostrano in che verso e con che forza scorre ora la corrente, rispetto al filo più carico. I numeri sono valori efficaci.",
+        "a_kw": "Prima casa",
+        "b_kw": "Seconda casa",
+        "c_kw": "Terza casa",
+        "back": "Le tre correnti insieme",
+        "back_six": "Tanto porterebbe un ritorno comune.",
+        "back_four": "Tanto porta il ritorno comune.",
+        "back_three": "Senza ritorno le correnti non possono avere altra somma.",
+        "power": "Potenza media",
+        "swing": "La potenza oscilla di",
+        "swing_note": "in su e in giù",
+        "heat": "Calore nei fili",
+        "heat_note": "rispetto alle stesse case con sei fili uguali",
+        "between": "Tra due fili di andata",
+        "between_note": "si dice 400 V",
+        "status": {
+          "off": "Nessuna casa consuma corrente.",
+          "six_alike": "Ogni corrente ha il proprio ritorno. Uniti, i tre ritorni non porterebbero nulla.",
+          "four_alike": "Il ritorno comune non porta nulla. Si può togliere.",
+          "three_alike": "Bastano tre fili: ogni casa riceve i suoi 230 V.",
+          "six_unlike": "Ogni corrente ha il proprio ritorno. Uniti, i tre ritorni porterebbero {{amps}} A.",
+          "four_unlike": "Il ritorno comune porta {{amps}} A, non più dell’andata più carica.",
+          "three_unlike": "Senza ritorno le tensioni si allontanano: le case ricevono da {{low}} a {{high}} V.",
+          "three_one": "Senza ritorno una casa sola resta al buio.",
+          "three_two": "Senza ritorno le due case sono in serie: ricevono {{low}} e {{high}} V."
+        }
+      },
+      "model": {
+        "sum_intro": "Ognuna delle tre correnti oscilla come un’onda. La seconda arriva un terzo di periodo dopo la prima, la terza ancora un terzo più tardi. Sommando tre onde uguali così sfasate si ottiene sempre zero.",
+        "sum": "In ogni istante le tre oscillazioni si annullano.",
+        "sum_numbers": "Con 4 kW in ogni filo scorrono 17,4 A, 24,6 A sulla cresta. Mentre vanno nel primo filo, nello stesso istante tornano 12,3 A in ciascuno degli altri due. Le tre andate sono quindi il ritorno l’una dell’altra.",
+        "back_intro": "Se le case consumano in modo diverso, resta qualcosa. Il ritorno comune porta allora:",
+        "back": "La corrente nel ritorno comune, calcolata dalle tre correnti. Se sono uguali, è zero.",
+        "back_numbers": "Con 6, 3 e 1 kW sono 19 A, mentre il primo filo ne porta 26. Qui il ritorno non porta mai più dell’andata più carica. I fili cedono allora il 71 % del calore che darebbero sei fili.",
+        "power_intro": "La potenza di una sola casa pulsa: due volte per periodo scende a zero. Con tre case uguali, le une riempiono i vuoti delle altre e la somma resta la stessa in ogni istante, qui 12 kW.",
+        "power": "La potenza di tre case uguali non dipende dal tempo.",
+        "between_intro": "Anche i 400 V vengono dallo sfasamento. Misurate da un’andata all’altra, le due tensioni non si sottraggono semplicemente, perché non hanno la cresta nello stesso momento. Restano 398 V, e si dice 400.",
+        "between": "La tensione tra due andate è radice di tre volte la tensione verso il ritorno.",
+        "history": "Nel brevetto di Nikola Tesla del 1888 dal generatore al motore vanno ancora sei fili. Nel 1891 la AEG e la Maschinenfabrik Oerlikon mostrarono a Francoforte una trasmissione con tre fili, dalla centrale di Lauffen.",
+        "others": "Che cos’altro sa fare la corrente trifase e perché i fili portano una tensione così alta:"
+      },
+      "computed": {
+        "arrows": "Qui non gira nessuna equazione differenziale. La pagina calcola ogni corrente come una freccia: la lunghezza è il valore efficace, la direzione lo sfasamento. Le frecce si possono sommare e, girandole una volta per periodo, danno la corrente in ogni istante. Una casa è una resistenza che a 230 V assorbe la potenza scelta.",
+        "shift": "Senza ritorno le case sono appese a un punto comune che nulla trattiene. Questa è la tensione che assume rispetto al trasformatore. Ogni casa riceve la tensione del suo avvolgimento meno questa, calcolate come frecce.",
+        "heat": "Il calore di un filo cresce con il quadrato della corrente. Il confronto è con le stesse case su sei fili, tutti ugualmente grossi e lunghi.",
+        "left_out": "Tralasciati: la tensione persa nei fili; motori e bobine, la cui corrente segue la tensione in ritardo; e gli alimentatori. Le loro correnti non sono onde pure, e una parte si somma nel ritorno invece di annullarsi. Questo può allora portare perfino più di un’andata. In realtà anche la resistenza di un apparecchio cambia con la tensione, e una tensione eccessiva lo rompe. Mancano la terra e i fusibili: si mostra il principio, non un impianto."
+      },
+      "symbols": {
+        "phi": "punto dell’oscillazione, un periodo è 2π",
+        "IN": "corrente nel ritorno comune, valore efficace",
+        "I": "correnti delle tre andate, valori efficaci",
+        "P": "potenza delle tre case insieme in un istante",
+        "U": "tensione tra un’andata e il ritorno, valore efficace",
+        "R": "resistenza di una casa, uguale per tutte",
+        "U12": "tensione tra due andate, valore efficace",
+        "US": "tensione del punto comune delle case rispetto al trasformatore, come freccia",
+        "Uk": "tensioni dei tre avvolgimenti, come frecce",
+        "Rk": "resistenze delle tre case"
+      },
+      "sweet": {
+        "trick": "Se si mettono le tre correnti in fila come frecce, ognuna girata di un altro terzo di giro, tre frecce uguali formano un triangolo e riportano all’inizio. La somma è zero e il ritorno è superfluo. Se le lunghezze sono diverse resta un vuoto, ed è proprio questa la corrente che il ritorno deve portare.",
+        "pylon": "Perché dunque i fili vanno a tre a tre? Perché ognuno è insieme il ritorno degli altri due. A carichi uguali si risparmia metà del filo e metà del calore. Sulle grandi linee funziona bene perché da ogni filo dipendono moltissimi utenti, ripartiti nel modo più uniforme possibile. In alcuni Paesi la ferrovia va a corrente monofase; le sue linee hanno bisogno del ritorno.",
+        "house": "Fino alla casa il quarto filo arriva comunque, perché lì ognuno consuma quando vuole. Lo tolga con 6, 3 e 1 kW, e la prima casa riceve solo 144 V, la seconda 261 e la terza 316. Per apparecchi fatti per 230 V è troppo. Un ritorno interrotto è perciò un guasto temuto."
+      }
+    },
+    "checks": {
+      "cases": {
+        "threephase": {
+          "alike": {
+            "title": "Tre case uguali, ritorno vuoto",
+            "setting": "Quattro fili, tre volte 4 kW; il numero sta in «Le tre correnti insieme».",
+            "reads": "Wikipedia, Mathematics of three-phase electric power: con carichi uguali sulle tre fasi nel neutro non scorre corrente.",
+            "why": "Verifica che tre correnti di 17,4 A si annullino davvero. Resta al massimo un residuo di arrotondamento."
+          },
+          "unlike": {
+            "title": "Tre case diverse",
+            "setting": "Quattro fili, 6, 3 e 1 kW; il numero sta in «Le tre correnti insieme».",
+            "reads": "Wikipedia, Mathematics of three-phase electric power: la corrente del neutro come radice dei quadrati delle tre correnti meno i loro prodotti.",
+            "why": "Verifica la somma delle frecce con la formula senza frecce. Da 26,1, 13,0 e 4,3 A risultano 18,95 A. Esattamente uguale."
+          },
+          "between": {
+            "title": "Da 230 a 400 volt",
+            "setting": "Sei fili, tre volte 4 kW; il numero sta in «Tra due fili di andata».",
+            "reads": "Wikipedia, Three-phase electric power: la tensione tra due fasi è √3 volte la tensione verso il neutro.",
+            "why": "Verifica lo sfasamento di un terzo di periodo. Un altro angolo darebbe un numero diverso da 398,4 V. Esattamente uguale."
+          },
+          "steady": {
+            "title": "Potenza senza pulsazioni",
+            "setting": "Tre fili, tre volte 4 kW; si confronta la potenza più alta del periodo, media e oscillazione insieme.",
+            "reads": "Wikipedia, Mathematics of three-phase electric power: la potenza totale non varia nel tempo ed è 3U²/R.",
+            "why": "Verifica che la potenza non abbia davvero picchi. Una casa da 4 kW ha 13,2 Ω e le tre insieme assorbono 12 kW, anche nell’istante più alto. Esattamente uguale."
+          },
+          "half": {
+            "title": "Metà del calore",
+            "setting": "Tre fili, tre volte 4 kW; il numero sta in «Calore nei fili».",
+            "reads": "Wikipedia (in tedesco), Dreiphasenwechselstrom: la stessa potenza arriva alla stessa tensione con metà del materiale conduttore.",
+            "why": "Verifica il confronto con sei fili. 0,5 vuol dire 50 %. Esattamente uguale.",
+            "step": "La fonte risparmia metà del metallo a pari corrente per sezione. Tre fili uguali con la stessa corrente cedono quindi metà del calore di sei."
+          },
+          "missing": {
+            "title": "Senza ritorno: la terza casa",
+            "setting": "Tre fili, 6, 3 e 1 kW; il numero sta accanto alla terza casa nel disegno.",
+            "reads": "Wikipedia, Millman's theorem: la tensione del punto comune come media delle tensioni, pesata con la conduttanza.",
+            "why": "Verifica le tensioni senza ritorno. La casa meno carica riceve di più, 316,2 V. Esattamente uguale.",
+            "step": "La conduttanza 1/R di una casa cresce con la sua potenza, quindi i pesi sono 6, 3 e 1. Il punto comune si sposta di 92,0 V verso il primo avvolgimento e di 39,8 V di traverso. Alla terza casa resta la distanza da lì alla punta della sua freccia."
+          }
+        }
+      },
+      "symbols": {
+        "threephase_I": "correnti delle tre andate",
+        "threephase_IN": "corrente nel ritorno comune",
+        "threephase_U": "tensione di un avvolgimento",
+        "threephase_U12": "tensione tra due andate",
+        "threephase_P": "potenza delle tre case insieme",
+        "threephase_R": "resistenza di una casa",
+        "threephase_w": "calore di tre fili rispetto a sei",
+        "threephase_I_each": "corrente in ogni filo",
+        "threephase_US": "tensione del punto comune delle case, come freccia",
+        "threephase_Uk": "tensioni dei tre avvolgimenti, come frecce",
+        "threephase_Pk": "potenze scelte delle tre case",
+        "threephase_UH": "tensione alla terza casa"
+      }
+    }
+  }
+}

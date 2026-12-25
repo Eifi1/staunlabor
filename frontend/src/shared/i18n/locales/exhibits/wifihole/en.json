@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "wifihole": {
+      "view_patch": "A piece of the room from above: bright where the signal is strong, black where the connection breaks off",
+      "view_line": "The level along the line the phone lies on",
+      "view_room": "The room from above: the router, the patch, the direct wave and the echoes from the walls",
+      "view_dead": "The arrows of the thirteen waves in the dead spot: they end almost where they begin",
+      "view_strong": "The arrows of the thirteen waves at a strong place: most point roughly the same way",
+      "legend": {
+        "dead": "no connection (under {{limit}} dBm)",
+        "weak": "weak",
+        "strong": "strong"
+      },
+      "chart": {
+        "level": "Level, dBm"
+      },
+      "room": {
+        "router": "Router"
+      },
+      "arrows": {
+        "sum": "Together {{percent}} % of the direct wave",
+        "caption": "Top or left: in the dead spot. Bottom or right: 16.5 cm further left in the room. Every thin arrow is a wave. The thick arrow is what the phone receives of them."
+      },
+      "at": {
+        "room": "A Wi-Fi router is sending in a room. You put your phone on the table, and the connection breaks off. You push it a hand’s breadth further, and it is back.",
+        "push": "Here you push the phone over a piece of table of 60 cm by 40 cm. A router in the same room would be far too strong, so the page weakens all the waves alike, as if there were walls in between."
+      },
+      "play": {
+        "title": "Move the phone",
+        "hint": "Move the phone out of the black patch with a finger, the mouse or the sliders. Or start, and it glides to the right. Then switch the walls off.",
+        "walls": "Echoes",
+        "walls_none": "None",
+        "walls_one": "One wall",
+        "walls_all": "Four walls",
+        "material": "Walls of",
+        "concrete": "Concrete",
+        "plasterboard": "Plasterboard",
+        "band": "Radio band",
+        "band_24": "2.4 GHz",
+        "band_5": "5 GHz",
+        "antennas": "Antennas in the phone",
+        "antennas_one": "One",
+        "antennas_two": "Two",
+        "x": "From the left",
+        "x_hint": "Right is towards the wall, left towards the router.",
+        "y": "From below",
+        "loss": "Loss on the way",
+        "loss_hint": "How much weaker all the waves arrive, because of walls for instance. 10 dB more leave a tenth of the power. 0 dB: free sight of the router.",
+        "apart": "Distance of the antennas",
+        "apart_hint": "The second antenna sits to the right of the first. The better one counts.",
+        "level_tile": "Level at the phone",
+        "alone_tile": "The direct wave alone",
+        "first_tile": "First antenna",
+        "second_tile": "Second antenna",
+        "dead_tile": "Patch without connection",
+        "dips_tile": "Distance of the dips on the line, on average",
+        "wavelength_tile": "Wavelength",
+        "wall_tile": "Sent back by the wall behind the phone (amplitude)",
+        "patch_caption": "The patch from above. The ring is the antenna, the ruler at the bottom half a wavelength.",
+        "line_caption": "The level along the dashed line. The dot is the phone. The level line at −82 dBm is the limit under which the connection breaks off here. Very deep dips are cut off at the bottom.",
+        "room_caption": "The whole room. Solid: the direct wave. Dashed: the echoes from one wall each. The eight waves that come by two walls are not drawn. The small box is the patch.",
+        "status": {
+          "holds": "{{level}} dBm: the connection holds here.",
+          "left": "{{level}} dBm: the connection breaks off here. {{way}} cm further left it holds again.",
+          "right": "{{level}} dBm: the connection breaks off here. {{way}} cm further right it holds again.",
+          "nowhere": "{{level}} dBm: the connection breaks off here, and it holds nowhere on the whole line."
+        }
+      },
+      "model": {
+        "intro": "The router sends a radio wave in all directions. One part reaches the phone straight, others come round by the walls. All of them swing equally fast, but not in step.",
+        "wavelength": "The wavelength is how far the wave gets during one swing. At 2.4 GHz (channel 6) it is 12.3 cm, at 5 GHz (channel 36) 5.8 cm.",
+        "half": "Between router and wall the direct wave runs towards the echo. Push the phone to the wall, and one way gets longer while the other gets shorter. After only half a wavelength, 6.15 cm, the difference is a whole one. That is why with a single wall the dips follow every 6.15 cm. With four walls they lie unevenly, 8.1 cm apart on average.",
+        "wall": "This is how much of the amplitude a smooth wall sends back if the wave swings upright. The minus means that the echo comes back upside down.",
+        "material": "Where the wave meets the wall head on, concrete sends back 39 %, plasterboard 25 %. The flatter it meets the wall, the more comes back.",
+        "sum": "Every wave is an arrow. Its length says how strong it is, its direction where it stands in its swing. All the arrows put head to tail give what is received.",
+        "antennas": "Two antennas are seldom both in a dip. If the phone always takes the stronger one, the part of the patch without connection shrinks in this model from 16 % to 1 %, with the antennas 12 cm apart. At 6 cm it does not help at the starting place: there both are in the dip.",
+        "slits_link": "Light cancels light as well:",
+        "microwave_link": "The same waves, but locked in and much stronger:"
+      },
+      "computed": {
+        "images": "Every echo runs as if it came from a mirror image of the router behind the wall. Four walls give four single and eight double echoes, thirteen waves with the direct one. No time steps are needed.",
+        "level": "The level in dBm says how much power arrives: 0 dBm is a milliwatt, and 10 dBm less is a tenth of that. The router sends at 100 mW here, the most allowed at 2.4 GHz in Europe.",
+        "limit": "At −82 dBm the page lets the connection break off. By the standard, a Wi-Fi device must understand signals at least as weak as that, at the slowest data rate and in a channel 20 MHz wide. Good devices manage with less.",
+        "loss": "The loss of 45 dB is chosen. Without any loss the dips are just as deep, but nowhere on the patch does the connection break off. So dead spots of this kind only matter where the signal is weak anyway.",
+        "left_out": "Left out are floor, ceiling, furniture and people, echoes by three walls and more, the thickness of the walls and the antennas’ own habits. With the triple echoes counted in, the hole at the starting place stays. A real channel is 20 MHz wide, and not all its parts fail at the same place. Where the holes are in your own room, this page cannot say."
+      },
+      "sweet": {
+        "answer": "Here all the echoes together make a wave almost as strong as the direct one and almost exactly in opposite step to it. It nearly cancels the direct one: 10 % of the amplitude is left of the signal, and so a hundredth of the power.",
+        "strong": "A strong place gets the same waves. There most of their arrows point roughly the same way, and the signal is better than with no walls at all.",
+        "move": "That is why moving helps. In this model the connection holds again 1.5 cm further left, and a hand’s breadth, 8 cm, further on either side. The hole is no place the radio waves do not reach: as many as thirteen are there."
+      },
+      "symbols": {
+        "lambda": "wavelength",
+        "c": "speed of light",
+        "f": "frequency, swings a second",
+        "rho": "share of the amplitude the wall sends back",
+        "theta": "angle between the wave and the upright on the wall",
+        "epsilon": "permittivity: how strongly the material responds to electric fields (concrete 5.24, plasterboard 2.73)",
+        "S": "amplitude at the phone, against the direct wave alone",
+        "ak": "amplitude of wave number k, against the direct one",
+        "rk": "way of wave number k",
+        "r0": "way of the direct wave",
+        "rhok": "what the walls leave of wave number k (direct: 1)",
+        "i": "imaginary unit; e to the i times an angle is an arrow in that direction",
+        "P": "level at the phone",
+        "P0": "level at which the router sends, 20 dBm",
+        "D": "loss on the way"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wifihole": {
+          "wavelength": {
+            "title": "The wavelength of channel 6",
+            "setting": "2.4 GHz, as at the start.",
+            "reads": "Speed of light over frequency.",
+            "why": "Checks that the page reckons with the right wave: 12.3 cm."
+          },
+          "half": {
+            "title": "Dips every 6.15 cm",
+            "setting": "Only the wall behind the phone, 2.4 GHz.",
+            "reads": "Two waves that run towards each other have their dips half a wavelength apart.",
+            "why": "Checks the distance of the dips on the line. The page looks for them in steps of a millimetre, hence the deviation of less than a thousandth."
+          },
+          "free": {
+            "title": "Without walls: −31.3 dBm",
+            "setting": "No echoes, no loss, 3.59 m from the router.",
+            "reads": "The level falls with the logarithm of way and frequency.",
+            "why": "Checks the level of the direct wave with the formula radio engineers use. Its number 92.45 is rounded."
+          },
+          "concrete": {
+            "title": "Concrete sends back 39 %",
+            "setting": "Only the wall behind the phone, of concrete; the wave meets it head on.",
+            "reads": "This is what the wall’s formula becomes at an angle of zero.",
+            "why": "Checks the share of the amplitude concrete sends back, with the figures of the International Telecommunication Union."
+          },
+          "two": {
+            "title": "Two waves, added by hand",
+            "setting": "Only the wall behind the phone; the phone at the starting place.",
+            "reads": "Two arrows and the angle between them give the length of the sum.",
+            "why": "Checks the sum of the direct wave and one echo with the law of cosines: −76.6 dBm.",
+            "step": "The sources say that the waves are superposed and how much the wall sends back. The law of cosines turns that into a number. The minus is there because the echo comes back upside down. The direct wave’s level and the loss are added as on the page."
+          },
+          "thirteen": {
+            "title": "All thirteen waves in the dead spot",
+            "setting": "The page as it starts.",
+            "reads": "The router is mirrored wall by wall, twice at the most. Every mirror image sends a wave.",
+            "why": "Checks the answer to the page’s question by another way of reckoning: −96.5 dBm.",
+            "step": "The sources say that many copies arrive by different paths and are superposed. Here the paths are found by mirroring instead of being taken from a list, every image counts once, and the waves are added as complex numbers."
+          }
+        }
+      },
+      "symbols": {
+        "wifihole_lambda": "wavelength",
+        "wifihole_c": "speed of light",
+        "wifihole_f": "frequency",
+        "wifihole_Delta": "distance of two dips",
+        "wifihole_P": "level at the phone",
+        "wifihole_P0": "level at which the router sends",
+        "wifihole_d": "way of the direct wave",
+        "wifihole_rho": "share of the amplitude the wall sends back",
+        "wifihole_epsilon": "permittivity of the wall",
+        "wifihole_S": "amplitude of both waves together, against the direct one",
+        "wifihole_a": "amplitude of the echo, against the direct wave",
+        "wifihole_phi": "angle by which the echo lags because of its longer way",
+        "wifihole_r": "way of the direct wave and of the echo",
+        "wifihole_xy": "place of the router and of its mirror images",
+        "wifihole_lb": "length and width of the room",
+        "wifihole_L": "loss in free space"
+      }
+    }
+  }
+}

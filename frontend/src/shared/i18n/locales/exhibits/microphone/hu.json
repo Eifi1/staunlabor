@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "microphone": {
+      "view_scene": "Felvágott mikrofon: levegő, kifeszített membrán, feltöltött lemez, valamint a nyomás és a feszültség menete",
+      "view_chart": "Grafikon: a pascalonkénti feszültség 10 és 100 000 Hz közötti hangokra",
+      "view_atoms": "A membrán nikkelatomok rétegeiként és a megtett útja, azonos méretarányban",
+      "scene": {
+        "skin": "Membrán",
+        "plate": "Lemez",
+        "pressure": "Nyomás",
+        "voltage": "Feszültség"
+      },
+      "chart": {
+        "axis_mv": "mV / Pa",
+        "start": "szaggatott: kezdetben",
+        "resonance": "Rezonancia",
+        "axis_hz": "hang, Hz",
+        "caption": "Ennyi feszültséget ad a mikrofon az egyes hangoknál 1 Pa hangnyomásra. A pont az Ön hangja. Ami 0,1 mV alatt van, az alsó szélen fut."
+      },
+      "atoms": {
+        "caption": "Balra a membrán az útja végén, szaggatottan a legkülső rétege nyugalomban. Alattuk egy nikkelatom szélessége és az út egy hangos beszélgetés hangjára (60 dB). Mindkettő azonos méretarányú."
+      },
+      "at": {
+        "skin": "Ön előtt egy felvágott mérőmikrofon van. A 9 mm széles és néhány ezredmilliméter vastag, kifeszített fémmembrán mögött egy feltöltött lemez áll. Köztük egy ötvenedmilliméternyi levegő van.",
+        "guess": "Tippelje meg: mennyit mozdul a membrán, ha valaki egy méterről beszél?"
+      },
+      "play": {
+        "title": "Nézze, ahogy a mikrofon hall",
+        "hint": "Változtassa a hangot és a szintet. Azután hagyja elszivárogni a töltést, vagy feszítse jobban a membránt.",
+        "caption": "A membrán útja sok ezerszeresen nagyított, és a decibelekkel nő. A feszültség görbéje is tízszeres lépésekben nő. Az idő erősen lassított.",
+        "level": "Hangszint",
+        "level_hint": "Egy beszélgetés egy méterről 40–60 dB. 94 dB-nél a hangnyomás 1 Pa.",
+        "tone": "Hang",
+        "tone_hint": "A fül legfeljebb körülbelül 20 000 Hz-ig hall. A csúszka egy oktávval tovább megy, hogy a feszes membrán rezonanciája fölé is eljuthasson.",
+        "tension": "A membrán feszítése",
+        "tension_hint": "A feszesebb membrán kevésbé enged, és gyorsabban leng. 513 N/m az oldal mikrofonjához tartozik, 3160 N/m egy másik mérőmikrofonhoz, a 4134-es típushoz.",
+        "gap": "Távolság a lemeztől",
+        "gap_hint": "Minél kisebb a távolság, annál több feszültséget ad ugyanaz az út.",
+        "volts": "Feszültség a lemezen",
+        "volts_hint": "Ez viszi a töltést a membránra és a lemezre. 0 V-nál nincs töltés.",
+        "resistor": "Ellenállás",
+        "resistor_hint": "Ezen át jut a töltés a lemezre, és ezen át el is szivároghatna. A szokásos érték 1–10 GΩ.",
+        "to_resonance": "Rezonanciára",
+        "to_leak": "Töltésszivárgás",
+        "sensitivity": "Feszültség pascalonként, lassú nyomás",
+        "resonance": "A membrán rezonanciája",
+        "quality": "Jósági tényező",
+        "cutoff": "Ez alatt elszivárog a töltés",
+        "charge": "Töltés",
+        "hiss": "A membrán zaja, 20 kHz-ig",
+        "status": {
+          "moves": "A membrán ide-oda mozog, {{travel}} távolságra, ez {{atoms}} atomszélesség mindkét irányban. A mikrofon jele: {{volts}}.",
+          "mute": "A membrán {{travel}} távolságra mozdul, ez {{atoms}} atomszélesség. Töltés nélkül mégsem jön ki feszültség.",
+          "leaks": "Körülbelül {{cutoff}} Hz alatt a töltés a hang ütemére átfolyik az ellenálláson. Itt a feszültség {{kept}} %-a marad meg.",
+          "hiss": "Ez a hang halkabb, mint a membrán zaja, amely összesen {{hiss}} dB.",
+          "overshoots": "A {{resonance}} kHz-es rezonancia segít: a membrán {{gain}}-szer akkorát leng, mint amennyit lassú nyomásra enged.",
+          "heavy": "A hang a {{resonance}} kHz-es rezonancia fölött van. A tömeg visszatartja a membránt, amely már csak {{share}} %-át teszi meg annak, amennyit lassú nyomásra enged."
+        }
+      },
+      "model": {
+        "intro": "A membrán és a lemez kondenzátort alkot. Olyan töltést hordoz, amely nem tud elmenni. A hang ide-oda nyomja a membránt, és így változtatja a távolságot.",
+        "voltage": "A q töltés állandó. Ha nő a távolság, a kondenzátor ugyanakkora feszültségen kevesebb töltést fogad be, tehát a feszültségnek nőnie kell. Pontosan követi a membrán útját, nagy utaknál is. Ha a hang a lemez felé nyomja a membránt, a feszültség csökken.",
+        "travel": "Ennyit enged a membrán lassú nyomásra, a felületére átlagolva. Úgy van kifeszítve, mint egy dob bőre. A mögé zárt levegő is rugózik; a merevség egytizedét adja.",
+        "numbers": "Egy 60 dB-es hang, amely olyan hangos, mint egy hangos beszélgetés egy méterről, a modellben 0,13 nm-rel mozdítja el a membránt. Egy nikkelatom 0,25 nm széles, ez tehát fél atomszélesség. Ez az átlag, a membrán közepe kétszer ilyen messzire jut. A jel 0,9 mV. 0 dB-nél az út mintegy 2000-szer kisebb egy atomnál, 140 dB-nél 1,3 µm, és a mikrofon 8,9 V-ot ad.",
+        "resonance": "A membránnak és a vele mozgó levegőnek tömege van, a membrán feszítése a rugó. Eddig a frekvenciáig, majdnem végig, a membrán követi a hangot. Fölötte már nem bírja: 20 000 Hz-en csak az út 28 %-át teszi meg.",
+        "tension": "A feszesebb membrán magasabb hangokat hall, és kevesebb feszültséget ad. Hatszoros feszítéssel a rezonancia a modellben 10-ről 24 kHz-re nő, a pascalonkénti feszültség pedig kevesebb mint az ötödére csökken.",
+        "cutoff": "Az e frekvencia alatti hangok időt hagynak a töltésnek, hogy az ellenálláson át elfolyjon. 10 GΩ-mal ez 0,9 Hz, messze minden hallható alatt. Ennek ezredrészével 940 Hz, és egy 100 Hz-es hang a feszültségének csak 11 %-át tartja meg.",
+        "electret": "Sok mikrofonnak nem kell rákapcsolt feszültség: egy elektret, azaz tartósan beépített töltésű műanyag tartja fenn a mezőt. A fóliás elektretmikrofont Gerhard Sessler és James West találta fel az 1960-as évek elején a Bell Laboratóriumban.",
+        "coil_link": "A dinamikus mikrofon másképp működik. A membránján egy tekercs van mágneses mezőben, mint egy fordítva járó hangszórónál:"
+      },
+      "computed": {
+        "system": "Az oldal kész képletekkel számol, időlépések nélkül. A membrán egyetlen testnek számít egy rugón, amelyet a rés levegője fékez.",
+        "response": "Ennyire jut a membrán egy hangnál, a lassú nyomáshoz képest. A grafikon görbéje ez a képlet, szorozva a feszültségnek azzal a részével, amelyet az ellenállás meghagy.",
+        "hiss": "A rés levegője fékezi a membránt, és ugyanez a levegő a hője miatt folyton lökdösi is. 20 kHz-re összeadva ez a modellben egy 17 dB-es hangnak felel meg. Itt hiányzik, hogy az erősítő és az ellenállás is zajos. A hallható tartományban az ellenállás 10 GΩ-nál halkabb a membránnál, 1 GΩ-nál már hangosabb.",
+        "source": "A tömeg, az engedékenység és a súrlódás a Brüel & Kjær kézikönyvéből való, egy félhüvelykes mérőmikrofonra. A gyártó 50 mV-ot ad meg pascalonként, a modell 44-et ad. Feszes membránnal nagyobb az eltérés: 7,9 mV a 12,5 mV helyett, amelyet az Aalborgi Egyetem a 4134-es típusnál megad.",
+        "left_out": "Kimarad, hogy a töltés vonzza a membránt: nyugalomban jó egy mikrométernyit behajlik, a számítás szerint 1,4 µm-t. Kimarad az is, hogy a lemez kisebb a membránnál, és főleg a közepét érzi, hogy a szűkebb rés jobban fékez, továbbá a membrán magasabb rezgései és a ház a hangtérben."
+      },
+      "sweet": {
+        "answer": "A mikrofon egy olyan membránnal hall, amely követi a hangot. Az útja parányi. Egy hangos beszélgetés hangjára a modellben fele akkora, mint a membrán egy atomja, az egész membránra átlagolva.",
+        "charge": "A trükk a töltés, amely nem tud elmenni: a modellben 3,4 nC, vagyis mintegy 21 milliárd elektron. Mivel megmarad, az út minden mikrométeréből 10 V feszültség lesz, anélkül hogy a membránnak bármihez hozzá kellene érnie.",
+        "field": "A membrán és a lemez között 200 V van 20 µm-en, ez milliméterenként 10 kV. Levegőben rendszerint már ennek a harmadánál-negyedénél szikra üt át. Ilyen szűk résben a kézikönyv szerint nem tud beindulni."
+      },
+      "symbols": {
+        "q": "a lemez töltése",
+        "Cm": "a membrán és a lemez kapacitása",
+        "E": "feszültség a membrán és a lemez között",
+        "epsilon": "a levegő permittivitása",
+        "A": "a lemez felülete",
+        "D": "távolság nyugalomban",
+        "x": "a membrán útja, a felületére átlagolva; az első képletben a lemeztől távolodva",
+        "e": "a feszültség változása, a jel",
+        "E0": "feszültség nyugalomban",
+        "p": "hangnyomás",
+        "C": "engedékenység: kiszorított térfogat nyomásonként",
+        "a": "a membrán sugara",
+        "T": "a membrán feszítése, erő hosszúságonként",
+        "Cc": "a bezárt levegő engedékenysége",
+        "f0": "a membrán rezonanciafrekvenciája",
+        "L": "a mozgatott tömeg, osztva a felület négyzetével",
+        "Q": "jósági tényező: milyen kevéssé fékezett a membrán",
+        "Ra": "a levegő súrlódása a résben",
+        "fc": "határfrekvencia, amely alatt a töltés elfolyik",
+        "R": "ellenállás",
+        "xf": "a membrán útja az f hangnál",
+        "x0": "a membrán útja lassú nyomásra",
+        "r": "a hang a rezonanciához viszonyítva",
+        "f": "a hang frekvenciája",
+        "pn": "a zaj hangnyomásként",
+        "k": "Boltzmann-állandó",
+        "Tr": "szobahőmérséklet",
+        "df": "a frekvenciatartomány szélessége"
+      }
+    },
+    "checks": {
+      "cases": {
+        "microphone": {
+          "resonance": {
+            "title": "A kézikönyv rezonanciája: 10 kHz",
+            "setting": "Az oldal mikrofonja, 10 000 Hz-es hang.",
+            "reads": "A tömeg és az engedékenység megadja azt a frekvenciát, amelyen a membrán magától leng.",
+            "why": "Ellenőrzi, hogy a membrán feszítése és sugara a bezárt levegővel együtt a gyártó által megadott rezonanciát adja-e."
+          },
+          "quality": {
+            "title": "Éppen jól fékezve: jósági tényező 1",
+            "setting": "Az oldal mikrofonja, mint kezdetben.",
+            "reads": "Tömeg és engedékenység a rés levegőjének súrlódásával szemben.",
+            "why": "A súrlódást ellenőrzi: 1-es jósági tényezőnél a görbe majdnem a rezonanciáig közel lapos marad, legfeljebb mintegy 15 %-kal emelkedik."
+          },
+          "sensitivity": {
+            "title": "50 mV pascalonként, majdnem",
+            "setting": "Az oldal mikrofonja, mint kezdetben.",
+            "reads": "Az út 1 Pa-nál, szorozva az útra jutó feszültséggel.",
+            "why": "Együtt ellenőrzi a membránt és a feszültséget. A modell 44-et ad, 11 %-kal kevesebbet: az egész membrán átlagos útját veszi, a valódi lemez viszont főleg a közepét érzi."
+          },
+          "gap": {
+            "title": "10 mV minden nanométerre",
+            "setting": "140 dB és 100 Hz: a membrán több mint egy mikrométert mozdul.",
+            "reads": "200 V 20 µm-en: az út minden nanométere 10 mV-ot ad.",
+            "why": "Ellenőrzi, hogy a feszültség nagyon hangos hangnál is egyenes arányban követi-e az utat."
+          },
+          "travel": {
+            "title": "Az út egy hangos beszélgetés hangjára",
+            "setting": "60 dB, 100 Hz.",
+            "reads": "60 dB 0,02 Pa. A nyomás szorozva az engedékenységgel, osztva a felülettel az átlagos utat adja; 2 gyöke az effektív értékből a legtávolabbi pontot adja.",
+            "why": "Kézzel ellenőrzi az oldal kérdésére adott választ: 0,126 nm.",
+            "step": "A kézikönyv az engedékenységet nyomásonkénti térfogatként adja meg, a COMSOL leírása a 4,5 mm-es sugarat. A térfogat osztva a felülettel az út."
+          },
+          "hiss": {
+            "title": "A membrán zaja: 16,6 dB",
+            "setting": "17 dB-es hang, éppen a zaj fölött.",
+            "reads": "A súrlódás, a hő és a frekvenciatartomány egy zajnyomást ad, decibelben kifejezve.",
+            "why": "Ellenőrzi, mikortól hangosabb egy hang magánál a membránnál.",
+            "step": "A képlet a kézikönyvben áll. A súrlódás a táblázatából való, hozzá 20 °C és egy 20 kHz-es tartomány, amelyet az oldal választ."
+          }
+        }
+      },
+      "symbols": {
+        "microphone_f0": "a membrán rezonanciafrekvenciája",
+        "microphone_L": "a mozgatott tömeg, osztva a felület négyzetével",
+        "microphone_C": "engedékenység: kiszorított térfogat nyomásonként",
+        "microphone_Q": "jósági tényező",
+        "microphone_Ra": "a levegő súrlódása a résben",
+        "microphone_S": "feszültség hangnyomásonként",
+        "microphone_E0": "feszültség nyugalomban",
+        "microphone_D": "a membrán és a lemez távolsága",
+        "microphone_a": "a membrán sugara",
+        "microphone_e": "a jel feszültsége",
+        "microphone_x": "a membrán útja, a felületére átlagolva",
+        "microphone_p": "hangnyomás, effektív érték",
+        "microphone_pn": "a zaj hangnyomásként",
+        "microphone_k": "Boltzmann-állandó",
+        "microphone_T": "szobahőmérséklet",
+        "microphone_df": "a frekvenciatartomány szélessége",
+        "microphone_Ln": "a zaj szintje"
+      }
+    }
+  }
+}

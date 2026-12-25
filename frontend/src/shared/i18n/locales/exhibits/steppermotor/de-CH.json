@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "steppermotor": {
+      "at": {
+        "printer": "In vielen 3D-Druckern zieht ein Zahnriemen den Druckkopf hin und her. Den Riemen treibt ein kleiner Motor an, der sich nicht gleichmässig dreht, sondern in Schritten.",
+        "motor": "Rund um sein gezahntes Rad stehen Spulen. Sie werden der Reihe nach umgeschaltet, und jedes Mal zieht das Magnetfeld die Zähne ein kleines Stück weiter: 1.8 Grad, am Riemen 0.2 mm.",
+        "you": "Geben Sie dem Motor Schritte vor und schauen Sie, ob der Kopf dort ankommt, wo ihn die Steuerung zählt."
+      },
+      "view_scene": "Oben der Motor von vorn mit vier Spulen und einem gezahnten Rad, daneben gezählte Schritte, Ort und Ströme; unten der Kopf auf seiner Schiene und gestrichelt, wo ihn die Steuerung zählt",
+      "view_force": "Die Kraft der Spulen auf den Kopf, je nachdem, wie weit er neben der Ruhelage steht, und wo er jetzt ist",
+      "view_trace": "Gezählte Schritte und Ort des Kopfs in den ersten 50 Millisekunden: Bei 1000 Schritten pro Sekunde folgt er, bei 1300 bleibt er zurück",
+      "scene": {
+        "counted": "Gezählt: {{n}} Schritte",
+        "head": "Kopf: {{n}} Schritte",
+        "place": "Kopf bei {{n}} mm",
+        "current_1": "Strom 1: {{n}} %",
+        "current_2": "Strom 2: {{n}} %",
+        "is_counted": "hier gezählt",
+        "is_real": "hier steht er"
+      },
+      "chart": {
+        "axis_off": "Schritte neben der Ruhelage",
+        "pull": "gestrichelt: Zug",
+        "force_caption": "Wie stark die Spulen den Kopf nach vorn (oben) oder zurück (unten) ziehen. Der Punkt ist der Kopf jetzt. Bei 0 ruht er; bei −4 und 4 liegt schon die nächste Ruhelage. Ist er mehr als zwei Schritte daneben, zieht es ihn dorthin, und der Punkt springt auf die andere Seite.",
+        "axis_time": "Millisekunden seit dem Start",
+        "axis_steps": "Schritte",
+        "run": "{{n}} Schritte/s",
+        "counted": "gestrichelt: gezählt",
+        "trace_caption": "Zweimal derselbe Motor aus dem Stand, der Kopf 300 g schwer und ohne Zug. Bei 1000 Schritten pro Sekunde schwankt er um die gezählte Linie und bleibt bei ihr. Bei 1300 ist er nach 10 Millisekunden mehr als vier Schritte zurück und holt sie nicht mehr ein."
+      },
+      "play": {
+        "title": "Zählen und ankommen",
+        "hint": "Lassen Sie den Motor eine Umdrehung machen. Stellen Sie dann die ganzen Schritte auf 140 oder 1250 pro Sekunde, gehen Sie zurück an den Start und versuchen Sie es wieder.",
+        "order_one": "Ein Schritt vor",
+        "order_turn": "Eine Umdrehung vor",
+        "order_back": "Eine Umdrehung zurück",
+        "drive": "Spulen schalten",
+        "drive_full": "Ganze Schritte",
+        "drive_half": "Halbe",
+        "drive_micro": "Sechzehntel",
+        "ramp": "Tempo",
+        "ramp_off": "Sofort voll",
+        "ramp_on": "Anfahren und bremsen",
+        "caption": "Oben: Je voller eine Spule gefärbt ist, desto stärker zieht sie; gegenüberliegende Spulen gehören zusammen. Der Pfeil am Kopf ist der Zug nach hinten. Der Motor ist vereinfacht gezeichnet, ein wirklicher hat mehr Pole.",
+        "rate": "Ganze Schritte pro Sekunde",
+        "rate_hint": "Halbe und sechzehntel Schritte kommen zwei- und sechzehnmal so oft, der Kopf wird gleich schnell.",
+        "mass": "Masse des Kopfs",
+        "mass_hint": "Je schwerer, desto träger: Der Kopf schwingt langsamer und kommt aus dem Stand weniger schnell mit.",
+        "pull": "Zug nach hinten",
+        "pull_hint": "Als hinge ein Gewicht an einer Schnur am Kopf, das ihn immer gleich stark zurückzieht.",
+        "speed_tile": "Verlangtes Tempo",
+        "part": "Ein Schaltschritt",
+        "beat": "Eigener Takt",
+        "beat_note": "kleine Schwingungen um die Ruhelage",
+        "hold": "Hält im Stand",
+        "slow": "Zieht langsam noch",
+        "slow_note": "Schritt für Schritt, im Modell",
+        "lag": "Zug verschiebt um",
+        "lag_none": "Der Zug ist zu stark.",
+        "status": {
+          "start": "Der Kopf steht am Start. Schicken Sie ihn einen Schritt oder eine Umdrehung weit.",
+          "moving": "Die Steuerung zählt weiter. Ob der Kopf folgt, zeigt der gestrichelte Umriss.",
+          "rings": "Fertig gezählt; der Kopf ist noch in Bewegung.",
+          "slides": "Der Zug ist stärker, als die Spulen halten: Der Kopf rutscht weg.",
+          "torn": "Der Zug hält den Kopf am hinteren Anschlag fest. Gezählt sind {{counted}} Schritte.",
+          "right": "Gezählt sind {{counted}} Schritte, und der Kopf steht dort: bei {{mm}} mm.",
+          "sags": "Kein Schritt fehlt bei {{counted}} gezählten. Der Zug hält den Kopf nur um {{sag}} mm hinter seiner Ruhelage.",
+          "lost": "Gezählt sind {{counted}} Schritte, der Kopf steht aber bei {{head}}: {{apart}} Schritte oder {{apart_mm}} mm daneben. Die Steuerung merkt davon nichts."
+        }
+      },
+      "model": {
+        "pull_intro": "Der Strom in den Spulen legt fest, wo das Rad zur Ruhe kommt. Steht der Kopf neben dieser Ruhelage, ziehen ihn die Spulen zurück: erst immer stärker, dann wieder schwächer.",
+        "pull": "Die Kraft folgt einem Sinus. Einen Schritt neben der Ruhelage ist sie am grössten, zwei Schritte daneben null, und darüber hinaus zieht sie in die falsche Richtung.",
+        "pull_numbers": "Alle vier Schritte wiederholt sich das: Dann steht vor jeder Spule der nächste Zahn. 200 Schritte sind eine Umdrehung, das Rad hat 50 Zähne.",
+        "windings": "Das Haltemoment des Motors, geteilt durch den Radius der Riemenscheibe, ist die Kraft am Kopf. Das volle Moment gibt es nur, wenn beide Wicklungen Strom führen; eine allein schafft rund 71 % davon.",
+        "windings_numbers": "Mit beiden Wicklungen hält der Motor hier 67.5 N, mit einer 47.8 N. Ganze Schritte schalten immer beide ein. Bei halben Schritten ist abwechselnd eine allein an der Reihe. Bei Sechzehnteln teilen sich beide den Strom, und die Kraft bleibt bei der einer einzelnen.",
+        "lag": "Zieht etwas am stehenden Kopf, weicht er so weit aus, bis die Spulen gleich stark dagegenhalten.",
+        "lag_numbers": "Bei der halben Haltekraft, 33.8 N, sind das ein Drittel Schritt oder 0.07 mm. Einen solchen Versatz macht der Motor von selbst rückgängig, sobald der Zug aufhört.",
+        "motion_intro": "Beim Fahren springt die Ruhelage von Schritt zu Schritt weiter. Der Kopf ist träge und muss hinterher.",
+        "motion": "Newtons Gesetz für den Kopf: Was die Spulen stärker ziehen als Bremsung und Zug zusammen, macht ihn schneller. Der Schwung des Rads ist als Masse am Riemen mitgerechnet.",
+        "beat_intro": "Nach jedem Schritt schwingt der Kopf über die neue Ruhelage hinaus und wieder zurück, wie an einer Feder. Dafür hat er einen eigenen Takt.",
+        "beat": "Je stärker der Motor hält und je leichter Rad und Kopf sind, desto schneller schwingt es. Die Formel gilt für kleine Schwingungen; grosse sind langsamer.",
+        "beat_numbers": "Mit 300 g sind es 176 Schwingungen pro Sekunde, mit 100 g 240, mit 1 kg 109. Kommen ganze Schritte etwa in diesem Takt, stossen sie den Kopf jedes Mal im richtigen Augenblick an, wie ein Kind auf der Schaukel. Weil grosse Schwingungen langsamer sind, stolpert er im Modell mit 300 g vor allem zwischen 130 und 160 Schritten pro Sekunde. Halbe und sechzehntel Schritte stossen sanfter; mit ihnen kommt er dort durch.",
+        "chance": "Wo er dann zum Stehen kommt, ist kaum vorherzusagen: Bei 140 Schritten pro Sekunde genügt es, den Start um einen milliardstel Schritt zu verschieben, und er endet an einem anderen Ort.",
+        "rotor": "Ein Motor, dessen Feld gleichmässig umläuft und dessen Rad immer etwas zurückbleibt:"
+      },
+      "computed": {
+        "steps": "Alle 50 Mikrosekunden wird neu bestimmt, wohin die Spulen gerade ziehen, und daraus Schritt für Schritt, wie schnell und wo der Kopf ist. Auf dem Bildschirm läuft das zehnmal verlangsamt, wenn Sie nichts anderes wählen.",
+        "ramp_intro": "Mit «Anfahren und bremsen» wird jeder Schritt etwas schneller verlangt als der vorige und am Ende wieder langsamer, mit 10 000 Schritten pro Sekunde im Quadrat, am Riemen 2 m/s².",
+        "ramp": "So schnell wird der Motor auf dem Weg höchstens, wenn er die halbe Strecke schneller und die andere Hälfte langsamer wird. Eine Umdrehung reicht für 1414 Schritte pro Sekunde, auch wenn Sie 1500 verlangen.",
+        "chosen": "Haltemoment (43 N·cm) und Trägheit des Rads stammen aus dem Datenblatt eines verbreiteten Motors, des 17HS4401S. Riemen und Riemenscheibe sind laut RepRap-Wiki die häufigsten bei Druckern der Bauart Prusa i3: 20 Zähne, 2 mm Abstand. Gewählt haben wir die Masse des Kopfs, die Rampe und die Bremsung: 0.002 N·m·s, ein Zwanzigstel dessen, was jedes Schwingen verhindern würde. Von ihr hängt ab, bei welchem Tempo der Kopf stolpert.",
+        "left_out": "Weggelassen: Der Strom in einer Spule braucht Zeit, mit 24 V rund 0.2 ms, und das drehende Rad erzeugt eine Gegenspannung. Beides schwächt einen wirklichen Motor bei hohem Tempo; beim schnellsten hier dauert ein Schritt 0.67 ms. Weggelassen sind auch die Reibung, die einen stehenden Kopf festhält, das Nachgeben des Riemens und die Kraft, mit der ein solches Rad auch ohne Strom einrastet."
+      },
+      "sweet": {
+        "trick": "Der Drucker weiss es nicht: Er zählt. Bei jedem Schritt rückt die Ruhelage um genau 1.8 Grad weiter, und wenn der Kopf jedes Mal folgt, sind 200 Schritte immer eine Umdrehung, hier 40 mm. Kleine Fehler sammeln sich nicht an, denn die Spulen ziehen den Kopf stets an denselben Platz.",
+        "stumble": "Gefährlich wird es, wenn die Ruhelage davonläuft. Aus dem Stand muss der Kopf erst in Schwung kommen. Ist sie mehr als zwei Schritte voraus, ziehen ihn die Spulen zurück statt nach vorn. Im Modell kommt ein Kopf von 300 g mit ganzen Schritten aus dem Stand noch mit, wenn 1200 Schritte pro Sekunde verlangt sind; bei 1250 bleiben von 200 Schritten nur 16. Wird zuerst langsam und dann immer schneller geschaltet, schafft er die Umdrehung auch, wenn 1500 verlangt sind.",
+        "four": "Kommt der Kopf danach wieder zur Ruhe, dann in einer anderen Ruhelage. Diese liegen vier Schritte auseinander, darum fehlen ihm ohne Zug und fern der Anschläge immer 4, 8, 12 … Schritte. Bei 130 Schritten pro Sekunde und 300 g sind es im Modell genau vier.",
+        "home": "Eine solche Steuerung merkt vom Verlust nichts und druckt an der falschen Stelle weiter. Einen festen Punkt braucht sie trotzdem: Selbst gebaute Drucker der RepRap-Familie fahren jede Achse zu Beginn eines Drucks gegen einen Endschalter. Von dort an wird gezählt."
+      },
+      "symbols": {
+        "F": "Kraft der Spulen auf den Kopf",
+        "F0": "grösste Kraft mit beiden Wicklungen",
+        "n": "Ruhelage, zu der die Spulen ziehen, in Schritten",
+        "q": "Ort des Kopfs, in Schritten",
+        "MH": "Haltemoment des Motors mit beiden Wicklungen, 0.43",
+        "r": "Radius der Riemenscheibe, 0.00637",
+        "F1": "grösste Kraft mit einer Wicklung",
+        "FZ": "Zug nach hinten",
+        "f": "Takt kleiner Schwingungen",
+        "p": "Wiederholungen der Kraft pro Umdrehung (Polpaare), 50",
+        "J": "Trägheitsmoment von Rad und Kopf zusammen",
+        "delta": "Versatz des stehenden Kopfs, in Schritten",
+        "mstar": "Masse des Kopfs und des Rads, auf den Riemen umgerechnet",
+        "s": "Ort des Kopfs; ein Punkt darüber: Geschwindigkeit, zwei: Beschleunigung",
+        "b": "Bremsung pro Geschwindigkeit",
+        "JR": "Trägheitsmoment des Rads",
+        "m": "Masse des Kopfs",
+        "vmax": "höchstes Tempo unterwegs, Schritte pro Sekunde",
+        "a": "Zunahme des Tempos, 10 000 Schritte pro Sekunde im Quadrat",
+        "N": "Schritte des Auftrags, hier 200"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "steppermotor_F0": "grösste Kraft mit beiden Wicklungen",
+        "steppermotor_n": "Ruhelage, zu der die Spulen ziehen, in Schritten",
+        "steppermotor_q": "Ort des Kopfs, in Schritten",
+        "steppermotor_MH": "Haltemoment des Motors mit beiden Wicklungen, 0.43",
+        "steppermotor_r": "Radius der Riemenscheibe, 0.00637",
+        "steppermotor_F1": "grösste Kraft mit einer Wicklung",
+        "steppermotor_FZ": "Zug nach hinten",
+        "steppermotor_f": "Takt kleiner Schwingungen",
+        "steppermotor_p": "Wiederholungen der Kraft pro Umdrehung (Polpaare), 50",
+        "steppermotor_J": "Trägheitsmoment von Rad und Kopf zusammen",
+        "steppermotor_theta": "Winkel, um den sich das Rad dreht",
+        "steppermotor_N": "Zahl der ganzen Schritte",
+        "steppermotor_d": "Weg des Kopfs pro sechzehntel Schritt",
+        "steppermotor_z": "Zähne der Riemenscheibe",
+        "steppermotor_P": "Abstand der Zähne am Riemen",
+        "steppermotor_delta": "Versatz des stehenden Kopfs"
+      },
+      "cases": {
+        "steppermotor": {
+          "turn": {
+            "title": "200 Schritte: eine Umdrehung",
+            "setting": "Ganze Schritte, 500 pro Sekunde, sofort voll, Kopf 300 g, kein Zug; 200 Schritte aus dem Stand.",
+            "reads": "Wikipedia nennt für viele Motoren dieser Art 1.8 Grad pro ganzem Schritt oder 200 Schritte pro Umdrehung.",
+            "why": "Prüft die ganze laufende Rechnung: Nach 200 Schritten und dem Ausschwingen muss das Rad um 360 Grad gedreht stehen."
+          },
+          "sixteenth": {
+            "title": "Ein Sechzehntel: 12.5 µm",
+            "setting": "Sechzehntel Schritte, Riemenscheibe mit 20 Zähnen, Riemen mit 2 mm Zahnabstand.",
+            "reads": "Das RepRap-Wiki führt in seiner Tabelle für genau diese Teile 80 Schritte pro Millimeter und 12.5 µm.",
+            "why": "Prüft die Umrechnung von Schritten in Weg."
+          },
+          "beat": {
+            "title": "Der eigene Takt: 176 Hz",
+            "setting": "Ganze Schritte, Kopf 300 g, kein Zug.",
+            "reads": "Die Formel für die Resonanz steht bei Wikipedia, Haltemoment und Trägheit des Rads im Datenblatt. Der Kopf zählt mit Masse mal Radius im Quadrat.",
+            "why": "Prüft, wie steif die Spulen halten und wie träge Rad und Kopf zusammen sind."
+          },
+          "one_winding": {
+            "title": "Eine Wicklung allein: 47.8 N",
+            "setting": "Sechzehntel Schritte: Beide Wicklungen teilen sich den Strom so, dass sie wie eine einzelne ziehen.",
+            "reads": "Nach Douglas W. Jones ist das Haltemoment mit zwei Wicklungen √2-mal so gross wie mit einer.",
+            "why": "Prüft die Kraft bei halben und sechzehntel Schritten und die Umrechnung vom Drehmoment zur Kraft am Riemen."
+          },
+          "third": {
+            "title": "Halbe Haltekraft: ein Drittel Schritt",
+            "setting": "Ganze Schritte, Kopf 300 g, 33.8 N Zug, kein Schritt verlangt; gewartet, bis der Kopf ruht.",
+            "reads": "Nach Jones folgt das Drehmoment einem Sinus mit einer Periode von vier Schritten.",
+            "why": "Prüft die Kurve der Kraft und das Ausschwingen unter Last. Der Kopf gilt als ruhend, wenn er auf ein Hunderttausendstel Schritt genau steht; daher die kleine erlaubte Abweichung.",
+            "step": "Der Sinus ist ein halb bei 30 Grad. Ein ganzer Schritt entspricht 90 Grad, also ist es ein Drittel davon: 0.2 mm geteilt durch 3."
+          },
+          "four": {
+            "title": "Verloren gehen vier auf einmal",
+            "setting": "Ganze Schritte, 130 pro Sekunde, sofort voll, Kopf 300 g, kein Zug; 200 Schritte aus dem Stand.",
+            "reads": "Laut Wikipedia kann der Motor nahe der Resonanz um 4 Schritte in die nächste Ruhelage springen und am falschen Ort stehen bleiben.",
+            "why": "Prüft, dass das Modell ganze vier Schritte verliert und nicht irgendwo dazwischen stehen bleibt. Dass es gerade bei 130 pro Sekunde geschieht, hängt von der gewählten Bremsung ab."
+          }
+        }
+      }
+    }
+  }
+}

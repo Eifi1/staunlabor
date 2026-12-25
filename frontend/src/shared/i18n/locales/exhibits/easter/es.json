@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "easter": {
+      "at": {
+        "sheet": "La Navidad tiene fecha fija, la Pascua no. Es el primer domingo después de la primera luna llena de la primavera. Tienen que coincidir, pues, tres cosas: la estación, la Luna y la semana.",
+        "try": "Deje correr los años y mire adónde van la luna llena y el huevo. Busque después un año en que la regla y la Luna verdadera no estén de acuerdo. Todo está calculado, no observado."
+      },
+      "view_sheet": "Hoja de calendario desde el 19 de marzo, siete semanas: en ella el 21 de marzo, la luna llena y la Pascua según la regla y según el cielo",
+      "view_cycle": "Gráfico: luna llena y Pascua en los 19 años del ciclo lunar",
+      "view_often": "Gráfico: con qué frecuencia cae la Pascua en cada una de las 35 fechas posibles",
+      "key": {
+        "spring": "inicio de primavera de la regla",
+        "moon": "luna llena de la regla",
+        "easter": "Pascua",
+        "sky_moon": "luna llena en el cielo",
+        "sky_easter": "Pascua según el cielo"
+      },
+      "drawing": {
+        "easter": "Pascua: {{date}}"
+      },
+      "chart": {
+        "year": "año",
+        "date": "domingo de Pascua",
+        "cycle_caption": "Puntos: la luna llena de la regla. Huevos: la Pascua. La luna llena suele llegar 11 días antes que el año anterior; si eso la llevara antes del 21 de marzo, vale la siguiente. La franja gris es el año de la hoja de calendario.",
+        "often_caption": "Parte de los años en tanto por ciento, contada en 5,7 millones de años; después la serie de fechas empieza de nuevo. En color intenso: la fecha del año de la hoja de calendario."
+      },
+      "play": {
+        "title": "Luna llena, domingo, Pascua",
+        "hint": "Deje correr los años o elija uno. Las marcas grandes son la regla del calendario; las pequeñas, el cielo verdadero.",
+        "caption": "Cada fila es una semana de lunes a domingo. Por eso la Pascua está siempre en la última columna, en la fila de la luna llena o, si esta cae en domingo, una fila más abajo.",
+        "year": "Año",
+        "year_hint": "Desde 1583, la primera Pascua con la regla actual, hasta 2500.",
+        "apart": "Próximo año en desacuerdo",
+        "again": "19 años después",
+        "sky": "En el cielo, hora de Greenwich: inicio de la primavera, {{spring}}; primera luna llena después, {{moon}}.",
+        "place_tile": "Lugar en el ciclo de 19 años",
+        "moon_tile": "Luna llena tras el 21 de marzo",
+        "wait_tile": "De la luna llena a la Pascua",
+        "share_tile": "Frecuencia de esta fecha",
+        "status": {
+          "running": "Pasan los años…",
+          "rule": "{{year}} según la regla: luna llena, {{moon}}; Pascua el domingo siguiente, {{easter}}.",
+          "same": "La Luna verdadera lleva al mismo domingo.",
+          "week": "Según la Luna verdadera, la Pascua estaría a una semana: {{sky}}. Entre las dos lunas llenas empieza un domingo.",
+          "month_later": "Según la Luna verdadera sería {{weeks}} semanas antes: {{sky}}. En el cielo hubo una luna llena ya después del inicio de la primavera; para la regla cayó aún antes del 21 de marzo.",
+          "month_earlier": "Según la Luna verdadera sería {{weeks}} semanas después: {{sky}}. Para la regla la luna llena cayó el 21 de marzo; en el cielo llegó antes del inicio de la primavera."
+        }
+      },
+      "model": {
+        "intro": "La Luna no se atiene a nuestro año. Doce meses de luna llena a luna llena duran 354 días, unos 11 menos que el año. Por eso cada luna llena se desplaza por el calendario, y la Pascua con ella.",
+        "moon": "A tantos días del 21 de marzo está la luna llena de la regla. Basta el lugar en el ciclo de 19 años y un número que no cambia en todo un siglo.",
+        "eleven": "En un círculo de 30 días, avanzar 19 es lo mismo que retroceder 11. Así, la luna llena suele llegar 11 días antes que el año anterior; si eso la llevara antes del 21 de marzo, vale la siguiente, 19 días después. Al pasar de un ciclo al siguiente es un día menos.",
+        "edge": "Si sale 29, la regla toma 28, y en los últimos años del ciclo 27 en lugar de 28. Así la luna llena nunca cae después del 18 de abril.",
+        "sunday": "La Pascua es el domingo siguiente. Si la luna llena cae ella misma en domingo, es el próximo, siete días después.",
+        "dates": "Así son posibles 35 fechas, del 22 de marzo al 25 de abril. El 22 de marzo es la más rara, en el 0,48 % de los años: la última vez en 1818, de nuevo en 2285. La más frecuente es el 19 de abril, con el 3,87 %, porque la excepción para 29 lleva allí. El 25 de abril cayó por última vez en 1943 y vuelve en 2038.",
+        "sky": "En el cielo es más enredado. En su elipse la Luna va unas veces más deprisa y otras más despacio, y la primavera empieza el 19, el 20 o el 21 de marzo. Por eso la luna llena de la regla está a veces a un día, raramente a dos, de la verdadera. Solo importa si entre ambas empieza un domingo, o la primavera.",
+        "years": "En este cálculo, la regla y el cielo no coinciden en 81 de los 918 años de 1583 a 2500: 56 veces por una semana, 25 veces por cuatro o cinco. La última vez fue 2019: la Pascua fue el 21 de abril; según el cielo habría sido el 24 de marzo. La próxima es 2038. Se cuenta con el día de Greenwich; en otros lugares la luna llena puede caer ya en el día siguiente.",
+        "history": "No quedó en teoría: en 1724 los protestantes de partes de Alemania y Suiza y de Dinamarca se guiaron por el cielo y celebraron la Pascua el 9 de abril, una semana antes que los demás.",
+        "others": "Muchas Iglesias orientales se guían por las tablas más antiguas del calendario juliano. Por eso su Pascua cae a menudo en otro domingo; esta página no la calcula.",
+        "phases": "De dónde vienen la luna llena y la luna nueva:",
+        "leapyear": "Cómo mantiene el calendario la primavera cerca del 21 de marzo:"
+      },
+      "computed": {
+        "closed": "La regla solo necesita números enteros: dividir y mirar el resto. No se sigue nada en el tiempo. La Luna del cielo necesita ángulos.",
+        "century": "El número del siglo. Cada día bisiesto omitido retrasa un día la luna llena; ocho veces en 2500 años la corrección lunar la adelanta un día. De 1900 a 2199 es 24.",
+        "full_moon": "La luna llena verdadera: la media, adelantada o retrasada porque la Luna y la Tierra recorren elipses. Aquí están los dos mayores de catorce términos; la serie procede del Moontool de John Walker, de libre acceso.",
+        "exact": "Hasta 2100, esta luna llena se aparta como mucho 5 minutos de las tablas del astrónomo Fred Espenak en los años comparados; hacia 2500, unos 20. La primavera empieza aquí cada 365,24237 días; el inicio verdadero oscila hasta media hora en torno a eso.",
+        "count": "La frecuencia de cada fecha está contada, no estimada: después de 5 700 000 años todo se repite, y los siglos se pueden agrupar en unas pocas clases.",
+        "left_out": "Se dejan fuera el frenado de la rotación terrestre, las pequeñas perturbaciones de los demás planetas y la hora local. Si la regla seguirá existiendo dentro de unos siglos, nadie lo sabe."
+      },
+      "sweet": {
+        "why": "El año no contiene un número entero de meses. Pero 19 años son casi exactamente 235 meses de luna llena a luna llena. Por eso, a los 19 años la Luna vuelve a la misma fecha: el ciclo de Metón.",
+        "cycle": "235 meses duran apenas unas dos horas más que 19 años.",
+        "almost": "Casi exactamente quiere decir que en unos 220 años sí se junta un día. Por eso la regla contiene un número que se reajusta cada pocos siglos.",
+        "week": "La semana no acompaña. En 2027 y en 2046 la luna llena de la regla es el 22 de marzo, pero la Pascua es una vez el 28 y otra el 25 de marzo. La Luna vuelve a los 19 años; la fecha de la Pascua, no necesariamente."
+      },
+      "symbols": {
+        "d": "luna llena de la regla, en días después del 21 de marzo",
+        "a": "lugar del año en el ciclo de 19 años: el resto de dividir el número del año entre 19",
+        "M": "número del siglo, 24 de 1900 a 2199",
+        "E": "Pascua según la regla, en días después del 21 de marzo",
+        "w": "día de la semana de la luna llena: de 0 para el domingo a 6 para el sábado",
+        "tV": "momento de la luna llena verdadera",
+        "t0": "momento de la luna llena media desde la que se cuenta",
+        "S": "duración media de luna llena a luna llena, 29,530589 días",
+        "N": "número de lunas llenas desde el comienzo de la cuenta",
+        "mod": "resto de dividir entre 30",
+        "y": "número del año",
+        "k": "siglos completos",
+        "q": "años seculares con día bisiesto",
+        "p": "correcciones por la Luna",
+        "floor": "solo la parte entera de la fracción",
+        "AM": "cuánto ha avanzado la Luna en su elipse desde el punto más cercano a la Tierra, como ángulo",
+        "AS": "lo mismo para la Tierra, desde el punto más cercano al Sol",
+        "Y": "duración media del año solar, 365,2422 días"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "easter_d": "luna llena de la regla, en días después del 21 de marzo",
+        "easter_a": "lugar del año en el ciclo de 19 años: el resto de dividir el número del año entre 19",
+        "easter_M": "número del siglo, 24 de 1900 a 2199",
+        "easter_E": "Pascua según la regla, en días después del 21 de marzo",
+        "easter_w": "día de la semana de la luna llena: de 0 para el domingo a 6 para el sábado",
+        "easter_tV": "momento de la luna llena verdadera",
+        "easter_t0": "momento de la luna llena media desde la que se cuenta",
+        "easter_S": "duración media de luna llena a luna llena, 29,530589 días",
+        "easter_N": "número de lunas llenas desde el comienzo de la cuenta",
+        "easter_n": "semanas que se retrasa la Pascua según la regla",
+        "easter_EH": "Pascua según el cielo, en días después del 21 de marzo",
+        "easter_p": "parte de los años con esta fecha",
+        "easter_h": "número de años con esta fecha en 5 700 000 años"
+      },
+      "cases": {
+        "easter": {
+          "worked": {
+            "title": "Pascua de 2010",
+            "setting": "Año 2010.",
+            "reads": "El US Naval Observatory calcula este año como ejemplo: 4 de abril, 14 días después del 21 de marzo.",
+            "why": "Comprueba toda la regla con un ejemplo ajeno. La fuente usa otra fórmula que esta página."
+          },
+          "moon": {
+            "title": "La luna llena de 1962",
+            "setting": "Año 1962.",
+            "reads": "El US Naval Observatory da el 21 de marzo a las 7:55 en Greenwich: 7,92 horas después de empezar ese día.",
+            "why": "Comprueba la Luna del cielo. La serie es exacta a unos minutos, por eso se admite el 1 %."
+          },
+          "apart": {
+            "title": "Cuatro semanas de diferencia",
+            "setting": "Año 2019.",
+            "reads": "La tabla de R. H. van Gent, según Jean Meeus: por el cielo, 24 de marzo; por la regla, 21 de abril.",
+            "why": "Comprueba a la vez la regla, la Luna y el inicio de la primavera: la luna llena llegó poco menos de cuatro horas después de este."
+          },
+          "latest": {
+            "title": "Lo más tarde posible",
+            "setting": "Año 2038.",
+            "reads": "La misma tabla: 25 de abril, la fecha más tardía, 35 días después del 21 de marzo.",
+            "why": "Comprueba el borde de la regla: 29 pasa a 28, y esa luna llena cae en domingo."
+          },
+          "commonest": {
+            "title": "La fecha más frecuente",
+            "setting": "Año 2071.",
+            "reads": "El recuento de Van Gent: el 19 de abril aparece 220 400 veces en 5 700 000 años.",
+            "why": "Comprueba el recuento de toda la vuelta. Un error en una excepción se notaría aquí enseguida."
+          },
+          "again": {
+            "title": "De vuelta a los 19 años",
+            "setting": "Año 2046.",
+            "reads": "A mano con la fórmula de Gauss: luna llena un día después del 21 de marzo, como en 2027.",
+            "why": "Comprueba el ciclo de 19 años: 2027 y 2046 ocupan en él el mismo lugar.",
+            "step": "2046 = 107 · 19 + 13, luego a = 13. Para 20 siglos completos, M = 15 + 20 − 5 − 6 = 24. Entonces 19 · 13 + 24 = 271, y 271 entre 30 deja resto 1."
+          }
+        }
+      }
+    }
+  }
+}

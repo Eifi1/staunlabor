@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "fuse": {
+      "at": {
+        "wire": "In un fusibile c’è un sottile filo di metallo. Se passa troppa corrente, fonde e interrompe il circuito. Dopo, il fusibile è consumato.",
+        "cable": "Dietro, un cavo porta la stessa corrente nella parete. Anche il suo rame si scalda, e la guaina in PVC sopporta in modo permanente solo 70 °C.",
+        "you": "Impostate una corrente e accendete. Chi arriva prima al limite, il filo o il cavo?"
+      },
+      "view_scene": "In alto il filo del fusibile tra due morsetti, sotto il cavo nella sua guaina; per entrambi la temperatura e una barra fino al limite",
+      "view_times": "Quanto a lungo il filo e il cavo reggono una corrente, e da quanto tempo passa",
+      "view_trick": "Quanto a lungo reggono una corrente un filo da 0,5 mm, uno da 0,8 mm e il cavo: il filo più grosso sta sopra il cavo tra 33 e 62 A",
+      "scene": {
+        "wire": "Filo del fusibile",
+        "cable": "Rame nel cavo"
+      },
+      "chart": {
+        "axis_time": "Tempo fino al limite",
+        "axis_current": "Corrente in ampere",
+        "wire": "Filo {{mm}} mm",
+        "cable": "Cavo {{mm2}} mm²",
+        "caption": "Quanto impiega il filo a fondere e il cavo (a tratti) ad arrivare a 160 °C. Ogni tacca sugli assi è un multiplo della precedente. Il punto sale finché passa la vostra corrente; la curva che tocca per prima è di chi arriva prima alla fine.",
+        "trick_caption": "Due fili davanti allo stesso cavo. Quello sottile è più veloce del cavo a ogni corrente. Quello grosso lo è anche in cortocircuito, ma non tra 33 e 62 A."
+      },
+      "play": {
+        "title": "Chi arriva prima alla fine?",
+        "hint": "Accendete. Provate poi con 25, 29 e 566 A. Infine prendete un filo da 0,8 mm a 40 A.",
+        "switch_on": "Accendere",
+        "cable": "Cavo",
+        "cable_15": "1,5 mm²",
+        "cable_25": "2,5 mm²",
+        "caption": "Il rame del filo e quello del cavo sono disegnati nella stessa scala. Le barre mostrano quanta strada ha fatto ciascuno dai 20 °C della stanza al suo limite.",
+        "slower": "Qui il tempo scorre {{n}} volte più lento che nella realtà.",
+        "faster": "Qui il tempo scorre {{n}} volte più veloce che nella realtà.",
+        "real_time": "Qui va in tempo reale.",
+        "current": "Corrente",
+        "current_hint": "Passa insieme nel filo e nel cavo. Alcune centinaia di ampere rappresentano qui un cortocircuito.",
+        "wire": "Spessore del filo",
+        "wire_hint": "Più è grosso, più corrente ci vuole per fonderlo.",
+        "bears": "Il filo regge per sempre",
+        "bears_note": "nudo, in aria, secondo Preece",
+        "lasting": "Il cavo regge per sempre",
+        "lasting_note": "in aria libera, fino a 70 °C",
+        "melts": "Il filo fonde dopo",
+        "burns": "Il cavo arriva a 160 °C dopo",
+        "never": "mai",
+        "melt_a2s": "Corrente² per tempo, filo",
+        "cable_a2s": "Corrente² per tempo, cavo",
+        "status": {
+          "off": "Spento. Il filo e il cavo sono a 20 °C.",
+          "warms": "Passano {{amps}} A. Il filo e il cavo si scaldano.",
+          "wire": "Dopo {{time}} il filo è al punto di fusione e interrompe la corrente. Il cavo è arrivato a {{cable}} °C.",
+          "cable": "Dopo {{time}} il cavo è a 160 °C. Il filo è a {{wire}} °C e regge ancora: così non protegge il cavo.",
+          "rests": "Non fonde nulla. Il filo resta a {{wire}} °C e il cavo a {{cable}} °C, che sopporta in modo permanente.",
+          "rests_hot": "Il filo regge, a {{wire}} °C. Il cavo resta a {{cable}} °C, più di quanto sopporti in modo permanente."
+        }
+      },
+      "model": {
+        "answer": "Il fusibile nel quadro elettrico protegge soprattutto il cavo. Il suo filo sottile è apposta il punto più debole: deve essere fuso prima che il cavo nella parete diventi troppo caldo. In molte case oggi lo fa un interruttore che scatta da sé; questa pagina mostra il filo.",
+        "balance_intro": "La corrente scalda ogni filo, e l’aria lo raffredda. Il calore che avanza lo rende più caldo.",
+        "balance": "A sinistra c’è quanto in fretta si scalda un metro di filo. A destra la corrente porta calore, tanto più quanto più caldo è già il rame, perché la sua resistenza cresce. Si toglie ciò che va all’ambiente.",
+        "preece_intro": "Con poca corrente riscaldamento e raffreddamento si bilanciano, e il filo resta tiepido. A una certa corrente questo equilibrio starebbe proprio al punto di fusione.",
+        "preece": "È la corrente che un filo di rame nudo in aria regge appena. William Preece trovò il numero con esperimenti nel 1888; convertito in millimetri è circa 80.",
+        "preece_numbers": "Un filo da 0,5 mm regge quindi 28,3 A. Nel modello a 28 A non fonde mai, a 29 A dopo 18 s. Il cavo da 1,5 mm² finisce sopra i 70 °C già da 21,8 A, e a 90 °C con 25 A. In questo intervallo il filo regge ancora e il cavo si scalda più di quanto gli faccia bene. I 21,8 A valgono per un cavo in aria libera; chiuso in una parete si libera peggio del calore e regge meno.",
+        "integral_intro": "Con moltissima corrente tutto va così in fretta che quasi nessun calore sfugge. Allora conta solo quanto rame c’è da scaldare.",
+        "integral": "La corrente al quadrato per il tempo è allora un numero fisso per ogni filo. Dipende solo dal metallo e dalla sezione, non dalla lunghezza. Il doppio della corrente, un quarto del tempo.",
+        "integral_numbers": "Per arrivare al punto di fusione il filo da 0,5 mm richiede circa 3200 A²s; il cavo da 1,5 mm² circa 50 000 per arrivare a 160 °C. A 566 A, venti volte quanto regge, il filo ci arriva dopo 10 ms. A 29 A ne servono 15 100 A²s, perché la maggior parte si perde nell’aria.",
+        "person": "Le correnti pericolose per le persone sono molto più piccole. Un filo che regge 28 A non se ne accorge. A quelle bada un altro interruttore:",
+        "inrush": "Un filo che deve scaldarsi e che a volte brucia lo stesso:"
+      },
+      "symbols": {
+        "C": "calore che un metro di conduttore assorbe per grado",
+        "theta": "temperatura sopra quella della stanza",
+        "I": "corrente",
+        "R": "resistenza di un metro a 20 °C",
+        "alpha": "aumento della resistenza per grado, 0,00393",
+        "G": "calore che un metro cede per grado sopra la stanza",
+        "I0": "corrente che il filo regge appena in modo permanente",
+        "d": "spessore del filo",
+        "t": "tempo",
+        "A": "sezione",
+        "K": "numero fisso del metallo; rame da 20 °C al punto di fusione: circa 83 000",
+        "a": "riscaldamento nel primo istante",
+        "b": "quanto in fretta il riscaldamento rallenta"
+      },
+      "computed": {
+        "closed": "Per il filo e il cavo vale la stessa equazione, solo con altri numeri. Si risolve in un colpo solo. Sullo schermo ogni prova dura cinque secondi, per quanto lunga sia nella realtà.",
+        "time": "È il tempo che serve al conduttore per essere più caldo della stanza di ϑ. Se b per ϑ è uguale o maggiore di a, non ci arriva mai.",
+        "sources": "Il filo perde giusto il calore per cui la corrente di Preece lo tiene al punto di fusione. Il cavo ne perde quanto basta per arrivare a 70 °C in aria a 30 °C con 19,5 A in 1,5 mm² o 25 A in 2,5 mm². Questi valori e i 160 °C per il cortocircuito stanno in una scheda tecnica di Bayerische Kabelwerke secondo HD 603 S1. Qui la stanza è a 20 °C.",
+        "real": "Un fusibile vero è più di un filo nudo: il suo elemento ha una forma studiata e sta spesso nella sabbia di quarzo. Secondo il produttore Mersen, uno da 25 A deve reggere 52 A per dieci secondi in base alla IEC 60269 e interrompere 260 A entro 0,1 s. Nel modello un filo nudo che sopporta 40 A in modo permanente reggerebbe i 52 A solo per 5,1 s e a 260 A avrebbe bisogno di 0,12 s.",
+        "left_out": "Si calcola fino al punto di fusione. Fondere il filo del tutto richiede in cortocircuito circa un quarto di tempo in più, e dopo brucia ancora per un attimo un arco elettrico. I morsetti raffreddano un filo corto dalle estremità; perciò regge più di quello del modello, che non ha estremità. È tralasciato anche il calore assorbito dalla guaina del cavo; un cavo vero si scalda quindi più lentamente. E i 160 °C valgono per i cortocircuiti, non per un lungo sovraccarico. Inoltre qui la corrente è costante; la corrente alternata della rete sale e scende una volta ogni centesimo di secondo."
+      },
+      "sweet": {
+        "trick": "Nessuno deve misurare quanto è caldo il cavo nella parete. Nel fusibile passa la stessa corrente, e il suo filo è così sottile che vive la stessa cosa molto più in fretta.",
+        "middle": "Se si mette un filo troppo grosso, un cortocircuito non lo rivela: uno da 0,8 mm fonde nel modello dopo 85 ms a 500 A, ben prima del cavo da 1,5 mm². Ma tra 33 e 62 A è il cavo ad arrivare prima al limite. A 40 A raggiunge i 160 °C dopo 52 s. Il filo è allora a 185 °C e non fonderebbe mai.",
+        "why": "In cortocircuito conta solo quanto rame c’è da scaldare; lì, nel modello, il filo potrebbe avere poco più di metà della sezione del cavo. Con un sovraccarico moderato conta quanto bene ciascuno si libera del calore. Un filo nudo può arroventarsi e così ne cede molto; il cavo nella sua guaina no."
+      }
+    },
+    "checks": {
+      "cases": {
+        "fuse": {
+          "preece": {
+            "title": "Quanto il filo regge appena: 28,3 A",
+            "setting": "Filo da 0,5 mm. Si cerca la corrente più piccola che lo porta al punto di fusione; si impostano 29 A.",
+            "reads": "La formula di Preece con il suo numero per il rame, 10 244, e lo spessore in pollici, come la riportano Brooks e Adam.",
+            "why": "Verifica che a piccola corrente il calcolo cambi davvero dove dice Preece."
+          },
+          "onderdonk": {
+            "title": "Cortocircuito a 1000 A: 3,2 ms",
+            "setting": "Filo da 0,5 mm, 1000 A.",
+            "reads": "L’equazione di Onderdonk senza alcun raffreddamento, come Brooks la scrive per il rame da 20 °C. La sezione è in quadrati di un millesimo di pollice.",
+            "why": "Verifica l’estremo veloce. Brooks arrotonda e usa valori un po’ diversi per il rame; è quindi ammesso l’1 %."
+          },
+          "second": {
+            "title": "Un secondo fino a 160 °C",
+            "setting": "Cavo da 1,5 mm², 225 A, cioè 150 A per millimetro quadrato, da 20 °C. Il filo, da 1,5 mm, è abbastanza grosso da durare di più.",
+            "reads": "La tabella secondo HD 603 S1 dà 150 A/mm² per un secondo, per rame in PVC da 20 °C.",
+            "why": "Verifica il cavo su un valore pubblicato. La tabella è arrotondata all’ampere e calcola senza perdite; è ammesso il 2 %."
+          },
+          "sixteen": {
+            "title": "Il doppio dello spessore: 16 volte il tempo",
+            "setting": "Filo da 1 mm contro 0,5 mm, entrambi a 1000 A.",
+            "reads": "Secondo la Wikipedia tedesca l’integrale di fusione dipende solo dalla sezione e dal materiale. La sezione è quattro volte più grande, il suo quadrato sedici.",
+            "why": "Verifica che la sezione conti al quadrato. Il filo grosso impiega di più e intanto perde un po’ di calore; è ammesso l’1 %."
+          },
+          "lasting": {
+            "title": "Quanto tiene il cavo a 160 °C: 32,1 A",
+            "setting": "Cavo da 1,5 mm². Si cerca la corrente più piccola che lo porta prima o poi a 160 °C; si impostano 33 A e un filo da 0,8 mm.",
+            "reads": "La tabella secondo HD 603 S1: 19,5 A per 70 °C in aria a 30 °C, e 160 °C come limite.",
+            "why": "Verifica il cavo all’estremo lento.",
+            "step": "19,5 A tengono il rame 40 gradi sopra l’aria. Per 140 gradi sopra la stanza ci vuole 140/40 volte il calore, e la resistenza è allora maggiore nel rapporto di 1,550 a 1,197. La radice quadrata di questo per 19,5 A dà 32,05 A."
+          },
+          "double": {
+            "title": "Il doppio di quanto regge: 1,2 s",
+            "setting": "Filo da 0,5 mm, 56,6 A, il doppio di 28,3 A.",
+            "reads": "Il bilancio del calore di Brooks e Adam, con una perdita che cresce con la temperatura e si accorda con la corrente di Preece.",
+            "why": "Verifica la soluzione chiusa dove contano sia il riscaldamento sia il raffreddamento.",
+            "step": "Per 2000 piccoli passi di temperatura si calcola quanto dura ciascuno: calore per grado, diviso per ciò che resta del riscaldamento dopo la perdita. La somma è il tempo."
+          }
+        }
+      },
+      "symbols": {
+        "fuse_I0": "corrente che il filo regge appena in modo permanente",
+        "fuse_d_inch": "spessore del filo in pollici",
+        "fuse_t": "tempo fino al punto di fusione",
+        "fuse_A_mil": "sezione in quadrati di un millesimo di pollice",
+        "fuse_I": "corrente",
+        "fuse_t_cable": "tempo fino a 160 °C",
+        "fuse_j": "corrente per sezione che il cavo regge per un secondo",
+        "fuse_S": "sezione di rame del cavo",
+        "fuse_t12": "tempi del filo sottile e di quello grosso",
+        "fuse_A12": "sezioni del filo sottile e di quello grosso",
+        "fuse_I_hold": "corrente che tiene il cavo a 160 °C",
+        "fuse_IZ": "corrente della tabella, per 70 °C in aria a 30 °C",
+        "fuse_alpha": "aumento della resistenza per grado, 0,00393",
+        "fuse_theta": "temperatura sopra quella della stanza",
+        "fuse_theta_melt": "punto di fusione sopra la temperatura della stanza",
+        "fuse_C": "calore che un metro di filo assorbe per grado",
+        "fuse_P": "riscaldamento meno perdita, per un metro",
+        "fuse_R": "resistenza di un metro a 20 °C",
+        "fuse_G": "calore che un metro cede per grado"
+      }
+    }
+  }
+}

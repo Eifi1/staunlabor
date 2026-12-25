@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "superball": {
+      "view_table": "Ein Tisch von der Seite, ein Ball fliegt darunter und prallt an Boden und Tischplatte ab",
+      "view_bars": "Balken für das Tempo entlang des Bodens und das Tempo des Randes, beim Wurf und nach jedem Aufprall",
+      "view_touch": "Der Ball bei drei Aufprallen: Tempo der Berührstelle vorher und nachher",
+      "bars": {
+        "hand": "Wurf",
+        "floor": "Boden",
+        "table": "Tisch",
+        "along": "Tempo entlang des Bodens, m/s",
+        "edge": "Tempo des Randes durch den Drall, m/s",
+        "caption": "Balken nach oben: nach rechts, unter den Tisch, und Vorwärtsdrall. Nach unten: zurück und Rückwärtsdrall. Gezeigt sind der Wurf und höchstens drei Aufpralle."
+      },
+      "touch": {
+        "caption": "Ein Ball mit Griff 1, ohne Drall geworfen. An der Fläche das Tempo der Berührstelle, gestrichelt vorher, ausgezogen nachher. Im Ball sein eigenes Tempo nachher. Alle Zahlen sind Vielfache des Tempos, mit dem er anfangs entlang des Bodens fliegt."
+      },
+      "at": {
+        "table": "Sie werfen einen Superball schräg nach unten, sodass er unter einen Tisch fliegt. Er prallt auf den Boden, dann von unten an die Tischplatte, dann wieder auf den Boden.",
+        "guess": "Raten Sie zuerst: Fliegt er auf der anderen Seite hinaus, oder kommt er zurück?"
+      },
+      "play": {
+        "title": "Unter den Tisch werfen",
+        "hint": "Raten Sie, wo der Ball herauskommt, und starten Sie dann. Vergleichen Sie danach mit dem glatten Ball.",
+        "now": "Entlang des Bodens:",
+        "hand": "Hand",
+        "caption": "Von der Seite gesehen. Der gestrichelte Kreis zeigt, wo die Hand den Ball loslässt. Der Ball ist grösser gezeichnet, als er ist, damit man den Drall sieht.",
+        "kind": "Ball",
+        "grip": "Griff",
+        "grip_hint": "So viel vom Tempo der Berührstelle kehrt der Aufprall um. 1: alles. 0: Der Ball rollt weg. −1: Er ist spiegelglatt, nichts ändert sich.",
+        "lift": "Sprungkraft",
+        "lift_hint": "So viel vom Tempo quer zur Fläche bleibt nach einem Aufprall.",
+        "spin": "Drall beim Wurf",
+        "spin_hint": "Umdrehungen pro Sekunde. Plus ist Vorwärtsdrall, minus Rückwärtsdrall.",
+        "angle": "Winkel nach unten",
+        "speed": "Tempo des Wurfs",
+        "along_tile": "Tempo entlang des Bodens, gegenüber dem Wurf",
+        "bounces_tile": "Aufpralle",
+        "deepest_tile": "Am weitesten unter dem Tisch",
+        "end_spin_tile": "Drall am Schluss",
+        "kept_tile": "Energie, die bleibt",
+        "friction_tile": "Nötige Reibungszahl",
+        "kinds": {
+          "real": "Superball",
+          "ideal": "Ideal",
+          "smooth": "Spiegelglatt"
+        },
+        "status": {
+          "guess": "Der Ball liegt in der Hand. Wo kommt er heraus?",
+          "running": "Der Ball ist unterwegs.",
+          "back": "Nach dem {{bounces}}. Aufprall kommt der Ball zurück. Er fliegt mit {{speed}} m/s entlang des Bodens und ist an der Tischkante {{height}} cm hoch.",
+          "through": "Nach dem {{bounces}}. Aufprall fliegt der Ball auf der anderen Seite hinaus, mit {{speed}} m/s entlang des Bodens und {{height}} cm hoch.",
+          "stays": "Nach {{bounces}} Aufprallen ist der Ball immer noch unter dem Tisch. Weiter wird er hier nicht verfolgt."
+        }
+      },
+      "model": {
+        "intro": "Entscheidend ist die Stelle, an der der Ball die Fläche berührt. Sie bewegt sich anders als der Ball, sobald er Drall hat.",
+        "touch": "Am Boden berührt der Ball mit der Unterseite. Vorwärtsdrall bewegt sie nach hinten, darum das Minus. An der Tischplatte berührt er mit der Oberseite, und Vorwärtsdrall bewegt sie nach vorn, darum das Plus.",
+        "reversed": "Der Aufprall kehrt das Tempo dieser Stelle um. Wie viel davon zurückkommt, sagt der Griff.",
+        "grip": "Griff 1 hiesse: vollkommen rau und elastisch. Bei Griff 0 steht die Berührstelle nach dem Aufprall still, der Ball rollt weg. Bei Griff −1 gleitet sie weiter wie zuvor.",
+        "kept": "Die Reibung greift genau an der Berührstelle an. Um diese Stelle kann sie nichts drehen, also bleibt der Drehimpuls um sie gleich. Was der Ball an Tempo verliert, bekommt er als Drall.",
+        "after": "Beides zusammen ergibt Tempo und Drall nach jedem Aufprall.",
+        "numbers": "Ein idealer Ball ohne Drall behält nach dem ersten Aufprall 43 % seines Tempos entlang des Bodens. Nach dem Tisch fliegt er mit 63 % rückwärts, nach dem dritten Aufprall mit 97 %. Der Superball der Seite mit Griff 0.76 kommt mit 67 % zurück. Im Modell kehrt ein Ball ohne Drall unter dem Tisch um, sobald sein Griff über rund 0.36 liegt.",
+        "real": "Den Griff 0.76 hat der Physiker Rod Cross an einem Superball gemessen. Für einen Tennisball fand er Werte von −0.51 bis +0.24, je nach Winkel und Reibung. Die Seite rechnet bei jedem Aufprall mit demselben Griff. Ein echter Ball kann bei flachem Auftreffen rutschen und kehrt dann weniger gut um.",
+        "bounce_link": "Wie ein Ball hüpft, der nur auf und ab springt:"
+      },
+      "computed": {
+        "system": "Zwischen zwei Aufprallen fliegt der Ball auf einer Parabel, und sein Drall bleibt. Darum braucht es keine Zeitschritte: Jeder Aufprall hat eine fertige Formel.",
+        "flight": "Aus der Höhe folgt, wann der Ball die Tischplatte oder den Boden erreicht. Dort kehrt auch sein Tempo nach oben oder unten um. Nach dem Wort des Herstellers springt ein Superball jedes Mal 92 % so hoch wie zuvor. Das gibt eine Sprungkraft von 0.96.",
+        "ideal": "So geht es beim idealen Ball ohne Drall weiter: beim Wurf, nach dem Boden, nach dem Tisch, nach dem Boden. Minus heisst zurück.",
+        "friction": "Damit die Berührstelle nicht wegrutscht, braucht es genug Reibung. Mit den Startwerten muss die Reibungszahl mindestens 0.52 sein, bei einem Wurf unter 30° schon rund 1. Ob Ihr Boden das hat, prüft das Modell nicht.",
+        "left_out": "Angenommen sind 70 cm Platz unter dem Tisch, 1.6 m Tischlänge, ein voller Ball von 5 cm Durchmesser und eine Hand 45 cm über dem Boden, genau an der Tischkante. Weggelassen sind die Luft, die Tischbeine, die Kante, Würfe schräg zur Seite und die kurze Zeit, in der der Ball zusammengedrückt ist."
+      },
+      "sweet": {
+        "answer": "Ein rauer, elastischer Ball kommt zurück, weil jeder Aufprall die Bewegung der Stelle umkehrt, die gerade berührt. Unter dem Tisch reicht das, um den ganzen Ball umzudrehen.",
+        "steps": "1. Der Boden wirft die Unterseite zurück. Der Ball wird langsamer und bekommt Vorwärtsdrall. 2. Am Tisch berührt er mit der Oberseite. Sie läuft wegen des Dralls schneller nach vorn als der Ball selbst. Wird sie umgekehrt, reisst sie den ganzen Ball mit nach hinten. 3. Am Boden schiebt der neue Drall den Ball noch einmal zurück.",
+        "rubber": "Dafür muss das Gummi haften, sich längs der Fläche verformen und zurückfedern. Ein spiegelglatter Ball bekommt keinen Drall. Er fliegt auf der anderen Seite hinaus."
+      },
+      "symbols": {
+        "s": "Tempo der Berührstelle entlang der Fläche",
+        "v": "Tempo des Balls entlang des Bodens, nach rechts positiv",
+        "R": "Radius des Balls",
+        "omega": "Winkelgeschwindigkeit, Vorwärtsdrall positiv",
+        "sides": "Aufprall am Boden, Aufprall an der Tischplatte",
+        "s_both": "Tempo der Berührstelle, vorher und nachher",
+        "ex": "Griff, die Stosszahl entlang der Fläche",
+        "v_both": "Tempo des Balls entlang des Bodens, vorher und nachher",
+        "omega_both": "Winkelgeschwindigkeit, vorher und nachher",
+        "pm": "plus am Boden, minus am Tisch",
+        "share": "Anteil von m·R², den das Trägheitsmoment einer vollen Kugel ausmacht",
+        "xy": "Ort der Ballmitte, entlang des Bodens und in der Höhe",
+        "xy0": "Ort beim letzten Aufprall",
+        "t": "Zeit seit dem letzten Aufprall",
+        "w": "Tempo nach oben, zu Beginn des Flugs",
+        "w_both": "Tempo nach oben beim Auftreffen und nach dem Aufprall",
+        "g": "Fallbeschleunigung",
+        "ey": "Sprungkraft, die Stosszahl quer zur Fläche",
+        "v0": "Tempo entlang des Bodens beim Wurf"
+      }
+    },
+    "checks": {
+      "cases": {
+        "superball": {
+          "grip": {
+            "title": "Der gemessene Griff: 0.76",
+            "setting": "Der Superball der Seite, ohne Drall geworfen.",
+            "reads": "Die Stosszahl entlang der Fläche: das Tempo der Berührstelle nachher durch das vorher, mit umgekehrtem Vorzeichen.",
+            "why": "Prüft, ob der erste Aufprall die Berührstelle so weit umkehrt, wie Cross es gemessen hat."
+          },
+          "twice": {
+            "title": "Ideal heisst doppelt so viel Drall",
+            "setting": "Ein idealer Ball gegen einen, der nach dem Aufprall rollt.",
+            "reads": "Ein vollkommen elastischer Ball dreht nach dem Aufprall doppelt so schnell wie einer mit Griff 0.",
+            "why": "Prüft den Drall nach dem ersten Aufprall bei Griff 1 gegen den bei Griff 0."
+          },
+          "billiard": {
+            "title": "Nach dem Tisch rückwärts: −0.633",
+            "setting": "Ein idealer Ball ohne Drall, nach Boden und Tisch.",
+            "reads": "So tauschen Bewegung und Drall bei einem Aufprall ohne Rutschen. W ist das gewichtete Tempo des Randes, sein Vorzeichen wechselt zwischen Boden und Tisch.",
+            "why": "Prüft das Tempo nach dem zweiten Aufprall mit einer Formel aus der Mathematik. Von Hand: 9/49 − 40/49 = −31/49."
+          },
+          "energy": {
+            "title": "Der ideale Ball verliert keine Energie",
+            "setting": "Ein idealer Ball, vom Wurf bis zur Tischkante.",
+            "reads": "Flug, Drall und Höhe zusammen: Die Summe bleibt gleich.",
+            "why": "Prüft, ob bei drei Aufprallen nur umverteilt wird. Garwins Ball behält seine Bewegungsenergie, also muss 1 herauskommen."
+          },
+          "height": {
+            "title": "Jeder Sprung 92 % so hoch",
+            "setting": "Der Superball der Seite beim ersten Aufprall.",
+            "reads": "Die Höhe geht mit dem Quadrat des Tempos nach oben.",
+            "why": "Prüft die Sprungkraft gegen das Wort des Herstellers. Die Seite rundet √0.92 auf 0.96, das gibt 0.9216."
+          },
+          "third": {
+            "title": "Nach drei Aufprallen: 97 % zurück",
+            "setting": "Ein idealer Ball ohne Drall, nach Boden, Tisch und Boden.",
+            "reads": "Bei jedem Aufprall bleiben zwei Dinge gleich: der Drehimpuls um die Berührstelle und die Energie. Plus gilt am Boden, minus am Tisch.",
+            "why": "Prüft die Antwort auf die Frage der Seite auf einem anderen Weg. Von Hand: −333/343 = −0.971.",
+            "step": "Garwins Zusammenfassung sagt nur, dass der Ball zur Hand zurückkehrt. Hier werden seine beiden Bedingungen, Drehimpuls und Energie, für jeden Aufprall gelöst. Es gibt immer genau zwei Lösungen: den Zustand vorher und den nachher."
+          }
+        }
+      },
+      "symbols": {
+        "superball_ex": "Griff, die Stosszahl entlang der Fläche",
+        "superball_s": "Tempo der Berührstelle, vorher und nachher",
+        "superball_v": "Tempo des Balls entlang des Bodens",
+        "superball_R": "Radius des Balls",
+        "superball_omega": "Winkelgeschwindigkeit des Balls",
+        "superball_omega1": "Winkelgeschwindigkeit nach dem Aufprall",
+        "superball_u": "Tempo entlang der Fläche, vorher und nachher",
+        "superball_W": "Tempo des Randes mal γ, vorher und nachher",
+        "superball_cs": "Zahlen der Abbildung, für eine volle Kugel 3/7 und 0.904",
+        "superball_gamma": "Wurzel aus dem Anteil 2/5 der vollen Kugel",
+        "superball_E": "Energie des Balls, vorher und nachher",
+        "superball_m": "Masse des Balls",
+        "superball_w": "Tempo nach oben oder unten",
+        "superball_g": "Fallbeschleunigung",
+        "superball_y": "Höhe der Ballmitte",
+        "superball_h": "Sprunghöhe, vorher und nachher",
+        "superball_ey": "Sprungkraft, die Stosszahl quer zur Fläche"
+      }
+    }
+  }
+}

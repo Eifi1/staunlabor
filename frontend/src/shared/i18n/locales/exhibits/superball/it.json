@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "superball": {
+      "view_table": "Un tavolo visto di lato; una palla vola sotto e rimbalza sul pavimento e contro il piano",
+      "view_bars": "Barre per la velocità lungo il pavimento e la velocità del bordo, al lancio e dopo ogni rimbalzo",
+      "view_touch": "La palla in tre rimbalzi: velocità del punto di contatto prima e dopo",
+      "bars": {
+        "hand": "Lancio",
+        "floor": "Pavimento",
+        "table": "Tavolo",
+        "along": "Velocità lungo il pavimento, m/s",
+        "edge": "Velocità del bordo per la rotazione, m/s",
+        "caption": "Barre verso l’alto: verso destra, sotto il tavolo, e rotazione in avanti. Verso il basso: ritorno e rotazione all’indietro. Si vedono il lancio e al massimo tre rimbalzi."
+      },
+      "touch": {
+        "caption": "Una palla con presa 1, lanciata senza rotazione. Vicino alla superficie la velocità del punto di contatto, tratteggiata prima, continua dopo. Dentro la palla la sua velocità dopo. Tutti i numeri sono multipli della sua velocità lungo il pavimento al lancio."
+      },
+      "at": {
+        "table": "Lei lancia una superball in obliquo verso il basso, in modo che passi sotto un tavolo. Rimbalza sul pavimento, poi da sotto contro il piano, poi di nuovo sul pavimento.",
+        "guess": "Prima provi a indovinare: esce dall’altra parte o torna indietro?"
+      },
+      "play": {
+        "title": "Lanciare sotto il tavolo",
+        "hint": "Indovini da dove esce la palla, poi avvii. Dopo la confronti con la palla liscia.",
+        "now": "Lungo il pavimento:",
+        "hand": "Mano",
+        "caption": "Vista di lato. Il cerchio tratteggiato mostra dove la mano lascia la palla. La palla è disegnata più grande di com’è, perché si veda la rotazione.",
+        "kind": "Palla",
+        "grip": "Presa",
+        "grip_hint": "Quanta parte della velocità del punto di contatto viene invertita da un rimbalzo. 1: tutta. 0: la palla riparte rotolando. −1: è perfettamente liscia e non cambia nulla.",
+        "lift": "Rimbalzo",
+        "lift_hint": "Quanta parte della velocità perpendicolare alla superficie resta dopo un rimbalzo.",
+        "spin": "Rotazione al lancio",
+        "spin_hint": "Giri al secondo. Più è in avanti, meno è all’indietro.",
+        "angle": "Angolo verso il basso",
+        "speed": "Velocità del lancio",
+        "along_tile": "Velocità lungo il pavimento, rispetto al lancio",
+        "bounces_tile": "Rimbalzi",
+        "deepest_tile": "Al massimo sotto il tavolo",
+        "end_spin_tile": "Rotazione alla fine",
+        "kept_tile": "Energia rimasta",
+        "friction_tile": "Coefficiente d’attrito necessario",
+        "kinds": {
+          "real": "Superball",
+          "ideal": "Ideale",
+          "smooth": "Perfettamente liscia"
+        },
+        "status": {
+          "guess": "La palla è nella mano. Da dove uscirà?",
+          "running": "La palla è in viaggio.",
+          "back": "Dopo il rimbalzo numero {{bounces}} la palla torna indietro. Va a {{speed}} m/s lungo il pavimento e passa al bordo del tavolo a {{height}} cm di altezza.",
+          "through": "Dopo il rimbalzo numero {{bounces}} la palla esce dall’altra parte, a {{speed}} m/s lungo il pavimento e a {{height}} cm di altezza.",
+          "stays": "Dopo {{bounces}} rimbalzi la palla è ancora sotto il tavolo. Qui non viene seguita oltre."
+        }
+      },
+      "model": {
+        "intro": "Conta il punto in cui la palla tocca la superficie. Appena la palla ruota, quel punto si muove in modo diverso da lei.",
+        "touch": "Sul pavimento la palla tocca con la parte bassa. La rotazione in avanti la muove all’indietro, da qui il meno. Contro il piano tocca con la parte alta, e la rotazione in avanti la muove in avanti, da qui il più.",
+        "reversed": "Il rimbalzo inverte la velocità di questo punto. La presa dice quanta ne torna.",
+        "grip": "Presa 1 vorrebbe dire perfettamente ruvida ed elastica. Con presa 0 il punto di contatto è fermo dopo il rimbalzo e la palla riparte rotolando. Con presa −1 continua a scivolare come prima.",
+        "kept": "L’attrito agisce proprio nel punto di contatto. Attorno a quel punto non può far girare nulla, quindi il momento angolare rispetto a esso resta uguale. Ciò che la palla perde in velocità lo guadagna in rotazione.",
+        "after": "Le due cose insieme danno la velocità e la rotazione dopo ogni rimbalzo.",
+        "numbers": "Una palla ideale senza rotazione conserva dopo il primo rimbalzo il 43 % della sua velocità lungo il pavimento. Dopo il tavolo vola all’indietro con il 63 %, dopo il terzo rimbalzo con il 97 %. La superball di questa pagina, con presa 0,76, torna con il 67 %. Nel modello una palla senza rotazione si gira sotto il tavolo appena la sua presa supera circa 0,36.",
+        "real": "Il fisico Rod Cross ha misurato la presa di 0,76 su una superball. Per una palla da tennis ha trovato valori da −0,51 a +0,24, secondo l’angolo e l’attrito. Questa pagina usa la stessa presa a ogni rimbalzo. Una palla vera può scivolare se arriva molto radente, e allora si gira meno bene.",
+        "bounce_link": "Come rimbalza una palla che va solo su e giù:"
+      },
+      "computed": {
+        "system": "Tra due rimbalzi la palla vola su una parabola e la sua rotazione non cambia. Per questo non servono passi di tempo: ogni rimbalzo ha una formula già pronta.",
+        "flight": "L’altezza dice quando la palla raggiunge il piano o il pavimento. Lì si inverte anche la sua velocità verso l’alto o verso il basso. Secondo il produttore, una superball rimbalza ogni volta al 92 % dell’altezza precedente. Ne risulta un rimbalzo di 0,96.",
+        "ideal": "Così prosegue la palla ideale senza rotazione: al lancio, dopo il pavimento, dopo il tavolo, dopo il pavimento. Meno vuol dire indietro.",
+        "friction": "Perché il punto di contatto non scivoli via serve abbastanza attrito. Con i valori iniziali il coefficiente d’attrito deve essere almeno 0,52, per un lancio a 30° già circa 1. Il modello non controlla se il Suo pavimento ce l’ha.",
+        "left_out": "Si suppongono 70 cm di spazio sotto il tavolo, un tavolo lungo 1,6 m, una palla piena di 5 cm di diametro e una mano a 45 cm dal pavimento, proprio al bordo del tavolo. Si trascurano l’aria, le gambe del tavolo, il suo spigolo, i lanci di lato e il breve tempo in cui la palla è schiacciata."
+      },
+      "sweet": {
+        "answer": "Una palla ruvida ed elastica torna indietro perché ogni rimbalzo inverte il moto del punto che tocca. Sotto il tavolo questo basta a girare tutta la palla.",
+        "steps": "1. Il pavimento respinge la parte bassa. La palla rallenta e prende una rotazione in avanti. 2. Al tavolo tocca con la parte alta. Per la rotazione questa avanza più in fretta della palla stessa. Invertita, trascina tutta la palla all’indietro. 3. Sul pavimento la nuova rotazione spinge la palla ancora una volta indietro.",
+        "rubber": "Per questo la gomma deve far presa, deformarsi lungo la superficie e tornare in forma. Una palla perfettamente liscia non prende rotazione. Esce dall’altra parte."
+      },
+      "symbols": {
+        "s": "velocità del punto di contatto lungo la superficie",
+        "v": "velocità della palla lungo il pavimento, positiva verso destra",
+        "R": "raggio della palla",
+        "omega": "velocità angolare, positiva in avanti",
+        "sides": "rimbalzo sul pavimento, rimbalzo contro il piano",
+        "s_both": "velocità del punto di contatto, prima e dopo",
+        "ex": "presa, il coefficiente di restituzione lungo la superficie",
+        "v_both": "velocità della palla lungo il pavimento, prima e dopo",
+        "omega_both": "velocità angolare, prima e dopo",
+        "pm": "più sul pavimento, meno al tavolo",
+        "share": "parte di m·R² che è il momento d’inerzia di una sfera piena",
+        "xy": "posizione del centro della palla, lungo il pavimento e in altezza",
+        "xy0": "posizione all’ultimo rimbalzo",
+        "t": "tempo dall’ultimo rimbalzo",
+        "w": "velocità verso l’alto, all’inizio del volo",
+        "w_both": "velocità verso l’alto all’arrivo e dopo il rimbalzo",
+        "g": "accelerazione di gravità",
+        "ey": "rimbalzo, il coefficiente di restituzione perpendicolare alla superficie",
+        "v0": "velocità lungo il pavimento al lancio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "superball": {
+          "grip": {
+            "title": "La presa misurata: 0,76",
+            "setting": "La superball di questa pagina, lanciata senza rotazione.",
+            "reads": "Il coefficiente di restituzione lungo la superficie: la velocità del punto di contatto dopo, divisa per quella prima, con il segno cambiato.",
+            "why": "Controlla se il primo rimbalzo inverte il punto di contatto quanto ha misurato Cross."
+          },
+          "twice": {
+            "title": "Ideale vuol dire il doppio della rotazione",
+            "setting": "Una palla ideale contro una che dopo il rimbalzo rotola.",
+            "reads": "Una palla perfettamente elastica dopo il rimbalzo ruota due volte più in fretta di una con presa 0.",
+            "why": "Controlla la rotazione dopo il primo rimbalzo con presa 1 contro quella con presa 0."
+          },
+          "billiard": {
+            "title": "All’indietro dopo il tavolo: −0,633",
+            "setting": "Una palla ideale senza rotazione, dopo pavimento e tavolo.",
+            "reads": "Così moto e rotazione si scambiano in un rimbalzo senza scivolamento. W è la velocità pesata del bordo; il suo segno cambia tra pavimento e tavolo.",
+            "why": "Controlla la velocità dopo il secondo rimbalzo con una formula della matematica. A mano: 9/49 − 40/49 = −31/49."
+          },
+          "energy": {
+            "title": "La palla ideale non perde energia",
+            "setting": "Una palla ideale, dal lancio al bordo del tavolo.",
+            "reads": "Volo, rotazione e altezza insieme: la somma resta uguale.",
+            "why": "Controlla che tre rimbalzi distribuiscano soltanto l’energia in altro modo. La palla di Garwin conserva la sua energia cinetica, quindi deve risultare 1."
+          },
+          "height": {
+            "title": "Ogni rimbalzo alto il 92 %",
+            "setting": "La superball di questa pagina al primo rimbalzo.",
+            "reads": "L’altezza va con il quadrato della velocità verso l’alto.",
+            "why": "Controlla il rimbalzo contro la parola del produttore. La pagina arrotonda √0,92 a 0,96, che dà 0,9216."
+          },
+          "third": {
+            "title": "Dopo tre rimbalzi: indietro con il 97 %",
+            "setting": "Una palla ideale senza rotazione, dopo pavimento, tavolo e pavimento.",
+            "reads": "A ogni rimbalzo restano uguali due cose: il momento angolare rispetto al punto di contatto e l’energia. Più vale sul pavimento, meno al tavolo.",
+            "why": "Controlla la risposta alla domanda della pagina per un’altra via. A mano: −333/343 = −0,971.",
+            "step": "Il riassunto di Garwin dice solo che la palla torna alla mano. Qui le due condizioni, momento angolare ed energia, sono risolte per ogni rimbalzo. Ci sono sempre esattamente due soluzioni: lo stato di prima e quello di dopo."
+          }
+        }
+      },
+      "symbols": {
+        "superball_ex": "presa, il coefficiente di restituzione lungo la superficie",
+        "superball_s": "velocità del punto di contatto, prima e dopo",
+        "superball_v": "velocità della palla lungo il pavimento",
+        "superball_R": "raggio della palla",
+        "superball_omega": "velocità angolare della palla",
+        "superball_omega1": "velocità angolare dopo il rimbalzo",
+        "superball_u": "velocità lungo la superficie, prima e dopo",
+        "superball_W": "velocità del bordo per γ, prima e dopo",
+        "superball_cs": "numeri della trasformazione, 3/7 e 0,904 per una sfera piena",
+        "superball_gamma": "radice quadrata della parte 2/5 della sfera piena",
+        "superball_E": "energia della palla, prima e dopo",
+        "superball_m": "massa della palla",
+        "superball_w": "velocità verso l’alto o verso il basso",
+        "superball_g": "accelerazione di gravità",
+        "superball_y": "altezza del centro della palla",
+        "superball_h": "altezza del rimbalzo, prima e dopo",
+        "superball_ey": "rimbalzo, il coefficiente di restituzione perpendicolare alla superficie"
+      }
+    }
+  }
+}

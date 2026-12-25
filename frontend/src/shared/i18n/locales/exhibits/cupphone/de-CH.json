@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "cupphone": {
+      "at": {
+        "cups": "Zwei Pappbecher, dazwischen ein Baumwollfaden: Mehr braucht dieses Telefon nicht, auch keinen Strom. Eine Person spricht leise in den einen Becher, die andere hält sich den zweiten ans Ohr.",
+        "taut": "Der Faden muss gespannt sein und darf nichts berühren. Lassen Sie ihn durchhängen, oder fassen Sie ihn in der Mitte an, und das Gespräch ist zu Ende.",
+        "you": "Hier sehen Sie beide Wege der Stimme zugleich, den durch den Faden und den durch die Luft. Ziehen Sie dann einmal so fest, wie es geht: Hilft das?"
+      },
+      "view_scene": "Zwei Personen mit je einem Becher, dazwischen der Faden; ein Ruck läuft den Faden entlang, während sich der Schall in der Luft in Kreisen ausbreitet",
+      "view_levels": "Wie laut die Stimme in jeder Entfernung ankommt: durch den Faden fällt der Pegel langsam, durch die Luft steil",
+      "view_pull": "Wie viel vom Schall des einen Bechers im anderen ankommt, je nach Zug am Faden: am meisten bei etwa 0.6 bis 1 N",
+      "scene": {
+        "time": "Zeit: {{n}} ms",
+        "thread": "Faden: {{n}} dB",
+        "air": "Luft: {{n}} dB",
+        "nothing": "Faden: nichts"
+      },
+      "chart": {
+        "axis_distance": "Entfernung, m",
+        "axis_pull": "Zug, N",
+        "thread": "durch den Faden",
+        "air": "durch die Luft",
+        "levels_caption": "Die Punkte sind Ihr Telefon. Die gestrichelte Linie bei 30 dB steht für eine stille Umgebung; diese Grenze haben wir angenommen. Ist der Faden festgehalten oder schlaff, so fehlt seine Linie. Liegt er bei grösserer Länge am Boden, so endet sie dort.",
+        "pull_caption": "Pegel im Becher der Hörenden gegenüber dem Becher der Sprechenden, mit 7.5 m Faden. Neun Werte, von uns auf etwa 1 dB genau von der Kurve abgelesen, die Onizuka in Abbildung 8 durch seine Messpunkte zog. Einzelne Messpunkte liegen rund 2 dB daneben."
+      },
+      "play": {
+        "title": "Sprechen Sie leise",
+        "hint": "Schauen Sie zuerst, welcher Weg schneller ist und was am Ohr ankommt. Halten Sie dann den Faden fest, und ziehen Sie am Schluss kräftig daran.",
+        "caption": "Ein Laut, stark verlangsamt: Durch die Luft dauert der Weg im Film immer sechs Sekunden. Der Ruck im Faden ist stark vergrössert. Der Ring um den Kopf zeigt, dass der Laut angekommen ist und sich von der Stille abhebt. Die Höhen sind massstäblich, die Entfernung ist gestaucht.",
+        "thread": "Der Faden ist",
+        "pull": "Zug am Faden",
+        "pull_hint": "1 N ist etwa das Gewicht einer Tafel Schokolade von 100 g.",
+        "length": "Länge des Fadens",
+        "length_hint": "Gemessen ist der Faden von 5 bis 60 m. Darüber rechnen wir gleich weiter.",
+        "level": "Stimme in 1 m Abstand",
+        "level_hint": "30 dB sind ein Flüstern, 60 dB ein gewöhnliches Gespräch. Vom Flüstern bringt ein echter Faden weniger, als hier steht: Es ist reich an hohen Tönen.",
+        "thread_db": "Am Ohr durch den Faden",
+        "air_db": "Am Ohr durch die Luft",
+        "thread_ms": "Ankunft durch den Faden",
+        "air_ms": "Ankunft durch die Luft",
+        "pluck_ms": "Ein Zupfen käme an nach",
+        "pluck_note": "quer zum Faden, nicht längs",
+        "sag": "Durchhang in der Mitte",
+        "unsteady": "so schwach gezogen, schwankte die Welle in der Messung",
+        "threads": {
+          "free": "gespannt",
+          "held": "festgehalten",
+          "slack": "schlaff"
+        },
+        "status": {
+          "heard": "Im Modell bringt der Faden die Stimme mit rund {{thread}} dB ans Ohr. Durch die Luft kämen rund {{air}} dB an, und das ginge in der angenommenen Stille unter.",
+          "both": "Im Modell bringt der Faden die Stimme mit rund {{thread}} dB ans Ohr. Auch durch die Luft ist sie zu hören, mit rund {{air}} dB.",
+          "faint": "Der Faden trägt, aber es kommen nur rund {{thread}} dB an: zu wenig für die angenommene Stille. Durch die Luft wären es rund {{air}} dB.",
+          "slack": "Der Faden ist schlaff. Der Becher bewegt nur das lose Ende, und nichts kommt an. Durch die Luft wären es rund {{air}} dB.",
+          "ground": "So lang und so schwach gezogen liegt der Faden in der Mitte am Boden, und im Modell kommt dort nichts durch. Bei diesem Zug bliebe er bis {{longest}} m Länge frei. Durch die Luft wären es rund {{air}} dB.",
+          "held": "Die Hand hält den Faden fest, und im Modell kommt dahinter nichts mehr an. Durch die Luft wären es rund {{air}} dB."
+        }
+      },
+      "model": {
+        "along_intro": "Die Stimme lässt den Becherboden zittern, und der Boden zieht am Faden: einmal etwas stärker, einmal etwas schwächer. Dieses Mehr und Weniger an Zug läuft den Faden entlang. Seine Teilchen bewegen sich dabei in der Richtung, in der die Welle läuft; so etwas heisst Längswelle. Auch der Schall in der Luft ist eine.",
+        "along": "Eine Längswelle ist in einem steifen, leichten Stoff schnell. Der Zug am Faden kommt in der Formel nicht vor.",
+        "along_numbers": "In Baumwollfaden wurden 3230 m/s gemessen, gut neunmal so viel wie in der Luft mit 343 m/s. Über 30 m sind das 9.3 ms statt 87 ms.",
+        "across": "Zupft man den Faden, so läuft eine andere Welle, quer zu ihm wie auf einer Gitarrensaite. Sie wird schneller, wenn man stärker zieht.",
+        "across_numbers": "Mit 1 N Zug bräuchte sie für 30 m 244 ms. Als Onizuka stärker zog, kam das Echo im Faden trotzdem gleich schnell zurück. Die Stimme läuft also längs.",
+        "air_intro": "In der Luft breitet sich der Schall nach allen Seiten aus. Dieselbe Energie verteilt sich auf eine immer grössere Kugel.",
+        "air": "Der Pegel durch die Luft: Mit jeder Verdoppelung der Entfernung sinkt er um 6 dB. In 30 m Entfernung ist die Schallstärke noch ein Neunhundertstel von der in 1 m.",
+        "thread_intro": "Im Faden gibt es keine Seiten, nach denen sich die Welle ausbreiten könnte. Sie verliert nur, was der Faden selbst schluckt: gemessen 0.1 dB je Meter. Nach 30 m ist noch die Hälfte der Energie da.",
+        "thread": "Der Pegel durch den Faden. Die 26 dB sind der Vorsprung im Becher: Dessen Boden ist nach unserer Annahme nur 5 cm vom Mund entfernt. Das Glied e(T) fasst beide Becher und die ersten 7.5 m Faden zusammen; es stammt aus der Messung.",
+        "thread_numbers": "Eine Stimme von 45 dB hat im Becher 71 dB. Becher und Faden nehmen bei 1 N und 30 m rund 6 dB weg, es bleiben 65 dB. Durch die Luft wären es 15 dB.",
+        "sag_intro": "Ein Faden hat Gewicht und hängt immer etwas durch. Berührt er den Boden, so geht die Bewegung dort verloren.",
+        "sag": "Der Durchhang in der Mitte: Er wächst mit dem Quadrat der Länge und schrumpft mit dem Zug.",
+        "sag_numbers": "Mit 1 N hängt der Faden bei 30 m um 7 cm durch, bei 100 m um 81 cm. Halten beide ihre Becher 1.2 m hoch, so liegt er ab 122 m am Boden."
+      },
+      "symbols": {
+        "c": "Geschwindigkeit der Längswelle",
+        "E": "Steifigkeit des Fadenstoffs (Elastizitätsmodul)",
+        "rho": "Dichte des Fadenstoffs",
+        "v": "Geschwindigkeit der Querwelle",
+        "T": "Zug am Faden",
+        "mu": "Masse des Fadens je Meter",
+        "SA": "Pegel am Ohr durch die Luft",
+        "S": "Pegel der Stimme in 1 m Abstand",
+        "L": "Länge des Fadens, Abstand der Personen",
+        "SF": "Pegel am Ohr durch den Faden",
+        "e": "Pegel im zweiten Becher gegenüber dem ersten, bei 7.5 m Faden",
+        "d": "Durchhang in der Mitte",
+        "g": "Fallbeschleunigung"
+      },
+      "computed": {
+        "source": "Alles, was hier der Faden tut, stützt sich auf eine Arbeit: Shiro Onizuka mass 1986 in Osaka Telefone aus Pappbechern und Baumwollfaden, mit einem Lautsprecher im einen Becher und Mikrofonen in beiden. Andere Fäden und Becher geben andere Zahlen. Eine zweite Messreihe derselben Arbeit weicht von unserer Rechnung um bis zu 5 dB ab.",
+        "chosen": "Angenommen sind der Abstand von 5 cm zwischen Mund und Becherboden, die Höhe von 1.2 m und die 30 dB der stillen Umgebung. Dass der Mund so nah wie ein Punkt strahlt, ist grob; die 26 dB sind deshalb eine Schätzung. Für den Weg durch die Luft rechnen wir, als spräche die Person ohne Becher vor dem Mund.",
+        "pitch": "Die Pegel gelten für Töne von 100 bis 1000 Hz. Darüber wurde der Faden in der Messung rasch schlechter. Eine Stimme klingt durch den Faden darum dumpfer, und ein Flüstern, das viel höheres Zischen enthält, kommt schwächer an als gerechnet.",
+        "left_out": "Weggelassen sind Boden, Wände und Wind auf dem Weg durch die Luft. Eine leichte Berührung liesse in Wirklichkeit etwas durch; unsere Hand hält den Faden ganz fest."
+      },
+      "sweet": {
+        "answer": "Der Becher fängt die Stimme auf, bevor sie sich verteilt. Sein Boden macht daraus ein Ziehen und Nachlassen am Faden, und dieses läuft den Faden entlang bis zum anderen Becher. Dessen Boden bewegt sich im selben Takt und macht daraus wieder Schall. Der Trick ist der Faden als schmaler Weg: Was in der Luft nach allen Seiten verloren geht, bleibt in ihm beisammen.",
+        "account": "Bei 30 m und 1 N Zug bringt der Faden im Modell rund 49 dB mehr als die Luft. Davon stammen 26 dB vom Becher so nah am Mund und 29.5 dB davon, dass sich der Schall nicht ausbreitet. Rund 6 dB gehen in Bechern und Faden wieder verloren.",
+        "along": "Gespannt muss der Faden sein, weil er nur ziehen kann und nicht schieben. Hängt er schlaff, so holt der Becher bloss lose Schnur ein. Hält ihn eine Hand fest, so bleibt die Bewegung an ihr hängen.",
+        "pull": "Aber fester ist nicht besser. Am meisten kam in der Messung bei etwa 0.6 bis 1 N an, dem Gewicht von 60 bis 100 g; Onizuka selbst nennt rund 100 g. Zieht man statt mit 1 N mit 9.8 N, also mit dem Gewicht von einem Kilogramm, so sind es 18 dB weniger. Warum, liess sich aus der Messung allein nicht sagen. Onizuka vermutet, dass ein zu straffer Becherboden kaum noch schwingt und ein zu loser Faden Spiel hat.",
+        "far": "Und wie weit reicht es? In einem Versuch an einem Fluss verstand Onizuka Sprache noch über 800 m deutlich. Dann riss der Faden.",
+        "whisper": "Auch zwei grosse Schalen halten ein Flüstern beisammen, ganz ohne Faden:",
+        "string": "Und das ist die andere Welle, die quer zum Faden:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cupphone": {
+          "echo": {
+            "title": "Das Echo im Faden: 37.4 ms",
+            "setting": "Gespannter Faden von 60.4 m; ein kurzer Laut läuft hin und zurück.",
+            "reads": "Onizuka mass für Hin- und Rückweg 37.4 ms, bei zwei Aufnahmen.",
+            "why": "Prüft, wie schnell die Stimme im Faden läuft."
+          },
+          "pluck": {
+            "title": "Die Querwelle: 175 m/s",
+            "setting": "Ein Zug mit dem Gewicht von 200 g an einem Faden von 0.064 g je Meter.",
+            "reads": "Onizuka rechnet für diesen Faden 175 m/s aus und schliesst daraus, dass die viel schnellere Stimme nicht quer läuft.",
+            "why": "Prüft die Formel für das Zupfen."
+          },
+          "decay": {
+            "title": "Was ein Meter Faden schluckt",
+            "setting": "Derselbe Zug; verglichen werden 10 m und 60 m Faden.",
+            "reads": "Onizuka: 0.1 dB je Meter entsprechen einer Abklingkonstante von 0.023 je Meter.",
+            "why": "Prüft, dass der Verlust im Faden mit jedem Meter denselben Anteil nimmt."
+          },
+          "doubling": {
+            "title": "Doppelt so weit durch die Luft: 6.02 dB weniger",
+            "setting": "Eine Stimme von 45 dB, gehört in 30 m und in 60 m.",
+            "reads": "Laut Wikipedia halbiert sich der Schalldruck einer Punktquelle bei doppelter Entfernung; der Pegel sinkt um 6.02 dB.",
+            "why": "Prüft den Weg durch die Luft."
+          },
+          "sag": {
+            "title": "Der Durchhang: 7.3 cm",
+            "setting": "30 m Faden, mit 1 N gezogen.",
+            "reads": "Laut Wikipedia hängt ein Seil mit gleichmässiger Last als Parabel durch: y = w/(2T)·x².",
+            "why": "Prüft, wann der Faden am Boden liegt.",
+            "step": "In die Parabel wird die halbe Länge von 15 m eingesetzt, dazu das Gewicht des Fadens aus seiner Masse von 0.066 g je Meter. Die Formel gilt für kleinen Durchhang."
+          },
+          "gain": {
+            "title": "Der Gewinn über die Luft: 46.8 dB",
+            "setting": "Eine Stimme von 45 dB, 30 m Faden, ein Zug mit dem Gewicht von 200 g.",
+            "reads": "Die Kurve in Onizukas Abbildung 8 zeigt bei 200 g rund −6.5 dB; dazu kommen 0.1 dB je Meter und das Gesetz der Luft.",
+            "why": "Prüft die ganze Rechnung vom Mund bis zum Ohr.",
+            "step": "Von 5 cm bis 30 m verliert die Luft 55.6 dB. Davon ab gehen 6.5 dB für die Becher mit 7.5 m Faden und 2.25 dB für die übrigen 22.5 m."
+          }
+        }
+      },
+      "symbols": {
+        "cupphone_t": "Zeit für Hin- und Rückweg",
+        "cupphone_L": "Länge des Fadens",
+        "cupphone_c": "Geschwindigkeit der Längswelle",
+        "cupphone_v": "Geschwindigkeit der Querwelle",
+        "cupphone_T": "Zug am Faden",
+        "cupphone_mu": "Masse des Fadens je Meter",
+        "cupphone_I": "Schallstärke nach der Strecke x",
+        "cupphone_I0": "Schallstärke am Anfang",
+        "cupphone_a": "Abklingkonstante",
+        "cupphone_x": "Strecke im Faden",
+        "cupphone_dS": "Unterschied der Pegel",
+        "cupphone_d": "Durchhang in der Mitte",
+        "cupphone_g": "Fallbeschleunigung",
+        "cupphone_G": "Gewinn des Fadens gegenüber der Luft",
+        "cupphone_e": "Pegel im zweiten Becher gegenüber dem ersten, bei 7.5 m Faden"
+      }
+    }
+  }
+}

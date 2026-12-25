@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "iodineclock": {
+      "view_scene": "Due becher con liquido limpido o blu, sotto ciascuno una barra per l’aiutante, e l’orologio",
+      "view_inside": "Quantità di aiutante, di iodio formato e di iodio rimasto nel becher di sinistra nel tempo",
+      "view_warmth": "Attesa fino al blu secondo la temperatura, con quattro tempi misurati",
+      "scene": {
+        "reference": "Confronto",
+        "you": "Il Suo becher",
+        "helper": "Aiutante"
+      },
+      "at": {
+        "pour": "Davanti a Lei ci sono due becher. In ciascuno si versano insieme due liquidi limpidi. Per un po’ non si vede nulla. Poi il contenuto diventa blu scuro in pochi secondi.",
+        "history": "Il blu è iodio con amido; l’amido è in uno dei due liquidi. Hans Heinrich Landolt fu il primo a osservare un simile orologio allo iodio, nel 1886, con sostanze diverse da queste.",
+        "you": "A sinistra c’è sempre la stessa miscela, per confronto. A destra mescola Lei e sceglie la temperatura."
+      },
+      "play": {
+        "title": "Versare e aspettare",
+        "hint": "Provi prima a indovinare: quale becher diventa blu per primo? All’inizio quello di destra ha metà dello ioduro di quello di sinistra.",
+        "caption": "La barra mostra quanto aiutante è rimasto. Quanto scuro appare il blu a seconda dello iodio è disegnato, non calcolato.",
+        "iodide": "Ioduro",
+        "iodide_hint": "Da esso si forma lo iodio. A sinistra ce ne sono 42,1 mmol/l. L’unità mmol/l conta le particelle per litro; 1 mmol/l sono 1000 µmol/l.",
+        "persulfate": "Persolfato",
+        "persulfate_hint": "Trasforma lo ioduro in iodio. A sinistra ce ne sono 42,1 mmol/l.",
+        "thiosulfate": "Aiutante (tiosolfato)",
+        "thiosulfate_hint": "Ritrasforma lo iodio in ioduro e così si consuma. A sinistra ce ne sono 1,26 mmol/l. A zero non c’è aiutante.",
+        "celsius": "Temperatura",
+        "wait": "Il Suo becher: blu dopo",
+        "reference": "Confronto: blu dopo",
+        "rate": "Iodio che si forma",
+        "rate_note": "all’inizio, nel Suo becher",
+        "undone": "Iodio tolto dall’aiutante",
+        "undone_note": "in tutto, nel Suo becher",
+        "seen": "Iodio già visibile",
+        "turn": "Dalla fine dell’aiutante al blu",
+        "status": {
+          "ready": "I due becher sono appena stati riempiti. L’orologio è ancora fermo.",
+          "none": "I due becher sono limpidi. Lo iodio si forma già, ma ne rimane ancora troppo poco.",
+          "reference": "Il becher di confronto è blu, dopo {{reference}}. Il Suo è ancora limpido.",
+          "you": "Il Suo becher è blu, dopo {{you}}. Quello di confronto è ancora limpido.",
+          "both": "Entrambi sono blu. Il Suo becher ha aspettato {{ratio}} volte il tempo di quello di confronto."
+        }
+      },
+      "inside": {
+        "time": "tempo in s",
+        "amount": "quantità in mmol/l",
+        "blue": "blu",
+        "helper": "aiutante",
+        "made": "tutto lo iodio",
+        "free": "iodio rimasto",
+        "caption": "Il becher di sinistra nel modello. Tratteggiato: tutto lo iodio formato fino a quel momento. Si forma fin dall’inizio, a ritmo quasi costante."
+      },
+      "warmth": {
+        "celsius": "temperatura in °C",
+        "wait": "tempo fino al blu in s",
+        "caption": "Linea: il modello. Punti: tempi da una relazione di laboratorio, ciascuno la media di due prove, con 42,1 mmol/l di ioduro e 21,1 mmol/l di persolfato. A 21 °C il modello impiega il 22 % in più di quanto misurato."
+      },
+      "model": {
+        "answer": "Il liquido non aspetta davvero. Fin dal primo istante avvengono due reazioni: una lenta forma iodio, una veloce lo toglie. Si vede qualcosa solo quando a quella veloce finisce la sostanza.",
+        "slow": "La reazione lenta: il persolfato toglie elettroni allo ioduro. Si formano solfato e iodio.",
+        "fast": "La reazione veloce: il tiosolfato, l’aiutante, restituisce gli elettroni allo iodio. Lo iodio torna ioduro e l’aiutante è consumato.",
+        "rate_intro": "Quanto dura lo decide la reazione lenta.",
+        "rate": "Più persolfato e più ioduro ci sono, più iodio si forma al secondo.",
+        "wait": "Due particelle di aiutante tolgono uno iodio. Quando si è formato metà iodio rispetto all’aiutante iniziale, l’aiutante è finito. La formula vale finché si consuma poco persolfato; nel becher di sinistra fino ad allora è l’1,5 %.",
+        "order": "Così l’orologio rivela da che cosa dipende la reazione. Metà ioduro vuol dire il doppio dell’attesa, e metà persolfato pure: la reazione è del primo ordine in entrambi. Con metà aiutante il becher di sinistra impiega nel modello solo 50 s invece di 97.",
+        "warmth": "Il calore accelera la reazione lenta. Con 10 °C in più che nel becher di sinistra, nel modello va due volte più veloce: il blu arriva dopo 48 s invece di 97.",
+        "pulse": "Questo orologio batte una volta, poi l’aiutante è finito. Ci sono anche miscele che cambiano colore di continuo:",
+        "pulse_link": "La reazione pulsante"
+      },
+      "computed": {
+        "before": "Finché c’è aiutante, ogni ioduro consumato torna subito. Lo ioduro resta quindi uguale, solo il persolfato diminuisce.",
+        "gone": "Il persolfato cala in modo esponenziale. Ricavando il tempo si trova quando l’aiutante è finito: nel becher di sinistra dopo 94 s.",
+        "after": "Poi lo iodio rimane, e ogni iodio costa due ioduri. Anche questa equazione si risolve in forma chiusa, senza passi di tempo.",
+        "seen": "Il becher conta come blu da 20 µmol/l di iodio rimasto. Con l’amido se ne vede già così poco, scrive Wikipedia.",
+        "sources": "La velocità della reazione viene da una relazione di laboratorio del Montgomery College (2010): la retta per quattro temperature da 10 a 40 °C. Sotto e sopra è prolungata. Il modello segue questa retta e non i singoli tempi. Perciò a 21 °C impiega dal 22 al 28 % in più dei tre esperimenti della relazione; alle altre temperature lo scarto è al massimo del 4 %.",
+        "left_out": "Sono tralasciati: il mescolamento, lo iodio che si lega allo ioduro, i sali che accelerano la reazione e il blu dell’amido che impallidisce al caldo. La reazione veloce è considerata istantanea."
+      },
+      "sweet": {
+        "trick": "Nel becher di sinistra si forma iodio fin dal primo secondo. L’aiutante lo toglie appena arriva: 630 µmol/l, oltre trenta volte quanto se ne potrebbe vedere. Solo l’aiutante diminuisce, ed è incolore.",
+        "sudden": "Dopo 94 s, nel modello, è esaurito. Lo iodio non sparisce più, e 3 s dopo si vede il blu, dopo 97 s. In laboratorio la stessa miscela diventò blu già dopo 75,6 s. Senza alcun aiutante, nel modello, succederebbe già 3 s dopo aver versato.",
+        "clock": "L’aiutante è dunque l’orologio: la sua quantità misura quanto iodio deve formarsi prima che lo si veda."
+      },
+      "symbols": {
+        "persulfate": "persolfato",
+        "iodide": "ioduro",
+        "sulfate": "solfato",
+        "iodine": "iodio",
+        "thiosulfate": "tiosolfato, l’aiutante",
+        "tetrathionate": "tetrationato",
+        "r": "iodio che si forma per litro e secondo",
+        "k": "costante di velocità della reazione lenta",
+        "P": "persolfato",
+        "I": "ioduro",
+        "t": "tempo da quando si è versato",
+        "S": "aiutante all’inizio",
+        "A": "fattore preesponenziale",
+        "E": "energia di attivazione",
+        "R": "costante dei gas",
+        "T": "temperatura assoluta",
+        "P0": "persolfato all’inizio",
+        "y": "iodio rimasto",
+        "P1": "persolfato quando l’aiutante è finito"
+      }
+    },
+    "checks": {
+      "cases": {
+        "iodineclock": {
+          "forty_degrees": {
+            "title": "40 °C: blu dopo 52 s",
+            "setting": "42,1 mmol/l di ioduro, 21,1 mmol/l di persolfato, 1,26 mmol/l di aiutante, 39,85 °C (313 K).",
+            "reads": "La relazione di laboratorio dà per questa miscela un tempo di 52 s.",
+            "why": "Controlla l’attesa al caldo. Il modello segue la retta per quattro temperature e dà 53,9 s."
+          },
+          "thirty_degrees": {
+            "title": "30 °C: blu dopo 108 s",
+            "setting": "La stessa miscela a 29,85 °C (303 K).",
+            "reads": "La relazione di laboratorio dà per essa un tempo di 107,8 s.",
+            "why": "Controlla l’attesa a una seconda temperatura. Il modello dà 103,9 s."
+          },
+          "half_iodide": {
+            "title": "Metà ioduro: il doppio del tempo",
+            "setting": "21,1 invece di 42,1 mmol/l di ioduro, il resto come il confronto, a 20,85 °C (294 K).",
+            "reads": "La relazione dà 153,9 e 75,6 s.",
+            "why": "Controlla come l’attesa dipende dallo ioduro: 2,04 volte misurata, 2,00 volte nel modello."
+          },
+          "energy": {
+            "title": "Energia di attivazione: 51,4 kJ/mol",
+            "setting": "La miscela dell’inizio.",
+            "reads": "Un laboratorio di Karachi misurò nel 1979 51,39 kJ/mol, senza sale aggiunto.",
+            "why": "Controlla quanto agisce il calore, con una seconda fonte. La pagina usa 51,7 kJ/mol."
+          },
+          "ten_degrees": {
+            "title": "10 °C in più: due volte più veloce",
+            "setting": "La miscela dell’inizio; si confrontano 294 e 304 K.",
+            "reads": "La relazione dà la retta del logaritmo della costante di velocità. Come regola pratica Wikipedia indica un fattore da due a tre.",
+            "why": "Controlla l’effetto della temperatura.",
+            "step": "Due punti della retta, sottratti l’uno dall’altro, danno il logaritmo del rapporto, qui 2,01."
+          },
+          "summed": {
+            "title": "Passo per passo: 193 s",
+            "setting": "La miscela dell’inizio.",
+            "reads": "La relazione dice la reazione del primo ordine in entrambe le sostanze, Oxford descrive la fine dell’aiutante, Wikipedia la quantità di iodio visibile.",
+            "why": "Controlla la formula chiusa della pagina con una somma a piccoli passi.",
+            "step": "Ogni piccola quantità di iodio impiega il tempo che si ottiene dividendola per la velocità. Si somma fino alla fine dell’aiutante e oltre, finché rimangono 20 µmol/l."
+          }
+        }
+      },
+      "symbols": {
+        "iodineclock_t": "tempo fino al blu",
+        "iodineclock_S": "aiutante all’inizio",
+        "iodineclock_k": "costante di velocità",
+        "iodineclock_P": "persolfato",
+        "iodineclock_I": "ioduro",
+        "iodineclock_thalf": "tempo con metà ioduro",
+        "iodineclock_twhole": "tempo con tutto lo ioduro",
+        "iodineclock_A": "fattore preesponenziale",
+        "iodineclock_E": "energia di attivazione",
+        "iodineclock_R": "costante dei gas",
+        "iodineclock_T": "temperatura assoluta",
+        "iodineclock_k1": "costante di velocità, più freddo",
+        "iodineclock_k2": "costante di velocità, più caldo",
+        "iodineclock_T1": "temperatura più bassa",
+        "iodineclock_T2": "temperatura più alta",
+        "iodineclock_dx": "piccola quantità di iodio"
+      }
+    }
+  }
+}

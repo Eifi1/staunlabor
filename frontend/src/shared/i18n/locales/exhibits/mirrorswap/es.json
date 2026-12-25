@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "mirrorswap": {
+      "at": {
+        "mirror": "Usted está ante un espejo y extiende el brazo derecho hacia un lado. El brazo de la imagen apunta al mismo lado y la cabeza está arriba. Solo la nariz apunta hacia usted.",
+        "turn": "Para decir qué está cambiado, compara la imagen consigo. Para ello tendría que estar donde está la imagen y mirar como ella. A la derecha del dibujo se gira para lograrlo: da la vuelta andando o se vuelca cabeza abajo.",
+        "look": "Fíjese en cuál de las tres partes de color sigue sin coincidir al final. Después ponga el espejo en el suelo o tome dos espejos que formen un rincón."
+      },
+      "view_scene": "A la izquierda, usted ante el espejo y su imagen detrás; a la derecha, usted mismo, según cuánto se ha girado. La cabeza, la nariz y la mano derecha están en color.",
+      "view_sheets": "Lo que el espejo muestra de la escritura R7: en una lámina transparente, en una hoja vuelta y en una hoja volcada.",
+      "scene": {
+        "head": "cabeza",
+        "nose": "nariz",
+        "hand": "mano derecha",
+        "you": "Usted",
+        "image": "Imagen",
+        "turned": "Usted, girado"
+      },
+      "sheets": {
+        "foil": "Transparente",
+        "round": "Hoja, vuelta",
+        "over": "Hoja, volcada",
+        "caption": "Lo que muestra un espejo en la pared. La lámina transparente queda como usted la lee; la hoja hay que girarla antes hacia el espejo."
+      },
+      "play": {
+        "title": "En el lugar de la imagen",
+        "hint": "Gírese hasta estar como la imagen. ¿Qué sigue sin coincidir?",
+        "mirror": "Espejo",
+        "mirrors": {
+          "wall": "en la pared",
+          "floor": "en el suelo",
+          "side": "a su lado",
+          "corner": "rincón de dos"
+        },
+        "turn": "Usted se gira",
+        "turns": {
+          "round": "andando",
+          "over": "cabeza abajo"
+        },
+        "caption": "A la izquierda, usted y la imagen, donde parece estar. A la derecha, usted solo, girado en el sitio. La línea discontinua es la dirección en la que la imagen está cambiada respecto a usted girado.",
+        "angle": "Giro",
+        "angle_hint": "A 180° ha dado media vuelta.",
+        "joint": "Arista del rincón, inclinada",
+        "joint_hint": "A 0° la arista entre los dos espejos está vertical; a 90°, horizontal.",
+        "head_tile": "Cabeza: diferencia",
+        "nose_tile": "Nariz: diferencia",
+        "hand_tile": "Mano derecha: diferencia",
+        "hands_tile": "Determinante",
+        "becomes_left": "En la imagen, la mano derecha pasa a ser izquierda.",
+        "stays_right": "En la imagen, la mano derecha sigue siendo derecha.",
+        "sight_tile": "Dirección cambiada, desde la línea de visión",
+        "status": {
+          "only_nose": "La cabeza y la mano derecha coinciden; solo la nariz apunta al revés: están cambiados delante y detrás.",
+          "only_hand": "La cabeza y la nariz coinciden; solo la mano derecha apunta al otro lado: están cambiadas izquierda y derecha.",
+          "only_head": "La nariz y la mano derecha coinciden; solo la cabeza apunta al revés: están cambiados arriba y abajo.",
+          "between": "Todavía no coincide todo. Siempre queda una dirección cambiada: la discontinua.",
+          "all_opposite": "La cabeza, la nariz y la mano derecha apuntan las tres al revés: con este giro, todas las direcciones están cambiadas.",
+          "rotatable": "Aquí nada está reflejado, solo girado: con un giro adecuado coincidiría todo.",
+          "all_same": "La cabeza, la nariz y la mano derecha coinciden: la imagen le muestra a usted, solo girado y no reflejado."
+        }
+      },
+      "sweet": {
+        "trick": "El espejo no sabe de izquierda ni de derecha. En la pared solo invierte delante y detrás. De izquierda y derecha habla usted cuando se imagina en el lugar de la imagen. Si llega allí andando alrededor, coinciden la cabeza y la nariz, y la diferencia se queda en la mano. Si se vuelca cabeza abajo, coinciden la nariz y la mano, y el mismo espejo habría cambiado arriba y abajo.",
+        "sheet": "Con la escritura sí se gira algo de verdad. Una hoja que usted está leyendo da la espalda al espejo. Si la vuelve como la página de un libro, la escritura aparece en el espejo de derecha a izquierda; si la vuelca hacia arriba, aparece cabeza abajo. La escritura en una lámina transparente no hace falta girarla, y en el espejo sigue siendo legible.",
+        "people": "Hasta aquí la geometría. Lo que ocurre en la mente es objeto de debate. En los experimentos de Takano y Tanaka (2007), casi todos vieron los caracteres reflejados con izquierda y derecha cambiadas, pero una parte considerable no vio así a una persona reflejada. Según sus resultados, esto indica que detrás no hay un solo proceso, sino varios distintos."
+      },
+      "model": {
+        "flip": "Un espejo delante de usted deja la derecha y el arriba como están e invierte la línea de visión.",
+        "flip_more": "En el suelo invierte en cambio y: la imagen está cabeza abajo, como una montaña en un lago. A su lado invierte x, y entonces sí cambia de verdad izquierda y derecha.",
+        "normal": "Para un espejo en cualquier posición: de cada dirección se invierte la parte perpendicular al espejo.",
+        "normal_more": "El espejo no sabe más: su posición solo distingue esta única dirección.",
+        "turn": "Arriba, usted tras dar la vuelta andando; abajo, la imagen del espejo. Las dos se diferencian solo en x, en izquierda y derecha.",
+        "turn_more": "Si se vuelca cabeza abajo, se invierten y y z, y la diferencia está en y, en arriba y abajo. Ningún giro la elimina: el espejo convierte una mano derecha en una izquierda, y eso un giro no puede hacerlo.",
+        "corner": "Dos espejos, uno tras otro, son un giro del doble del ángulo entre ellos. En ángulo recto es media vuelta alrededor de la arista.",
+        "corner_more": "Con la arista vertical se ve usted como le ven los demás. Si inclina la arista, la imagen se inclina el doble; con la arista horizontal está cabeza abajo.",
+        "more": "Fuera del modelo quedan la luz y sus caminos, el vidrio y las imágenes que en el rincón muestra cada espejo por su cuenta a los lados.",
+        "link_kaleidoscope": "Cuántas imágenes muestran dos espejos al cerrarlos:",
+        "link_mirrormolecule": "Qué importa que una molécula sea zurda o diestra:"
+      },
+      "computed": {
+        "system": "Cada postura es una tabla de tres por tres números, una matriz: sus columnas dicen adónde apuntan la mano derecha, la cabeza y la nariz. Los ángulos de las casillas están entre sus columnas y las de la imagen.",
+        "left_over": "A lleva de usted, girado, a la imagen. El determinante es −1, se gire como se gire. Por eso siempre hay una dirección que se invierte exactamente: es el vector propio del valor propio −1.",
+        "half": "Ante el espejo de la pared, esta dirección avanza la mitad de lo que usted se gira. Tras media vuelta se ha apartado 90° de la línea de visión: de delante y detrás a izquierda y derecha, o a arriba y abajo.",
+        "compared": "Los ángulos y la regla del doble del ángulo de la arista se han comparado con Wikipedia; la regla de la mitad del ángulo está deducida.",
+        "left_out": "Es pura geometría, en forma cerrada. Cómo interpreta la imagen una persona no se calcula aquí."
+      },
+      "symbols": {
+        "xyz": "dirección: a la derecha, hacia arriba, en la línea de visión",
+        "v": "una dirección en usted",
+        "v_image": "la misma dirección en la imagen",
+        "n": "dirección perpendicular al espejo, de longitud 1",
+        "R": "su giro",
+        "M": "el espejo",
+        "rho": "giro de la imagen",
+        "alpha": "ángulo entre los espejos",
+        "A": "lo que falta todavía tras su giro",
+        "d": "dirección cambiada",
+        "delta": "ángulo de la dirección cambiada con la línea de visión",
+        "phi": "ángulo que se ha girado"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mirrorswap": {
+          "front": {
+            "title": "En la pared: la nariz, 180°",
+            "setting": "Espejo en la pared, usted no se ha girado.",
+            "reads": "Wikipedia: el espejo solo invierte el eje perpendicular a su superficie.",
+            "why": "Comprueba el espejo delante de usted: en la imagen solo la nariz apunta al revés."
+          },
+          "lake": {
+            "title": "En el suelo: la cabeza, 180°",
+            "setting": "Espejo en el suelo, usted no se ha girado.",
+            "reads": "Wikipedia, sobre el reflejo en un lago: derecha e izquierda siguen en su lado, la imagen está cabeza abajo.",
+            "why": "Comprueba el espejo del suelo: en la imagen la cabeza apunta hacia abajo."
+          },
+          "round": {
+            "title": "Tras la vuelta: la mano, 180°",
+            "setting": "Espejo en la pared, usted ha dado la vuelta entera hasta mirar como la imagen.",
+            "reads": "Wikipedia: la imagen parece tener cambiadas izquierda y derecha porque la comparamos con lo que veríamos si estuviéramos girados en su lugar.",
+            "why": "Comprueba la comparación tras el giro: ahora la mano derecha apunta al otro lado."
+          },
+          "hands": {
+            "title": "La derecha pasa a izquierda: −1",
+            "setting": "Espejo a su lado; vale lo mismo para cualquier espejo solo.",
+            "reads": "Wikipedia: la matriz de una reflexión tiene determinante −1.",
+            "why": "Comprueba el signo que distingue una reflexión de un giro; un giro tiene +1."
+          },
+          "rolled": {
+            "title": "Arista inclinada 30°: la imagen, 60°",
+            "setting": "Rincón de dos espejos, la arista inclinada 30°, usted ha dado la vuelta.",
+            "reads": "Wikipedia: cuando el rincón gira una vez alrededor de la línea de visión, la imagen gira dos veces.",
+            "why": "Comprueba el rincón: la imagen se inclina el doble."
+          },
+          "half": {
+            "title": "Giro de 60°: la dirección, 30°",
+            "setting": "Espejo en la pared, usted ha girado 60° andando alrededor.",
+            "reads": "Wikipedia: un espejo invierte el eje perpendicular a él; se compara con el observador girado.",
+            "why": "Comprueba adónde va la dirección cambiada mientras usted se gira.",
+            "step": "Vista desde arriba, su nariz apunta a (sen 60°, cos 60°); la de la imagen, a (0, −1). Se invierte la dirección en la que ambas se diferencian: (sen 60°, 1 + cos 60°). Su ángulo con la línea de visión es de 30°."
+          }
+        }
+      },
+      "symbols": {
+        "mirrorswap_xyz": "dirección: a la derecha, hacia arriba, en la línea de visión",
+        "mirrorswap_M": "el espejo, como matriz",
+        "mirrorswap_R": "su media vuelta, andando",
+        "mirrorswap_gamma": "ángulo que se inclina la imagen",
+        "mirrorswap_beta": "ángulo que está inclinada la arista",
+        "mirrorswap_delta": "ángulo de la dirección cambiada con la línea de visión",
+        "mirrorswap_phi": "ángulo que se ha girado"
+      }
+    }
+  }
+}

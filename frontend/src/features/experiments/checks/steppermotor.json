@@ -1,0 +1,161 @@
+[
+ {
+  "key": "turn",
+  "unit": "°",
+  "expected": 360.0,
+  "measured": 360.000013491,
+  "deviation": 3.74746120555e-08,
+  "tolerance": 1e-06,
+  "derived": false,
+  "setting": {
+   "drive": "full",
+   "rate": 500.0,
+   "ramp": "off",
+   "mass_kg": 0.3,
+   "pull_n": 0.0,
+   "steps": 200.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Stepper motor”, §Microstepping",
+    "url": "https://en.wikipedia.org/wiki/Stepper_motor",
+    "quote": "Example: many modern hybrid step motors are rated such that the travel of every full step (example 1.8 degrees per full step or 200 full steps per revolution) will be within 3% or 5% of the travel of every other full step, as long as the motor is operated within its specified operating ranges."
+   }
+  ]
+ },
+ {
+  "key": "sixteenth",
+  "unit": "µm",
+  "expected": 12.5,
+  "measured": 12.5,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "drive": "micro",
+   "rate": 500.0,
+   "ramp": "off",
+   "mass_kg": 0.3,
+   "pull_n": 0.0,
+   "steps": 200.0
+  },
+  "sources": [
+   {
+    "cite": "RepRap wiki, “Step rates”, the table's columns “Steps/mm” and “Theoretical precision”",
+    "url": "https://reprap.org/wiki/Step_rates",
+    "quote": "1.8°-stepper, 20-teeth-GT2-pulley, 1/16 microstepping * 80 12.5 μm … * : This configuration is the most commonly found in Prusa i3 RepRap builds (for the X and Y axis)."
+   }
+  ]
+ },
+ {
+  "key": "beat",
+  "unit": "Hz",
+  "expected": 176.114508774,
+  "measured": 176.114508774,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "drive": "full",
+   "rate": 500.0,
+   "ramp": "off",
+   "mass_kg": 0.3,
+   "pull_n": 0.0,
+   "steps": 0.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Stepper motor”, §Ringing and resonance (the formula's signs written out)",
+    "url": "https://en.wikipedia.org/wiki/Stepper_motor",
+    "quote": "Motor resonance frequency can be calculated from the formula: f_r = 1/(2π)·√(p·M_h/J) where M_h is the holding torque in N·m, p is the number of pole pairs( which is equal to the number of steps divided by 4), and J is the total rotor and load moment of inertia in kg·m²."
+   },
+   {
+    "cite": "Datasheetcafe, “17HS4401S Datasheet PDF – Stepper Motor (Nema17)”, the specifications",
+    "url": "https://www.datasheetcafe.com/17hs4401s-datasheet/",
+    "quote": "6. Resistance/Phase : 1.5Ω ±10%. 7. Inductance : 2.8mH ±20% (1KHz). … 9. Holding Torque: 43Ncm. … 12. Rotor Inertia : 54gcm2."
+   }
+  ]
+ },
+ {
+  "key": "one_winding",
+  "unit": "N",
+  "expected": 47.7609915852,
+  "measured": 47.7609915852,
+  "deviation": 2.97541031782e-16,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "drive": "micro",
+   "rate": 500.0,
+   "ramp": "off",
+   "mass_kg": 0.3,
+   "pull_n": 0.0,
+   "steps": 0.0
+  },
+  "sources": [
+   {
+    "cite": "D. W. Jones, “Control of Stepping Motors”, The University of Iowa, 2. Stepping Motor Physics, §Half-Stepping and Microstepping (the exponent and the indices written out)",
+    "url": "https://web.archive.org/web/2020/http://homepage.cs.uiowa.edu/~jones/step/physics.html",
+    "quote": "For common two-winding permanent magnet or hybrid stepping motors, the two-winding holding torque will be: h₂ = 2^0.5 h₁ where: h₁ -- single-winding holding torque h₂ -- two-winding holding torque"
+   },
+   {
+    "cite": "Datasheetcafe, “17HS4401S Datasheet PDF – Stepper Motor (Nema17)”, the specifications",
+    "url": "https://www.datasheetcafe.com/17hs4401s-datasheet/",
+    "quote": "6. Resistance/Phase : 1.5Ω ±10%. 7. Inductance : 2.8mH ±20% (1KHz). … 9. Holding Torque: 43Ncm. … 12. Rotor Inertia : 54gcm2."
+   }
+  ]
+ },
+ {
+  "key": "third",
+  "unit": "mm",
+  "expected": 0.0666666666667,
+  "measured": 0.0666682246373,
+  "deviation": 2.3369559284e-05,
+  "tolerance": 0.0001,
+  "derived": true,
+  "setting": {
+   "drive": "full",
+   "rate": 500.0,
+   "ramp": "off",
+   "mass_kg": 0.3,
+   "pull_n": 33.772121026090275,
+   "steps": 0.0
+  },
+  "sources": [
+   {
+    "cite": "D. W. Jones, “Control of Stepping Motors”, The University of Iowa, 2. Stepping Motor Physics, §Statics",
+    "url": "https://web.archive.org/web/2020/http://homepage.cs.uiowa.edu/~jones/step/physics.html",
+    "quote": "Again, for an ideal 2 winding permanent magnet motor, this can be mathematically expressed as: T = -h sin( ((π / 2) / S) θ ) Where: T -- torque h -- holding torque S -- step angle, in radians θ = shaft angle, in radians"
+   },
+   {
+    "cite": "Datasheetcafe, “17HS4401S Datasheet PDF – Stepper Motor (Nema17)”, the specifications",
+    "url": "https://www.datasheetcafe.com/17hs4401s-datasheet/",
+    "quote": "6. Resistance/Phase : 1.5Ω ±10%. 7. Inductance : 2.8mH ±20% (1KHz). … 9. Holding Torque: 43Ncm. … 12. Rotor Inertia : 54gcm2."
+   }
+  ]
+ },
+ {
+  "key": "four",
+  "unit": "",
+  "expected": 4.0,
+  "measured": 4.0,
+  "deviation": 0.0,
+  "tolerance": 1e-12,
+  "derived": false,
+  "setting": {
+   "drive": "full",
+   "rate": 130.0,
+   "ramp": "off",
+   "mass_kg": 0.3,
+   "pull_n": 0.0,
+   "steps": 200.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Stepper motor”, §Ringing and resonance",
+    "url": "https://en.wikipedia.org/wiki/Stepper_motor",
+    "quote": "If the resonance is allowed to build up, as is the case when full-stepping near the resonant frequency, the motor can jump 4 step positions to the next stable position and end up in the wrong position."
+   }
+  ]
+ }
+]

@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "staircaseswitch": {
+      "at": {
+        "stairs": "Il y a un interrupteur au pied de l’escalier, un second en haut, et tous deux appartiennent à la même lampe. On allume en bas, on éteint en haut. La fois suivante, tout est peut-être à l’envers, et cela marche quand même.",
+        "play": "Ici, le circuit est à découvert, avec une pile à la place du secteur : deux interrupteurs et une paire de fils entre eux. Vous pouvez en monter jusqu’à six, et prendre des interrupteurs simples pour comparer. La page montre le principe, pas comment câbler une maison."
+      },
+      "view_circuit": "Schéma du circuit : la pile à gauche, les interrupteurs au milieu, la lampe à droite",
+      "view_map": "La lampe dans chaque position des interrupteurs : jaune là où elle brille, avec un anneau à la position actuelle",
+      "map_caption": "Chaque case est une position de tous les interrupteurs, jaune veut dire lumière. Anneau : votre position. Points : là où mène un seul geste.",
+      "scene": {
+        "up": "Interrupteur {{k}} : en haut",
+        "down": "Interrupteur {{k}} : en bas",
+        "one": "Interrupteur {{k}}",
+        "range": "Interrupteurs {{from}} à {{to}}"
+      },
+      "play": {
+        "title": "Basculez les interrupteurs",
+        "hint": "Touchez un interrupteur. Au clavier : tabulation et Entrée. Est jaune tout fil relié au pôle positif de la pile et, quand il y a de la lumière, le circuit entier.",
+        "someone": "Quelqu’un en bascule un",
+        "wiring": "Montage",
+        "wirings": {
+          "stairs": "Va-et-vient",
+          "series": "À la suite",
+          "parallel": "Côte à côte"
+        },
+        "count": "Interrupteurs",
+        "flips": "Gestes",
+        "changed": "dont avec effet",
+        "working": "Interrupteurs qui agissent maintenant",
+        "of": "sur {{n}}",
+        "this_wiring": "Ce montage, sur toutes les positions",
+        "share": "Gestes avec effet",
+        "light": "Positions avec lumière",
+        "contacts": "Contacts",
+        "caption": {
+          "stairs": "Le premier interrupteur choisit l’un de deux fils, le dernier aussi. Ceux du milieu laissent passer la paire tout droit ou l’échangent.",
+          "series": "Des interrupteurs simples l’un après l’autre, en bas veut dire fermé : la lampe a besoin de tous.",
+          "parallel": "Des interrupteurs simples côte à côte, en bas veut dire fermé : un seul suffit à la lampe."
+        },
+        "status": {
+          "stairs_on": "Lumière. Interrupteurs en bas : {{n}}, un nombre pair.",
+          "stairs_off": "Noir. Interrupteurs en bas : {{n}}, un nombre impair.",
+          "series_on": "Lumière. Tous les interrupteurs sont en bas.",
+          "series_off": "Noir. Au moins un interrupteur est en haut et coupe le circuit.",
+          "parallel_on": "Lumière. Au moins un interrupteur est en bas et ferme le circuit.",
+          "parallel_off": "Noir. Tous les interrupteurs sont en haut.",
+          "idle": "Le dernier geste est resté sans effet."
+        }
+      },
+      "model": {
+        "intro": "Un interrupteur simple coupe un fil. Les deux de l’escalier font autre chose : ils choisissent. Entre eux courent deux fils. Le premier interrupteur relie la pile à l’un des deux, le dernier prend le courant de la lampe sur l’un des deux. Si tous deux ont choisi le même fil, le circuit est fermé.",
+        "between": "Un tel interrupteur s’appelle un inverseur. Pour chaque endroit de plus, on place entre eux un permutateur. Il laisse passer la paire de fils tout droit ou l’échange. Un geste à cet endroit fait donc toujours passer le courant sur l’autre fil.",
+        "rule": "Si l’on suit le fil à travers tous les interrupteurs, il reste une règle simple : la lampe brille quand le nombre d’interrupteurs en bas est pair. Zéro est pair aussi. Le signe ⊕ additionne et ne retient que la parité du résultat. On l’appelle « ou exclusif ». Le 1 du début vient du câblage : si l’on échange les deux fils au dernier interrupteur, il disparaît, et il y a de la lumière pour les nombres impairs.",
+        "flip": "Un geste sur n’importe quel interrupteur change d’une unité le nombre de ceux qui sont en bas. Le pair devient impair et l’impair devient pair. C’est pourquoi la lampe change toujours, quels que soient les autres interrupteurs.",
+        "many": "Après plusieurs gestes, une seule chose compte : leur nombre était-il pair ou impair ? Qui a basculé, et dans quel ordre, est indifférent.",
+        "alone": "Le prix à payer : un interrupteur seul ne montre pas si la lumière est allumée. S’il est en haut, la lampe brille dans exactement la moitié des positions des autres.",
+        "rules": "Y a-t-il d’autres règles où chaque geste agit ? Avec deux interrupteurs, on peut fixer de 16 manières dans quelles positions il y a de la lumière, avec trois de 256. Chaque fois, deux seulement conviennent : lumière au pair ou lumière à l’impair. Car dès que la lampe est fixée pour une position, elle l’est geste après geste pour toutes les autres.",
+        "history": "En 1937, dans son mémoire au MIT, Claude Shannon a montré que l’on peut calculer avec des interrupteurs. L’un de ses exemples est « le circuit bien connu pour commander une lumière depuis n points ». C’est la même idée qui permet aux ordinateurs d’additionner avec des interrupteurs.",
+        "others": "Là aussi, c’est pair ou impair qui décide :"
+      },
+      "computed": {
+        "system": "Aucune équation différentielle ici. La page suit le fil depuis la pile à travers chaque interrupteur et regarde s’il arrive à la lampe. Les chiffres sur toutes les positions sont comptés un à un : avec six interrupteurs, 64 positions de six gestes chacune.",
+        "contacts": "Voici combien de contacts demande le va-et-vient : deux dans chacun des deux inverseurs aux extrémités, quatre dans chaque permutateur au milieu. Avec deux interrupteurs, cela fait 4, avec six, 20.",
+        "share": "Avec des interrupteurs simples à la suite, un geste n’agit que si tous les autres sont fermés, et côte à côte que si tous les autres sont ouverts. C’est chaque fois une seule position des autres. Avec deux interrupteurs, la moitié des gestes agit, avec six, environ un sur trente seulement, si toutes les positions sont aussi fréquentes.",
+        "map": "Le tableau sous le circuit range les positions de sorte que deux voisines diffèrent par un seul interrupteur. Cet ordre s’appelle le code de Gray. Le bord gauche et le bord droit sont voisins aussi, tout comme ceux du haut et du bas.",
+        "left_out": "Laissés de côté : la tension et le courant, l’instant où un contact se trouve entre deux fils, et toutes les règles des installations domestiques. Beaucoup de cages d’escalier ont, au lieu de ces interrupteurs, des boutons-poussoirs qui actionnent tous le même relais. Là, c’est le relais qui se souvient si la lumière est allumée. Ici, la mémoire est dans les interrupteurs."
+      },
+      "symbols": {
+        "L": "1 si la lampe brille, sinon 0",
+        "s": "1 si l’interrupteur de ce numéro est en bas, sinon 0",
+        "n": "nombre d’interrupteurs",
+        "xor": "« ou exclusif » : additionner, 1 si c’est impair, 0 si c’est pair",
+        "after": "la lampe après un geste, 1 ou 0",
+        "Lm": "la lampe après m gestes, 1 ou 0",
+        "L0": "la lampe au début, 1 ou 0",
+        "m": "nombre de gestes",
+        "mod": "reste de la division : 1 si m est impair, sinon 0",
+        "K": "nombre de contacts",
+        "w": "part des gestes qui changent la lampe, avec des interrupteurs simples"
+      },
+      "trick": {
+        "stairs": "Va-et-vient : chaque voisine est différente.",
+        "series": "À la suite : lumière dans une position sur 16.",
+        "parallel": "Côte à côte : noir dans une position sur 16.",
+        "view_stairs": "Seize cases en damier, dont huit jaunes",
+        "view_series": "Seize cases, dont une jaune",
+        "view_parallel": "Seize cases, toutes jaunes sauf une"
+      },
+      "sweet": {
+        "trick": "Aucun des deux interrupteurs n’allume ni n’éteint. Chacun choisit seulement l’un de deux fils, et la lampe brille quand tous deux ont choisi le même. Basculer transforme toujours « pareil » en « différent » et « différent » en « pareil ».",
+        "map": "Dessinons toutes les positions de quatre interrupteurs comme des cases, de sorte qu’un geste mène toujours à une case voisine : la différence saute aux yeux. Le va-et-vient donne un damier : chaque pas change la couleur. Avec des interrupteurs simples, la plupart des pas mènent du noir au noir ou de la lumière à la lumière.",
+        "answer": "Comment deux interrupteurs commandent-ils donc la même lampe ? Deux fils au lieu d’un courent entre eux, et à chaque bout on choisit l’un des deux. Ainsi, peu importe la position de l’autre interrupteur."
+      }
+    },
+    "checks": {
+      "cases": {
+        "staircaseswitch": {
+          "two": {
+            "title": "Deux interrupteurs : lumière dans deux positions",
+            "setting": "Va-et-vient à deux interrupteurs, tous deux en bas ; le nombre se lit sous « Positions avec lumière ».",
+            "reads": "Wikipedia, Multiway switching : sur quatre positions, deux ont de la lumière et deux n’en ont pas.",
+            "why": "Vérifie le fil suivi avec deux interrupteurs. Il y a de la lumière quand tous deux sont en haut ou tous deux en bas. Exactement pareil."
+          },
+          "three": {
+            "title": "Trois interrupteurs : lumière dans quatre positions",
+            "setting": "Va-et-vient à trois interrupteurs, deux en bas ; le nombre se lit sous « Positions avec lumière ».",
+            "reads": "Wikipedia, Multiway switching : sur huit positions, quatre ont de la lumière et quatre n’en ont pas.",
+            "why": "Vérifie le permutateur du milieu. Il y a de la lumière sans interrupteur en bas, une position, et avec deux en bas, trois positions. Exactement pareil."
+          },
+          "parity": {
+            "title": "Le fil suit le pair et l’impair",
+            "setting": "Va-et-vient à cinq interrupteurs, trois en bas : noir.",
+            "reads": "Wikipedia, Exclusive or : avec plusieurs entrées, le résultat est vrai si et seulement si le nombre d’entrées vraies est impair.",
+            "why": "Vérifie la règle sans s’en servir : dans les 32 positions, on suit le fil et, à part, on compte les interrupteurs en bas. Les 32 concordent. Exactement pareil."
+          },
+          "any": {
+            "title": "Chaque geste agit",
+            "setting": "Va-et-vient à six interrupteurs, deux en bas ; le nombre se lit sous « Gestes avec effet ».",
+            "reads": "Shannon, 1937 : si l’on change l’interrupteur à l’un quelconque des points, la lumière s’éteint si elle était allumée et s’allume si elle était éteinte.",
+            "why": "Vérifie la phrase de Shannon sur les 384 gestes possibles avec six interrupteurs. Tous changent la lampe, donc 100 %. Exactement pareil."
+          },
+          "contacts": {
+            "title": "Six endroits, 20 contacts",
+            "setting": "Va-et-vient à six interrupteurs ; le nombre se lit sous « Contacts ».",
+            "reads": "Shannon, 1937 : le circuit pour n points demande 4(n − 1) éléments.",
+            "why": "Vérifie les pièces du circuit dessiné : deux contacts à chaque bout, quatre fois quatre au milieu. Exactement pareil."
+          },
+          "series": {
+            "title": "À la suite, un geste sur huit agit",
+            "setting": "Quatre interrupteurs simples à la suite, trois d’entre eux en bas ; le nombre se lit sous « Gestes avec effet ».",
+            "reads": "Wikipedia, Series and parallel circuits : des interrupteurs en série ne laissent passer le courant que si tous sont fermés.",
+            "why": "Vérifie la comparaison avec des interrupteurs simples, comptée sur toutes les positions. Exactement pareil.",
+            "step": "Un geste n’agit que si les trois autres interrupteurs sont fermés. C’est une de leurs huit positions, donc 12,5 %."
+          }
+        }
+      },
+      "symbols": {
+        "staircaseswitch_H": "nombre de positions avec lumière",
+        "staircaseswitch_n": "nombre d’interrupteurs",
+        "staircaseswitch_L": "1 si la lampe brille, sinon 0",
+        "staircaseswitch_s": "1 si l’interrupteur est en bas, sinon 0",
+        "staircaseswitch_xor": "additionner, 1 si c’est impair, 0 si c’est pair",
+        "staircaseswitch_after": "la lampe après un geste",
+        "staircaseswitch_K": "nombre de contacts",
+        "staircaseswitch_w": "part des gestes avec effet"
+      }
+    }
+  }
+}

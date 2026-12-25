@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "golfswing": {
+      "at": {
+        "swing": "Un coup de golf réduit à deux pendules : les bras tournent autour des épaules, le club autour des poignets. En haut, tout est immobile et le club forme un angle avec les bras.",
+        "page": "Puis les épaules font tourner les bras vers le bas. Vous voyez le mouvement au ralenti et choisissez l’angle du club, et si et quand les poignets poussent."
+      },
+      "view_scene": "Un swing de golf vu de face : bras et club du sommet jusqu’à la balle, leurs positions précédentes en pâle derrière, avec les vitesses de la tête du club et des mains",
+      "view_speeds": "Vitesse de la tête du club et des mains au cours du temps, du sommet à la balle",
+      "view_timing": "Vitesse de la tête du club à la balle selon la rotation des bras à partir de laquelle les poignets poussent",
+      "view_energy": "Énergie cinétique du club et des bras au cours du temps, du sommet à la balle",
+      "scene": {
+        "head": "tête du club",
+        "hands": "mains",
+        "target": "vers la cible"
+      },
+      "chart": {
+        "speed": "vitesse en m/s",
+        "energy": "énergie en J",
+        "impact": "tête à la balle, m/s",
+        "time": "temps en secondes",
+        "from": "rotation des bras au début de la poussée",
+        "release": "le club s’ouvre",
+        "free": "sans poussée",
+        "push": "poussée {{push}} N·m",
+        "club": "club",
+        "arms": "bras"
+      },
+      "play": {
+        "title": "Du sommet à la balle",
+        "hint": "Observez d’abord les mains juste avant la balle. Puis faites pousser les poignets : une fois dès le début, une fois tard.",
+        "cock": "Angle entre bras et club",
+        "cock_hint": "Tant que les poignets tiennent. 90° est un angle droit ; à 180°, bras et club formeraient une ligne droite.",
+        "push": "Poussée des poignets",
+        "push_hint": "Le couple avec lequel les poignets tournent le club vers l’avant. À 0, ils le laissent seulement partir.",
+        "from": "Poussée à partir d’une rotation des bras de",
+        "from_hint": "Le sommet est à 0° ; à 180°, les bras pointent droit vers le bas. Dès lors, les poignets poussent jusqu’à la balle.",
+        "shoulder": "Couple des épaules",
+        "shoulder_hint": "Reste le même pendant tout le mouvement. 110 N·m donnent une vitesse de professionnel.",
+        "way_free": "Seulement lâcher",
+        "way_early": "Pousser dès le début",
+        "way_late": "Pousser tard",
+        "status": {
+          "slowing": "Quand les bras ont tourné de {{deg}}°, le club s’ouvre tout seul. À la balle, sa tête va à {{head}} m/s dans ce modèle ; les mains ont alors déjà ralenti, {{hands}} au lieu de {{top}} m/s.",
+          "steady": "Quand les bras ont tourné de {{deg}}°, le club s’ouvre tout seul. À la balle, sa tête va à {{head}} m/s dans ce modèle. Si peu plié, il ne freine pas les mains : elles sont au plus vite à la balle, {{hands}} m/s.",
+          "gain": "Pousser rapporte ici {{change}} m/s : la tête frappe la balle à {{head}} au lieu de {{free}} m/s.",
+          "loss": "Pousser coûte ici {{change}} m/s : la tête ne frappe la balle qu’à {{head}} au lieu de {{free}} m/s.",
+          "alike": "Poussé ainsi, presque rien ne change : la tête frappe la balle à {{head}} m/s, comme sans poussée."
+        },
+        "speed": "Tête du club à la balle",
+        "speed_note": "{{kmh}} km/h, vers la cible",
+        "hands": "Mains à la balle",
+        "hands_note": "{{top}} m/s au plus",
+        "release": "Rotation des bras quand le club s’ouvre",
+        "release_note": "après {{time}} de {{whole}} s",
+        "share": "Énergie cinétique dans le club",
+        "share_note": "à la balle : {{club}} J, dans les bras {{arms}} J",
+        "work": "Travail des épaules",
+        "work_note": "plus poignets {{wrist}} J, pesanteur {{gravity}} J",
+        "stiff": "Bras et club en une seule barre droite",
+        "stiff_note": "même couple des épaules",
+        "coast": "Sans moteur : énergie dans la tête",
+        "coast_note": "modèle le plus simple ; avec une tête de {{kg}} kg, les bras s’arrêteraient",
+        "caption": "Vu perpendiculairement au plan du mouvement. Deux images pâles sont toujours séparées de 0,02 s. La personne derrière est seulement esquissée et ne bouge pas.",
+        "speeds_caption": "La vitesse à chaque instant. En bas à droite, la durée jusqu’à la balle.",
+        "timing_caption": "Quand pousser ? Vitesse à la balle pour une poussée qui commence à différentes rotations des bras. Tant que les poignets ne poussent pas, la courbe est tracée pour 15 N·m."
+      },
+      "model": {
+        "intro": "Deux barres rigides et une charnière : les épaules font tourner la première, les bras, avec un couple constant. La seconde, le club, tient aux poignets.",
+        "hold": "Au début, les poignets doivent soutenir le club, sinon il tomberait vers l’intérieur. Plus l’ensemble tourne vite, plus il est tiré vers l’extérieur et moins il faut le tenir. Quand ce n’est plus nécessaire, il s’ouvre tout seul ; ici, après 54° de rotation des bras.",
+        "hold_reads": "Le couple avec lequel les poignets doivent tenir. La partie du milieu est négative et croît avec le carré de la vitesse de rotation. Quand M tombe à ce qu’ils poussent de toute façon, le club se libère.",
+        "free": "Dès lors, deux choses se passent à la fois : les épaules continuent d’entraîner, et le club devance les bras. Ce faisant, il tire les mains en arrière. Lui accélère, elles ralentissent.",
+        "energy_reads": "D’où vient l’énergie cinétique des bras et du club : des épaules, des poignets s’ils poussent, et de la chute. Dans ce mouvement, 386 J viennent des épaules et 46 J de la chute ; à la balle, 67 % sont dans le club.",
+        "push": "Et si les poignets poussent ? Avec 15 N·m dès le début, le club s’ouvre déjà après 20°. À la balle, les bras n’ont alors tourné que de 175° au lieu de 201°, les épaules fournissent moins de travail et la tête, à 45,8 m/s, est plus lente que sans poussée. En poussant dès 120°, on obtient 49,7 m/s.",
+        "coast": "Les épaules sont-elles seulement nécessaires pour qu’il prenne les devants ? Non, a montré Rod White en 2006 avec le modèle le plus simple : deux masses qui tournent d’abord ensemble, puis que rien n’entraîne plus. Le club s’ouvre, et l’énergie et le moment cinétique suffisent à fixer sa vitesse finale.",
+        "coast_reads": "Avant, les deux tournent à la même vitesse ; après, le club est tendu et chacun tourne à la sienne. Deux équations pour deux inconnues. Avec un angle droit et une tête de 0,2 kg, 67 % de l’énergie finit dans la tête ; avec 150°, seulement 42 %.",
+        "stop_reads": "Voici la masse que la tête devrait avoir pour que les bras soient tout à fait immobiles à la fin et qu’elle reçoive tout. Avec un angle droit, ce serait 1,005 kg, cinq fois les 0,2 kg du modèle.",
+        "coast_real": "Dans le mouvement ci-dessus, les épaules tirent jusqu’à la balle. C’est pourquoi les bras ne ralentissent qu’un peu et ne s’arrêtent pas."
+      },
+      "computed": {
+        "system": "Deux angles, deux équations : l’une pour l’ensemble autour des épaules, l’autre pour le club autour des poignets. Elles sont liées, car chacune contient les deux accélérations.",
+        "system_reads": "À gauche l’inertie, à droite les couples : épaules, poignets, pesanteur et les termes en k, par lesquels bras et club tirent l’un sur l’autre. Tant que les poignets tiennent, θ₂ ne bouge pas et seule la première équation vaut.",
+        "values": "Les équations et les dimensions viennent d’un article de Chen, Inoue et Shibara de 2007 : bras 7,312 kg et 0,615 m, club 0,394 kg et 1,105 m, plan du mouvement incliné de 60°, départ au repos, bras à la verticale vers le haut. Les auteurs ont choisi les 110 N·m des épaules pour que le mouvement ressemble à celui d’un professionnel ; ils ne sont pas mesurés.",
+        "solved": "Le calcul avance par pas d’une milliseconde avec la méthode classique de Runge-Kutta. L’instant où le club se libère et celui où le manche est vertical à la balle sont cherchés à l’intérieur d’un pas par dichotomie.",
+        "left_out": "Sont laissés de côté le tronc, qui tourne en réalité aussi, la flexion du manche, l’air et la balle elle-même. Les muscles tirent moins fort quand ils bougent vite ; ici, le couple reste le même. Et le modèle ignore jusqu’où un poignet peut tourner."
+      },
+      "sweet": {
+        "answer": "Parce qu’à la fin, tout le travail que les épaules fournissent encore va au club, qui est léger. D’abord, tout tourne ensemble, sans hâte. Puis le club s’ouvre, file devant et retient les bras. Il leur prend ainsi en plus un peu de leur propre élan.",
+        "handover": "Les courbes montrent le passage dans le mouvement par lequel la page commence. Pendant les dernières 0,065 s, les épaules fournissent encore 116 J. Pourtant, les bras perdent 24 J. Les deux vont au club, avec un peu de la chute : 147 J en tout. Si bras et club étaient une barre droite, la tête n’atteindrait que 34,5 au lieu de 47,1 m/s avec le même couple.",
+        "caption": "Énergie cinétique du mouvement par lequel la page commence. Peu avant la balle, la courbe des bras descend tandis que celle du club monte en flèche.",
+        "early": "C’est pourquoi l’impatience n’aide pas : pousser dès le début, dans ce mouvement, ouvre le club avant qu’il y ait beaucoup d’énergie à transmettre. Cela vaut pour un club fortement plié ; avec peu d’angle, pousser tôt aide aussi dans ce modèle. Que les poignets lâchent seulement un peu plus tôt ou plus tard importe peu, selon White.",
+        "near": "De l’élan qui passe d’une partie lourde à une partie légère, on en trouve aussi ici :"
+      },
+      "symbols": {
+        "arm": "angle des bras, mesuré depuis la direction de la cible",
+        "wrist": "angle du club par rapport au prolongement des bras",
+        "arm_rate": "vitesse de rotation des bras",
+        "arm_gain": "accélération angulaire des bras",
+        "wrist_rate": "vitesse de rotation du club par rapport aux bras",
+        "wrist_gain": "accélération angulaire du club par rapport aux bras",
+        "club": "moment d’inertie du club autour des poignets, ici 0,300",
+        "coupling": "couplage : masse du club fois longueur des bras fois distance de son centre de masse aux mains, ici 0,182",
+        "club_weight": "plus grand couple du poids du club autour des poignets, dans le plan incliné",
+        "arm_weight": "de même pour les bras autour des épaules, le club dans les mains",
+        "shoulder": "couple des épaules",
+        "push": "couple avec lequel les poignets poussent",
+        "holding": "couple avec lequel les poignets doivent tenir",
+        "arm_energy": "énergie cinétique des bras",
+        "club_energy": "énergie cinétique du club",
+        "arm_turned": "angle dont les bras ont tourné",
+        "wrist_turned": "angle dont le club s’est ouvert pendant que les poignets poussent",
+        "gravity": "travail de la pesanteur",
+        "arm_mass": "masse des bras, ici 3 kg en un point",
+        "head_mass": "masse de la tête du club",
+        "arm_length": "longueur des bras, ici 0,67 m",
+        "club_length": "longueur du club, ici 1 m",
+        "inertia": "moment d’inertie des deux masses autour des épaules tant que le club est plié",
+        "together": "vitesse de rotation commune au début",
+        "arm_after": "vitesse de rotation des bras à la fin",
+        "club_after": "vitesse de rotation de la tête autour des épaules à la fin",
+        "cock": "angle entre bras et club au début",
+        "whole": "moment d’inertie des bras et du club autour des épaules ; il dépend de θ₂",
+        "both": "la part qui lie les deux rotations : J + k cos θ₂"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "golfswing_v": "vitesse de la tête du club à la balle, vers la cible",
+        "golfswing_a1": "longueur des bras, 0,615 m",
+        "golfswing_a2": "longueur du club, 1,105 m",
+        "golfswing_MS": "couple des épaules",
+        "golfswing_arm_rate": "vitesse de rotation des bras",
+        "golfswing_wrist_rate": "vitesse de rotation du club par rapport aux bras",
+        "golfswing_arm": "angle des bras, mesuré depuis la direction de la cible",
+        "golfswing_E1": "énergie cinétique des bras",
+        "golfswing_turned": "angle dont les bras ont tourné",
+        "golfswing_cock": "angle entre bras et club au début",
+        "golfswing_m2": "masse de la tête du club",
+        "golfswing_m1": "masse des bras, ici 3 kg en un point",
+        "golfswing_L1": "longueur des bras, ici 0,67 m",
+        "golfswing_L2": "longueur du club, ici 1 m",
+        "golfswing_I1": "moment d’inertie des bras autour des épaules, 1,150 kg·m²",
+        "golfswing_W": "travail des épaules",
+        "golfswing_W_all": "travail des épaules et de la pesanteur sur un demi-tour",
+        "golfswing_I": "moment d’inertie de la barre droite autour des épaules",
+        "golfswing_g": "accélération de la pesanteur dans le plan incliné de 60°",
+        "golfswing_S": "somme de chaque masse fois sa distance aux épaules"
+      },
+      "cases": {
+        "golfswing": {
+          "speed": {
+            "title": "47,07 m/s à la balle",
+            "setting": "Le mouvement par lequel la page commence.",
+            "reads": "À la balle, le manche est vertical ; la vitesse de la tête se compose de la rotation des bras et de celle du club. La source donne 47,0741 m/s.",
+            "why": "Vérifie tout le calcul sur un calcul publié avec les mêmes masses et longueurs. Celui-ci donne la vitesse maximale, mais pas sa valeur de la pesanteur ; un écart de 0,05 % est donc admis."
+          },
+          "arms": {
+            "title": "142,7 J restent dans les bras",
+            "setting": "Le mouvement par lequel la page commence.",
+            "reads": "L’énergie cinétique des bras quand le club frappe la balle.",
+            "why": "Vérifie le passage : auparavant, il y avait déjà 166 J dans les bras."
+          },
+          "shoulders": {
+            "title": "386 J des épaules",
+            "setting": "Le mouvement par lequel la page commence.",
+            "reads": "Le travail est le couple fois l’angle : 110 N·m jusqu’à ce que les bras aient tourné de 201°.",
+            "why": "Vérifie où sont les bras à la balle : 21° au-delà de la verticale."
+          },
+          "late": {
+            "title": "Pousser tard rapporte 5,6 %",
+            "setting": "15 N·m des poignets dès que les bras ont tourné de 120°.",
+            "reads": "Pour le meilleur moment, la source donne 5,6 % de plus que 47,0741 m/s, soit 49,71 m/s.",
+            "why": "Vérifie la poussée des poignets et son moment. La source prend la vitesse maximale, jusqu’à 0,08 m/s au-dessus de celle au manche vertical ; 0,2 % est donc admis."
+          },
+          "standing": {
+            "title": "Avec 1,005 kg, les bras s’arrêteraient",
+            "setting": "Le modèle le plus simple de White, le club à angle droit avec les bras.",
+            "reads": "Avec une tête de cette masse, toute l’énergie des bras lui est transmise.",
+            "why": "Vérifie l’essentiel : l’énergie et le moment cinétique suffisent pour que le club prenne de l’élan aux bras. À la main : 3 · 0,67 / (2 · 1 · 1) = 1,005."
+          },
+          "stiff": {
+            "title": "En barre droite, seulement 34,50 m/s",
+            "setting": "Bras et club alignés, 110 N·m, un demi-tour de haut en bas.",
+            "reads": "Tout le travail des épaules et de la pesanteur se retrouve dans la rotation d’un seul corps.",
+            "why": "Donne la comparaison : voilà ce qui manque quand le club ne peut pas devancer les bras.",
+            "step": "S = 7,312 · 0,326 + 0,394 · (0,615 + 0,753) = 2,923 kg·m ; g′ = 9,80665 · sin 60° = 8,493 m/s². W = π · 110 + 2 · 8,493 · 2,923 = 395,2 J. I = 1,150 + 0,077 + 0,394 · 1,368² = 1,964 kg·m². Donc v = 1,72 · √(2 · 395,2 / 1,964) = 34,50 m/s."
+          }
+        }
+      }
+    }
+  }
+}

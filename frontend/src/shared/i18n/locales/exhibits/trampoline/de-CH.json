@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "trampoline": {
+      "at": {
+        "mat": "Jemand springt auf einem Trampolin, zwanzig Sprünge hintereinander. Die Matte gibt nach und drückt zurück wie eine Feder. Der farbige Pfeil zeigt, wie stark sie drückt, der kurze Pfeil links das Körpergewicht.",
+        "you": "Starten Sie die Sprünge und sehen Sie, wie sie wachsen. Verschieben Sie dann den Moment, in dem sich die Beine strecken. Was bleibt vom Höhengewinn, wenn sie sich schon beim Aufsetzen strecken?",
+        "real": "Alles ist gerechnet, die Figur ist eine Skizze. Echte Beine brauchen Zeit für die Streckung, und die Arme helfen mit."
+      },
+      "view_scene": "Jemand über einem Trampolin: Die Matte ist eingedrückt, ein langer Pfeil zeigt ihren Druck, ein kurzer das Körpergewicht. Rechts eine Skala für die Höhe",
+      "view_chart": "Die Höhe jedes Sprungs als Punkt, vom ersten bis zum zwanzigsten",
+      "view_trick": "Der Höhengewinn durch die Beine über dem Moment der Streckung: ein Bogen, am höchsten in der Mitte",
+      "scene": {
+        "standing": "im Stehen"
+      },
+      "chart": {
+        "axis_height": "Höhe, in m",
+        "axis_jumps": "Sprünge",
+        "caption": "So hoch geht es nach jedem Sprung. Auf der gestrichelten Linie wären Gewinn und Verlust gleich gross; liegt sie weit weg, fehlt sie im Bild."
+      },
+      "trick": {
+        "axis_lift": "Höhengewinn, in cm",
+        "axis_moment": "Moment der Streckung",
+        "ground": "auf festem Boden: {{cm}} cm",
+        "touch": "Aufsetzen",
+        "deepest": "tiefster Punkt",
+        "leave": "Abheben",
+        "caption": "Dieselbe Streckung um 7 cm, nach einem Fall aus 2 m Höhe. Gestrichelt: was sie bringt, wenn man sich auf festem Boden langsam streckt."
+      },
+      "play": {
+        "title": "Springen",
+        "hint": "Starten Sie die Sprünge oder schieben Sie von Hand. Am Anfang steht das Bild beim letzten Sprung, die Matte am tiefsten.",
+        "caption": "Farbiger Pfeil: Druck der Matte, als Vielfaches des Körpergewichts. Kurzer Pfeil: das Gewicht. Punkt: der Schwerpunkt. Gestrichelt an der Skala: So hoch geht es nach diesem Sprung. Das Bild ist massstäblich.",
+        "stretch": "Streckung der Beine",
+        "stretch_hint": "So weit gehen die Beine in jedem Sprung auf der Matte auseinander. In der Luft werden sie wieder angezogen.",
+        "moment": "Moment der Streckung",
+        "moment_hint": "0 % ist das Aufsetzen, 50 % der tiefste Punkt, 100 % das Abheben.",
+        "loss": "Verlust pro Sprung",
+        "loss_hint": "Dieser Anteil der Bewegungsenergie geht bei jedem Sprung verloren. 15 % sind angenommen.",
+        "mass": "Masse",
+        "mass_hint": "Wer schwerer ist, drückt dieselbe Matte tiefer ein, aber sie drückt mit weniger Körpergewichten zurück.",
+        "first": "Höhe des ersten Falls",
+        "first_hint": "So weit über dem Stehen beginnt der erste Sprung.",
+        "at": "Sprünge bisher",
+        "at_hint": "Von Hand durch alle Sprünge, von Scheitelpunkt zu Scheitelpunkt.",
+        "tiles": "Sprung {{number}}",
+        "peak_tile": "Stärkster Druck der Matte",
+        "peak_note": "Körpergewichte",
+        "deep_tile": "Matte am tiefsten",
+        "deep_note": "{{time}} s nach dem Aufsetzen",
+        "work_tile": "Arbeit der Beine",
+        "lift_tile": "Höhengewinn durch die Beine",
+        "lost_tile": "Höhenverlust",
+        "contact_tile": "Zeit auf der Matte",
+        "flight_tile": "Zeit in der Luft",
+        "level_tile": "Gewinn gleich Verlust",
+        "level_note": "bei dieser Höhe",
+        "level_none": "ohne Verlust gibt es keine solche Höhe",
+        "status": {
+          "start": "Vor dem ersten Sprung: {{from}} m über dem Stehen.",
+          "jump": "Sprung {{number}}, aus {{from}} m Höhe: Die Matte drückt mit bis zu {{peak}} Körpergewichten. Die Beine bringen {{lift}} cm, verloren gehen {{lost}} cm. Danach geht es {{next}} m hoch.",
+          "end": "Nach {{number}} Sprüngen geht es {{next}} m hoch.",
+          "floor": "Bei Sprung {{number}} ginge die Matte {{deep}} m tief. Unter ihr sind aber nur 1.15 m Platz: Hier endet das Modell."
+        }
+      },
+      "sweet": {
+        "trick": "Beine leisten Arbeit, wenn sie sich gegen eine Kraft strecken. Je stärker die Matte drückt, desto mehr Arbeit steckt in derselben Streckung. Am tiefsten Punkt des letzten Sprungs drückt sie in diesem Modell mit dem Neunfachen des Körpergewichts. Darum bringen 7 cm Streckung dort 66 cm Höhe.",
+        "moment": "Es kommt auf den Moment an. Nach einem Fall aus 2 m bringt die Streckung am tiefsten Punkt 54 cm, beim Aufsetzen oder beim Abheben nur 2 cm. Auf festem Boden heben langsam gestreckte 7 cm den Körper um 7 cm.",
+        "grows": "So wächst jeder Sprung aus dem vorigen: Wer höher fällt, drückt die Matte tiefer ein, sie drückt stärker zurück, und die Beine bringen mehr. In zwanzig Sprüngen geht es so von 30 cm auf 3.3 m. Ohne Streckung wäre am Ende fast nichts mehr übrig."
+      },
+      "model": {
+        "intro": "Das Modell nimmt die Matte als Feder ohne Masse. Sie drückt nur, sie zieht nie: Ist sie wieder flach, fliegt der Körper frei.",
+        "mat": "Je tiefer die Matte, desto stärker drückt sie. N sagt, wie viele Körpergewichte das sind.",
+        "measured": "Die 5690 N/m stammen aus einer Messung mit Gewichten von bis zu 260 kg auf der Mitte einer Trampolinmatte. Sie gab dabei nur rund 46 cm nach, und schon da wurde sie steifer. Diese Seite führt die gerade Feder weiter: Im letzten Sprung geht die Matte 1.01 m tief und drückt mit bis zu 9.7 Körpergewichten. An einem Spitzenturner wurden bei Sprüngen auf der Mitte der Matte 6 bis 11 Körpergewichte gemessen.",
+        "work": "Die Beine strecken sich um s, und die Matte geht um dieses Stück tiefer. Die Arbeit ist die Kraft mal der Weg; die Kraft wächst dabei noch ein wenig, daher s/2.",
+        "lift": "Teilt man die Arbeit durch das Gewicht, bleibt eine Höhe: ungefähr das N-Fache der Streckung.",
+        "lift_numbers": "Nach einem Fall aus 2 m ist die Matte bei der Streckung 77 cm tief und drückt mit 7.4 Körpergewichten. Die Beine leisten 319 J, das sind 54 cm Höhe.",
+        "loss": "Ein Teil geht bei jedem Sprung verloren. Was bleibt, ist die nächste Höhe.",
+        "level": "Der Verlust wächst mit der Höhe, der Gewinn langsamer. Mit den Werten vom Anfang sind beide bei 4.1 m gleich gross: Dorthin wachsen die Sprünge, immer langsamer.",
+        "pumping": "Auch auf der Schaukel zählt der Moment, in dem man Arbeit leistet:"
+      },
+      "computed": {
+        "system": "Auf der Matte schwingt der Körper wie ein Gewicht an einer Feder, in der Luft fällt er frei. Beides lässt sich ohne Zeitschritte ausrechnen.",
+        "swing": "Auf der Matte zieht das Gewicht nach unten, und die Matte drückt umso mehr nach oben, je tiefer sie ist.",
+        "contact": "So lange dauert ein Kontakt ohne Streckung. Sie teilt ihn in zwei solche Stücke: Der Körper behält dabei Höhe und Tempo, die Matte geht um s tiefer.",
+        "row": "Die Höhe nach einem Sprung ist die Fallhöhe des nächsten. Alle zwanzig dauern zusammen 33 s. Müsste die Matte tiefer gehen als die 1.15 m bis zum Boden, endet die Reihe mit diesem Sprung.",
+        "assumed": "Angenommen sind 60 kg, 7 cm Streckung und 15 % Verlust. Ein Prüfkörper von 14.7 kg verlor auf einer Trampolinmatte 14 und 18 %; bei einem Menschen kann es anders sein.",
+        "left_out": "Weggelassen ist, dass eine echte Matte steifer wird, je tiefer sie geht, und dass sie selbst Masse hat und nachschwingt. Es fehlen auch die Arme, die Luft und die Frage, ob Beine die Kraft und das Tempo für eine so plötzliche Streckung haben. Alle Höhen gelten für den Schwerpunkt, gemessen vom Stehen auf der Matte."
+      },
+      "symbols": {
+        "F": "Kraft der Matte nach oben",
+        "k": "Federkonstante der Matte, 5690 N/m",
+        "z": "Tiefe der Matte unter ihrer Ruhelage",
+        "N": "Kraft der Matte, in Körpergewichten",
+        "m": "Masse des Körpers",
+        "g": "Fallbeschleunigung, 9.80665 m/s²",
+        "W": "Arbeit der Beine",
+        "s": "Streckung der Beine",
+        "dh": "Höhengewinn durch die Beine",
+        "h2": "Höhe des nächsten Sprungs",
+        "h": "Höhe, aus der man fällt, über dem Stehen",
+        "lambda": "Anteil, der bei jedem Sprung verloren geht",
+        "zdd": "Beschleunigung nach unten",
+        "T": "Zeit auf der Matte",
+        "omega": "Kreisfrequenz der Schwingung auf der Matte",
+        "v": "Tempo beim Aufsetzen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "trampoline": {
+          "contact": {
+            "title": "0.36 s auf der Matte",
+            "setting": "Steife Beine, kein Verlust. Der Fall ist so hoch, dass die Matte mit sieben Körpergewichten drückt.",
+            "reads": "Ein Aufsatz zweier Fachleute gibt die Formel für die Zeit auf der Matte.",
+            "why": "Prüft die Zeit auf der Matte. Der Aufsatz rechnet sie aus dem stärksten Druck aus, die Seite aus dem Tempo beim Aufsetzen."
+          },
+          "flight": {
+            "title": "1.22 s in der Luft",
+            "setting": "Dieselben Sprünge: steife Beine, kein Verlust, sieben Körpergewichte.",
+            "reads": "Derselbe Aufsatz gibt die Formel für die Zeit in der Luft.",
+            "why": "Prüft die Zeit in der Luft, vom Abheben bis zum nächsten Aufsetzen."
+          },
+          "deepest": {
+            "title": "In 0.18 s am tiefsten Punkt",
+            "setting": "60.1 kg, steife Beine, ein Fall aus 4.13 m: Aufsetzen mit 9 m/s.",
+            "reads": "Eine Doktorarbeit rechnet mit rund 180 ms vom Aufsetzen bis zum tiefsten Punkt. Die 9 m/s stammen aus einem anderen Beispiel darin; zusammengebracht hat beides diese Seite.",
+            "why": "Prüft das Modell an echten Sprüngen. Erlaubt sind 10 %, denn der Wert ist gerundet, und eine echte Matte hat Masse."
+          },
+          "depth": {
+            "title": "75 cm tief",
+            "setting": "Steife Beine, kein Verlust, ein Fall aus 2 m.",
+            "reads": "Die Energie einer Feder ist die Hälfte von Federkonstante mal Dehnung im Quadrat.",
+            "why": "Prüft, wie tief die Matte geht.",
+            "step": "Am tiefsten Punkt steht der Körper kurz still. Die ganze Fallenergie, auch die der letzten Strecke in der Matte, steckt dann in der Feder. Das gibt eine quadratische Gleichung für die Tiefe."
+          },
+          "stretch": {
+            "title": "Nach 2.00 m geht es 2.16 m hoch",
+            "setting": "Ein Fall aus 2 m, die Beine strecken sich am tiefsten Punkt um 7 cm.",
+            "reads": "Energie kommt dazu, wenn man den Schwerpunkt hebt, während die Kraft am grössten ist, etwa indem man die Beine streckt.",
+            "why": "Prüft einen ganzen Sprung mit Streckung und Verlust.",
+            "step": "Die Bewegung auf der Matte wird in Schritten von 0.1 ms gerechnet: bis zum tiefsten Punkt, dann 7 cm tiefer, dann bis zum Abheben. Vom Quadrat des Tempos bleiben 85 %, daraus folgt die Höhe."
+          },
+          "level": {
+            "title": "Bei 4.1 m sind Gewinn und Verlust gleich",
+            "setting": "Die Werte vom Anfang.",
+            "reads": "Die Beine bringen Energie, die Matte verliert einen Teil davon.",
+            "why": "Prüft die Höhe, der die Sprünge zustreben.",
+            "step": "Man setzt den Verlust gleich dem Gewinn und die Fallenergie gleich der Energie der Feder. Zusammen geben sie eine quadratische Gleichung, von Hand gelöst."
+          }
+        }
+      },
+      "symbols": {
+        "trampoline_k": "Federkonstante der Matte, 5690 N/m",
+        "trampoline_z": "Tiefe der Matte unter ihrer Ruhelage",
+        "trampoline_N": "Kraft der Matte, in Körpergewichten",
+        "trampoline_m": "Masse des Körpers",
+        "trampoline_g": "Fallbeschleunigung, 9.80665 m/s²",
+        "trampoline_s": "Streckung der Beine",
+        "trampoline_dh": "Höhengewinn durch die Beine",
+        "trampoline_h2": "Höhe des nächsten Sprungs",
+        "trampoline_h": "Höhe, aus der man fällt, über dem Stehen",
+        "trampoline_lambda": "Anteil, der bei jedem Sprung verloren geht",
+        "trampoline_zdd": "Beschleunigung nach unten",
+        "trampoline_T": "Zeit auf der Matte",
+        "trampoline_omega": "Kreisfrequenz der Schwingung auf der Matte",
+        "trampoline_v": "Tempo beim Aufsetzen",
+        "trampoline_t": "Zeit in der Luft",
+        "trampoline_td": "Zeit vom Aufsetzen bis zum tiefsten Punkt",
+        "trampoline_v2": "Tempo, mit dem die Matte den Körper loslässt, vor dem Verlust"
+      }
+    }
+  }
+}

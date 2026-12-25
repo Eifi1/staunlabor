@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "hearingage": {
+      "at": {
+        "tone": "Ein Ton steigt von 1000 Hz, das sind tausend Schwingungen in der Sekunde, bis 16 000 Hz. Sechs Menschen zwischen 20 und 70 Jahren hören zu, mit typischen gesunden Ohren, wie ein Modell sie beschreibt. Einer nach dem anderen hört ihn nicht mehr, die Ältesten zuerst.",
+        "you": "Schalten Sie den Ton ein, hören Sie selbst mit. Ein Hörtest ist das nicht: Ihr Lautsprecher kann früher verstummen als Ihr Ohr, und wie stark der Ton bei Ihnen ankommt, weiss die Seite nicht. Sie fragt nichts, speichert nichts und sendet nichts."
+      },
+      "view": "Sechs Menschen zwischen 20 und 70 Jahren; darunter eine Linie, die mit dem Alter fällt: der höchste Ton, den jedes Alter hört, und quer dazu der steigende Ton",
+      "view_trick": "Drei Kurven für 20, 40 und 60 Jahre: wie stark ein Ton sein muss, über der Tonhöhe; alle steigen am rechten Ende steil an",
+      "scene": {
+        "age": "Alter, Jahre"
+      },
+      "chart": {
+        "age": "{{age}} Jahre",
+        "needed": "nötige Stärke, dB",
+        "pitch": "Tonhöhe, Hz"
+      },
+      "play": {
+        "title": "Schieben Sie den Ton nach oben",
+        "hint": "Was meinen Sie: Wer hört ihn als Letztes noch?",
+        "caption": "Wellen am Ohr: Diese Person hört den Ton. Blass: Sie hört ihn nicht mehr. Die gefärbte Fläche zeigt, welche Töne dieser Stärke das typische Ohr jedes Alters hört. Bei 16 000 Hz endet die Zeichnung, nicht das Gehör der Jungen.",
+        "ears": "Wessen Ohren",
+        "men": "Männer",
+        "women": "Frauen",
+        "ears_note": "Einen Unterschied macht das nur unter 9000 Hz. Darüber gilt im Modell eine Kurve für alle.",
+        "pitch": "Tonhöhe",
+        "pitch_hint": "Schwingungen in der Sekunde. Eine Verdoppelung ist eine Oktave.",
+        "level": "Stärke des Tons",
+        "level_hint": "Der Schalldruckpegel beim Ohr der sechs. 10 dB mehr sind die zehnfache Leistung. Den Ton aus Ihrem Gerät ändert dieser Regler nicht.",
+        "sound_hint": "Ein leiser, reiner Ton in dieser Höhe. Hören Sie ihn nicht, drehen Sie das Gerät nicht auf: Andere im Raum hören ihn vielleicht gut. Steht die Tonhöhe 20 Sekunden still, geht er von selbst aus.",
+        "last_tile": "Gehört bis zum Alter von",
+        "last_note": "in diesem Modell, vom typischen Ohr",
+        "last_more": "oder darüber: Hier enden die Messungen",
+        "last_none": "schon mit 18 Jahren nicht mehr",
+        "edge_tile": "Höchster Ton mit {{age}}",
+        "edge_more": "oder höher",
+        "needed_tile": "Nötige Stärke mit {{age}}",
+        "status": {
+          "all": "Alle sechs hören in diesem Modell den Ton mit {{hz}} Hz und {{level}} dB.",
+          "some": "{{hz}} Hz mit {{level}} dB hört das typische Ohr in diesem Modell bis zum Alter von {{age}} Jahren. Noch dabei: {{heard}} von 6.",
+          "none": "{{hz}} Hz mit {{level}} dB hört in diesem Modell schon das typische Ohr mit 18 Jahren nicht mehr."
+        }
+      },
+      "sweet": {
+        "trick": "Junge hören höhere Töne, weil das Altern des Ohrs am oberen Ende beginnt. Gleich am Eingang der Hörschnecke im Innenohr sitzen die Haarzellen für die höchsten Töne. Dort gehen im Lauf des Lebens besonders viele verloren, und beim Menschen wachsen sie nicht nach.",
+        "steep": "Dazu kommt, dass auch das junge Ohr dort oben schwach ist. Mit 18 Jahren braucht das typische Ohr für 12 500 Hz nur 12 dB, für 16 000 Hz schon 40 und für 18 000 Hz 69 dB. Ein Ton von 60 dB ist bei 16 000 Hz also selbst für Junge nur um 20 dB stärker als nötig. In diesem Modell haben die Jahre diesen Vorsprung mit gut 32 aufgezehrt.",
+        "caption": "So stark muss ein Ton im Modell sein, damit das typische Männerohr ihn gerade hört. Kräftig gezeichnet ist die Linie bei 60 dB; an den Punkten verschwindet ein Ton dieser Stärke. Die Kurve für 60 Jahre läuft oben aus dem Bild.",
+        "louder": "Ein stärkerer Ton hilft, aber wenig. 80 statt 60 dB sind die hundertfache Leistung. Damit hört das typische Ohr im Modell 16 000 Hz bis zum Alter von 41 statt 32 Jahren."
+      },
+      "model": {
+        "intro": "Wie stark ein Ton sein muss, damit man ihn gerade noch hört, heisst Hörschwelle. Man gibt sie in Dezibel (dB) an: 10 dB mehr sind die zehnfache Leistung. «Typisch» heisst hier das Ohr in der Mitte: Die Hälfte der gesunden Ohren dieses Alters hört besser, die andere Hälfte schlechter.",
+        "loss": "Um so viel stärker als mit 18 muss ein Ton im Alter Y sein. α und β hat jede Tonhöhe für sich. Bei 14 000 Hz sind sie 0.32 und 1.5: Mit 20 Jahren fehlen 0.9 dB, mit 40 schon 33 dB. Bei 1000 Hz sind es mit 40 erst 1.6 dB beim typischen Mann.",
+        "fits": "Bis 8000 Hz stammen α und β aus der Norm ISO 7029 von 2017, für Männer und Frauen getrennt. Von 9000 bis 16 000 Hz haben Milan Jilek, Daniel Šuta und Josef Syka sie 2014 bestimmt, an 411 Menschen zwischen 16 und 70 Jahren mit gesunden Ohren, mit einer Kurve für beide.",
+        "needed": "So stark muss der Ton im Alter Y sein: die Schwelle des jungen Ohrs plus das, was die Jahre dazugetan haben. T stammt aus einer zweiten Norm, ISO 389-7. Beides zusammenzuzählen ist der Schritt dieser Seite.",
+        "last": "Dieselbe Formel, nach dem Alter aufgelöst: So alt ist das typische Ohr, wenn ein Ton der Stärke L verschwindet. Für 16 000 Hz und 60 dB sind es 32.5 Jahre.",
+        "spread": "Das einzelne Ohr weicht davon weit ab. Schon unter jungen Menschen mit gesundem Gehör braucht eines von zehn für 16 000 Hz mindestens 62.6 dB, ein anderes von zehn höchstens 17.8 dB. Am eigenen Ohr lässt sich das Alter darum nicht ablesen.",
+        "groups": "Auch die Messungen gehen auseinander. Bei 14 000 Hz lag die Hörschwelle von Männern zwischen 30 und 39 in Japan im Median um 24.6 dB über der Norm für junge Ohren, bei Menschen zwischen 31 und 40 im chinesischen Jinan um 60 dB. Das Modell hat mit 35 Jahren 22.4 dB. Und ganz verschwunden ist ein hoher Ton selten: Im tschechischen Ostrava hörten 48 % der Ohren von Männern zwischen 55 und 64 noch 16 000 Hz, wenn er stark genug war.",
+        "cells": "Pei-zhe Wu und andere zählten 2020 in 120 Innenohren Verstorbener die Zellen. Wie viel Gehör gefehlt hatte, liess sich aus den verlorenen Haarzellen gut vorhersagen. Am Alter allein liegt es ihrer Meinung nach nicht: Sie vermuten dahinter den Lärm eines ganzen Lebens.",
+        "mosquito": "Es gibt ein Gerät, das diesen Unterschied ausnutzt. Der «Mosquito» soll mit rund 17 400 Hz Jugendliche von Plätzen vertreiben. Er ist umstritten: Laut Wikipedia konnte die deutsche Bundesanstalt für Arbeitsschutz und Arbeitsmedizin ihn nicht als völlig sicher bescheinigen. Besonders gefährdet seien kleine Kinder, weil die Erwachsenen neben ihnen den Ton nicht bemerken.",
+        "to_cochlea": "Warum die hohen Töne am Eingang der Hörschnecke sitzen:",
+        "to_equalloud": "Auch tiefe Töne braucht das Ohr stärker als mittlere:"
+      },
+      "computed": {
+        "closed": "Hier gibt es keine Differentialgleichung. Gemessen ist an 13 Tonhöhen zwischen 1000 und 16 000 Hz. Dazwischen verbindet die Seite die Werte.",
+        "between": "Zwischen zwei gemessenen Tonhöhen läuft die nötige Stärke auf einer Geraden über dem Logarithmus der Tonhöhe, so wie man Oktaven hört: gleich viel für jeden gleich grossen Tonschritt.",
+        "search": "Der höchste hörbare Ton ist die Stelle, an der diese Linie die Stärke des Tons erreicht. Das letzte Alter findet die Seite durch Halbieren: Hört das Ohr in der Mitte der Spanne den Ton noch, liegt das gesuchte Alter darüber, sonst darunter. Nach 60 Schritten ist es genau.",
+        "left_out": "Nicht im Modell: wie weit die Ohren eines Alters auseinanderliegen, Lärm, Krankheiten, Töne über 16 000 Hz und jeder Lautsprecher. Bei hohen Tönen und hohem Alter ist die Kurve am unsichersten, weil dort viele gar nichts mehr hören, was man messen könnte."
+      },
+      "symbols": {
+        "H": "so viel stärker als mit 18 muss der Ton sein",
+        "Y": "Alter in Jahren",
+        "alpha": "Faktor dieser Tonhöhe",
+        "beta": "Exponent dieser Tonhöhe",
+        "T": "Hörschwelle des jungen Ohrs bei dieser Tonhöhe",
+        "Lmin": "Hörschwelle: so stark muss der Ton sein",
+        "L": "Stärke des Tons",
+        "Ystar": "bis zu diesem Alter wird der Ton gehört",
+        "f": "Tonhöhe",
+        "f12": "die gemessenen Tonhöhen darunter und darüber",
+        "L12": "nötige Stärke bei diesen beiden",
+        "u": "wie weit der Ton zwischen den beiden liegt, 0 bis 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hearingage": {
+          "fourteen": {
+            "title": "14 000 Hz brauchen mit 40 Jahren 51.4 dB",
+            "setting": "14 000 Hz, 60 dB.",
+            "reads": "Die Schwelle des jungen Ohrs, 18.4 dB, plus der Verlust aus 22 Jahren nach Jilek, Šuta und Syka, 33 dB.",
+            "why": "Prüft die Kurve für die hohen Töne. Mit dem Exponenten 2 statt 1.5 kämen 173 dB heraus.",
+            "step": "40 Jahre sind 22 mehr als 18. 0.32 mal 22 hoch 1.5 gibt 33.0 dB Verlust. Die Quellen nennen Schwelle und Verlust je für sich; sie zusammenzuzählen ist der Schritt dieser Seite."
+          },
+          "eight": {
+            "title": "8000 Hz brauchen mit 40 Jahren 19.4 dB",
+            "setting": "8000 Hz, 60 dB, Männer.",
+            "reads": "Die Schwelle des jungen Ohrs, 12.6 dB, plus der Verlust nach der Formel der Norm ISO 7029, 6.75 dB.",
+            "why": "Prüft, dass unter 9000 Hz die Norm gilt, mit den Zahlen für Männer. Mit denen für Frauen wären es 17.4 dB.",
+            "step": "0.00506 mal 22 hoch 2.328 gibt 6.75 dB Verlust. Die Norm nennt nur ihn, die Schwelle steht in einer anderen Quelle; beides zusammenzuzählen ist der Schritt dieser Seite."
+          },
+          "sixteen": {
+            "title": "16 000 Hz mit 60 dB hört man bis 32.5",
+            "setting": "16 000 Hz, 60 dB.",
+            "reads": "Die Formel nach dem Alter aufgelöst: Der Vorsprung von 19.8 dB ist nach 14.5 Jahren aufgezehrt.",
+            "why": "Prüft das Halbieren, mit dem die Seite das Alter findet.",
+            "step": "Die Formel der Quelle gibt den Verlust zu einem Alter. Setzt man den Verlust gleich dem Vorsprung und löst nach Y auf, steht das Alter da."
+          },
+          "women": {
+            "title": "Frauen hören 8000 Hz länger",
+            "setting": "8000 Hz, 40 dB, Frauen.",
+            "reads": "Die Formel der Norm mit den Zahlen für Frauen, nach dem Alter aufgelöst: 63.1 Jahre. Bei Männern sind es 58.2.",
+            "why": "Prüft, dass die Wahl der Ohren ankommt.",
+            "step": "Wie beim vorigen Beispiel: Der Verlust wird gleich dem Vorsprung von 27.4 dB gesetzt und die Formel nach Y aufgelöst."
+          },
+          "edge": {
+            "title": "Mit 40 endet das Gehör bei 14 632 Hz",
+            "setting": "60 dB, 40 Jahre.",
+            "reads": "Bei 14 000 Hz genügen 51.4 dB, bei 16 000 Hz braucht es 77.3. Die 60 dB sind ein Drittel des Wegs dazwischen.",
+            "why": "Prüft die Linie im Bild zwischen zwei gemessenen Tonhöhen.",
+            "step": "Die beiden Werte folgen aus den Quellen. Dass dazwischen eine Gerade über dem Logarithmus der Tonhöhe läuft, nimmt diese Seite an."
+          },
+          "japan": {
+            "title": "Gemessen in Japan: 14 000 Hz mit 45 Jahren",
+            "setting": "14 000 Hz, 61.7 dB.",
+            "reads": "Männer zwischen 40 und 49 brauchten im Median 43.3 dB mehr als die 18- und 19-Jährigen. Im Modell ist das mit 44.4 Jahren so weit; die Mitte der Gruppe ist 45.",
+            "why": "Das einzige Prüfbeispiel, das die Kurve mit anderen Menschen vergleicht als denen, aus denen sie stammt. Es passt auf 1.4 %. Andere Messungen liegen viel weiter weg.",
+            "step": "Der Unterschied der beiden Mediane, zur Schwelle des jungen Ohrs gezählt, gibt eine Tonstärke. Die Seite sagt, in welchem Alter ein Ton dieser Stärke verschwindet."
+          }
+        }
+      },
+      "symbols": {
+        "hearingage_Lmin": "Hörschwelle: so stark muss der Ton sein",
+        "hearingage_T": "Hörschwelle des jungen Ohrs bei dieser Tonhöhe",
+        "hearingage_Ystar": "bis zu diesem Alter wird der Ton gehört",
+        "hearingage_fstar": "der höchste Ton, der noch gehört wird",
+        "hearingage_u": "wie weit der Ton zwischen den beiden liegt, 0 bis 1",
+        "hearingage_L1416": "nötige Stärke mit 40 Jahren bei 14 000 und 16 000 Hz, 51.4 und 77.3 dB",
+        "hearingage_H": "so viel stärker als mit 18 muss der Ton sein",
+        "hearingage_L": "Stärke des Tons"
+      }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "wifihole": {
+      "view_patch": "Un morceau de la pièce vu d’en haut : clair là où le signal est fort, noir là où la connexion se coupe",
+      "view_line": "Le niveau le long de la ligne où se trouve le téléphone",
+      "view_room": "La pièce vue d’en haut : le routeur, la zone, l’onde directe et les échos des murs",
+      "view_dead": "Les flèches des treize ondes dans la zone morte : elles finissent presque là où elles commencent",
+      "view_strong": "Les flèches des treize ondes à un endroit fort : la plupart pointent à peu près dans la même direction",
+      "legend": {
+        "dead": "pas de connexion (sous {{limit}} dBm)",
+        "weak": "faible",
+        "strong": "fort"
+      },
+      "chart": {
+        "level": "Niveau, dBm"
+      },
+      "room": {
+        "router": "Routeur"
+      },
+      "arrows": {
+        "sum": "Ensemble : {{percent}} % de l’onde directe",
+        "caption": "En haut ou à gauche : dans la zone morte. En bas ou à droite : 16,5 cm plus à gauche dans la pièce. Chaque flèche fine est une onde. La flèche épaisse est ce que le téléphone en reçoit."
+      },
+      "at": {
+        "room": "Dans une pièce, un routeur Wi-Fi émet. Vous posez votre téléphone sur la table et la connexion se coupe. Vous le poussez d’une largeur de main, et elle revient.",
+        "push": "Ici, vous poussez le téléphone sur un morceau de table de 60 cm sur 40 cm. Un routeur dans la même pièce serait bien trop fort ; la page affaiblit donc toutes les ondes de la même façon, comme s’il y avait des murs entre les deux."
+      },
+      "play": {
+        "title": "Déplacer le téléphone",
+        "hint": "Sortez le téléphone de la tache noire avec le doigt, la souris ou les curseurs. Ou lancez l’animation : il glisse vers la droite. Supprimez ensuite les murs.",
+        "walls": "Échos",
+        "walls_none": "Aucun",
+        "walls_one": "Un mur",
+        "walls_all": "Quatre murs",
+        "material": "Murs en",
+        "concrete": "Béton",
+        "plasterboard": "Plaque de plâtre",
+        "band": "Bande radio",
+        "band_24": "2,4 GHz",
+        "band_5": "5 GHz",
+        "antennas": "Antennes du téléphone",
+        "antennas_one": "Une",
+        "antennas_two": "Deux",
+        "x": "Depuis la gauche",
+        "x_hint": "Vers la droite, on va vers le mur ; vers la gauche, vers le routeur.",
+        "y": "Depuis le bas",
+        "loss": "Perte en chemin",
+        "loss_hint": "De combien toutes les ondes arrivent plus faibles, par exemple à cause de murs. 10 dB de plus laissent un dixième de la puissance. 0 dB : vue directe sur le routeur.",
+        "apart": "Écart des antennes",
+        "apart_hint": "La seconde antenne est à droite de la première. La meilleure compte.",
+        "level_tile": "Niveau au téléphone",
+        "alone_tile": "L’onde directe seule",
+        "first_tile": "Première antenne",
+        "second_tile": "Seconde antenne",
+        "dead_tile": "Zone sans connexion",
+        "dips_tile": "Écart moyen des creux sur la ligne",
+        "wavelength_tile": "Longueur d’onde",
+        "wall_tile": "Renvoyé par le mur derrière le téléphone (amplitude)",
+        "patch_caption": "La zone vue d’en haut. L’anneau est l’antenne, la règle en bas une demi-longueur d’onde.",
+        "line_caption": "Le niveau le long de la ligne en tirets. Le point est le téléphone. La ligne horizontale à −82 dBm est la limite sous laquelle la connexion se coupe ici. Les creux très profonds sont tronqués en bas.",
+        "room_caption": "Toute la pièce. En trait plein, l’onde directe ; en tirets, les échos d’un seul mur. Les huit ondes qui passent par deux murs ne sont pas dessinées. Le petit cadre est la zone.",
+        "status": {
+          "holds": "{{level}} dBm : ici, la connexion tient.",
+          "left": "{{level}} dBm : ici, la connexion se coupe. {{way}} cm plus à gauche, elle tient de nouveau.",
+          "right": "{{level}} dBm : ici, la connexion se coupe. {{way}} cm plus à droite, elle tient de nouveau.",
+          "nowhere": "{{level}} dBm : ici, la connexion se coupe, et elle ne tient nulle part sur toute la ligne."
+        }
+      },
+      "model": {
+        "intro": "Le routeur envoie une onde radio dans toutes les directions. Une partie atteint le téléphone tout droit, d’autres font un détour par les murs. Toutes oscillent aussi vite, mais pas au même pas.",
+        "wavelength": "La longueur d’onde est le chemin que l’onde parcourt pendant une oscillation. À 2,4 GHz (canal 6), c’est 12,3 cm, à 5 GHz (canal 36) 5,8 cm.",
+        "half": "Entre le routeur et le mur, l’onde directe court à la rencontre de l’écho. Si vous poussez le téléphone vers le mur, un chemin s’allonge et l’autre raccourcit. Après une demi-longueur d’onde seulement, 6,15 cm, la différence en vaut une entière. C’est pourquoi, avec un seul mur, les creux se suivent tous les 6,15 cm. Avec quatre murs, ils sont irréguliers, à 8,1 cm en moyenne.",
+        "wall": "Voilà ce qu’un mur lisse renvoie de l’amplitude si l’onde oscille à la verticale. Le moins veut dire que l’écho revient à l’envers.",
+        "material": "Si l’onde arrive de face, le béton en renvoie 39 %, la plaque de plâtre 25 %. Plus elle arrive en rasant, plus il en revient.",
+        "sum": "Chaque onde est une flèche. Sa longueur dit combien elle est forte, sa direction où elle en est de son oscillation. Toutes les flèches mises bout à bout donnent ce que l’on reçoit.",
+        "antennas": "Deux antennes sont rarement toutes deux dans un creux. Si le téléphone prend toujours la plus forte, la part de la zone sans connexion passe dans ce modèle de 16 % à 1 %, avec des antennes à 12 cm l’une de l’autre. À 6 cm, cela n’aide pas au point de départ : les deux y sont dans le creux.",
+        "slits_link": "La lumière aussi éteint la lumière :",
+        "microwave_link": "Les mêmes ondes, mais enfermées et bien plus fortes :"
+      },
+      "computed": {
+        "images": "Chaque écho court comme s’il venait d’une image du routeur dans le mur, comme dans un miroir. Quatre murs donnent quatre échos simples et huit doubles, treize ondes avec l’onde directe. Aucun pas de temps n’est nécessaire.",
+        "level": "Le niveau en dBm dit combien de puissance arrive : 0 dBm, c’est un milliwatt, et 10 dBm de moins, un dixième de cela. Ici, le routeur émet à 100 mW, le maximum à 2,4 GHz en Europe.",
+        "limit": "À −82 dBm, la page coupe la connexion. Selon la norme, un appareil Wi-Fi doit au moins comprendre des signaux aussi faibles, à son débit le plus lent et dans un canal de 20 MHz. Les bons appareils se contentent de moins.",
+        "loss": "La perte de 45 dB est choisie. Sans aucune perte, les creux sont aussi profonds, mais la connexion ne se coupe nulle part dans la zone. Les trous de ce genre ne gênent donc que là où le signal est déjà faible.",
+        "left_out": "Il manque le sol, le plafond, les meubles et les gens, les échos par trois murs et plus, l’épaisseur des murs et les particularités des antennes. Si l’on compte les échos triples, le trou du point de départ reste. Un vrai canal a 20 MHz de large, et toutes ses parties ne lâchent pas au même endroit. Où sont les trous dans votre pièce, la page ne le dit pas."
+      },
+      "sweet": {
+        "answer": "Ici, tous les échos réunis forment une onde presque aussi forte que l’onde directe et presque exactement à contretemps d’elle. Elle annule presque l’onde directe : il reste 10 % de l’amplitude du signal, donc un centième de la puissance.",
+        "strong": "Un endroit fort reçoit les mêmes ondes. Là, la plupart de leurs flèches pointent à peu près dans la même direction, et le signal est meilleur que sans aucun mur.",
+        "move": "C’est pourquoi il suffit de bouger. Dans ce modèle, la connexion tient de nouveau 1,5 cm plus à gauche, et une largeur de main, 8 cm, plus loin des deux côtés. Le trou n’est pas un endroit que les ondes n’atteignent pas : il y en a même treize."
+      },
+      "symbols": {
+        "lambda": "longueur d’onde",
+        "c": "vitesse de la lumière",
+        "f": "fréquence, oscillations par seconde",
+        "rho": "part de l’amplitude que le mur renvoie",
+        "theta": "angle entre l’onde et la perpendiculaire au mur",
+        "epsilon": "permittivité : à quel point le matériau réagit aux champs électriques (béton 5,24, plaque de plâtre 2,73)",
+        "S": "amplitude au téléphone, par rapport à l’onde directe seule",
+        "ak": "amplitude de l’onde numéro k, par rapport à l’onde directe",
+        "rk": "chemin de l’onde numéro k",
+        "r0": "chemin de l’onde directe",
+        "rhok": "ce que les murs laissent de l’onde numéro k (directe : 1)",
+        "i": "unité imaginaire ; e puissance i fois un angle est une flèche dans cette direction",
+        "P": "niveau au téléphone",
+        "P0": "niveau auquel émet le routeur, 20 dBm",
+        "D": "perte en chemin"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wifihole": {
+          "wavelength": {
+            "title": "La longueur d’onde du canal 6",
+            "setting": "2,4 GHz, comme au départ.",
+            "reads": "Vitesse de la lumière divisée par la fréquence.",
+            "why": "Vérifie que la page calcule avec la bonne onde : 12,3 cm."
+          },
+          "half": {
+            "title": "Un creux tous les 6,15 cm",
+            "setting": "Seulement le mur derrière le téléphone, 2,4 GHz.",
+            "reads": "Deux ondes qui courent l’une vers l’autre ont leurs creux à une demi-longueur d’onde d’écart.",
+            "why": "Vérifie l’écart des creux sur la ligne. La page les cherche par pas d’un millimètre, d’où l’écart de moins d’un millième."
+          },
+          "free": {
+            "title": "Sans murs : −31,3 dBm",
+            "setting": "Pas d’échos, pas de perte, à 3,59 m du routeur.",
+            "reads": "Le niveau baisse avec le logarithme du chemin et de la fréquence.",
+            "why": "Vérifie le niveau de l’onde directe avec la formule des radiotechniciens. Son nombre 92,45 est arrondi."
+          },
+          "concrete": {
+            "title": "Le béton renvoie 39 %",
+            "setting": "Seulement le mur derrière le téléphone, en béton ; l’onde arrive de face.",
+            "reads": "Voilà ce que devient la formule du mur quand l’angle est nul.",
+            "why": "Vérifie la part de l’amplitude que renvoie le béton, avec les données de l’Union internationale des télécommunications."
+          },
+          "two": {
+            "title": "Deux ondes, additionnées à la main",
+            "setting": "Seulement le mur derrière le téléphone ; le téléphone au point de départ.",
+            "reads": "Deux flèches et l’angle entre elles donnent la longueur de la somme.",
+            "why": "Vérifie la somme de l’onde directe et d’un écho avec la loi des cosinus : −76,6 dBm.",
+            "step": "Les sources disent que les ondes se superposent et combien le mur renvoie. La loi des cosinus en fait un nombre. Le moins est là parce que l’écho revient à l’envers. Le niveau de l’onde directe et la perte s’ajoutent comme sur la page."
+          },
+          "thirteen": {
+            "title": "Les treize ondes dans la zone morte",
+            "setting": "La page telle qu’elle démarre.",
+            "reads": "Le routeur est reflété mur après mur, deux fois au plus. Chaque image envoie une onde.",
+            "why": "Vérifie la réponse à la question de la page par un autre calcul : −96,5 dBm.",
+            "step": "Les sources disent que beaucoup de copies arrivent par des chemins différents et se superposent. Ici, on trouve les chemins par réflexion au lieu de les prendre dans une liste, chaque image compte une fois, et les ondes s’additionnent comme des nombres complexes."
+          }
+        }
+      },
+      "symbols": {
+        "wifihole_lambda": "longueur d’onde",
+        "wifihole_c": "vitesse de la lumière",
+        "wifihole_f": "fréquence",
+        "wifihole_Delta": "écart de deux creux",
+        "wifihole_P": "niveau au téléphone",
+        "wifihole_P0": "niveau auquel émet le routeur",
+        "wifihole_d": "chemin de l’onde directe",
+        "wifihole_rho": "part de l’amplitude que le mur renvoie",
+        "wifihole_epsilon": "permittivité du mur",
+        "wifihole_S": "amplitude des deux ondes ensemble, par rapport à l’onde directe",
+        "wifihole_a": "amplitude de l’écho, par rapport à l’onde directe",
+        "wifihole_phi": "angle dont l’écho est en retard à cause de son détour",
+        "wifihole_r": "chemin de l’onde directe et de l’écho",
+        "wifihole_xy": "place du routeur et de ses images",
+        "wifihole_lb": "longueur et largeur de la pièce",
+        "wifihole_L": "perte en espace libre"
+      }
+    }
+  }
+}

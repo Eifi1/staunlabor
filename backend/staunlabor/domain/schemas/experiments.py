@@ -10762,6 +10762,84 @@ class EarthbulgeIn(_In):
     day_h: float = Field(ge=1, le=100, default=23.9345)
 
 
+# ── falling through the Earth ────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/gravitytunnel.ts``).
+
+
+class GravitytunnelIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``gravity_tunnel.py``): how far apart the tunnel's ends are along
+    the ground, km, and whether the Earth is evenly dense or layered."""
+
+    distance_km: float = Field(ge=100, le=20015, default=9000.0)
+    earth: Literal["uniform", "layered"] = "uniform"
+
+
+# ── weight made by turning ───────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/spinhabitat.ts``).
+
+
+class SpinhabitatIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``rotating_habitat.py``): from the axis to the floor, m, turns a
+    minute, the hand above the floor, m, what is done with the ball and how fast it is thrown, m/s."""
+
+    radius_m: float = Field(ge=8, le=1000, default=10.0)
+    rpm: float = Field(ge=0.5, le=15, default=9.5)
+    height_m: float = Field(ge=0.5, le=5, default=1.5)
+    throw: Literal["drop", "up", "with", "against"] = "drop"
+    speed_m_s: float = Field(ge=0, le=25, default=3.0)
+
+
+# ── why the room keeps turning ───────────────────────────────────────────────
+# No route: the page asks the port (``simulate/dizzy.ts``).
+
+
+class DizzyIn(_In):
+    """The page's start, bounded as the engine's ``Spin`` (``semicircular_canals.py``): the chair's speed, degrees a second, the
+    time until the brake and the braking, s, and how slowly the feeling fades, s."""
+
+    speed_deg_s: float = Field(ge=10, le=180, default=90.0)
+    turn_s: float = Field(ge=1, le=120, default=60.0)
+    brake_s: float = Field(ge=0.5, le=60, default=0.5)
+    tau_s: float = Field(ge=2, le=30, default=8.89)
+
+
+# ── which note was that ──────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/pitchfinder.ts``).
+
+
+class PitchfinderIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``pitch_detection.py``): the string as its piano key, how many cents it
+    is out of tune, its sound, the hiss, per cent, and which one, the share of the highest peak that is good enough, per
+    cent, and the visitor's own shift, ms."""
+
+    key: int = Field(ge=20, le=49, default=25)
+    cents: float = Field(ge=-45, le=45, default=0.0)
+    sound: Literal["pure", "full", "octave", "missing"] = "octave"
+    hiss_pct: float = Field(ge=0, le=100, default=10.0)
+    seed: int = Field(ge=0, lt=2**32, default=1)
+    enough_pct: float = Field(ge=50, le=100, default=90.0)
+    shift_ms: float = Field(ge=0, le=24.9, default=3.0)
+
+
+# ── how many are calling out there ───────────────────────────────────────────
+# No route: the page asks the port (``simulate/drake.ts``).
+
+
+class DrakeIn(_In):
+    """The page's start, bounded as the engine's ``Guess`` (``drake_equation.py``): the stars formed a year, the share with
+    planets, the habitable ones of such a star, the shares with life, intelligence and signals, the years these last; and how
+    uncertain life's rate is, in powers of ten."""
+
+    rate: float = Field(ge=1, le=100, default=1.0)
+    planets: float = Field(ge=0.1, le=1, default=0.2)
+    habitable: float = Field(ge=0.1, le=10, default=1.0)
+    life: float = Field(ge=1e-8, le=1, default=1.0)
+    mind: float = Field(ge=0.001, le=1, default=1.0)
+    signal: float = Field(ge=0.01, le=1, default=0.1)
+    years: float = Field(ge=100, le=1e10, default=1000.0)
+    spread: float = Field(ge=0, le=50, default=50.0)
+
+
 # ── the satellite that keeps to the clock ────────────────────────────────────
 # No route: the page asks the port (``simulate/sunsync.ts``).
 
@@ -11828,6 +11906,1350 @@ class HattileIn(_In):
     rows: int = Field(ge=-40, le=40, default=0)
 
 
+# ── the thrower who leans back ───────────────────────────────────────────────
+# No route: the page asks the port (``simulate/hammerthrow.ts``).
+
+
+class HammerthrowIn(_In):
+    """The page's start, bounded as the engine's ``Throw`` (``hammer_throw.py``): the hammer, the thrower, kg, the ball's
+    circle, m, its speed as it is let go, m/s, the turns and the angle it is let go at."""
+
+    hammer: Literal["men", "women"] = "men"
+    thrower_kg: float = Field(ge=40, le=200, default=110.0)
+    radius_m: float = Field(ge=1, le=2.5, default=1.7)
+    release_ms: float = Field(gt=14, le=40, default=28.0)
+    turns: int = Field(ge=3, le=5, default=4)
+    angle_deg: float = Field(ge=0, le=80, default=42.0)
+
+
+# ── the club takes the swing ─────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/golfswing.ts``).
+
+
+class GolfswingIn(_In):
+    """The page's start, bounded as the engine's ``Swing`` (``golf_swing.py``): the angle between arms and club, the
+    shoulders' torque, the wrists' push and the arms' turn from which on they push."""
+
+    cock_deg: float = Field(ge=60, le=150, default=90.0)
+    shoulder_nm: float = Field(ge=60, le=160, default=110.0)
+    push_nm: float = Field(ge=0, le=20, default=0.0)
+    push_from_deg: float = Field(ge=0, le=180, default=120.0)
+
+
+# ── the storm with an eye ────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/hurricane.ts``).
+
+
+class HurricaneIn(_In):
+    """The page's start, bounded as the engine's ``Storm`` (``hurricane_eye.py``): the latitude, how deep the low is, hPa,
+    the drag coefficient, thousandths, how far out the ring of air starts, km, and the sea, °C."""
+
+    latitude_deg: float = Field(ge=0, le=30, default=15.0)
+    low_hpa: float = Field(ge=30, le=120, default=60.0)
+    drag: float = Field(ge=0, le=4, default=2.0)
+    start_km: float = Field(ge=300, le=700, default=500.0)
+    sea_c: float = Field(ge=20, le=32, default=28.0)
+
+
+# ── hearing the sea floor ────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/echosounder.ts``).
+
+
+class EchosounderIn(_In):
+    """The page's start, bounded as the engine's ``Sounding`` (``sea_sounding.py``): the ground, the plain's depth, m, the
+    beam's full width, degrees, the water's warmth on top, °C, its salt, parts per thousand, the ship's place, in depths of
+    the plain, and the slope, degrees."""
+
+    ground: Literal["trough", "mount", "slope"] = "trough"
+    depth_m: float = Field(ge=100, le=5000, default=3700.0)
+    beam_deg: float = Field(ge=2, le=60, default=30.0)
+    surface_c: float = Field(ge=2, le=30, default=15.0)
+    salt: float = Field(ge=25, le=40, default=35.0)
+    place: float = Field(ge=-1, le=1, default=-1.0)
+    tilt_deg: float = Field(ge=0, le=25, default=20.0)
+# ── pencil or diamond ────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/diamond.ts``).
+
+
+class DiamondIn(_In):
+    """The page's start, bounded as the engine's ``Piece`` (``carbon_forms.py``): where the crystal is cut, which says whether it is
+    graphite or diamond, and how far apart graphite's sheets are, pm."""
+
+    cut: Literal["between", "through", "face", "cube"] = "between"
+    sheets_pm: float = Field(ge=200, le=400, default=335.0)
+
+
+# ── borrowed steam ───────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/bakingpowder.ts``).
+
+
+class BakingpowderIn(_In):
+    """The page's start, bounded as the engine's ``Cake`` (``baking_powder.py``): the powder, g, its acid, the air beaten in, mL,
+    the share of the cold gas that got away, and where the crumb sets, °C."""
+
+    powder_g: float = Field(ge=0, le=9, default=4.6)
+    kind: Literal["tartar", "mcp", "sapp40", "sapp10"] = "sapp40"
+    air_ml: float = Field(ge=0, le=150, default=50.0)
+    escaped: float = Field(ge=0, le=1, default=0.0)
+    set_c: float = Field(ge=80, le=90, default=85.0)
+
+
+# ── a breath of silver ───────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/electroplating.ts``).
+
+
+class ElectroplatingIn(_In):
+    """The page's start, bounded as the engine's ``Bath`` (``electroplating.py``): the metal and its ion, the current, A, and the
+    spoon's surface, cm²."""
+
+    metal: Literal["silver", "copper", "gold1", "gold3"] = "silver"
+    current_a: float = Field(ge=0.1, le=2, default=1.0)
+    area_cm2: float = Field(ge=20, le=300, default=100.0)
+
+
+# ── the line that never gets straight ───────────────────────────────────────
+# No route: the page asks the port (``simulate/clothesline.ts``).
+
+
+class ClotheslineIn(_In):
+    """The page's start, bounded as the engine's ``Line`` (``taut_line.py``): the posts' distance, m, the load, kg, the pull
+    before anything hangs, N, the pull that would double the line's length, N, and what a metre of line weighs, kg."""
+
+    span_m: float = Field(ge=1, le=50, default=5.0)
+    load_kg: float = Field(ge=0, le=200, default=1.0)
+    tight_n: float = Field(ge=0, le=20_000, default=100.0)
+    stiff_n: float = Field(ge=1000, le=1_000_000, default=20_000.0)
+    own_kg_m: float = Field(ge=0.001, le=1, default=0.015)
+
+
+# ── the sofa round the corner ────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/sofa.ts``).
+
+
+class SofaIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``moving_sofa.py``): the sofa's shape, the corridor's width, m, and the
+    handset's middle piece and its hole's radius, in corridor widths."""
+
+    shape: Literal["square", "halfdisc", "handset", "gerver"] = "handset"
+    width_m: float = Field(ge=0.6, le=2, default=1.0)
+    middle: float = Field(ge=0, le=1.9, default=0.8)
+    hole: float = Field(ge=0, le=0.95, default=0.4)
+
+
+# ── coffee without caffeine ──────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/decaf.ts``).
+
+
+class DecafIn(_In):
+    """The page's start, bounded as the engine's ``Tank`` (``supercritical_decaf.py``): the gas's pressure, bar, and its kilograms an
+    hour for a kilogram of coffee."""
+
+    pressure_bar: float = Field(ge=50, le=350, default=250.0)
+    flow_kg: float = Field(ge=5, le=30, default=15.0)
+
+
+# ── the ice cube that sinks ──────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/heavywater.ts``).
+
+
+class HeavywaterIn(_In):
+    """The page's start, bounded as the engine's ``Glass`` (``heavy_water.py``): the share of heavy water in the cube and in the
+    glass, %."""
+
+    cube_pct: float = Field(ge=0, le=100, default=100.0)
+    glass_pct: float = Field(ge=0, le=100, default=0.0)
+
+
+# ── the trousers that turn blue in the air ───────────────────────────────────
+# No route: the page asks the port (``simulate/indigo.ts``).
+
+
+class IndigoIn(_In):
+    """The page's start, bounded as the engine's ``Vat`` (``indigo_vat.py``): dips, seconds in the vat and in the air after each,
+    g/L of indigo, and µm of dyed ring and of wear."""
+
+    dips: int = Field(ge=1, le=12, default=8)
+    dip_s: float = Field(ge=5, le=1800, default=10.0)
+    air_s: float = Field(ge=1, le=180, default=60.0)
+    bath_g_l: float = Field(ge=0.5, le=5, default=2.0)
+    ring_um: float = Field(ge=20, le=200, default=100.0)
+    wear_um: float = Field(ge=0, le=200, default=0.0)
+
+
+# ── the car on two wheels ────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/gyrocar.ts``).
+
+
+class GyrocarIn(_In):
+    """The page's start, bounded as the engine's ``Drive`` (``gyro_car.py``): what holds the wheel's frame, the wheel's speed,
+    1/min, the motor's push by the car's lean and by the wheel's tip, N·m a degree, the brake, N·m·s, and the load, kg."""
+
+    frame: Literal["locked", "free", "driven"] = "driven"
+    spin_rpm: float = Field(ge=0, le=3000, default=2500.0)
+    push_nm_deg: float = Field(ge=0, le=600, default=250.0)
+    centre_nm_deg: float = Field(ge=-200, le=200, default=100.0)
+    brake_nms: float = Field(ge=0, le=2000, default=500.0)
+    load_kg: float = Field(ge=0, le=300, default=0.0)
+
+
+# ── three views of one heart ─────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/ecg.ts``).
+
+
+class EcgIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``electrocardiogram.py``): the mean direction of the heart's
+    arrow, degrees, and how the three cables are plugged."""
+
+    axis_deg: float = Field(ge=-180, le=180, default=60.0)
+    cables: Literal["right", "arms", "right_leg", "left_leg"] = "right"
+
+
+# ── the motor that counts ────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/steppermotor.ts``).
+
+
+class SteppermotorIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``stepper_motor.py``): how the windings are switched, full
+    steps a second, whether it speeds up and slows down, the head's mass, kg, and the pull backwards, N."""
+
+    drive: Literal["full", "half", "micro"] = "full"
+    rate: float = Field(ge=50, le=1500, default=500.0)
+    ramp: bool = False
+    mass_kg: float = Field(ge=0.1, le=1, default=0.3)
+    pull_n: float = Field(ge=0, le=60, default=0.0)
+
+
+# ── the sprinkler in reverse ────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/sprinkler.ts``).
+
+
+class SprinklerIn(_In):
+    """The page's start, bounded as the engine's ``Run`` (``reverse_sprinkler.py``): whether the pump blows or sucks, the
+    water through both arms, mL/s, an arm's length, m, the bearing's dry friction, µN·m, and how far the inner jets miss
+    the middle, mm."""
+
+    mode: Literal["blow", "suck"] = "blow"
+    flow_ml_s: float = Field(ge=10, le=300, default=100.0)
+    arm_m: float = Field(ge=0.05, le=0.2, default=0.10)
+    friction_unm: float = Field(ge=0, le=5000, default=1.0)
+    offset_mm: float = Field(ge=0, le=1, default=0.031)
+
+
+# ── the wheel that steers itself ─────────────────────────────────────────────
+# No route: the page asks the port (``simulate/railwheel.ts``).
+
+
+class RailwheelIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``railway_wheelset.py``): the wheels' taper and radius, m, the
+    flanges' play, m, the track, the bend's radius, m, and the start off the middle, m, to the bend's outside; and the
+    train's speed, km/h. The engine's own check (the start within the play) stays its own."""
+
+    taper: float = Field(ge=-0.5, le=0.5, default=0.05)
+    radius_m: float = Field(ge=0.1, le=1, default=0.46)
+    play_m: float = Field(ge=0.001, le=0.02, default=0.008)
+    track: Literal["bend", "straight"] = "bend"
+    bend_m: float = Field(ge=50, le=100_000, default=2000.0)
+    start_m: float = Field(ge=-0.02, le=0.02, default=0.0)
+    speed_kmh: float = Field(ge=1, le=600, default=100.0)
+
+
+# ── eleven dots, one person ──────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/pointwalker.ts``).
+
+
+class PointwalkerIn(_In):
+    """The page's start, bounded as the engine's ``Show`` (``biological_motion.py``): which dots are lit, whether they stand on
+    their heads and are scattered, which scattering, and how long a gait cycle of two steps takes, s."""
+
+    dots: Literal["all", "inner", "ends", "ankles"] = "all"
+    upside_down: bool = False
+    scattered: bool = False
+    seed: int = Field(ge=1, le=9999, default=7)
+    cycle_s: float = Field(ge=0.6, le=3, default=1.0)
+
+
+# ── the dead spot in the room ────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/wifihole.ts``).
+
+
+class WifiholeIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``wifi_dead_spot.py``): the band, GHz, which walls reflect and of
+    what they are, the phone's antennas and their distance, cm, the loss on the way, dB, and the phone's place on the patch,
+    cm."""
+
+    band: Literal["2.4", "5"] = "2.4"
+    walls: Literal["none", "one", "all"] = "all"
+    material: Literal["concrete", "plasterboard"] = "concrete"
+    antennas: int = Field(ge=1, le=2, default=1)
+    apart_cm: float = Field(ge=1, le=15, default=12.0)
+    loss_db: float = Field(ge=0, le=70, default=45.0)
+    x_cm: float = Field(ge=0, le=60, default=29.0)
+    y_cm: float = Field(ge=0, le=40, default=20.0)
+
+
+# ── the ball that turns back ─────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/superball.ts``).
+
+
+class SuperballIn(_In):
+    """The page's start, bounded as the engine's ``Throw`` (``superball_bounce.py``): the throw's speed, m/s, its angle below
+    the horizontal, degrees, the spin, turns a second, and how much a bounce reverses along the surface and across it."""
+
+    speed_m_s: float = Field(ge=4, le=12, default=8.0)
+    angle_deg: float = Field(ge=30, le=70, default=45.0)
+    spin_s: float = Field(ge=-20, le=20, default=0.0)
+    grip: float = Field(ge=-1, le=1, default=0.76)
+    lift: float = Field(ge=0.6, le=1, default=0.96)
+
+# ── raw or boiled ────────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/eggspin.ts``).
+
+
+class EggspinIn(_In):
+    """The page's start, bounded as the engine's ``Egg`` (``egg_spin.py``): how long it is turned and then held, s, how
+    thick its inside is, Pa·s, and the radius of the ball it is taken for, m."""
+
+    before_s: float = Field(ge=0.1, le=30, default=3.0)
+    hold_s: float = Field(ge=0.02, le=2, default=0.2)
+    viscosity_pa_s: float = Field(ge=0.01, le=10, default=0.032)
+    radius_m: float = Field(ge=0.01, le=0.08, default=0.025)
+
+
+# ── why the kettle whistles ──────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/kettlewhistle.ts``).
+
+
+class KettlewhistleIn(_In):
+    """The page's start, bounded as the engine's ``Whistle`` (``whistling_kettle.py``): the heat that goes into the steam, W, the
+    two holes, the chamber between them, its width and its depth, and the spout before it, mm."""
+
+    power_w: float = Field(ge=50, le=900, default=300.0)
+    hole_mm: float = Field(ge=2.5, le=7, default=3.0)
+    width_mm: float = Field(ge=20, le=50, default=40.0)
+    gap_mm: float = Field(ge=4, le=20, default=12.0)
+    spout_mm: float = Field(ge=20, le=200, default=60.0)
+
+
+# ── the picture that keeps looking ───────────────────────────────────────────
+# No route: the page asks the port (``simulate/followinggaze.ts``).
+
+
+class FollowinggazeIn(_In):
+    """The page's start, bounded as the engine's ``Visit`` (``picture_gaze.py``): where the visitor stands, degrees from
+    straight ahead and metres away, and how far the painted eyes are turned, degrees."""
+
+    angle_deg: float = Field(ge=-60, le=60, default=30.0)
+    gaze_deg: float = Field(ge=-20, le=20, default=0.0)
+    distance_m: float = Field(ge=0.5, le=5, default=2.0)
+
+
+# ── the big moon on the horizon ──────────────────────────────────────────────
+# No route: the page asks the port (``simulate/moonillusion.ts``).
+
+
+class MoonillusionIn(_In):
+    """The page's start, bounded as the engine's ``Moon`` (``moon_illusion.py``): how high the middle of the disc is seen,
+    degrees, and the moon's distance from the earth's centre, km."""
+
+    altitude_deg: float = Field(ge=0.25, le=90, default=0.25)
+    distance_km: float = Field(ge=356_400, le=406_700, default=384_400.0)
+
+
+# ── Mercury's orbit turns ────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/perihelion.ts``).
+
+
+class PerihelionIn(_In):
+    """The page's start, bounded as the engine's ``Causes`` (``mercury_perihelion.py``): which planets pull at Mercury, how many
+    Mercuries Vulcan weighs, and whether Einstein's term counts."""
+
+    venus: bool = True
+    jupiter: bool = True
+    earth: bool = True
+    others: bool = True
+    vulcan: float = Field(ge=0, le=6, default=0.0)
+    einstein: bool = False
+
+
+# ── the still picture that seems to turn ─────────────────────────────────────
+# No route: the page asks the port (``simulate/driftillusion.ts``).
+
+
+class DriftillusionIn(_In):
+    """The page's start, bounded as the engine's ``Pattern`` (``peripheral_drift.py``): the two greys, per cent of white's light,
+    the detectors' curve and its steepness; and how fast the wheels are turned back, degrees a second."""
+
+    first_percent: float = Field(ge=0, le=100, default=20.0)
+    second_percent: float = Field(ge=0, le=100, default=60.0)
+    curve: Literal["saturating", "straight", "accelerating"] = "saturating"
+    steepness: float = Field(ge=0.5, le=20, default=3.0)
+    turn_deg_s: float = Field(ge=-3, le=3, default=1.0)
+
+
+# ── the blind moment ─────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/attentionblink.ts``).
+
+
+class AttentionblinkIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``attentional_blink.py``): ms from sign to sign, how many signs
+    after the first digit the second comes, how long the first keeps the second stage busy, and how fast a waiting trace fades."""
+
+    pace_ms: float = Field(ge=60, le=120, default=100.0)
+    gap: int = Field(ge=1, le=8, default=3)
+    busy_ms: float = Field(ge=0, le=1000, default=600.0)
+    fade_ms: float = Field(ge=100, le=2000, default=420.0)
+
+
+# ── how fast one forgets ─────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/forgetting.ts``).
+
+
+class ForgettingIn(_In):
+    """The page's start, bounded as the engine's ``Plan`` (``forgetting_curve.py``): the gap from learning to the repeat and the
+    delay from there to the test, days, and how long ago the first card's row was learned, hours."""
+
+    gap_d: float = Field(ge=0, le=105, default=1.0)
+    delay_d: float = Field(ge=7, le=350, default=70.0)
+    after_h: float = Field(ge=0.1, le=744, default=1.0)
+
+
+# ── the puppet that speaks ───────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/ventriloquist.ts``).
+
+
+class VentriloquistIn(_In):
+    """The page's start, bounded as the engine's ``Stage`` (``cue_combination.py``), all in degrees: how widely the eye's
+    reading and the ear's scatter, and how far the puppet's mouth is beside the performer's."""
+
+    eye_deg: float = Field(ge=1, le=40, default=2.14)
+    ear_deg: float = Field(ge=2, le=20, default=9.2)
+    apart_deg: float = Field(ge=4, le=15, default=8.0)
+
+
+# ── one tune becomes two ───────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/twostreams.ts``).
+
+
+class TwostreamsIn(_In):
+    """The page's start, bounded as the engine's ``Tune`` (``auditory_streaming.py``): ms from tone to tone, the interval between
+    the high one and the low one, semitones, and what the listener follows: the whole, or one voice."""
+
+    gap_ms: float = Field(ge=60, le=400, default=250.0)
+    interval_st: float = Field(ge=0, le=15, default=7.0)
+    listen: Literal["whole", "voice"] = "whole"
+
+
+# ── legible alone, lost in a crowd ──────────────────────────────────────────
+# No route: the page asks the port (``simulate/crowding.ts``).
+
+
+class CrowdingIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``visual_crowding.py``): the letter's angle to the gaze, its
+    neighbours' spacing and the letters' height, degrees, where the neighbours stand, and Bouma's factor."""
+
+    angle_deg: float = Field(ge=2, le=10, default=8.0)
+    spacing_deg: float = Field(ge=0.7, le=6, default=2.5)
+    letter_deg: float = Field(ge=0.5, le=1.5, default=1.0)
+    neighbours: Literal["line", "across"] = "line"
+    factor: float = Field(ge=0.2, le=0.7, default=0.5)
+
+
+# ── stare until it is gone ───────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/troxler.ts``).
+
+
+class TroxlerIn(_In):
+    """The page's start, bounded as the engine's ``Ring`` (``troxler_fading.py``): how wide the ring's edge is and how far
+    the ring is from the cross, degrees, its strength in times the faintest seen, and how often the eye jumps a second."""
+
+    edge_deg: float = Field(ge=0.02, le=2, default=0.8)
+    distance_deg: float = Field(ge=2, le=6, default=4.0)
+    strength: float = Field(ge=1.5, le=5, default=3.0)
+    jumps_per_s: float = Field(ge=0.2, le=3, default=0.9)
+
+
+# ── particles going round ────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/cyclotron.ts``).
+
+
+class CyclotronIn(_In):
+    """The page's start, bounded as the engine's ``Machine`` (``cyclotron.py``): the particle, the field in the middle, T, the
+    chamber's radius, m, the voltage across the gap, kV, how far it is tuned off, %, and whether the field grows outwards."""
+
+    particle: Literal["proton", "deuteron", "alpha"] = "proton"
+    field_t: float = Field(ge=0.3, le=2, default=0.525)
+    radius_m: float = Field(ge=0.05, le=5, default=0.115)
+    gap_kv: float = Field(ge=1, le=2000, default=4.0)
+    tuned_percent: float = Field(ge=-5, le=5, default=0.0)
+    field: Literal["uniform", "growing"] = "uniform"
+
+
+# ── motion hides the change ──────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/motionsilence.ts``).
+
+
+class MotionsilenceIn(_In):
+    """The page's start, bounded as the engine's ``Ring`` (``motion_silencing.py``): how many dots stand in the ring, how
+    long one takes through its round of colours, s, and how fast the ring turns, degrees a second."""
+
+    dots: int = Field(ge=10, le=24, default=24)
+    period_s: float = Field(ge=2, le=12, default=4.0)
+    speed_deg_s: float = Field(ge=0, le=260, default=180.0)
+
+
+# ── the tone only the young hear ─────────────────────────────────────────────
+# No route: the page asks the port (``simulate/hearingage.ts``).
+
+
+class HearingageIn(_In):
+    """The page's start, bounded as the engine's ``Tone`` (``hearing_range.py``): the tone's pitch, how strong it is where the
+    listener is, and whose ears hear it."""
+
+    hz: float = Field(ge=1000, le=16000, default=1000.0)
+    level_db: float = Field(ge=40, le=80, default=60.0)
+    ears: Literal["men", "women"] = "men"
+
+
+# ── the wire that gives itself up ────────────────────────────────────────────
+# No route: the page asks the port (``simulate/fuse.ts``).
+
+
+class FuseIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``blowing_fuse.py``): the wire's diameter, mm, the cable's
+    copper, 1.5 or 2.5 mm², and the current, A."""
+
+    wire_mm: float = Field(ge=0.3, le=1.5, default=0.5)
+    cable_mm2: float = Field(ge=1.5, le=2.5, default=1.5)
+    current_a: float = Field(ge=5, le=1000, default=60.0)
+
+
+# ── at a glance ──────────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/glancecount.ts``).
+
+
+class GlancecountIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``subitizing.py``): how many dots, for how long they stand, and the
+    most bits a glance yields."""
+
+    shown: int = Field(ge=1, le=15, default=7)
+    time_ms: float = Field(ge=20, le=640, default=200.0)
+    most_bits: float = Field(ge=2, le=6, default=4.2)
+
+
+# ── the first sound wins ─────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/precedence.ts``).
+
+
+class PrecedenceIn(_In):
+    """The page's start, bounded as the engine's ``Echo`` (``precedence_effect.py``): how much later the second loudspeaker says
+    the same, how much louder than the first, and how fast the speech is, in syllables a second."""
+
+    delay_ms: float = Field(ge=1, le=200, default=10.0)
+    level_db: float = Field(ge=-10, le=15, default=0.0)
+    speed: float = Field(ge=3.5, le=7.4, default=5.3)
+
+
+# ── three wires instead of six ───────────────────────────────────────────────
+# No route: the page asks the port (``simulate/threephase.ts``).
+
+
+class ThreephaseIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``three_phase.py``): six wires, four or three, and what each of
+    the three houses draws at 230 V, kW."""
+
+    wires: Literal["six", "four", "three"] = "six"
+    a_kw: float = Field(ge=0, le=12, default=4.0)
+    b_kw: float = Field(ge=0, le=12, default=4.0)
+    c_kw: float = Field(ge=0, le=12, default=4.0)
+
+
+# ── two switches, one lamp ───────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/staircaseswitch.ts``).
+
+
+class StaircaseswitchIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``two_way_switching.py``): how the switches are wired, how many
+    there are, and which are down, a binary number with the first switch as its ones."""
+
+    wiring: Literal["stairs", "series", "parallel"] = "stairs"
+    count: int = Field(ge=2, le=6, default=2)
+    down: int = Field(ge=0, le=63, default=1)
+
+
+# ── the lightning in the ground ──────────────────────────────────────────────
+# No route: the page asks the port (``simulate/stepvoltage.ts``).
+
+
+class StepvoltageIn(_In):
+    """The page's start, bounded as the engine's ``Stance`` (``step_voltage.py``): the stroke's current, kA, the ground's
+    resistivity, ohm metres, the strike's distance, m, how far apart the feet are, m, and the angle between the line from
+    foot to foot and the way to the strike, degrees."""
+
+    current_ka: float = Field(ge=5, le=120, default=30.0)
+    resistivity_ohm_m: float = Field(ge=10, le=5000, default=100.0)
+    distance_m: float = Field(ge=3, le=100, default=20.0)
+    span_m: float = Field(ge=0.1, le=2, default=0.6)
+    angle_deg: float = Field(ge=0, le=90, default=0.0)
+
+# ── full in seconds, empty in minutes ────────────────────────────────────────
+# No route: the page asks the port (``simulate/supercapacitor.ts``).
+
+
+class SupercapacitorIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``supercapacitor.py``): whether both stores are filled or drained,
+    and at what power, W."""
+
+    task: Literal["fill", "drain"] = "fill"
+    power_w: float = Field(ge=10, le=2000, default=1000.0)
+
+
+# ── the tube that shines unseen ──────────────────────────────────────────────
+# No route: the page asks the port (``simulate/tubelight.ts``).
+
+
+class TubelightIn(_In):
+    """The page's start, bounded as the engine's ``Tube`` (``fluorescent_tube.py``): the coat, a white one or one powder alone,
+    its thickness in layers of grains, and the electric power, W."""
+
+    coat: Literal["warm", "neutral", "cool", "red", "green", "blue"] = "neutral"
+    layers: float = Field(ge=0, le=12, default=4.0)
+    power_w: float = Field(ge=10, le=60, default=40.0)
+
+
+class MicrophoneIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``condenser_microphone.py``): the sound's level, dB, and tone, Hz;
+    the skin's tension, N/m, the gap to the plate, µm, the voltage, V, and the resistor it comes through, GΩ."""
+
+    level_db: float = Field(ge=0, le=140, default=60.0)
+    tone_hz: float = Field(ge=10, le=100_000, default=1000.0)
+    tension_n_m: float = Field(ge=500, le=4000, default=513.0)
+    gap_um: float = Field(ge=15, le=30, default=20.0)
+    volts: float = Field(ge=0, le=200, default=200.0)
+    resistor_gohm: float = Field(ge=0.001, le=10, default=10.0)
+
+
+# ── trapped electrons ────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/flashmemory.ts``).
+
+
+class FlashmemoryIn(_In):
+    """The page's start, bounded as the engine's ``Cell`` (``flash_memory.py``): the wall's thickness, nm, the island's side, nm,
+    the voltage that writes, V, and the bits in a cell."""
+
+    wall_nm: float = Field(ge=3, le=10, default=8.0)
+    size_nm: float = Field(ge=20, le=90, default=30.0)
+    volts: float = Field(ge=12, le=20, default=16.0)
+    bits: int = Field(ge=1, le=4, default=2)
+
+
+# ── better, and yet worse ────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/simpson.ts``).
+
+
+class SimpsonIn(_In):
+    """The page's start, bounded as the engine's ``Mix`` (``simpson_paradox.py``): of a hundred easy and of a hundred hard cases how
+    many succeed, and how many of a hundred cases are hard, for A and for B."""
+
+    easy_a: float = Field(ge=0, le=100, default=93.103)
+    hard_a: float = Field(ge=0, le=100, default=73.004)
+    share_a: float = Field(ge=1, le=99, default=75.143)
+    easy_b: float = Field(ge=0, le=100, default=86.667)
+    hard_b: float = Field(ge=0, le=100, default=68.75)
+    share_b: float = Field(ge=1, le=99, default=22.857)
+
+
+# ── water that waits ─────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/supercooling.ts``).
+
+
+class SupercoolingIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``supercooled_water.py``): pure water in glass or with silver iodide
+    in it, how far below zero, K, how long the tubes have stood there, s, and the draw of their patience."""
+
+    water: Literal["glass", "iodide"] = "glass"
+    below_k: float = Field(ge=1, le=16, default=8.0)
+    elapsed_s: float = Field(ge=0, le=3600, default=0.0)
+    seed: int = Field(ge=0, le=9999, default=1)
+
+
+# ── when a gas turns liquid ─────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/condensing.ts``).
+
+
+class CondensingIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``gas_condensation.py``): the temperature the bath holds, K, the
+    box's width, nm, and the first pushes' draw."""
+
+    kelvin: float = Field(ge=95, le=220, default=120.0)
+    width_nm: float = Field(ge=3.2, le=7.5, default=7.5)
+    seed: int = Field(ge=0, le=4_294_967_295, default=1)
+
+
+# ── more balls than hands ────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/juggling.ts``).
+
+
+class JugglingIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``juggling_theorem.py``): the row of throws, a digit each, throws a
+    second out of each hand, and the share of its cycle in which a hand holds a ball."""
+
+    pattern: str = Field(min_length=1, max_length=7, pattern=r"^[0-9]+$", default="3")
+    rate: float = Field(ge=1, le=6, default=2.5)
+    dwell: float = Field(ge=0.1, le=0.9, default=0.5)
+
+
+# ── looking keeps it still ───────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/quantumzeno.ts``).
+
+
+class QuantumzenoIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``quantum_zeno.py``): the number of looks, how far the field turns
+    an atom nobody looks at, degrees, and whether a look takes no time or as long as in 1990."""
+
+    looks: int = Field(ge=1, le=64, default=4)
+    turn_deg: float = Field(ge=0, le=360, default=180.0)
+    kind: Literal["instant", "pulse"] = "instant"
+
+
+# ── why some cicadas come every 17 years ─────────────────────────────────────
+# No route: the page asks the port (``simulate/cicadas.ts``).
+
+
+class CicadasIn(_In):
+    """The page's start, bounded as the engine's ``Cicadas`` (``periodical_cicadas.py``): the swarm's cycle, the rival's and its
+    first year."""
+
+    cycle: int = Field(ge=10, le=20, default=17)
+    rival: int = Field(ge=2, le=13, default=4)
+    start: int = Field(ge=0, le=12, default=0)
+
+
+# ── one false among twelve ───────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/twelvecoins.ts``).
+
+
+class TwelvecoinsIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``twelve_coins.py``): the coins, whether a good one lies beside
+    them, the false one's number, whether it is too heavy, and whether the balance dodges."""
+
+    coins: int = Field(ge=3, le=13, default=12)
+    spare: bool = False
+    odd: int = Field(ge=1, le=13, default=7)
+    heavy: bool = True
+    dodges: bool = False
+
+
+# ── when Easter is ───────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/easter.ts``).
+
+
+class EasterIn(_In):
+    """The page's start, bounded as the engine's ``Easter`` (``computus.py``): the year whose Easter is asked for."""
+
+    year: int = Field(ge=1583, le=2500, default=2027)
+
+
+# ── the bang that came by seven times ────────────────────────────────────────
+# No route: the page asks the port (``simulate/krakatoa.ts``).
+
+
+class KrakatoaIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``atmospheric_pulse.py``): the volcano, where the barometer stands,
+    the wave's speed in still air and the wind along the way to the barometer, m/s."""
+
+    volcano: Literal["krakatau", "hunga"] = "krakatau"
+    station: Literal["kew", "toronto", "mauritius", "sydney", "zurich", "hohenpeissenberg"] = "kew"
+    speed_m_s: float = Field(ge=290, le=340, default=313.0)
+    wind_m_s: float = Field(ge=-15, le=15, default=0.0)
+
+
+# ── a voice on a thread ─────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/cupphone.ts``).
+
+
+class CupphoneIn(_In):
+    """The page's start, bounded as the engine's ``Phone`` (``string_telephone.py``): the voice a metre from the mouth, dB, the
+    thread between the cups, m, its pull, N, and whether it is free, held by a hand or slack."""
+
+    level_db: float = Field(ge=20, le=70, default=45.0)
+    length_m: float = Field(ge=5, le=100, default=30.0)
+    pull_n: float = Field(ge=0.1, le=9.8, default=1.0)
+    thread: Literal["free", "held", "slack"] = "free"
+
+
+# ── it gets no colder ───────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/gasthermometer.ts``).
+
+
+class GasthermometerIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``gas_thermometer.py``): the flask looked at, the three flasks'
+    pressures at 0 °C, bar, the warmest bath, °C, how far a reading is off, mbar, and which luck the readings had."""
+
+    gas: Literal["hydrogen", "nitrogen", "dioxide"] = "nitrogen"
+    hydrogen_bar: float = Field(ge=0.5, le=5, default=1.5)
+    nitrogen_bar: float = Field(ge=0.5, le=5, default=1.0)
+    dioxide_bar: float = Field(ge=0.5, le=5, default=0.6)
+    hot_c: float = Field(ge=40, le=100, default=100.0)
+    error_mbar: float = Field(ge=0, le=10, default=5.0)
+    seed: int = Field(ge=1, le=999, default=1)
+
+
+# ── the bell that switches itself off ───────────────────────────────────────
+# No route: the page asks the port (``simulate/doorbell.ts``).
+
+
+class DoorbellIn(_In):
+    """The page's start, bounded as the engine's ``Bell`` (``electric_bell.py``): the battery, V, the arm's spring, N/m, the
+    coil's inductance, mH (none, or at least 1), and how far the gong is from the arm at rest, mm."""
+
+    battery_v: float = Field(ge=1, le=12, default=6.0)
+    spring_n_m: float = Field(ge=30, le=200, default=60.0)
+    inductance_mh: float = Field(ge=0, le=100, default=40.0)
+    gong_mm: float = Field(ge=1.5, le=8, default=3.0)
+
+
+# ── cold from nothing but a current ──────────────────────────────────────────
+# No route: the page asks the port (``simulate/peltier.ts``).
+
+
+class PeltierIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``peltier_cooler.py``): the current, A, the load on the cold
+    plate, W, and the heat sink, K/W."""
+
+    current_a: float = Field(ge=0, le=10, default=2.0)
+    load_w: float = Field(ge=0, le=40, default=10.0)
+    sink_k_w: float = Field(ge=0, le=0.5, default=0.3)
+
+
+# ── loud before it boils ─────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/kettlesong.ts``).
+
+
+class KettlesongIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``simmering_kettle.py``): the kettle's power, W, how wide a
+    bubble leaves its plate, mm, and the water, °C."""
+
+    power_w: float = Field(ge=500, le=3000, default=2000.0)
+    bubble_mm: float = Field(ge=1, le=4, default=1.0)
+    water_c: float = Field(ge=20, le=100, default=20.0)
+
+
+# ── the head that flies over the disc ────────────────────────────────────────
+# No route: the page asks the port (``simulate/harddisk.ts``).
+
+
+class HarddiskIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``hard_disk.py``): the pieces 100 MB lie in, the part of the disc
+    in use, %, and the head's height, nm."""
+
+    pieces: int = Field(ge=1, le=20_000, default=1000)
+    used_percent: float = Field(ge=1, le=100, default=100.0)
+    height_nm: float = Field(ge=1, le=50, default=3.0)
+
+
+# ── a seam of liquid steel ───────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/welding.ts``).
+
+
+class WeldingIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``arc_welding.py``): the plates' thickness, mm, the current, A,
+    and the arc's pace, mm/s."""
+
+    plate_mm: float = Field(ge=2, le=12, default=5.0)
+    current_a: float = Field(ge=100, le=350, default=200.0)
+    speed_mm_s: float = Field(ge=1, le=30, default=5.5)
+
+
+# ── the frets that move closer ───────────────────────────────────────────────
+# No route: the page asks the port (``simulate/frets.ts``).
+
+
+class FretsIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``guitar_frets.py``): how the frets are laid, the string's length, which
+    string, its height over the twelfth fret and the saddle's shift, mm, and the fret pressed."""
+
+    rule: Literal["root", "eighteen", "even"] = "root"
+    scale_mm: float = Field(ge=550, le=700, default=648.0)
+    string: int = Field(ge=1, le=6, default=6)
+    action_mm: float = Field(ge=0, le=5, default=3.2)
+    setback_mm: float = Field(ge=-6, le=18, default=0.0)
+    fret: int = Field(ge=1, le=20, default=12)
+
+
+# ── the heart in a tube ────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/stethoscope.ts``).
+
+
+class StethoscopeIn(_In):
+    """The page's start, bounded as the engine's ``Listening`` (``stethoscope.py``): the pitch, Hz, the skin's tension, N/m, the
+    way to the ear, which is the tube's length, cm, and the bell's width, mm."""
+
+    hz: float = Field(ge=20, le=1000, default=50.0)
+    tension_n_m: float = Field(ge=5, le=500, default=10.0)
+    length_cm: float = Field(ge=10, le=120, default=60.0)
+    bell_mm: float = Field(ge=20, le=50, default=30.0)
+
+
+# ── many notes without a valve ───────────────────────────────────────────────
+# No route: the page asks the port (``simulate/trumpet.ts``).
+
+
+class TrumpetIn(_In):
+    """The page's start, bounded as the engine's ``Horn`` (``natural_trumpet.py``): the tube, the piece of pipe put in, m, and the
+    lips' own pitch, Hz."""
+
+    build: Literal["pipe", "bell", "whole"] = "whole"
+    extra_m: float = Field(ge=0, le=0.6, default=0.0)
+    lips_hz: float = Field(ge=40, le=1050, default=320.0)
+
+
+# ── two notes from one mouth ─────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/overtonesing.ts``).
+
+
+class OvertonesingIn(_In):
+    """The page's start, bounded as the engine's ``Song`` (``overtone_singing.py``): the drone, where the second and third
+    resonance meet, and how far they have come, per cent."""
+
+    pitch_hz: float = Field(ge=100, le=200, default=150.0)
+    target_hz: float = Field(ge=800, le=2600, default=1200.0)
+    tight: float = Field(ge=0, le=100, default=100.0)
+
+
+# ── a voice breaks a glass ───────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/glassbreak.ts``).
+
+
+class GlassbreakIn(_In):
+    """The page's start, bounded as the engine's ``Song`` (``shattering_glass.py``): the sound at the glass, dB, how far it lies
+    beside the glass's own note, Hz, the glass's quality, its wall, mm, and the deepest scratch at the rim, µm."""
+
+    level_db: float = Field(ge=80, le=140, default=105.0)
+    off_hz: float = Field(ge=-10, le=10, default=0.0)
+    quality: float = Field(ge=500, le=5000, default=3000.0)
+    wall_mm: float = Field(ge=0.5, le=2, default=1.0)
+    scratch_um: float = Field(ge=3, le=100, default=15.0)
+
+
+# ── power from the swell ────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/wavepower.ts``).
+
+
+class WavepowerIn(_In):
+    """The page's start, bounded as the engine's ``Buoy`` (``wave_power_buoy.py``): the wave's height, m, and period, s, the
+    buoy's draught, m, and the generator's brake, kN for each m/s."""
+
+    height_m: float = Field(ge=0.5, le=5, default=1.5)
+    period_s: float = Field(ge=6, le=12, default=8.0)
+    draft_m: float = Field(ge=3, le=35, default=5.0)
+    brake: float = Field(ge=10, le=2500, default=100.0)
+
+
+# ── the balance wheel of a watch ────────────────────────────────────────────
+# No route: the page asks the port (``simulate/watchbalance.ts``).
+
+
+class WatchbalanceIn(_In):
+    """The page's start, bounded as the engine's ``Watch`` (``balance_wheel.py``): the wheel's swing to each side, °, how far it
+    is out of balance, µg·cm, how the watch hangs and lies, its beats an hour, its temperature, °C, and its spring."""
+
+    amplitude_deg: float = Field(ge=100, le=340, default=270.0)
+    imbalance_ug_cm: float = Field(ge=0, le=20, default=5.4)
+    turn_deg: float = Field(ge=0, le=360, default=0.0)
+    posture: Literal["upright", "flat"] = "upright"
+    beats_h: Literal[18_000, 21_600, 28_800, 36_000] = 28_800
+    temperature_c: float = Field(ge=4, le=36, default=20.0)
+    spring: Literal["alloy", "steel"] = "alloy"
+
+
+# ── the ruler on the table's edge ───────────────────────────────────────────
+# No route: the page asks the port (``simulate/rulerbuzz.ts``).
+
+
+class RulerbuzzIn(_In):
+    """The page's start, bounded as the engine's ``Ruler`` (``ruler_buzz.py``): what hangs over the edge, cm, the thickness, mm,
+    the finger's distance behind the edge, cm, and the ruler's material."""
+
+    length_cm: float = Field(ge=8, le=25, default=15.0)
+    thickness_mm: float = Field(ge=0.5, le=3, default=1.0)
+    gap_cm: float = Field(ge=0, le=3, default=0.0)
+    material: Literal["steel", "beech", "polystyrene"] = "steel"
+
+
+# ── fire where it is fastest ─────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/oberth.ts``).
+
+
+class OberthIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``oberth_effect.py``): the planet, how long after the closest moment
+    the later probe fires, minutes, and the push, km/s."""
+
+    planet: Literal["earth", "jupiter"] = "earth"
+    wait_min: float = Field(ge=0, le=240, default=120.0)
+    push_km_s: float = Field(ge=0.5, le=6, default=2.7)
+
+
+# ── a shadow shows the shape ─────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/starcover.ts``).
+
+
+class StarcoverIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``stellar_occultation.py``): the stone, its length, km, its width as
+    a share of it and its tilt, degrees, the shadow's speed, km/s, how many observe, how far the clocks and a press are off,
+    s, and the seed of these errors."""
+
+    shape: Literal["ellipse", "twin"] = "ellipse"
+    length_km: float = Field(ge=10, le=600, default=100.0)
+    ratio: float = Field(ge=0.4, le=1, default=0.7)
+    tilt_deg: float = Field(ge=0, le=180, default=30.0)
+    speed_km_s: float = Field(ge=5, le=30, default=20.0)
+    count: int = Field(ge=1, le=40, default=20)
+    clock_s: float = Field(ge=0, le=2, default=0.0)
+    press_s: float = Field(ge=0, le=0.5, default=0.0)
+    seed: int = Field(ge=0, le=4_294_967_295, default=41)
+
+
+# ── the oldest light ─────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/cosmicglow.ts``).
+
+
+class CosmicglowIn(_In):
+    """The page's start, bounded as the engine's ``Look`` (``cosmic_background.py``): how many times all distances have grown
+    since the light went free, and the black body laid over the measured points, K."""
+
+    stretch: float = Field(ge=1, le=1089, default=1.0)
+    guess_k: float = Field(ge=2.3, le=3.2, default=3.0)
+
+
+# ── Three moons in step ──────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/moonresonance.ts``).
+
+
+class MoonresonanceIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``laplace_resonance.py``): how far Io starts ahead, degrees, how much
+    longer its lap is, percent, and whether the moons pull at one another."""
+
+    ahead_deg: float = Field(ge=-150, le=150, default=0.0)
+    longer_percent: float = Field(ge=-0.3, le=0.3, default=0.0)
+    pull: bool = True
+
+
+# ── a mirror on the Moon ─────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/moonmirror.ts``).
+
+
+class MoonmirrorIn(_In):
+    """The page's start, bounded as the engine's ``Link`` (``lunar_laser_ranging.py``): what the light is sent to, the prisms'
+    state, the distance, km, the beam's angle, arcseconds, and the telescope's diameter, m."""
+
+    target: Literal["apollo15", "apollo11", "ground"] = "apollo15"
+    prisms: Literal["dusty", "clean"] = "dusty"
+    distance_km: float = Field(ge=356_500, le=406_700, default=385_000.0)
+    beam_arcsec: float = Field(ge=0.5, le=3, default=1.0)
+    telescope_m: float = Field(ge=0.5, le=4, default=3.5)
+
+
+# ── why the flag flaps ──────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/flag.ts``).
+
+
+class FlagIn(_In):
+    """The page's start, bounded as the engine's ``Flag`` (``flapping_flag.py``): the wind, m/s, the flag's length along it, cm, its
+    mass, g/m², and the sheet, whose stiffness it has."""
+
+    wind_ms: float = Field(ge=0, le=20, default=5.0)
+    length_cm: float = Field(ge=10, le=40, default=16.0)
+    mass_g: float = Field(ge=40, le=400, default=80.0)
+    sheet: Literal["paper", "film", "thick", "cotton"] = "paper"
+
+
+# ── the numbers of the elements ─────────────────────────────────────────────
+# No route: the page asks the port (``simulate/moseley.ts``).
+
+
+class MoseleyIn(_In):
+    """The page's start, bounded as the engine's ``Ladder`` (``moseley_law.py``): the spot looked at, nickel or cobalt first, and
+    the places left empty at 43, 61, 72 and 75."""
+
+    spot: Literal["cobalt", "43", "61", "72", "75"] = "43"
+    order: Literal["weight", "xray"] = "weight"
+    empty_43: int = Field(ge=0, le=2, default=0)
+    empty_61: int = Field(ge=0, le=2, default=0)
+    empty_72: int = Field(ge=0, le=2, default=0)
+    empty_75: int = Field(ge=0, le=2, default=0)
+
+
+# ── a teaspoon like a mountain ──────────────────────────────────────────────
+# No route: the page asks the port (``simulate/neutronstar.ts``).
+
+
+class NeutronstarIn(_In):
+    """The page's start, bounded as the engine's ``Star`` (``neutron_star_matter.py``): the mass in suns and the radius, km."""
+
+    mass_suns: float = Field(ge=1, le=2.2, default=1.0)
+    radius_km: float = Field(ge=3, le=700_000, default=695_700.0)
+
+
+# ── the vibration that comes back ────────────────────────────────────────────
+# No route: the page asks the port (``simulate/fpu.ts``).
+
+
+class FpuIn(_In):
+    """The page's start, bounded as the engine's ``Chain`` (``fermi_pasta_ulam.py``): the springs, how uneven they are, and how the
+    time is stepped."""
+
+    springs: Literal[16, 32] = 32
+    strength: float = Field(ge=0, le=2, default=0.25)
+    method: Literal["fine", "maniac"] = "fine"
+
+
+# ── higher with every jump ───────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/trampoline.ts``).
+
+
+class TrampolineIn(_In):
+    """The page's start, bounded as the engine's ``Jumper`` (``trampoline.py``): the mass, kg, how much the legs stretch, m, when in
+    the contact, from 0 to 1, the share a bounce loses and the first fall's height, m."""
+
+    mass_kg: float = Field(ge=40, le=110, default=60.0)
+    stretch_m: float = Field(ge=0, le=0.2, default=0.07)
+    moment: float = Field(ge=0, le=1, default=0.5)
+    loss: float = Field(ge=0, le=0.5, default=0.15)
+    first_m: float = Field(ge=0.05, le=5, default=0.3)
+
+
+# ── backwards over the bar ──────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/highjump.ts``).
+
+
+class HighjumpIn(_In):
+    """The page's start, bounded as the engine's ``Jump`` (``fosbury_flop.py``): the body's bend and the knees', degrees, when the
+    body folds, s after the peak, the speed upwards, m/s, how far behind the bar the peak lies and the bar's height, cm."""
+
+    bend_deg: float = Field(ge=0, le=100, default=80.0)
+    knee_deg: float = Field(ge=0, le=100, default=70.0)
+    unbend_s: float = Field(ge=-0.2, le=0.3, default=0.1)
+    speed_m_s: float = Field(ge=3.4, le=4.8, default=4.37)
+    peak_cm: float = Field(ge=-20, le=20, default=0.0)
+    bar_cm: float = Field(ge=150, le=260, default=230.0)
+
+
+# ── the wave that does not spread ───────────────────────────────────────────
+# No route: the page asks the port (``simulate/soliton.ts``).
+
+
+class SolitonIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``canal_soliton.py``): the canal's depth and the tall wave's height,
+    m, the low wave's height as a share of it, and what runs."""
+
+    depth_m: float = Field(ge=0.8, le=2.5, default=1.2)
+    height_m: float = Field(ge=0.1, le=0.4, default=0.4)
+    share: float = Field(ge=0.2, le=0.8, default=0.3)
+    kind: Literal["alone", "two", "spread", "steep"] = "two"
+
+
+# ── the magnet on the sun ────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/zeeman.ts``).
+
+
+class ZeemanIn(_In):
+    """The page's start, bounded as the engine's ``Spot`` (``zeeman_splitting.py``): the line of iron, the field in the spot's
+    middle, T, its angle to the line of sight, degrees, the gas's temperature, K, its other unrest, km/s, the place on the
+    slit in radii of the spot, and the filter."""
+
+    line: Literal["fe6302", "fe5250", "fe15648", "fe5434"] = "fe6302"
+    field_t: float = Field(ge=0, le=0.65, default=0.29)
+    angle_deg: float = Field(ge=0, le=180, default=60.0)
+    kelvin: float = Field(ge=3000, le=6000, default=4000.0)
+    motion_km_s: float = Field(ge=0, le=5, default=2.0)
+    across: float = Field(ge=-1.5, le=1.5, default=0.0)
+    filter: Literal["none", "one", "other"] = "none"
+
+
+# ── how fast air is ─────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/gasspeeds.ts``).
+
+
+class GasspeedsIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``molecular_speeds.py``): the gas, its temperature, °C, from how
+    many times the mean speed a molecule counts as fast, how the balls start, and which start is drawn."""
+
+    gas: Literal["hydrogen", "helium", "nitrogen", "oxygen", "carbon_dioxide", "xenon"] = "nitrogen"
+    temperature_c: float = Field(ge=-50, le=200, default=20.0)
+    limit: float = Field(ge=1, le=3.5, default=2.0)
+    start: Literal["equal", "few"] = "equal"
+    seed: int = Field(ge=0, le=9999, default=1)
+
+
+# ── nothing, then blue ───────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/iodineclock.ts``).
+
+
+class IodineclockIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``iodine_clock.py``): iodide, persulfate and thiosulfate right
+    after pouring together, mmol/l, and the temperature, °C."""
+
+    iodide: float = Field(ge=20, le=60, default=21.1)
+    persulfate: float = Field(ge=20, le=60, default=42.1)
+    thiosulfate: float = Field(ge=0, le=2.5, default=1.26)
+    celsius: float = Field(ge=5, le=45, default=20.85)
+
+
+# ── foam that falls by the clock ─────────────────────────────────────────────
+# No route: the page asks the port (``simulate/beerfoam.ts``).
+
+
+class BeerfoamIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``beer_foam.py``): the beer, the law laid through its points, the time
+    until half of the foam is gone, s, and the moment looked at, s."""
+
+    beer: Literal["erdinger", "augustiner", "budvar"] = "erdinger"
+    law: Literal["halves", "same"] = "halves"
+    half_s: float = Field(ge=40, le=300, default=191.0)
+    time_s: float = Field(ge=0, le=360, default=0.0)
+
+
+# ── rusting to keep warm ─────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/handwarmer.ts``).
+
+
+class HandwarmerIn(_In):
+    """The page's start, bounded as the engine's ``Bag`` (``iron_handwarmer.py``): the iron, g, the air through the cloth, L/h,
+    the clothes round the bag, mm, and the temperature behind them, °C."""
+
+    iron_g: float = Field(ge=10, le=40, default=21.0)
+    air_l_h: float = Field(ge=1, le=4, default=2.7)
+    cloth_mm: float = Field(ge=4, le=10, default=9.0)
+    around_c: float = Field(ge=0, le=30, default=30.0)
+
+
+# ── the coffee stain's rim ───────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/coffeering.ts``).
+
+
+class CoffeeringIn(_In):
+    """The page's start, bounded as the engine's ``Drop`` (``coffee_ring.py``): the drop's radius, mm, the angle at its edge,
+    degrees, the air's humidity, %, and where the vapour gets away."""
+
+    radius_mm: float = Field(ge=1, le=5, default=3.0)
+    angle_deg: float = Field(ge=5, le=30, default=15.0)
+    humidity: float = Field(ge=0, le=90, default=50.0)
+    air: Literal["open", "bath", "hole"] = "open"
+
+
+# ── which thread snaps ───────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/whichthread.ts``).
+
+
+class WhichthreadIn(_In):
+    """The page's start, bounded as the engine's ``Pull`` (``two_threads.py``): the thread, how long the hand takes to the force that
+    snaps it, s, the ball's mass, kg, and each thread's length, m."""
+
+    thread: Literal["sewing", "fishing"] = "sewing"
+    pull_s: float = Field(ge=0.01, le=3, default=1.0)
+    mass_kg: float = Field(ge=0.05, le=1.2, default=0.5)
+    length_m: float = Field(ge=0.1, le=1, default=0.5)
+
+
+# ── a hundred drawers ────────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/hundredprisoners.ts``).
+
+
+class HundredprisonersIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``hundred_drawers.py``): how many play, how many drawers each may
+    open, by the numbers or blind, the seed of the slips' order and whether two slips are swapped."""
+
+    people: int = Field(ge=10, le=100, default=100)
+    tries: int = Field(ge=1, le=100, default=50)
+    plan: Literal["numbers", "blind"] = "blind"
+    seed: int = Field(ge=0, le=4_294_967_295, default=8)
+    swap: bool = False
+
+
+# ── six numbers and a lucky one ──────────────────────────────────────────────
+# No route: the page asks the port (``simulate/lottery.ts``).
+
+
+class LotteryIn(_In):
+    """The page's start, bounded as the engine's ``Tip`` (``lottery_odds.py``): six numbers out of 42, a lucky number out of
+    six, and the seed of the preview's draws."""
+
+    numbers: list[Annotated[int, Field(ge=1, le=42)]] = Field(min_length=6, max_length=6)
+    lucky: int = Field(ge=1, le=6, default=5)
+    seed: int = Field(ge=0, le=4_294_967_295, default=2349)
+
+
+# ── the coast that keeps growing ─────────────────────────────────────────────
+# No route: the page asks the port (``simulate/coastline.ts``).
+
+
+class CoastlineIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``coastline_length.py``): the coast, the dividers' stride, km, and where
+    the walk begins, in hundredths of the ring's points."""
+
+    shape: Literal["britain", "west", "snowflake", "circle"] = "britain"
+    ruler_km: float = Field(ge=10, le=400, default=100.0)
+    start: float = Field(ge=0, le=95, default=0.0)
+
+
+# ── how the satnav reckons ───────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/routefinder.ts``).
+
+
+class RoutefinderIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``shortest_path.py``): start and goal as crossings of the plan, the
+    through roads' speed, km/h, whether there is a river, how it is searched, and the closed streets."""
+
+    start: int = Field(ge=0, le=356, default=279)
+    goal: int = Field(ge=0, le=356, default=97)
+    fast_kmh: float = Field(ge=30, le=120, default=80.0)
+    river: bool = True
+    method: Literal["even", "aimed", "hasty"] = "even"
+    closed: list[int] = Field(max_length=40, default=[])
+
+
+# ── what a mirror swaps ──────────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/mirrorswap.ts``).
+
+
+class MirrorswapIn(_In):
+    """The page's start, bounded as the engine's ``Pose`` (``mirror_reversal.py``): the mirror, how far the two mirrors' joint is
+    tilted from upright, degrees, which way you turn to stand like the image, and by how much, degrees."""
+
+    mirror: Literal["wall", "floor", "side", "corner"] = "wall"
+    joint_deg: float = Field(ge=0, le=90, default=0.0)
+    turn: Literal["round", "over"] = "round"
+    angle_deg: float = Field(ge=0, le=180, default=0.0)
+
+
+# ── proving without telling ──────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/zeroknowledge.ts``).
+
+
+class ZeroknowledgeIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``zero_knowledge.py``): the map, who sits opposite, whether the colours
+    are swapped before every round, the seed of all that is drawn, and how many rounds have been played."""
+
+    map: Literal["small", "middle", "large"] = "middle"
+    prover: Literal["knows", "cheats"] = "knows"
+    shuffle: bool = True
+    seed: int = Field(ge=0, le=4_294_967_295, default=1)
+    rounds: int = Field(ge=0, le=400, default=0)
+
+
+# ── the V behind the ship ───────────────────────────────────────────────────
+# No route: the page asks the port (``simulate/shipwake.ts``).
+
+
+class ShipwakeIn(_In):
+    """The page's start, bounded as the engine's ``Setup`` (``kelvin_wake.py``): what crosses the water, its speed, km/h, and
+    the direction up to which its waves are added up, degrees."""
+
+    craft: Literal["duck", "tanker", "speedboat"] = "duck"
+    speed_kmh: float = Field(ge=1.6, le=60, default=2.2)
+    upto_deg: float = Field(ge=1, le=90, default=90.0)
+
+
 class ExperimentsDefaultsOut(_Out):
     sphere: SphereIn
     coil: CoilExhibitIn
@@ -12574,6 +13996,106 @@ class ExperimentsDefaultsOut(_Out):
     fridgeopen: FridgeopenIn
     tictactoe: TictactoeIn
     hattile: HattileIn
+    railwheel: RailwheelIn
+    spinhabitat: SpinhabitatIn
+    gravitytunnel: GravitytunnelIn
+    dizzy: DizzyIn
+    hurricane: HurricaneIn
+    golfswing: GolfswingIn
+    gyrocar: GyrocarIn
+    hammerthrow: HammerthrowIn
+    trampoline: TrampolineIn
+    whichthread: WhichthreadIn
+    sprinkler: SprinklerIn
+    steppermotor: SteppermotorIn
+    moonresonance: MoonresonanceIn
+    perihelion: PerihelionIn
+    neutronstar: NeutronstarIn
+    fpu: FpuIn
+    superball: SuperballIn
+    wifihole: WifiholeIn
+    stepvoltage: StepvoltageIn
+    troxler: TroxlerIn
+    pointwalker: PointwalkerIn
+    ventriloquist: VentriloquistIn
+    precedence: PrecedenceIn
+    overtonesing: OvertonesingIn
+    hearingage: HearingageIn
+    twostreams: TwostreamsIn
+    driftillusion: DriftillusionIn
+    eggspin: EggspinIn
+    moonillusion: MoonillusionIn
+    echosounder: EchosounderIn
+    followinggaze: FollowinggazeIn
+    attentionblink: AttentionblinkIn
+    crowding: CrowdingIn
+    cyclotron: CyclotronIn
+    forgetting: ForgettingIn
+    motionsilence: MotionsilenceIn
+    fuse: FuseIn
+    glancecount: GlancecountIn
+    staircaseswitch: StaircaseswitchIn
+    threephase: ThreephaseIn
+    electroplating: ElectroplatingIn
+    tubelight: TubelightIn
+    supercapacitor: SupercapacitorIn
+    microphone: MicrophoneIn
+    flashmemory: FlashmemoryIn
+    ecg: EcgIn
+    doorbell: DoorbellIn
+    kettlewhistle: KettlewhistleIn
+    peltier: PeltierIn
+    kettlesong: KettlesongIn
+    harddisk: HarddiskIn
+    welding: WeldingIn
+    frets: FretsIn
+    stethoscope: StethoscopeIn
+    trumpet: TrumpetIn
+    pitchfinder: PitchfinderIn
+    cupphone: CupphoneIn
+    gasspeeds: GasspeedsIn
+    gasthermometer: GasthermometerIn
+    glassbreak: GlassbreakIn
+    drake: DrakeIn
+    rulerbuzz: RulerbuzzIn
+    watchbalance: WatchbalanceIn
+    wavepower: WavepowerIn
+    starcover: StarcoverIn
+    oberth: OberthIn
+    cosmicglow: CosmicglowIn
+    krakatoa: KrakatoaIn
+    easter: EasterIn
+    twelvecoins: TwelvecoinsIn
+    cicadas: CicadasIn
+    hundredprisoners: HundredprisonersIn
+    diamond: DiamondIn
+    quantumzeno: QuantumzenoIn
+    bakingpowder: BakingpowderIn
+    condensing: CondensingIn
+    juggling: JugglingIn
+    highjump: HighjumpIn
+    supercooling: SupercoolingIn
+    simpson: SimpsonIn
+    zeroknowledge: ZeroknowledgeIn
+    moonmirror: MoonmirrorIn
+    flag: FlagIn
+    moseley: MoseleyIn
+    soliton: SolitonIn
+    shipwake: ShipwakeIn
+    zeeman: ZeemanIn
+    heavywater: HeavywaterIn
+    beerfoam: BeerfoamIn
+    iodineclock: IodineclockIn
+    handwarmer: HandwarmerIn
+    indigo: IndigoIn
+    coffeering: CoffeeringIn
+    decaf: DecafIn
+    sofa: SofaIn
+    clothesline: ClotheslineIn
+    lottery: LotteryIn
+    coastline: CoastlineIn
+    routefinder: RoutefinderIn
+    mirrorswap: MirrorswapIn
     meter_range_a: float
     #: How long a page waits after the last slider step before asking.
     settle_s: float

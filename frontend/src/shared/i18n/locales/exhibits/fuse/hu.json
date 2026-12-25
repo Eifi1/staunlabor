@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "fuse": {
+      "at": {
+        "wire": "Az olvadóbiztosítóban vékony fémdrót van. Ha túl nagy áram folyik, megolvad, és megszakítja az áramkört. A biztosító ezzel elhasználódott.",
+        "cable": "Mögötte egy kábel ugyanazt az áramot vezeti a falban. Az ő reze is melegszik, a PVC-burkolat pedig tartósan csak 70 °C-ot visel el.",
+        "you": "Állítson be egy áramot, és kapcsolja be. Melyik ér előbb a határához, a drót vagy a kábel?"
+      },
+      "view_scene": "Fent a biztosító drótja két kapocs között, alatta a kábel a burkolatában; mindkettőnél a hőmérséklet és egy sáv a határig",
+      "view_times": "Meddig bírja a drót és a kábel az áramot, és mióta folyik már",
+      "view_trick": "Meddig bírja az áramot egy 0,5 mm-es drót, egy 0,8 mm-es és a kábel: a vastagabb drót 33 és 62 A között a kábel fölött van",
+      "scene": {
+        "wire": "A biztosító drótja",
+        "cable": "Réz a kábelben"
+      },
+      "chart": {
+        "axis_time": "Idő a határig",
+        "axis_current": "Áram amperben",
+        "wire": "Drót {{mm}} mm",
+        "cable": "Kábel {{mm2}} mm²",
+        "caption": "Mennyi idő alatt olvad meg a drót, és éri el a kábel (szaggatott) a 160 °C-ot. A tengelyek minden jele az előző többszöröse. A pont addig emelkedik, amíg az Ön árama folyik; amelyik görbét előbb eléri, az ér előbb a végére.",
+        "trick_caption": "Két drót ugyanazon kábel előtt. A vékony minden áramnál gyorsabb a kábelnél. A vastag rövidzárlatban szintén, 33 és 62 A között viszont nem."
+      },
+      "play": {
+        "title": "Melyik ér előbb a végére?",
+        "hint": "Kapcsolja be. Próbálja ki utána 25, 29 és 566 A-rel. Végül vegyen 40 A-nél 0,8 mm-es drótot.",
+        "switch_on": "Bekapcsolás",
+        "cable": "Kábel",
+        "cable_15": "1,5 mm²",
+        "cable_25": "2,5 mm²",
+        "caption": "A drót és a kábel reze azonos méretarányban látható. A sávok azt mutatják, meddig jutott mindkettő a szoba 20 °C-ától a határáig.",
+        "slower": "Itt az idő {{n}}-szer lassabban telik, mint a valóságban.",
+        "faster": "Itt az idő {{n}}-szer gyorsabban telik, mint a valóságban.",
+        "real_time": "Itt valós időben zajlik.",
+        "current": "Áram",
+        "current_hint": "Egyszerre folyik át a dróton és a kábelen. Néhány száz amper itt rövidzárlatot jelent.",
+        "wire": "A drót vastagsága",
+        "wire_hint": "Minél vastagabb, annál nagyobb áram kell a megolvasztásához.",
+        "bears": "A drót tartósan bírja",
+        "bears_note": "csupaszon, levegőben, Preece szerint",
+        "lasting": "A kábel tartósan bírja",
+        "lasting_note": "szabad levegőn, 70 °C-ig",
+        "melts": "A drót megolvad",
+        "burns": "A kábel eléri a 160 °C-ot",
+        "never": "soha",
+        "melt_a2s": "Áram² szorozva idővel, drót",
+        "cable_a2s": "Áram² szorozva idővel, kábel",
+        "status": {
+          "off": "Kikapcsolva. A drót és a kábel 20 °C-os.",
+          "warms": "{{amps}} A folyik. A drót és a kábel melegszik.",
+          "wire": "{{time}} múlva a drót eléri az olvadáspontját, és megszakítja az áramot. A kábel {{cable}} °C-ig jutott.",
+          "cable": "{{time}} múlva a kábel 160 °C-os. A drót {{wire}} °C-os, és még tart: így nem védi a kábelt.",
+          "rests": "Semmi sem olvad meg. A drót {{wire}} °C-on marad, a kábel {{cable}} °C-on, és ezt tartósan elviseli.",
+          "rests_hot": "A drót tart, {{wire}} °C-on. A kábel {{cable}} °C-on marad, és ez több, mint amit tartósan elvisel."
+        }
+      },
+      "model": {
+        "answer": "A biztosítószekrényben lévő biztosító mindenekelőtt a kábelt védi. Vékony drótja szándékosan a leggyengébb pont: meg kell olvadnia, mielőtt a falban lévő kábel túl forró lesz. Sok lakásban ma egy magától lekapcsoló kismegszakító végzi ezt; ez az oldal a drótot mutatja.",
+        "balance_intro": "Az áram minden drótot melegít, a levegő pedig hűti. Ami hő megmarad, az teszi forróbbá.",
+        "balance": "A bal oldalon az áll, milyen gyorsan melegszik egy méter drót. A jobb oldalon az áram hőt hoz, annál többet, minél forróbb már a réz, mert nő az ellenállása. Ebből lejön az, ami a környezetbe távozik.",
+        "preece_intro": "Gyenge áramnál a fűtés és a hűlés kiegyenlíti egymást, és a drót melegen megáll. Egy bizonyos áramnál ez az egyensúly éppen az olvadáspontnál lenne.",
+        "preece": "Ennyi áramot bír el éppen egy csupasz rézdrót levegőben. William Preece 1888-ban kísérletekkel találta meg a számot; milliméterre átszámítva körülbelül 80.",
+        "preece_numbers": "Egy 0,5 mm-es drót eszerint 28,3 A-t bír. A modellben 28 A-nél soha nem olvad meg, 29 A-nél 18 s múlva. Az 1,5 mm²-es kábel már 21,8 A fölött tartósan 70 °C fölé kerül, 25 A-nél 90 °C-ra. Ebben a tartományban a drót még tart, a kábel pedig melegebb lesz, mint ami jót tesz neki. A 21,8 A szabad levegőn lévő kábelre érvényes; falba zárva rosszabbul adja le a hőjét, és kevesebbet bír.",
+        "integral_intro": "Nagyon nagy áramnál minden olyan gyors, hogy alig szökik el hő. Ekkor csak az számít, mennyi rezet kell felmelegíteni.",
+        "integral": "Az áram négyzete szorozva az idővel ekkor minden drótra egy állandó szám. Csak a fémtől és a keresztmetszettől függ, a hossztól nem. Kétszer akkora áram, negyedannyi idő.",
+        "integral_numbers": "Az olvadáspontig a 0,5 mm-es drótnak körülbelül 3200 A²s kell, az 1,5 mm²-es kábelnek 160 °C-ig körülbelül 50 000. 566 A-nél, annak hússzorosánál, amit a drót elbír, 10 ms múlva ér oda. 29 A-nél 15 100 A²s kell, mert a hő nagy része a levegőbe vész.",
+        "person": "Az emberre veszélyes áramok sokkal kisebbek. Egy drót, amely 28 A-t bír, semmit sem vesz észre belőlük. Ezekre egy másik kapcsoló figyel:",
+        "inrush": "Egy drót, amelynek fel kell izzania, és néha mégis kiég:"
+      },
+      "symbols": {
+        "C": "hő, amelyet egy méter vezető fokonként felvesz",
+        "theta": "hőmérséklet a szobáé fölött",
+        "I": "áram",
+        "R": "egy méter ellenállása 20 °C-on",
+        "alpha": "az ellenállás növekedése fokonként, 0,00393",
+        "G": "hő, amelyet egy méter a szoba fölött fokonként lead",
+        "I0": "áram, amelyet a drót tartósan éppen elbír",
+        "d": "a drót vastagsága",
+        "t": "idő",
+        "A": "keresztmetszet",
+        "K": "a fém állandó száma; réz 20 °C-tól az olvadáspontig: körülbelül 83 000",
+        "a": "melegedés az első pillanatban",
+        "b": "milyen gyorsan lassul a melegedés"
+      },
+      "computed": {
+        "closed": "A drótra és a kábelre ugyanaz az egyenlet érvényes, csak más számokkal. Egy lépésben megoldható. A képernyőn minden futás öt másodpercig tart, bármilyen hosszú is a valóságban.",
+        "time": "Ennyi idő kell, amíg a vezető ϑ-val melegebb lesz a szobánál. Ha b szorozva ϑ-val ugyanakkora, mint a, vagy nagyobb, soha nem jut el odáig.",
+        "sources": "A drót éppen annyi hőt veszít, hogy Preece árama az olvadásponton tartsa. A kábel annyit, hogy 1,5 mm² esetén 19,5 A-rel, 2,5 mm² esetén 25 A-rel 30 °C-os levegőben 70 °C-ra melegedjen. Ezek az értékek és a rövidzárlatra vonatkozó 160 °C a Bayerische Kabelwerke HD 603 S1 szerinti adatlapján állnak. A szoba itt 20 °C-os.",
+        "real": "Egy igazi biztosító több egy csupasz drótnál: az olvadóbetétje külön erre formált, és gyakran kvarchomokban van. A Mersen gyártó szerint egy 25 A-es biztosítónak az IEC 60269 alapján tíz másodpercig kell bírnia 52 A-t, és 260 A-nél 0,1 s alatt meg kell szakítania. A modellben egy csupasz drót, amely tartósan 40 A-t bír, az 52 A-t csak 5,1 s-ig állná, és 260 A-nél 0,12 s kellene neki.",
+        "left_out": "A számítás az olvadáspontig megy. A drót teljes átolvasztásához rövidzárlatban nagyjából negyedével több idő kell, és utána rövid ideig még ív ég. A rövid drótot a kapcsok a végei felől hűtik, ezért többet bír, mint a modellbeli, amelynek nincsenek végei. Kimaradt az a hő is, amelyet a kábel burkolata vesz fel; egy igazi kábel ezért lassabban melegszik. A 160 °C pedig rövidzárlatra érvényes, nem hosszú túlterhelésre. Az áram itt egyenletes; a hálózati váltakozó áram minden századmásodpercben egyszer nő és csökken."
+      },
+      "sweet": {
+        "trick": "Senkinek sem kell megmérnie, milyen forró a kábel a falban. A biztosítón ugyanaz az áram folyik át, és a drótja olyan vékony, hogy ugyanazt sokkal gyorsabban éli át.",
+        "middle": "Ha valaki túl vastag drótot tesz be, a rövidzárlat ezt nem árulja el: egy 0,8 mm-es drót a modellben 500 A-nél 85 ms múlva megolvad, jóval az 1,5 mm²-es kábel előtt. 33 és 62 A között azonban a kábel ér előbb a határához. 40 A-nél 52 s múlva 160 °C-os. A drót ekkor 185 °C-os, és soha nem olvadna meg.",
+        "why": "Rövidzárlatban csak az számít, mennyi rezet kell felmelegíteni; ott a drót a modellben valamivel több mint feleakkora keresztmetszetű lehetne, mint a kábel. Mérsékelt túlterhelésnél az számít, melyik mennyire tud megszabadulni a hőjétől. Egy csupasz drót izzhat, és közben sokat lead; a burkolatában lévő kábel ezt nem teheti."
+      }
+    },
+    "checks": {
+      "cases": {
+        "fuse": {
+          "preece": {
+            "title": "Amit a drót éppen elbír: 28,3 A",
+            "setting": "0,5 mm-es drót. A legkisebb áramot keressük, amely egyáltalán az olvadáspontra hozza; a beállítás 29 A.",
+            "reads": "Preece képlete a rézre adott számával, 10 244, és hüvelykben mért vastagsággal, ahogy Brooks és Adam közli.",
+            "why": "Azt ellenőrzi, hogy kis áramnál a számítás valóban ott vált át, ahol Preece állítja."
+          },
+          "onderdonk": {
+            "title": "Rövidzárlat 1000 A-rel: 3,2 ms",
+            "setting": "0,5 mm-es drót, 1000 A.",
+            "reads": "Onderdonk egyenlete hűlés nélkül, ahogy Brooks 20 °C-ról induló rézre felírja. A keresztmetszet ezredhüvelykek négyzetében áll.",
+            "why": "A gyors véget ellenőrzi. Brooks kerekít, és kissé más értékeket vesz a rézre; ezért 1 % eltérés megengedett."
+          },
+          "second": {
+            "title": "Egy másodperc 160 °C-ig",
+            "setting": "1,5 mm²-es kábel, 225 A, vagyis négyzetmilliméterenként 150 A, 20 °C-ról. Az 1,5 mm-es drót elég vastag ahhoz, hogy tovább bírja.",
+            "reads": "A HD 603 S1 szerinti táblázat PVC-be burkolt rézre 20 °C-ról egy másodpercig 150 A/mm²-t ad meg.",
+            "why": "A kábelt ellenőrzi egy közzétett értéken. A táblázat egész amperre kerekít, és veszteség nélkül számol; 2 % megengedett."
+          },
+          "sixteen": {
+            "title": "Kétszer vastagabb: 16-szor annyi idő",
+            "setting": "1 mm-es drót a 0,5 mm-es ellen, mindkettő 1000 A-rel.",
+            "reads": "A német Wikipédia szerint az olvadási integrál csak a keresztmetszettől és az anyagtól függ. A keresztmetszet négyszeres, a négyzete tizenhatszoros.",
+            "why": "Azt ellenőrzi, hogy a keresztmetszet négyzetesen számít. A vastagabb drótnak több idő kell, és közben veszít egy kis hőt; 1 % megengedett."
+          },
+          "lasting": {
+            "title": "Ami a kábelt 160 °C-on tartja: 32,1 A",
+            "setting": "1,5 mm²-es kábel. A legkisebb áramot keressük, amely valaha 160 °C-ra hozza; a beállítás 33 A és 0,8 mm-es drót.",
+            "reads": "A HD 603 S1 szerinti táblázat: 19,5 A 70 °C-hoz 30 °C-os levegőben, és 160 °C mint határ.",
+            "why": "A kábelt a lassú végen ellenőrzi.",
+            "step": "19,5 A a rezet 40 fokkal a levegő fölött tartja. A szoba fölötti 140 fokhoz 140/40-szer annyi hő kell, és az ellenállás ekkor az 1,550 és 1,197 arányában nagyobb. Ennek négyzetgyöke szorozva 19,5 A-rel 32,05 A."
+          },
+          "double": {
+            "title": "Kétszer annyi, mint amit elbír: 1,2 s",
+            "setting": "0,5 mm-es drót, 56,6 A, a 28,3 A kétszerese.",
+            "reads": "Brooks és Adam hőmérlege, olyan veszteséggel, amely a hőmérséklettel nő, és illik Preece áramához.",
+            "why": "A zárt megoldást ott ellenőrzi, ahol a fűtés és a hűlés is számít.",
+            "step": "2000 kis hőmérsékleti lépésre kiszámoljuk, meddig tart mindegyik: a fokonkénti hő osztva azzal, ami a fűtésből a veszteség után marad. Az összeg az idő."
+          }
+        }
+      },
+      "symbols": {
+        "fuse_I0": "áram, amelyet a drót tartósan éppen elbír",
+        "fuse_d_inch": "a drót vastagsága hüvelykben",
+        "fuse_t": "idő az olvadáspontig",
+        "fuse_A_mil": "keresztmetszet ezredhüvelykek négyzetében",
+        "fuse_I": "áram",
+        "fuse_t_cable": "idő 160 °C-ig",
+        "fuse_j": "áram keresztmetszetenként, amelyet a kábel egy másodpercig bír",
+        "fuse_S": "a kábel rézkeresztmetszete",
+        "fuse_t12": "a vékony és a vastag drót ideje",
+        "fuse_A12": "a vékony és a vastag drót keresztmetszete",
+        "fuse_I_hold": "áram, amely a kábelt 160 °C-on tartja",
+        "fuse_IZ": "áram a táblázatból, 70 °C-hoz 30 °C-os levegőben",
+        "fuse_alpha": "az ellenállás növekedése fokonként, 0,00393",
+        "fuse_theta": "hőmérséklet a szobáé fölött",
+        "fuse_theta_melt": "az olvadáspont a szoba hőmérséklete fölött",
+        "fuse_C": "hő, amelyet egy méter drót fokonként felvesz",
+        "fuse_P": "fűtés mínusz veszteség, egy méterre",
+        "fuse_R": "egy méter ellenállása 20 °C-on",
+        "fuse_G": "hő, amelyet egy méter fokonként lead"
+      }
+    }
+  }
+}

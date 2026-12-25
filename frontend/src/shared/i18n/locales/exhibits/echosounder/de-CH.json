@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "echosounder": {
+      "at": {
+        "ship": "Ein Schiff liegt auf dem Meer. Der Grund ist 3700 m unter ihm, so tief wie das Meer im Mittel ungefähr ist. Kein Licht kommt so weit hinunter und wieder zurück, der Schall schon.",
+        "call": "Rufen Sie hinunter und warten Sie auf das Echo: Es braucht fast fünf Sekunden. Aus dieser Zeit lässt sich ausrechnen, wie weit der Grund weg ist.",
+        "look": "Lassen Sie das Schiff dann über den Graben fahren und vergleichen Sie: Wie tief ist er, und wie tief klingt er?"
+      },
+      "view_scene": "Das Meer von der Seite: das Schiff, sein Schallkegel, der Grund und die gehörten Tiefen.",
+      "view_trick": "Wie tief die Mitte des Grabens klingt, über der Öffnung des Schallkegels.",
+      "scene": {
+        "clock": "{{t}} s",
+        "heard": "Echo aus {{e}} m",
+        "depth": "Grundtiefe {{d}} m"
+      },
+      "trick": {
+        "plain": "Ebene: {{d}} m",
+        "bottom": "Mitte des Grabens: {{d}} m",
+        "axis": "Öffnung des Schallkegels",
+        "caption": "Über der Mitte des Grabens, für Ihre Grundtiefe. Die Kurve zeigt, aus welcher Entfernung das erste Echo kommt; der Punkt ist Ihr Schallkegel. Tiefer liegt weiter unten."
+      },
+      "play": {
+        "title": "Rufen und warten",
+        "hint": "Rufen Sie vom Schiff hinunter, oder lassen Sie es hinüberfahren und dabei 41-mal rufen. Verschieben Sie dann den Schallkegel.",
+        "call": "Rufen",
+        "sail": "Hinüberfahren",
+        "ground": "Meeresgrund",
+        "grounds": {
+          "trough": "Graben",
+          "mount": "Berg",
+          "slope": "Hang"
+        },
+        "caption": "Von der Seite, die Höhe im gleichen Massstab wie die Breite. Hell: der Schallkegel. Die Punkte zeigen, wie tief der Grund an jeder Stelle klingt. Ein einzelner Ruf läuft in wirklicher Zeit ab, die Fahrt stark gerafft.",
+        "place": "Ort des Schiffs",
+        "place_hint": "Wie weit das Schiff von der Mitte weg ist, nach rechts positiv.",
+        "beam": "Öffnung des Schallkegels",
+        "beam_hint": "Der ganze Winkel, in den der Schall geht und aus dem das Schiff hört. Hier hat der Kegel einen scharfen Rand.",
+        "depth": "Grundtiefe",
+        "depth_hint": "Wie tief die Ebene liegt, beim Hang seine Mitte. Graben und Berg wachsen im gleichen Verhältnis mit.",
+        "tilt": "Neigung des Hangs",
+        "tilt_hint": "Nach rechts wird es tiefer. 0° ist ein ebener Grund.",
+        "surface": "Wasser an der Oberfläche",
+        "surface_hint": "Nach unten wird das Wasser kälter, bis auf 2 °C in grosser Tiefe. So nimmt es das Modell an.",
+        "salt": "Salz",
+        "salt_hint": "In Promille, in jeder Tiefe gleich viel.",
+        "time_tile": "Zeit bis zum Echo",
+        "echo_tile": "Gehörte Tiefe",
+        "echo_note": "unter dem Schiff: {{h}} m",
+        "round_tile": "Gerechnet mit 1500 m/s",
+        "mean_tile": "Schall im Mittel",
+        "top_tile": "Schall an der Oberfläche",
+        "spot_tile": "Fleck des Kegels, Breite",
+        "deepest_tile": "Tiefste gehörte Stelle",
+        "deepest_note": "in Wahrheit: {{h}} m",
+        "steepest_tile": "Steilste gehörte Stelle",
+        "steepest_note": "in Wahrheit: {{a}}°",
+        "status": {
+          "ready": "Das Schiff liegt still. Rufen Sie hinunter, oder lassen Sie es fahren.",
+          "under_way": "Der Schall ist seit {{t}} s unterwegs.",
+          "right": "Das Echo kam nach {{t}} s, aus {{e}} m Entfernung. So tief ist es unter dem Schiff wirklich.",
+          "short": "Das Echo kam nach {{t}} s, aus {{e}} m Entfernung. Unter dem Schiff sind es {{h}} m: Näherer Grund hat zuerst geantwortet.",
+          "sailing": "Ruf {{i}} von {{of}}.",
+          "across": "{{of}} Rufe: Die tiefste Stelle liegt bei {{h}} m, gehört wurden höchstens {{e}} m."
+        }
+      },
+      "model": {
+        "intro": "Ein Echolot misst keine Tiefe, sondern eine Zeit. Zwei Fragen stehen dazwischen: Wie schnell läuft der Schall im Meer? Und welcher Grund hat geantwortet?",
+        "half": "Der Schall läuft hin und zurück. Die halbe Zeit mal seine mittlere Geschwindigkeit gibt die Entfernung e zum Grund, der geantwortet hat.",
+        "half_numbers": "Aus 3700 m kommt das Echo nach 4.95 s zurück. Die grobe Regel mit 1500 m/s gibt daraus 3710 m, also 10 m zu viel.",
+        "speed": "Wie schnell der Schall läuft, hängt von Wärme, Salz und Druck ab. Diese Gleichung von Mackenzie (1981) ist an Messungen angepasst; statt des Drucks steht darin die Tiefe.",
+        "speed_numbers": "Im Meer dieser Seite sind es oben 1507 m/s und im Mittel bis auf 3700 m Tiefe 1496 m/s. Wärme und Salz verschieben das Ergebnis: Wer mit 1500 m/s rechnet, liest statt 3700 m in kaltem Wasser mit wenig Salz (2 °C, 25 ‰) 3762 m, in warmem mit viel Salz (30 °C oben, 40 ‰) 3677 m. Für genaue Karten wird die Geschwindigkeit darum an Ort und Stelle gemessen.",
+        "spot": "Der Schall geht nicht als dünner Strahl hinunter, sondern als Kegel. Auf ebenem Grund trifft er einen runden Fleck der Breite d, und der wächst mit der Tiefe.",
+        "spot_numbers": "In 3700 m Tiefe ist der Fleck bei 30° fast 2 km breit (1983 m), bei 2° noch 129 m.",
+        "slope": "Über einem ebenen Hang kommt das erste Echo nicht von unten, sondern dort her, wo der Schall senkrecht auf den Hang trifft. Das ist näher. So weit muss der Kegel aber reichen: Seine halbe Öffnung muss mindestens die Neigung θ sein.",
+        "slope_numbers": "Bei 20° Neigung und einem Kegel von mindestens 40° klingen 3700 m wie 3477 m, und der Hang erscheint auf der Karte 18.9° steil. Ist der Kegel enger, wird der Fehler kleiner: Mit den 30° vom Anfang sind es 3490 m.",
+        "trough": "Im Graben ist es am deutlichsten. Seine Mitte liegt 1110 m unter der Ebene. Ein Kegel von 30° hört dort 4027 m statt 4810 m, denn die Wände sind näher als der Boden: Vom Graben bleiben 327 m.",
+        "more": "Wo das Echolot mehr ist als das Modell: Ein wirklicher Kegel hat keinen scharfen Rand, und das Gerät sucht im Echo nach einem deutlichen Einsatz, nicht einfach nach dem ersten Ton. Vermessungsschiffe senden heute oft einen Fächer aus vielen schmalen Kegeln. Dann ist für jedes Echo bekannt, aus welcher Richtung es kam.",
+        "link_whalesong": "Dass der Schall im Meer nicht überall gleich schnell ist, hält ihn auch in einem Kanal fest:",
+        "link_soundbeam": "Wie mehrere Lautsprecher zusammen einen Strahl formen, zeigt:",
+        "link_bat": "Auch dieses Tier hört Entfernungen:"
+      },
+      "computed": {
+        "system": "Für jede Richtung φ im Kegel wird gesucht, wo der Strahl auf den Grund trifft. Die kürzeste dieser Entfernungen ist die gehörte. Die Zeit folgt aus der mittleren Geschwindigkeit bis zur Tiefe dieser Stelle.",
+        "equation": "Oben: der nächste Grund im Kegel. In der Mitte: wo der Strahl in Richtung φ auf den Grund trifft. Unten: das Mittel der Geschwindigkeit; langsames Wasser zählt mehr, weil der Schall länger darin ist.",
+        "solved": "Gesucht wird mit 61 Richtungen, dann durch Halbieren dort, wo der Strahl senkrecht auf dem Grund steht. Gibt es keine solche Stelle, gilt der Rand des Kegels. Das Integral kommt mit der Simpson-Regel aus 100 Streifen.",
+        "left_out": "Weggelassen: dass schräge Strahlen im warmen Wasser etwas gebogen werden; dass ein schräger Grund weniger zurückwirft; das Schwanken des Schiffs. Der Grund ist quer zur Fahrt überall gleich, und die Formen von Graben und Berg hat diese Seite gewählt."
+      },
+      "sweet": {
+        "trick": "Das Echo sagt nicht, wie tief es unter dem Schiff ist. Es sagt, wie weit der nächste Grund im Schallkegel weg ist. Über einer Ebene ist das dasselbe. Über einem Graben antworten die Wände zuerst, und er klingt zu flach.",
+        "numbers": "Dagegen hilft ein enger Kegel. Über der Mitte des Grabens, 4810 m tief, hört ein Kegel von 30° 4027 m, einer von 10° 4575 m und einer von 2° 4798 m. Ab etwa 37° wird es nicht mehr schlechter: Dann liegt die nächste Stelle der Wand schon im Kegel."
+      },
+      "symbols": {
+        "e": "Entfernung zum Grund, der zuerst antwortet",
+        "cbar": "mittlere Geschwindigkeit des Schalls auf dem Weg",
+        "t": "Zeit vom Ruf bis zum Echo",
+        "c": "Geschwindigkeit des Schalls",
+        "T": "Temperatur des Wassers",
+        "S": "Salz im Wasser",
+        "z": "Tiefe",
+        "a": "neun angepasste Zahlen, von 1448.96 m/s für a₁ bis −7.139·10⁻¹³ für a₉",
+        "d": "Breite des Flecks auf dem Grund",
+        "h": "Tiefe unter dem Schiff",
+        "beta": "ganze Öffnung des Schallkegels",
+        "theta": "Neigung des Hangs",
+        "theta_shown": "Neigung, wie die Echos sie zeigen",
+        "phi": "Richtung im Kegel, von der Senkrechten aus",
+        "r": "Entfernung zum Grund in dieser Richtung",
+        "h_at": "Tiefe des Grunds am Ort in Klammern",
+        "x": "Ort des Schiffs",
+        "z_hit": "Tiefe der Stelle, die antwortet"
+      }
+    },
+    "checks": {
+      "cases": {
+        "echosounder": {
+          "time": {
+            "title": "Das mittlere Meer: 4.9 s",
+            "setting": "Ebener Grund in 3682 m Tiefe.",
+            "reads": "Wikipedia: die halbe Zeit mal die Geschwindigkeit des Schalls, ungefähr 1.5 km/s. Die NOAA: Das Meer ist im Mittel etwa 3682 m tief.",
+            "why": "Prüft die Zeit bis zum Echo: Die grobe Regel gibt 4.91 s, die Seite 4.92 s. Erlaubt ist ein Hundertstel, weil 1.5 km/s gerundet ist."
+          },
+          "top": {
+            "title": "Warmes, salziges Wasser: 1537.5 m/s",
+            "setting": "25 °C an der Oberfläche, 38 ‰ Salz.",
+            "reads": "Wikipedia druckt die Gleichung von Mackenzie (1981) mit ihren neun Zahlen.",
+            "why": "Prüft die Geschwindigkeit an der Oberfläche samt den zwei Gliedern für das Salz. In der Tiefe null fallen drei Glieder weg."
+          },
+          "spot": {
+            "title": "Der Fleck in 1000 m Tiefe: 175 m",
+            "setting": "Ebener Grund in 1000 m Tiefe, Schallkegel 10°.",
+            "reads": "Simons und Snellen (TU Delft): Ein Kegel von 10° löst in 1000 m Tiefe 175 m auf.",
+            "why": "Prüft die Breite des Flecks. Die Quelle rundet auf ganze Meter."
+          },
+          "slope": {
+            "title": "Über dem Hang: 3353 m statt 3700 m",
+            "setting": "Hang mit 25° Neigung, 3700 m unter dem Schiff, Schallkegel 60°.",
+            "reads": "Shalowitz (U.S. Coast and Geodetic Survey): Das Echo misst die Senkrechte vom Schiff auf den Grund; die wahre Tiefe ist h = e/cos θ.",
+            "why": "Prüft, dass die Seite über dem Hang die Senkrechte findet und nicht die Tiefe unter dem Schiff."
+          },
+          "shown": {
+            "title": "Der Hang auf der Karte: 22.9° statt 25°",
+            "setting": "Hang mit 25° Neigung, Schallkegel 60°.",
+            "reads": "Shalowitz: h = e/cos θ, mit e als Echo und θ als Neigung.",
+            "why": "Prüft die Fahrt über den Hang: Aus den 41 Echos ergibt sich eine flachere Neigung als die wirkliche.",
+            "step": "Fährt das Schiff einen Meter weiter, wird es unter ihm um tan θ tiefer, und das Echo wird um tan θ · cos θ = sin θ länger. Die Karte zeigt darum eine Neigung θ′ mit tan θ′ = sin θ."
+          },
+          "wall": {
+            "title": "Mitten über dem Graben: 4027 m statt 4810 m",
+            "setting": "Graben, Schallkegel 30°, das Schiff über der Mitte.",
+            "reads": "Shalowitz: Das Echo misst die Senkrechte auf den Grund. Simons und Snellen: Einen Graben, der schmaler ist als der Fleck, verdecken die Echos seiner Ränder.",
+            "why": "Prüft die Suche nach dem nächsten Grund, hier am Rand des Kegels. Erlaubt ist ein Hunderttausendstel, weil der zweite Weg nur Stellen im Abstand von 9 mm ansieht.",
+            "step": "Keine Quelle rechnet diesen Graben. Der zweite Weg misst die Entfernung zu 200 001 Stellen auf dem Grund, lässt weg, was ausserhalb des Kegels liegt, und nimmt die kürzeste."
+          }
+        }
+      },
+      "symbols": {
+        "echosounder_e": "Entfernung, aus der das erste Echo kommt",
+        "echosounder_h": "Tiefe, an diesem Ort",
+        "echosounder_theta": "Neigung des Hangs",
+        "echosounder_beta": "ganze Öffnung des Schallkegels",
+        "echosounder_t": "Zeit bis zum Echo",
+        "echosounder_c": "Geschwindigkeit des Schalls",
+        "echosounder_T": "Temperatur des Wassers",
+        "echosounder_S": "Salz im Wasser",
+        "echosounder_a": "die angepassten Zahlen von Mackenzie",
+        "echosounder_d": "Breite des Flecks auf dem Grund",
+        "echosounder_shown": "Neigung, wie die Echos sie zeigen",
+        "echosounder_x": "Ort auf dem Grund, von der Stelle unter dem Schiff aus"
+      }
+    }
+  }
+}

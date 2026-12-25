@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "fuse": {
+      "at": {
+        "wire": "Dentro de un fusible hay un hilo fino de metal. Si pasa demasiada corriente, se funde e interrumpe el circuito. Después el fusible queda inservible.",
+        "cable": "Detrás, un cable lleva la misma corriente por la pared. Su cobre también se calienta, y su cubierta de PVC solo soporta 70 °C de forma permanente.",
+        "you": "Elija una corriente y conéctela. ¿Quién llega antes a su límite, el hilo o el cable?"
+      },
+      "view_scene": "Arriba, el hilo del fusible entre dos bornes; debajo, el cable con su cubierta; en ambos, la temperatura y una barra hasta el límite",
+      "view_times": "Cuánto tiempo aguantan el hilo y el cable una corriente, y cuánto lleva ya pasando",
+      "view_trick": "Cuánto tiempo aguantan una corriente un hilo de 0,5 mm, uno de 0,8 mm y el cable: el hilo más grueso queda por encima del cable entre 33 y 62 A",
+      "scene": {
+        "wire": "Hilo del fusible",
+        "cable": "Cobre del cable"
+      },
+      "chart": {
+        "axis_time": "Tiempo hasta el límite",
+        "axis_current": "Corriente en amperios",
+        "wire": "Hilo {{mm}} mm",
+        "cable": "Cable {{mm2}} mm²",
+        "caption": "Cuánto tarda el hilo en fundirse y el cable (a trazos) en llegar a 160 °C. Cada marca de los ejes es un múltiplo de la anterior. El punto sube mientras pasa su corriente; la curva que toca primero es la de quien antes llega al final.",
+        "trick_caption": "Dos hilos delante del mismo cable. El fino es más rápido que el cable con cualquier corriente. El grueso también lo es en un cortocircuito, pero no entre 33 y 62 A."
+      },
+      "play": {
+        "title": "¿Quién llega antes al final?",
+        "hint": "Conecte la corriente. Pruebe después con 25, 29 y 566 A. Por último, ponga un hilo de 0,8 mm a 40 A.",
+        "switch_on": "Conectar",
+        "cable": "Cable",
+        "cable_15": "1,5 mm²",
+        "cable_25": "2,5 mm²",
+        "caption": "El cobre del hilo y el del cable están dibujados a la misma escala. Las barras muestran cuánto ha avanzado cada uno desde los 20 °C de la habitación hasta su límite.",
+        "slower": "Aquí el tiempo va {{n}} veces más lento que en la realidad.",
+        "faster": "Aquí el tiempo va {{n}} veces más rápido que en la realidad.",
+        "real_time": "Aquí va en tiempo real.",
+        "current": "Corriente",
+        "current_hint": "Pasa a la vez por el hilo y por el cable. Unos cientos de amperios representan aquí un cortocircuito.",
+        "wire": "Grosor del hilo",
+        "wire_hint": "Cuanto más grueso, más corriente hace falta para fundirlo.",
+        "bears": "El hilo aguanta siempre",
+        "bears_note": "desnudo, al aire, según Preece",
+        "lasting": "El cable aguanta siempre",
+        "lasting_note": "al aire libre, hasta 70 °C",
+        "melts": "El hilo se funde a los",
+        "burns": "El cable llega a 160 °C a los",
+        "never": "nunca",
+        "melt_a2s": "Corriente² por tiempo, hilo",
+        "cable_a2s": "Corriente² por tiempo, cable",
+        "status": {
+          "off": "Desconectado. El hilo y el cable están a 20 °C.",
+          "warms": "Pasan {{amps}} A. El hilo y el cable se calientan.",
+          "wire": "A los {{time}} el hilo está en su punto de fusión e interrumpe la corriente. El cable llegó a {{cable}} °C.",
+          "cable": "A los {{time}} el cable está a 160 °C. El hilo está a {{wire}} °C y aún aguanta: así no protege el cable.",
+          "rests": "No se funde nada. El hilo se queda a {{wire}} °C y el cable a {{cable}} °C, que soporta de forma permanente.",
+          "rests_hot": "El hilo aguanta, a {{wire}} °C. El cable se queda a {{cable}} °C, más de lo que soporta de forma permanente."
+        }
+      },
+      "model": {
+        "answer": "El fusible del cuadro eléctrico protege sobre todo el cable. Su hilo fino es a propósito el punto más débil: debe haberse fundido antes de que el cable de la pared se caliente demasiado. En muchas casas lo hace hoy un interruptor que salta solo; esta página muestra el hilo.",
+        "balance_intro": "La corriente calienta cualquier hilo, y el aire lo enfría. El calor que sobra lo pone más caliente.",
+        "balance": "A la izquierda está la rapidez con que se calienta un metro de hilo. A la derecha, la corriente aporta calor, tanto más cuanto más caliente está ya el cobre, porque su resistencia crece. Se resta lo que pasa al entorno.",
+        "preece_intro": "Con poca corriente, calentamiento y enfriamiento se equilibran y el hilo se queda templado. Con cierta corriente, ese equilibrio estaría justo en el punto de fusión.",
+        "preece": "Es la corriente que un hilo de cobre desnudo al aire aguanta por muy poco. William Preece halló el número con experimentos en 1888; pasado a milímetros es de unos 80.",
+        "preece_numbers": "Un hilo de 0,5 mm aguanta, pues, 28,3 A. En el modelo, a 28 A no se funde nunca y a 29 A lo hace a los 18 s. El cable de 1,5 mm² acaba por encima de 70 °C ya desde 21,8 A, y con 25 A llega a 90 °C. En ese intervalo el hilo aún aguanta y el cable se calienta más de lo que le conviene. Los 21,8 A valen para un cable al aire libre; encerrado en una pared se libra peor de su calor y aguanta menos.",
+        "integral_intro": "Con muchísima corriente todo va tan deprisa que apenas escapa calor. Entonces solo cuenta cuánto cobre hay que calentar.",
+        "integral": "La corriente al cuadrado por el tiempo es entonces un número fijo para cada hilo. Depende solo del metal y de la sección, no de la longitud. El doble de corriente, la cuarta parte del tiempo.",
+        "integral_numbers": "Para llegar a su punto de fusión, el hilo de 0,5 mm necesita unos 3200 A²s; el cable de 1,5 mm², unos 50 000 para llegar a 160 °C. Con 566 A, veinte veces lo que aguanta, el hilo llega a los 10 ms. Con 29 A hacen falta 15 100 A²s, porque la mayor parte se pierde en el aire.",
+        "person": "Las corrientes peligrosas para las personas son mucho menores. Un hilo que aguanta 28 A no las nota. De ellas se ocupa otro interruptor:",
+        "inrush": "Un hilo que debe calentarse y que aun así a veces se quema:"
+      },
+      "symbols": {
+        "C": "calor que absorbe un metro de conductor por grado",
+        "theta": "temperatura por encima de la habitación",
+        "I": "corriente",
+        "R": "resistencia de un metro a 20 °C",
+        "alpha": "aumento de la resistencia por grado, 0,00393",
+        "G": "calor que cede un metro por grado sobre la habitación",
+        "I0": "corriente que el hilo aguanta justo de forma permanente",
+        "d": "grosor del hilo",
+        "t": "tiempo",
+        "A": "sección",
+        "K": "número fijo del metal; cobre de 20 °C a su punto de fusión: unos 83 000",
+        "a": "calentamiento en el primer instante",
+        "b": "rapidez con que afloja el calentamiento"
+      },
+      "computed": {
+        "closed": "Para el hilo y el cable vale la misma ecuación, solo que con otros números. Se resuelve de una vez. En la pantalla cada prueba dura cinco segundos, dure lo que dure en la realidad.",
+        "time": "Es lo que tarda el conductor en estar ϑ más caliente que la habitación. Si b por ϑ es igual o mayor que a, nunca llega.",
+        "sources": "El hilo pierde el calor justo para que la corriente de Preece lo mantenga en el punto de fusión. El cable pierde el justo para llegar a 70 °C en aire a 30 °C con 19,5 A en 1,5 mm² o 25 A en 2,5 mm². Estos valores y los 160 °C del cortocircuito figuran en una ficha técnica de Bayerische Kabelwerke según HD 603 S1. Aquí la habitación está a 20 °C.",
+        "real": "Un fusible de verdad es más que un hilo desnudo: su elemento tiene una forma especial y suele estar entre arena de cuarzo. Según el fabricante Mersen, uno de 25 A debe aguantar 52 A durante diez segundos conforme a IEC 60269 e interrumpir 260 A en 0,1 s. En el modelo, un hilo desnudo que soporta 40 A de forma permanente aguantaría los 52 A solo 5,1 s y necesitaría 0,12 s a 260 A.",
+        "left_out": "Se calcula hasta el punto de fusión. Fundir el hilo del todo lleva en un cortocircuito alrededor de una cuarta parte más de tiempo, y después aún arde un momento un arco eléctrico. Las pinzas enfrían un hilo corto por los extremos; por eso aguanta más que el del modelo, que no tiene extremos. Tampoco se cuenta el calor que absorbe la cubierta del cable; por eso un cable real se calienta más despacio. Y los 160 °C valen para cortocircuitos, no para una sobrecarga larga. Además, aquí la corriente es constante; la corriente alterna de la red sube y baja una vez cada centésima de segundo."
+      },
+      "sweet": {
+        "trick": "Nadie tiene que medir lo caliente que está el cable de la pared. Por el fusible pasa la misma corriente, y su hilo es tan fino que vive lo mismo mucho más deprisa.",
+        "middle": "Si alguien pone un hilo demasiado grueso, un cortocircuito no lo delata: uno de 0,8 mm se funde en el modelo a los 85 ms con 500 A, mucho antes que el cable de 1,5 mm². Pero entre 33 y 62 A es el cable el que llega antes a su límite. Con 40 A alcanza 160 °C a los 52 s. El hilo está entonces a 185 °C y no se fundiría nunca.",
+        "why": "En un cortocircuito solo cuenta cuánto cobre hay que calentar; ahí, en el modelo, el hilo podría tener algo más de la mitad de la sección del cable. En una sobrecarga moderada cuenta lo bien que cada uno se libra de su calor. Un hilo desnudo puede ponerse al rojo y así cede mucho; el cable, en su cubierta, no puede."
+      }
+    },
+    "checks": {
+      "cases": {
+        "fuse": {
+          "preece": {
+            "title": "Lo que el hilo aguanta justo: 28,3 A",
+            "setting": "Hilo de 0,5 mm. Se busca la menor corriente que llega a llevarlo al punto de fusión; se ajustan 29 A.",
+            "reads": "La fórmula de Preece con su número para el cobre, 10 244, y el grosor en pulgadas, como la dan Brooks y Adam.",
+            "why": "Comprueba que con poca corriente el cálculo cambia de verdad donde dice Preece."
+          },
+          "onderdonk": {
+            "title": "Cortocircuito de 1000 A: 3,2 ms",
+            "setting": "Hilo de 0,5 mm, 1000 A.",
+            "reads": "La ecuación de Onderdonk sin enfriamiento, como la escribe Brooks para el cobre desde 20 °C. La sección va en cuadrados de una milésima de pulgada.",
+            "why": "Comprueba el extremo rápido. Brooks redondea y toma valores algo distintos para el cobre; por eso se admite un 1 %."
+          },
+          "second": {
+            "title": "Un segundo hasta 160 °C",
+            "setting": "Cable de 1,5 mm², 225 A, es decir, 150 A por milímetro cuadrado, desde 20 °C. El hilo, de 1,5 mm, es lo bastante grueso para durar más.",
+            "reads": "La tabla según HD 603 S1 da 150 A/mm² durante un segundo para cobre en PVC desde 20 °C.",
+            "why": "Comprueba el cable con un valor publicado. La tabla está redondeada a amperios enteros y no cuenta pérdidas; se admite un 2 %."
+          },
+          "sixteen": {
+            "title": "El doble de grueso: 16 veces más",
+            "setting": "Hilo de 1 mm frente a 0,5 mm, ambos con 1000 A.",
+            "reads": "Según la Wikipedia alemana, la integral de fusión depende solo de la sección y del material. La sección es cuatro veces mayor; su cuadrado, dieciséis.",
+            "why": "Comprueba que la sección cuenta al cuadrado. El hilo grueso tarda más y pierde algo de calor; se admite un 1 %."
+          },
+          "lasting": {
+            "title": "Lo que mantiene el cable a 160 °C: 32,1 A",
+            "setting": "Cable de 1,5 mm². Se busca la menor corriente que llega a ponerlo a 160 °C; se ajustan 33 A y un hilo de 0,8 mm.",
+            "reads": "La tabla según HD 603 S1: 19,5 A para 70 °C en aire a 30 °C, y 160 °C como límite.",
+            "why": "Comprueba el cable en el extremo lento.",
+            "step": "19,5 A mantienen el cobre 40 grados por encima del aire. Para 140 grados sobre la habitación hace falta 140/40 veces más calor, y la resistencia es entonces mayor en la proporción de 1,550 a 1,197. La raíz cuadrada de eso por 19,5 A da 32,05 A."
+          },
+          "double": {
+            "title": "El doble de lo que aguanta: 1,2 s",
+            "setting": "Hilo de 0,5 mm, 56,6 A, el doble de 28,3 A.",
+            "reads": "El balance de calor de Brooks y Adam, con una pérdida que crece con la temperatura y encaja con la corriente de Preece.",
+            "why": "Comprueba la solución cerrada donde cuentan tanto el calentamiento como el enfriamiento.",
+            "step": "Para 2000 pequeños pasos de temperatura se calcula cuánto dura cada uno: calor por grado, dividido entre lo que queda del calentamiento tras la pérdida. La suma es el tiempo."
+          }
+        }
+      },
+      "symbols": {
+        "fuse_I0": "corriente que el hilo aguanta justo de forma permanente",
+        "fuse_d_inch": "grosor del hilo en pulgadas",
+        "fuse_t": "tiempo hasta el punto de fusión",
+        "fuse_A_mil": "sección en cuadrados de una milésima de pulgada",
+        "fuse_I": "corriente",
+        "fuse_t_cable": "tiempo hasta 160 °C",
+        "fuse_j": "corriente por sección que el cable aguanta un segundo",
+        "fuse_S": "sección de cobre del cable",
+        "fuse_t12": "tiempos del hilo fino y del grueso",
+        "fuse_A12": "secciones del hilo fino y del grueso",
+        "fuse_I_hold": "corriente que mantiene el cable a 160 °C",
+        "fuse_IZ": "corriente de la tabla, para 70 °C en aire a 30 °C",
+        "fuse_alpha": "aumento de la resistencia por grado, 0,00393",
+        "fuse_theta": "temperatura por encima de la habitación",
+        "fuse_theta_melt": "punto de fusión por encima de la temperatura de la habitación",
+        "fuse_C": "calor que absorbe un metro de hilo por grado",
+        "fuse_P": "calentamiento menos pérdida, para un metro",
+        "fuse_R": "resistencia de un metro a 20 °C",
+        "fuse_G": "calor que cede un metro por grado"
+      }
+    }
+  }
+}

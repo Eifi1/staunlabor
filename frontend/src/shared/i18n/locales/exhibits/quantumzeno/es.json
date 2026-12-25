@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "quantumzeno": {
+      "view_atoms": "Cien flechas en diez filas, una por átomo: hacia arriba claro, hacia abajo oscuro, inclinadas entre ambos",
+      "view_chart": "Curva: la probabilidad de encontrar un átomo oscuro mientras actúa la onda de radio",
+      "view_looks": "Barras: cuántos átomos están oscuros al final, con 1 a 64 miradas, calculado y medido",
+      "at": {
+        "atoms": "Cien átomos flotan en una trampa. Cada uno conoce dos estados, que aquí se llaman claro y oscuro. Todos empiezan claros. Una onda de radio los lleva despacio a oscuro, en 256 ms, cerca de un cuarto de segundo.",
+        "look": "Una mirada es aquí un breve destello de un láser. Un átomo claro se ilumina con él, uno oscuro no. El modelo es un experimento de 1990 con unos 5000 iones de berilio, es decir, átomos con carga eléctrica.",
+        "guess": "Adivine primero: sin miradas por el camino, al final todos están oscuros. ¿Cuántos lo están si se mira cuatro veces, la última justo al final?"
+      },
+      "play": {
+        "title": "Mirar",
+        "hint": "Deje correr los átomos una vez. Luego mire más a menudo, por ejemplo 16 o 64 veces.",
+        "again": "Sortear de nuevo",
+        "looks": "Número de miradas",
+        "looks_hint": "A intervalos iguales, la última al final. Con 1 nadie mira por el camino.",
+        "turn": "Giro sin miradas",
+        "turn_hint": "Cuánto gira la onda de radio la flecha si nadie mira por el camino. 180° lleva de claro del todo a oscuro, 360° de ida y vuelta.",
+        "kind": "Una mirada dura",
+        "kinds": {
+          "instant": "nada",
+          "pulse": "{{length}} ms, como en 1990"
+        },
+        "caption": "Flecha hacia arriba: claro; hacia abajo: oscuro. Inclinada, el átomo es ambas cosas a la vez, y la inclinación dice con qué facilidad una mirada lo encuentra en el otro estado. El color muestra la última mirada. Los {{field}} ms duran aquí {{seconds}} s.",
+        "turned_tile": "Oscuros al final, en promedio",
+        "tilt_tile": "Inclinación hasta la próxima mirada",
+        "chance_tile": "Probabilidad de cambio por mirada",
+        "never_tile": "Nunca hallados oscuros, en promedio",
+        "status": {
+          "running": "Los átomos están en camino.",
+          "done": "Oscuros al final: {{dark}} de {{atoms}} átomos. En promedio, el modelo espera {{share}}."
+        }
+      },
+      "scene": {
+        "looks": "Miradas:",
+        "dark": "Oscuros:"
+      },
+      "chart": {
+        "share": "Probabilidad de oscuro, en %",
+        "time": "Tiempo, en ms",
+        "caption": "La probabilidad de encontrar un átomo oscuro. Después de cada mirada cambia al principio solo despacio. A trazos: sin miradas. Las marcas pequeñas de abajo son las miradas."
+      },
+      "trick_chart": {
+        "share": "Oscuros al final, en %",
+        "looks": "Número de miradas",
+        "instant": "Modelo, mirada sin duración",
+        "pulse": "Modelo, mirada de 2,4 ms",
+        "observed": "Medido en 1990, ±2",
+        "caption": "Giro de 180°, de claro a oscuro. La raya en los puntos muestra el error de medida de 2 puntos porcentuales."
+      },
+      "model": {
+        "intro": "Sin miradas, la onda de radio gira la flecha de cada átomo de manera uniforme. La flecha es una imagen del estado; dentro del átomo no hay ninguna aguja.",
+        "tilt": "Así de inclinada está la flecha cuando ha pasado el tiempo t desde la última mirada. Con cuatro miradas son 45° cada vez.",
+        "chance": "Con esta probabilidad una mirada encuentra el otro estado. Después la flecha vuelve a estar vertical, hacia arriba o hacia abajo. A 45° es el 15 %, con la mitad de inclinación solo el 3,8 %.",
+        "sum": "Con un giro de 180° y muchas miradas, todas las probabilidades juntas dan más o menos esto. El doble de miradas, la mitad de cambios.",
+        "share": "Esta es, calculada con exactitud, la parte de átomos oscuros al final si una mirada no necesita tiempo. Con cuatro miradas es el 37,5 %, con ocho el 23 %, con 64 solo el 3,7 %.",
+        "what": "¿Qué es una mirada? No hacen falta ni un ojo ni una conciencia. En el experimento de 1990 nadie registró lo que daban las miradas por el camino. Basta con que los átomos dispersen luz y así delaten su estado. Cómo interpretarlo es discutido. Lo que resulta, no.",
+        "decay": "Una desintegración radiactiva seguramente nunca se podrá frenar así de forma apreciable, escribió Wayne Itano, uno de los investigadores de 1990. También ella debería empezar muy despacio, pero ese comienzo es demasiado breve para mirar a tiempo. En 2001 se logró con átomos que escapaban de una trampa de luz.",
+        "name": "El nombre se lo dieron en 1977 Baidyanath Misra y George Sudarshan, por el griego Zenón de Elea. Uno de sus acertijos parecía probar que el movimiento no existe."
+      },
+      "computed": {
+        "system": "La página calcula de mirada en mirada. Primero gira las flechas y luego suma qué parte se encuentra oscura.",
+        "step": "Se encuentran oscuros los que lo eran y siguieron así, y los que eran claros y cambiaron.",
+        "atoms": "Las cien flechas se sortean. En cada mirada, un número aleatorio decide por cada átomo. Por eso el número contado se aparta del promedio.",
+        "pulse": "Una mirada de 1990 duraba 2,4 ms. Mientras dura, en el modelo no gira nada. Además, su luz devuelve algunos átomos oscuros a claros, el 0,24 % por mirada. Es un decaimiento con una constante de tiempo de alrededor de 1 s. Así la página se acerca hasta 0,9 puntos porcentuales al cálculo de los investigadores. Ellos usaron la intensidad medida de la onda de radio; la página, la ideal.",
+        "left_out": "Se omiten una onda de radio desafinada, las miradas débiles que delatan poco y el camino de oscuro a claro. También ese se midió en 1990, y también allí, con más miradas, llegaban por lo general menos átomos."
+      },
+      "sweet": {
+        "answer": "Sí, con un cambio tan lento se logra. Una mirada deja solo claro u oscuro, nada intermedio. Si la flecha estaba apenas inclinada, casi siempre encuentra el átomo todavía claro. La flecha vuelve a estar erguida y el giro empieza de nuevo.",
+        "square": "Lo decisivo es el comienzo lento. Con poca inclinación, la mitad del tiempo da solo un cuarto de la probabilidad de cambio. Quien mira el doble de veces da el doble de oportunidades, pero cada una es cuatro veces menor. En conjunto queda la mitad.",
+        "measured": "En el experimento de 1990, sin miradas por el camino cambiaron prácticamente todos los iones. Con 16 miradas fue todavía el 10 %, con 64 el número quedó por debajo del error de medida. Una parte se debe a la duración de las miradas: 64 miradas de 2,4 ms quitan el 60 % del tiempo en que la onda de radio podría girar.",
+        "limit": "Pero más miradas no siempre detienen más. Ponga el giro en 360°. Sin miradas por el camino, al final ningún átomo está oscuro; con cuatro miradas sin duración lo está en promedio la mitad.",
+        "clock_link": "En otro lugar, un giro así da la hora:"
+      },
+      "symbols": {
+        "theta": "inclinación de la flecha",
+        "Theta": "giro sin miradas",
+        "t": "tiempo desde la última mirada",
+        "T": "tiempo en que actúa la onda de radio, 256 ms",
+        "p": "probabilidad de cambio en una mirada",
+        "n": "número de miradas",
+        "P": "parte de átomos oscuros al final",
+        "sk": "parte de átomos oscuros en la mirada k",
+        "pk": "probabilidad de cambio en la mirada k"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quantumzeno": {
+          "eight": {
+            "title": "Ocho miradas: 23,46 %",
+            "setting": "Giro de 180°, ocho miradas sin duración.",
+            "reads": "Esta es la parte de átomos oscuros al final.",
+            "why": "Comprueba el cálculo de mirada en mirada con la tabla de los investigadores, con cuatro decimales."
+          },
+          "sixty_four": {
+            "title": "64 miradas: 3,71 %",
+            "setting": "Giro de 180°, 64 miradas sin duración.",
+            "reads": "La misma parte con el mayor número de miradas del experimento.",
+            "why": "Comprueba si después de 64 pasos todo sigue siendo correcto. Un error por mirada aparecería aquí 64 veces."
+          },
+          "pulses": {
+            "title": "16 miradas de 2,4 ms: 9,5 %",
+            "setting": "Giro de 180°, 16 miradas tan largas como en 1990.",
+            "reads": "Esto calcularon los investigadores para su experimento.",
+            "why": "Comprueba las miradas con duración. La página da 9,9 %. Se permite un 6 %, porque los investigadores usaron la intensidad medida de la onda de radio, que se apartaba hasta un 3 % de la ideal."
+          },
+          "observed": {
+            "title": "Medido con ocho miradas: 19,4 %",
+            "setting": "Giro de 180°, ocho miradas tan largas como en 1990.",
+            "reads": "Tantos iones habían cambiado en el experimento.",
+            "why": "Comprueba el modelo con la naturaleza. La página da 20,8 %. La medida es exacta a unos 2 puntos porcentuales, aquí cerca del 10 % del valor."
+          },
+          "never": {
+            "title": "Hallado claro 64 veces: 96,2 %",
+            "setting": "Giro de 180°, 64 miradas sin duración.",
+            "reads": "A tantos átomos ninguna mirada los encuentra oscuros.",
+            "why": "Comprueba que claro al final no es lo mismo que siempre claro. Al final lo está el 96,3 %, porque unos pocos átomos cambian y vuelven.",
+            "step": "La fuente da la probabilidad de encontrar un átomo todavía claro tras el giro θ: cos²(θ/2). Con 64 miradas, θ es cada vez 180°/64. Cada mirada empieza de nuevo, así que se multiplica: 64 veces el mismo factor."
+          },
+          "full_turn": {
+            "title": "Giro completo, cuatro miradas: 50 %",
+            "setting": "Giro de 360°, cuatro miradas sin duración.",
+            "reads": "En cada mirada la flecha está de través: es como lanzar una moneda.",
+            "why": "Comprueba el caso en que son las miradas las que provocan el cambio. Sin miradas por el camino, al final ningún átomo estaría oscuro.",
+            "step": "La fuente calcula con media vuelta, π. Para una completa se pone 2π en el mismo lugar: con cuatro miradas es cada vez un cuarto de vuelta, y su coseno es cero."
+          }
+        }
+      },
+      "symbols": {
+        "quantumzeno_P2": "parte de átomos oscuros al final",
+        "quantumzeno_P0": "parte de átomos nunca hallados oscuros",
+        "quantumzeno_n": "número de miradas"
+      }
+    }
+  }
+}

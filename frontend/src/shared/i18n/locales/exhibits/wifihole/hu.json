@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "wifihole": {
+      "view_patch": "A szoba egy darabja felülről: világos, ahol erős a jel, fekete, ahol megszakad a kapcsolat",
+      "view_line": "A jelszint azon a vonalon, amelyen a telefon fekszik",
+      "view_room": "A szoba felülről: a router, a kivágás, a közvetlen hullám és a falakról jövő visszhangok",
+      "view_dead": "A tizenhárom hullám nyilai a holttérben: majdnem ott végződnek, ahol kezdődnek",
+      "view_strong": "A tizenhárom hullám nyilai egy erős helyen: a legtöbb nagyjából ugyanarra mutat",
+      "legend": {
+        "dead": "nincs kapcsolat ({{limit}} dBm alatt)",
+        "weak": "gyenge",
+        "strong": "erős"
+      },
+      "chart": {
+        "level": "Jelszint, dBm"
+      },
+      "room": {
+        "router": "Router"
+      },
+      "arrows": {
+        "sum": "Együtt a közvetlen hullám {{percent}} %-a",
+        "caption": "Fent vagy balra: a holttérben. Lent vagy jobbra: a szobában 16,5 cm-rel balrább. Minden vékony nyíl egy hullám. A vastag nyíl az, amit a telefon vesz belőlük."
+      },
+      "at": {
+        "room": "Egy szobában wifirouter sugároz. Ön leteszi a telefonját az asztalra, és megszakad a kapcsolat. Egy tenyérnyivel arrébb tolja, és megint van.",
+        "push": "Itt Ön egy 60 cm-szer 40 cm-es asztaldarabon tologatja a telefont. A router ugyanabban a szobában túl erős volna, ezért az oldal minden hullámot egyformán gyengít, mintha falak is lennének közben."
+      },
+      "play": {
+        "title": "Tologassa a telefont",
+        "hint": "Vigye ki a telefont a fekete foltból ujjal, egérrel vagy a csúszkákkal. Vagy indítsa el, és jobbra siklik. Aztán kapcsolja ki a falakat.",
+        "walls": "Visszhangok",
+        "walls_none": "Nincs",
+        "walls_one": "Egy fal",
+        "walls_all": "Négy fal",
+        "material": "A falak anyaga",
+        "concrete": "Beton",
+        "plasterboard": "Gipszkarton",
+        "band": "Frekvenciasáv",
+        "band_24": "2,4 GHz",
+        "band_5": "5 GHz",
+        "antennas": "Antennák a telefonban",
+        "antennas_one": "Egy",
+        "antennas_two": "Kettő",
+        "x": "Balról",
+        "x_hint": "Jobbra a fal van, balra a router.",
+        "y": "Alulról",
+        "loss": "Veszteség útközben",
+        "loss_hint": "Ennyivel gyengébben érkezik minden hullám, például a falak miatt. 10 dB-lel több a teljesítmény tizedét hagyja meg. 0 dB: szabad kilátás a routerre.",
+        "apart": "Az antennák távolsága",
+        "apart_hint": "A második antenna az elsőtől jobbra ül. A jobbik számít.",
+        "level_tile": "Jelszint a telefonnál",
+        "alone_tile": "Csak a közvetlen hullám",
+        "first_tile": "Első antenna",
+        "second_tile": "Második antenna",
+        "dead_tile": "A kivágás kapcsolat nélküli része",
+        "dips_tile": "A völgyek átlagos távolsága a vonalon",
+        "wavelength_tile": "Hullámhossz",
+        "wall_tile": "Ennyit ver vissza a telefon mögötti fal (amplitúdó)",
+        "patch_caption": "A kivágás felülről. A gyűrű az antenna, a lenti mérce fél hullámhossz.",
+        "line_caption": "A jelszint a szaggatott vonal mentén. A pont a telefon. A vízszintes vonal −82 dBm-nél az a határ, amely alatt itt megszakad a kapcsolat. A nagyon mély völgyek alját a rajz levágja.",
+        "room_caption": "Az egész szoba. Folytonos vonal a közvetlen hullám, szaggatott az egy-egy falról jövő visszhang. A két falon át érkező nyolc hullám nincs megrajzolva. A kis keret a kivágás.",
+        "status": {
+          "holds": "{{level}} dBm: itt tart a kapcsolat.",
+          "left": "{{level}} dBm: itt megszakad a kapcsolat. {{way}} cm-rel balrább megint tart.",
+          "right": "{{level}} dBm: itt megszakad a kapcsolat. {{way}} cm-rel jobbrább megint tart.",
+          "nowhere": "{{level}} dBm: itt megszakad a kapcsolat, és az egész vonalon sehol sem tart."
+        }
+      },
+      "model": {
+        "intro": "A router minden irányba rádióhullámot küld. Egy része egyenesen éri el a telefont, más részei kerülővel, a falakról. Mind egyforma gyorsan rezeg, de nem egy ütemben.",
+        "wavelength": "A hullámhossz az az út, amelyet a hullám egy rezgés alatt megtesz. 2,4 GHz-en (6. csatorna) ez 12,3 cm, 5 GHz-en (36. csatorna) 5,8 cm.",
+        "half": "A router és a fal között a közvetlen hullám szembefut a visszhanggal. Ha Ön a fal felé tolja a telefont, az egyik út hosszabb lesz, a másik rövidebb. Már fél hullámhossz, 6,15 cm után egy egész a különbség. Ezért követik egymást a völgyek egyetlen fallal 6,15 cm-enként. Négy fallal szabálytalanul fekszenek, átlagosan 8,1 cm-re.",
+        "wall": "Ennyit ver vissza egy sima fal az amplitúdóból, ha a hullám függőlegesen rezeg. A mínusz azt jelenti, hogy a visszhang fordítva jön vissza.",
+        "material": "Ha a hullám szemből éri a falat, a beton 39 %-ot, a gipszkarton 25 %-ot ver vissza. Minél laposabban érkezik, annál több jön vissza.",
+        "sum": "Minden hullám egy nyíl. A hossza azt mondja meg, milyen erős, az iránya azt, hol tart a rezgésében. Az egymás után rakott nyilak adják a vett jelet.",
+        "antennas": "Két antenna ritkán van egyszerre völgyben. Ha a telefon mindig az erősebbet használja, ebben a modellben a kivágás kapcsolat nélküli része 16 %-ról 1 %-ra csökken, ha az antennák 12 cm-re vannak egymástól. 6 cm-nél a kiindulóhelyen nem segít: ott mindkettő a völgyben van.",
+        "slits_link": "A fény is kioltja a fényt:",
+        "microwave_link": "Ugyanezek a hullámok, de bezárva és sokkal erősebben:"
+      },
+      "computed": {
+        "images": "Minden visszhang úgy fut, mintha a router fal mögötti tükörképéből jönne. Négy fal négy egyszeres és nyolc kétszeres visszhangot ad, a közvetlennel együtt tizenhárom hullámot. Időlépésekre nincs szükség.",
+        "level": "A dBm-ben mért jelszint azt mondja meg, mennyi teljesítmény érkezik: 0 dBm egy milliwatt, 10 dBm-mel kevesebb ennek a tizede. A router itt 100 mW-tal sugároz, ennyi a legtöbb 2,4 GHz-en Európában.",
+        "limit": "−82 dBm-nél az oldal megszakítja a kapcsolatot. A szabvány szerint egy wifikészüléknek legalább ilyen gyenge jelet még értenie kell, a leglassabb adatátviteli sebességnél és egy 20 MHz széles csatornán. A jó készülékek kevesebbel is beérik.",
+        "loss": "A 45 dB-es veszteség választott érték. Veszteség nélkül a völgyek ugyanilyen mélyek, de a kivágásban sehol sem szakad meg a kapcsolat. Az ilyen holttér tehát csak ott zavar, ahol a jel amúgy is gyenge.",
+        "left_out": "Kimaradt a padló, a mennyezet, a bútorok és az emberek, a három vagy több falat érintő visszhangok, a falak vastagsága és az antennák sajátosságai. A háromszoros visszhangokkal együtt számolva is megmarad a lyuk a kiindulóhelyen. Egy valódi csatorna 20 MHz széles, és nem minden része esik ki ugyanott. Hogy az Ön szobájában hol vannak a lyukak, azt az oldal nem mondja meg."
+      },
+      "sweet": {
+        "answer": "Itt az összes visszhang együtt olyan hullámot ad, amely majdnem olyan erős, mint a közvetlen, és majdnem pontosan ellenütemben rezeg vele. Szinte kioltja a közvetlent: a jelből az amplitúdó 10 %-a marad, tehát a teljesítmény századrésze.",
+        "strong": "Egy erős helyre ugyanezek a hullámok jutnak. Ott a legtöbb nyíl nagyjából ugyanarra mutat, és a jel jobb, mint falak nélkül volna.",
+        "move": "Ezért segít, ha arrébb tolja. Ebben a modellben a kapcsolat már 1,5 cm-rel balrább megint tart, és egy tenyérnyivel, 8 cm-rel arrébb mindkét oldalon. A lyuk nem olyan hely, amelyet a hullámok nem érnek el: tizenhárom is van ott."
+      },
+      "symbols": {
+        "lambda": "hullámhossz",
+        "c": "fénysebesség",
+        "f": "frekvencia, rezgés másodpercenként",
+        "rho": "az amplitúdó része, amelyet a fal visszaver",
+        "theta": "a hullám és a falra állított merőleges szöge",
+        "epsilon": "permittivitás: mennyire válaszol az anyag az elektromos térre (beton 5,24, gipszkarton 2,73)",
+        "S": "amplitúdó a telefonnál, a közvetlen hullámhoz képest",
+        "ak": "a k. hullám amplitúdója a közvetlenhez képest",
+        "rk": "a k. hullám útja",
+        "r0": "a közvetlen hullám útja",
+        "rhok": "amit a falak a k. hullámból meghagynak (közvetlen: 1)",
+        "i": "képzetes egység; e az i-szer szög hatványon egy ilyen irányú nyíl",
+        "P": "jelszint a telefonnál",
+        "P0": "a router adási szintje, 20 dBm",
+        "D": "veszteség útközben"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wifihole": {
+          "wavelength": {
+            "title": "A 6. csatorna hullámhossza",
+            "setting": "2,4 GHz, mint induláskor.",
+            "reads": "Fénysebesség osztva a frekvenciával.",
+            "why": "Azt ellenőrzi, hogy az oldal a megfelelő hullámmal számol-e: 12,3 cm."
+          },
+          "half": {
+            "title": "Völgy 6,15 cm-enként",
+            "setting": "Csak a telefon mögötti fal, 2,4 GHz.",
+            "reads": "Két egymással szemben futó hullám völgyei fél hullámhosszra vannak egymástól.",
+            "why": "A völgyek távolságát ellenőrzi a vonalon. Az oldal milliméteres lépésekben keresi őket, ezért az egy ezreléknél kisebb eltérés."
+          },
+          "free": {
+            "title": "Falak nélkül: −31,3 dBm",
+            "setting": "Se visszhang, se veszteség, 3,59 m-re a routertől.",
+            "reads": "A jelszint az út és a frekvencia logaritmusával csökken.",
+            "why": "A közvetlen hullám szintjét ellenőrzi a rádiótechnikusok képletével. A képlet 92,45-ös száma kerekített."
+          },
+          "concrete": {
+            "title": "A beton 39 %-ot ver vissza",
+            "setting": "Csak a telefon mögötti fal, betonból; a hullám szemből éri.",
+            "reads": "Ez lesz a fal képletéből, ha a szög nulla.",
+            "why": "Azt ellenőrzi, az amplitúdó mekkora részét veri vissza a beton, a Nemzetközi Távközlési Egyesület adataival."
+          },
+          "two": {
+            "title": "Két hullám, kézzel összeadva",
+            "setting": "Csak a telefon mögötti fal; a telefon a kiindulóhelyen.",
+            "reads": "Két nyíl és a köztük lévő szög megadja az összeg hosszát.",
+            "why": "A közvetlen hullám és egy visszhang összegét ellenőrzi a koszinusztétellel: −76,6 dBm.",
+            "step": "A források azt mondják, hogy a hullámok összeadódnak, és hogy mennyit ver vissza a fal. A koszinusztétel ebből számot csinál. A mínusz azért áll ott, mert a visszhang fordítva jön vissza. A közvetlen hullám szintje és a veszteség úgy adódik hozzá, mint az oldalon."
+          },
+          "thirteen": {
+            "title": "Mind a tizenhárom hullám a holttérben",
+            "setting": "Az oldal, ahogy indul.",
+            "reads": "A routert falról falra tükrözzük, legfeljebb kétszer. Minden tükörkép egy hullámot küld.",
+            "why": "Az oldal kérdésére adott választ ellenőrzi más számítással: −96,5 dBm.",
+            "step": "A források azt mondják, hogy sok másolat érkezik különböző utakon, és összeadódik. Itt az utakat tükrözéssel keressük meg, nem listából vesszük, minden kép egyszer számít, és a hullámokat komplex számokként adjuk össze."
+          }
+        }
+      },
+      "symbols": {
+        "wifihole_lambda": "hullámhossz",
+        "wifihole_c": "fénysebesség",
+        "wifihole_f": "frekvencia",
+        "wifihole_Delta": "két völgy távolsága",
+        "wifihole_P": "jelszint a telefonnál",
+        "wifihole_P0": "a router adási szintje",
+        "wifihole_d": "a közvetlen hullám útja",
+        "wifihole_rho": "az amplitúdó része, amelyet a fal visszaver",
+        "wifihole_epsilon": "a fal permittivitása",
+        "wifihole_S": "a két hullám együttes amplitúdója a közvetlenhez képest",
+        "wifihole_a": "a visszhang amplitúdója a közvetlen hullámhoz képest",
+        "wifihole_phi": "ennyi szöggel marad le a visszhang a kerülője miatt",
+        "wifihole_r": "a közvetlen hullám és a visszhang útja",
+        "wifihole_xy": "a router és tükörképeinek helye",
+        "wifihole_lb": "a szoba hossza és szélessége",
+        "wifihole_L": "veszteség a szabad térben"
+      }
+    }
+  }
+}

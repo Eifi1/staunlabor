@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "frets": {
+      "view_neck": "Egy gitár nyaka felülről 20 bunddal, az egyiken egy ujj, a megszólaló húr a húrlábig",
+      "view_misses": "Diagram: hány centtel magasabb vagy mélyebb az egyes bundok hangja a kelleténél",
+      "view_rows": "Ugyanaz a nyak háromszor, a nyeregtől, az 5. és a 12. bundtól, a húr maradéka mindig azonos hosszúra rajzolva",
+      "scene": {
+        "gap": "{{mm}} mm",
+        "left": "még {{mm}} mm"
+      },
+      "chart": {
+        "axis_cents": "centtel magasabb",
+        "axis_fret": "bund",
+        "caption": "Ennyivel tér el minden hang a kívánttól: felfelé túl magas, lefelé túl mély. A nagy pont az Ön bundja. Figyelje a bal oldali számokat, a szabállyal együtt változnak."
+      },
+      "rows": {
+        "whole": "Az egész nyak",
+        "from": "A(z) {{fret}}. bundtól, {{times}}-szeres nagyításban",
+        "caption": "Színes az ötödik és a tizenkettedik bund, mindig a sor elejétől számolva."
+      },
+      "at": {
+        "neck": "Ön előtt egy 20 bundos gitár nyaka van. A nyeregtől, a hangolókulcsok felőli végtől a gitár testén lévő húrlábig a húr 648 mm hosszú. Ha egy bund mögött lenyomja, csak a húrlábig tartó darab szól.",
+        "guess": "Az első bund 36,4 mm-re van a nyeregtől, a huszadik csak 12,1 mm-re a tizenkilencediktől. A hang mégis bundról bundra mindig egy félhanggal emelkedik. Miért nem egyformák a lépések?"
+      },
+      "play": {
+        "title": "Bundot fogni",
+        "hint": "Járjon végig ujjával a nyakon felfelé. Aztán tegye a bundokat egyenlő távolságra, és nézze meg, mi lesz a hangokból.",
+        "caption": "Balra a nyereg, jobbra a húrláb. Felül az előző bundtól mért távolság áll, alul a hossz a húrlábig, mielőtt azt elmozdítanák. A többi szabálynál kis háromszögek mutatják, hol lennének a bundok a tizenkettedik gyök szerint.",
+        "rule": "Így állnak a bundok",
+        "rules": {
+          "root": "Tizenkettedik gyök",
+          "eighteen": "18-as szabály",
+          "even": "Egyenlő lépések"
+        },
+        "fret": "Lenyomott bund",
+        "setback": "A húrláb távolabb",
+        "setback_hint": "Ennyivel áll a húrláb messzebb a nyeregtől a számítottnál. A negatív érték közelebbit jelent.",
+        "cure": "A húrláb beállítása",
+        "string": "Húr, az 1. a legmagasabb",
+        "action": "A húr magassága a 12. bund fölött",
+        "action_hint": "Minél magasabban van, annál jobban meg kell nyújtania az ujjnak.",
+        "scale": "Számított húrhossz",
+        "scale_hint": "648 mm 25½ hüvelyk, az acélhúros gitárok szokásos mérete.",
+        "gap_tile": "Távolság az előző bundtól",
+        "left_tile": "Maradék a húrlábig",
+        "part_tile": "Ennyi részből egy",
+        "length_tile": "Hiba a hossz miatt",
+        "stretch_tile": "Hiba a nyújtás miatt",
+        "stiffness_tile": "Hiba a merevség miatt",
+        "status": {
+          "right": "A(z) {{fret}}. bundnak {{hz}} Hz-et kell adnia. A hang 1 centen belül pontos.",
+          "sharp": "A(z) {{fret}}. bundnak {{hz}} Hz-et kell adnia. A hang {{cents}} centtel túl magas.",
+          "flat": "A(z) {{fret}}. bundnak {{hz}} Hz-et kell adnia. A hang {{cents}} centtel túl mély.",
+          "even": "Egyenlő lépésekkel legfeljebb az oktáv jó nagyjából."
+        }
+      },
+      "model": {
+        "intro": "Egy húr annál magasabban szól, minél rövidebb: fele hossz kétszeres frekvenciát ad, vagyis az oktávot. Az oktávban tizenkét félhang van, és mindegyiknek ugyanakkora lépésnek kell lennie a fülnek. Ekkor minden félhang ugyanazzal a számmal szorozza a frekvenciát, a 2 tizenkettedik gyökével, ami körülbelül 1,0595.",
+        "length": "Minden bund ezzel a számmal osztja a megszólaló hosszt. Tizenkét bund után a fele marad.",
+        "gap": "Ennyit vesz el egy bund: mindig ugyanakkora részét annak, ami előtte még megvolt, 17,817 részből 1-et, vagyis 5,6 %-ot.",
+        "numbers": "648 mm-nél ez először 36,4 mm, a tizenkettedik bundnál 19,3 mm, a huszadiknál 12,1 mm. Az oktávon túl minden lépés feleakkora, mint tizenkét bunddal korábban.",
+        "eighteen": "A gitárkészítők régen egyszerűen a maradék egy tizennyolcadát vették. Így minden félhang 1,05 centtel kisebb a kelleténél, és a tizenkettedik bund 2,4 mm-rel túl közel van a nyereghez. Egy cent a félhang századrésze.",
+        "press": "A lenyomáskor olyasmi is hozzájön, amit a puszta osztás nem ismer. Az ujj lenyomja a húrt, és közben megnyújtja. Ráadásul az igazi húr merev. Mindkettő magasabbra viszi a hangot.",
+        "stretch": "Ennyivel szól magasabban a megnyújtott húr. Kicsivel nagyobb hossz sokkal nagyobb húzóerőt ad, mert az acélt nehéz nyújtani.",
+        "stiffness": "A merev húr csak ilyen messze a bundtól kezd igazán rezegni. A megszólaló rész ennyivel rövidebb, és minél rövidebb a húr, annál többet számít.",
+        "sound": "A modellben a legmélyebb húr a tizenkettedik bundnál 14,9 centtel szól túl magasan: 10,6 a nyújtásból, 4,6 a merevségből jön, a húr enyhe lejtése 0,3-et levon. Az első bundnál ez 0,9 cent, a huszadiknál 32."
+      },
+      "computed": {
+        "solved": "Az oldal kész képletekkel számol, időlépések nélkül. Az üres húrt jól hangoltnak veszi.",
+        "miss": "Egy hang teljes hibája: a megszólaló hosszak aránya, hozzá a nyújtás, mínusz a kívánt félhangok.",
+        "saddle": "Nagyjából ennyivel kell hátrébb tenni a húrlábat. Az oldal azt a pontos értéket keresi, amelynél a tizenkettedik bund az oktávot adja: a legmélyebb húrnál 5,4 mm, a közelítő képlet 5,7-et ad.",
+        "source": "A hat húr súlya és vastagsága R. M. Mottola gitárkészítő számítóprogramjából származik. Az ő modellje ugyanezekhez a húrokhoz 4–5 %-kal nagyobb eltolást kér. A fonott húroknál a nyújtásban és a merevségben csak az acélmag számít.",
+        "left_out": "Kimaradt, hogy a nyeregnél a húr többnyire kissé a bundok fölött van, és hogy az ujj a bund mögött még mélyebbre nyomja. Mindkettő tovább nyújtja. A Loyola Marymount University kísérletében egy acélhúron minden lefogott hang túl magas volt, leginkább az első bundé; ezt ez a modell nem mutatja. A nyak hajlása is hiányzik."
+      },
+      "sweet": {
+        "answer": "Mert minden félhang ugyanakkora aránnyal rövidíti a húrt, nem ugyanakkora hosszal. Kevesebbnek ugyanakkora része kevesebb.",
+        "same": "Ezért a nyak bármelyik bundtól nézve olyan, mint az egész nyak, csak kisebb. Ha a maradékot a teljes hosszra nagyítjuk, a bundok ismét ugyanazokra a helyekre esnek.",
+        "saddle": "Egyetlen fogás szinte mindenhol egyszerre kijavítja az ujj hibáját. A nyújtás és a merevség annál jobban zavar, minél rövidebb a maradék, és az elmozdított húrláb ugyanígy hat. A legmélyebb húrhoz a modellben 5,4 mm elég: utána mind a 20 bund fél centen belül pontos. Minden húrnak saját érték kell, ezért áll sok gitáron ferdén a húrláb.",
+        "forgive": "A régi 18-as szabály túl mélyre viszi a hangokat, az ujj túl magasra. A legmélyebb húron a modellben a kettő a tizenkettedik bundig 2,2 centen belül kiegyenlíti egymást, elmozdított húrláb nélkül. A legmagasabb húron, 2,4 mm-rel a tizenkettedik bund fölött, ott a hang 7 centtel túl mély marad.",
+        "temperament_link": "Miért osztják az oktávot tizenkét egyenlő lépésre:",
+        "pluck_link": "Mit csinál a húr, miután megpendítették:"
+      },
+      "symbols": {
+        "L": "a megszólaló hossz az n-edik bundtól a húrlábig",
+        "L0": "az üres húr hossza",
+        "Lb": "a megszólaló hossz az előző bundnál",
+        "n": "a bund sorszáma",
+        "g": "távolság az előző bundtól",
+        "S": "hiba a nyújtás miatt",
+        "E": "rugalmassági modulus: mennyire nehéz nyújtani az acélt",
+        "A": "az acél keresztmetszete",
+        "T": "húzóerő a húrban",
+        "delta": "megnyúlás lenyomáskor, a húr hosszának részeként",
+        "b": "a bund melletti darab, amely alig rezeg",
+        "d": "az acél vastagsága",
+        "m": "a hang hibája, centben",
+        "c": "a húrláb eltolása",
+        "H": "a húr magassága a 12. bund fölött"
+      }
+    },
+    "checks": {
+      "cases": {
+        "frets": {
+          "part": {
+            "title": "17,817 részből egy",
+            "setting": "Tizenkettedik gyök, első bund.",
+            "reads": "Az első lépés 17,817-szer fér bele az egész húrba.",
+            "why": "Az osztást azzal a számmal veti össze, amellyel a gitárkészítők ma számolnak."
+          },
+          "eighteen": {
+            "title": "A tizenkettedik bund a 18-as szabály szerint",
+            "setting": "565 mm-es húr, tizenkétszer a maradék egy tizennyolcada.",
+            "reads": "Tizenkétszer 18 részből 17 marad; a bund ott van, ahol a hiányzó rész véget ér.",
+            "why": "A régi szabályt azzal a táblázattal veti össze, amelyet James Buckland a Guild of American Luthiersnél tett közzé."
+          },
+          "third": {
+            "title": "A 19. bundnál egyharmad marad",
+            "setting": "Tizenkettedik gyök, tizenkilencedik bund.",
+            "reads": "Egy oktávval és egy kvinttel magasabban: ez körülbelül a hossz harmada.",
+            "why": "Az oktávon túli bundot ellenőriz: 216,2 mm marad, a pontos harmad 216,0 volna."
+          },
+          "thin": {
+            "title": "A húrláb a legvékonyabb húrhoz",
+            "setting": "Legmagasabb húr, 2,4 mm-rel a tizenkettedik bund fölött, a húr hossza 647,7 mm.",
+            "reads": "Azt az eltolást keressük, amelynél az oktáv pontos.",
+            "why": "A nyújtást és a merevséget együtt veti össze egy gitárkészítő modelljével: itt 2,06 mm, ott 2,14."
+          },
+          "thick": {
+            "title": "A húrláb a legvastagabb húrhoz",
+            "setting": "Legmélyebb húr, 3,2 mm-rel a tizenkettedik bund fölött, a húr hossza 647,7 mm.",
+            "reads": "Azt az eltolást keressük, amelynél az oktáv pontos.",
+            "why": "Ugyanezt ellenőrzi a másik végen: itt 5,36 mm, ott 5,65. A másik modell úgy hangolja a húrt, mintha a húrláb még a régi helyén állna."
+          },
+          "flat": {
+            "title": "Mit veszít a 18-as szabály egy oktávon",
+            "setting": "18-as szabály, tizenkettedik bund, a húr a bundokon fekszik.",
+            "reads": "Tizenkét lépés 18-ról 17-re centben, mínusz az oktáv 1200 centje.",
+            "why": "Csak a hosszakat ellenőrzi, ujj nélkül: 12,54 centtel túl mély.",
+            "step": "A forrás megadja a 17 a 18-hoz arányt minden bundra és az átszámítást centre. Tizenkétszer alkalmazva és az oktávhoz mérve ez adja a hibát."
+          }
+        }
+      },
+      "symbols": {
+        "frets_p": "ennyi része van a maradéknak, ezek egyike a lépés",
+        "frets_x12": "távolság a nyeregtől a tizenkettedik bundig",
+        "frets_L0": "az üres húr hossza",
+        "frets_L19": "a megszólaló hossz a 19. bundtól",
+        "frets_c": "a húrláb eltolása",
+        "frets_m12": "a hang hibája a tizenkettedik bundnál"
+      }
+    }
+  }
+}

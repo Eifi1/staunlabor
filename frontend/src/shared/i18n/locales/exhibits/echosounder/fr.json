@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "echosounder": {
+      "at": {
+        "ship": "Un bateau est immobile sur la mer. Le fond est à 3700 m sous lui, à peu près la profondeur moyenne de la mer. Aucune lumière ne descend si loin pour en revenir ; le son, si.",
+        "call": "Appelez vers le bas et attendez l’écho : il met presque cinq secondes. De ce temps, on peut calculer à quelle distance se trouve le fond.",
+        "look": "Faites ensuite traverser la fosse au bateau et comparez : quelle est sa profondeur, et quelle profondeur l’écho lui donne-t-il ?"
+      },
+      "view_scene": "La mer vue de côté : le bateau, son cône de son, le fond et les profondeurs entendues.",
+      "view_trick": "Quelle profondeur l’écho donne au milieu de la fosse, selon l’ouverture du cône de son.",
+      "scene": {
+        "clock": "{{t}} s",
+        "heard": "écho à {{e}} m",
+        "depth": "profondeur du fond {{d}} m"
+      },
+      "trick": {
+        "plain": "plaine : {{d}} m",
+        "bottom": "milieu de la fosse : {{d}} m",
+        "axis": "ouverture du cône de son",
+        "caption": "Au-dessus du milieu de la fosse, pour votre profondeur du fond. La courbe montre de quelle distance vient le premier écho ; le point est votre cône. Plus profond se trouve plus bas."
+      },
+      "play": {
+        "title": "Appeler et attendre",
+        "hint": "Appelez vers le bas depuis le bateau, ou faites-le traverser en appelant 41 fois en route. Changez ensuite le cône de son.",
+        "call": "Appeler",
+        "sail": "Traverser",
+        "ground": "Fond de la mer",
+        "grounds": {
+          "trough": "Fosse",
+          "mount": "Montagne",
+          "slope": "Pente"
+        },
+        "caption": "Vu de côté, la hauteur à la même échelle que la largeur. En clair : le cône de son. Les points montrent la profondeur que l’écho donne à chaque endroit. Un appel seul se déroule en temps réel, la traversée va beaucoup plus vite.",
+        "place": "Place du bateau",
+        "place_hint": "À quelle distance du milieu se trouve le bateau, positive vers la droite.",
+        "beam": "Ouverture du cône",
+        "beam_hint": "L’angle entier dans lequel part le son et d’où le bateau écoute. Ici, le cône a un bord net.",
+        "depth": "Profondeur du fond",
+        "depth_hint": "La profondeur de la plaine ; pour la pente, celle de son milieu. La fosse et la montagne grandissent dans la même proportion.",
+        "tilt": "Inclinaison de la pente",
+        "tilt_hint": "Vers la droite, c’est plus profond. 0° est un fond plat.",
+        "surface": "Eau à la surface",
+        "surface_hint": "Vers le bas, l’eau devient plus froide, jusqu’à 2 °C à grande profondeur. C’est ce que suppose le modèle.",
+        "salt": "Sel",
+        "salt_hint": "En pour mille, le même à toute profondeur.",
+        "time_tile": "Temps jusqu’à l’écho",
+        "echo_tile": "Profondeur entendue",
+        "echo_note": "sous le bateau : {{h}} m",
+        "round_tile": "Calculée avec 1500 m/s",
+        "mean_tile": "Son en moyenne",
+        "top_tile": "Son à la surface",
+        "spot_tile": "Tache du cône, largeur",
+        "deepest_tile": "Endroit le plus profond entendu",
+        "deepest_note": "en vérité : {{h}} m",
+        "steepest_tile": "Endroit le plus raide entendu",
+        "steepest_note": "en vérité : {{a}}°",
+        "status": {
+          "ready": "Le bateau est immobile. Appelez vers le bas, ou faites-le avancer.",
+          "under_way": "Le son est en route depuis {{t}} s.",
+          "right": "L’écho est revenu après {{t}} s, d’une distance de {{e}} m. C’est vraiment la profondeur sous le bateau.",
+          "short": "L’écho est revenu après {{t}} s, d’une distance de {{e}} m. Sous le bateau, il y a {{h}} m : un fond plus proche a répondu d’abord.",
+          "sailing": "Appel {{i}} sur {{of}}.",
+          "across": "{{of}} appels : l’endroit le plus profond est à {{h}} m, l’écho a donné au plus {{e}} m."
+        }
+      },
+      "model": {
+        "intro": "Un sondeur ne mesure pas une profondeur, mais un temps. Deux questions les séparent : à quelle vitesse le son court-il dans la mer ? Et quel fond a répondu ?",
+        "half": "Le son fait l’aller et le retour. La moitié du temps multipliée par sa vitesse moyenne donne la distance e du fond qui a répondu.",
+        "half_numbers": "De 3700 m, l’écho revient après 4,95 s. La règle approchée avec 1500 m/s en fait 3710 m, soit 10 m de trop.",
+        "speed": "La vitesse du son dépend de la chaleur, du sel et de la pression. Cette équation de Mackenzie (1981) est ajustée à des mesures ; la profondeur y remplace la pression.",
+        "speed_numbers": "Dans la mer de cette page, elle est de 1507 m/s en haut et de 1496 m/s en moyenne jusqu’à 3700 m. La chaleur et le sel décalent le résultat : qui calcule avec 1500 m/s lit, au lieu de 3700 m, 3762 m dans une eau froide peu salée (2 °C, 25 ‰) et 3677 m dans une eau chaude très salée (30 °C en haut, 40 ‰). Pour des cartes précises, on mesure donc la vitesse sur place.",
+        "spot": "Le son ne descend pas en rayon mince, mais en cône. Sur un fond plat, il touche une tache ronde de largeur d, qui grandit avec la profondeur.",
+        "spot_numbers": "À 3700 m de profondeur, la tache est large de presque 2 km à 30° (1983 m), et encore de 129 m à 2°.",
+        "slope": "Au-dessus d’une pente régulière, le premier écho ne vient pas d’en dessous, mais de là où le son frappe la pente à angle droit. C’est plus près. Encore faut-il que le cône aille jusque-là : la moitié de son ouverture doit valoir au moins l’inclinaison θ.",
+        "slope_numbers": "À 20° d’inclinaison et avec un cône d’au moins 40°, 3700 m sonnent comme 3477 m, et la pente paraît de 18,9° sur la carte. Avec un cône plus étroit, l’erreur diminue : avec les 30° du début, on trouve 3490 m.",
+        "trough": "C’est dans la fosse que cela se voit le mieux. Son milieu est à 1110 m sous la plaine. Un cône de 30° y entend 4027 m au lieu de 4810 m, car les parois sont plus proches que le fond : de la fosse, il reste 327 m.",
+        "more": "En quoi le sondeur est plus que le modèle : un cône réel n’a pas de bord net, et l’appareil cherche dans l’écho un début bien marqué, pas simplement le premier son. Les navires de mesure émettent aujourd’hui souvent un éventail de nombreux cônes étroits. On sait alors pour chaque écho de quelle direction il vient.",
+        "link_whalesong": "Que le son n’aille pas partout à la même vitesse dans la mer le retient aussi dans un canal :",
+        "link_soundbeam": "Comment plusieurs haut-parleurs forment ensemble un faisceau, voici où le voir :",
+        "link_bat": "Cet animal aussi entend des distances :"
+      },
+      "computed": {
+        "system": "Pour chaque direction φ du cône, on cherche où le rayon touche le fond. La plus courte de ces distances est celle qu’on entend. Le temps découle de la vitesse moyenne jusqu’à la profondeur de cet endroit.",
+        "equation": "En haut : le fond le plus proche dans le cône. Au milieu : où le rayon de direction φ touche le fond. En bas : la moyenne de la vitesse ; l’eau lente compte davantage, car le son y reste plus longtemps.",
+        "solved": "On essaie 61 directions, puis on cherche par moitiés l’endroit où le rayon est perpendiculaire au fond. S’il n’y en a pas, c’est le bord du cône qui compte. L’intégrale vient de la règle de Simpson avec 100 bandes.",
+        "left_out": "On laisse de côté que les rayons obliques se courbent un peu dans l’eau chaude, qu’un fond incliné renvoie moins de son, et le roulis du bateau. En travers de la route, le fond est partout le même, et les formes de la fosse et de la montagne sont un choix de cette page."
+      },
+      "sweet": {
+        "trick": "L’écho ne dit pas quelle est la profondeur sous le bateau. Il dit à quelle distance se trouve le fond le plus proche dans le cône de son. Au-dessus d’une plaine, c’est la même chose. Au-dessus d’une fosse, les parois répondent d’abord, et elle paraît trop peu profonde.",
+        "numbers": "Un cône étroit y remédie. Au-dessus du milieu de la fosse, à 4810 m, un cône de 30° entend 4027 m, un de 10° 4575 m et un de 2° 4798 m. À partir d’environ 37°, cela n’empire plus : l’endroit le plus proche de la paroi est alors déjà dans le cône."
+      },
+      "symbols": {
+        "e": "distance du fond qui répond en premier",
+        "cbar": "vitesse moyenne du son sur son trajet",
+        "t": "temps entre l’appel et l’écho",
+        "c": "vitesse du son",
+        "T": "température de l’eau",
+        "S": "sel dans l’eau",
+        "z": "profondeur",
+        "a": "neuf nombres ajustés, de 1448,96 m/s pour a₁ à −7,139·10⁻¹³ pour a₉",
+        "d": "largeur de la tache sur le fond",
+        "h": "profondeur sous le bateau",
+        "beta": "ouverture entière du cône de son",
+        "theta": "inclinaison de la pente",
+        "theta_shown": "inclinaison que montrent les échos",
+        "phi": "direction dans le cône, à partir de la verticale",
+        "r": "distance du fond dans cette direction",
+        "h_at": "profondeur du fond à l’endroit entre parenthèses",
+        "x": "place du bateau",
+        "z_hit": "profondeur de l’endroit qui répond"
+      }
+    },
+    "checks": {
+      "cases": {
+        "echosounder": {
+          "time": {
+            "title": "La mer moyenne : 4,9 s",
+            "setting": "Fond plat à 3682 m de profondeur.",
+            "reads": "Wikipédia : la moitié du temps multipliée par la vitesse du son, environ 1,5 km/s. La NOAA : l’océan est profond d’environ 3682 m en moyenne.",
+            "why": "Vérifie le temps jusqu’à l’écho : la règle approchée donne 4,91 s, la page 4,92 s. Un centième est admis, car 1,5 km/s est arrondi."
+          },
+          "top": {
+            "title": "Eau chaude et salée : 1537,5 m/s",
+            "setting": "25 °C à la surface, 38 ‰ de sel.",
+            "reads": "Wikipédia imprime l’équation de Mackenzie (1981) avec ses neuf nombres.",
+            "why": "Vérifie la vitesse à la surface avec les deux termes du sel. À la profondeur zéro, trois termes disparaissent."
+          },
+          "spot": {
+            "title": "La tache à 1000 m : 175 m",
+            "setting": "Fond plat à 1000 m de profondeur, cône de 10°.",
+            "reads": "Simons et Snellen (TU Delft) : un cône de 10° distingue 175 m à 1000 m de profondeur.",
+            "why": "Vérifie la largeur de la tache. La source arrondit au mètre."
+          },
+          "slope": {
+            "title": "Au-dessus de la pente : 3353 m au lieu de 3700 m",
+            "setting": "Pente inclinée de 25°, à 3700 m sous le bateau, cône de 60°.",
+            "reads": "Shalowitz (U.S. Coast and Geodetic Survey) : l’écho mesure la perpendiculaire du bateau au fond ; la vraie profondeur est h = e/cos θ.",
+            "why": "Vérifie qu’au-dessus de la pente, la page trouve la perpendiculaire et non la profondeur sous le bateau."
+          },
+          "shown": {
+            "title": "La pente sur la carte : 22,9° au lieu de 25°",
+            "setting": "Pente inclinée de 25°, cône de 60°.",
+            "reads": "Shalowitz : h = e/cos θ, avec e l’écho et θ l’inclinaison.",
+            "why": "Vérifie la traversée de la pente : les 41 échos donnent une inclinaison plus douce que la vraie.",
+            "step": "Quand le bateau avance d’un mètre, la profondeur sous lui augmente de tan θ et l’écho s’allonge de tan θ · cos θ = sin θ. La carte montre donc une inclinaison θ′ avec tan θ′ = sin θ."
+          },
+          "wall": {
+            "title": "Au-dessus du milieu de la fosse : 4027 m au lieu de 4810 m",
+            "setting": "Fosse, cône de 30°, le bateau au-dessus du milieu.",
+            "reads": "Shalowitz : l’écho mesure la perpendiculaire au fond. Simons et Snellen : une fosse plus étroite que la tache est masquée par les échos de ses bords.",
+            "why": "Vérifie la recherche du fond le plus proche, ici au bord du cône. Un cent-millième est admis, car la seconde voie ne regarde que des endroits distants de 9 mm.",
+            "step": "Aucune source ne calcule cette fosse. La seconde voie mesure la distance à 200 001 endroits du fond, écarte ceux qui sont hors du cône et prend la plus courte."
+          }
+        }
+      },
+      "symbols": {
+        "echosounder_e": "distance d’où vient le premier écho",
+        "echosounder_h": "profondeur, à cet endroit",
+        "echosounder_theta": "inclinaison de la pente",
+        "echosounder_beta": "ouverture entière du cône de son",
+        "echosounder_t": "temps jusqu’à l’écho",
+        "echosounder_c": "vitesse du son",
+        "echosounder_T": "température de l’eau",
+        "echosounder_S": "sel dans l’eau",
+        "echosounder_a": "les nombres ajustés de Mackenzie",
+        "echosounder_d": "largeur de la tache sur le fond",
+        "echosounder_shown": "inclinaison que montrent les échos",
+        "echosounder_x": "endroit sur le fond, à partir du point sous le bateau"
+      }
+    }
+  }
+}

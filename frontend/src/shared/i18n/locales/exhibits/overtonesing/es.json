@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "overtonesing": {
+      "at": {
+        "voice": "Alguien canta una nota grave y la mantiene: es el bordón. Sobre ella flota una segunda nota, aguda y clara como una flauta, que toca una melodía. Las dos salen de la misma boca. En Tuvá, en el sur de Rusia, este arte tiene una larga tradición.",
+        "you": "Aquí usted da forma a la boca. Suba y baje la punta de la lengua, mueva las resonancias o ponga en marcha arriba la pequeña melodía. Cada barra del dibujo es un parcial de la voz. Si activa el sonido, oirá lo que canta el modelo."
+      },
+      "view_song": "Arriba la boca y la garganta como un tubo con dos estrechamientos, debajo los parciales de la voz como barras según la frecuencia",
+      "view_notes": "Los parciales 2 a 16 como puntos sobre las teclas de una octava, pocos abajo, muchos arriba",
+      "scene": {
+        "uvula": "úvula",
+        "tip": "punta de la lengua",
+        "folds": "cuerdas vocales",
+        "lips": "labios",
+        "drone": "bordón",
+        "melody": "parcial {{partial}}"
+      },
+      "chart": {
+        "notes": "do re mi fa sol la si do"
+      },
+      "play": {
+        "title": "Dé forma a la boca",
+        "hint": "¿Qué cree usted: adónde deben ir las resonancias para que salga una segunda nota?",
+        "vowel": "Canto normal",
+        "two": "Dos notas",
+        "miss": "Entre dos",
+        "caption": "Arriba la boca y la garganta extendidas en línea recta: un esquema, los estrechamientos no están calculados. Abajo cada parcial como barra; la línea muestra lo que la boca dejaría pasar en cada punto. Lo que es más débil que −46 dB falta en el dibujo.",
+        "tight": "Punta de la lengua arriba",
+        "tight_hint": "Con 0 % la segunda y la tercera resonancia están como en el canto normal; con 100 %, una sobre otra.",
+        "target": "Punto de encuentro",
+        "target_hint": "Las marcas están en los parciales 8, 9, 10, 12 y 13. Con la punta de la lengua abajo este control no cambia nada.",
+        "pitch": "Bordón",
+        "pitch_hint": "La nota grave mantenida. Los tres cantantes medidos mantenían unos 140 a 164 Hz.",
+        "melody_tile": "Parcial agudo más fuerte",
+        "melody_note": "número {{partial}}, buscado desde 700 Hz",
+        "lead_tile": "Sobre su vecino más fuerte",
+        "lead_note": "desde 15 dB cuenta aquí como segunda nota",
+        "drone_tile": "Sobre el parcial más grave",
+        "drone_note": "el propio bordón",
+        "off_tile": "Desvío de la tecla",
+        "off_note": "{{key}} semitonos sobre el bordón; 100 ct son un semitono",
+        "status": {
+          "two": "Dos notas: el parcial {{partial}} está {{lead}} dB por encima de su vecino más fuerte y flota sobre el bordón.",
+          "miss": "No hay segunda nota: el parcial {{partial}} está solo {{lead}} dB por encima de su vecino más fuerte. Aquí cuenta desde 15 dB.",
+          "vowel": "Una vocal, una nota: las dos resonancias están al menos tan separadas como dos parciales."
+        },
+        "sound_hint": "Baje primero el volumen. Se oye la voz calculada, hecha de tonos senoidales puros, sin aliento ni vibrato. No se guarda ni se envía nada."
+      },
+      "sweet": {
+        "one": "Solo canta una. Cada nota cantada contiene muchos parciales: el más grave, uno con el doble de frecuencia, otro con el triple, y así sucesivamente. Normalmente el oído los funde en una sola nota. En el canto difónico la boca destaca uno de ellos tanto que se oye por separado.",
+        "lift": "De eso se encargan dos resonancias de la boca y la garganta. En el canto normal están separadas y dan color a la vocal. Si ambas se encuentran en un parcial, actúan juntas. En el modelo el parcial 8 queda entonces 17,4 dB por encima de su vecino más fuerte, 55 veces su potencia. Las cuerdas vocales siguen vibrando como antes.",
+        "caption": "Los parciales como notas, una octava por fila, sobre las teclas de un piano con el bordón como do. En color, aquellos con los que se hacen melodías en Tuvá, según el artículo citado abajo.",
+        "tunes": "Así no se puede cantar cualquier melodía. Sobre un bordón fijo solo existen sus múltiplos. Entre los parciales 2 y 4 hay uno solo; entre 8 y 16 hay siete. Solo allí arriba están lo bastante juntos para una melodía. Según el artículo «Overtone singing» de la Wikipedia en inglés, en Tuvá se usan los parciales 6, 8, 9, 10, 12, 13 y a veces 16, y se omiten 7 y 11; otro artículo de allí cuenta también el 7 entre las notas de la melodía. El parcial 11 cae casi exactamente entre dos teclas del piano. Tampoco el parcial 13 encaja del todo: está 41 centésimas de semitono por encima de una tecla y 59 por debajo de la siguiente."
+      },
+      "model": {
+        "source": "Las cuerdas vocales producen un sonido de muchos parciales. La boca y la garganta solo cambian con qué fuerza sale cada uno.",
+        "partials": "El parcial n vibra n veces más rápido que el bordón.",
+        "measured": "En 2020 Christopher Bergevin y otros estudiaron cómo cantan tres cantantes de Tuvá en el estilo sygyt. Por encima de 500 Hz el sonido se concentraba en una banda estrecha entre 1,5 y 2 kHz. Los parciales contiguos al de la melodía eran entre 15 y 35 dB más débiles. El bordón apenas cambiaba. Para explicarlo no hizo falta una segunda fuente de sonido.",
+        "places": "A uno de los cantantes lo filmaron en un aparato de resonancia magnética. Había dos lugares estrechos: detrás de los dientes superiores, donde está la punta de la lengua, y junto a la úvula. En su modelo de cálculo el estrechamiento delantero junta la segunda y la tercera resonancia. El trasero fija a qué frecuencia: cuanto más estrecho, más grave.",
+        "together": "Si ambas resonancias caen justo en un parcial, cada una debilita a los vecinos. Los decibelios de las dos se suman.",
+        "numbers": "Con un bordón de 150 Hz son 13 dB y 9 dB, juntos 22 dB. Ninguna de las dos llegaría aquí sola a 15 dB. Con un bordón grave de 100 Hz, en este modelo ni siquiera basta la pareja para los parciales 8 a 16, porque están demasiado juntos: el parcial 8 sobresale solo 9,3 dB.",
+        "hearing": "Por qué el oído toma el parcial fuerte por una voz propia y no lo suma al resto del sonido, como suele hacer, es una pregunta abierta. Los investigadores suponen que ayudan varias cosas: la banda es muy estrecha, empieza de golpe y se mueve mientras el bordón se queda quieto.",
+        "to_vowels": "Cómo la forma de la boca fija las resonancias y de ahí salen las vocales lo muestra",
+        "to_singersformant": "También en la ópera se juntan resonancias, allí tres y más arriba:",
+        "to_missingtone": "Que muchos parciales suelen oírse como una sola nota lo muestra",
+        "to_twostreams": "Cuándo el oído separa una serie de notas en dos voces lo muestra"
+      },
+      "computed": {
+        "given": "El modelo tiene cinco resonancias. En el canto normal están en 529, 1544, 2438, 3094 y 4236 Hz, como en el modelo de cálculo de Bergevin y otros. Sus anchuras de 50, 70, 110, 250 y 200 Hz son los valores que Dennis Klatt propuso para la voz artificial.",
+        "level": "Sin las resonancias, la fuerza del parcial n sería la del primero dividida por n. Las resonancias lo refuerzan o lo debilitan.",
+        "filter": "Los efectos de las cinco resonancias se multiplican. Cada una refuerza más cerca de su propia frecuencia.",
+        "way": "Al subir la punta de la lengua, la segunda y la tercera resonancia van en línea recta de la vocal al punto de encuentro. Ese camino recto es una simplificación nuestra.",
+        "rule": "La página anuncia dos notas cuando el parcial más fuerte desde 700 Hz está al menos 15 dB por encima de sus dos vecinos y las dos resonancias están más juntas que dos parciales. En los cantantes medidos eran al menos 15 dB. No es un límite medido del oído.",
+        "against": "Con un bordón de 164 Hz el vecino más fuerte es 21 dB más débil en el modelo, lo que concuerda con la medición. El segundo parcial hacia abajo lo es solo en 29 dB, mientras que en los cantantes eran al menos 35 dB: ellos filtran con más nitidez aún. En el modelo la melodía está 16 dB por encima del parcial más grave; en una grabación de la Universidad de Nueva Gales del Sur eran 8 dB.",
+        "left_out": "No están en el modelo: la forma de la boca, pues los controles fijan directamente las resonancias; lo que los estrechamientos cambian en las demás resonancias; la voz apretada del canto de garganta; los estilos con una segunda vibración en la laringe, como el kargyraa; la segunda banda estrecha entre 3 y 3,5 kHz que tenía uno de los cantantes; el vibrato y el aliento."
+      },
+      "symbols": {
+        "n": "número del parcial",
+        "f0": "frecuencia del bordón",
+        "fn": "frecuencia del parcial n",
+        "dL": "cuánto supera el parcial a sus vecinos",
+        "B2": "anchura de la segunda resonancia, 70 Hz",
+        "B3": "anchura de la tercera resonancia, 110 Hz",
+        "lg": "logaritmo en base 10",
+        "Ln": "fuerza del parcial n, frente al bordón en las cuerdas vocales",
+        "T": "refuerzo de la boca y la garganta",
+        "f": "frecuencia",
+        "Fk": "frecuencia de la resonancia k",
+        "bk": "media anchura de la resonancia k",
+        "rk": "distancia de la frecuencia a la resonancia, con su media anchura",
+        "F23": "frecuencia de la segunda o la tercera resonancia",
+        "a": "cuánto ha subido la punta de la lengua, de 0 a 1",
+        "F": "punto de encuentro de las resonancias",
+        "Fv": "su frecuencia en el canto normal",
+        "log2": "logaritmo en base 2",
+        "c": "distancia a la tecla del piano",
+        "j": "unidad imaginaria"
+      }
+    },
+    "checks": {
+      "cases": {
+        "overtonesing": {
+          "example": {
+            "title": "El parcial 12 está en 1800 Hz",
+            "setting": "Bordón 150 Hz, resonancias en 1800 Hz.",
+            "reads": "El parcial 12 tiene doce veces la frecuencia del bordón.",
+            "why": "Comprueba que el modelo encuentra el parcial en el que están las resonancias. Si se contara mal, sería el de al lado, 150 Hz más grave o más agudo."
+          },
+          "octaves": {
+            "title": "El parcial 8 está tres octavas arriba",
+            "setting": "Bordón 150 Hz, resonancias en 1200 Hz.",
+            "reads": "De C3 a C6 hay 36 semitonos.",
+            "why": "Comprueba la conversión de parciales en notas. Cada duplicación de la frecuencia es una octava, y 8 es duplicar tres veces."
+          },
+          "sixth": {
+            "title": "El parcial 13 no encaja en ninguna tecla",
+            "setting": "Bordón 150 Hz, resonancias en 1950 Hz.",
+            "reads": "El parcial 13 está 41 centésimas de semitono por encima de la sexta menor.",
+            "why": "Comprueba la distancia a la tecla más próxima. La tabla redondea a centésimas enteras, la página calcula 40,5."
+          },
+          "singers": {
+            "title": "Tan nítido como los cantantes medidos",
+            "setting": "Bordón 164 Hz, resonancias en 1640 Hz.",
+            "reads": "El vecino más fuerte es entre 15 y 35 dB más débil que el parcial de la melodía; se compara con el punto medio.",
+            "why": "Comprueba el modelo con una medición que no forma parte de él. Con una sola de las dos resonancias no llegaría a 15 dB."
+          },
+          "peak": {
+            "title": "Juntas, 15 dB sobre la primera resonancia",
+            "setting": "Bordón 150 Hz, resonancias en 1800 Hz.",
+            "reads": "Las resonancias unidas refuerzan al menos 15 dB más que cualquier otra.",
+            "why": "Comprueba las anchuras de Klatt con el modelo de cálculo de los investigadores. La página da 14,8 dB, por eso se admite un 5 %."
+          },
+          "hand": {
+            "title": "El parcial 12 frente al 11, recalculado",
+            "setting": "Bordón 150 Hz, resonancias en 1800 Hz.",
+            "reads": "Cada resonancia es un par de números complejos; se multiplican sus módulos.",
+            "why": "Comprueba la ventaja de 19,9 dB por un segundo camino. Un factor olvidado en una resonancia saltaría a la vista.",
+            "step": "Las fuentes dan el bordón y el punto de encuentro. Para los parciales 11 y 12, es decir, 1650 y 1800 Hz, se forma el producto de cinco fracciones complejas y se divide por el número. La diferencia en decibelios es la ventaja."
+          }
+        }
+      },
+      "symbols": {
+        "overtonesing_n": "número del parcial",
+        "overtonesing_f0": "frecuencia del bordón",
+        "overtonesing_fn": "frecuencia del parcial n",
+        "overtonesing_Ln": "fuerza del parcial n, frente al bordón en las cuerdas vocales",
+        "overtonesing_T": "refuerzo de la boca y la garganta",
+        "overtonesing_bk": "media anchura de la resonancia k",
+        "overtonesing_Fk": "frecuencia de la resonancia k",
+        "overtonesing_log2": "logaritmo en base 2",
+        "overtonesing_c": "distancia a la tecla del piano",
+        "overtonesing_lg": "logaritmo en base 10",
+        "overtonesing_j": "unidad imaginaria"
+      }
+    }
+  }
+}

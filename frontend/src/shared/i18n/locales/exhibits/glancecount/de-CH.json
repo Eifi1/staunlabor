@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "glancecount": {
+      "view_card": "Eine Karte mit Punkten, daneben Ihre Antworten über der gezeigten Anzahl",
+      "view_answers": "Wie oft das Modell jede Zahl nennt, wenn so viele Punkte gezeigt werden",
+      "view_shares": "Wie oft jede Anzahl genau genannt wird: im Modell und gemessen",
+      "view_cost": "Was jede Anzahl von 1 bis 15 an Information kostet und was ein Blick liefert",
+      "percent": "{{pct}} %",
+      "chart": {
+        "answers": "Antworten des Modells, in %",
+        "named": "genannte Zahl",
+        "exact": "Genau genannt, in %",
+        "dots": "Punkte auf der Karte",
+        "model": "Modell mit Ihren Einstellungen",
+        "people": "Gemessen, 120 Personen",
+        "bits": "Nötige Information, in Bit",
+        "budget": "Ein Blick liefert {{bits}} Bit"
+      },
+      "at": {
+        "card": "Auf einer Karte erscheinen für 0.2 Sekunden Punkte, dann deckt sie ein Muster zu. Sagen Sie, wie viele es waren. Zum Zählen reicht die Zeit kaum. Es sind 1 bis 15, jede Anzahl gleich oft.",
+        "private": "Ihre Antworten bleiben auf dieser Seite: Nichts wird gespeichert, nichts gesendet. Es ist ein Versuch, kein Test Ihrer Person.",
+        "flash": "Die Karte blitzt erst, wenn Sie starten, höchstens einmal pro Sekunde, und Sie können jederzeit stoppen. Das Modell darunter blitzt nicht."
+      },
+      "run": {
+        "title": "Wie viele Punkte waren es?",
+        "hint": "Blicken Sie auf das Kreuz. Nach jeder Karte tippen Sie die Anzahl ein. Dann stehen die Punkte noch einmal da.",
+        "start": "Los",
+        "stop": "Stopp",
+        "wipe": "Antworten löschen",
+        "count": "Karten pro Durchgang",
+        "pad": "Antworten von 1 bis 20",
+        "progress": "Karte {{n}} von {{all}}",
+        "said": "Gesagt",
+        "shown": "Gezeigt",
+        "caption": "Jeder Kreis ist eine Antwort. Auf der gestrichelten Linie war sie genau richtig. Zum Vergleich haben wir die offenen Daten einer Studie ausgezählt: 120 Personen, die die Punkte 0.16 bis 0.64 Sekunden lang sahen, lagen bei 1 bis 4 Punkten in 93 % der Fälle genau richtig, bei 5 bis 15 in 30 %.",
+        "status": {
+          "idle": "Bereit. Jede Karte zeigt 1 bis 15 Punkte.",
+          "lead": "Blick auf das Kreuz.",
+          "dropped": "Der Bildschirm hat die Punkte zu lange gezeigt. Diese Karte zählt nicht, es kommt eine neue.",
+          "look": "Wie viele?",
+          "answer": "Wie viele waren es? Zögern Sie nicht, schätzen Sie.",
+          "right": "Genau: {{shown}}.",
+          "wrong": "Es waren {{shown}}, Sie sagten {{said}}.",
+          "few": "Das sind noch zu wenige Karten für eine Aussage. Machen Sie einen ganzen Durchgang.",
+          "found": "1 bis 4 Punkte: {{few_right}} von {{few_all}} genau. 5 bis 15 Punkte: {{many_right}} von {{many_all}} genau, im Mittel um {{off}} % daneben. Weitere Durchgänge zählen dazu."
+        }
+      },
+      "play": {
+        "title": "Ein Blick mit begrenztem Vorrat",
+        "hint": "Das Modell bekommt pro Blick nur wenig Information. Stellen Sie ein, was es sieht.",
+        "shown": "Punkte auf der Karte",
+        "time": "Zeit",
+        "time_hint": "Bis zur Grenze des Blicks bringt jede Millisekunde mehr, danach nichts mehr.",
+        "most_bits": "Grenze eines Blicks",
+        "most_bits_hint": "Ein Bit ist die Antwort auf eine Ja-Nein-Frage. Aus Versuchen geschätzt: im Mittel 4.2, bei einzelnen Personen 2.8 bis 5.7.",
+        "exact_tile": "Genau genannt",
+        "mean_tile": "Antwort im Mittel",
+        "spread_tile": "Streuung, Teil der Anzahl",
+        "glance_tile": "In 9 von 10 Fällen genau, bis",
+        "caption_answers": "Wie oft das Modell jede Zahl nennt. Kräftig: die richtige.",
+        "caption_shares": "Der grosse Punkt ist Ihre Einstellung. Die Kreise sind gemessen, bei 0.16 Sekunden und länger.",
+        "status": {
+          "sure": "Der Blick liefert {{bits}} Bit, die genaue Anzahl braucht {{need}}. Das Modell nennt sie immer.",
+          "mostly": "Der Blick liefert {{bits}} Bit, die genaue Anzahl bräuchte {{need}}. Das Modell nennt sie meistens, in {{exact}} % der Fälle.",
+          "estimate": "Der Blick liefert {{bits}} Bit, die genaue Anzahl bräuchte {{need}}. Das Modell schätzt und trifft sie in {{exact}} % der Fälle."
+        }
+      },
+      "model": {
+        "intro": "Samuel Cheyette und Steven Piantadosi stellten 2020 ein Modell vor, in dem die Vier gar nicht vorkommt. Sie ergibt sich aus drei Annahmen.",
+        "prior": "Erstens: Kleine Anzahlen begegnen einem viel öfter als grosse, die Sieben etwa 49-mal seltener als die Eins.",
+        "budget": "Zweitens: Ein Blick liefert nur begrenzt viel Information. Sie wächst mit der Zeit, bis eine Grenze erreicht ist.",
+        "bound": "Nur so weit darf sich die Antwort von dem entfernen, was man ohne hinzusehen raten würde. Gemessen wird das in Bit.",
+        "best": "Drittens: Unter allen erlaubten Antworten nimmt das Modell jene, die im Mittel am wenigsten danebenliegen. Je mehr Bit, desto grösser wird β und desto schmaler die Streuung.",
+        "numbers": "Mit 4.2 Bit nennt das Modell eins, zwei und drei immer genau, vier in 92 %, fünf in 74 % und sieben in 40 % der Fälle.",
+        "time": "Nach 40 ms sind es erst 1.9 Bit, und nur die Eins ist sicher. Nach 87 ms ist die Grenze erreicht. Menschen reagieren sanfter auf die Zeit, schreiben die Autoren selbst.",
+        "open": "Entschieden ist die Frage nicht. Susannah Revkin und Kollegen schlossen 2008, dass es für kleine Anzahlen ein eigenes System gibt: Zählte nur das Verhältnis, wären 10, 20 und 30 so leicht zu nennen wie 1, 2 und 3. Das waren sie nicht. Das Modell hier kommt mit einem einzigen System aus, weil Seltenes darin mehr kostet."
+      },
+      "computed": {
+        "solved": "Die Seite rechnet mit den Zahlen von 1 bis 100. Den Wert von β findet sie, indem sie einen Bereich 60-mal halbiert, bis die Information genau aufgebraucht ist.",
+        "fitted": "Die 4.2 Bit und 48.6 Bit pro Sekunde haben die Autoren an die Antworten von 100 Personen angepasst. Die Kreise im Bild haben wir aus ihren offenen Daten ausgezählt: 120 Personen, die alle Karten beantwortet haben. Die Studie liess die zehn Personen mit dem grössten Fehler weg, diese Zählung tut das nicht. Das Modell liegt im Mittel 4.4 Prozentpunkte daneben. Ein unabhängiger Beweis ist das nicht, es ist derselbe Versuch.",
+        "scatter": "Über vier streuen die Antworten im Modell etwas stärker, als die Anzahl wächst: bei 5 Punkten um 10 % der Anzahl, bei 10 um 18 %, bei 15 um 23 %.",
+        "left_out": "Es fehlen Unaufmerksamkeit, Übung und Unterschiede zwischen Personen. Auch vertraute Muster fehlen: Die Sechs auf einem Würfel erkennt man, ohne zu zählen. Und die Seite sagt Ihnen nach jeder Karte die Anzahl, die Studie tat das nicht."
+      },
+      "sweet": {
+        "answer": "Etwa vier. Bis dahin nennt man die Anzahl fast immer richtig, ohne zu zählen. Darüber schätzt man, und je mehr es sind, desto gröber.",
+        "why": "In diesem Modell kostet jede Anzahl Information, und seltene kosten mehr. Die Eins braucht 0.7 Bit, die Drei 3.9, die Vier 4.7, die Sieben 6.3. Ein Blick liefert 4.2. Das reicht für drei ganz und für vier beinahe.",
+        "caption": "Volle Balken: vom Blick gedeckt. Blasse Teile: was zur genauen Anzahl fehlt.",
+        "cost": "So viel Information braucht die genaue Anzahl n. Jede Verdopplung kostet zwei Bit mehr.",
+        "people": "Der Vorrat ist nicht bei allen gleich. Geschätzt wurden 2.8 bis 5.7 Bit: Das reicht im Modell für zwei, oder für fünf und fast für sechs.",
+        "weber": "Auch bei Gewichten wächst die Unsicherheit mit der Grösse:",
+        "guess": "Und wenn es Hunderte sind:"
+      },
+      "symbols": {
+        "P": "wie oft einem die Anzahl k begegnet, als Anteil",
+        "Z": "Summe aller 1/k² für k von 1 bis 100, 1.635",
+        "k": "genannte Anzahl",
+        "I": "Information aus einem Blick",
+        "B": "Grenze eines Blicks, 4.2 Bit",
+        "R": "Tempo, 48.6 Bit pro Sekunde",
+        "t": "Zeit, in der die Punkte zu sehen sind",
+        "Q": "wie oft bei n Punkten die Zahl k genannt wird, als Anteil",
+        "n": "Punkte auf der Karte",
+        "beta": "wie stark die Antworten zu n hingezogen werden",
+        "K": "Information, die die genaue Anzahl n braucht"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glancecount": {
+          "group": {
+            "title": "Im Mittel reicht der Blick bis vier",
+            "setting": "4 Punkte, 4.2 Bit.",
+            "reads": "Vier ist die grösste Anzahl, die mindestens neunmal von zehn genau genannt wird.",
+            "why": "Prüft, ob aus der geschätzten Information die Grenze folgt, die die Studie nennt. Die Schwelle von neun aus zehn ist unsere Lesart."
+          },
+          "least": {
+            "title": "Beim kleinsten Vorrat reicht er bis zwei",
+            "setting": "2 Punkte, 2.8 Bit.",
+            "reads": "Zwei ist hier die grösste Anzahl, die mindestens neunmal von zehn genau genannt wird.",
+            "why": "Prüft dieselbe Grenze für die Person mit der kleinsten geschätzten Information."
+          },
+          "four": {
+            "title": "Vier Punkte: fast ohne Fehler",
+            "setting": "4 Punkte, 4.2 Bit.",
+            "reads": "Der Anteil genauer Antworten bei vier Punkten.",
+            "why": "Vergleicht mit einem anderen Labor, in dem bis vier so gut wie keine Fehler vorkamen. Das Modell trifft nur in 92 % der Fälle: 8 % zu wenig, erlaubt sind 10."
+          },
+          "seven": {
+            "title": "Die Sieben ist 49-mal seltener",
+            "setting": "7 Punkte.",
+            "reads": "Wie viel öfter einem die Eins begegnet als die Sieben.",
+            "why": "Prüft die Annahme über die Häufigkeit, zurückgerechnet aus den Bits, die eins und sieben kosten."
+          },
+          "spread": {
+            "title": "Streuung über vier: 17 %",
+            "setting": "4.2 Bit, Mittel über 5 bis 15 Punkte. Eingestellt sind 10.",
+            "reads": "Die Streuung der Antworten als Teil der Anzahl, gemittelt.",
+            "why": "Prüft, wie grob das Modell schätzt. Es kommt auf 0.175, 3 % mehr als die Studie; erlaubt sind 5 %, weil sie nicht sagt, über welche Anzahlen sie mittelt."
+          },
+          "by_hand": {
+            "title": "Nachgerechnet: fünf Punkte",
+            "setting": "5 Punkte, 4.2 Bit.",
+            "reads": "Der Anteil genauer Antworten bei fünf Punkten.",
+            "why": "Prüft, ob die Seite die Gleichungen der Studie richtig löst.",
+            "step": "Die Häufigkeiten 1/k² von 1 bis 100 werden zu Anteilen, dann mit e hoch −β(5 − k)² gewichtet. β wird mit dem Sekantenverfahren gesucht statt durch Halbieren, bis die Summe 4.2 Bit ergibt. Dann entfallen 0.737 der Antworten auf die Fünf."
+          }
+        }
+      },
+      "symbols": {
+        "glancecount_G": "grösste Anzahl, die mindestens neunmal von zehn genau genannt wird",
+        "glancecount_I": "Information aus einem Blick, in Bit",
+        "glancecount_Q": "wie oft bei n Punkten die Zahl k genannt wird, als Anteil",
+        "glancecount_P": "wie oft einem die Anzahl k begegnet, als Anteil",
+        "glancecount_n": "Punkte auf der Karte",
+        "glancecount_k": "genannte Anzahl",
+        "glancecount_beta": "wie stark die Antworten zur gezeigten Anzahl hingezogen werden",
+        "glancecount_s": "Streuung der Antworten bei n Punkten (Standardabweichung)"
+      }
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "experiments": {
+    "bakingpowder": {
+      "at": {
+        "tin": "Une pâte à gâteau avec une cuillerée à café de levure chimique est au four. La poudre contient du bicarbonate, un acide sec et de l’amidon. Dans la pâte humide, le bicarbonate et l’acide réagissent, et du dioxyde de carbone se forme.",
+        "bubble": "À droite, vous voyez une bulle dessinée en grand. Plus la pâte chauffe, plus de vapeur d’eau rejoint le dioxyde de carbone et l’air incorporé, et la bulle grandit.",
+        "play": "Laissez cuire le gâteau et sortez-le une fois à 75 °C, une fois à 90 °C. Pourquoi l’un retombe-t-il et l’autre pas ?"
+      },
+      "view_cake": "À gauche, le gâteau dans son moule, en coupe ; à droite, une bulle en grand avec ce qui la remplit",
+      "view_course": "Le volume du gâteau selon sa température, à la cuisson et au refroidissement",
+      "view_gas": "Le gaz d’une cuillerée à café de levure chimique selon la température, sans et avec vapeur",
+      "cake": {
+        "oven": "au four",
+        "out": "dehors",
+        "bubble": "une bulle, en grand",
+        "no_bubble": "pas de bulles",
+        "co2": "CO₂",
+        "steam": "vapeur",
+        "air": "air"
+      },
+      "course": {
+        "litres": "litres",
+        "sets": "ici il prend",
+        "caption": "Fin : ce que le four ferait de cette pâte. Épais : le chemin parcouru, à la cuisson et au refroidissement. Une fois le gâteau pris, la ligne reste horizontale."
+      },
+      "gas": {
+        "moist": "avec vapeur",
+        "dry": "sans vapeur",
+        "caption": "Une cuillerée à café de levure chimique dont tout le gaz se libère à froid, sans air incorporé. Les points sont à 85 °C."
+      },
+      "play": {
+        "title": "Cuire et sortir",
+        "hint": "Le gâteau se réchauffe de 8 °C par seconde ; le modèle ne calcule pas le temps réel. À 96 °C, il sort tout seul. « Sortir » le sort plus tôt.",
+        "take_out": "Sortir",
+        "kind": "Part du gaz libérée déjà à froid",
+        "kinds": {
+          "tartar": "Acide tartrique : tout se libère dès que la poudre est mouillée.",
+          "mcp": "Phosphate monocalcique : environ deux tiers à froid, le reste dès 60 °C.",
+          "sapp40": "Diphosphate, type SAPP 40 : 40 % à froid, le reste à la chaleur.",
+          "sapp10": "Diphosphate, type SAPP 10 : 10 % à froid, le reste à la chaleur."
+        },
+        "heat": "Température dans le gâteau",
+        "heat_hint": "Déplacer ce curseur remet le gâteau au four. Repères : 60 °C, où le reste du gaz commence à venir, et la température à laquelle la mie prend.",
+        "powder": "Levure chimique",
+        "powder_hint": "Pour 200 g de farine. Le repère : 4,6 g, une cuillerée à café. Toute poudre est comptée avec 30 % de bicarbonate.",
+        "escaped": "Perdu avant la cuisson",
+        "escaped_hint": "Si la pâte attend longtemps, une partie du gaz libéré à froid est perdue. Le reste attend la chaleur.",
+        "air": "Air incorporé",
+        "air_hint": "L’air dans les bulles de la pâte froide. Lui aussi prend de la vapeur au four.",
+        "sets": "La mie prend à",
+        "sets_hint": "Entre 80 et 90 °C, l’amidon se gélatinise. Beaucoup de sucre fait monter cette température.",
+        "cake_tile": "Gâteau",
+        "rise_tile": "Levé",
+        "rise_note": "par rapport à la pâte sans bulles",
+        "cooled_tile": "Gâteau s’il sort maintenant et refroidit",
+        "gas_tile": "Toutes les bulles",
+        "dry_tile": "La même chose sans vapeur",
+        "dry_note": "CO₂ et air seulement",
+        "steam_tile": "Pression de vapeur dans les bulles",
+        "steam_note": "sur 101,3 kPa de pression de l’air",
+        "made_tile": "CO₂ formé",
+        "kept_tile": "CO₂ dans le gâteau",
+        "caption": "À gauche, le gâteau en coupe ; il est aussi haut que son volume le demande dans ce moule. Les bulles sont toujours aussi nombreuses, seule leur taille change. À droite, l’une d’elles : ce qui la remplit, en parts ; dans un gâteau pris, comme au moment de la prise.",
+        "status": {
+          "flat": "Sans poudre et sans air, il n’y a pas de bulles. La pâte en reste à {{now}} litre.",
+          "warming": "{{now}} L. Le gaz des bulles se réchauffe, et un peu de vapeur s’y joint.",
+          "releasing": "{{now}} L. La poudre libère le reste de son gaz, et de plus en plus de vapeur s’y joint.",
+          "rising": "{{now}} L. Il ne se forme plus de gaz nouveau. C’est surtout la vapeur qui pousse maintenant.",
+          "set": "{{now}} L. À {{sets}} °C, la mie a pris. Le gâteau garde cette taille.",
+          "stands": "{{now}} L. La mie avait pris avant que le gâteau ne sorte. Il tient.",
+          "sinking": "{{now}} L. À {{peak}} °C, c’était encore de la pâte. La vapeur redevient de l’eau, et le gâteau s’affaisse.",
+          "fallen": "Trop tôt : à {{peak}} °C, c’était encore de la pâte. De {{top}} L, il reste {{now}} L."
+        }
+      },
+      "model": {
+        "intro": "Qu’est-ce qui fait lever le gâteau ? Des bulles, remplies de trois choses : du dioxyde de carbone de la poudre, de l’air incorporé et de la vapeur d’eau de la pâte elle-même. Le dioxyde de carbone vient du bicarbonate, dès qu’il rencontre de l’acide dans l’humide.",
+        "reaction": "Le bicarbonate et l’acide donnent un sel de sodium, du dioxyde de carbone et de l’eau. Chaque particule de bicarbonate donne une particule de dioxyde de carbone.",
+        "amount": "C’est donc le bicarbonate qui décide de la quantité de gaz. Une cuillerée à café, 4,6 g, en contient 1,4 g à 30 % et donne 0,72 g de dioxyde de carbone, 15,7 % de la poudre. Un fabricant indique plus de 14,5 % pour la sienne.",
+        "kinds": "Le moment dépend de l’acide. L’acide tartrique se dissout aussitôt, et tout vient à froid. D’autres acides retiennent une partie jusqu’à ce que la pâte soit chaude. C’est utile si la pâte attend : si tout le gaz froid s’échappe, le gâteau du modèle atteint 0,70 litre avec l’acide tartrique, et encore 1,72 litre avec SAPP 10.",
+        "steam": "Chaque bulle est entourée de pâte humide, donc pleine de vapeur d’eau. Sa pression est celle de l’air, et la vapeur en prend une part. Il ne reste à l’autre gaz que le reste, et à une pression plus faible il lui faut plus de place.",
+        "numbers": "À 20 °C, la vapeur remplit 2 % d’une bulle, à 60 °C 20 %, à 85 °C déjà 57 %. Une cuillerée à café donne à froid 0,40 litre de bulles. À 85 °C, ce serait 0,48 litre sans vapeur ; avec la vapeur, c’est 1,13 litre.",
+        "sets": "Entre 80 et 90 °C, l’amidon prend de l’eau et se gélatinise, et les protéines coagulent : la pâte devient mie. Dans le modèle, cela se fait à une seule température. Ensuite, le gâteau garde son volume, car dans la mie les bulles communiquent, et de l’air entre à la place de la vapeur qui s’en va.",
+        "falls": "Tant que la pâte n’a pas pris, la croissance marche aussi à l’envers : quand elle refroidit, la vapeur redevient de l’eau et les bulles rétrécissent. Avec les valeurs de départ, un gâteau sorti à 75 °C retombe de 1,30 à 0,96 litre. S’il reste jusqu’à ce qu’il prenne à 85 °C, il garde 1,83 litre.",
+        "real": "Un vrai gâteau perd au four beaucoup de gaz par sa surface ; le modèle montre donc le maximum possible. Dans des essais à Nantes, le gâteau est devenu plus de deux fois plus grand que sa pâte. Il était le plus grand avec 2,75 g de poudre pour 100 g de farine. Avec 4,52 g, il était de nouveau plus petit. Les chercheurs supposent que la pâte ne pouvait pas retenir autant de gaz. Leur poudre contenait 42 % de bicarbonate au lieu des 30 % d’ici : 2,75 g donnent autant de gaz que 3,8 g ici. Dans le modèle, plus de poudre donne toujours un gâteau plus grand.",
+        "history": "Selon Wikipédia, George Borwick a vendu en Angleterre dès 1842 la première levure chimique du commerce. Alfred Bird a suivi en 1843 avec du bicarbonate et de l’acide tartrique ; sa femme était allergique aux œufs et à la levure. Eben Norton Horsford a mis au point dans les années 1860 une poudre qui donne du gaz à froid et à chaud.",
+        "more": "Comment la levure pousse, ce que fait la vapeur dans un grain de maïs et comment le dioxyde de carbone entre dans l’eau :"
+      },
+      "symbols": {
+        "soda": "bicarbonate de sodium",
+        "acid": "de l’acide",
+        "sodium": "ion sodium, reste dans la pâte comme partie d’un sel",
+        "co2": "dioxyde de carbone",
+        "water": "eau",
+        "n": "quantité de dioxyde de carbone",
+        "w": "part de bicarbonate dans la poudre, 0,30",
+        "m": "masse de la levure chimique",
+        "M": "masse d’une mole de bicarbonate, 84,006 g",
+        "V": "volume de toutes les bulles",
+        "nall": "dioxyde de carbone et air dans les bulles, sans vapeur",
+        "R": "constante des gaz",
+        "T": "température au-dessus du zéro absolu",
+        "p": "pression de l’air",
+        "pw": "pression de la vapeur d’eau à cette température",
+        "Vh": "volume des bulles, à chaud",
+        "Vk": "volume des bulles, à froid",
+        "Th": "température à la sortie du four",
+        "Tk": "température de la cuisine",
+        "nT": "dioxyde de carbone dans le gâteau",
+        "k": "part libérée à froid",
+        "e": "part de celle-ci qui s’échappe avant la cuisson",
+        "s": "part du reste déjà libérée",
+        "Thot": "température la plus haute jusqu’ici",
+        "pc": "pression au point critique de l’eau",
+        "Tc": "température au point critique de l’eau",
+        "ai": "six nombres fixes",
+        "ni": "leurs exposants"
+      },
+      "computed": {
+        "source": "Le calcul se fait sans pas de temps : à chaque température correspondent une quantité de gaz, une pression de vapeur et un volume. Le temps qu’il faut au gâteau, et le fait que l’extérieur chauffe avant l’intérieur, sont laissés de côté.",
+        "release": "On compte d’abord ce qui s’est libéré à froid et ne s’est pas échappé, puis le reste. Qu’il vienne dès 60 °C, les sources le disent. Qu’il vienne régulièrement jusqu’à 80 °C est une hypothèse ; elle n’a pas d’effet sur le gâteau fini.",
+        "curve": "La pression de la vapeur vient de la formule de Wagner et Pruss. Le pop-corn de ce site se calcule avec la même.",
+        "batter": "La pâte est celle d’un quatre-quarts des essais de Nantes, avec 200 g de farine : 678 g. Qu’elle pèse sans bulles 1,2 g par millilitre et remplisse ainsi 0,56 litre est une hypothèse, tout comme les 50 mL d’air du départ.",
+        "left_out": "Sont laissés de côté : le gaz qui sort par la surface au four ; le dioxyde de carbone qui reste dissous dans la pâte ; le sucre, qui abaisse un peu la pression de la vapeur ; la consistance de la pâte ; l’eau que perd le gâteau ; et le fait qu’un gâteau fini rétrécit lui aussi un peu en refroidissant."
+      },
+      "sweet": {
+        "borrowed": "La levure chimique seule ne fait pas un gâteau haut. Son gaz est le début. De ce qui remplit les bulles à 85 °C, plus de la moitié est de la vapeur empruntée. Mais il faut à la vapeur des bulles où entrer. Sans elles, la pâte du modèle reste plate.",
+        "numbers": "La chaleur seule ne dilate le gaz d’une cuillerée que d’un bon cinquième entre 20 et 85 °C. Avec la vapeur, il y en a presque trois fois plus. Et plus la pâte approche de 100 °C, plus la montée est raide.",
+        "returned": "La vapeur est empruntée, car elle repart au refroidissement. Ce qui compte, c’est donc ce qui arrive en premier : si la mie prend tant que les bulles sont grandes, le gâteau reste en haut. S’il sort avant, la vapeur reprend son volume."
+      }
+    },
+    "checks": {
+      "cases": {
+        "bakingpowder": {
+          "spoonful": {
+            "title": "0,72 g de gaz dans une cuillerée",
+            "setting": "4,6 g de poudre à l’acide tartrique, sans air ; 20 °C.",
+            "reads": "Wikipédia : la levure chimique contient environ 30 % de bicarbonate, et NaHCO₃ et H⁺ donnent Na⁺, CO₂ et H₂O.",
+            "why": "Vérifie combien de dioxyde de carbone se forme. C’est 15,7 % de la poudre ; un fabricant indique plus de 14,5 %.",
+            "step": "1,38 g de bicarbonate, divisés par 84,006 g/mol et multipliés par 44,009 g/mol, car chaque particule de bicarbonate en donne une de dioxyde de carbone."
+          },
+          "mole": {
+            "title": "Une mole de gaz occupe 24,47 litres",
+            "setting": "4,6 g de poudre à l’acide tartrique, sans air ; 25 °C.",
+            "reads": "Wikipédia : une mole de gaz parfait remplit 0,0244654 m³ à 25 °C et une atmosphère.",
+            "why": "Vérifie le volume sans vapeur : la valeur « La même chose sans vapeur », divisée par « CO₂ dans le gâteau »."
+          },
+          "thirds": {
+            "title": "Deux tiers viennent à froid",
+            "setting": "4,6 g de poudre au phosphate monocalcique, sans air ; 20 °C.",
+            "reads": "Wikipédia : avec cet acide, environ deux tiers du gaz viennent à température ambiante, le reste au-dessus de 60 °C.",
+            "why": "Vérifie que le reste attend la chaleur, puis vient en entier : le CO₂ à 20 °C, divisé par celui à 85 °C."
+          },
+          "steam": {
+            "title": "La pression de vapeur à 85 °C",
+            "setting": "4,6 g de poudre à l’acide tartrique, sans air ; 85 °C.",
+            "reads": "Wikipédia, tableau : 57,8670 kPa à 85 °C.",
+            "why": "Vérifie la formule de la pression de vapeur. Le tableau suit une version plus récente ; 0,01 % est admis."
+          },
+          "oven": {
+            "title": "Une cuillerée donne plus d’un litre",
+            "setting": "4,6 g de poudre à l’acide tartrique, sans air ; 85 °C.",
+            "reads": "Wikipédia : le volume d’une mole, la loi de Dalton et la pression de vapeur à 85 °C.",
+            "why": "Vérifie l’essentiel de la page : la taille que prennent les bulles avec la vapeur.",
+            "step": "Le volume d’une mole est chauffé à 85 °C. Selon Dalton, il ne reste au gaz que 101,325 − 57,867 kPa ; il lui faut d’autant plus de place."
+          },
+          "early": {
+            "title": "Sorti trop tôt : ce qui reste",
+            "setting": "4,6 g de poudre à l’acide tartrique, 50 mL d’air ; cuit jusqu’à 75 °C, refroidi à 20 °C.",
+            "reads": "Wikipédia : le volume d’une mole, la loi de Dalton et la pression de vapeur à 20 °C.",
+            "why": "Vérifie le retour : sans mie prise, seul compte le gaz qu’il y a dans les bulles à 20 °C.",
+            "step": "Le gaz de la poudre et l’air, tous deux à 20 °C à côté de 2,339 kPa de vapeur. Des 75 °C, il ne reste aucune trace."
+          }
+        }
+      },
+      "symbols": {
+        "bakingpowder_m": "masse de la levure chimique",
+        "bakingpowder_w": "part de bicarbonate dans la poudre, 0,30",
+        "bakingpowder_M": "masse d’une mole de bicarbonate, 84,006 g",
+        "bakingpowder_V": "volume de toutes les bulles",
+        "bakingpowder_T": "température au-dessus du zéro absolu",
+        "bakingpowder_p": "pression de l’air",
+        "bakingpowder_pw": "pression de la vapeur d’eau à cette température",
+        "bakingpowder_R": "constante des gaz",
+        "bakingpowder_k": "part libérée à froid",
+        "bakingpowder_n": "dioxyde de carbone et air dans les bulles, sans vapeur",
+        "bakingpowder_Vm": "volume d’une mole de gaz",
+        "bakingpowder_mC": "masse du dioxyde de carbone",
+        "bakingpowder_MC": "masse d’une mole de dioxyde de carbone",
+        "bakingpowder_m20": "CO₂ formé à 20 °C",
+        "bakingpowder_m85": "CO₂ formé à 85 °C"
+      }
+    }
+  }
+}

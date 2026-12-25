@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "quantumzeno": {
+      "view_atoms": "Hundert Pfeile in zehn Reihen, je ein Atom: nach oben hell, nach unten dunkel, dazwischen geneigt",
+      "view_chart": "Kurve: die Chance, ein Atom dunkel zu finden, während die Radiowelle wirkt",
+      "view_looks": "Balken: wie viele Atome am Ende dunkel sind, bei 1 bis 64 Blicken, gerechnet und gemessen",
+      "at": {
+        "atoms": "Hundert Atome schweben in einer Falle. Jedes kennt zwei Zustände, die hier hell und dunkel heissen. Alle beginnen hell. Eine Radiowelle bringt sie langsam nach dunkel, in 256 ms, also rund einer Viertelsekunde.",
+        "look": "Ein Blick ist hier ein kurzer Lichtblitz aus einem Laser. Ein helles Atom leuchtet dabei auf, ein dunkles nicht. Vorbild ist ein Versuch von 1990 mit etwa 5000 Beryllium-Ionen, das sind elektrisch geladene Atome.",
+        "guess": "Raten Sie zuerst: Ohne Blicke unterwegs sind am Ende alle dunkel. Wie viele sind es, wenn man viermal hinschaut, das letzte Mal ganz am Schluss?"
+      },
+      "play": {
+        "title": "Hinschauen",
+        "hint": "Lassen Sie die Atome einmal laufen. Schauen Sie dann öfter hin, zum Beispiel 16 oder 64 Mal.",
+        "again": "Neu auslosen",
+        "looks": "Anzahl Blicke",
+        "looks_hint": "In gleichen Abständen, der letzte am Ende. Bei 1 schaut unterwegs niemand hin.",
+        "turn": "Drehung ohne Blicke",
+        "turn_hint": "So weit dreht die Radiowelle den Pfeil, wenn unterwegs niemand hinschaut. 180° führt von hell ganz nach dunkel, 360° hin und wieder zurück.",
+        "kind": "Ein Blick dauert",
+        "kinds": {
+          "instant": "keine Zeit",
+          "pulse": "{{length}} ms, wie 1990"
+        },
+        "caption": "Pfeil nach oben: hell, nach unten: dunkel. Geneigt ist das Atom beides zugleich, und die Neigung sagt, wie leicht ein Blick es im anderen Zustand findet. Die Farbe zeigt den letzten Blick. Die {{field}} ms dauern hier {{seconds}} s.",
+        "turned_tile": "Dunkel am Ende, im Mittel",
+        "tilt_tile": "Neigung bis zum nächsten Blick",
+        "chance_tile": "Chance auf einen Wechsel pro Blick",
+        "never_tile": "Nie dunkel gefunden, im Mittel",
+        "status": {
+          "running": "Die Atome sind unterwegs.",
+          "done": "Dunkel am Ende: {{dark}} von {{atoms}} Atomen. Im Mittel erwartet das Modell {{share}}."
+        }
+      },
+      "scene": {
+        "looks": "Blicke:",
+        "dark": "Dunkel:"
+      },
+      "chart": {
+        "share": "Chance auf dunkel, in %",
+        "time": "Zeit, in ms",
+        "caption": "Die Chance, ein Atom dunkel zu finden. Nach jedem Blick ändert sie sich zuerst nur langsam. Gestrichelt: ohne Blicke. Die kleinen Striche unten sind die Blicke."
+      },
+      "trick_chart": {
+        "share": "Dunkel am Ende, in %",
+        "looks": "Anzahl Blicke",
+        "instant": "Modell, Blick ohne Dauer",
+        "pulse": "Modell, Blick von 2.4 ms",
+        "observed": "Gemessen 1990, auf ±2 genau",
+        "caption": "Drehung 180°, von hell nach dunkel. Der Strich an den Punkten zeigt den Messfehler von 2 Prozentpunkten."
+      },
+      "model": {
+        "intro": "Ohne Blick dreht die Radiowelle den Pfeil jedes Atoms gleichmässig. Der Pfeil ist ein Bild für den Zustand, im Atom selbst steckt kein Zeiger.",
+        "tilt": "So weit ist der Pfeil geneigt, wenn seit dem letzten Blick die Zeit t vergangen ist. Bei vier Blicken sind es jedes Mal 45°.",
+        "chance": "Mit dieser Chance findet ein Blick den anderen Zustand. Danach steht der Pfeil wieder senkrecht, nach oben oder nach unten. Bei 45° sind es 15 %, bei der halben Neigung nur 3.8 %.",
+        "sum": "Bei einer Drehung von 180° und vielen Blicken ergeben alle Chancen zusammen etwa so viel. Doppelt so viele Blicke, halb so viele Wechsel.",
+        "share": "So gross ist genau gerechnet der Anteil dunkler Atome am Ende, wenn ein Blick keine Zeit braucht. Bei vier Blicken sind es 37.5 %, bei acht 23 %, bei 64 noch 3.7 %.",
+        "what": "Was ist ein Blick? Ein Auge oder ein Bewusstsein braucht es nicht. Beim Versuch von 1990 zeichnete niemand auf, was die Blicke unterwegs ergaben. Es genügt, dass die Atome Licht streuen und so ihren Zustand verraten. Wie man das deuten soll, ist umstritten. Was dabei herauskommt, ist es nicht.",
+        "decay": "Einen radioaktiven Zerfall kann man so wohl nie merklich bremsen, schrieb Wayne Itano, einer der Forscher von 1990. Auch er sollte ganz langsam beginnen, aber dieser Anfang ist viel zu kurz, um rechtzeitig hinzuschauen. 2001 gelang es mit Atomen, die aus einer Falle aus Licht entwichen.",
+        "name": "Den Namen gaben 1977 Baidyanath Misra und George Sudarshan, nach dem Griechen Zenon von Elea. Eines seiner Rätsel schien zu beweisen, dass es keine Bewegung gibt."
+      },
+      "computed": {
+        "system": "Die Seite rechnet von Blick zu Blick. Zuerst dreht sie die Pfeile, dann zählt sie zusammen, welcher Anteil dunkel gefunden wird.",
+        "step": "Dunkel gefunden wird, wer dunkel war und blieb, und wer hell war und wechselte.",
+        "atoms": "Die hundert Pfeile sind ausgelost. Bei jedem Blick entscheidet für jedes Atom eine Zufallszahl. Darum weicht die gezählte Zahl vom Mittel ab.",
+        "pulse": "Ein Blick von 1990 dauerte 2.4 ms. Solange er dauert, dreht sich im Modell nichts. Zudem holt sein Licht einige dunkle Atome zurück nach hell, 0.24 % pro Blick. Das ist ein Abklingen mit einer Zeitkonstante von etwa 1 s. So kommt die Seite bis auf 0.9 Prozentpunkte an die Rechnung der Forscher heran. Sie setzten die gemessene Stärke der Radiowelle ein, die Seite die ideale.",
+        "left_out": "Weggelassen sind eine verstimmte Radiowelle, schwache Blicke, die nur wenig verraten, und der Weg von dunkel nach hell. Auch den hat man 1990 gemessen, und auch dort kamen mit mehr Blicken meist weniger Atome an."
+      },
+      "sweet": {
+        "answer": "Ja, bei einem so langsamen Wechsel gelingt es. Ein Blick lässt nur hell oder dunkel übrig, nichts dazwischen. War der Pfeil erst wenig geneigt, findet er das Atom fast immer noch hell. Der Pfeil steht wieder aufrecht, und das Drehen beginnt von vorn.",
+        "square": "Entscheidend ist der langsame Anfang. Bei kleiner Neigung bringt die halbe Zeit nur einen Viertel der Chance auf einen Wechsel. Wer doppelt so oft hinschaut, gibt also doppelt so viele Chancen, aber jede ist viermal kleiner. Zusammen bleibt die Hälfte.",
+        "measured": "Beim Versuch von 1990 wechselten ohne Blicke unterwegs praktisch alle Ionen. Bei 16 Blicken waren es noch 10 %, bei 64 lag die Zahl unter dem Messfehler. Ein Teil davon liegt an der Dauer der Blicke: 64 Blicke von 2.4 ms nehmen 60 % der Zeit weg, in der die Radiowelle drehen könnte.",
+        "limit": "Mehr Blicke halten aber nicht immer mehr auf. Stellen Sie die Drehung auf 360°. Ohne Blicke unterwegs ist am Ende kein Atom dunkel, mit vier Blicken ohne Dauer ist es im Mittel die Hälfte.",
+        "clock_link": "Eine solche Drehung sagt anderswo die Zeit an:"
+      },
+      "symbols": {
+        "theta": "Neigung des Pfeils",
+        "Theta": "Drehung ohne Blicke",
+        "t": "Zeit seit dem letzten Blick",
+        "T": "Zeit, in der die Radiowelle wirkt, 256 ms",
+        "p": "Chance auf einen Wechsel bei einem Blick",
+        "n": "Anzahl Blicke",
+        "P": "Anteil dunkler Atome am Ende",
+        "sk": "Anteil dunkler Atome beim k-ten Blick",
+        "pk": "Chance auf einen Wechsel beim k-ten Blick"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quantumzeno": {
+          "eight": {
+            "title": "Acht Blicke: 23.46 %",
+            "setting": "Drehung 180°, acht Blicke ohne Dauer.",
+            "reads": "So gross ist der Anteil dunkler Atome am Ende.",
+            "why": "Prüft die Rechnung von Blick zu Blick gegen die Tabelle der Forscher, auf vier Stellen."
+          },
+          "sixty_four": {
+            "title": "64 Blicke: 3.71 %",
+            "setting": "Drehung 180°, 64 Blicke ohne Dauer.",
+            "reads": "Derselbe Anteil bei den meisten Blicken des Versuchs.",
+            "why": "Prüft, ob nach 64 Schritten noch alles stimmt. Ein Fehler pro Blick würde sich hier 64-mal zeigen."
+          },
+          "pulses": {
+            "title": "16 Blicke von 2.4 ms: 9.5 %",
+            "setting": "Drehung 180°, 16 Blicke, so lang wie 1990.",
+            "reads": "So viel berechneten die Forscher für ihren Versuch.",
+            "why": "Prüft die Blicke mit Dauer. Die Seite kommt auf 9.9 %. Erlaubt sind 6 %, denn die Forscher setzten die gemessene Stärke der Radiowelle ein, die bis zu 3 % von der idealen abwich."
+          },
+          "observed": {
+            "title": "Gemessen bei acht Blicken: 19.4 %",
+            "setting": "Drehung 180°, acht Blicke, so lang wie 1990.",
+            "reads": "So viele Ionen hatten im Versuch gewechselt.",
+            "why": "Prüft das Modell an der Natur. Die Seite kommt auf 20.8 %. Die Messung ist auf etwa 2 Prozentpunkte genau, das sind hier rund 10 % des Werts."
+          },
+          "never": {
+            "title": "64-mal hell gefunden: 96.2 %",
+            "setting": "Drehung 180°, 64 Blicke ohne Dauer.",
+            "reads": "So viele Atome findet kein einziger Blick dunkel.",
+            "why": "Prüft, dass hell am Ende nicht dasselbe ist wie immer hell. Am Ende hell sind 96.3 %, denn ein paar Atome wechseln und kommen zurück.",
+            "step": "Die Quelle nennt die Chance, ein Atom nach der Drehung θ noch hell zu finden: cos²(θ/2). Bei 64 Blicken ist θ jedes Mal 180°/64. Jeder Blick beginnt neu, darum malnehmen: 64-mal derselbe Faktor."
+          },
+          "full_turn": {
+            "title": "Volle Drehung, vier Blicke: 50 %",
+            "setting": "Drehung 360°, vier Blicke ohne Dauer.",
+            "reads": "Bei jedem Blick steht der Pfeil quer: Es ist wie ein Münzwurf.",
+            "why": "Prüft den Fall, in dem Blicke den Wechsel erst bringen. Ohne Blicke unterwegs wäre am Ende kein Atom dunkel.",
+            "step": "Die Quelle rechnet mit einer halben Drehung, π. Für eine volle steht 2π an derselben Stelle: Bei vier Blicken ist das jedes Mal eine Vierteldrehung, und deren Kosinus ist null."
+          }
+        }
+      },
+      "symbols": {
+        "quantumzeno_P2": "Anteil dunkler Atome am Ende",
+        "quantumzeno_P0": "Anteil der Atome, die nie dunkel gefunden werden",
+        "quantumzeno_n": "Anzahl Blicke"
+      }
+    }
+  }
+}

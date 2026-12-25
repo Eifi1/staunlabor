@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "starcover": {
+      "view_shadow": "À gauche, l’ombre d’un astéroïde balaie une rangée d’observateurs ; à droite figure pour chacun de quand à quand l’étoile avait disparu",
+      "view_trick": "Les mêmes barres deux fois : à gauche, avec des montres justes, le contour de la pierre ; à droite, avec des montres fausses, décalées entre elles",
+      "scene": {
+        "ground": "Au sol",
+        "record": "L’étoile a disparu",
+        "seconds": "secondes avant et après le milieu",
+        "km": "{{km}} km"
+      },
+      "trick": {
+        "right": "Montres justes",
+        "wrong": "Montres fausses",
+        "size": "Diamètre {{km}} km",
+        "caption": "À droite, chaque montre est fausse à sa façon, le plus souvent de 1 s au plus. Chaque barre glisse, aucune ne s’allonge ni ne raccourcit."
+      },
+      "at": {
+        "night": "La nuit, quelque part sur la Terre. Vingt personnes forment une longue rangée et regardent toutes la même étoile. Un astéroïde passe devant elle. Il est invisible à l’œil nu, mais son ombre balaie le sol.",
+        "watch": "Pour certains l’étoile s’éteint quelques secondes, pour d’autres non. Chacun ne chronomètre que cela. Que sait-on ensuite de la pierre ?"
+      },
+      "play": {
+        "title": "Chronométrer l’ombre",
+        "hint": "Laissez passer l’ombre. Déréglez ensuite les montres et regardez quel nombre ne bouge pas.",
+        "caption": "À gauche, vu d’en haut : l’ombre et les observateurs, pleins tant qu’ils voient l’étoile. À droite, chaque barre est aussi longue que le morceau de pierre qui cachait l’étoile. Avec des montres très fausses, des barres glissent hors du cadre.",
+        "pass": "Laisser passer l’ombre",
+        "redraw": "Tirer de nouvelles erreurs",
+        "shape": "La pierre",
+        "shapes": {
+          "ellipse": "Ovale",
+          "twin": "Deux bosses"
+        },
+        "outline": "Montrer le contour de la pierre",
+        "outline_hint": "Le vrai contour, que les observateurs ne connaissent pas.",
+        "count": "Observateurs",
+        "count_hint": "Ils sont régulièrement espacés. Dans le modèle, la rangée est une fois et demie plus longue que la pierre.",
+        "clock": "Les montres sont fausses de",
+        "clock_hint": "Erreur typique d’une montre. Elle touche le début et la fin de la même façon.",
+        "press": "L’appui est imprécis de",
+        "press_hint": "Erreur typique de chaque appui, tantôt trop tôt, tantôt trop tard.",
+        "tilt": "Rotation de la pierre",
+        "tilt_hint": "Angle entre le grand axe et la route de l’ombre.",
+        "length": "Longueur de la pierre",
+        "length_hint": "Le plus long que son ombre puisse mesurer.",
+        "ratio": "Largeur sur longueur",
+        "ratio_hint": "1 est ronde.",
+        "speed": "Vitesse de l’ombre",
+        "speed_hint": "Elle découle des orbites de la Terre et de l’astéroïde et se connaît d’avance.",
+        "measured_tile": "Diamètre mesuré",
+        "measured_note": "±{{km}} km à cause de l’appui",
+        "measured_none": "il faut au moins deux temps",
+        "true_tile": "Vrai diamètre",
+        "time_tile": "Temps le plus long",
+        "chord_tile": "Plus long morceau de pierre",
+        "strip_tile": "Distance entre les personnes",
+        "area_tile": "Aire mesurée de l’ombre",
+        "shift_tile": "Glissement dû à la montre",
+        "status": {
+          "passing": "L’ombre est en train de passer.",
+          "none": "Personne n’a annoncé de temps. L’ombre est passée entre les personnes.",
+          "one": "Un seul temps : {{time}} s, soit {{km}} km de pierre à cet endroit. Il n’en dit pas plus.",
+          "sized": "{{hits}} sur {{of}} ont annoncé un temps utilisable. Leurs temps donnent un diamètre moyen de {{km}} km, le vrai est de {{real}} km.",
+          "clock": "Les montres fausses ont décalé les barres, elles ne les ont pas allongées.",
+          "press": "L’appui imprécis allonge ou raccourcit les barres.",
+          "lost": "L’ombre est passée sur quelqu’un, mais il n’en est sorti aucun temps utilisable : l’appui était trop imprécis."
+        }
+      },
+      "model": {
+        "shadow": "L’étoile est si loin que sa lumière arrive en parallèle. L’ombre sur la Terre est donc aussi grande que l’astéroïde lui-même. Elle avance de quelques kilomètres par seconde. Sa vitesse exacte se déduit des orbites.",
+        "chord": "Vitesse fois temps, c’est une longueur : autant de pierre est passé devant l’étoile. Comme chacun se tient ailleurs, chacun mesure un autre morceau.",
+        "line": "Posés côte à côte à la bonne distance, les morceaux forment le contour. Chaque morceau représente la bande de sol autour de sa personne.",
+        "area": "La somme de tous les morceaux, fois la largeur d’une bande, donne à peu près l’aire de l’ombre.",
+        "size": "Le diamètre moyen est celui d’un disque rond de même aire.",
+        "numbers": "Au départ, la pierre de la page mesure 100 km de long et 70 km de large, et les personnes sont à 7,5 km les unes des autres. Dix sur vingt voient disparaître l’étoile, pendant 4,43 s au plus. Cela fait 88,7 km de pierre. Ensemble, ils donnent un diamètre moyen de 83,4 km, le vrai est de 83,7.",
+        "clocks": "Une montre fausse décale autant le début que la fin. Le morceau glisse vers l’avant ou vers l’arrière dans l’image.",
+        "shift": "Voilà de combien il glisse. À 20 km/s et avec 1 s d’erreur, c’est déjà 20 km."
+      },
+      "computed": {
+        "solved": "La page calcule avec des formules toutes faites, sans pas de temps. Les erreurs des montres et de l’appui sont tirées de courbes en cloche.",
+        "spread": "Voilà à peu près l’incertitude que l’appui donne au diamètre. Avec 0,2 s par appui et vingt personnes, c’est 1,0 km.",
+        "more": "Avec dix personnes c’est 1,5 km, avec quarante 0,7 km : quatre fois plus de personnes divisent l’erreur à peu près par deux. S’y ajoutent les vides entre les personnes.",
+        "left_out": "Sont laissés de côté les nuages, la rotation de la pierre, la lumière qui se courbe au bord et une fausse prévision de la route. Qui chronomètre à l’œil réagit jusqu’à 1,5 s trop tard environ pour une étoile brillante. Aujourd’hui, ce sont surtout des caméras vidéo à l’heure exacte qui enregistrent. Et une ombre est plate : elle ne dit pas l’épaisseur de la pierre dans la direction du regard."
+      },
+      "sweet": {
+        "answer": "On chronomètre combien de temps elle cache une étoile. La vitesse de l’ombre fois ce temps donne la longueur de la pierre à cet endroit. Beaucoup de personnes côte à côte mesurent beaucoup de ces morceaux, et ceux-ci dessinent son contour.",
+        "slide": "Ce qui est beau : pour la taille, les montres n’ont même pas besoin d’être d’accord. Une montre fausse décale un morceau, mais ne l’allonge pas. La somme reste, donc l’aire aussi. Pour la forme seulement, toutes les montres doivent être justes.",
+        "real": "Le 29 mai 1983, on a suivi depuis 130 endroits l’astéroïde Pallas qui cachait une étoile. En juillet 2017, 24 stations ont attendu l’ombre d’Arrokoth, loin derrière Neptune. Cinq l’ont rencontrée, et leurs cinq morceaux ont trahi deux blocs collés l’un à l’autre. Le 1er janvier 2019, une sonde est passée tout près et l’a confirmé.",
+        "transit_link": "Une planète lointaine se trahit aussi quand elle passe devant son étoile :",
+        "rubble_link": "De quoi sont faits beaucoup d’astéroïdes :"
+      },
+      "symbols": {
+        "L": "longueur de pierre que mesure la personne numéro i",
+        "v": "vitesse de l’ombre",
+        "T": "temps pendant lequel l’étoile a disparu pour la personne numéro i",
+        "A": "aire de l’ombre",
+        "w": "largeur de la bande que représente une personne",
+        "d": "diamètre moyen",
+        "x": "distance dont glisse un morceau",
+        "u": "erreur d’une montre",
+        "sd": "incertitude du diamètre",
+        "s": "erreur typique d’un appui",
+        "n": "nombre de personnes qui ont annoncé un temps"
+      }
+    },
+    "checks": {
+      "cases": {
+        "starcover": {
+          "diomedes": {
+            "title": "6 secondes pour 101,5 km",
+            "setting": "Une pierre ronde de 101,504 km, 16,49 km/s, une personne au milieu.",
+            "reads": "La longueur divisée par la vitesse donne le temps pendant lequel l’étoile a disparu.",
+            "why": "Vérifie avec une vraie mesure : K. Bender a chronométré 6,157 s pour l’astéroïde Diomède le 1er novembre 2020. Le modèle dit 6,155 s."
+          },
+          "central": {
+            "title": "Noir pendant quatre images",
+            "setting": "Une pierre ronde de 40 km, 20 km/s, une personne au milieu.",
+            "reads": "La longueur divisée par la vitesse donne le temps pendant lequel l’étoile a disparu.",
+            "why": "Vérifie avec la planification pour Arrokoth : quatre images de 0,5 s chacune."
+          },
+          "clock": {
+            "title": "0,86 seconde fait 21 km",
+            "setting": "25 km/s, les montres sont fausses de 0,86 s.",
+            "reads": "La vitesse fois l’erreur de temps donne la distance dont glisse un morceau.",
+            "why": "Vérifie ce qu’une erreur de temps change au lieu : ici 21,5 km, dans la source 21, arrondi."
+          },
+          "mathilde": {
+            "title": "Le diamètre de Mathilde",
+            "setting": "Une pierre ovale de 68,1 sur 44,0 km, quarante personnes.",
+            "reads": "Pour un ovale, le diamètre moyen est la racine de la longueur fois la largeur.",
+            "why": "Vérifie le chemin par l’aire : 54,8 km d’après les temps, 54,7 km dans la source."
+          },
+          "band": {
+            "title": "Aussi large que la pierre",
+            "setting": "Une pierre ronde de 100 km, quarante personnes à 3,75 km les unes des autres.",
+            "reads": "Le nombre de personnes dans l’ombre fois leur distance donne la largeur de la bande.",
+            "why": "Vérifie que la bande d’ombre est aussi large que la pierre. 26 personnes s’y tiennent, cela fait 97,5 km ; plus fin qu’une distance, ce n’est pas possible."
+          },
+          "slid": {
+            "title": "Montres fausses, même taille",
+            "setting": "Une pierre ronde de 100 km, vingt personnes, les montres sont fausses de 1 s.",
+            "reads": "La somme des longueurs fois la distance donne l’aire, d’où suit le diamètre.",
+            "why": "Vérifie que les montres fausses ne changent rien au diamètre : 100,4 km avec ou sans elles.",
+            "step": "Les sources disent que seule la place des morceaux souffre, pas leur longueur, et que des aires faites de morceaux de même longueur sont égales. Chaque morceau d’une pierre ronde découle du théorème de Pythagore."
+          }
+        }
+      },
+      "symbols": {
+        "starcover_T": "temps pendant lequel l’étoile a disparu",
+        "starcover_L": "longueur de la pierre à cet endroit",
+        "starcover_v": "vitesse de l’ombre",
+        "starcover_x": "distance dont glisse un morceau",
+        "starcover_u": "erreur de la montre",
+        "starcover_d": "diamètre moyen",
+        "starcover_a": "longueur de l’ovale",
+        "starcover_b": "largeur de l’ovale",
+        "starcover_n": "nombre de personnes dans l’ombre",
+        "starcover_w": "distance entre les personnes",
+        "starcover_Li": "longueur de pierre que mesure la personne numéro i"
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "eggspin": {
+      "names": {
+        "raw": "roh",
+        "boiled": "gekocht"
+      },
+      "view_scene": "Ein rohes und ein gekochtes Ei von oben, ganz und aufgeschnitten",
+      "view_speed": "Das Tempo der Schalen und der Flüssigkeit im Lauf der Zeit",
+      "view_hold": "Wie viel Tempo nach verschieden langem Halten zurückkommt",
+      "view_thickness": "Wie viel Tempo bei verschieden zähem Inhalt zurückkommt",
+      "at": {
+        "turn": "Auf dem Tisch drehen sich zwei Eier, ein rohes und ein gekochtes. Eine Hand hält beide kurz fest und lässt sie gleich wieder los.",
+        "look": "Das gekochte bleibt liegen. Das rohe dreht sich wieder, obwohl es niemand anstösst. Unten sieht man beide auch aufgeschnitten und kann verfolgen, was im Innern geschieht."
+      },
+      "play": {
+        "title": "Kurz anhalten und loslassen",
+        "hint": "Raten Sie zuerst, welches Ei sich nach dem Loslassen wieder dreht. Dann halten Sie es länger fest.",
+        "turns": "{{value}} U/s",
+        "hold": "So lange festgehalten",
+        "hold_hint": "So lange steht die Schale still. Im Labor waren es 0.1 bis 0.5 s.",
+        "before": "Vorher gedreht",
+        "before_hint": "So lange wird die Schale gleichmässig gedreht, bevor die Hand sie festhält. Die Flüssigkeit braucht Zeit, bis sie mitkommt.",
+        "viscosity": "Zähigkeit des Inhalts",
+        "viscosity_hint": "0.032 Pa·s passt zu Messungen an einem Hühnerei. Je zäher, desto mehr gleicht das rohe Ei dem gekochten.",
+        "radius": "Halbmesser des Eis",
+        "radius_hint": "Gerechnet wird mit einer Kugel. 25 mm stehen für ein Hühnerei.",
+        "caption": "Oben die ganzen Eier, unten ein Schnitt durch die Mitte, immer gleich gross gezeichnet. Der dicke Punkt sitzt auf der Schale. Die Linie im Innern ist im Augenblick des Anhaltens gerade.",
+        "back_tile": "Tempo, das zurückkommt",
+        "end_tile": "Rohes Ei am Ende",
+        "spun_tile": "Schwung der Flüssigkeit beim Anhalten",
+        "kept_tile": "Schwung der Flüssigkeit beim Loslassen",
+        "layer_tile": "Gebremste Schicht, Teil des Halbmessers",
+        "fade_tile": "Nach längerem Halten: Zeit, in der der Schwung jeweils auf 37 % sinkt",
+        "full_tile": "Energie, wenn alles mitdreht",
+        "rest_tile": "Energie am Ende",
+        "status": {
+          "turning": "Beide Schalen drehen sich gleich schnell. Gleich greift die Hand zu.",
+          "held": "Die Hand hält beide Schalen fest. Im rohen Ei hat die Flüssigkeit noch {{left}} % des vollen Schwungs.",
+          "free": "Losgelassen. Das rohe Ei dreht sich wieder und kommt auf {{back}} % des Tempos vor dem Anhalten. Das gekochte bleibt stehen.",
+          "hardly": "Losgelassen. Auch das rohe Ei dreht sich fast nicht mehr: Mit diesen Einstellungen lassen sich die beiden nach {{hold}} s Festhalten kaum unterscheiden."
+        }
+      },
+      "speed": {
+        "along": "Sekunden seit dem Anhalten",
+        "shell": "Schale, roh",
+        "liquid": "Flüssigkeit",
+        "boiled": "gekocht",
+        "caption": "Tempo im Vergleich zu dem vor dem Anhalten. Grau hinterlegt: die Hand hält fest. Danach zieht die Flüssigkeit die Schale mit, bis beide gleich schnell sind. Für die Flüssigkeit steht ein Mittelwert, der ihrem Schwung entspricht."
+      },
+      "hold": {
+        "up": "Tempo, das zurückkommt",
+        "along": "So lange festgehalten, s",
+        "caption": "Kurve: das Modell mit Ihren Einstellungen. Kreise: gemessen an einem Hühnerei, das vorher minutenlang gedreht wurde (Bertho und andere 2022, aus ihrer Abbildung abgelesen)."
+      },
+      "thickness": {
+        "along": "Zähigkeit des Inhalts, Pa·s",
+        "caption": "Das Modell für ein Ei, das 3 s gedreht und 0.2 s festgehalten wird. Der Punkt ist das Ei der Seite."
+      },
+      "sweet": {
+        "hand": "Die Hand hält nur die Schale an. Beim gekochten Ei ist alles fest verbunden, also steht damit das ganze Ei. Im rohen dreht sich die Flüssigkeit weiter. Lässt die Hand los, reibt sie an der Schale und nimmt sie wieder mit.",
+        "short": "Darum muss der Griff kurz sein. Im Modell kommen nach 0.2 s Festhalten 43 % des Tempos zurück, nach 0.5 s 28 %, nach 1 s 15 % und nach 2 s noch 5 %. Und man muss das Ei vorher lange genug drehen: Nach nur 0.1 s Drehen sind es 7 % statt 43 %, weil die Flüssigkeit innen noch kaum mitkommt.",
+        "thickness": "Auch die Zähigkeit zählt, und zwar doppelt. Zäher Inhalt kommt schnell mit, wird aber beim Festhalten auch schnell gebremst. Mit 0.1 Pa·s kommen noch 25 % zurück, mit 1 Pa·s nur 0.1 %. Das rohe Ei verhält sich dann wie ein gekochtes. Dünner Inhalt behält seinen Schwung lange, braucht aber auch lange, bis er mitdreht. Dazwischen liegt eine beste Zähigkeit, bei diesem Ei etwa 0.02 Pa·s mit 46 %."
+      },
+      "model": {
+        "intro": "Das Modell nimmt das Ei als Kugel voller Flüssigkeit in einer dünnen Schale. Man kann sich die Flüssigkeit wie eine Zwiebel denken: Jede Schicht dreht sich für sich und reibt an ihren Nachbarn.",
+        "layers": "So ändert sich das Drehtempo ω einer Schicht. Dreht sie sich anders als ihre Nachbarn, gleicht die Reibung das aus, je zäher die Flüssigkeit, desto schneller. An der Schale dreht sich die Flüssigkeit so schnell wie die Schale.",
+        "left": "Steht die Schale, bleibt nach der Zeit t dieser Teil des Schwungs (genauer: des Drehimpulses) in der Flüssigkeit. Der Stillstand kriecht von aussen nach innen.",
+        "fade": "Nach längerem Festhalten bleibt nur das erste Glied übrig. Der Schwung fällt dann beim Ei dieser Seite in jeder Sekunde auf 37 %. Bei doppeltem Halbmesser dauert es viermal so lange.",
+        "share": "Nach dem Loslassen bremst im Modell nichts mehr von aussen. Der Schwung der Flüssigkeit verteilt sich auf Flüssigkeit und Schale, bis beide gleich schnell drehen.",
+        "shell": "Die Schale macht 10.5 % des Gewichts aus. Weil sie ganz aussen sitzt, nimmt sie 16 % des Schwungs. Von der Energie bleibt weniger als vom Tempo: Mit 0.54 mJ dreht sich die Flüssigkeit, wenn sie ganz mitkommt, am Ende hat das ganze Ei 0.12 mJ. Der Rest ist grösstenteils durch Reibung zu Wärme geworden.",
+        "fitted": "Die Zähigkeit von 0.032 Pa·s ist nicht gemessen, sondern angepasst. Yann Bertho und zwei Kollegen haben 2022 ein rohes Ei im Labor 0.1 bis 0.5 s lang angehalten. Nach rund 0.16 s kam etwa die Hälfte des Tempos zurück, im Modell sind es 48 %. Im Mittel liegen ihre 14 Punkte rund 4 Prozentpunkte neben der Kurve.",
+        "thin": "In ihrem Messgerät war Eiweiss viel zäher, 0.17 bis 0.38 Pa·s. Mit 0.23 Pa·s, dem Wert aus ihrer gröberen Rechnung, kämen in diesem Modell nach 0.16 s nur 14 % zurück. Woran das liegt, sagt das Modell nicht. Vielleicht hilft, dass ganz aussen im Ei dünnflüssiges Eiweiss liegt. Das ist hier nicht nachgerechnet.",
+        "soup_link": "Auch in einer rollenden Dose dreht sich Flüssigkeit erst nach und nach mit:",
+        "tippe_link": "Ein gekochtes Ei, das man viel schneller dreht, kann sich sogar aufrichten. Etwas Ähnliches tut dieser Kreisel:"
+      },
+      "computed": {
+        "two": "Mitnehmen und Bremsen sind derselbe Vorgang, nur umgekehrt. Darum lassen sich beide einfach zusammenzählen. S ist die Summe aus dem mathematischen Hintergrund.",
+        "sum": "Dieser Teil des vollen Schwungs ist beim Loslassen noch in der Flüssigkeit. Das zweite Glied zieht ab, was sie vor dem Anhalten noch gar nicht aufgenommen hatte.",
+        "steps": "Für die Zeichnung und die Kurve über der Zeit rechnet die Seite in kleinen Schritten, mit 60 Schichten und der Schale. Aussen sind die Schichten dünner, weil sich dort am meisten ändert. Am Ende stimmen Schritte und Formel überein.",
+        "left_out": "Weggelassen sind: der Dotter, die verschieden zähen Schichten des Eiweisses und dass Eiweiss beim Scheren dünner wird, die Luftkammer, die Form des Eis, die langsame Strömung zwischen Polen und Äquator und die Reibung am Tisch. Darum dreht sich das rohe Ei hier endlos weiter, ein wirkliches kommt zur Ruhe."
+      },
+      "symbols": {
+        "omega": "Drehtempo einer Schicht",
+        "t": "Zeit",
+        "r": "Abstand vom Mittelpunkt",
+        "nu": "Zähigkeit geteilt durch Dichte (kinematische Viskosität)",
+        "S": "Teil des Schwungs, der noch da ist",
+        "xn": "Lösungen von tan x = x: 4.49, 7.73, 10.90 …",
+        "R": "Halbmesser des Eis",
+        "th": "Zeit, in der die Schale festgehalten wird",
+        "tv": "Zeit, in der vorher gedreht wird",
+        "we": "Tempo des rohen Eis am Ende",
+        "w0": "Tempo vor dem Anhalten, 8 rad/s",
+        "A": "Teil des vollen Schwungs beim Loslassen",
+        "Il": "Trägheitsmoment der Flüssigkeit: wie schwer sie sich andrehen lässt",
+        "Is": "Trägheitsmoment der Schale"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "eggspin_wf": "Tempo nach dem Loslassen",
+        "eggspin_wi": "Tempo vor dem Anhalten, 8 rad/s",
+        "eggspin_t": "Zeit, in der die Schale festgehalten wird",
+        "eggspin_tv": "Zeit, in der vorher gedreht wird",
+        "eggspin_R": "Halbmesser des Eis",
+        "eggspin_nu": "Zähigkeit geteilt durch Dichte (kinematische Viskosität)",
+        "eggspin_xn": "Lösungen von tan x = x: 4.49, 7.73, 10.90 …",
+        "eggspin_S": "Teil des Schwungs, der noch da ist",
+        "eggspin_Is": "Trägheitsmoment der Schale",
+        "eggspin_Il": "Trägheitsmoment der Flüssigkeit",
+        "eggspin_delta": "Dicke der gebremsten Schicht",
+        "eggspin_eta": "Zähigkeit (dynamische Viskosität)",
+        "eggspin_rho": "Dichte der Flüssigkeit, 1037 kg/m³",
+        "eggspin_K": "Drehenergie der Flüssigkeit",
+        "eggspin_T": "Zeit, in der der Schwung auf 37 % sinkt"
+      },
+      "cases": {
+        "eggspin": {
+          "half": {
+            "title": "Nach 0.16 s: etwa die Hälfte",
+            "setting": "30 s gedreht, 0.16 s festgehalten.",
+            "reads": "Hält man das rohe Ei rund 160 ms an, dreht es sich danach etwa halb so schnell wie vorher.",
+            "why": "Prüft das Modell an der Messung. Die Zähigkeit wurde an dieselben Messpunkte angepasst, darum zeigt der Fall nur, wie gut das gelingt. Das Modell gibt 48 %."
+          },
+          "layer": {
+            "title": "Gebremste Schicht: 19 % des Halbmessers",
+            "setting": "0.1 s festgehalten, Zähigkeit 0.23 Pa·s.",
+            "reads": "So weit ist der Stillstand nach der Zeit t etwa in die Flüssigkeit vorgedrungen.",
+            "why": "Prüft die Dicke der gebremsten Schicht mit der Zähigkeit der Quelle. Von Hand: √(0.23/1037 · 0.1)/0.025 = 0.188, die Quelle rundet auf 19 %."
+          },
+          "energy": {
+            "title": "Drehenergie: 0.54 mJ",
+            "setting": "Das Ei der Seite: 3 s gedreht, 0.2 s festgehalten.",
+            "reads": "So viel Energie hat eine Kugel voll Flüssigkeit, die sich als Ganzes dreht.",
+            "why": "Prüft die Energie der ganz mitgedrehten Flüssigkeit. Von Hand: 4π/15 · 1037 · 0.025⁵ · 8² = 0.000543 J."
+          },
+          "spun": {
+            "title": "1 s gedreht: 81 % des Schwungs",
+            "setting": "1 s gedreht, 0.2 s festgehalten.",
+            "reads": "So viel des vollen Schwungs hat die Flüssigkeit nach einer Sekunde Drehen aufgenommen.",
+            "why": "Prüft, wie schnell die Flüssigkeit mitkommt. Fünf Glieder der Summe genügen: 1 − 0.192 = 0.808.",
+            "step": "Die Quellen geben die Nullstellen der Bessel-Funktion und die Zähigkeit als Ausbreitung des Schwungs. Die Gleichung der Schichten hat Lösungen, die mit j₁ an der Schale verschwinden. Ihr Anteil am Schwung einer Kugel ist je 10/x²."
+          },
+          "back": {
+            "title": "1 s festgehalten: 1.22 rad/s",
+            "setting": "3 s gedreht, 1 s festgehalten.",
+            "reads": "So schnell dreht das rohe Ei am Ende: der Schwung, den die Flüssigkeit behält, geteilt mit der Schale.",
+            "why": "Prüft den ganzen Ablauf: andrehen, festhalten, loslassen. Von Hand: 8 · (0.1918 − 0.0092)/(1 + 0.196) = 1.22 rad/s.",
+            "step": "Die Gleichung ist linear, also sind Andrehen und Festhalten zwei Summen, die man voneinander abzieht. Ohne Kraft von aussen bleibt der Schwung. Die Trägheitsmomente von Vollkugel und Hohlkugel und der Anteil der Schale kommen aus den Quellen."
+          },
+          "fade": {
+            "title": "Der Schwung schwindet: 1.00 s",
+            "setting": "Das Ei der Seite: 3 s gedreht, 0.2 s festgehalten.",
+            "reads": "In dieser Zeit fällt der Schwung einer festgehaltenen Flüssigkeit auf 37 %, sobald nur noch das langsamste Glied übrig ist.",
+            "why": "Prüft den Takt, in dem der Stillstand nach innen kommt. Von Hand: 0.025² · 1037/(20.19 · 0.032) = 1.00 s.",
+            "step": "Aus der ersten Nullstelle 4.493409: Das langsamste Glied der Summe fällt mit e^(−x₁²νt/R²), also auf 1/e = 37 % in der Zeit R²/(x₁²ν)."
+          }
+        }
+      }
+    }
+  }
+}

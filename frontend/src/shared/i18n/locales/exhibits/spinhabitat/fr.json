@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "spinhabitat": {
+      "at": {
+        "ring": "Vous êtes debout à l’intérieur, sur le bord d’un anneau qui tourne dans l’espace. Le sol vous pousse sans cesse en rond, et cela se ressent comme un poids. Personne n’a encore construit un tel anneau pour des humains ; ici, il tourne à l’écran.",
+        "ball": "Lâchez une balle. Plus rien ne la pousse, elle continue simplement tout droit jusqu’à ce que le sol la rattrape. Dans un petit anneau, elle tombe nettement à côté de vos pieds."
+      },
+      "view_inside": "La balle dans l’anneau, vue de l’intérieur",
+      "view_outside": "La balle dans l’anneau, vue de l’extérieur",
+      "view_turns": "Tours par minute selon le rayon de l’anneau",
+      "view_offset": "Distance de la balle aux pieds selon le rayon de l’anneau",
+      "drawing": {
+        "turning": "Rotation",
+        "never": "La balle ne touche pas le sol.",
+        "feet": "juste aux pieds",
+        "behind": "{{d}} à contresens de la rotation",
+        "ahead": "{{d}} dans le sens de la rotation",
+        "drifts": "met plus de 5 minutes à tomber"
+      },
+      "chart": {
+        "radius": "rayon de l’anneau (m)",
+        "turns": "tours par minute",
+        "behind": "balle en retard sur les pieds (cm)",
+        "caption": "Votre anneau est le point. Sur la ligne continue, on pèse autant que sur la Terre (1 g). En pointillé : 3, 4 et 6 tours, les limites que fixent cinq propositions d’anneaux confortables."
+      },
+      "play": {
+        "title": "La balle dans l’anneau tournant",
+        "hint": "Changez l’anneau ou le lancer, et la balle quitte à nouveau la main.",
+        "seen": "Regarder de",
+        "inside": "l’intérieur",
+        "outside": "l’extérieur",
+        "throw": "La balle est",
+        "throws": {
+          "drop": "lâchée",
+          "up": "lancée vers le haut",
+          "with": "lancée avec la rotation",
+          "against": "lancée à contresens"
+        },
+        "one_g": "Régler le poids terrestre",
+        "float": "La faire flotter",
+        "radius": "Rayon",
+        "radius_hint": "De l’axe de rotation au sol où l’on se tient.",
+        "rpm": "Rotation",
+        "rpm_hint": "Tours par minute. Deux fois plus vite donne quatre fois plus de poids.",
+        "height": "Hauteur de la main",
+        "height_hint": "À quelle hauteur au-dessus du sol la balle quitte la main.",
+        "speed": "Vitesse du lancer",
+        "speed_hint": "À quelle vitesse la balle quitte la main, mesurée de l’intérieur. Elle ne compte pas quand on lâche la balle.",
+        "caption_inside": "Qui tourne avec l’anneau voit la balle suivre une courbe. En couleur au sol : la distance aux pieds, par le chemin le plus court. Dans les très grands anneaux, le personnage est dessiné plus grand qu’il ne serait.",
+        "caption_outside": "Vue de l’extérieur, la balle vole tout droit ou reste immobile. C’est la personne qui tourne avec le sol. En pâle : là où elle l’a lâchée. Dans les très grands anneaux, le personnage est dessiné plus grand qu’il ne serait.",
+        "feet_tile": "Poids aux pieds",
+        "head_tile": "Poids à la tête",
+        "head_note": "{{percent}} % de moins",
+        "rim_tile": "Vitesse du sol",
+        "drop_tile": "Simplement lâchée : derrière les pieds",
+        "one_tile": "Rayon pour le poids terrestre à cette rotation",
+        "status": {
+          "behind": "La balle tombe après {{s}} s, à {{d}} de vos pieds, à contresens de la rotation.",
+          "ahead": "La balle tombe après {{s}} s, à {{d}} de vos pieds, dans le sens de la rotation.",
+          "feet": "La balle tombe après {{s}} s pratiquement à vos pieds.",
+          "never": "La balle ne tombe pas : vue de l’extérieur, elle est immobile, et l’anneau tourne au-dessous d’elle.",
+          "all": "Les cinq propositions admettent une rotation aussi lente.",
+          "some": "{{k}} propositions sur cinq admettent cette rotation.",
+          "none": "Aucune des cinq propositions n’admet une rotation aussi rapide.",
+          "drifts": "La balle met plus de cinq minutes à tomber : vue de l’extérieur, elle ne dérive que très lentement."
+        }
+      },
+      "model": {
+        "intro": "Oui, on peut créer du poids, mais pas de la gravité. Loin des planètes, rien ne tire vers le bas. Quand l’anneau tourne, son sol doit sans cesse vous dévier vers l’axe, sinon vous partiriez tout droit. Cette poussée sous les pieds, vous la ressentez comme un poids.",
+        "weight": "C’est l’accélération que le sol doit vous donner vers l’axe. Le rayon compte simplement, la rotation au carré. Les cases l’indiquent en part du poids terrestre ; 1 g vaut 9,81 m/s².",
+        "rings": "Tourner lentement demande donc d’immenses anneaux. Pour le poids terrestre, il faut un rayon de 25 m à 6 tours par minute, de 56 m à 4 tours, déjà de 224 m à 2 tours et de 894 m à un seul.",
+        "head": "La tête est plus près de l’axe, où le poids est moindre. Pour une personne de 1,75 m, c’est 17,5 % de moins qu’aux pieds dans un anneau de 10 m de rayon, et encore 3 % dans un anneau de 56 m.",
+        "ball": "Aucun sol ne pousse la balle lâchée. Elle garde la vitesse de la main et vole tout droit jusqu’au sol. La main est plus près de l’axe que les pieds, donc plus lente : la balle prend du retard sur les pieds.",
+        "drop": "C’est la distance derrière les pieds où tombe une balle simplement lâchée. Les pieds parcourent R·tan φ le long du sol, la balle n’avance que de R·φ. La rotation n’est pas dans la formule. Elle est établie ici ; nous ne l’avons trouvée dans aucune source.",
+        "forces": "Qui tourne avec l’anneau voit la même trajectoire comme une courbe et a besoin pour cela de deux forces apparentes : la première pousse vers l’extérieur, la seconde, la force de Coriolis, en travers du mouvement.",
+        "comfort": "Pourquoi ne pas simplement faire tourner plus vite les petits anneaux ? Tourner la tête dans un anneau qui tourne stimule l’organe de l’équilibre dans l’oreille, ce qui peut donner le vertige et la nausée. Plus l’anneau est lent, moins c’est le cas.",
+        "proposals": "Les spécialistes ne s’accordent pas sur la rotation encore confortable. Cinq propositions de 1962 à 1985 admettent au plus 3, 4 et, trois fois, 6 tours par minute. Elles s’appuient sur des essais au sol, et lors d’essais, des personnes se sont habituées aussi à des rotations plus rapides. La page ne compte que cette limite. Les propositions en donnent d’autres, par exemple pour le rayon.",
+        "coriolis": "La force de Coriolis sur un plateau tournant est montrée par"
+      },
+      "symbols": {
+        "a": "accélération au sol, le poids artificiel par kilogramme",
+        "Omega": "vitesse angulaire de l’anneau",
+        "R": "rayon de l’anneau, de l’axe au sol",
+        "n": "tours par minute",
+        "aH": "accélération à la tête",
+        "H": "taille de la personne",
+        "d": "distance dont la balle tombe derrière les pieds",
+        "phi": "angle à l’axe entre le lâcher et la chute, vu de l’extérieur",
+        "h": "hauteur de la main au-dessus du sol",
+        "r": "position de la balle depuis l’axe, mesurée dans l’anneau",
+        "rdot": "sa vitesse et son accélération dans l’anneau",
+        "p": "position de la main depuis l’axe, au lâcher",
+        "v": "vitesse de la balle vue de l’extérieur, v sa valeur",
+        "vy": "sa part vers l’axe",
+        "rho": "distance de la main à l’axe, R − h",
+        "t": "temps de vol jusqu’au sol"
+      },
+      "computed": {
+        "line": "Le calcul se fait de l’extérieur, où la trajectoire est simple : une droite. La balle part avec la vitesse de la main, à laquelle s’ajoute le lancer. Elle a touché le sol quand elle est aussi loin de l’axe que lui.",
+        "lands": "Une équation du second degré pour le temps de vol ; la solution la plus tardive compte. Pour v = 0, il n’y en a pas : qui lance la balle en arrière exactement aussi vite que la main tourne la laisse flotter.",
+        "back": "Pour la vue de l’intérieur, chaque point est tourné en arrière de l’angle dont l’anneau a avancé entre-temps. La même courbe apparaît en calculant pas à pas avec les forces centrifuge et de Coriolis ; un des exemples le vérifie ainsi.",
+        "left_out": "On laisse de côté l’air, qui tourne avec l’anneau et entraînerait un peu la balle. L’anneau est vide jusqu’à son axe, la balle est un point et ne rebondit pas. La page ne calcule pas si l’on a le vertige."
+      },
+      "sweet": {
+        "trick": "Tourner plus vite donne plus de poids, mais la balle ne tombe pas pour autant plus près des pieds. Si l’anneau tourne deux fois plus vite, la main, la balle et les pieds vont tous deux fois plus vite : la même chose se passe en deux fois moins de temps, au même endroit. Seul un anneau plus grand aide.",
+        "numbers": "Lâchée de 1,5 m de haut, la balle tombe 65 cm derrière les pieds pour un rayon de 10 m, 24 cm pour 56 m et 12 cm pour 224 m : un anneau quatre fois plus grand, à peu près la moitié de la distance. Dans aucun elle ne tombe juste aux pieds.",
+        "caption": "Une balle lâchée de 1,5 m de haut : à quelle distance elle tombe derrière les pieds. La courbe vaut pour toute rotation."
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinhabitat": {
+          "four_turns": {
+            "title": "56 m et 4 tours",
+            "setting": "Rayon 56 m, 4 tours par minute.",
+            "reads": "Clément, Bukley et Paloski, 2015 : 4 tours par minute donnent 1 G à 56 m de l’axe.",
+            "why": "Vérifie le poids au sol avec un nombre de la littérature. La source arrondit, on admet donc un demi pour cent."
+          },
+          "two_turns": {
+            "title": "Quelle taille à 2 tours ?",
+            "setting": "Rayon 224 m, 2 tours par minute.",
+            "reads": "D. W. Jensen : un rayon de 224 m donne 1 g à 2 tours par minute.",
+            "why": "Vérifie le calcul à l’envers : de la rotation à l’anneau qui donne le poids terrestre. La source arrondit au mètre."
+          },
+          "wheel": {
+            "title": "La roue de 1952",
+            "setting": "Rayon 38 m, 3 tours par minute.",
+            "reads": "La station spatiale de Wernher von Braun et Willy Ley, 76 m de diamètre, 3 tours par minute. Avec a = Ω²R, cela fait 3,75 m/s².",
+            "why": "Vérifie la formule sur un projet célèbre. On obtient 0,38 du poids terrestre, alors que la source parle d’un tiers."
+          },
+          "hopping": {
+            "title": "La balle qui fait le tour en sautant",
+            "setting": "Rayon 25 m, lâchée de 4,74 m de haut.",
+            "reads": "P. Fraundorf à propos de son animation : une balle qui fait le tour en cinq bonds prend environ un sixième de tour de retard.",
+            "why": "Vérifie de combien la balle prend du retard. Cinq bonds, montée et descente, font dix chutes, en tout 0,154 tour. « Environ un sixième » laisse huit pour cent de marge."
+          },
+          "forces": {
+            "title": "La même trajectoire avec deux forces",
+            "setting": "Rayon 10 m, 9,5 tours par minute, lancée à contresens à 3 m/s.",
+            "reads": "Calculée pas à pas avec les forces centrifuge et de Coriolis, la balle tombe à 4,06 m à contresens.",
+            "why": "Vérifie la trajectoire droite de l’extérieur avec la courbe de l’intérieur. Ce sont deux chemins différents vers le même endroit.",
+            "step": "Dans l’anneau, la balle part exactement avec les 3 m/s du lancer. Puis agissent Ω²r vers l’extérieur et 2Ωv en travers, par pas d’une milliseconde selon Runge et Kutta, jusqu’à ce qu’elle soit à 10 m de l’axe."
+          },
+          "head": {
+            "title": "La tête plus légère",
+            "setting": "Rayon 10 m, 9,5 tours par minute, une personne de 1,75 m.",
+            "reads": "La force centrifuge croît en proportion de la distance à l’axe. À la tête, il manque 17,5 %.",
+            "why": "Vérifie la différence entre la tête et les pieds. Sur la Terre, on n’en sent aucune ; dans un petit anneau, elle est grande.",
+            "step": "La tête est à 10 − 1,75 = 8,25 m de l’axe, les pieds à 10 m. Les poids sont entre eux comme les distances, 8,25/10 = 0,825."
+          }
+        }
+      },
+      "symbols": {
+        "spinhabitat_a": "accélération au sol, le poids artificiel par kilogramme",
+        "spinhabitat_Omega": "vitesse angulaire de l’anneau",
+        "spinhabitat_R": "rayon de l’anneau, de l’axe au sol",
+        "spinhabitat_n": "tours par minute",
+        "spinhabitat_aH": "accélération à la tête",
+        "spinhabitat_H": "taille de la personne",
+        "spinhabitat_phi": "angle à l’axe entre le lâcher et la chute, vu de l’extérieur",
+        "spinhabitat_h": "hauteur de la main au-dessus du sol",
+        "spinhabitat_r": "position de la balle depuis l’axe, mesurée dans l’anneau",
+        "spinhabitat_g": "pesanteur terrestre, 9,80665",
+        "spinhabitat_R1": "rayon qui donne le poids terrestre",
+        "spinhabitat_u": "retard après dix chutes, en tours"
+      }
+    }
+  }
+}

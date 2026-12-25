@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "dizzy": {
+      "at": {
+        "chair": "Está sentado en una silla giratoria con los ojos cerrados. La silla arranca y luego gira de manera uniforme. Al principio siente el giro con claridad, después cada vez menos, y en algún momento la silla parece parada.",
+        "stop": "Ahora frena de verdad, y usted está convencido de que gira hacia atrás. Aquí ve ambas cosas una junto a otra: lo que hace la silla y lo que se siente."
+      },
+      "view": "La silla giratoria, la sensación y un conducto del oído",
+      "view_chart": "Velocidad de giro real y sentida en función del tiempo",
+      "view_after": "Giro falso tras la parada en función de lo que duró el giro",
+      "drawing": {
+        "true": "en realidad",
+        "felt": "lo que se siente",
+        "rest": "quieta",
+        "on": "{{speed}} °/s adelante",
+        "back": "{{speed}} °/s atrás",
+        "cupula": "cúpula",
+        "canal": "líquido del conducto",
+        "shift": "desplazado {{angle}}°"
+      },
+      "chart": {
+        "time": "tiempo (s)",
+        "true": "real",
+        "felt": "sentida",
+        "turned": "duración del giro (s)",
+        "after": "sentido al parar, atrás (°/s)",
+        "caption": "Por debajo de la línea central se gira hacia atrás. En la banda gris, el giro se considera aquí imperceptible."
+      },
+      "play": {
+        "title": "La silla giratoria a oscuras",
+        "hint": "Deje girar la silla y frene cuando quiera. Al mover un control, el viaje empieza de nuevo.",
+        "stop": "Frenar ya",
+        "untrained": "Sin práctica ({{tau}} s)",
+        "dancers": "Ballet ({{tau}} s)",
+        "speed": "Velocidad de la silla",
+        "speed_hint": "90 °/s son una vuelta en 4 s.",
+        "turn": "Giro hasta frenar",
+        "turn_hint": "Contado desde el arranque, que siempre dura medio segundo.",
+        "brake": "Frenado",
+        "brake_hint": "Lo que tarda la silla en pararse.",
+        "tau": "Desvanecimiento de la sensación",
+        "tau_hint": "Tras este tiempo queda algo más de un tercio de la sensación de giro.",
+        "caption": "Visto desde arriba: a la izquierda la silla, a la derecha la misma silla tal como se siente. Abajo, un conducto visto desde la cabeza que gira con él. El desplazamiento está muy exagerado; el número de al lado es el calculado.",
+        "lasts_tile": "Aún se siente tras parar",
+        "after_tile": "Sentido al parar, hacia atrás",
+        "unfelt_tile": "Girando, deja de sentirse tras",
+        "turns_tile": "Vueltas",
+        "turns_note": "sentidas: {{felt}} adelante, otras tantas atrás",
+        "shift_tile": "Desplazamiento máximo del líquido",
+        "status": {
+          "turns": "La silla gira.",
+          "brakes": "La silla frena.",
+          "stands": "La silla está parada.",
+          "nothing": "No se siente ningún giro.",
+          "on": "Se siente un giro hacia delante.",
+          "back": "Se siente un giro hacia atrás."
+        }
+      },
+      "model": {
+        "intro": "Porque el sentido del giro del oído avisa sobre todo de cómo cambia un giro, y solo durante un rato. Tras un minuto de giro uniforme, su aviso casi se ha apagado. La parada es entonces un cambio tan grande como el arranque, pero al revés. Por eso se siente como un giro hacia atrás.",
+        "canal": "En cada oído hay tres conductos semicirculares, pequeños anillos llenos de líquido. La imagen muestra uno. En un punto lo cierra una membrana blanda, la cúpula, en la que se hunden finos pelillos sensoriales. Cuando la cabeza empieza a girar, el líquido se queda un poco atrás y empuja la cúpula hacia un lado.",
+        "pendulum": "W. Steinhausen lo describió en 1933 como un péndulo muy amortiguado, aquí con nuestra notación. Cada cambio del giro empuja el líquido, el rozamiento en el tubo estrecho lo frena y la cúpula lo devuelve como un muelle.",
+        "shift": "Se suele decir que, tras la parada, el líquido sigue girando en el oído. En este modelo solo lo hace unas milésimas de segundo. A 90 °/s se desplaza menos de medio grado del anillo. Lo que tarda es la vuelta, porque la cúpula blanda empuja el líquido despacio por el tubo estrecho. Calculamos con T₁ = 5 ms y T₂ = 4,2 s. Para T₂ las estimaciones llegan hasta 20 s.",
+        "feeling": "La sensación se apaga más despacio que la cúpula, porque el cerebro prolonga su señal. Se midió en una silla giratoria a oscuras: las personas hacían girar una rueda tan deprisa como creían girar ellas mismas.",
+        "follows": "La velocidad sentida sigue cada cambio del giro y al mismo tiempo se va apagando. Tras el tiempo τ queda un 37 %. En personas sin práctica fueron 8,89 s de media.",
+        "lasts": "Este es el tiempo que el giro falso sigue notándose tras la parada. Como límite tomamos 2,8 °/s, el umbral medio medido a oscuras con un giro muy lento a la izquierda o a la derecha. Justo tras la parada son 87 °/s, lo que da 31 s.",
+        "angle": "Hasta aquí se siente uno girado; la fórmula se deduce aquí del modelo. Cuando la silla está parada y la sensación se ha apagado, ω y f son cero, y también φ. En el modelo, pues, uno se siente girado hacia atrás tanto como antes hacia delante: de las 15 vueltas de un minuto se sienten 2,2 hacia delante y 2,2 hacia atrás.",
+        "people": "Las personas difieren mucho. En las personas sin práctica de este estudio, τ estuvo entre 5 y 14,5 s; otro estudio halló 25,6 s de media en su grupo de comparación. Quienes bailan ballet llegaron a 7,24 s. Con ello, la sensación posterior dura en el modelo 25 en vez de 31 s.",
+        "eyes": "Todo esto vale con los ojos cerrados. Si están abiertos, parece que gira la habitación. También los ojos siguen la señal del oído: se desvían despacio hacia un lado y saltan de vuelta, una y otra vez.",
+        "sinking": "Lo mismo, pero bajando en vez de girar:"
+      },
+      "symbols": {
+        "z": "desplazamiento del líquido en el anillo, como ángulo",
+        "omega": "velocidad de giro; con punto: lo rápido que cambia",
+        "T1": "constante de tiempo corta: lo que tarda el líquido en frenarse",
+        "T2": "constante de tiempo larga: lo despacio que vuelve la cúpula",
+        "f": "velocidad de giro sentida, negativa hacia atrás",
+        "tau": "constante de tiempo de la sensación",
+        "tend": "duración del giro falso tras la parada",
+        "f0": "velocidad sentida en el momento en que la silla se para",
+        "fmin": "umbral por debajo del cual contamos el giro como no sentido",
+        "phi": "ángulo que uno siente haber girado",
+        "fa": "velocidad sentida al comienzo de la fase",
+        "t": "tiempo desde el comienzo de la fase",
+        "omegadot": "cambio de velocidad por segundo, igual en toda la fase"
+      },
+      "computed": {
+        "phases": "El viaje tiene cuatro fases: arrancar, girar de manera uniforme, frenar, estar parado. En cada una la velocidad cambia de forma uniforme o no cambia. Por eso hay para cada una una fórmula ya resuelta.",
+        "phase": "Lo que queda de la sensación de la fase anterior se apaga, y el cambio de velocidad crea una nueva.",
+        "liquid": "Para el líquido vale la misma fórmula con T₂ en vez de τ, multiplicada por −T₁. Faltan las primeras milésimas de segundo, en las que se pone en marcha. Eso supone cerca de un uno por mil.",
+        "left_out": "Quedan fuera los ojos, la cabeza inclinada y las náuseas. En otro estudio la sensación se mantuvo igual de fuerte un rato tras la parada; aquí se apaga enseguida. El estudio no midió lo rápido que se siente el giro al principio. El modelo pone ahí la velocidad real."
+      },
+      "sweet": {
+        "trick": "La fuerza del giro falso depende de lo que duró el giro. Tras una sola vuelta en 4 s aún se siente mucho del arranque, y la parada lo anula en gran parte. En el modelo quedan 32 °/s hacia atrás. Tras 10 s de giro son 59 °/s, tras 30 s ya 85 de un máximo de 90 °/s.",
+        "caption": "90 °/s, frenado en medio segundo, desvanecimiento de 8,89 s: lo rápido que uno se siente girar hacia atrás cuando la silla ya está parada.",
+        "slowly": "Frenar despacio ayuda, pero exige paciencia. Si tras un minuto de giro el frenado dura 30 s en vez de medio, al parar aún se sienten 26 °/s hacia atrás, y durante 20 s.",
+        "spotting": "Quien hace piruetas mantiene la cabeza al frente el mayor tiempo posible y luego la gira de golpe. En un estudio, los bailarines se mareaban menos así. Nuestro conducto no lo explica: si la cabeza descansa la mitad de cada vuelta, lo que es una suposición nuestra, tras diez vueltas de 4 s y una parada en seco quedan en el modelo incluso 99 en vez de 89 °/s. La razón está, pues, probablemente en otra parte, quizá en los ojos, que así ven un punto fijo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "dizzy": {
+          "untrained": {
+            "title": "Personas sin práctica",
+            "setting": "Un minuto a 90 °/s, frenado en medio segundo.",
+            "reads": "Nigmatullina y otros, 2015: en personas sin práctica la sensación se apagaba con 8,89 s de media.",
+            "why": "Lee la constante de tiempo en la sensación calculada, 1 y 6 s después de parar. La media está puesta en el modelo; se comprueba que de verdad se apaga así."
+          },
+          "dancers": {
+            "title": "Bailarines de ballet",
+            "setting": "El mismo viaje, la sensación se apaga con 7,24 s.",
+            "reads": "El mismo estudio: en bailarines de ballet fueron 7,24 s de media.",
+            "why": "La misma lectura con la segunda media. Los valores individuales varían mucho, de 3,1 a 11 s."
+          },
+          "cupula": {
+            "title": "La cúpula vuelve",
+            "setting": "Un minuto a 90 °/s, frenado en medio segundo.",
+            "reads": "Dai y otros, 1999: 4,2 ± 0,6 s de media en diez personas, estimado a partir de sus movimientos oculares.",
+            "why": "Lee la constante de tiempo en el desplazamiento calculado del líquido. Es más corta que la de la sensación."
+          },
+          "mirror": {
+            "title": "La parada es tan fuerte como el arranque",
+            "setting": "Un minuto a 90 °/s, frenado en medio segundo.",
+            "reads": "Nigmatullina y otros: las respuestas a la parada y al arranque son igual de grandes y opuestas.",
+            "why": "Compara la velocidad sentida al final del frenado con la del final del arranque. Tras un minuto queda aún un uno por mil del arranque; por eso se admite un dos por mil."
+          },
+          "pendulum": {
+            "title": "El péndulo completo",
+            "setting": "10 s a 90 °/s, frenado en medio segundo, observado 2 s después de parar.",
+            "reads": "La ecuación de Steinhausen, calculada paso a paso: el líquido está desplazado 0,24°.",
+            "why": "Comprueba la fórmula sencilla de la página con el péndulo completo. Omite la puesta en marcha del líquido y por eso se desvía algo más de un uno por mil; se admite un dos.",
+            "step": "Las m, k y a² de Steinhausen solo aparecen en dos cocientes, k/m = 1/T₁ + 1/T₂ y a²/m = 1/(T₁T₂). Se ponen 5 ms y 4,2 s y se calcula según Runge y Kutta en pasos de un milisegundo."
+          },
+          "felt_turns": {
+            "title": "Vueltas sentidas",
+            "setting": "10 s a 90 °/s, luego 10 s de frenado.",
+            "reads": "La velocidad sentida, sumada paso a paso mientras va hacia delante: 1,59 vueltas.",
+            "why": "Comprueba la fórmula cerrada φ = τ(ω − f). Al frenar despacio, la sensación ya se invierte mientras la silla aún gira.",
+            "step": "De f′ = ω′ − f/τ se sigue f = τ(ω′ − f′). Sumado, da φ = τ(ω − f). φ es máximo en el momento en que f pasa por cero."
+          }
+        }
+      },
+      "symbols": {
+        "dizzy_z": "desplazamiento del líquido en el anillo, como ángulo",
+        "dizzy_omega": "velocidad de giro; con punto: lo rápido que cambia",
+        "dizzy_T1": "constante de tiempo corta: lo que tarda el líquido en frenarse",
+        "dizzy_T2": "constante de tiempo larga: lo despacio que vuelve la cúpula",
+        "dizzy_f": "velocidad de giro sentida, negativa hacia atrás",
+        "dizzy_tau": "constante de tiempo de la sensación",
+        "dizzy_f0": "velocidad sentida al principio",
+        "dizzy_t": "tiempo desde la parada",
+        "dizzy_t12": "dos momentos tras la parada, 1 y 6 s",
+        "dizzy_z0": "desplazamiento al principio",
+        "dizzy_fstop": "velocidad sentida al final del frenado",
+        "dizzy_fstart": "velocidad sentida al final del arranque",
+        "dizzy_N": "vueltas sentidas hacia delante"
+      }
+    }
+  }
+}

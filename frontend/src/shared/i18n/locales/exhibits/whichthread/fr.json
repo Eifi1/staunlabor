@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "whichthread": {
+      "at": {
+        "ball": "Une boule pend à un fil. Sous la boule pend un second fil, égal au premier, et une main tire dessus, de plus en plus fort et régulièrement. À un moment, l’un des deux fils casse.",
+        "you": "Tirez une fois lentement et une fois d’un coup sec, et comparez. Cherchez ensuite la limite avec le curseur : à quelle vitesse faut-il tirer pour que le fil du bas casse ? Une boule plus lourde aide-t-elle ?",
+        "real": "Tout est calculé, rien n’est mesuré. Une vraie main ne tire jamais tout à fait régulièrement, et tous les bouts de fil ne résistent pas autant."
+      },
+      "view_scene": "Une boule entre deux fils sous un plafond, une main tire en bas. À droite deux barres : ce que chaque fil porte et ce qu’il supporte au plus",
+      "view_forces": "La force dans les deux fils du début de la traction à la rupture, avec la ligne où un fil casse",
+      "view_border": "Carte : durée de la traction vers la droite, masse de la boule vers le haut. À gauche la zone où le fil du bas casse, avec une pointe vers la droite à un peu plus d’un demi-kilogramme, et en dessous un second champ étroit pour les boules légères",
+      "scene": {
+        "upper": "fil du haut",
+        "lower": "fil du bas",
+        "holds": "casse à {{force}} N"
+      },
+      "chart": {
+        "upper": "fil du haut",
+        "lower": "fil du bas",
+        "axis_force": "force, en N",
+        "axis_time": "temps, en s",
+        "caption": "Ce que portent les deux fils jusqu’à ce que l’un casse. En tirets : ce que chacun supporte. Celui du haut commence au poids de la boule, celui du bas à zéro."
+      },
+      "trick": {
+        "axis_mass": "masse de la boule, en kg",
+        "axis_pull": "durée de la traction, en s",
+        "lower": "le bas casse",
+        "upper": "le haut casse",
+        "caption": "Quel fil casse, pour du fil à coudre de 50 cm. Dans les zones colorées, c’est celui du bas. Vers la droite, on tire plus lentement ; chaque pas de l’échelle vaut un peu plus du triple."
+      },
+      "play": {
+        "title": "Tirer",
+        "hint": "Choisissez lentement ou d’un coup sec, ou réglez vous-même la traction. Au début, l’image montre la fin d’une traction lente.",
+        "caption": "Les barres montrent ce que porte chaque fil ; la partie grise est le poids de la boule. L’allongement des fils est juste par rapport à leur longueur, la boule et la main sont esquissées. L’image s’arrête à la rupture.",
+        "hands": {
+          "slow": "Tirer lentement",
+          "jerk": "Coup sec"
+        },
+        "at": "Moment",
+        "at_hint": "À la main à travers la traction : 0 % est le début, 100 % la rupture.",
+        "pull": "Durée de la traction",
+        "pull_hint": "Le temps qu’il faut à la main pour tirer aussi fort qu’un fil le supporte. Si celui du haut casse, c’est fini plus tôt.",
+        "mass": "Masse de la boule",
+        "mass_hint": "Une boule plus lourde a plus d’inertie, mais elle charge aussi davantage le fil du haut avant toute traction.",
+        "length": "Longueur de chaque fil",
+        "length_hint": "Un fil plus long s’allonge davantage avant de casser. La boule y oscille donc plus lentement.",
+        "thread": "Fil",
+        "threads": {
+          "sewing": "Fil à coudre, 12 N",
+          "fishing": "Fil de pêche, 30 N"
+        },
+        "tiles": "Cette traction",
+        "border_tile": "Limite",
+        "border_note": "les tractions plus courtes cassent le fil du bas",
+        "border_again": "les tractions plus courtes cassent celui du bas ; de plus lentes aussi, dans d’étroites fenêtres ({{more}}), la première de {{from}} à {{to}} s",
+        "swing_tile": "Une oscillation de la boule",
+        "swing_note": "de haut en bas au fil du haut",
+        "snap_tile": "Casse après",
+        "upper_tile": "En haut, à la rupture",
+        "lower_tile": "En bas, à la rupture",
+        "ball_tile": "La boule est descendue de",
+        "film_tile": "Ralenti",
+        "status": {
+          "start": "La main ne tire pas encore : le fil du haut porte les {{weight}} N de la boule, celui du bas rien.",
+          "pulling": "Après {{time}} s, le fil du haut porte {{upper}} N, celui du bas {{lower}} N. Chacun casse à {{holds}} N.",
+          "upper": "Le fil du haut casse après {{time}} s. Il porte alors {{holds}} N, et la main tire avec {{lower}} N.",
+          "lower": "Le fil du bas casse après {{time}} s. Il porte alors {{holds}} N, celui du haut {{upper}} N.",
+          "again": "Le fil du bas casse après {{time}} s, alors qu’une traction un peu plus rapide peut casser celui du haut : la boule oscille et se trouve justement en retard sur la traction. Celui du haut porte {{upper}} N."
+        }
+      },
+      "sweet": {
+        "trick": "Le fil du bas ne porte que ce que tire la main. Celui du haut porte le poids de la boule et en plus la traction, mais seulement dans la mesure où la boule cède : il faut qu’elle descende pour l’étirer. Si l’on tire lentement, elle en a le temps. Le fil du haut porte alors toujours plus que celui du bas et casse le premier.",
+        "time": "Avec un coup sec, elle n’a pas ce temps. Si la traction dure 50 ms, la boule de 500 g n’est descendue que de 1,0 cm à la rupture. Sur les 12 N de la main, 1,6 N sont arrivés en haut. L’horloge est la boule elle-même : pour que le coup sec réussisse, la traction doit, dans ce modèle, être finie avant que la boule ait pu faire une demi-oscillation, et avec cette boule déjà après un tiers.",
+        "mass": "Une boule plus lourde n’aide que jusqu’à un certain point. Une boule légère de 100 g cède vite : la limite est déjà à 0,070 s. Une boule de 1,2 kg cède lentement, mais avec 11,8 N elle pèse déjà presque ce que le fil supporte : la limite est à 0,029 s. C’est pour une boule de 0,54 kg que la limite est la plus éloignée. Elle pèse 44 % de ce que supporte le fil. Avec des boules légères, certaines tractions plus lentes cassent aussi le fil du bas ; on y revient plus bas.",
+        "best": "Voilà jusqu’où va la limite avec la meilleure boule. Seul compte encore l’allongement d’un fil à la rupture. Pour le fil à coudre, c’est 7,1 cm, donc 0,114 s."
+      },
+      "model": {
+        "intro": "Le modèle prend les deux fils comme des ressorts égaux sans masse. Jusqu’à leur force de rupture, ils s’allongent en proportion de la force. La traction de la main croît régulièrement.",
+        "forces": "Le fil du bas porte la traction de la main. Celui du haut porte le poids et la force avec laquelle la boule descendue l’étire.",
+        "numbers": "Le fil à coudre supporte 12 N, la boule de 500 g pèse 4,9 N. Si la traction dure 1 s, le fil du haut casse après 0,55 s, alors que la main ne tire qu’avec 6,6 N. Si elle dure 50 ms, c’est celui du bas qui casse, et celui du haut ne porte que 6,5 N.",
+        "motion": "La traction accélère la boule vers le bas, le fil du haut étiré la freine. Le poids n’apparaît pas, car le fil du haut le porte déjà avant.",
+        "border": "Le fil du bas casse le premier si celui du haut est encore sous sa limite à la fin de la traction. La grandeur u dit combien de temps dure la traction par rapport à l’oscillation de la boule.",
+        "border_numbers": "Avec les valeurs du début, la limite est à 0,114 s. Une oscillation de la boule dure 0,34 s, la limite en est donc à peu près le tiers.",
+        "again": "Pour les boules légères, la condition est de nouveau remplie pour certaines tractions plus lentes. Avec 100 g, c’est le fil du haut qui casse à 0,1 s, mais entre 0,167 et 0,210 s de nouveau celui du bas. C’est que la boule descend par paliers : une fois par oscillation elle s’arrête un instant, puis elle est en retard sur la traction. Nous n’avons pas trouvé si quelqu’un l’a mesuré sur de vrais fils.",
+        "tablecloth": "Ici aussi, c’est la vitesse à laquelle on tire qui décide :"
+      },
+      "computed": {
+        "system": "La boule est un poids au bout d’un ressort, tiré par une force croissante. La solution est une formule, sans pas de temps.",
+        "solution": "La boule suit la traction et oscille autour de cette ligne droite. Comme elle ne remonte jamais, la force dans le fil du haut ne diminue jamais.",
+        "snap": "Le moment où le fil du haut atteint sa limite et les limites de la traction, la page les trouve en divisant sans cesse par deux.",
+        "assumed": "Ce que les fils supportent et leur allongement viennent d’un article : un fil à coudre de 12 N et un fil de pêche de 30 N. Qu’ils s’allongent régulièrement jusqu’à la rupture est une hypothèse. Un fil deux fois plus long est deux fois moins raide.",
+        "left_out": "Sont laissés de côté le frottement dans le fil, qui amortit l’oscillation, la masse des fils et l’onde qui les parcourt lors d’un coup sec. De vrais fils ne cassent pas non plus toujours à la même force. Ce qui se passe après la rupture n’est pas calculé."
+      },
+      "symbols": {
+        "Fu": "force dans le fil du bas, la traction de la main",
+        "Fo": "force dans le fil du haut",
+        "Fb": "force à laquelle un fil casse",
+        "t": "temps depuis le début de la traction",
+        "tau": "durée de la traction, jusqu’à ce que la main tire avec la force de rupture",
+        "m": "masse de la boule",
+        "g": "accélération de la chute libre, 9,80665 m/s²",
+        "k": "constante de raideur d’un fil",
+        "x": "descente de la boule",
+        "xdd": "accélération de la boule vers le bas",
+        "u": "durée de la traction, mesurée à l’oscillation de la boule ; π est une demi-oscillation",
+        "omega": "pulsation de la boule au fil du haut",
+        "taumax": "plus longue traction qui casse le fil du bas avec la meilleure boule",
+        "d": "allongement d’un fil à la rupture"
+      }
+    },
+    "checks": {
+      "cases": {
+        "whichthread": {
+          "swing": {
+            "title": "0,34 s pour une oscillation",
+            "setting": "La boule de 500 g à 50 cm de fil à coudre.",
+            "reads": "Un article d’encyclopédie donne la formule pour un poids à un ressort. Une force constante supplémentaire ne change pas la durée.",
+            "why": "Vérifie l’horloge de la boule, à laquelle se mesure la limite."
+          },
+          "jerk": {
+            "title": "Limite à 0,063 s",
+            "setting": "La boule la plus légère, 50 g, à 1 m de fil de pêche.",
+            "reads": "Un article dit à quelle vitesse la traction doit croître pour que le fil du bas casse. Il laisse le poids de côté.",
+            "why": "Vérifie la limite entre coup sec et traction lente. 2 % sont permis, car le poids de la boule est ici petit, mais pas nul."
+          },
+          "again": {
+            "title": "Dès 0,130 s, celui du bas casse de nouveau",
+            "setting": "La même boule légère, une traction plus lente.",
+            "reads": "Le même article trouve une seconde fenêtre : elle commence quand la traction croît deux fois moins vite qu’à la limite.",
+            "why": "Vérifie la première fenêtre des tractions plus lentes. 2 % sont permis, car l’article laisse le poids de côté."
+          },
+          "slow": {
+            "title": "Celui du haut casse après 0,55 s",
+            "setting": "Les valeurs du début, une traction de 1 s.",
+            "reads": "Le fil du haut porte le poids et la force de rappel, proportionnelle à l’allongement jusqu’à la rupture.",
+            "why": "Vérifie la traction lente.",
+            "step": "Le mouvement de la boule est calculé en 4000 pas par traction, jusqu’à ce que le fil du haut porte 12 N. Le dernier pas est divisé par deux jusqu’à finir exactement là."
+          },
+          "border": {
+            "title": "Limite à 0,114 s",
+            "setting": "La boule du début, une traction juste sous la limite.",
+            "reads": "Les mêmes hypothèses : des fils égaux, une traction qui croît régulièrement.",
+            "why": "Vérifie la limite, poids de la boule compris.",
+            "step": "Pour de nombreuses tractions entre 0,05 et 0,2 s, le mouvement est calculé pas à pas. Si le fil du haut casse avant la fin, la traction était trop lente, sinon assez rapide. On resserre ainsi la limite."
+          },
+          "best": {
+            "title": "Avec la meilleure boule, 0,114 s",
+            "setting": "540 g à 50 cm de fil à coudre, une traction juste sous la limite.",
+            "reads": "Les mêmes hypothèses : des fils égaux, une traction qui croît régulièrement.",
+            "why": "Vérifie la plus longue traction qui casse encore le fil du bas.",
+            "step": "Dans la condition de la limite, on exprime la masse par u. La durée croît alors comme la racine de u fois sin u. Là où elle est la plus grande, tan u = −u, ce que résout la méthode de Newton."
+          }
+        }
+      },
+      "symbols": {
+        "whichthread_T": "durée d’une oscillation de la boule",
+        "whichthread_tau": "durée de la traction, jusqu’à ce que la main tire avec la force de rupture",
+        "whichthread_omega": "pulsation de la boule au fil du haut",
+        "whichthread_k": "constante de raideur d’un fil",
+        "whichthread_m": "masse de la boule",
+        "whichthread_g": "accélération de la chute libre, 9,80665 m/s²",
+        "whichthread_Fb": "force à laquelle un fil casse",
+        "whichthread_x": "descente de la boule",
+        "whichthread_xdd": "accélération de la boule vers le bas",
+        "whichthread_t": "temps depuis le début de la traction",
+        "whichthread_u": "durée de la traction, mesurée à l’oscillation de la boule"
+      }
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "golfswing": {
+      "at": {
+        "swing": "A golf stroke, reduced to two pendulums: the arms swing about the shoulders, the club about the wrists. At the top everything is at rest, with the club at an angle to the arms.",
+        "page": "Then the shoulders turn the arms downwards. You see the swing in slow motion and choose how sharply the club is angled, and whether and when the wrists push."
+      },
+      "view_scene": "A golf swing from the front: arms and club from the top down to the ball, their earlier places faint behind them, with the speeds of the club head and the hands",
+      "view_speeds": "Speed of the club head and of the hands over time, from the top to the ball",
+      "view_timing": "Speed of the club head at the ball, depending on the arms’ turn from which on the wrists push",
+      "view_energy": "Kinetic energy of the club and of the arms over time, from the top to the ball",
+      "scene": {
+        "head": "club head",
+        "hands": "hands",
+        "target": "to the target"
+      },
+      "chart": {
+        "speed": "speed in m/s",
+        "energy": "energy in J",
+        "impact": "head at the ball, m/s",
+        "time": "time in seconds",
+        "from": "arms’ turn from which on the wrists push",
+        "release": "club swings out",
+        "free": "without a push",
+        "push": "push {{push}} N·m",
+        "club": "club",
+        "arms": "arms"
+      },
+      "play": {
+        "title": "From the top to the ball",
+        "hint": "First watch the hands just before the ball. Then let the wrists push: once from the start, once late.",
+        "cock": "Angle between arms and club",
+        "cock_hint": "While the wrists hold. 90° is a right angle; at 180° arms and club would form a straight line.",
+        "push": "Push of the wrists",
+        "push_hint": "The torque with which the wrists turn the club forwards. At 0 they only let it go.",
+        "from": "Push from a turn of the arms of",
+        "from_hint": "The top is 0°; at 180° the arms point straight down. From there on the wrists push until the ball.",
+        "shoulder": "Torque of the shoulders",
+        "shoulder_hint": "Stays the same throughout the swing. 110 N·m give a speed like a professional’s.",
+        "way_free": "Only let go",
+        "way_early": "Push from the start",
+        "way_late": "Push late",
+        "status": {
+          "slowing": "After the arms have turned {{deg}}° the club swings out by itself. At the ball its head moves at {{head}} m/s in this model; by then the hands are slower again, {{hands}} instead of {{top}} m/s.",
+          "steady": "After the arms have turned {{deg}}° the club swings out by itself. At the ball its head moves at {{head}} m/s in this model. Angled so little, it does not slow the hands: they are fastest at the ball, {{hands}} m/s.",
+          "gain": "Pushing gains {{change}} m/s here: the head meets the ball at {{head}} instead of {{free}} m/s.",
+          "loss": "Pushing costs {{change}} m/s here: the head meets the ball at only {{head}} instead of {{free}} m/s.",
+          "alike": "Pushed like this, almost nothing changes: the head meets the ball at {{head}} m/s, as without a push."
+        },
+        "speed": "Club head at the ball",
+        "speed_note": "{{kmh}} km/h, towards the target",
+        "hands": "Hands at the ball",
+        "hands_note": "{{top}} m/s at most",
+        "release": "Arms’ turn when the club swings out",
+        "release_note": "after {{time}} of {{whole}} s",
+        "share": "Kinetic energy in the club",
+        "share_note": "at the ball: {{club}} J, in the arms {{arms}} J",
+        "work": "Work of the shoulders",
+        "work_note": "plus wrists {{wrist}} J, gravity {{gravity}} J",
+        "stiff": "Arms and club as one straight rod",
+        "stiff_note": "same torque of the shoulders",
+        "coast": "Undriven: energy in the head",
+        "coast_note": "simplest model; with a head of {{kg}} kg the arms would stand still",
+        "caption": "Seen square to the plane of the swing. Two faint pictures are always 0.02 s apart. The person behind is only hinted at and does not move.",
+        "speeds_caption": "The speed at every moment. At the bottom right is the time to the ball.",
+        "timing_caption": "When to push? Speed at the ball for a push that begins at different turns of the arms. While the wrists do not push, the curve is drawn for 15 N·m."
+      },
+      "model": {
+        "intro": "Two rigid rods with a hinge: the shoulders turn the first, the arms, with a steady torque. The second, the club, hangs on the wrists.",
+        "hold": "At first the wrists have to support the club, or it would fall inwards. The faster everything turns, the harder it is drawn outwards, and the less they need to hold. Once no holding is needed, it swings out by itself; in this swing after the arms have turned 54°.",
+        "hold_reads": "The torque with which the wrists have to hold. The middle part is negative and grows with the square of the rate of turning. Once M has fallen to what they push with anyway, the club comes free.",
+        "free": "From then on two things happen at once: the shoulders go on driving, and the club runs ahead of the arms. In doing so it pulls back on the hands. It grows faster, they grow slower.",
+        "energy_reads": "Where the kinetic energy of arms and club comes from: the shoulders, the wrists if they push, and the fall. In this swing 386 J come from the shoulders and 46 J from the fall; at the ball 67 % of it is in the club.",
+        "push": "And if the wrists push? With 15 N·m from the start the club swings out after only 20°. The arms have then turned only 175° at the ball instead of 201°, the shoulders do less work, and the head, at 45.8 m/s, is slower than without a push. Pushed from 120° on, it reaches 49.7 m/s.",
+        "coast": "Does this running ahead need the shoulders at all? No, Rod White showed in 2006 with the simplest model: two masses that first turn together and are then driven by nothing. The club swings out, and energy and angular momentum alone settle how fast it is in the end.",
+        "coast_reads": "Before, both turn at the same rate; afterwards the club is stretched out and each turns at its own. Two equations for two unknowns. With a right angle and a head of 0.2 kg, 67 % of the energy ends up in the head; with 150° only 42 %.",
+        "stop_reads": "This is how heavy the head would have to be for the arms to stand quite still at the end and for it to get everything. With a right angle it would be 1.005 kg, five times the model’s 0.2 kg.",
+        "coast_real": "In the swing above the shoulders go on pulling until the ball. That is why the arms only slow down a little and do not stop."
+      },
+      "computed": {
+        "system": "Two angles, two equations: one for the whole about the shoulders, one for the club about the wrists. They are tied together, since each contains both accelerations.",
+        "system_reads": "On the left the inertia, on the right the torques: shoulders, wrists, gravity and the parts with k, through which arms and club pull on each other. While the wrists hold, θ₂ stands still and only the first equation applies.",
+        "values": "Equations and dimensions come from a paper by Chen, Inoue and Shibara of 2007: arms 7.312 kg and 0.615 m, club 0.394 kg and 1.105 m, the plane of the swing tilted by 60°, starting from rest with the arms straight up. The authors chose the shoulders’ 110 N·m so that the swing resembles a professional’s; they are not measured.",
+        "solved": "It is worked out in steps of one millisecond with the classical Runge–Kutta method. The moment the club comes free, and the one at which the shaft stands vertical at the ball, are found within a step by halving.",
+        "left_out": "Left out are the trunk, which really turns as well, the bending of the shaft, the air and the ball itself. Muscles pull less hard when they move fast; here the torque stays the same. And the model does not know how far a wrist can turn."
+      },
+      "sweet": {
+        "answer": "Because at the end all the work the shoulders still do goes into the light club. At first everything turns together, at a leisurely pace. Then the club swings out, runs ahead and pulls the arms back. In this way it also takes some of the arms’ own motion.",
+        "handover": "The curves show the handover in the swing the page starts with. In the last 0.065 s the shoulders still do 116 J of work. Even so, the arms lose 24 J. Both go to the club, plus a little from the fall: 147 J in all. If arms and club were one straight rod, the head would reach only 34.5 instead of 47.1 m/s with the same torque.",
+        "caption": "Kinetic energy in the swing the page starts with. Shortly before the ball the arms’ curve falls while the club’s rises steeply.",
+        "early": "That is why impatience does not help: pushing from the start in this swing opens the club before there is much energy to hand over. This holds for a sharply angled club; with little angle even an early push helps in this model. Whether the wrists merely let go a little earlier or later matters little, according to White.",
+        "near": "Motion passing from a heavy part into a light one can also be found here:"
+      },
+      "symbols": {
+        "arm": "angle of the arms, measured from the direction to the target",
+        "wrist": "angle of the club against the arms’ extension",
+        "arm_rate": "rate of turning of the arms",
+        "arm_gain": "angular acceleration of the arms",
+        "wrist_rate": "rate of turning of the club against the arms",
+        "wrist_gain": "angular acceleration of the club against the arms",
+        "club": "moment of inertia of the club about the wrists, here 0.300",
+        "coupling": "coupling: the club’s mass times the arms’ length times the distance of its centre of mass from the hands, here 0.182",
+        "club_weight": "largest torque of the club’s weight about the wrists, in the tilted plane",
+        "arm_weight": "the same for the arms about the shoulders, with the club in the hands",
+        "shoulder": "torque of the shoulders",
+        "push": "torque with which the wrists push",
+        "holding": "torque with which the wrists have to hold",
+        "arm_energy": "kinetic energy of the arms",
+        "club_energy": "kinetic energy of the club",
+        "arm_turned": "angle the arms have turned through",
+        "wrist_turned": "angle by which the club has opened while the wrists push",
+        "gravity": "work of gravity",
+        "arm_mass": "mass of the arms, here 3 kg in one point",
+        "head_mass": "mass of the club head",
+        "arm_length": "length of the arms, here 0.67 m",
+        "club_length": "length of the club, here 1 m",
+        "inertia": "moment of inertia of both masses about the shoulders while the club is angled",
+        "together": "common rate of turning at the start",
+        "arm_after": "rate of turning of the arms at the end",
+        "club_after": "rate of turning of the head about the shoulders at the end",
+        "cock": "angle between arms and club at the start",
+        "whole": "moment of inertia of arms and club about the shoulders; it depends on θ₂",
+        "both": "the part that ties both turns together: J + k cos θ₂"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "golfswing_v": "speed of the club head at the ball, towards the target",
+        "golfswing_a1": "length of the arms, 0.615 m",
+        "golfswing_a2": "length of the club, 1.105 m",
+        "golfswing_MS": "torque of the shoulders",
+        "golfswing_arm_rate": "rate of turning of the arms",
+        "golfswing_wrist_rate": "rate of turning of the club against the arms",
+        "golfswing_arm": "angle of the arms, measured from the direction to the target",
+        "golfswing_E1": "kinetic energy of the arms",
+        "golfswing_turned": "angle the arms have turned through",
+        "golfswing_cock": "angle between arms and club at the start",
+        "golfswing_m2": "mass of the club head",
+        "golfswing_m1": "mass of the arms, here 3 kg in one point",
+        "golfswing_L1": "length of the arms, here 0.67 m",
+        "golfswing_L2": "length of the club, here 1 m",
+        "golfswing_I1": "moment of inertia of the arms about the shoulders, 1.150 kg·m²",
+        "golfswing_W": "work of the shoulders",
+        "golfswing_W_all": "work of the shoulders and of gravity over half a turn",
+        "golfswing_I": "moment of inertia of the straight rod about the shoulders",
+        "golfswing_g": "acceleration of gravity in the plane tilted by 60°",
+        "golfswing_S": "sum of each mass times its distance from the shoulders"
+      },
+      "cases": {
+        "golfswing": {
+          "speed": {
+            "title": "47.07 m/s at the ball",
+            "setting": "The swing the page starts with.",
+            "reads": "At the ball the shaft stands vertical; the head’s speed is made up of the arms’ turning and the club’s. The source gives 47.0741 m/s.",
+            "why": "Tests the whole calculation against a published one with the same masses and lengths. That one gives the highest speed and not its value of gravity; hence 0.05 % deviation is allowed."
+          },
+          "arms": {
+            "title": "142.7 J remain in the arms",
+            "setting": "The swing the page starts with.",
+            "reads": "The kinetic energy of the arms when the club meets the ball.",
+            "why": "Tests the handover: before, there had been 166 J in the arms."
+          },
+          "shoulders": {
+            "title": "386 J from the shoulders",
+            "setting": "The swing the page starts with.",
+            "reads": "Work is torque times angle: 110 N·m until the arms have turned 201°.",
+            "why": "Tests where the arms are at the ball: 21° past straight down."
+          },
+          "late": {
+            "title": "A late push gains 5.6 %",
+            "setting": "15 N·m from the wrists once the arms have turned 120°.",
+            "reads": "For the best moment the source gives 5.6 % more than 47.0741 m/s, that is 49.71 m/s.",
+            "why": "Tests the push of the wrists and its timing. The source takes the highest speed, up to 0.08 m/s above the one with the shaft vertical; hence 0.2 % is allowed."
+          },
+          "standing": {
+            "title": "With 1.005 kg the arms would stand still",
+            "setting": "White’s simplest model, the club at a right angle to the arms.",
+            "reads": "With a head of this mass, all the energy of the arms passes into it.",
+            "why": "Tests the core: energy and angular momentum alone are enough for the club to take motion from the arms. By hand: 3 · 0.67 / (2 · 1 · 1) = 1.005."
+          },
+          "stiff": {
+            "title": "As a straight rod only 34.50 m/s",
+            "setting": "Arms and club in one line, 110 N·m, half a turn from top to bottom.",
+            "reads": "All the work of the shoulders and of gravity ends up in the turning of a single body.",
+            "why": "Provides the comparison: this much is missing when the club cannot run ahead of the arms.",
+            "step": "S = 7.312 · 0.326 + 0.394 · (0.615 + 0.753) = 2.923 kg·m; g′ = 9.80665 · sin 60° = 8.493 m/s². W = π · 110 + 2 · 8.493 · 2.923 = 395.2 J. I = 1.150 + 0.077 + 0.394 · 1.368² = 1.964 kg·m². So v = 1.72 · √(2 · 395.2 / 1.964) = 34.50 m/s."
+          }
+        }
+      }
+    }
+  }
+}

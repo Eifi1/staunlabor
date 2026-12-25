@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "highjump": {
+      "at": {
+        "bar": "Someone jumps over a bar on their back. You see the jump from the side and the bar from its end. The bright dot is the centre of mass, the dotted line its path.",
+        "you": "Start the jump. Then stretch the body out: how much lower does the bar have to be? Move the moment at which the body folds up again, too.",
+        "real": "Everything is computed: a body of eight pieces, as tall as finalists of a world championship and rising as far as was measured on them. How thick the body is, we assumed."
+      },
+      "view_scene": "A person from the side, bent backwards round a bar, with the centre of mass and its path; on the right a mat and a scale for the height",
+      "view_pass": "What is above the bar at every moment: a band between back and belly, the height of the centre of mass as an arc and the bar as a line",
+      "view_bend": "How far above or below the highest centre of mass the bar may lie, for every bend: two curves that rise steeply at first, then ever more gently, and fall slightly again at the very end",
+      "pass": {
+        "bar": "bar",
+        "centre": "centre of mass",
+        "axis_height": "height, in m",
+        "axis_time": "time after the highest point, in s",
+        "caption": "The place above the bar, moment by moment: the body passes it from head to feet. Its lower edge has to stay above the bar all the time. The centre of mass is there only for an instant."
+      },
+      "bend": {
+        "centre": "highest centre of mass",
+        "straight": "knees straight",
+        "axis_over": "highest bar, in cm",
+        "axis_bend": "bend of the body",
+        "caption": "How high the bar may lie, measured from the highest centre of mass, for the jump the page opens with. Solid: knees bent by 70°. Dashed: knees straight."
+      },
+      "play": {
+        "title": "Jump",
+        "hint": "Start the jump or move through it by hand. The picture opens at the highest point.",
+        "caption": "From the side and to scale. If the back touches the bar, it falls; that fall is only drawn and does not change the jump.",
+        "flat": "Stretched out",
+        "bent": "Bent",
+        "bend": "Bend of the body",
+        "bend_hint": "The backward angle between thighs and head, shared by hips, small of the back, chest and neck. It grows from take-off to the highest point.",
+        "knee": "Bend of the knees",
+        "knee_hint": "Bent knees let the lower legs hang down on the run-up side.",
+        "unbend": "Folding up",
+        "unbend_hint": "This long after the highest point the body begins to pull the legs up and forwards. It takes 0.2 s. Negative: before it.",
+        "speed": "Speed upwards",
+        "speed_hint": "At take-off. It alone decides how much higher the centre of mass still rises.",
+        "peak": "Highest point behind the bar",
+        "peak_hint": "0 means right above the bar. Negative: before it, the take-off was too far away.",
+        "bar": "Height of the bar",
+        "bar_hint": "Up to its upper edge.",
+        "at": "Time after the highest point",
+        "at_hint": "Through the jump by hand, from take-off to the mat.",
+        "tiles": "This jump",
+        "peak_tile": "Centre of mass at its highest",
+        "clear_tile": "Highest possible bar",
+        "board_tile": "Stretched out",
+        "board_note": "highest bar with the same take-off",
+        "upright_tile": "Upright",
+        "upright_note": "as high as the feet would get",
+        "hips_tile": "Hips above the centre of mass",
+        "hips_note": "at the highest point",
+        "turn_tile": "Turning on the way up",
+        "turn_note": "on average, from upright to flat",
+        "below_tile": "Body below the bar",
+        "below_note": "share of the mass, at this moment",
+        "status": {
+          "stays": "The bar stays up, as far as {{clear}} m.",
+          "falls": "The bar falls. Lowest: {{part}}, {{cm}} cm too low. Up to {{clear}} m it would stay.",
+          "above": "The centre of mass rises to {{peak}} m, {{cm}} cm more than this highest bar.",
+          "level": "The centre of mass rises to {{peak}} m, as high as this highest bar.",
+          "below": "The centre of mass rises only to {{peak}} m and stays {{cm}} cm below this highest bar.",
+          "part": {
+            "head": "the head",
+            "neck": "the neck",
+            "back": "the back",
+            "loin": "the small of the back",
+            "seat": "the seat",
+            "knees": "the backs of the knees",
+            "heels": "the heels",
+            "toes": "the feet"
+          }
+        }
+      },
+      "sweet": {
+        "trick": "Because that way the body can be laid round the bar piece by piece. It never has to be above it as a whole: head and shoulders are already sinking while the hips are over it and the legs are still to come. In this model at least 18 % of the mass is always lower than the bar at 2.30 m.",
+        "numbers": "The take-off fixes how high the centre of mass gets: 2.32 m here. What that is worth is decided by the posture. In this model it is enough for 2.31 m when bent, for 2.20 m stretched out, for 1.24 m upright. To clear 2.31 m stretched out one would need some 4.6 m/s upwards instead of this page’s 4.37.",
+        "timing": "The bend alone is not enough. If the body stays bent, the feet knock the bar off; if it folds too early, it sits on it. Beginning 0.1 s before instead of 0.1 s after the highest point costs 24 cm here, and 0.3 s after it almost as much.",
+        "why": "Backwards is not the only way. In the 1960s people jumped face down, in the straddle, and bent the body round the bar as well. According to the biomechanist Jesús Dapena the flop, the jump on one’s back, is 5 to 7 cm better over the bar than the last straddle, but loses about as much at take-off. It won, he says, because it is much easier to learn. Mats of foam made it possible: one lands on one’s back."
+      },
+      "model": {
+        "intro": "With the take-off the path of the centre of mass is settled. In the air no movement can lift it any more; lowering one part of the body only raises the others.",
+        "rise": "After take-off the centre of mass rises until its speed upwards is used up. 4.37 m/s bring 0.97 m, on top of the 1.35 m where it already is at take-off. This speed is chosen: 0.97 m is how far the finalists of the 2018 World Indoor Championships rose on average. The same study measured 4.62 m/s on them, which would give 1.09 m. So the two means do not quite fit each other.",
+        "centre": "The centre of mass is the mean of all parts of the body, each counted by its mass. It need not lie within the body: in a bow it lies in the hollow.",
+        "bent": "At the highest point the hips lie 14 cm above the centre of mass in this model. But the body reaches about 12 cm further down there. So the centre of mass comes close to the bar, yet in the jump the page opens with it stays 1 cm above the highest possible one.",
+        "clear": "The body passes the bar. The lowest place at which the back goes through the bar’s plane is the highest bar that stays up.",
+        "measured": "It is often said that the centre of mass passes under the bar. That is possible: at 3.4 m/s it stays about 1 cm below the highest bar in the model. It is not usual. In the final of the World Indoor Championships of 2018 the centres of mass of seven men rose to 2.33 m on average, with bars at about 2.25 m. According to Dapena the highest possible bar usually lies below the highest centre of mass; for one of his jumpers the two were level.",
+        "straddle": "The price of the flop: at take-off arms and leg swing less high than in the straddle, and the centre of mass starts lower. According to Dapena a faster run-up makes up for it. The curve of the run-up helps to be low before take-off and to lean away from the bar; that is how the rotation comes about.",
+        "to_somersault": "In a somersault, too, the posture decides what becomes of the same take-off:",
+        "to_standup": "Where the centre of mass lies already matters when getting up from a chair:"
+      },
+      "computed": {
+        "body": "Eight pieces: head, three pieces of trunk, thighs, lower legs, feet, and the arms along the back. Their masses and centres come from a table of measured men, stretched to 1.94 m, the mean height of seven finalists. The lengths of head, trunk and legs we set ourselves; they have not been checked against a source.",
+        "path": "The centre of mass flies evenly towards the bar, at 2.67 m/s, and falls away from the highest point on both sides.",
+        "momentum": "In the air the angular momentum stays the same. If one piece moves against the others, the whole body turns faster or slower accordingly. The angular momentum is chosen here so that the body is upright at take-off and lies flat at the highest point.",
+        "turn": "A quarter turn in the time to the highest point: at 4.37 m/s that is 0.45 s, and some 200° a second on average.",
+        "steps": "The turn is worked out in small steps, 110 up to the highest point and 150 after it. In each step the page looks which of 85 places of the back goes through the bar’s plane, and how high.",
+        "assumed": "Assumed are how thick the body is, 24 cm at the hips, the length of arms and feet, the even sharing of the bend, and how the folding goes. Every centimetre of thickness downwards costs a centimetre of bar: so the model cannot say for certain whether the centre of mass passes just above or just below it.",
+        "left_out": "Left out are the run-up and the push, the turn about the long axis on the way up, everything sideways, and the air. Arms and lead leg are not up at take-off, so the figure hovers a little at the start. Real bars may be brushed, as long as they stay up."
+      },
+      "symbols": {
+        "H": "greatest height of the centre of mass",
+        "h0": "height of the centre of mass at take-off, 1.35 m",
+        "v": "speed upwards at take-off",
+        "g": "acceleration of free fall, 9.80665 m/s²",
+        "rS": "place of the centre of mass",
+        "ri": "place of one piece of the body (its own centre)",
+        "share": "this piece’s share of the mass",
+        "hL": "highest bar that stays up",
+        "zR": "height of the back in the bar’s plane, at the time t",
+        "place": "distance of the centre of mass from the bar’s plane, and its height",
+        "u": "speed towards the bar, 2.67 m/s",
+        "t": "time after the highest point",
+        "x0": "how far behind the bar the highest point lies",
+        "L": "angular momentum about the centre of mass",
+        "I": "moment of inertia in this posture",
+        "omega": "rate at which the whole body turns",
+        "Li": "angular momentum held by the pieces’ movement against each other",
+        "omega_mean": "mean turning on the way up"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "highjump_H": "greatest height of the centre of mass",
+        "highjump_h0": "height of the centre of mass at take-off, 1.35 m",
+        "highjump_v": "speed upwards at take-off",
+        "highjump_g": "acceleration of free fall, 9.80665 m/s²",
+        "highjump_hL": "highest bar that stays up",
+        "highjump_u": "speed towards the bar, 2.67 m/s",
+        "highjump_t": "time after the highest point",
+        "highjump_hS": "height of the centre of mass in standing",
+        "highjump_h": "body height",
+        "highjump_mi": "one piece’s share of the mass",
+        "highjump_zi": "height of this piece’s own centre",
+        "highjump_zih": "height of this piece’s own centre, from the hips",
+        "highjump_zk": "height of a joint, counted from the hips",
+        "highjump_lk": "length of the piece of trunk to the next joint",
+        "highjump_beta": "bend in each of the four joints",
+        "highjump_d": "height of the hips above the centre of mass",
+        "highjump_zH": "height of the hips",
+        "highjump_z": "height of a place of the back, from the highest centre of mass",
+        "highjump_s": "this place along the body, from the centre of mass towards the head",
+        "highjump_r": "half the body’s thickness at this place",
+        "highjump_omega": "rate of turning, a quarter turn up to the highest point"
+      },
+      "cases": {
+        "highjump": {
+          "rise": {
+            "title": "0.97 m upwards",
+            "setting": "4.62 m/s upwards, the mean of the successful attempts in the World Indoor final of 2018.",
+            "reads": "Films were used to measure how much further the centre of mass rose after take-off.",
+            "why": "Checks the rise. 13 % are allowed: the study’s own means do not quite fit each other, for 4.62 m/s lift by 1.09 m."
+          },
+          "standing": {
+            "title": "The centre of mass at 56 % of the height",
+            "setting": "The page’s body, upright and straight.",
+            "reads": "In an experiment by students the men’s centre of mass lay at 0.560 of the body height on average.",
+            "why": "Checks whether the eight pieces make a believable body. 2 % are allowed."
+          },
+          "hips": {
+            "title": "The hips 14 cm above the centre of mass",
+            "setting": "The jump the page opens with, at its highest point.",
+            "reads": "In the final of 2018 the pelvis got to 2.47 m on average, the centre of mass to 2.33 m.",
+            "why": "Checks whether the opening bend fits real jumps. 10 % are allowed, for the single values scatter by 4 to 7 cm."
+          },
+          "level": {
+            "title": "Bar and centre of mass level",
+            "setting": "The jump the page opens with.",
+            "reads": "In a study of 1980 Dapena filmed a jumper who cleared the bar although his centre of mass rose only to its height.",
+            "why": "Checks the page’s main point: a bent body clears almost as much as its centre of mass rises. 1 % is allowed, a good 2 cm here."
+          },
+          "bow": {
+            "title": "A bow of 100°",
+            "setting": "Body bent by 100°, knees straight.",
+            "reads": "A table gives the mass of every piece of the body and where its centre lies.",
+            "why": "Checks where the centre of mass of a bent body lies.",
+            "step": "Starting at the hips, one piece is put to the next, each tilted by 25° more. Every height times its share of the mass, all added up: that is how far the centre of mass lies below the hips."
+          },
+          "board": {
+            "title": "Stretched out over 2.20 m",
+            "setting": "No bend, knees straight, otherwise the jump the page opens with.",
+            "reads": "A thrown body rises to v²/(2g); a table gives the mass and the centre of every piece of the body.",
+            "why": "Checks the whole flight and the highest bar. One part in 100,000 is allowed: the page works in steps, to some hundredths of a millimetre.",
+            "step": "A straight body turns evenly, a quarter turn up to the highest point. For 2800 places of its back the moment at which they cross the bar’s plane is found by halving. The lowest of these heights counts."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "rulerbuzz": {
+      "at": {
+        "pluck": "Ponga una regla en la mesa de modo que sobresalga una parte. Apriétela contra el borde, doble hacia abajo el extremo libre y suéltelo. Si sobresale mucho, la ve oscilar; si la mete más, la oscilación se convierte en un sonido, y ese sonido sube.",
+        "you": "Aquí pulsa dos reglas a la vez: una que usted ajusta y, debajo, la misma sobresaliendo la mitad. Cuente cuántas veces oscila la corta mientras la larga oscila una vez."
+      },
+      "view_scene": "Dos reglas vistas de lado, cada una sujeta a una mesa con un dedo; la de abajo sobresale la mitad que la de arriba, y ambas oscilan",
+      "view_trace": "La posición de las dos puntas durante dos oscilaciones de la regla larga",
+      "view_tones": "La frecuencia según la longitud que sobresale para acero, haya y poliestireno: baja primero de golpe y después cada vez más despacio",
+      "scene": {
+        "table": "Mesa",
+        "finger": "Dedo",
+        "tone": "{{long}} cm: {{hz}} Hz"
+      },
+      "chart": {
+        "axis_time": "milisegundos desde que se suelta",
+        "axis_length": "cm fuera del borde",
+        "whole": "la ajustada",
+        "half": "la mitad de larga",
+        "trace_caption": "Dónde están las dos puntas: 0 es el plano de la mesa, −1 el punto donde se soltaron. Con el dedo en el borde las oscilaciones son suaves. Con el dedo más atrás, el arco de arriba dura más que el de abajo y, a partir de 1 cm del borde más o menos, también llega más alto.",
+        "tones_caption": "La frecuencia según la longitud para tres reglas de 1 mm de grosor, sujetas en el borde. A trazos, 20 Hz: por debajo el oído ya no oye un tono."
+      },
+      "play": {
+        "title": "Pulsar y contar",
+        "hint": "Cambie primero la longitud y compare las dos frecuencias. Aparte después el dedo del borde.",
+        "caption": "{{times}} veces más lento, con la oscilación ampliada. Tras 40 oscilaciones de la regla larga se pulsan de nuevo.",
+        "length": "Longitud que sobresale",
+        "length_hint": "Del borde de la mesa a la punta de la regla de arriba. La de abajo sobresale la mitad.",
+        "gap": "Dedo detrás del borde",
+        "gap_hint": "Con 0 el dedo aprieta justo en el borde. Si no, la regla se despega del borde al subir y lo golpea al volver.",
+        "thickness": "Grosor",
+        "thickness_hint": "El doble de gruesa significa el doble de rápida. La anchura no importa.",
+        "material": "Material",
+        "steel": "Acero",
+        "beech": "Haya",
+        "polystyrene": "Poliestireno",
+        "whole": "Regla ajustada",
+        "half": "Regla la mitad de larga",
+        "up": "Punta arriba",
+        "up_note": "frecuencia de la regla en el aire",
+        "down": "Punta abajo",
+        "down_note": "frecuencia de la regla sobre el borde",
+        "lost": "A armónicos, larga",
+        "lost_half": "A armónicos, corta",
+        "lost_note": "de la energía en cada cambio",
+        "sound_hint": "Primero la regla larga y luego la corta, a su altura real e igual de fuertes, mientras corre la película. Los altavoces pequeños apenas reproducen los tonos graves.",
+        "status": {
+          "edge": "El dedo aprieta en el borde: la regla la mitad de larga oscila exactamente cuatro veces más rápido.",
+          "behind": "El dedo aprieta detrás del borde: la regla la mitad de larga oscila solo {{ratio}} veces más rápido."
+        },
+        "heard": {
+          "both": "Las dos oscilan lo bastante rápido para oír un tono.",
+          "short": "La larga oscila menos de 20 veces por segundo y su tono fundamental es demasiado grave para oírlo; el de la corta sí se oye.",
+          "none": "Las dos oscilan menos de 20 veces por segundo y su tono fundamental es demasiado grave para oírlo."
+        }
+      },
+      "model": {
+        "tone_intro": "La parte que sobresale es una viga sujeta por un extremo y libre por el otro. Al doblarla, su rigidez la devuelve; su masa la lleva más allá del centro.",
+        "tone": "La frecuencia de la oscilación más lenta. La longitud está al cuadrado en el denominador: la mitad de larga, cuatro veces más rápida. El grosor cuenta una vez; la anchura, nada, porque una regla más ancha es más rígida y más pesada en la misma medida.",
+        "tone_numbers": "Una regla de acero de 1 mm de grosor que sobresale 15 cm oscila a 36,1 Hz; con 7,5 cm, a 144,5 Hz.",
+        "round_intro": "Si el dedo aprieta algo detrás del borde, dos reglas se turnan. Con la punta arriba, la regla se despega del borde y oscila desde el dedo, así que es más larga. Al bajar golpea el borde, y solo la parte de delante sigue oscilando mucho.",
+        "round": "Una oscilación completa consta de media de cada clase. Dura la media de los dos períodos.",
+        "round_numbers": "Con el dedo 1 cm detrás del borde, la regla del principio tiene 31,7 Hz arriba y 35,0 Hz abajo, en conjunto 33,3 Hz. La mitad de larga llega a 123,0 Hz, 3,7 veces más en lugar de cuatro.",
+        "slap": "En cada cambio el movimiento no encaja del todo en la nueva forma. Lo que no encaja pasa a vibraciones más rápidas, los armónicos superiores. En el modelo, con el dedo 1 cm detrás del borde, es el 0,1 % de la energía en la regla larga y el 0,5 % en la corta; con 3 cm ya son el 1,0 % y el 3,6 %."
+      },
+      "computed": {
+        "edge_intro": "Mientras la regla está sobre el borde, está empotrada en el dedo, apoyada en el borde y libre en la punta. La inclinación y la flexión deben ser iguales a ambos lados del borde. De ahí sale una ecuación para la frecuencia que solo se resuelve acotando la respuesta.",
+        "edge": "Se busca la x más pequeña. Su cuadrado ocupa el lugar de 3,516 en la fórmula de la frecuencia. Cuando el dedo llega al borde, x vale 1,8751, cuyo cuadrado es 3,516.",
+        "chosen": "Hemos elegido lo rápido que se apaga la oscilación: un factor de calidad de 50, el extremo inferior de lo que Selfridge y sus coautores dejan ajustar en su modelo de sonido. La rigidez y la densidad son valores de tablas; su regla puede ser distinta.",
+        "left_out": "Hemos omitido qué hacen los armónicos tras un golpe y cómo cambian el siguiente, que la regla también se mueve detrás del dedo, que un dedo cede, y el sonido de la mesa. Por eso una regla real suena más áspera.",
+        "sound": "Lo que se oye es la aceleración de la punta, sin los armónicos del golpe. El sonido permanece apagado hasta que usted lo activa; no se guarda ni se envía nada."
+      },
+      "sweet": {
+        "answer": "Una regla más corta es mucho más rígida y además más ligera. Con la mitad de longitud hace falta ocho veces más fuerza para doblar la punta lo mismo, y solo oscila la mitad de la masa. Juntos dan dieciséis, y la frecuencia crece con su raíz cuadrada: cuatro veces más alta, es decir, dos octavas.",
+        "string": "Una cuerda reducida a la mitad suena solo el doble de aguda, una octava. A ella la devuelve su tensión; a la regla, su propia rigidez.",
+        "material": "El acero es 17 veces más rígido que el haya, pero también 11 veces más pesado. Por eso, con igual grosor y longitud, suena solo 1,24 veces más agudo. El poliestireno es ligero, pero muy blando, y se queda muy atrás. Una regla de acero de 1 mm de grosor, sujeta en el borde, oscila menos de 20 veces por segundo a partir de unos 20 cm: su tono fundamental es entonces demasiado grave para oírlo.",
+        "table": "¿Y el zumbido? Viene de la mesa. Si el dedo no aprieta justo en el borde, la regla lo golpea en cada oscilación. Ese juego da a la regla su sonido característico, escriben Selfridge y sus coautores, que en 2022 lo recrearon como efecto sonoro.",
+        "fork": "Dos vigas así que oscilan una contra otra son un diapasón:",
+        "bars": "Y así suenan las barras libres por ambos extremos:"
+      },
+      "symbols": {
+        "f": "frecuencia, oscilaciones por segundo",
+        "d": "grosor de la regla",
+        "L": "longitud fuera del borde",
+        "E": "módulo de Young, la rigidez del material",
+        "rho": "densidad del material",
+        "fo": "frecuencia de la regla con la punta arriba",
+        "fu": "frecuencia de la regla con la punta abajo",
+        "x": "número de la oscilación de la parte que sobresale",
+        "p": "el mismo número para la parte entre el dedo y el borde",
+        "a": "distancia del dedo al borde"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rulerbuzz_f": "frecuencia, oscilaciones por segundo",
+        "rulerbuzz_d": "grosor de la regla",
+        "rulerbuzz_L": "longitud fuera del borde",
+        "rulerbuzz_E": "módulo de Young, la rigidez del material",
+        "rulerbuzz_rho": "densidad del material",
+        "rulerbuzz_fo": "frecuencia de la regla con la punta arriba",
+        "rulerbuzz_fu": "frecuencia de la regla con la punta abajo",
+        "rulerbuzz_a": "distancia del dedo al borde",
+        "rulerbuzz_Lo": "longitud del dedo a la punta",
+        "rulerbuzz_Lu": "longitud de una regla sujeta en el borde que oscila igual de rápido"
+      },
+      "cases": {
+        "rulerbuzz": {
+          "tone": {
+            "title": "El tono de 15 cm de acero: 36,1 Hz",
+            "setting": "Acero, 1 mm de grosor, 15 cm fuera del borde, el dedo en el borde.",
+            "reads": "Wikipedia da el número 3,5160 para la viga empotrada por un extremo, y el segundo momento de área b·h³/12 para una sección rectangular.",
+            "why": "Comprueba el tono más grave de la regla, del que sale todo lo demás."
+          },
+          "half": {
+            "title": "La mitad de larga, cuatro veces más alta",
+            "setting": "Acero, 1 mm de grosor, 15 cm y 7,5 cm fuera del borde, el dedo en el borde.",
+            "reads": "Según Wikipedia, la longitud está al cuadrado en el denominador.",
+            "why": "Comprueba la respuesta a la pregunta de esta página."
+          },
+          "thick": {
+            "title": "El doble de gruesa, el doble de alta",
+            "setting": "Acero, 2 mm en lugar de 1 mm de grosor, 15 cm fuera del borde, el dedo en el borde.",
+            "reads": "Selfridge y sus coautores usan el radio de giro h/√12 de un rectángulo; la frecuencia es proporcional a él.",
+            "why": "Comprueba cómo cuenta el grosor."
+          },
+          "beech": {
+            "title": "Una regla de madera: 87,4 Hz",
+            "setting": "Haya, 3 mm de grosor, 15 cm fuera del borde, el dedo en el borde.",
+            "reads": "Selfridge y sus coautores dan el número 1,8751 para la barra empotrada; la Wood Database, 11,86 GPa y 720 kg/m³ para el haya americana.",
+            "why": "Comprueba un segundo material con una segunda fuente."
+          },
+          "edge": {
+            "title": "Sobre el borde: un cuarto de la distancia más larga",
+            "setting": "Acero, 1 mm de grosor, 15 cm fuera del borde, el dedo 0,5 cm detrás; la punta abajo.",
+            "reads": "Selfridge y sus coautores describen cómo la regla golpea la mesa y el borde forma una segunda viga, más corta.",
+            "why": "Comprueba la regla apoyada en el borde: 35,5 Hz.",
+            "step": "Detrás del borde, hasta el dedo, la regla cede un poco. Con una distancia a pequeña, esto baja la frecuencia en la parte a/(2L), como si la regla fuera a/4 más larga. Es solo el primer paso de una aproximación; de ahí la tolerancia del 0,1 %."
+          },
+          "round": {
+            "title": "Dos medias oscilaciones: 33,3 Hz",
+            "setting": "Acero, 1 mm de grosor, 15 cm fuera del borde, el dedo 1 cm detrás.",
+            "reads": "Selfridge y sus coautores: arriba, la regla oscila en toda su longitud; al pasar golpea la mesa, y abajo oscila la parte que sobresale.",
+            "why": "Comprueba el tono cuando el aire y la mesa se turnan.",
+            "step": "Arriba, la regla mide 16 cm; abajo actúa como si midiera 15,25 cm. De cada período cuenta la mitad. Como el cuarto es una aproximación, se admite una desviación del 0,1 %."
+          }
+        }
+      }
+    }
+  }
+}

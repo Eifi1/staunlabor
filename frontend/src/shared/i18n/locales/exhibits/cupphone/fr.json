@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "cupphone": {
+      "at": {
+        "cups": "Deux gobelets en carton et un fil de coton entre eux : ce téléphone n’a besoin de rien d’autre, pas même d’électricité. Une personne parle à voix basse dans l’un des gobelets, l’autre porte le second à son oreille.",
+        "taut": "Le fil doit être tendu et ne rien toucher. Laissez-le pendre, ou saisissez-le au milieu, et la conversation est finie.",
+        "you": "Vous voyez ici les deux chemins de la voix à la fois, celui du fil et celui de l’air. Tirez ensuite aussi fort que possible : est-ce que cela aide ?"
+      },
+      "view_scene": "Deux personnes avec chacune un gobelet, le fil entre elles ; une secousse court le long du fil pendant que le son s’étend en cercles dans l’air",
+      "view_levels": "Le niveau de la voix à chaque distance : par le fil il baisse lentement, par l’air très vite",
+      "view_pull": "Ce qui arrive dans un gobelet du son de l’autre, selon la traction sur le fil : le plus vers 0,6 à 1 N",
+      "scene": {
+        "time": "Temps : {{n}} ms",
+        "thread": "Fil : {{n}} dB",
+        "air": "Air : {{n}} dB",
+        "nothing": "Fil : rien"
+      },
+      "chart": {
+        "axis_distance": "Distance, m",
+        "axis_pull": "Traction, N",
+        "thread": "par le fil",
+        "air": "par l’air",
+        "levels_caption": "Les points sont votre téléphone. La ligne en tirets à 30 dB représente un lieu calme ; cette limite est notre hypothèse. Si le fil est tenu ou détendu, sa ligne manque. Si un fil plus long touchait le sol, la ligne s’arrête là.",
+        "pull_caption": "Niveau dans le gobelet de la personne qui écoute par rapport à celui de la personne qui parle, avec 7,5 m de fil. Neuf valeurs que nous avons lues, à 1 dB près environ, sur la courbe qu’Onizuka a tracée par ses points de mesure dans la figure 8. Certains points s’en écartent d’environ 2 dB."
+      },
+      "play": {
+        "title": "Parlez à voix basse",
+        "hint": "Regardez d’abord quel chemin est le plus rapide et ce qui arrive à l’oreille. Tenez ensuite le fil et, à la fin, tirez fort.",
+        "caption": "Un son, très ralenti : dans le film, le trajet par l’air dure toujours six secondes. La secousse dans le fil est très agrandie. L’anneau autour de la tête montre que le son est arrivé et se détache du silence. Les hauteurs sont à l’échelle, la distance est comprimée.",
+        "thread": "Le fil est",
+        "pull": "Traction sur le fil",
+        "pull_hint": "1 N est à peu près le poids d’une tablette de chocolat de 100 g.",
+        "length": "Longueur du fil",
+        "length_hint": "Le fil a été mesuré de 5 à 60 m. Au-delà, nous continuons le calcul de la même façon.",
+        "level": "Voix à 1 m",
+        "level_hint": "30 dB, c’est un chuchotement, 60 dB une conversation ordinaire. D’un chuchotement, un vrai fil apporte moins que ce qui est indiqué ici : il est riche en sons aigus.",
+        "thread_db": "À l’oreille par le fil",
+        "air_db": "À l’oreille par l’air",
+        "thread_ms": "Arrivée par le fil",
+        "air_ms": "Arrivée par l’air",
+        "pluck_ms": "Un pincement arriverait après",
+        "pluck_note": "en travers du fil, pas le long",
+        "sag": "Flèche au milieu",
+        "unsteady": "avec une traction si faible, l’onde était instable lors de la mesure",
+        "threads": {
+          "free": "tendu",
+          "held": "tenu",
+          "slack": "détendu"
+        },
+        "status": {
+          "heard": "Dans le modèle, le fil apporte la voix à l’oreille avec environ {{thread}} dB. Par l’air, il en arriverait environ {{air}} dB, qui se perdraient dans le calme supposé.",
+          "both": "Dans le modèle, le fil apporte la voix à l’oreille avec environ {{thread}} dB. On l’entend aussi par l’air, avec environ {{air}} dB.",
+          "faint": "Le fil transmet, mais il n’arrive qu’environ {{thread}} dB : trop peu pour le calme supposé. Par l’air, ce serait environ {{air}} dB.",
+          "slack": "Le fil est détendu. Le gobelet ne fait que bouger le bout lâche, et rien n’arrive. Par l’air, ce serait environ {{air}} dB.",
+          "ground": "Si long et si peu tiré, le fil touche le sol au milieu, et dans le modèle rien ne passe à cet endroit. Avec cette traction, il resterait libre jusqu’à une longueur de {{longest}} m. Par l’air, ce serait environ {{air}} dB.",
+          "held": "La main tient fermement le fil et, dans le modèle, rien n’arrive derrière elle. Par l’air, ce serait environ {{air}} dB."
+        }
+      },
+      "model": {
+        "along_intro": "La voix fait trembler le fond du gobelet, et le fond tire sur le fil : tantôt un peu plus, tantôt un peu moins. Ce plus et ce moins de traction courent le long du fil. Ses particules bougent dans la direction où avance l’onde ; on appelle cela une onde longitudinale. Le son dans l’air en est une aussi.",
+        "along": "Une onde longitudinale est rapide dans une matière raide et légère. La traction sur le fil n’apparaît pas dans la formule.",
+        "along_numbers": "Dans du fil de coton, on a mesuré 3230 m/s, un peu plus de neuf fois les 343 m/s de l’air. Sur 30 m, cela fait 9,3 ms au lieu de 87 ms.",
+        "across": "Si l’on pince le fil, une autre onde court, en travers comme sur une corde de guitare. Elle devient plus rapide quand on tire plus fort.",
+        "across_numbers": "Avec une traction de 1 N, il lui faudrait 244 ms pour 30 m. Quand Onizuka a tiré plus fort, l’écho dans le fil est revenu tout aussi vite. La voix court donc le long du fil.",
+        "air_intro": "Dans l’air, le son s’étend de tous les côtés. La même énergie se répartit sur une sphère toujours plus grande.",
+        "air": "Le niveau par l’air : il baisse de 6 dB à chaque doublement de la distance. À 30 m, l’intensité n’est plus qu’un neuf-centième de celle à 1 m.",
+        "thread_intro": "Dans le fil, il n’y a pas de côtés vers lesquels l’onde pourrait s’étendre. Elle ne perd que ce que le fil lui-même avale : 0,1 dB par mètre d’après la mesure. Après 30 m, il reste encore la moitié de l’énergie.",
+        "thread": "Le niveau par le fil. Les 26 dB sont l’avance prise dans le gobelet : son fond n’est, selon notre hypothèse, qu’à 5 cm de la bouche. Le terme e(T) réunit les deux gobelets et les 7,5 premiers mètres de fil ; il vient de la mesure.",
+        "thread_numbers": "Une voix de 45 dB a 71 dB dans le gobelet. Les gobelets et le fil en retirent environ 6 dB à 1 N et 30 m, il reste 65 dB. Par l’air, ce serait 15 dB.",
+        "sag_intro": "Un fil a un poids et pend toujours un peu. Là où il touche le sol, le mouvement se perd.",
+        "sag": "La flèche au milieu : elle croît avec le carré de la longueur et diminue avec la traction.",
+        "sag_numbers": "Avec 1 N, le fil pend de 7 cm sur 30 m et de 81 cm sur 100 m. Si les deux personnes tiennent leur gobelet à 1,2 m de haut, il touche le sol à partir de 122 m."
+      },
+      "symbols": {
+        "c": "vitesse de l’onde longitudinale",
+        "E": "raideur de la matière du fil (module de Young)",
+        "rho": "masse volumique de la matière du fil",
+        "v": "vitesse de l’onde transversale",
+        "T": "traction sur le fil",
+        "mu": "masse du fil par mètre",
+        "SA": "niveau à l’oreille par l’air",
+        "S": "niveau de la voix à 1 m",
+        "L": "longueur du fil, distance entre les personnes",
+        "SF": "niveau à l’oreille par le fil",
+        "e": "niveau dans le second gobelet par rapport au premier, avec 7,5 m de fil",
+        "d": "flèche au milieu",
+        "g": "accélération de la pesanteur"
+      },
+      "computed": {
+        "source": "Tout ce que fait le fil ici repose sur un seul travail : en 1986, à Osaka, Shiro Onizuka a mesuré des téléphones faits de gobelets en carton et de fil de coton, avec un haut-parleur dans un gobelet et des microphones dans les deux. D’autres fils et gobelets donnent d’autres nombres. Une seconde série du même travail s’écarte de notre calcul de 5 dB au plus.",
+        "chosen": "Sont supposés les 5 cm entre la bouche et le fond du gobelet, la hauteur de 1,2 m et les 30 dB du lieu calme. Qu’une bouche si proche rayonne comme un point est une idée grossière ; les 26 dB sont donc une estimation. Pour le chemin par l’air, nous calculons comme si la personne parlait sans gobelet devant la bouche.",
+        "pitch": "Les niveaux valent pour des sons de 100 à 1000 Hz. Au-delà, le fil devenait vite moins bon lors de la mesure. Une voix sonne donc plus sourde par le fil, et un chuchotement, qui contient beaucoup de sifflements plus aigus, arrive plus faible que calculé.",
+        "left_out": "Sont laissés de côté le sol, les murs et le vent sur le chemin de l’air. Un léger contact laisserait en réalité passer quelque chose ; notre main tient le fil bien ferme."
+      },
+      "sweet": {
+        "answer": "Le gobelet recueille la voix avant qu’elle se disperse. Son fond en fait une traction qui augmente et diminue, et celle-ci court le long du fil jusqu’à l’autre gobelet. Le fond de celui-ci bouge au même rythme et en refait du son. L’astuce, c’est le fil comme chemin étroit : ce qui se perd de tous côtés dans l’air reste rassemblé en lui.",
+        "account": "À 30 m et avec une traction de 1 N, le fil apporte dans le modèle environ 49 dB de plus que l’air. 26 dB viennent du gobelet si proche de la bouche, et 29,5 dB du fait que le son ne s’étend pas. Environ 6 dB se perdent de nouveau dans les gobelets et le fil.",
+        "along": "Le fil doit être tendu parce qu’il ne peut que tirer, pas pousser. S’il pend, le gobelet ne fait que reprendre du fil lâche. Si une main le tient, le mouvement s’arrête à elle.",
+        "pull": "Mais plus tendu n’est pas mieux. Lors de la mesure, il en arrivait le plus vers 0,6 à 1 N, le poids de 60 à 100 g ; Onizuka lui-même parle d’environ 100 g. Si l’on tire avec 9,8 N au lieu de 1 N, le poids d’un kilogramme, il y a 18 dB de moins. La mesure seule ne permettait pas de dire pourquoi. Onizuka suppose que le fond d’un gobelet trop tendu ne vibre presque plus et qu’un fil trop lâche a du jeu.",
+        "far": "Et jusqu’où cela va-t-il ? Lors d’un essai au bord d’une rivière, Onizuka comprenait encore clairement la parole à 800 m. Puis le fil a cassé.",
+        "whisper": "Deux grandes paraboles gardent elles aussi un chuchotement rassemblé, sans aucun fil :",
+        "string": "Et voici l’autre onde, celle en travers du fil :"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cupphone": {
+          "echo": {
+            "title": "L’écho dans le fil : 37,4 ms",
+            "setting": "Un fil tendu de 60,4 m ; un son bref fait l’aller-retour.",
+            "reads": "Onizuka a mesuré 37,4 ms pour l’aller-retour, sur deux enregistrements.",
+            "why": "Vérifie à quelle vitesse la voix court dans le fil."
+          },
+          "pluck": {
+            "title": "L’onde transversale : 175 m/s",
+            "setting": "Une traction du poids de 200 g sur un fil de 0,064 g par mètre.",
+            "reads": "Onizuka calcule 175 m/s pour ce fil et en conclut que la voix, bien plus rapide, ne court pas en travers.",
+            "why": "Vérifie la formule du pincement."
+          },
+          "decay": {
+            "title": "Ce qu’avale un mètre de fil",
+            "setting": "La même traction ; on compare 10 m et 60 m de fil.",
+            "reads": "Onizuka : 0,1 dB par mètre correspond à une constante d’amortissement de 0,023 par mètre.",
+            "why": "Vérifie que chaque mètre de fil prend la même part."
+          },
+          "doubling": {
+            "title": "Deux fois plus loin par l’air : 6,02 dB de moins",
+            "setting": "Une voix de 45 dB, entendue à 30 m et à 60 m.",
+            "reads": "Selon Wikipédia, la pression sonore d’une source ponctuelle diminue de moitié quand la distance double ; le niveau baisse de 6,02 dB.",
+            "why": "Vérifie le chemin par l’air."
+          },
+          "sag": {
+            "title": "La flèche : 7,3 cm",
+            "setting": "30 m de fil, tirés avec 1 N.",
+            "reads": "Selon Wikipédia, un câble sous une charge régulière pend en parabole : y = w/(2T)·x².",
+            "why": "Vérifie quand le fil touche le sol.",
+            "step": "On met dans la parabole la moitié de la longueur, 15 m, et le poids du fil tiré de sa masse de 0,066 g par mètre. La formule vaut pour une petite flèche."
+          },
+          "gain": {
+            "title": "Le gain sur l’air : 46,8 dB",
+            "setting": "Une voix de 45 dB, 30 m de fil, une traction du poids de 200 g.",
+            "reads": "La courbe de la figure 8 d’Onizuka montre environ −6,5 dB à 200 g ; s’y ajoutent 0,1 dB par mètre et la loi de l’air.",
+            "why": "Vérifie tout le calcul, de la bouche à l’oreille.",
+            "step": "De 5 cm à 30 m, l’air perd 55,6 dB. On en retire 6,5 dB pour les gobelets avec 7,5 m de fil et 2,25 dB pour les 22,5 m restants."
+          }
+        }
+      },
+      "symbols": {
+        "cupphone_t": "temps de l’aller-retour",
+        "cupphone_L": "longueur du fil",
+        "cupphone_c": "vitesse de l’onde longitudinale",
+        "cupphone_v": "vitesse de l’onde transversale",
+        "cupphone_T": "traction sur le fil",
+        "cupphone_mu": "masse du fil par mètre",
+        "cupphone_I": "intensité après le trajet x",
+        "cupphone_I0": "intensité au départ",
+        "cupphone_a": "constante d’amortissement",
+        "cupphone_x": "trajet dans le fil",
+        "cupphone_dS": "différence des niveaux",
+        "cupphone_d": "flèche au milieu",
+        "cupphone_g": "accélération de la pesanteur",
+        "cupphone_G": "gain du fil par rapport à l’air",
+        "cupphone_e": "niveau dans le second gobelet par rapport au premier, avec 7,5 m de fil"
+      }
+    }
+  }
+}

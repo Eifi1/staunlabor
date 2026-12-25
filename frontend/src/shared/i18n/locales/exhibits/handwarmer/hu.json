@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "handwarmer": {
+      "at": {
+        "bag": "Lapos szövettasak, légmentesen csomagolva. Vaspor, víz, só, aktív szén van benne, és valami, ami a vizet megtartja.",
+        "open": "Kibontva felmelegszik, elem és láng nélkül, és sok órán át meleg marad. Utána elhasználódott.",
+        "you": "Állítsa be, mennyi levegő jut át a szöveten, és hagyja futni az időt. Néha csomagolja vissza légmentesen a tasakot."
+      },
+      "view_scene": "A tasak a vasszemcsékkel, szürkén vagy már rozsdabarnán; oldalról oxigén érkezik",
+      "view_temp": "A tasak hőmérséklete 48 órán át",
+      "view_trick": "A tasak teljesítménye 48 órán át kevés, közepes és sok levegővel",
+      "scene": {
+        "rusted": "{{n}} % rozsdás"
+      },
+      "chart": {
+        "axis_temp": "Hőmérséklet (°C)",
+        "axis_power": "Teljesítmény (W)",
+        "axis_hours": "Kibontás óta eltelt órák",
+        "air": "{{l}} L/h levegő",
+        "caption": "Erős vonal: ami már megvolt, halvány: ami még jön. Szaggatott: 40 °C, innen számít melegnek a tasak. Kék sáv: a légmentes burokban töltött órák.",
+        "trick_caption": "Háromszor ugyanannyi vas, három különböző szövet. Ha mindegyik tasak a végéig fut, a három görbe alatti terület egyforma: 155 kJ."
+      },
+      "play": {
+        "title": "Kibontani és rozsdásodni hagyni",
+        "hint": "Indítsa el az időt. Azután próbálja ki a sok levegőt, a vékony ruhát és a hideg helyet.",
+        "caption": "A pontpárok oxigént jelölnek. Minél több vas rozsdásodik, annál gyorsabban jönnek, és annál több szemcse barnul meg. A valóságban a szemcsék sokkal többen vannak és sokkal kisebbek.",
+        "shut": "Légmentesen becsomagolni",
+        "unpack": "Újra kibontani",
+        "air": "Levegő a szöveten át",
+        "air_hint": "Ennyi friss levegő jut egy óra alatt a vashoz. A jelölés: 2,7 liter, mint ezen az oldalon.",
+        "cloth": "Ruha a tasak körül",
+        "cloth_hint": "Visszatartja a hőt. A modellben a levegő mennyiségén nem változtat.",
+        "around": "Hőmérséklet a ruha körül",
+        "around_hint": "A test közelében 30 °C-kal számolunk, szobában 20 °C-kal. Kibontáskor a tasak is ilyen meleg.",
+        "iron": "Vas a tasakban",
+        "iron_hint": "Több vas több hőt jelent. A jelölés: 21 g, mint egy 35 g töltetű tasakban.",
+        "peak": "Legmelegebb",
+        "peak_after": "Ennyi idő után",
+        "warm": "40 °C fölött",
+        "warm_note": "48 óra után is meleg",
+        "average": "Átlag, amíg 40 °C fölött van",
+        "average_note": "sosem éri el a 40 °C-ot",
+        "heat": "Hő a vasban",
+        "litres": "Levegő az összes vashoz",
+        "heavier": "Megkötött oxigén",
+        "loss": "Hőveszteség",
+        "speeds": {
+          "1": "1 h másodpercenként",
+          "4": "4 h másodpercenként"
+        },
+        "status": {
+          "start": "Most bontottuk ki: {{t}} °C.",
+          "warming": "Melegszik: {{t}} °C. A rozsdásodás {{w}} W-ot ad.",
+          "warm": "Meleg: {{t}} °C. A rozsdásodás {{w}} W-ot ad.",
+          "cooling": "Hűl: {{t}} °C. A vas {{rusted}} %-a rozsdásodott el.",
+          "shut": "Légmentesen csomagolva semmi sem rozsdásodik. A tasak {{t}} °C-os, és {{iron}} g vas vár.",
+          "end": "48 óra után megáll az óra: {{t}} °C, a vas {{rusted}} %-a rozsdásodott el."
+        }
+      },
+      "model": {
+        "answer": "A tasakban a vas rozsdásodik, és a rozsdásodás hőt szabadít fel. Négy vasatom három oxigénmolekulát vesz fel a levegőből.",
+        "heat": "Alul áll, mennyi hőt ad ez: ahány mól vas van a tasakban, szorozva az oxid képződéshőjének felével, mert abban két vas van.",
+        "heat_numbers": "Így 21 g vas 155 kJ-t ad, akár gyorsan, akár lassan rozsdásodik. Ehhez 32 liter levegő oxigénjére van szüksége, és abból 9 g-ot köt meg.",
+        "brakes": "Két dolog fékezi, egymás után: a levegőnek át kell jutnia a szöveten, aztán a vasnak fel kell vennie. A kettő ideje összeadódik.",
+        "brakes_numbers": "A legmelegebb pontban, 57 °C-on a levegő egymaga 3,6 W-ot, a vas egymaga 6,0 W-ot engedne. A kettő együtt 2,2 W-ot ad.",
+        "iron": "Maga a vas annál gyorsabban rozsdásodik, minél több van még belőle, és minél melegebb.",
+        "iron_numbers": "60 °C-on 2,7-szer olyan gyorsan megy, mint 30 °C-on. Ez abból a 28 kJ/mol-ból következik, amelyet Peter Bützer vegyész becsült meg egy kézmelegítőn. Csak a finomra őrölt vas és a só teszi egyáltalán elég gyorssá.",
+        "cold": "A meleg tehát segít melegedni. Ha a ruha körül 30 helyett 20 °C van, a modellben a tasak csak 42 °C-ig jut, 0 °C-on pedig csak 11 °C-ig. A modellben tehát szüksége van a test melegére. Bützer tasakja viszont 5 °C-on is elkezdett reagálni.",
+        "safe": "A japán szabvány szerint egy kézmelegítő legfeljebb 70 °C-os lehet. Tokió városa figyelmeztetéseket ír elő a csomagoláson az alacsony hőmérsékletű égésekről, az alvásról, valamint a gyerekekről és az érzékeny bőrűekről.",
+        "to_heatpack": "Van olyan kézmelegítő is, amelyet újra lehet tölteni. A mi párnánk 150 g sóval 34 kJ-t ad le, de újra meg újra:",
+        "to_rust": "Ahol a rozsda nem kívánatos, és ahogyan fel lehet tartóztatni:"
+      },
+      "symbols": {
+        "Q": "hő, amelyet a vas összesen ad",
+        "m": "a vas tömege",
+        "M": "egy mól vas tömege, 55,845",
+        "H": "egy mól vas-oxid képződésekor felszabaduló hő, 824,2",
+        "P": "a tasak teljesítménye",
+        "Pair": "teljesítmény, ha csak a szövet fékezne",
+        "PFe": "teljesítmény, ha csak a vas fékezne",
+        "k": "erre a vasporra jellemző szám",
+        "m_left": "a még el nem rozsdásodott vas",
+        "E": "aktiválási energia, 28 000",
+        "R": "gázállandó, 8,314",
+        "T": "hőmérséklet az abszolút nulla fok fölött",
+        "C": "hő, amelyet a tasak fokonként felvesz",
+        "T_bag": "a tasak hőmérséklete",
+        "t": "idő",
+        "G": "hőveszteség a ruhán át fokonként",
+        "Ta": "hőmérséklet a ruha körül",
+        "q": "egy gramm vas hője, 7380"
+      },
+      "computed": {
+        "system": "A tasak addig melegszik, amíg a rozsdásodás többet ad, mint amennyi a ruhán át kimegy. Közben egyre kevesebb a vas.",
+        "steps": "A két egyenletet együtt számoljuk, 30 másodperces lépésekben, 48 órán át.",
+        "chosen": "A tasak egy amerikai szabadalomból való: 35 g töltet, ebből 60 % vas és 20 % víz. Ott 18–20 órán át maradt meleg, átlagosan 48–52 °C-on. Az óránkénti 2,7 liter levegő, a 9 mm ruha és a 30 °C nincs benne a szabadalomban. Úgy választottuk őket, hogy a modell illjen hozzá. A szabadalom nem mondja meg, hány foktól számol; mi 40 °C-tól számolunk, mint a japán szabvány.",
+        "second": "Próba a szabadalom második tasakja, amelynek szövete egyharmaddal több levegőt enged át. Átlagban a modell eltalálja, 52 °C-kal. De 65 °C-kal kissé túl forró lesz, és 17 órával kissé túl sokáig marad meleg; a mért érték 60–63 °C és 14–16 óra volt.",
+        "scales": "Valami nem illik ide: a számítás szerint egy majdnem 17 g-os, 60 % vasat tartalmazó tasaknak körülbelül 4 g-mal nehezebbé kellene válnia. Bützer mérlegén egy ilyen súlyú tasak csak 0,2 g-ot hízott. Hogy miért, azt nyitva hagyta. Ha közben víz párolog el, az könnyebbé teszi a tasakot.",
+        "left_out": "Kimaradt a víz, amely elpárolog, és ezzel hűt, a rozsdában lévő víz és a levegő, amely kibontáskor már a porban van. Egy igazi tasak ezért eleinte gyorsabban melegszik. Azt, hogy a vas egymaga milyen gyorsan tud rozsdásodni, Bützer tiszta oxigénes kísérletéből csak durván becsültük. Levegőn a tasakja nagyjából egyharmaddal lassabban melegedett, mint amit a csak a vasra vonatkozó képletünk ad; ott viszont a szövet is fékezett."
+      },
+      "sweet": {
+        "trick": "A trükk a szövet. Olyan kevés levegőt enged át, hogy a vas nem rozsdásodik el egyszerre.",
+        "numbers": "Hogy mennyi hő jön ki, azt a vas eldönti. A szövet osztja el. Óránként 1,5 liter levegővel a modellben a tasak legfeljebb 46 °C-os lesz, és 23 órán át marad 40 °C fölött. 4 literrel 69 °C, de csak 16 óra.",
+        "hot": "E fék nélkül forró lenne: a meleg vas gyorsabban rozsdásodik, és ettől még melegebb lesz. Bützer egy saját keveréket töltött laza szövésű anyagba. Az nagyjából fél óra alatt 80 °C fölé jutott.",
+        "shut": "Levegő nélkül a rozsdásodás leáll. Aki légmentesen becsomagolja a tasakot, a maradékot későbbre teszi el. A modellben nyolc óra szünettel összesen ugyanolyan sokáig marad meleg, mint szünet nélkül."
+      }
+    },
+    "checks": {
+      "cases": {
+        "handwarmer": {
+          "heat": {
+            "title": "21 g vas hője: 155 kJ",
+            "setting": "21 g vas, vagyis a 35 g töltet 60 %-a.",
+            "reads": "A «Science in School» egyenlete és a vas-oxid képződési entalpiája, −824,2 kJ/mol.",
+            "why": "Az összes hőt ellenőrzi, ami a tasakban van.",
+            "step": "21 g osztva 55,845 g/mol-lal 0,376 mol vas. Két vas alkot egy Fe₂O₃-ot, tehát mindegyikre a 824,2 kJ fele jut. A szorzat 155,0 kJ."
+          },
+          "oxygen": {
+            "title": "Oxigén a rozsdában: 9,0 g",
+            "setting": "21 g vas, teljesen elrozsdásodva.",
+            "reads": "Az egyenlet szerint négy Fe-re három O₂ jut.",
+            "why": "Azt ellenőrzi, mennyi oxigén kell a vasnak; ebből adódik a levegő.",
+            "step": "0,376 mol vashoz ennek háromnegyede kell O₂-ből, tehát 0,282 mol. Szorozva 31,998 g/mol-lal ez 9,02 g."
+          },
+          "hours": {
+            "title": "19 órán át meleg",
+            "setting": "A szabadalom első tasakja, 2,7 L/h levegővel, 9 mm ruhával és 30 °C-kal.",
+            "reads": "Tíz viselt tasakra a szabadalom 18–20 órát ad meg; itt a közepe áll.",
+            "why": "Az időtartamot ellenőrzi. A levegőt és a ruhát úgy választottuk, hogy illjen; mindkét irányban egy óra a megengedett."
+          },
+          "average": {
+            "title": "Átlagosan 50 °C",
+            "setting": "Ugyanaz a tasak, átlagolva, amíg 40 °C fölött van.",
+            "reads": "A szabadalom 48–52 °C-ot ad meg; itt a közepe áll.",
+            "why": "A hőmérsékletet az időtartammal együtt ellenőrzi. A levegőt és a ruhát ehhez is választottuk; mindkét irányban 2 °C a megengedett."
+          },
+          "second": {
+            "title": "A tasak több levegővel: 61,5 °C",
+            "setting": "A szabadalom második tasakja: ugyanaz a töltet, 2,7 helyett 3,6 L/h levegő.",
+            "reads": "100 cm³ levegő 8000 helyett 6000 másodperc alatt jut át a szöveten. A szabadalom legfeljebb 60–63 °C-ot mért; itt a közepe áll.",
+            "why": "Olyan tasakon ellenőrzi a modellt, amelyhez semmit sem választottunk. Majdnem 4 °C-kal lesz túl forró; 7 % a megengedett."
+          },
+          "shut": {
+            "title": "Légmentesen: 20 perc után még 11 %",
+            "setting": "A tasakot 3 óra után légmentesen becsomagoljuk. Az óra 20 perccel később áll.",
+            "reads": "Bützer azt írja, hogy a rozsdásodás műanyag zacskóban leáll. Ekkor a tasak már csak hűl.",
+            "why": "Azt ellenőrzi, hogy levegő nélkül nem keletkezik több hő. Azt vetjük össze, mennyivel melegebb még a környezeténél.",
+            "step": "21 g vas, 7 g víz és 7 g egyéb fokonként 45,0 J-t vesz fel, és fokonként 0,083 W megy ki. 1200 másodperc után e a mínusz 2,22-ediken marad, vagyis 10,9 %."
+          }
+        }
+      },
+      "symbols": {
+        "handwarmer_m": "a vas tömege",
+        "handwarmer_M": "egy mól vas tömege, 55,845",
+        "handwarmer_Q": "hő, amelyet a vas összesen ad",
+        "handwarmer_H": "hő egy mól vas-oxid képződésekor",
+        "handwarmer_mO": "az oxigén tömege",
+        "handwarmer_MO": "egy mól O₂ tömege",
+        "handwarmer_t40": "40 °C fölött töltött idő",
+        "handwarmer_Tmean": "átlaghőmérséklet, amíg 40 °C fölött van",
+        "handwarmer_V1": "levegő az első tasak szövetén át",
+        "handwarmer_V2": "levegő a második tasak szövetén át",
+        "handwarmer_Tmax": "legmagasabb hőmérséklet",
+        "handwarmer_T": "a tasak hőmérséklete",
+        "handwarmer_Ta": "hőmérséklet a ruha körül",
+        "handwarmer_T0": "hőmérséklet a becsomagoláskor",
+        "handwarmer_G": "hőveszteség a ruhán át fokonként",
+        "handwarmer_t": "a becsomagolás óta eltelt idő",
+        "handwarmer_C": "hő, amelyet a tasak fokonként felvesz"
+      }
+    }
+  }
+}

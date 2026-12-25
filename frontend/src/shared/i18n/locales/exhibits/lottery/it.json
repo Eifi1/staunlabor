@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "lottery": {
+      "view_ticket": "Una schedina con i numeri da 1 a 42 e i numeri fortunati da 1 a 6, con i suoi segni e l’ultima estrazione",
+      "view_wait": "Curve lungo gli anni: la probabilità di aver avuto almeno una volta tre, quattro, cinque, sei numeri giusti o il jackpot",
+      "at": {
+        "slip": "Lei compila una giocata: sei numeri e un numero fortunato, sulla schedina la riga con la stella. Poi partecipa a ogni estrazione, due volte alla settimana, anno dopo anno.",
+        "guess": "Provi prima a indovinare: dopo quanti anni arriva il jackpot?",
+        "free": "Qui non si punta denaro e non si salva nulla."
+      },
+      "play": {
+        "title": "Far giocare una schedina",
+        "hint": "Segni i numeri, avvii e poi acceleri il tempo. A 10 000 anni al secondo il jackpot arriva in media dopo mezzo minuto.",
+        "caption": "Pieno: i suoi numeri. Anello: un’estrazione. La schedina mostra al massimo circa due estrazioni al secondo, ma contano tutte.",
+        "number": "Numero {{number}}",
+        "lucky": "Numero fortunato {{number}}",
+        "quick": "A caso",
+        "row": "Segnare 1, 2, 3, 4, 5, 6",
+        "clear": "Svuotare la schedina",
+        "speed": "In un secondo passa",
+        "speeds": {
+          "week": "1 settimana",
+          "year": "1 anno",
+          "century": "100 anni",
+          "myriad": "10 000 anni"
+        },
+        "years_tile": "Anni giocati",
+        "staked_tile": "Puntato",
+        "won_tile": "Vinto, senza jackpot",
+        "expected_tile": "Categorie da 3 a 8, media attesa",
+        "chance_tile": "Probabilità del jackpot fino ad allora",
+        "status": {
+          "choose": "Mancano ancora: numeri {{numbers}}, numero fortunato {{lucky}}.",
+          "guess": "La giocata è pronta. Quanto ci vorrà per il jackpot?",
+          "running": "Due estrazioni alla settimana, finora nessun jackpot.",
+          "paused": "Anni giocati: {{years}}. Puntati {{staked}} franchi, vinti {{won}} franchi. Il jackpot non c’era.",
+          "jackpot": "Il jackpot! Anni giocati: {{years}}. Fino ad allora {{staked}} franchi puntati e {{won}} franchi vinti, senza contare il jackpot."
+        }
+      },
+      "ranks": {
+        "right": "Giusti",
+        "one_in": "1 giocata su",
+        "prize": "Vincita, CHF",
+        "yours": "Le sue vincite",
+        "jackpot": "Jackpot",
+        "caption": "★ è il numero fortunato; senza ★ era sbagliato. Le vincite sono medie; con 6 giusti senza ★ è la somma massima."
+      },
+      "wait": {
+        "axis": "Anni con due estrazioni alla settimana",
+        "caption": "La probabilità che una giocata abbia avuto fino ad allora almeno una volta tanti numeri giusti o di più. Ogni curva dice quanti; 6 + ★ è il jackpot. Da un numero di anni al successivo passa cento volte più tempo. Tratteggiato: 60 anni."
+      },
+      "model": {
+        "intro": "Nel lotto svizzero si estraggono sei numeri su 42 e in più uno di sei numeri fortunati. L’ordine non conta. Il jackpot va a chi ha tutto giusto.",
+        "count": "Tante sono le giocate diverse. Sei numeri si possono segnare in 5 245 786 modi, e per ognuno ci sono sei numeri fortunati. Fanno 31 474 716 giocate, e una sola ha tutto giusto.",
+        "matches": "Questa è la probabilità di avere esattamente k numeri giusti. Questi vengono dai suoi sei numeri, il resto dell’estrazione dagli altri 36.",
+        "row": "Tutte le giocate hanno la stessa probabilità di vincere. Anche 1, 2, 3, 4, 5, 6 esce tanto spesso quanto ogni altra scelta. Solo che non sembra un caso.",
+        "money": "Questo rende in media una giocata da 2,50 franchi nelle categorie da 3 a 8: circa 60 centesimi. Si calcola con le vincite che Swisslos si aspetta in media.",
+        "rules": "Questo concorda con il regolamento. Esso assegna il 24 % delle puntate alle categorie da 3 a 8 e il 30,5 % alle prime due, jackpot compreso. In tutto torna quindi ai giocatori il 54,5 %.",
+        "shared": "La probabilità non si può cambiare. Ma chi vince nella stessa categoria divide la somma, e le giocate popolari dividono con più persone. Nel lotto olandese, 6 su 45, uno studio su 5,1 milioni di giocate ha contato la fila 1, 2, 3, 4, 5, 6 esattamente 1944 volte. Se tutti avessero segnato a caso, ogni giocata sarebbe comparsa in media 0,63 volte.",
+        "album_link": "Anche nelle raccolte è l’ultima a farsi aspettare di più:"
+      },
+      "computed": {
+        "draws": "La pagina estrae davvero: sette numeri casuali per ogni estrazione, anche quando in un secondo passano molti anni. Ogni riavvio comincia con numeri casuali nuovi. Sui dispositivi lenti gli anni passano più piano.",
+        "by_then": "La probabilità di aver vinto almeno una volta dopo n estrazioni. Non vincere mai vuol dire perdere n volte di fila. Quello che resta è la probabilità cercata.",
+        "prizes": "Una vincita conta qui quanto Swisslos si aspetta in media; con sei giusti senza il numero fortunato, la somma massima di un milione di franchi. Il jackpot cambia ogni volta e non viene contato.",
+        "left_out": "È tralasciato il numero Replay, che può restituire la puntata come nuova giocata. Una vera schedina ha almeno due giocate; qui ne gioca una sola. Quanto vale davvero una vincita dipende anche da quanti giocano e quanti vincono.",
+        "source": "La base sono il regolamento di Swisslos (versione 3.6) e la pagina «Swiss Lotto kurz erklärt», letti nel dicembre 2026. Dal 1986 all’inizio del 2013 in Svizzera si giocava a 6 su 45, senza numero fortunato."
+      },
+      "sweet": {
+        "answer": "In media circa 300 000 anni, con una giocata a ogni estrazione. Alcuni lo farebbero molto prima, altri molto dopo. Metà delle giocate l’avrebbe avuto dopo circa 210 000 anni.",
+        "wait": "In media servono tante estrazioni quante sono le giocate possibili. Con due estrazioni alla settimana, 104 all’anno, fanno 302 642 anni.",
+        "memory": "Aspettare non aiuta. Le estrazioni non sanno nulla l’una dell’altra. Chi è rimasto senza jackpot per 300 000 anni da lì in poi aspetta in media altrettanto.",
+        "life": "Chi gioca una giocata a ogni estrazione per 60 anni punta 15 600 franchi. Le categorie da 3 a 8 ne restituiscono in media circa 3750. In questo tempo fa jackpot circa una giocata così su 5000."
+      },
+      "symbols": {
+        "N": "Numero di giocate diverse, compreso il numero fortunato",
+        "choose": "in quanti modi si scelgono 6 numeri su 42",
+        "Pk": "Probabilità di esattamente k numeri giusti",
+        "k": "Quanti numeri sono giusti, da 0 a 6",
+        "mine": "in quanti modi escono k dei suoi sei numeri",
+        "others": "in quanti modi il resto viene dagli altri 36",
+        "g_mean": "quanto rende in media una giocata nelle categorie da 3 a 8",
+        "i": "Numero della categoria, 1 è il jackpot",
+        "g_i": "vincita media in questa categoria",
+        "N_i": "una giocata su tante arriva in questa categoria",
+        "Pn": "Probabilità di aver vinto almeno una volta dopo n estrazioni",
+        "p": "Probabilità in una singola estrazione",
+        "n": "Numero di estrazioni",
+        "T": "attesa media in anni",
+        "year": "Estrazioni in un anno: 2 in ognuna di 52 settimane"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "lottery_N": "Numero di giocate diverse, compreso il numero fortunato",
+        "lottery_choose": "in quanti modi si scelgono 6 numeri su 42",
+        "lottery_gmean": "quanto rende in media una giocata nelle categorie da 3 a 8",
+        "lottery_i": "Numero della categoria, 1 è il jackpot",
+        "lottery_gi": "vincita media in questa categoria",
+        "lottery_Ni": "una giocata su tante arriva in questa categoria",
+        "lottery_Pn": "Probabilità di aver vinto almeno una volta dopo n estrazioni",
+        "lottery_p": "Probabilità in una singola estrazione",
+        "lottery_n": "Numero di estrazioni",
+        "lottery_T": "attesa media in anni",
+        "lottery_N3": "una giocata su tante ha cinque giusti e il numero fortunato",
+        "lottery_five": "in quanti modi escono cinque dei sei numeri",
+        "lottery_one": "quanti numeri sbagliati ci sono per il sesto",
+        "lottery_Nany": "una giocata su tante vince qualcosa",
+        "lottery_j": "Numero di estrazioni a vuoto prima del primo jackpot"
+      },
+      "cases": {
+        "lottery": {
+          "jackpot": {
+            "title": "Il jackpot: 1 su 31 474 716",
+            "setting": "La giocata iniziale, per 1000 anni.",
+            "reads": "Tutti i modi di scegliere sei numeri su 42, per sei numeri fortunati.",
+            "why": "Verifica il numero da cui dipende tutta la pagina con la tabella della Wikipedia tedesca."
+          },
+          "five": {
+            "title": "Cinque giusti e il numero fortunato: 1 su 145 716",
+            "setting": "La giocata iniziale, per 100 anni.",
+            "reads": "Escono cinque dei propri sei numeri, e il sesto estratto è uno degli altri 36.",
+            "why": "Verifica che la pagina distingua bene le categorie, anche con e senza numero fortunato."
+          },
+          "any": {
+            "title": "Una vincita qualsiasi: 1 su 34",
+            "setting": "La fila da 1 a 6, per un anno.",
+            "reads": "Le probabilità di tutte e otto le categorie sommate.",
+            "why": "Verifica la somma di tutte le categorie. La tabella dà 34,41, arrotondato a due decimali."
+          },
+          "back": {
+            "title": "Il 24 % torna in piccole vincite",
+            "setting": "La giocata iniziale, per dieci anni.",
+            "reads": "La vincita media delle categorie da 3 a 8, divisa per il prezzo di una giocata.",
+            "why": "Due dati di Swisslos indicati separatamente: le vincite medie e la quota che il regolamento dà a queste categorie. La pagina arriva al 24,03 %, perché le vincite sono arrotondate."
+          },
+          "wait": {
+            "title": "In media 302 642 anni",
+            "setting": "La giocata iniziale, per 10 000 anni.",
+            "reads": "Tante estrazioni quante sono le giocate, due in ognuna di 52 settimane.",
+            "why": "Verifica la risposta alla domanda della pagina.",
+            "step": "Nessuna fonte indica gli anni. Il regolamento indica 42 numeri, 6 numeri fortunati e due estrazioni alla settimana. Ciò che accade con 1/N a ogni estrazione si fa aspettare in media N estrazioni. A mano: 31 474 716 / 104 = 302 641,5."
+          },
+          "sixty": {
+            "title": "In 60 anni: 0,02 %",
+            "setting": "La giocata iniziale, per 60 anni.",
+            "reads": "Il primo jackpot arriva alla prima estrazione, o dopo una a vuoto, o dopo due, e così via: si sommano tutti i casi.",
+            "why": "Verifica la probabilità per un’altra via: 6240 casi uno a uno invece di una potenza.",
+            "step": "Il regolamento dà i numeri, i numeri fortunati e le estrazioni alla settimana. Ne seguono p = 1/31 474 716 e n = 60 · 104 = 6240. La somma dà 0,000198, circa un jackpot ogni 5000 giocate così."
+          }
+        }
+      }
+    }
+  }
+}

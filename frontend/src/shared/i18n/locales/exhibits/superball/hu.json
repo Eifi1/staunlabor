@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "superball": {
+      "view_table": "Egy asztal oldalról, alatta egy labda repül, és a padlóról meg az asztallapról pattan vissza",
+      "view_bars": "Oszlopok a padló menti gyorsaságról és a labda szélének gyorsaságáról, a dobáskor és minden pattanás után",
+      "view_touch": "A labda három pattanásnál: az érintkező pont gyorsasága előtte és utána",
+      "bars": {
+        "hand": "Dobás",
+        "floor": "Padló",
+        "table": "Asztal",
+        "along": "Gyorsaság a padló mentén, m/s",
+        "edge": "A labda szélének gyorsasága a pörgéstől, m/s",
+        "caption": "Felfelé mutató oszlop: jobbra, az asztal alá, és előrepörgés. Lefelé: vissza, és hátrapörgés. A dobás és legfeljebb három pattanás látszik."
+      },
+      "touch": {
+        "caption": "1-es tapadású labda, pörgés nélkül eldobva. A felület mellett az érintkező pont gyorsasága, szaggatottan előtte, folytonosan utána. A labdában a saját gyorsasága utána. Minden szám a dobáskori padló menti gyorsaság többszöröse."
+      },
+      "at": {
+        "table": "Ön ferdén lefelé dob egy szuperlabdát, úgy, hogy az asztal alá repüljön. A padlóról pattan, aztán alulról az asztallapról, aztán megint a padlóról.",
+        "guess": "Előbb tippeljen: a túloldalon repül ki, vagy visszajön?"
+      },
+      "play": {
+        "title": "Dobás az asztal alá",
+        "hint": "Tippelje meg, hol jön ki a labda, aztán indítsa el. Utána hasonlítsa össze a sima labdával.",
+        "now": "A padló mentén:",
+        "hand": "Kéz",
+        "caption": "Oldalról nézve. A szaggatott kör mutatja, hol engedi el a kéz a labdát. A labda nagyobb a rajzon a valódinál, hogy látszódjon a pörgése.",
+        "kind": "Labda",
+        "grip": "Tapadás",
+        "grip_hint": "Az érintkező pont gyorsaságának mekkora részét fordítja vissza egy pattanás. 1: az egészet. 0: a labda gurulva megy tovább. −1: tökéletesen sima, semmi sem változik.",
+        "lift": "Pattanóképesség",
+        "lift_hint": "A felületre merőleges gyorsaság mekkora része marad meg egy pattanás után.",
+        "spin": "Pörgés a dobáskor",
+        "spin_hint": "Fordulat másodpercenként. A plusz előrepörgés, a mínusz hátrapörgés.",
+        "angle": "Szög lefelé",
+        "speed": "A dobás gyorsasága",
+        "along_tile": "Gyorsaság a padló mentén, a dobáshoz képest",
+        "bounces_tile": "Pattanások",
+        "deepest_tile": "Legmesszebb az asztal alatt",
+        "end_spin_tile": "Pörgés a végén",
+        "kept_tile": "Megmaradt energia",
+        "friction_tile": "Szükséges súrlódási együttható",
+        "kinds": {
+          "real": "Szuperlabda",
+          "ideal": "Ideális",
+          "smooth": "Tökéletesen sima"
+        },
+        "status": {
+          "guess": "A labda a kézben van. Hol fog kijönni?",
+          "running": "A labda úton van.",
+          "back": "A(z) {{bounces}}. pattanás után a labda visszajön. {{speed}} m/s-mal repül a padló mentén, és az asztal szélénél {{height}} cm magasan van.",
+          "through": "A(z) {{bounces}}. pattanás után a labda a túloldalon repül ki, {{speed}} m/s-mal a padló mentén, {{height}} cm magasan.",
+          "stays": "{{bounces}} pattanás után a labda még mindig az asztal alatt van. Itt nem követjük tovább."
+        }
+      },
+      "model": {
+        "intro": "Az a pont számít, ahol a labda a felülethez ér. Amint a labda pörög, ez a pont másképp mozog, mint maga a labda.",
+        "touch": "A padlón a labda az aljával ér a felülethez. Az előrepörgés ezt hátrafelé mozgatja, ezért a mínusz. Az asztallapnál a tetejével ér hozzá, és az előrepörgés azt előre mozgatja, ezért a plusz.",
+        "reversed": "A pattanás megfordítja ennek a pontnak a gyorsaságát. A tapadás mondja meg, mennyi jön belőle vissza.",
+        "grip": "Az 1-es tapadás azt jelentené: tökéletesen érdes és rugalmas. 0-s tapadásnál az érintkező pont a pattanás után áll, a labda gurulva megy tovább. −1-nél ugyanúgy csúszik tovább, mint előtte.",
+        "kept": "A súrlódás pontosan az érintkező pontban hat. E pont körül semmit sem tud elforgatni, ezért a rá vonatkozó perdület nem változik. Amennyi gyorsaságot a labda elveszít, azt pörgésként kapja meg.",
+        "after": "A kettő együtt adja a gyorsaságot és a pörgést minden pattanás után.",
+        "numbers": "Egy ideális, pörgés nélküli labda az első pattanás után padló menti gyorsaságának 43 %-át tartja meg. Az asztal után 63 %-kal repül hátrafelé, a harmadik pattanás után 97 %-kal. Az oldal 0,76-os tapadású szuperlabdája 67 %-kal jön vissza. A modellben egy pörgés nélküli labda megfordul az asztal alatt, ha a tapadása nagyobb körülbelül 0,36-nál.",
+        "real": "A 0,76-os tapadást Rod Cross fizikus mérte egy szuperlabdán. Egy teniszlabdánál −0,51 és +0,24 közötti értékeket talált, a szögtől és a súrlódástól függően. Az oldal minden pattanásnál ugyanazzal a tapadással számol. Egy valódi labda lapos érkezéskor megcsúszhat, és akkor kevésbé fordul vissza.",
+        "bounce_link": "Így pattog egy labda, amely csak fel és le mozog:"
+      },
+      "computed": {
+        "system": "Két pattanás között a labda parabolán repül, és a pörgése nem változik. Ezért nem kellenek időlépések: minden pattanásra kész képlet van.",
+        "flight": "A magasságból következik, mikor éri el a labda az asztallapot vagy a padlót. Ott a felfelé vagy lefelé irányuló gyorsasága is megfordul. A gyártó szerint a szuperlabda minden pattanása 92 %-a az előző magasságának. Ez 0,96-os pattanóképességet ad.",
+        "ideal": "Így megy tovább az ideális, pörgés nélküli labda: a dobáskor, a padló után, az asztal után, a padló után. A mínusz azt jelenti: visszafelé.",
+        "friction": "Ahhoz, hogy az érintkező pont ne csússzon el, elég nagy súrlódás kell. A kezdőértékekkel a súrlódási együttható legalább 0,52, 30°-os dobásnál már körülbelül 1. Hogy az Ön padlója ezt tudja-e, azt a modell nem ellenőrzi.",
+        "left_out": "Feltevés: 70 cm hely az asztal alatt, 1,6 m hosszú asztal, 5 cm átmérőjű tömör labda, és a kéz 45 cm-re a padló fölött, pont az asztal szélénél. Kimaradt a levegő, az asztal lába és pereme, az oldalra dobás és az a rövid idő, amíg a labda össze van nyomva."
+      },
+      "sweet": {
+        "answer": "Az érdes, rugalmas labda azért jön vissza, mert minden pattanás megfordítja annak a pontnak a mozgását, amely éppen érintkezik. Az asztal alatt ez elég ahhoz, hogy az egész labda megforduljon.",
+        "steps": "1. A padló visszalöki a labda alját. A labda lassul, és előrepörgést kap. 2. Az asztalnál a tetejével ér a felülethez. A pörgés miatt ez gyorsabban halad előre, mint maga a labda. Megfordulva az egész labdát hátrarántja. 3. A padlón az új pörgés még egyszer visszafelé löki a labdát.",
+        "rubber": "Ehhez a guminak tapadnia kell, a felület mentén alakot kell váltania, majd vissza kell rugóznia. A tökéletesen sima labda nem kap pörgést. A túloldalon repül ki."
+      },
+      "symbols": {
+        "s": "az érintkező pont gyorsasága a felület mentén",
+        "v": "a labda gyorsasága a padló mentén, jobbra pozitív",
+        "R": "a labda sugara",
+        "omega": "szögsebesség, előrepörgésnél pozitív",
+        "sides": "pattanás a padlón, pattanás az asztallapon",
+        "s_both": "az érintkező pont gyorsasága, előtte és utána",
+        "ex": "tapadás, a felület menti ütközési szám",
+        "v_both": "a labda gyorsasága a padló mentén, előtte és utána",
+        "omega_both": "szögsebesség, előtte és utána",
+        "pm": "plusz a padlón, mínusz az asztalnál",
+        "share": "az m·R² akkora része, amekkora egy tömör gömb tehetetlenségi nyomatéka",
+        "xy": "a labda középpontjának helye, a padló mentén és magasságban",
+        "xy0": "hely az utolsó pattanáskor",
+        "t": "idő az utolsó pattanás óta",
+        "w": "gyorsaság felfelé, a repülés kezdetén",
+        "w_both": "gyorsaság felfelé érkezéskor és a pattanás után",
+        "g": "nehézségi gyorsulás",
+        "ey": "pattanóképesség, a felületre merőleges ütközési szám",
+        "v0": "gyorsaság a padló mentén a dobáskor"
+      }
+    },
+    "checks": {
+      "cases": {
+        "superball": {
+          "grip": {
+            "title": "A mért tapadás: 0,76",
+            "setting": "Az oldal szuperlabdája, pörgés nélkül eldobva.",
+            "reads": "A felület menti ütközési szám: az érintkező pont utána mért gyorsasága osztva az előtte mérttel, fordított előjellel.",
+            "why": "Azt ellenőrzi, hogy az első pattanás annyira fordítja-e vissza az érintkező pontot, amennyire Cross mérte."
+          },
+          "twice": {
+            "title": "Az ideális kétszer annyi pörgést jelent",
+            "setting": "Egy ideális labda egy olyannal szemben, amely a pattanás után gurul.",
+            "reads": "Egy tökéletesen rugalmas labda a pattanás után kétszer olyan gyorsan pörög, mint egy 0-s tapadású.",
+            "why": "Az első pattanás utáni pörgést ellenőrzi: 1-es tapadásnál a 0-shoz képest."
+          },
+          "billiard": {
+            "title": "Az asztal után hátrafelé: −0,633",
+            "setting": "Egy ideális, pörgés nélküli labda, a padló és az asztal után.",
+            "reads": "Így cserélődik mozgás és pörgés egy csúszás nélküli pattanásnál. W a labda szélének súlyozott gyorsasága; előjele a padló és az asztal között megváltozik.",
+            "why": "A második pattanás utáni gyorsaságot ellenőrzi egy matematikai képlettel. Kézzel: 9/49 − 40/49 = −31/49."
+          },
+          "energy": {
+            "title": "Az ideális labda nem veszít energiát",
+            "setting": "Egy ideális labda, a dobástól az asztal széléig.",
+            "reads": "Repülés, pörgés és magasság együtt: az összeg nem változik.",
+            "why": "Azt ellenőrzi, hogy három pattanás csak átrendezi az energiát. Garwin labdája megtartja mozgási energiáját, tehát 1-nek kell kijönnie."
+          },
+          "height": {
+            "title": "Minden pattanás 92 % magas",
+            "setting": "Az oldal szuperlabdája az első pattanásnál.",
+            "reads": "A magasság a felfelé irányuló gyorsaság négyzetével arányos.",
+            "why": "A pattanóképességet ellenőrzi a gyártó szavával szemben. Az oldal a √0,92 értékét 0,96-ra kerekíti, ez 0,9216-ot ad."
+          },
+          "third": {
+            "title": "Három pattanás után: 97 % vissza",
+            "setting": "Egy ideális, pörgés nélküli labda, padló, asztal és padló után.",
+            "reads": "Minden pattanásnál két dolog nem változik: az érintkező pontra vonatkozó perdület és az energia. A plusz a padlóra, a mínusz az asztalra érvényes.",
+            "why": "Az oldal kérdésére adott választ más úton ellenőrzi. Kézzel: −333/343 = −0,971.",
+            "step": "Garwin összefoglalója csak annyit mond, hogy a labda visszatér a kézhez. Itt a két feltételt, a perdületet és az energiát, minden pattanásra megoldjuk. Mindig pontosan két megoldás van: az előtte és az utána lévő állapot."
+          }
+        }
+      },
+      "symbols": {
+        "superball_ex": "tapadás, a felület menti ütközési szám",
+        "superball_s": "az érintkező pont gyorsasága, előtte és utána",
+        "superball_v": "a labda gyorsasága a padló mentén",
+        "superball_R": "a labda sugara",
+        "superball_omega": "a labda szögsebessége",
+        "superball_omega1": "szögsebesség a pattanás után",
+        "superball_u": "gyorsaság a felület mentén, előtte és utána",
+        "superball_W": "a labda szélének gyorsasága szorozva γ-val, előtte és utána",
+        "superball_cs": "a leképezés számai, tömör gömbnél 3/7 és 0,904",
+        "superball_gamma": "a tömör gömb 2/5-ös részének négyzetgyöke",
+        "superball_E": "a labda energiája, előtte és utána",
+        "superball_m": "a labda tömege",
+        "superball_w": "gyorsaság felfelé vagy lefelé",
+        "superball_g": "nehézségi gyorsulás",
+        "superball_y": "a labda középpontjának magassága",
+        "superball_h": "a pattanás magassága, előtte és utána",
+        "superball_ey": "pattanóképesség, a felületre merőleges ütközési szám"
+      }
+    }
+  }
+}

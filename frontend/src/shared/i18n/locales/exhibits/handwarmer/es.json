@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "handwarmer": {
+      "at": {
+        "bag": "Una bolsa plana de tela, envasada sin aire. Dentro hay polvo de hierro, agua, sal, carbón activo y algo que retiene el agua.",
+        "open": "Al sacarla se calienta, sin pila y sin llama, y sigue caliente muchas horas. Después está gastada.",
+        "you": "Elija cuánto aire pasa por la tela y deje correr el tiempo. De vez en cuando, vuelva a cerrar la bolsa sin aire."
+      },
+      "view_scene": "La bolsa con sus granos de hierro, grises o ya marrones de óxido; por los lados llega oxígeno",
+      "view_temp": "La temperatura de la bolsa durante 48 horas",
+      "view_trick": "La potencia de la bolsa durante 48 horas con poco aire, con aire medio y con mucho",
+      "scene": {
+        "rusted": "{{n}} % oxidado"
+      },
+      "chart": {
+        "axis_temp": "Temperatura (°C)",
+        "axis_power": "Potencia (W)",
+        "axis_hours": "Horas desde que se abrió",
+        "air": "{{l}} L/h de aire",
+        "caption": "En trazo fuerte, lo que ya ha pasado; en pálido, lo que falta. La línea discontinua marca 40 °C: desde ahí la bolsa cuenta como caliente. En azul, las horas en el envoltorio sin aire.",
+        "trick_caption": "Tres veces el mismo hierro y tres telas distintas. Si cada bolsa llega a su final, el área bajo las tres curvas es la misma: 155 kJ."
+      },
+      "play": {
+        "title": "Abrir y dejar que se oxide",
+        "hint": "Ponga en marcha el tiempo. Pruebe luego con mucho aire, ropa fina y un lugar frío.",
+        "caption": "Los pares de puntos son oxígeno. Cuanto más hierro se oxida, más rápido llegan y más granos se vuelven marrones. En realidad los granos son muchísimos más y mucho más pequeños.",
+        "shut": "Cerrar sin aire",
+        "unpack": "Abrir de nuevo",
+        "air": "Aire a través de la tela",
+        "air_hint": "Cuánto aire fresco llega al hierro en una hora. La marca: 2,7 litros, como en esta página.",
+        "cloth": "Ropa alrededor de la bolsa",
+        "cloth_hint": "Retiene el calor. En el modelo no cambia la cantidad de aire.",
+        "around": "Temperatura alrededor de la ropa",
+        "around_hint": "Cerca del cuerpo contamos con 30 °C, en una habitación con 20 °C. A esa temperatura está también la bolsa al abrirla.",
+        "iron": "Hierro en la bolsa",
+        "iron_hint": "Más hierro significa más calor. La marca: 21 g, como en una bolsa con 35 g de relleno.",
+        "peak": "Lo más caliente",
+        "peak_after": "Eso es a las",
+        "warm": "Por encima de 40 °C",
+        "warm_note": "tras 48 horas sigue caliente",
+        "average": "De media, mientras pasa de 40 °C",
+        "average_note": "nunca llega a 40 °C",
+        "heat": "Calor en el hierro",
+        "litres": "Aire para todo el hierro",
+        "heavier": "Oxígeno que fija",
+        "loss": "Pérdida de calor",
+        "speeds": {
+          "1": "1 h por segundo",
+          "4": "4 h por segundo"
+        },
+        "status": {
+          "start": "Recién abierta: {{t}} °C.",
+          "warming": "Se va calentando: {{t}} °C. La oxidación da {{w}} W.",
+          "warm": "Está caliente: {{t}} °C. La oxidación da {{w}} W.",
+          "cooling": "Se enfría: {{t}} °C. Se ha oxidado el {{rusted}} % del hierro.",
+          "shut": "Cerrada sin aire, no se oxida nada. La bolsa está a {{t}} °C y esperan {{iron}} g de hierro.",
+          "end": "A las 48 horas el reloj se para: {{t}} °C, y se ha oxidado el {{rusted}} % del hierro."
+        }
+      },
+      "model": {
+        "answer": "El hierro de la bolsa se oxida, y la oxidación libera calor. Cada cuatro átomos de hierro toman del aire tres moléculas de oxígeno.",
+        "heat": "Abajo está cuánto calor da eso: los moles de hierro que hay en la bolsa, por la mitad del calor de formación del óxido, porque en él hay dos hierros.",
+        "heat_numbers": "Así, 21 g de hierro dan 155 kJ, se oxiden deprisa o despacio. Para ello necesitan el oxígeno de 32 litros de aire, del que fijan 9 g.",
+        "brakes": "Dos cosas lo frenan, una tras otra: el aire tiene que atravesar la tela y luego el hierro tiene que tomarlo. Los tiempos de ambas se suman.",
+        "brakes_numbers": "En el punto más caliente, a 57 °C, el aire solo permitiría 3,6 W y el hierro solo 6,0 W. Los dos juntos dan 2,2 W.",
+        "iron": "El hierro se oxida más deprisa cuanto más queda y cuanto más caliente está.",
+        "iron_numbers": "A 60 °C va 2,7 veces más deprisa que a 30 °C. Eso sale de los 28 kJ/mol que el químico Peter Bützer estimó con un calientamanos. Solo el hierro muy molido y la sal hacen que vaya lo bastante rápido.",
+        "cold": "Por eso el calor ayuda a calentarse. Con 20 en vez de 30 °C alrededor de la ropa, la bolsa del modelo solo llega a 42 °C, y con 0 °C solo a 11 °C. En el modelo necesita, pues, el calor del cuerpo. La bolsa de Bützer, sin embargo, también empezó a reaccionar a 5 °C.",
+        "safe": "Según la norma japonesa, un calientamanos no debe pasar de 70 °C. La ciudad de Tokio exige en el envase avisos sobre quemaduras a baja temperatura, sobre dormir con él y sobre niños y personas de piel sensible.",
+        "to_heatpack": "También hay calientamanos que se recargan. Nuestra almohadilla con 150 g de sal da 34 kJ, pero una y otra vez:",
+        "to_rust": "Donde el óxido no es bienvenido, y cómo frenarlo:"
+      },
+      "symbols": {
+        "Q": "calor que da el hierro en total",
+        "m": "masa del hierro",
+        "M": "masa de un mol de hierro, 55,845",
+        "H": "calor que se libera al formarse un mol de óxido de hierro, 824,2",
+        "P": "potencia de la bolsa",
+        "Pair": "potencia si solo frenara la tela",
+        "PFe": "potencia si solo frenara el hierro",
+        "k": "número propio de este polvo de hierro",
+        "m_left": "hierro aún sin oxidar",
+        "E": "energía de activación, 28 000",
+        "R": "constante de los gases, 8,314",
+        "T": "temperatura sobre el cero absoluto",
+        "C": "calor que toma la bolsa por grado",
+        "T_bag": "temperatura de la bolsa",
+        "t": "tiempo",
+        "G": "calor perdido a través de la ropa por grado",
+        "Ta": "temperatura alrededor de la ropa",
+        "q": "calor de un gramo de hierro, 7380"
+      },
+      "computed": {
+        "system": "La bolsa se calienta mientras la oxidación dé más de lo que sale por la ropa. Entretanto queda cada vez menos hierro.",
+        "steps": "Las dos ecuaciones se calculan juntas, en pasos de 30 segundos durante 48 horas.",
+        "chosen": "La bolsa es la de una patente estadounidense: 35 g de relleno, con un 60 % de hierro y un 20 % de agua. Allí siguió caliente de 18 a 20 horas, con una media de 48 a 52 °C. Los 2,7 litros de aire por hora, los 9 mm de ropa y los 30 °C no están en la patente. Los hemos elegido para que el modelo coincida con ella. La patente no dice a partir de qué temperatura cuenta; nosotros contamos desde 40 °C, como la norma japonesa.",
+        "second": "Una prueba es la segunda bolsa de la patente, cuya tela deja pasar un tercio más de aire. En la media el modelo acierta, con 52 °C. Pero con 65 °C se calienta algo de más, y con 17 horas dura caliente algo de más; lo medido fue de 60 a 63 °C y de 14 a 16 horas.",
+        "scales": "Hay algo que no encaja: según el cálculo, una bolsa de casi 17 g con un 60 % de hierro debería pesar unos 4 g más. En la balanza de Bützer, una bolsa de ese peso solo ganó 0,2 g. Él dejó abierto por qué. Si entretanto se evapora agua, eso aligera la bolsa.",
+        "left_out": "No se cuentan el agua que se evapora y enfría al hacerlo, el agua del óxido ni el aire que ya hay en el polvo al abrir. Por eso una bolsa real se calienta más deprisa al principio. Lo rápido que puede oxidarse el hierro solo lo hemos estimado a grandes rasgos a partir del ensayo de Bützer en oxígeno puro. En el aire, su bolsa se calentó alrededor de un tercio más despacio de lo que da nuestra fórmula para el hierro solo; aunque allí también frenaba la tela."
+      },
+      "sweet": {
+        "trick": "El truco es la tela. Deja pasar tan poco aire que el hierro no se oxida todo de golpe.",
+        "numbers": "Cuánto calor sale lo decide el hierro. La tela lo reparte. Con 1,5 litros de aire por hora, la bolsa del modelo llega como mucho a 46 °C y pasa 23 horas por encima de 40 °C. Con 4 litros son 69 °C, pero solo 16 horas.",
+        "hot": "Sin este freno se pondría muy caliente: el hierro caliente se oxida más deprisa, y eso lo calienta aún más. Bützer metió una mezcla propia en un tejido suelto. En una media hora pasó de 80 °C.",
+        "shut": "Sin aire, la oxidación se detiene. Quien cierra la bolsa sin aire guarda el resto para después. En el modelo, con una pausa de ocho horas sigue caliente en total tanto tiempo como sin ella."
+      }
+    },
+    "checks": {
+      "cases": {
+        "handwarmer": {
+          "heat": {
+            "title": "Calor de 21 g de hierro: 155 kJ",
+            "setting": "21 g de hierro, el 60 % de 35 g de relleno.",
+            "reads": "La ecuación de «Science in School» y la entalpía de formación del óxido de hierro, −824,2 kJ/mol.",
+            "why": "Comprueba todo el calor que hay en la bolsa.",
+            "step": "21 g entre 55,845 g/mol son 0,376 mol de hierro. Dos hierros forman un Fe₂O₃, así que a cada uno le toca la mitad de 824,2 kJ. El producto es 155,0 kJ."
+          },
+          "oxygen": {
+            "title": "Oxígeno en el óxido: 9,0 g",
+            "setting": "21 g de hierro, oxidados del todo.",
+            "reads": "Según la ecuación hay tres O₂ por cada cuatro Fe.",
+            "why": "Comprueba cuánto oxígeno necesita el hierro; de ahí sale el aire.",
+            "step": "0,376 mol de hierro necesitan tres cuartos de eso en O₂, es decir, 0,282 mol. Por 31,998 g/mol son 9,02 g."
+          },
+          "hours": {
+            "title": "Caliente durante 19 horas",
+            "setting": "La primera bolsa de la patente, con 2,7 L/h de aire, 9 mm de ropa y 30 °C.",
+            "reads": "Para diez bolsas llevadas puestas, la patente da de 18 a 20 horas; aquí está el centro.",
+            "why": "Comprueba la duración. El aire y la ropa se eligieron para que coincida; se admite una hora hacia cada lado."
+          },
+          "average": {
+            "title": "50 °C de media",
+            "setting": "La misma bolsa, promediada mientras pasa de 40 °C.",
+            "reads": "La patente da de 48 a 52 °C; aquí está el centro.",
+            "why": "Comprueba la temperatura junto con la duración. También para ella se eligieron el aire y la ropa; se admiten 2 °C hacia cada lado."
+          },
+          "second": {
+            "title": "La bolsa con más aire: 61,5 °C",
+            "setting": "La segunda bolsa de la patente: el mismo relleno, 3,6 en vez de 2,7 L/h de aire.",
+            "reads": "100 cm³ de aire tardan 6000 en vez de 8000 segundos en pasar por la tela. La patente midió como máximo de 60 a 63 °C; aquí está el centro.",
+            "why": "Comprueba el modelo en una bolsa para la que no se eligió nada. Se calienta casi 4 °C de más; se admite un 7 %."
+          },
+          "shut": {
+            "title": "Sin aire: a los 20 minutos queda un 11 %",
+            "setting": "La bolsa se cierra sin aire a las 3 horas. El reloj está 20 minutos después.",
+            "reads": "Bützer escribe que la oxidación se detiene en una bolsa de plástico. Entonces la bolsa solo se enfría.",
+            "why": "Comprueba que sin aire ya no se produce calor. Se compara cuánto más caliente que su entorno sigue estando.",
+            "step": "21 g de hierro, 7 g de agua y 7 g del resto toman 45,0 J por grado, y salen 0,083 W por grado. A los 1200 segundos queda e elevado a menos 2,22, que es un 10,9 %."
+          }
+        }
+      },
+      "symbols": {
+        "handwarmer_m": "masa del hierro",
+        "handwarmer_M": "masa de un mol de hierro, 55,845",
+        "handwarmer_Q": "calor que da el hierro en total",
+        "handwarmer_H": "calor al formarse un mol de óxido de hierro",
+        "handwarmer_mO": "masa del oxígeno",
+        "handwarmer_MO": "masa de un mol de O₂",
+        "handwarmer_t40": "tiempo por encima de 40 °C",
+        "handwarmer_Tmean": "temperatura media mientras pasa de 40 °C",
+        "handwarmer_V1": "aire a través de la tela de la primera bolsa",
+        "handwarmer_V2": "aire a través de la tela de la segunda bolsa",
+        "handwarmer_Tmax": "temperatura más alta",
+        "handwarmer_T": "temperatura de la bolsa",
+        "handwarmer_Ta": "temperatura alrededor de la ropa",
+        "handwarmer_T0": "temperatura al cerrarla",
+        "handwarmer_G": "calor perdido a través de la ropa por grado",
+        "handwarmer_t": "tiempo desde que se cerró",
+        "handwarmer_C": "calor que toma la bolsa por grado"
+      }
+    }
+  }
+}

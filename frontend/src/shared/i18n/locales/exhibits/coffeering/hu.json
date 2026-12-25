@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "coffeering": {
+      "at": {
+        "stain": "Egy csepp kávé az asztalon mindenütt barna. Ha megszárad, világos folt marad sötét széllel. Száradás közben tehát a kávé kifelé vándorolt.",
+        "home": "Sós vízzel és vízfestékkel ugyanez történik. Nem a nehézségi erő az oka: egy kutatócsoport fejjel lefelé lógva szárította a cseppeket, és ugyanolyan szélt kapott.",
+        "play": "Hagyja megszáradni a cseppet, és figyelje a szemcséket. Mikor érkezik a legtöbb a szélre? Azután tegyen fölé egy lyukas fedőt."
+      },
+      "view_drop": "A száradó csepp: fent oldalról, nyilakkal a párához és az áramláshoz, lent felülről, a kávészemcsékkel",
+      "view_rim": "A kávé szélen lévő része, miközben a csepp szárad, háromféle száradásnál",
+      "view_balance": "A közepétől a széléig: milyen gyorsan süllyed a felszín, és mennyi víz párolog el",
+      "scene": {
+        "side": "Oldalról, háromszoros magassággal",
+        "above": "Felülről"
+      },
+      "rim": {
+        "done": "eltelt száradási idő",
+        "ring": "kávé a szélen",
+        "caption": "A pont az Ön cseppje. Szabad levegőn a kávé fele az idő 70 %-a után a szélen van; ha körben víz van, több mint a fele csak az idő utolsó tizedében érkezik."
+      },
+      "balance": {
+        "middle": "közép",
+        "edge": "szél",
+        "across": "a közepétől a széléig",
+        "amount": "az átlag többszöröse",
+        "sinks": "így süllyed a felszín",
+        "leaves": "ennyi párolog el",
+        "caption": "Szabad levegőn, a modellben. A szaggatott vonaltól balra a felszín gyorsabban süllyed, mint ahogy ott a víz elpárolog: a felesleg kifelé áramlik. Jobbra a süllyedés nem elég. A párolgás görbéje közvetlenül a szél előtt le van vágva, mert ott korlátlanul nő."
+      },
+      "play": {
+        "title": "Egy csepp szárad",
+        "hint": "Itt minden csepp 14 másodperc alatt szárad meg; hogy valójában mennyi időbe telne, a számok között áll.",
+        "air": "Merre mehet a pára",
+        "airs": {
+          "open": "Szabad levegő",
+          "bath": "Víz körben",
+          "hole": "Lyukas fedő"
+        },
+        "done": "Eltelt száradási idő",
+        "done_hint": "A víznek is ennyi része tűnt el: a modellben percenként ugyanannyi párolog el.",
+        "radius_mm": "A csepp sugara",
+        "radius_mm_hint": "Kétszeres sugár, azonos szög: négyszer annyi idő, míg megszárad.",
+        "angle_deg": "Szög a szélen",
+        "angle_deg_hint": "Az asztal és a felszín között, kezdetben. Minél nagyobb, annál magasabb a csepp.",
+        "humidity": "Páratartalom",
+        "humidity_hint": "20 °C-on. 90 %-os levegőben ötször annyi ideig tart, mint 50 %-osban. A modellben ez a száraz folt szélén semmit sem változtat.",
+        "caption": "Felfelé mutató nyilak: mennyi víz párolog el azon a helyen. Nyilak a cseppben: milyen gyorsan áramlik kifelé a víz; a sugár negyedénél nagyjából sosem rajzoljuk őket hosszabbra. A szél szélessége rajzolt, nem számított.",
+        "status": {
+          "wet": "A csepp még teljesen nedves, a kávé mindenütt egyforma sűrű benne.",
+          "moves": "{{time}} után a víz {{gone}} %-a eltűnt, és a kávé {{ring}} %-a már a szélen van.",
+          "stays": "{{time}} után a víz {{gone}} %-a eltűnt. A kávé ott marad, ahol van: a modellben e fedő alatt semmi sem áramlik.",
+          "dry_rim": "{{time}} után száraz. A modellben az összes kávé a szélen van.",
+          "dry_even": "{{time}} után száraz. Folt sötét szél nélkül: a kávé ott van, ahol kezdetben lebegett, középen a legvastagabban."
+        },
+        "ring_tile": "Kávé a szélen",
+        "dry_tile": "Idő a száradásig",
+        "speed_tile": "Áramlás a szélnél",
+        "speed_note": "0,1 mm-re a széltől",
+        "origin_tile": "Már a szélen",
+        "origin_note": "ami a középponttól ennél távolabb indult",
+        "height_tile": "Magasság középen",
+        "volume_tile": "Térfogat kezdetben",
+        "loss_tile": "Párolgás"
+      },
+      "model": {
+        "intro": "A csepp széle egy simának látszó asztalon is talál apró egyenetlenségeket, amelyekbe megkapaszkodik. A csepp ezért nem keskenyedhet, csak laposodhat. A modell lapos kupolának veszi.",
+        "cap": "A kupola középen a legmagasabb, a szélén nulla. A szélen a θ szög egyenletesen csökken, míg a csepp a T idő után megszárad. A felszín tehát középen süllyed a leggyorsabban, a szélen egyáltalán nem.",
+        "vapour": "Felületegységenként ennyi párolog el. A közép fölött egy vízmolekula gyakran visszaütközik a cseppbe; a szélen szabad levegő veszi körül, és könnyebben megszökik. A képlet olyan lapos cseppre érvényes, amelynek párája szél nélkül terjed szét.",
+        "life": "Mindez együtt adja a száradási időt. A kezdő csepp sugara 3 mm, szöge 15°, vagyis 5,6 µl. 50 % páratartalmú levegőben a modell szerint 37 perc alatt szárad meg.",
+        "gap": "Két dolog azonban nem illik össze. Középen a felszín négyszer olyan gyorsan süllyed, mint ahogy ott a víz elpárolog. A szélen sok párolog el, és a felszín alig süllyed. Ez csak úgy lehetséges, ha a víz belülről kifelé áramlik. És viszi magával a kávét.",
+        "flow": "Ilyen gyorsan áramlik, a mélységre átlagolva. A szél felé V nullához tart, és a víz egyre gyorsabb. Ugyanez történik a T idő vége felé: majdnem ugyanannyi víznek kell átjutnia egy egyre laposabb cseppen. Az idő 90 %-a után tízszer olyan gyorsan áramlik, mint kezdetben.",
+        "rim": "A kávé ekkora része van a szélen a t időpontban. Az idő felénél 30 %, az idő 70 %-a után a fele. Majdnem a negyede az utolsó tizedben érkezik. A végén a modellben mind ott van.",
+        "airs": "Robert Deegan és munkatársai három egyforma cseppel tették próbára a magyarázatot. Az egyik szabad levegőn száradt. A másodikat víz vette körül, és nagyjából mindenütt egyformán párolgott. Mindkettőnek széle lett. A harmadik fölött fedő volt, a közép fölött kis lyukkal: főleg ott párolgott, és a folt egyenletes lett. Sima teflonon, ahol a szél nem tapad meg, a csepp összehúzódott; ott sem lett széle.",
+        "real": "A valódi cseppek nem egészen követik a modellt. 1 µm-es gömböcskékkel kezdetben csak a számított mennyiségnek nagyjából a fele érkezett a szélre. Egy részük a felszínen gyűlt össze, amely visszavitte őket a közép felé, míg a vége felé mégis a szélre jutottak. Az idő sem mindig egyezik: Deegan egyik 2,08 mm sugarú cseppje 326 s alatt száradt meg. A modellnek ehhez még teljesen száraz, 20 °C-os levegőben is 531 s kell. Ennek a kísérletnek a hőmérséklete és páratartalma nincs megadva.",
+        "long": "A szemcsék alakja is számít. 2011-ben Peter Yunker és munkatársai megmutatták, hogy a hosszúkás részecskék a víz felszínén olyan erősen vonzzák egymást, hogy ott összetapadva maradnak, és nem érik el a szélt. A folt egyenletes lesz. Ez a modell csak olyan szemcsékkel számol, amelyek egyszerűen sodródnak.",
+        "history": "Az áramlásos magyarázatot Deegan csoportja 1997-ben tette közzé. 2011-ben Álvaro Marín és munkatársai „rush hour”-nak, csúcsforgalomnak nevezték a végső tolongást: a korán érkező gömböcskék kristállyá rendeződnek; az utolsókat rendezetlenül rájuk tolja a víz.",
+        "more": "Mi történik még párolgáskor, és hogyan viszi a víz a festékeket:"
+      },
+      "symbols": {
+        "h": "a csepp magassága ezen a helyen",
+        "r": "távolság a középponttól",
+        "R": "a csepp sugara",
+        "theta": "szög a szélen, radiánban",
+        "theta0": "szög a szélen kezdetben",
+        "t": "a kezdet óta eltelt idő",
+        "T": "idő, míg a csepp megszárad",
+        "J": "felületegységenként és másodpercenként elpárolgó víz",
+        "D": "milyen gyorsan terjed a pára a levegőben",
+        "dc": "pára, amelyet a levegő még fel tud venni",
+        "rho": "a víz sűrűsége",
+        "v": "a víz sebessége kifelé",
+        "V": "középen 1, a szélen 0",
+        "m": "kávé, amely már a szélen van",
+        "m0": "kávé az egész cseppben",
+        "V0": "V azon a helyen, ahonnan a szemcse indult",
+        "q": "kitevő, amely λ-ból következik",
+        "lambda": "mennyire kedvez a párolgás a szélnek: ½, 0 vagy −1"
+      },
+      "computed": {
+        "steps": "A számítás nem lépked az időben. A rajzolt 320 szemcse mindegyikéről képlet mondja meg, hol van bármely pillanatban.",
+        "grain": "Amint a bal oldal eléri az 1-et, a szemcse a szélen van. A háromféle száradásnál csak λ változik: szabad levegőn ½, ha körben víz van, 0. −1 esetén a víz pontosan ott párolog, ahol a felszín süllyed; ekkor q nulla, és semmi sem mozog. Így olvassa a modell a lyukas fedőt.",
+        "values": "20 °C-on a telített levegő 17,3 g vizet tartalmaz m³-enként; 50 % páratartalomnál ennek a fele hiányzik. A modell mindhárom esetben ugyanazt a száradási időt veszi, hogy össze lehessen hasonlítani őket. A valóságban valószínűleg tovább tart, ha körben víz van, vagy ha fedő van fölötte.",
+        "left_out": "Kimaradt: hogy a párolgás hűti a cseppet, ami a felszínen saját áramlásokat hajt; hogy a nagy cseppeket a súlyuk ellapítja; a lesüllyedő szemcsék; és a pillanat, amikor egy valódi szél elenged. Magas cseppeknél a számítás pontatlanabb: 30°-nál a valódi kupolába 5 %-kal több fér."
+      },
+      "sweet": {
+        "pinned": "A szél odatapad. Ha vissza tudna húzódni, a csepp egyszerűen kisebb lenne. Így viszont víznek kell oda áramlania, ahol a legtöbb elpárolog, és ez kívül van.",
+        "quarrel": "A kép a süllyedés és a párolgás vitáját mutatja. A sugár 78 %-án belül a csepp több vizet ad le, mint amennyi ott elpárolog, azon kívül kevesebbet.",
+        "rush": "A szél ráadásul önmagának segít: az ott lerakódó kávé még jobban rögzíti. Aki egyenletes foltot akar, például nyomtatáskor, annak el kell engedtetnie a szélt, át kell helyeznie a párolgást, vagy meg kell állítania a részecskéket."
+      }
+    },
+    "checks": {
+      "cases": {
+        "coffeering": {
+          "loss": {
+            "title": "Mennyi víz vész el",
+            "setting": "3 mm, 15°, száraz levegő, szabad levegő; kezdetben.",
+            "reads": "Deegan és munkatársai, 2000: 16,5 µg másodpercenként és a sugár centiméterenként, száraz, 20 °C-os levegőre számítva.",
+            "why": "Az egész csepp párolgását ellenőrzi, elosztva a sugarával. Ők 16,1 ± 0,4-et mértek. A párára használt értéküket nem adják meg, ezért 1 % megengedett. Nyomtatásban a µ elveszett; az ábra tengelyén ott van."
+          },
+          "life": {
+            "title": "Míg a csepp megszárad",
+            "setting": "3 mm, 15°, 30,6 % páratartalom, szabad levegő; a végén.",
+            "reads": "Popov, 2005, 32. egyenlet, Marín és munkatársai értékeivel: a levegőből m³-enként 12 g pára hiányzik.",
+            "why": "A száradási időt ellenőrzi. A képletet itt kézzel számoltuk ki a második cikk számaival."
+          },
+          "half": {
+            "title": "A fele a szélen van",
+            "setting": "3 mm, 15°, 50 %, szabad levegő; az idő 70 %-a után.",
+            "reads": "Popov, 2005, 44. egyenlet: a kávé szélen lévő része a t időpontban.",
+            "why": "Az oldalon látható részarányt ellenőrzi. Az idő hét tizede után ez majdnem pontosan a fele."
+          },
+          "origin": {
+            "title": "Honnan jön a szél anyaga",
+            "setting": "3 mm, 15°, 50 %, szabad levegő; az idő felénél.",
+            "reads": "Popov, 2005, 43. egyenlet: a középponttól mért távolság, ahonnan a szemcsék éppen megérkeznek.",
+            "why": "A „Már a szélen” értéket ellenőrzi: ami 2,02 mm-nél távolabbról indult, az idő felénél már megérkezett."
+          },
+          "bath": {
+            "title": "Ha körben víz van, a kávé később érkezik",
+            "setting": "3 mm, 15°, 50 %, víz körben; az idő 90 %-a után.",
+            "reads": "Deegan és munkatársai, 2000, 11. egyenlet; a mindenütt egyformán párolgó cseppnél λ = 0.",
+            "step": "A 11. egyenletbe λ = 0 kerül. Az (1 + λ)/2 kitevőből ½ lesz, a 2/(1 + λ) kitevőből 2.",
+            "why": "A második száradási módot ellenőrzi. Az idő kilenc tizede után még a fele sem érkezett meg; szabad levegőn 77 % lenne."
+          },
+          "rush": {
+            "title": "Tolongás a végén",
+            "setting": "5 mm, 15°, 30,6 % páratartalom, szabad levegő; az idő 90 %-a után.",
+            "reads": "Marín és munkatársai, 2011, 1. egyenlet: a víz átlagos sebessége a szél közelében.",
+            "why": "Az áramlást ellenőrzi 0,1 mm-re a széltől. Az egyenlet csak egészen a szélnél érvényes; ilyen messze a teljes számítás 1,7 %-kal többet ad. 2 % megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "coffeering_t": "a kezdet óta eltelt idő",
+        "coffeering_T": "idő, míg a csepp megszárad",
+        "coffeering_m": "kávé, amely már a szélen van",
+        "coffeering_m0": "kávé az egész cseppben",
+        "coffeering_D": "milyen gyorsan terjed a pára a levegőben",
+        "coffeering_dc": "pára, amelyet a levegő még fel tud venni",
+        "coffeering_rho": "a víz sűrűsége",
+        "coffeering_Mdot": "másodpercenként elpárolgó víz",
+        "coffeering_R": "a csepp sugara",
+        "coffeering_theta0": "szög a szélen kezdetben, radiánban",
+        "coffeering_theta": "szög a szélen ebben a pillanatban, radiánban",
+        "coffeering_r0": "távolság a középponttól, ahonnan a szemcsék éppen megérkeznek",
+        "coffeering_u": "a víz sebessége, a mélységre átlagolva",
+        "coffeering_r": "távolság a középponttól"
+      }
+    }
+  }
+}

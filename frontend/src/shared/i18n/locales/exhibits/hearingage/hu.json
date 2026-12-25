@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "hearingage": {
+      "at": {
+        "tone": "Egy hang 1000 Hz-ről, azaz másodpercenként ezer rezgésről 16 000 Hz-ig emelkedik. Hat ember hallgatja 20 és 70 év között, jellemző, egészséges füllel, ahogyan egy modell leírja. Egyikük a másik után nem hallja többé, először a legidősebbek.",
+        "you": "Ha bekapcsolja a hangot, Ön is hallgathatja. Ez nem hallásvizsgálat: a hangszórója előbb elnémulhat, mint a füle, és az oldal nem tudja, milyen erősen ér Önhöz a hang. Nem kérdez semmit, nem tárol semmit, és nem küld el semmit."
+      },
+      "view": "Hat ember 20 és 70 év között; alattuk egy vonal, amely a korral süllyed: a legmagasabb hang, amelyet az egyes korúak hallanak, és keresztben az emelkedő hang",
+      "view_trick": "Három görbe 20, 40 és 60 éves korra: milyen erősnek kell lennie egy hangnak a magassága szerint; a jobb szélén mind meredeken emelkedik",
+      "scene": {
+        "age": "életkor, év"
+      },
+      "chart": {
+        "age": "{{age}} év",
+        "needed": "szükséges erősség, dB",
+        "pitch": "hangmagasság, Hz"
+      },
+      "play": {
+        "title": "Tolja feljebb a hangot",
+        "hint": "Mit gondol: ki hallja utoljára?",
+        "caption": "Hullámok a fülnél: ez az ember hallja a hangot. Halvány: már nem hallja. A színes terület azt mutatja, mely ilyen erős hangokat hallja az egyes korok jellemző füle. 16 000 Hz-nél a rajz ér véget, nem a fiatalok hallása.",
+        "ears": "Kinek a füle",
+        "men": "Férfiak",
+        "women": "Nők",
+        "ears_note": "Ez csak 9000 Hz alatt számít. Fölötte a modellnek egyetlen görbéje van mindenkire.",
+        "pitch": "Hangmagasság",
+        "pitch_hint": "Rezgés másodpercenként. A kétszerese egy oktáv.",
+        "level": "A hang erőssége",
+        "level_hint": "A hangnyomásszint a hat ember fülénél. 10 dB-lel több tízszeres teljesítmény. Ez a csúszka nem változtatja meg az Ön készülékének hangját.",
+        "sound_hint": "Halk, tiszta hang ebben a magasságban. Ha nem hallja, ne hangosítsa fel a készüléket: mások a szobában talán jól hallják. Ha a magasság 20 másodpercig nem változik, magától kikapcsol.",
+        "last_tile": "Eddig a korig hallható",
+        "last_note": "ebben a modellben, a jellemző fülnek",
+        "last_more": "vagy tovább: itt érnek véget a mérések",
+        "last_none": "már 18 évesen sem",
+        "edge_tile": "Legmagasabb hang {{age}} évesen",
+        "edge_more": "vagy magasabb",
+        "needed_tile": "Szükséges erősség {{age}} évesen",
+        "status": {
+          "all": "Ebben a modellben mind a hatan hallják a {{hz}} Hz-es, {{level}} dB-es hangot.",
+          "some": "Ebben a modellben a jellemző fül {{age}} éves korig hallja a {{hz}} Hz-es, {{level}} dB-es hangot. Még hallja: 6-ból {{heard}}.",
+          "none": "Ebben a modellben már a 18 éves jellemző fül sem hallja a {{hz}} Hz-es, {{level}} dB-es hangot."
+        }
+      },
+      "sweet": {
+        "trick": "A fiatalok azért hallanak magasabb hangokat, mert a fül öregedése a felső végén kezdődik. Rögtön a fülcsiga bejáratánál, a belső fülben ülnek a legmagasabb hangok szőrsejtjei. Ott az élet során különösen sok vész el, és az embernél nem nőnek újra.",
+        "steep": "Ráadásul odafönt a fiatal fül is gyenge. 18 évesen a jellemző fülnek 12 500 Hz-hez csak 12 dB kell, 16 000 Hz-hez már 40, 18 000 Hz-hez pedig 69 dB. Egy 60 dB-es hang 16 000 Hz-en tehát a fiataloknak is csak 20 dB-lel erősebb a szükségesnél. Ebben a modellben az évek ezt a tartalékot valamivel 32 éves kor után felemésztették.",
+        "caption": "Ilyen erősnek kell lennie egy hangnak a modellben, hogy a jellemző férfifül éppen meghallja. A vastag vonal a 60 dB; a pontoknál egy ilyen erős hang eltűnik. A 60 évesek görbéje felül kifut a képből.",
+        "louder": "Az erősebb hang segít, de keveset. 60 helyett 80 dB százszoros teljesítmény. Ezzel a modell jellemző füle 32 helyett 41 éves koráig hallja a 16 000 Hz-et."
+      },
+      "model": {
+        "intro": "Hallásküszöbnek nevezik azt az erősséget, amelynél egy hang éppen meghallható. Decibelben (dB) adják meg: 10 dB-lel több tízszeres teljesítmény. A „jellemző” itt a középső fület jelenti: az ilyen korú egészséges fülek fele jobban hall, a másik fele rosszabbul.",
+        "loss": "Ennyivel kell egy hangnak Y éves korban erősebbnek lennie, mint 18 évesen. Minden hangmagasságnak saját α és β értéke van. 14 000 Hz-en ezek 0,32 és 1,5: 20 évesen 0,9 dB a veszteség, 40 évesen már 33 dB. 1000 Hz-en a jellemző férfinál 40 évesen csak 1,6 dB.",
+        "fits": "8000 Hz-ig α és β a 2017-es ISO 7029 szabványból származik, férfiakra és nőkre külön. 9000 és 16 000 Hz között Milan Jilek, Daniel Šuta és Josef Syka határozta meg őket 2014-ben 411, 16 és 70 év közötti egészséges fülű emberen, közös görbével.",
+        "needed": "Ilyen erősnek kell lennie a hangnak Y éves korban: a fiatal fül küszöbe meg az, amit az évek hozzátettek. T egy másik szabványból, az ISO 389-7-ből való. A kettő összeadása ennek az oldalnak a saját lépése.",
+        "last": "Ugyanaz a képlet az életkorra megoldva: ennyi idős a jellemző fül, amikor egy L erősségű hang eltűnik. 16 000 Hz-re és 60 dB-re ez 32,5 év.",
+        "spread": "Az egyes fül ettől messze eltérhet. Már az egészséges hallású fiatalok közül is minden tizediknek legalább 62,6 dB kell 16 000 Hz-hez, egy másik tizedüknek pedig legfeljebb 17,8 dB. A saját füléről ezért senki sem olvashatja le a korát.",
+        "groups": "A mérések is eltérnek. 14 000 Hz-en a 30 és 39 év közötti japán férfiak küszöbének mediánja 24,6 dB-lel volt a fiatal fülekre vonatkozó szabvány fölött, a kínai Csinanban a 31 és 40 év közöttieké 60 dB-lel. A modellben 35 évesen 22,4 dB. És egy magas hang ritkán tűnik el teljesen: a csehországi Ostravában az 55 és 64 év közötti férfiak füleinek 48 %-a még hallotta a 16 000 Hz-et, ha elég erős volt.",
+        "cells": "Pei-zhe Wu és mások 2020-ban 120, elhunytaktól származó belső fülben számolták meg a sejteket. Az elveszett szőrsejtekből jól meg lehetett jósolni, mennyi hallás hiányzott. Szerintük nem a kor egymaga az ok: egy egész élet zaját gyanítják mögötte.",
+        "mosquito": "Van egy készülék, amely ezt a különbséget használja ki. A „Mosquito” körülbelül 17 400 Hz-es hanggal hivatott elűzni a fiatalokat bizonyos helyekről. Vitatott: a Wikipédia szerint a német szövetségi munkavédelmi intézet nem tudta teljesen biztonságosnak minősíteni. Különösen a kisgyermekek vannak veszélyben, mert a mellettük álló felnőttek nem veszik észre a hangot.",
+        "to_cochlea": "Miért a fülcsiga bejáratánál ülnek a magas hangok:",
+        "to_equalloud": "A mély hangokból is erősebb kell a fülnek, mint a közepesekből:"
+      },
+      "computed": {
+        "closed": "Itt nincs differenciálegyenlet. 13 hangmagasságon van mérés 1000 és 16 000 Hz között. Köztük az oldal összeköti az értékeket.",
+        "between": "Két mért hangmagasság között a szükséges erősség egyenesen halad a magasság logaritmusa fölött, ahogyan az oktávokat halljuk: minden egyforma zenei lépésre ugyanannyi jut.",
+        "search": "A legmagasabb hallható hang ott van, ahol ez a vonal eléri a hang erősségét. Az utolsó életkort felezéssel találja meg az oldal: ha a tartomány közepén lévő fül még hallja a hangot, a keresett kor fölötte van, különben alatta. 60 lépés után pontos.",
+        "left_out": "Nincs a modellben: mennyire különböznek az egykorú fülek, a zaj, a betegségek, a 16 000 Hz fölötti hangok és semmilyen hangszóró. Magas hangoknál és idős korban a legbizonytalanabb a görbe, mert ott sokan már semmit sem hallanak, amit mérni lehetne."
+      },
+      "symbols": {
+        "H": "ennyivel kell erősebbnek lennie a hangnak, mint 18 évesen",
+        "Y": "életkor években",
+        "alpha": "e hangmagasság szorzója",
+        "beta": "e hangmagasság kitevője",
+        "T": "a fiatal fül küszöbe ezen a hangmagasságon",
+        "Lmin": "hallásküszöb: ilyen erősnek kell lennie a hangnak",
+        "L": "a hang erőssége",
+        "Ystar": "eddig a korig hallható a hang",
+        "f": "hangmagasság",
+        "f12": "az alatta és fölötte mért hangmagasság",
+        "L12": "szükséges erősség ennél a kettőnél",
+        "u": "hol van a hang a kettő között, 0 és 1 között"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hearingage": {
+          "fourteen": {
+            "title": "40 évesen 14 000 Hz-hez 51,4 dB kell",
+            "setting": "14 000 Hz, 60 dB.",
+            "reads": "A fiatal fül küszöbe, 18,4 dB, meg 22 év vesztesége Jilek, Šuta és Syka szerint, 33 dB.",
+            "why": "A magas hangok görbéjét ellenőrzi. Az 1,5 helyett 2-es kitevővel 173 dB jönne ki.",
+            "step": "A 40 év 22-vel több, mint 18. A 0,32-szor 22 az 1,5-ediken 33,0 dB veszteséget ad. A források a küszöböt és a veszteséget külön adják meg; az összeadás ennek az oldalnak a lépése."
+          },
+          "eight": {
+            "title": "40 évesen 8000 Hz-hez 19,4 dB kell",
+            "setting": "8000 Hz, 60 dB, férfiak.",
+            "reads": "A fiatal fül küszöbe, 12,6 dB, meg a veszteség az ISO 7029 szabvány képlete szerint, 6,75 dB.",
+            "why": "Azt ellenőrzi, hogy 9000 Hz alatt a szabvány érvényes, a férfiak számaival. A nőkével 17,4 dB lenne.",
+            "step": "A 0,00506-szor 22 a 2,328-adikon 6,75 dB veszteséget ad. A szabvány csak ezt adja meg, a küszöb egy másik forrásból való; a kettő összeadása ennek az oldalnak a lépése."
+          },
+          "sixteen": {
+            "title": "A 60 dB-es 16 000 Hz 32,5 éves korig hallható",
+            "setting": "16 000 Hz, 60 dB.",
+            "reads": "A képlet az életkorra megoldva: a 19,8 dB tartalék 14,5 év alatt fogy el.",
+            "why": "A felezést ellenőrzi, amellyel az oldal az életkort megtalálja.",
+            "step": "A forrás képlete egy életkorhoz adja meg a veszteséget. Ha a veszteséget a tartalékkal tesszük egyenlővé, és Y-ra megoldjuk, megkapjuk az életkort."
+          },
+          "women": {
+            "title": "A nők tovább hallják a 8000 Hz-et",
+            "setting": "8000 Hz, 40 dB, nők.",
+            "reads": "A szabvány képlete a nők számaival, az életkorra megoldva: 63,1 év. Férfiaknál 58,2.",
+            "why": "Azt ellenőrzi, hogy a fülek megválasztása érvényesül.",
+            "step": "Mint az előző példában: a veszteség egyenlő a 27,4 dB tartalékkal, és a képletet Y-ra oldjuk meg."
+          },
+          "edge": {
+            "title": "40 évesen a hallás 14 632 Hz-nél ér véget",
+            "setting": "60 dB, 40 év.",
+            "reads": "14 000 Hz-en elég 51,4 dB, 16 000 Hz-en 77,3 kell. A 60 dB az út harmadánál van.",
+            "why": "A rajz vonalát ellenőrzi két mért hangmagasság között.",
+            "step": "A két érték a forrásokból következik. Hogy köztük a hangmagasság logaritmusa fölött egyenes halad, ennek az oldalnak a feltevése."
+          },
+          "japan": {
+            "title": "Japánban mérve: 14 000 Hz 45 évesen",
+            "setting": "14 000 Hz, 61,7 dB.",
+            "reads": "A 40 és 49 év közötti férfiaknak a medián szerint 43,3 dB-lel több kellett, mint a 18 és 19 éveseknek. A modell ide 44,4 évesen ér; a csoport közepe 45.",
+            "why": "Az egyetlen ellenőrző példa, amely a görbét más emberekkel veti össze, mint akiktől származik. 1,4 % az eltérés. Más mérések sokkal messzebb esnek.",
+            "step": "A két medián különbsége a fiatal fül küszöbéhez adva egy erősséget ad. Az oldal megmondja, hány évesen tűnik el egy ilyen erős hang."
+          }
+        }
+      },
+      "symbols": {
+        "hearingage_Lmin": "hallásküszöb: ilyen erősnek kell lennie a hangnak",
+        "hearingage_T": "a fiatal fül küszöbe ezen a hangmagasságon",
+        "hearingage_Ystar": "eddig a korig hallható a hang",
+        "hearingage_fstar": "a legmagasabb még hallható hang",
+        "hearingage_u": "hol van a hang a kettő között, 0 és 1 között",
+        "hearingage_L1416": "szükséges erősség 40 évesen 14 000 és 16 000 Hz-en, 51,4 és 77,3 dB",
+        "hearingage_H": "ennyivel kell erősebbnek lennie a hangnak, mint 18 évesen",
+        "hearingage_L": "a hang erőssége"
+      }
+    }
+  }
+}

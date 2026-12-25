@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "frets": {
+      "view_neck": "El mástil de una guitarra visto desde arriba con 20 trastes, un dedo en uno de ellos, la cuerda que suena hasta la selleta",
+      "view_misses": "Gráfico: cuántos cents sobra o falta en la nota de cada traste",
+      "view_rows": "El mismo mástil tres veces, desde la cejuela, desde el 5.º y desde el 12.º traste, con el resto de la cuerda dibujado siempre a la misma longitud",
+      "scene": {
+        "gap": "{{mm}} mm",
+        "left": "quedan {{mm}} mm"
+      },
+      "chart": {
+        "axis_cents": "cents de más",
+        "axis_fret": "traste",
+        "caption": "Cuánto se aparta cada nota de la deseada: hacia arriba, demasiado aguda; hacia abajo, demasiado grave. El punto grande es su traste. Fíjese en los números de la izquierda, cambian con la regla."
+      },
+      "rows": {
+        "whole": "Todo el mástil",
+        "from": "Desde el traste {{fret}}, dibujado {{times}} veces más grande",
+        "caption": "En color, el quinto y el duodécimo traste, contados desde el principio de cada fila."
+      },
+      "at": {
+        "neck": "Ante usted está el mástil de una guitarra con 20 trastes. Desde la cejuela, el extremo junto a las clavijas, hasta la selleta, sobre el cuerpo de la guitarra, la cuerda mide 648 mm. Si la pisa detrás de un traste, solo suena el trozo que llega a la selleta.",
+        "guess": "El primer traste está a 36,4 mm de la cejuela; el vigésimo, a solo 12,1 mm del decimonoveno. Sin embargo, de traste a traste la nota sube siempre un semitono. ¿Por qué los pasos no son iguales?"
+      },
+      "play": {
+        "title": "Pisar un traste",
+        "hint": "Suba con el dedo por el mástil. Después coloque los trastes a distancias iguales y vea qué pasa con las notas.",
+        "caption": "A la izquierda la cejuela, a la derecha la selleta. Arriba, la distancia al traste anterior; abajo, la longitud hasta la selleta antes de moverla. Con las otras reglas, unos triángulos pequeños muestran dónde estarían los trastes según la raíz duodécima.",
+        "rule": "Cómo se colocan los trastes",
+        "rules": {
+          "root": "Raíz duodécima",
+          "eighteen": "Regla del 18",
+          "even": "Pasos iguales"
+        },
+        "fret": "Traste pisado",
+        "setback": "Selleta más lejos",
+        "setback_hint": "Cuánto más lejos de la cejuela está la selleta de lo calculado. Negativo significa más cerca.",
+        "cure": "Ajustar la selleta",
+        "string": "Cuerda, la 1 es la más aguda",
+        "action": "Altura de la cuerda sobre el 12.º traste",
+        "action_hint": "Cuanto más alta está, más tiene que estirarla el dedo.",
+        "scale": "Longitud calculada de la cuerda",
+        "scale_hint": "648 mm son 25½ pulgadas, una medida habitual en guitarras con cuerdas de acero.",
+        "gap_tile": "Distancia al traste anterior",
+        "left_tile": "Resto hasta la selleta",
+        "part_tile": "Una parte de tantas",
+        "length_tile": "Error por la longitud",
+        "stretch_tile": "Error por el estiramiento",
+        "stiffness_tile": "Error por la rigidez",
+        "status": {
+          "right": "El traste {{fret}} debe dar {{hz}} Hz. La nota es correcta con un margen de 1 cent.",
+          "sharp": "El traste {{fret}} debe dar {{hz}} Hz. La nota está {{cents}} cents demasiado alta.",
+          "flat": "El traste {{fret}} debe dar {{hz}} Hz. La nota está {{cents}} cents demasiado baja.",
+          "even": "Con pasos iguales, como mucho la octava queda más o menos bien."
+        }
+      },
+      "model": {
+        "intro": "Una cuerda suena más aguda cuanto más corta es: la mitad de la longitud da el doble de frecuencia, es decir, la octava. La octava tiene doce semitonos y cada uno debe ser un paso igual de grande para el oído. Entonces cada semitono multiplica la frecuencia por el mismo número, la raíz duodécima de 2, unos 1,0595.",
+        "length": "Cada traste divide la longitud que suena por ese número. Tras doce trastes queda la mitad.",
+        "gap": "Esto es lo que quita un traste: siempre la misma parte de lo que quedaba antes de él, 1 parte de 17,817, o el 5,6 %.",
+        "numbers": "Con 648 mm son primero 36,4 mm, en el duodécimo traste 19,3 mm y en el vigésimo 12,1 mm. Pasada la octava, cada paso mide la mitad que doce trastes antes.",
+        "eighteen": "Los guitarreros tomaban antes sencillamente un dieciochoavo del resto. Así cada semitono queda 1,05 cents corto y el duodécimo traste está 2,4 mm demasiado cerca de la cejuela. Un cent es la centésima parte de un semitono.",
+        "press": "Al pisar se añade algo que la simple división no conoce. El dedo empuja la cuerda hacia abajo y la estira. Y una cuerda real es rígida. Ambas cosas suben la nota.",
+        "stretch": "Esto es lo que sube la cuerda estirada. Un poco más de longitud da mucha más tensión, porque el acero es difícil de estirar.",
+        "stiffness": "Solo a esta distancia del traste empieza la cuerda rígida a vibrar de verdad. La parte que suena es más corta en ese trozo, y cuanto más corta es la cuerda, más importa.",
+        "sound": "En el modelo, la cuerda más grave suena en el duodécimo traste 14,9 cents demasiado alta: 10,6 por el estiramiento y 4,6 por la rigidez; la ligera inclinación de la cuerda resta 0,3. En el primer traste son 0,9 cents; en el vigésimo, 32."
+      },
+      "computed": {
+        "solved": "La página calcula con fórmulas cerradas, sin pasos de tiempo. La cuerda al aire se da por bien afinada.",
+        "miss": "El error completo de una nota: la relación de las longitudes que suenan, más el estiramiento, menos los semitonos deseados.",
+        "saddle": "Esto es lo que debe retroceder la selleta, aproximadamente. La página busca el valor exacto con el que el duodécimo traste da la octava: 5,4 mm para la cuerda más grave; la regla aproximada da 5,7.",
+        "source": "El peso y el grosor de las seis cuerdas proceden de la calculadora del guitarrero R. M. Mottola. Su propio modelo pide para las mismas cuerdas entre un 4 y un 5 % más de desplazamiento. En las cuerdas entorchadas solo el alma de acero cuenta para el estiramiento y la rigidez.",
+        "left_out": "Queda fuera que en la cejuela la cuerda suele estar algo por encima de los trastes y que el dedo la hunde aún más detrás del traste. Ambas cosas la estiran más. En un experimento de la Loyola Marymount University con una cuerda de acero, todas las notas pisadas sonaron demasiado altas, sobre todo la del primer traste; este modelo no lo muestra. También falta la flexión del mástil."
+      },
+      "sweet": {
+        "answer": "Porque cada semitono acorta la cuerda en la misma proporción, no en la misma longitud. Una proporción de menos es menos.",
+        "same": "Por eso el mástil visto desde cualquier traste es como el mástil entero, solo que más pequeño. Si se amplía el resto hasta la longitud completa, los trastes vuelven a caer en los mismos sitios.",
+        "saddle": "Un truco corrige el error del dedo en casi todas partes a la vez. El estiramiento y la rigidez molestan más cuanto más corto es el resto, y una selleta desplazada actúa igual. Para la cuerda más grave bastan en el modelo 5,4 mm: después, los 20 trastes aciertan con un margen de medio cent. Cada cuerda necesita su propio valor; por eso muchas guitarras tienen la selleta inclinada.",
+        "forgive": "La antigua regla del 18 deja las notas demasiado bajas y el dedo las sube demasiado. En la cuerda más grave, según el modelo, ambas cosas se compensan hasta el duodécimo traste con un margen de 2,2 cents, sin mover la selleta. En la cuerda más aguda, a 2,4 mm sobre el duodécimo traste, la nota queda allí 7 cents demasiado baja.",
+        "temperament_link": "Por qué se divide la octava en doce pasos iguales:",
+        "pluck_link": "Qué hace la cuerda después de pulsarla:"
+      },
+      "symbols": {
+        "L": "longitud que suena desde el traste n hasta la selleta",
+        "L0": "longitud de la cuerda al aire",
+        "Lb": "longitud que suena en el traste anterior",
+        "n": "número del traste",
+        "g": "distancia al traste anterior",
+        "S": "error por el estiramiento",
+        "E": "módulo de elasticidad: lo difícil que es estirar el acero",
+        "A": "sección del acero",
+        "T": "tensión de la cuerda",
+        "delta": "alargamiento al pisar, como parte de la longitud de la cuerda",
+        "b": "trozo junto al traste que apenas vibra",
+        "d": "grosor del acero",
+        "m": "error de la nota, en cents",
+        "c": "desplazamiento de la selleta",
+        "H": "altura de la cuerda sobre el 12.º traste"
+      }
+    },
+    "checks": {
+      "cases": {
+        "frets": {
+          "part": {
+            "title": "Una parte de 17,817",
+            "setting": "Raíz duodécima, primer traste.",
+            "reads": "El primer paso cabe 17,817 veces en la cuerda entera.",
+            "why": "Comprueba la división con el número que usan hoy los guitarreros."
+          },
+          "eighteen": {
+            "title": "El duodécimo traste según la regla del 18",
+            "setting": "Longitud de la cuerda 565 mm, doce veces un dieciochoavo del resto.",
+            "reads": "Doce veces quedan 17 de 18 partes; el traste está donde acaba lo que falta.",
+            "why": "Comprueba la antigua regla con la tabla que James Buckland publicó en la Guild of American Luthiers."
+          },
+          "third": {
+            "title": "En el 19.º traste queda un tercio",
+            "setting": "Raíz duodécima, decimonoveno traste.",
+            "reads": "Una octava y una quinta más aguda significa más o menos un tercio de la longitud.",
+            "why": "Comprueba un traste más allá de la octava: quedan 216,2 mm; un tercio exacto serían 216,0."
+          },
+          "thin": {
+            "title": "La selleta para la cuerda más fina",
+            "setting": "Cuerda más aguda, 2,4 mm sobre el duodécimo traste, longitud de la cuerda 647,7 mm.",
+            "reads": "Se busca el desplazamiento con el que la octava es correcta.",
+            "why": "Comprueba el estiramiento y la rigidez juntos con el modelo de un guitarrero: aquí 2,06 mm, allí 2,14."
+          },
+          "thick": {
+            "title": "La selleta para la cuerda más gruesa",
+            "setting": "Cuerda más grave, 3,2 mm sobre el duodécimo traste, longitud de la cuerda 647,7 mm.",
+            "reads": "Se busca el desplazamiento con el que la octava es correcta.",
+            "why": "Comprueba lo mismo en el otro extremo: aquí 5,36 mm, allí 5,65. El otro modelo afina la cuerda como si la selleta siguiera en su sitio antiguo."
+          },
+          "flat": {
+            "title": "Lo que pierde la regla del 18 en una octava",
+            "setting": "Regla del 18, duodécimo traste, la cuerda apoyada sobre los trastes.",
+            "reads": "Doce pasos de 18 a 17 en cents, menos los 1200 cents de una octava.",
+            "why": "Comprueba solo las longitudes, sin dedo: 12,54 cents demasiado baja.",
+            "step": "La fuente da la relación 17 a 18 para cada traste y la conversión a cents. Aplicada doce veces y comparada con la octava, da el error."
+          }
+        }
+      },
+      "symbols": {
+        "frets_p": "en cuántas partes se divide el resto; una de ellas es el paso",
+        "frets_x12": "distancia de la cejuela al duodécimo traste",
+        "frets_L0": "longitud de la cuerda al aire",
+        "frets_L19": "longitud que suena desde el 19.º traste",
+        "frets_c": "desplazamiento de la selleta",
+        "frets_m12": "error de la nota en el duodécimo traste"
+      }
+    }
+  }
+}

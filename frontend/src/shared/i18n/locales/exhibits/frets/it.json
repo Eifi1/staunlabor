@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "frets": {
+      "view_neck": "Il manico di una chitarra visto dall’alto con 20 tasti, un dito su uno di essi, la corda che suona fino al ponte",
+      "view_misses": "Diagramma: di quanti cent la nota di ogni tasto è troppo alta o troppo bassa",
+      "view_rows": "Lo stesso manico tre volte, dal capotasto, dal 5° e dal 12° tasto, con il resto della corda disegnato ogni volta alla stessa lunghezza",
+      "scene": {
+        "gap": "{{mm}} mm",
+        "left": "ancora {{mm}} mm"
+      },
+      "chart": {
+        "axis_cents": "cent in più",
+        "axis_fret": "tasto",
+        "caption": "Quanto ogni nota si scosta da quella voluta: verso l’alto è troppo alta, verso il basso troppo bassa. Il punto grande è il suo tasto. Guardi i numeri a sinistra, cambiano con la regola."
+      },
+      "rows": {
+        "whole": "Tutto il manico",
+        "from": "Dal tasto {{fret}}, disegnato {{times}} volte più grande",
+        "caption": "A colori il quinto e il dodicesimo tasto, contati dall’inizio di ogni riga."
+      },
+      "at": {
+        "neck": "Davanti a lei c’è il manico di una chitarra con 20 tasti. Dal capotasto, l’estremità vicino alle meccaniche, fino al ponte sul corpo della chitarra la corda misura 648 mm. La prema dietro un tasto e suonerà solo il pezzo fino al ponte.",
+        "guess": "Il primo tasto è a 36,4 mm dal capotasto, il ventesimo a soli 12,1 mm dal diciannovesimo. Eppure da tasto a tasto la nota sale sempre di un semitono. Perché i passi non sono uguali?"
+      },
+      "play": {
+        "title": "Premere un tasto",
+        "hint": "Risalga il manico con il dito. Poi metta i tasti a distanze uguali e guardi che cosa succede alle note.",
+        "caption": "A sinistra il capotasto, a destra il ponte. In alto la distanza dal tasto precedente, in basso la lunghezza fino al ponte prima di spostarlo. Con le altre regole piccoli triangoli mostrano dove starebbero i tasti secondo la radice dodicesima.",
+        "rule": "Come sono disposti i tasti",
+        "rules": {
+          "root": "Radice dodicesima",
+          "eighteen": "Regola del 18",
+          "even": "Passi uguali"
+        },
+        "fret": "Tasto premuto",
+        "setback": "Ponte più lontano",
+        "setback_hint": "Di quanto il ponte è più lontano dal capotasto rispetto al calcolo. Negativo vuol dire più vicino.",
+        "cure": "Sistemare il ponte",
+        "string": "Corda, la 1 è la più acuta",
+        "action": "Altezza della corda sopra il 12° tasto",
+        "action_hint": "Più è alta, più il dito deve tenderla.",
+        "scale": "Lunghezza di corda calcolata",
+        "scale_hint": "648 mm sono 25½ pollici, una misura comune per le chitarre con corde d’acciaio.",
+        "gap_tile": "Distanza dal tasto precedente",
+        "left_tile": "Resto fino al ponte",
+        "part_tile": "Una parte su tante",
+        "length_tile": "Errore dovuto alla lunghezza",
+        "stretch_tile": "Errore dovuto all’allungamento",
+        "stiffness_tile": "Errore dovuto alla rigidità",
+        "status": {
+          "right": "Il tasto {{fret}} deve dare {{hz}} Hz. La nota è giusta a meno di 1 cent.",
+          "sharp": "Il tasto {{fret}} deve dare {{hz}} Hz. La nota è troppo alta di {{cents}} cent.",
+          "flat": "Il tasto {{fret}} deve dare {{hz}} Hz. La nota è troppo bassa di {{cents}} cent.",
+          "even": "Con passi uguali è più o meno giusta al massimo l’ottava."
+        }
+      },
+      "model": {
+        "intro": "Una corda suona tanto più acuta quanto più è corta: metà lunghezza dà il doppio della frequenza, cioè l’ottava. L’ottava ha dodici semitoni e ciascuno deve essere un passo altrettanto grande per l’orecchio. Allora ogni semitono moltiplica la frequenza per lo stesso numero, la radice dodicesima di 2, circa 1,0595.",
+        "length": "Ogni tasto divide la lunghezza che suona per questo numero. Dopo dodici tasti è dimezzata.",
+        "gap": "Ecco quanto toglie un tasto: sempre la stessa parte di ciò che restava prima di lui, 1 parte su 17,817, ossia il 5,6 %.",
+        "numbers": "Con 648 mm sono prima 36,4 mm, al dodicesimo tasto 19,3 mm e al ventesimo 12,1 mm. Oltre l’ottava ogni passo è la metà di quello di dodici tasti prima.",
+        "eighteen": "Un tempo i liutai prendevano semplicemente un diciottesimo del resto. Così ogni semitono è troppo piccolo di 1,05 cent e il dodicesimo tasto è troppo vicino al capotasto di 2,4 mm. Un cent è un centesimo di semitono.",
+        "press": "Premendo si aggiunge qualcosa che la semplice divisione non conosce. Il dito spinge giù la corda e la allunga. E una corda vera è rigida. Entrambe le cose alzano la nota.",
+        "stretch": "Di tanto sale la corda allungata. Un po’ di lunghezza in più dà molta più tensione, perché l’acciaio è difficile da allungare.",
+        "stiffness": "Solo a questa distanza dal tasto la corda rigida comincia davvero a vibrare. La parte che suona è più corta di questo pezzo, e più la corda è corta, più conta.",
+        "sound": "Nel modello la corda più grave suona al dodicesimo tasto 14,9 cent troppo alta: 10,6 per l’allungamento e 4,6 per la rigidità, mentre la leggera pendenza della corda toglie 0,3. Al primo tasto sono 0,9 cent, al ventesimo 32."
+      },
+      "computed": {
+        "solved": "La pagina calcola con formule chiuse, senza passi di tempo. La corda a vuoto è considerata accordata bene.",
+        "miss": "L’errore completo di una nota: il rapporto delle lunghezze che suonano, più l’allungamento, meno i semitoni voluti.",
+        "saddle": "Di tanto deve arretrare il ponte, all’incirca. La pagina cerca il valore esatto con cui il dodicesimo tasto dà l’ottava: 5,4 mm per la corda più grave; la regola approssimata dà 5,7.",
+        "source": "Peso e spessore delle sei corde vengono dal calcolatore del liutaio R. M. Mottola. Il suo modello chiede per le stesse corde dal 4 al 5 % di spostamento in più. Nelle corde avvolte solo l’anima d’acciaio conta per l’allungamento e la rigidità.",
+        "left_out": "È tralasciato che al capotasto la corda sta di solito un po’ sopra i tasti e che il dito la spinge ancora più giù dietro il tasto. Entrambe le cose la allungano di più. In un esperimento della Loyola Marymount University con una corda d’acciaio tutte le note premute suonavano troppo alte, soprattutto quella del primo tasto; questo modello non lo mostra. Manca anche la flessione del manico."
+      },
+      "sweet": {
+        "answer": "Perché ogni semitono accorcia la corda della stessa proporzione, non della stessa lunghezza. Una parte di meno è meno.",
+        "same": "Per questo il manico visto da un tasto qualsiasi è come il manico intero, solo più piccolo. Se si ingrandisce il resto fino alla lunghezza intera, i tasti cadono di nuovo negli stessi punti.",
+        "saddle": "Un trucco corregge l’errore del dito quasi dappertutto in una volta. Allungamento e rigidità disturbano di più quanto più corto è il resto, e un ponte spostato agisce allo stesso modo. Per la corda più grave nel modello bastano 5,4 mm: dopo, tutti i 20 tasti sono giusti a meno di mezzo cent. Ogni corda ha bisogno del suo valore, per questo in molte chitarre il ponte è obliquo.",
+        "forgive": "La vecchia regola del 18 rende le note troppo basse, il dito le rende troppo alte. Sulla corda più grave, nel modello, le due cose si compensano entro 2,2 cent fino al dodicesimo tasto, senza spostare il ponte. Sulla corda più acuta, a 2,4 mm sopra il dodicesimo tasto, lì la nota resta troppo bassa di 7 cent.",
+        "temperament_link": "Perché si divide l’ottava in dodici passi uguali:",
+        "pluck_link": "Che cosa fa la corda dopo essere stata pizzicata:"
+      },
+      "symbols": {
+        "L": "lunghezza che suona dal tasto n al ponte",
+        "L0": "lunghezza della corda a vuoto",
+        "Lb": "lunghezza che suona al tasto precedente",
+        "n": "numero del tasto",
+        "g": "distanza dal tasto precedente",
+        "S": "errore dovuto all’allungamento",
+        "E": "modulo di elasticità: quanto è difficile allungare l’acciaio",
+        "A": "sezione dell’acciaio",
+        "T": "tensione della corda",
+        "delta": "allungamento quando si preme, come parte della lunghezza della corda",
+        "b": "pezzo vicino al tasto che quasi non vibra",
+        "d": "spessore dell’acciaio",
+        "m": "errore della nota, in cent",
+        "c": "spostamento del ponte",
+        "H": "altezza della corda sopra il 12° tasto"
+      }
+    },
+    "checks": {
+      "cases": {
+        "frets": {
+          "part": {
+            "title": "Una parte su 17,817",
+            "setting": "Radice dodicesima, primo tasto.",
+            "reads": "Il primo passo sta 17,817 volte nella corda intera.",
+            "why": "Verifica la divisione con il numero che i liutai usano oggi."
+          },
+          "eighteen": {
+            "title": "Il dodicesimo tasto secondo la regola del 18",
+            "setting": "Lunghezza di corda 565 mm, dodici volte un diciottesimo del resto.",
+            "reads": "Dodici volte restano 17 parti su 18; il tasto sta dove finisce ciò che manca.",
+            "why": "Verifica la vecchia regola con la tabella che James Buckland ha pubblicato presso la Guild of American Luthiers."
+          },
+          "third": {
+            "title": "Al 19° tasto resta un terzo",
+            "setting": "Radice dodicesima, diciannovesimo tasto.",
+            "reads": "Un’ottava e una quinta più in alto vuol dire circa un terzo della lunghezza.",
+            "why": "Verifica un tasto oltre l’ottava: restano 216,2 mm, un terzo esatto sarebbe 216,0."
+          },
+          "thin": {
+            "title": "Il ponte per la corda più sottile",
+            "setting": "Corda più acuta, 2,4 mm sopra il dodicesimo tasto, lunghezza di corda 647,7 mm.",
+            "reads": "Si cerca lo spostamento con cui l’ottava è giusta.",
+            "why": "Verifica allungamento e rigidità insieme con il modello di un liutaio: qui 2,06 mm, là 2,14."
+          },
+          "thick": {
+            "title": "Il ponte per la corda più grossa",
+            "setting": "Corda più grave, 3,2 mm sopra il dodicesimo tasto, lunghezza di corda 647,7 mm.",
+            "reads": "Si cerca lo spostamento con cui l’ottava è giusta.",
+            "why": "Verifica lo stesso all’altro estremo: qui 5,36 mm, là 5,65. L’altro modello accorda la corda come se il ponte fosse ancora al vecchio posto."
+          },
+          "flat": {
+            "title": "Che cosa perde la regola del 18 in un’ottava",
+            "setting": "Regola del 18, dodicesimo tasto, la corda appoggiata sui tasti.",
+            "reads": "Dodici passi da 18 a 17 in cent, meno i 1200 cent di un’ottava.",
+            "why": "Verifica solo le lunghezze, senza dito: 12,54 cent troppo bassa.",
+            "step": "La fonte dà il rapporto 17 a 18 per ogni tasto e la conversione in cent. Applicato dodici volte e confrontato con l’ottava, dà l’errore."
+          }
+        }
+      },
+      "symbols": {
+        "frets_p": "quante parti ha il resto, una di esse è il passo",
+        "frets_x12": "distanza dal capotasto al dodicesimo tasto",
+        "frets_L0": "lunghezza della corda a vuoto",
+        "frets_L19": "lunghezza che suona dal 19° tasto",
+        "frets_c": "spostamento del ponte",
+        "frets_m12": "errore della nota al dodicesimo tasto"
+      }
+    }
+  }
+}

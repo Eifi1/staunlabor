@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "sofa": {
+      "view_corner": "From above: a corridor with a right-angled corner and the sofa on its way round",
+      "view_ride": "Seen from the sofa: it stands still, and the corridor turns round it",
+      "view_trick": "The sofa’s area against the radius of its hole: it rises, peaks at 0.64 and falls again; Gerver’s sofa lies just above",
+      "scene": {
+        "width": "corridor {{m}} m",
+        "area": "{{area}} m²",
+        "passes": "gets round",
+        "stuck": "gets stuck"
+      },
+      "trick": {
+        "area": "area in corridor squares",
+        "hole": "radius of the hole in corridor widths",
+        "half": "half disc {{area}}",
+        "best": "best hole {{area}}",
+        "gerver": "Gerver {{area}}",
+        "caption": "Every point of the curve is a sofa whose middle piece is as long as its hole just allows."
+      },
+      "at": {
+        "corridor": "A corridor bends at a right angle and is equally wide before and after. In it stands a sofa. You may push it and turn it, but not tilt it or lift it.",
+        "shape": "From above the sofa is only a flat shape. How much room to sit can it have and still get round the corner?"
+      },
+      "play": {
+        "title": "Push the sofa",
+        "hint": "Push the sofa round the corner. Then make the handset’s middle piece longer and see how big a hole it needs.",
+        "caption": "The dot is the inner corner, the dashed line its path across the sofa. Red is what would be inside the wall.",
+        "push": "Push the sofa",
+        "best": "Best hole",
+        "shape": "The shape",
+        "shapes": {
+          "square": "Square",
+          "halfdisc": "Half disc",
+          "handset": "Handset",
+          "gerver": "Gerver"
+        },
+        "ride": "Go along with the sofa",
+        "ride_hint": "The sofa then stands still and the corridor turns.",
+        "way": "Way round the corner",
+        "way_hint": "Push by hand, forwards and back.",
+        "middle": "Middle piece in corridor widths",
+        "middle_hint": "How far the two round ends are moved apart.",
+        "hole": "Radius of the hole in corridor widths",
+        "hole_hint": "A half-round hole in the middle of the front.",
+        "width": "Width of the corridor",
+        "width_hint": "All the shapes grow with the corridor.",
+        "area_tile": "Area of the sofa",
+        "squares_tile": "Area in corridor squares",
+        "length_tile": "Length of the sofa",
+        "neck_tile": "Thickness at the middle",
+        "cut_tile": "How deep the corner would cut in",
+        "status": {
+          "square": "The square gets round without turning at all: {{area}} m².",
+          "halfdisc": "The half disc turns about the inner corner and gets round: {{area}} m².",
+          "gerver": "Gerver’s sofa gets round: {{area}} m². Nobody knows a bigger shape.",
+          "cut": "It does not get round like this. The inner corner would have to cut {{cut}} cm into the sofa. The hole’s radius must be at least half the middle piece.",
+          "spare": "It gets round: {{area}} m². The hole is bigger than it need be.",
+          "fits": "It gets round: {{area}} m². The hole could not be any smaller.",
+          "best": "It gets round: {{area}} m². A round hole gives no more than this."
+        }
+      },
+      "model": {
+        "square": "A square as wide as the corridor slides up to the far wall and then away sideways. It never turns. A half disc is bigger because it turns: its centre rests at the inner corner while its edge brushes the outer walls.",
+        "half": "The half disc’s area. Its radius is the corridor’s width. At 1 m that makes 1.57 m².",
+        "handset": "Now saw the half disc in two, move the halves apart and fill the gap with a middle piece. As it turns, the round ends touch both outer walls, and that settles where the inner corner is: right inside the sofa. So there has to be a hole there. John Hammersley proposed such a shape in 1968. It looks like an old telephone handset.",
+        "path": "The inner corner’s path, seen from the sofa and measured from the middle of its front: a half circle over the middle piece. When the sofa has turned by φ, the corner has gone twice as far round it.",
+        "fits": "The hole must contain the whole of this half circle, or the sofa gets stuck as it turns.",
+        "area": "Two quarter discs, plus the middle piece, less the half-round hole.",
+        "best": "Here gain and loss balance. When the radius grows a little, the middle piece may grow by twice as much, and the hole takes away πr times as much. The two are equal at r = 2/π, which is 0.64 corridor widths."
+      },
+      "computed": {
+        "solved": "The page uses closed formulas, without time steps. It draws the outline point by point, and the area follows from the points.",
+        "largest": "This is how big the handset gets with the best hole: 2.2074 squares of the corridor’s width.",
+        "gerver": "For Gerver’s sofa the page takes Dan Romik’s numbers (2016). There the inner corner’s path is made of five pieces instead of one half circle. Where the walls touch the sofa along the way is its edge.",
+        "left_out": "Left out is what real furniture has: height, feet and soft cushions. A real sofa can be tilted, lifted or stood on end. And here everything fits to a hair; in reality you need some room to the wall."
+      },
+      "sweet": {
+        "answer": "In a corridor 1 m wide a flat sofa of 2.22 m² gets round the corner. That is more than twice the square, and no bigger shape is known.",
+        "hole": "The trick is to take something away. As the sofa turns, the inner corner draws an arc across it. Cut that out and the sofa may be longer, which at first gains more than the hole costs.",
+        "gerver": "The round hole is not quite the best there is. In 1992 Joseph Gerver found a shape a good half percent bigger. Its edge is made of 3 straight and 15 curved pieces.",
+        "proof": "Whether a bigger one exists long stayed open. A calculation of 2018 shows only that 2.37 corridor squares is the end at the latest. In November 2024 Jineon Baek put forward a proof of 119 pages that Gerver’s sofa is the biggest. In December 2026 Jerry Anunrojwong reached the same result in a paper on corridors with any angle. Both papers appeared as preprints.",
+        "rupert_link": "Something else that fits through an opening it does not seem to fit:"
+      },
+      "symbols": {
+        "A": "area of the sofa",
+        "w": "width of the corridor",
+        "m": "length of the middle piece in corridor widths",
+        "r": "radius of the hole in corridor widths",
+        "x": "place of the inner corner along the front, in corridor widths",
+        "y": "place of the inner corner from the front towards the back, in corridor widths",
+        "phi": "angle the sofa has turned by"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sofa_A": "area of the sofa",
+        "sofa_w": "width of the corridor",
+        "sofa_m": "length of the middle piece in corridor widths",
+        "sofa_r": "radius of the hole in corridor widths",
+        "sofa_d": "depth by which the corner would cut into the sofa",
+        "sofa_G": "area of Gerver’s sofa in corridor squares, 2.21953166"
+      },
+      "cases": {
+        "sofa": {
+          "half": {
+            "title": "The half disc",
+            "setting": "Half disc, corridor 1 m wide.",
+            "reads": "Half a circle’s area with the corridor’s width as radius.",
+            "why": "Checks the area the page takes from the drawn outline: 1.571 m²."
+          },
+          "family": {
+            "title": "Handset with a smaller hole",
+            "setting": "Middle piece 1, hole 0.5, corridor 1 m wide.",
+            "reads": "Two quarter discs and the middle piece, less the hole.",
+            "why": "Checks Hammersley’s formula on a shape that is not the best: 2.178 m²."
+          },
+          "largest": {
+            "title": "The best round hole",
+            "setting": "Middle piece 4/π, hole 2/π, corridor 1 m wide.",
+            "reads": "The half disc plus what the best hole gains.",
+            "why": "Checks Hammersley’s sofa of 1968: 2.207 m²."
+          },
+          "gerver": {
+            "title": "Gerver’s sofa",
+            "setting": "Gerver’s shape, corridor 1 m wide.",
+            "reads": "The source’s number times the corridor’s width squared.",
+            "why": "Checks the outline of 18 pieces: its area is 2.2195 m², as in the source."
+          },
+          "stuck": {
+            "title": "The hole is too small",
+            "setting": "Middle piece 1, hole 0.3, corridor 1 m wide.",
+            "reads": "Half the middle piece less the hole’s radius, times the corridor’s width.",
+            "why": "Checks how deep the corner would cut in: 0.2 m. This sofa would have 2.43 m², but it does not get round.",
+            "step": "The source says that the outer walls touch two quarter circles of radius 1. After 45° these walls meet 0.5 + √2 above the middle of the front. The inner corner lies √2 lower, so at 0.5. The hole reaches only to 0.3."
+          },
+          "narrow": {
+            "title": "A narrower corridor",
+            "setting": "Gerver’s shape, corridor 0.8 m wide.",
+            "reads": "The source’s number times the corridor’s width squared.",
+            "why": "Checks how fast the room goes: a fifth less width leaves only 1.42 m², a good third less.",
+            "step": "One source gives the area for a corridor of width 1. The other says that areas of similar figures go with the square of their lengths. 0.8 squared is 0.64."
+          }
+        }
+      }
+    }
+  }
+}

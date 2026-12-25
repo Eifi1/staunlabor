@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "hundredprisoners": {
+      "at": {
+        "game": "Un armadio ha cento cassetti numerati, ognuno con un biglietto che porta un numero da 1 a 100, distribuiti a caso. Cento giocatori hanno ciascuno uno di questi numeri. Uno dopo l’altro si avvicinano, aprono fino a cinquanta cassetti e li richiudono. Nessuno può dire nulla a chi aspetta. La squadra vince solo se tutti e cento trovano il proprio numero.",
+        "try": "Prima del gioco la squadra può accordarsi su un piano. Se tutti cercano alla cieca, la partita è praticamente sempre persa. Provi allora il piano «Di biglietto in biglietto»: ognuno comincia dal cassetto con il proprio numero e poi apre sempre quello indicato dal biglietto."
+      },
+      "view_cabinet": "Armadio con cassetti numerati: quelli aperti mostrano il biglietto con un numero",
+      "view_loops": "I giocatori come punti, ordinati per anelli: pieni se trovano il proprio numero, altrimenti vuoti",
+      "view_chart": "Diagramma: quanto è probabile che tanti giocatori trovino il proprio numero, con i due piani",
+      "chart": {
+        "axis": "Tanti trovano il proprio numero",
+        "numbers": "di biglietto in biglietto",
+        "blind": "alla cieca",
+        "round": "questa partita",
+        "caption": "Tutte le distribuzioni possibili dei biglietti insieme, senza scambio: quanto è probabile ogni numero di riusciti. La barra all’estrema destra è la vittoria."
+      },
+      "play": {
+        "title": "Una partita davanti all’armadio",
+        "hint": "Cambi piano e confronti. Poi mescoli di nuovo, o giochi cento partite in una volta. Toccando un cassetto parte il giocatore con quel numero.",
+        "caption": "I cassetti che apre il n. {{player}}. Verde: il biglietto con il proprio numero.",
+        "loops_caption": "Ogni punto è un giocatore, ogni gruppo un anello; a sinistra la sua lunghezza. Pieno: trova il proprio numero. Cerchiato: il n. {{player}}.",
+        "player": "Giocatore n.",
+        "player_hint": "Di chi si mostra il percorso. Non cambia l’esito della partita.",
+        "tries": "Cassetti a testa",
+        "people": "Giocatori e cassetti",
+        "people_hint": "Cambiando il numero di giocatori, anche i cassetti a testa tornano alla metà.",
+        "plan": "Piano della squadra",
+        "plans": {
+          "numbers": "Di biglietto in biglietto",
+          "blind": "Alla cieca"
+        },
+        "shuffle": "Mescola di nuovo",
+        "series": "{{rounds}} partite",
+        "swap": "Scambia due biglietti",
+        "tally": "Vinte dall’ultimo cambiamento: {{won}} partite su {{rounds}}.",
+        "numbers_tile": "Probabilità di vincere di biglietto in biglietto",
+        "blind_tile": "Probabilità di vincere alla cieca",
+        "average_tile": "Riusciti, media di molte partite",
+        "longest_tile": "Anello più lungo di questa partita",
+        "status": {
+          "running": "Il n. {{player}} apre i cassetti …",
+          "numbers_won": "Vinta: tutti e {{people}} trovano il proprio numero. Anello più lungo: {{longest}}, consentito: {{tries}}.",
+          "numbers_lost": "Persa: trovano il proprio numero {{found}} su {{people}}. Anello più lungo: {{longest}}, consentito: {{tries}}.",
+          "blind_won": "Vinta: tutti e {{people}} trovano il proprio numero, ognuno per fortuna propria.",
+          "blind_lost": "Persa: trovano il proprio numero {{found}} su {{people}}.",
+          "all_open": "Vinta, ma senza merito: ognuno può aprire tutti i cassetti.",
+          "player_finds": "Il n. {{player}} trova il proprio numero dopo {{steps}} cassetti.",
+          "player_fails": "Il n. {{player}} apre {{steps}} cassetti e non lo trova.",
+          "player_finds_first": "Il n. {{player}} trova il proprio numero già nel primo cassetto.",
+          "player_fails_first": "Il n. {{player}} può aprire un solo cassetto e non lo trova.",
+          "swapped": "Sono stati scambiati i biglietti in {{a}} e {{b}}."
+        }
+      },
+      "model": {
+        "intro": "Si calcola con una distribuzione puramente casuale dei biglietti: ogni ordine è ugualmente probabile. La squadra ha tanti giocatori quanti sono i cassetti.",
+        "blind": "Alla cieca ognuno deve avere fortuna per conto proprio. Con metà tentativi rispetto ai cassetti è come lanciare una moneta, e tutte e cento le monete dovrebbero dare testa: una volta in circa 1,3 · 10³⁰ partite, un numero di 31 cifre.",
+        "loops": "Di biglietto in biglietto è diverso. Ogni cassetto rimanda a un cassetto, e a ognuno rimanda esattamente uno. Perciò il percorso si chiude sempre: i biglietti formano anelli. Chi comincia dal proprio numero è nell’anello giusto, e l’ultimo cassetto rimanda al primo. Lì si trova il suo biglietto. Tutti vincono dunque esattamente quando nessun anello è più lungo del numero di cassetti consentito.",
+        "long": "È la probabilità di un anello di esattamente k cassetti, se ne comprende più della metà. Di anelli così lunghi ce ne sta al massimo uno.",
+        "sum": "La probabilità di vincere è ciò che resta togliendo quelle di tutti gli anelli troppo lunghi. Con cento cassetti e cinquanta tentativi è il 31,2 %. La formula vale finché ognuno può aprirne almeno la metà.",
+        "limit": "Se ognuno può aprirne la metà, la probabilità resta sempre sopra il 30,7 %, anche con un milione di giocatori. Con dieci è il 35,4 %.",
+        "fewer": "Il numero di tentativi conta molto: con 40 cassetti invece di 50 cento persone vincono ancora il 13,5 % delle partite, con 60 il 49,2 %.",
+        "swap": "Se prima qualcuno può guardare in tutti i cassetti e scambiare due biglietti, con metà dei cassetti la vittoria è sicura. Uno scambio taglia l’anello più lungo in due metà, e nessuna supera il consentito.",
+        "mean": "Viceversa, chi conosce il piano può ingannare la squadra, disponendo i biglietti non a caso ma in un unico lungo anello. Il rimedio è rinumerare i cassetti in segreto e a caso.",
+        "history": "L’enigma è nota come problema dei 100 prigionieri. Peter Bro Miltersen e Anna Gál posero un problema affine in un articolo del 2003. All’inizio Miltersen si aspettava che con più giocatori la probabilità scendesse presto a zero; il collega Sven Skyum gli mostrò la via di biglietto in biglietto. Nel 2006 Eugene Curtin e Max Warshauer dimostrarono che nessun piano è migliore.",
+        "more": "Un altro caso in cui si valuta male la probabilità di un gruppo:"
+      },
+      "computed": {
+        "order": "A ogni partita il browser mescola i biglietti con un generatore casuale e segue ogni giocatore cassetto per cassetto. Alla cieca ognuno ha un proprio ordine casuale e non apre nessun cassetto due volte.",
+        "chart": "Le probabilità nei riquadri e nel diagramma non vengono da partite giocate, ma da un calcolo su tutte le distribuzioni. Vale anche quando ognuno può aprire meno della metà e più anelli possono essere troppo lunghi.",
+        "share": "La quota di distribuzioni senza un anello troppo lungo, dagli armadi piccoli ai grandi: l’anello di un cassetto è lungo 1, 2, … o s con uguale probabilità. Se è abbastanza corto, resta la stessa domanda per gli altri cassetti. Si comincia con q₀ = 1.",
+        "left_out": "È tralasciato tutto ciò che è umano: nessuno sbaglia a contare, dimentica il piano o fa un segno di nascosto."
+      },
+      "sweet": {
+        "same": "Il piano non rende nessuno, da solo, più fortunato. Anche di biglietto in biglietto ognuno trova il proprio numero solo in metà delle partite, se può aprire metà dei cassetti.",
+        "average": "Tanti trovano in media il proprio numero, lo stesso con entrambi i piani: con cinquanta tentativi, cinquanta su cento.",
+        "lumped": "Il piano però distribuisce la fortuna in modo diverso. Alla cieca riescono tra 35 e 65 persone nel 99,8 % delle partite, e praticamente mai tutte. Di biglietto in biglietto tutti quelli di un anello hanno fortuna insieme o sfortuna insieme: o trovano il numero tutti e cento, o al massimo 49. Nel diagramma in mezzo c’è un vuoto.",
+        "answer": "Cento persone possono dunque avere fortuna tutte insieme? Sì, se la loro fortuna dipende dalla stessa cosa: l’anello più lungo. Allora vincono circa tre partite su dieci, e quelle perse le perdono nettamente."
+      },
+      "symbols": {
+        "pb": "probabilità di vincere se tutti cercano alla cieca",
+        "m": "cassetti che ognuno può aprire",
+        "n": "numero di giocatori e di cassetti",
+        "pk": "probabilità di un anello di lunghezza k",
+        "k": "lunghezza di un anello, in cassetti",
+        "p": "probabilità di vincere di biglietto in biglietto",
+        "ln": "logaritmo naturale",
+        "qs": "quota di distribuzioni di s biglietti senza un anello troppo lungo",
+        "s": "numero di cassetti dell’armadio più piccolo",
+        "F": "quanti trovano in media il proprio numero"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hundredprisoners_m": "cassetti che ognuno può aprire",
+        "hundredprisoners_n": "numero di giocatori e di cassetti",
+        "hundredprisoners_pk": "probabilità di un anello di lunghezza k",
+        "hundredprisoners_k": "lunghezza di un anello, in cassetti",
+        "hundredprisoners_p": "probabilità che tutti trovino il proprio numero",
+        "hundredprisoners_F": "quanti trovano in media il proprio numero",
+        "hundredprisoners_whole": "lunghezza dell’unico anello prima dello scambio",
+        "hundredprisoners_half": "lunghezza di ogni metà dopo lo scambio"
+      },
+      "cases": {
+        "hundredprisoners": {
+          "hundred": {
+            "title": "Cento cassetti",
+            "setting": "100 giocatori, 50 cassetti a testa, piano «Di biglietto in biglietto».",
+            "reads": "Curtin e Warshauer (2006): 1 − (1/51 + 1/52 + … + 1/100), cioè 31,18 %.",
+            "why": "Verifica la probabilità di vincere di cui parla questa pagina."
+          },
+          "ten": {
+            "title": "Solo dieci",
+            "setting": "10 giocatori, 5 cassetti a testa, piano «Di biglietto in biglietto».",
+            "reads": "Curtin e Warshauer (2006): 893/2520, cioè 35,44 %.",
+            "why": "Verifica la stessa probabilità su un armadio piccolo, la cui frazione si calcola a mano."
+          },
+          "blind": {
+            "title": "Dieci volte testa",
+            "setting": "10 giocatori, 5 cassetti a testa, piano «Alla cieca».",
+            "reads": "Curtin e Warshauer (2006): ognuno trova il proprio numero con probabilità 1/2, indipendentemente dagli altri. In dieci fa 1/1024, cioè 0,098 %.",
+            "why": "Verifica la ricerca alla cieca con un numero che ci si può ancora immaginare."
+          },
+          "six": {
+            "title": "Un anello di sei",
+            "setting": "10 giocatori, 5 cassetti a testa, piano «Di biglietto in biglietto».",
+            "reads": "Curtin e Warshauer (2006): una distribuzione su sei ha un anello di sei cassetti, cioè il 16,7 %. Allora trovano il numero esattamente quattro su dieci.",
+            "why": "Verifica una singola barra del diagramma: quella dei quattro riusciti."
+          },
+          "swap": {
+            "title": "Uno scambio salva tutti",
+            "setting": "100 giocatori, 50 cassetti a testa, piano «Di biglietto in biglietto»; tutti i biglietti in un unico anello, due dei quali scambiati.",
+            "reads": "Mendlovic (2024): uno scambio che divide l’anello più lungo non ne lascia nessuno oltre 50. Quindi tutti e 100 trovano il numero.",
+            "why": "Verifica lo scambio sulla distribuzione peggiore: senza, qui nessuno troverebbe il proprio numero."
+          },
+          "average": {
+            "title": "In media non meglio",
+            "setting": "100 giocatori, 30 cassetti a testa, piano «Di biglietto in biglietto».",
+            "reads": "Da «Random permutation statistics» (Wikipedia): l’anello di un giocatore ha ogni lunghezza da 1 a 100 con probabilità 1/100. In media trovano dunque il numero 30 su 100.",
+            "why": "Verifica che il piano non renda nessuno, da solo, più fortunato, anche se più anelli possono essere troppo lunghi.",
+            "step": "Un giocatore riesce se il suo anello è lungo al massimo 30: sono 30 di 100 lunghezze ugualmente probabili, quindi 30/100. Cento giocatori con questa probabilità danno in media 100 · 30/100 = 30, anche se i loro successi dipendono l’uno dall’altro."
+          }
+        }
+      }
+    }
+  }
+}

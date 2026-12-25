@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "crowding": {
+      "at": {
+        "look": "There is a cross in the middle. To its left stands a letter alone; to its right, just as far off, the same letter between two neighbours. If you look only at the cross, you recognise the left one. The right one is jumbled with its neighbours when they stand too near.",
+        "test": "Above, you move the letters and the model says how much space the middle one needs. Below, you find your own limit: letters flash up beside the cross and you say which one it was.",
+        "private": "Your results stay on this page: nothing is stored, nothing is sent. The trial is not an eye test."
+      },
+      "view_line": "A cross, to its left a letter alone, to its right the same one between two neighbours in a row, round it the oval it needs for itself",
+      "view_across": "A cross, to its left a letter alone, to its right the same one with a neighbour above and one below, round it the oval it needs for itself",
+      "view_test": "A cross, with room for letters to its left and right",
+      "view_rows": "Rows of letters with the eyes on the middle one; those free at one look are underlined",
+      "play": {
+        "title": "The same letter, alone and with neighbours",
+        "hint": "Look only at the cross. All the letters are drawn equally sharp; the crowding comes about only in seeing.",
+        "alone": "alone",
+        "flanked": "with neighbours",
+        "neighbours": "The neighbours stand",
+        "where": {
+          "line": "in a row",
+          "across": "above and below"
+        },
+        "caption": "The oval: the space the letter needs in the model. If the middle of a neighbour lies inside it, the letter is lost.",
+        "status": {
+          "lost": "Too tight: in the model the middle letter on the right is lost in the crowd. The one on the left, of the same size, can be read.",
+          "free": "Enough space: in the model the middle letter on the right can be read as well as the one on the left."
+        },
+        "angle_deg": "Distance from the cross",
+        "angle_deg_hint": "As an angle at the eye. It goes no nearer than keeps the inner neighbour off the cross.",
+        "spacing_deg": "From middle to middle",
+        "spacing_deg_hint": "From the letter to its neighbour. It goes further when the letters stand further from the cross.",
+        "letter_deg": "Height of the letters",
+        "letter_deg_hint": "Make them larger: the oval stays as it is. They grow only as long as they do not touch.",
+        "factor": "Space needed, b",
+        "factor_hint": "As a share of the distance from the cross. Bouma’s rule of thumb: 0.5. Converted in the same way: 0.35 for Bouma, 0.24 for 50 people.",
+        "needed_tile": "Space needed",
+        "ratio_tile": "Space over distance from the cross",
+        "free_to_tile": "Free among neighbours up to (10° at most)",
+        "size_to_tile": "Alone large enough up to (30° at most)",
+        "least_tile": "Height needed, alone",
+        "span_tile": "Letters at one look"
+      },
+      "test": {
+        "title": "Your own limit",
+        "hint": "Look at the cross and stay there. A letter flashes up to the left or right, alone or between two neighbours. The question is always about the middle one.",
+        "mode": "The letter stands",
+        "modes": {
+          "alone": "alone",
+          "flanked": "between two neighbours"
+        },
+        "start": "Show the first letter",
+        "again": "Next letter",
+        "reset": "Begin again",
+        "answers": "Which letter was it?",
+        "status": {
+          "idle": "Look at the cross and have a letter shown.",
+          "look": "Look at the cross …",
+          "ask_alone": "Which letter was it? Guessing is allowed.",
+          "ask_flanked": "Which letter stood in the middle? Guessing is allowed.",
+          "right": "Right, it was {{letter}}.",
+          "wrong": "No, it was {{letter}}.",
+          "result": "It was {{letter}}. Your limit is at about {{mine}} of the distance from the cross; Bouma’s rule of thumb says 0.5. More letters make the value more exact.",
+          "narrow": "It was {{letter}}. You reached the narrowest spacing the trial can show: your limit is at {{mine}} or lower. Did you really look at the cross?",
+          "wide": "It was {{letter}}. Even the widest spacing did not always do: your limit is at {{mine}} or higher. Perhaps the letters are too small; check with one alone."
+        },
+        "right_tile": "Alone: right",
+        "shown_tile": "Alone: shown",
+        "now_tile": "With neighbours: space now",
+        "mine_tile": "Space you need, b",
+        "rule_tile": "Bouma’s rule of thumb"
+      },
+      "symbols": {
+        "sc": "space needed to neighbours in line with the cross, middle to middle",
+        "sq": "space needed to neighbours above and below",
+        "b": "space needed as a share of the distance from the cross",
+        "E": "angle between the gaze and the letter",
+        "S": "height from which a letter alone can be read there",
+        "Ec": "angle to the gaze up to which the letter stays free",
+        "s": "space to the neighbours, middle to middle",
+        "n": "number of letters free at one look",
+        "bk": "space in the trial as a share of the distance from the cross",
+        "k": "step of the trial, from 2 (wide) to −5 (narrow)"
+      },
+      "model": {
+        "answer": "Not because the letters there are too small, but because their neighbours stand too near. 8° beside the gaze, a height of 0.42° is enough for a letter alone. Between two neighbours in a row it needs, by the rule of thumb, 4° of space on either side, from middle to middle, however large it is.",
+        "rule": "The further from the gaze, the more space: in line with the cross b times the angle, across it only 0.55 of that.",
+        "people": "In 1970 Herman Bouma found about a half for b and meant the free space between the letters. We take the half as it is mostly read today, from middle to middle; with Bouma a letter’s width would be added. In 50 people in 2023 it came out at 0.24 to the right of the gaze. That figure is converted to Bouma’s experiment: to his choice of letters, his hit rate and his placing of the neighbours. Bouma’s own measurement gives 0.35 in this way, the mean of five recent studies, this one included, 0.30. From person to person the space needed differed about twofold. The half is thus a rule of thumb that asks for rather too much space.",
+        "gaze": "Read the other way round: the letter comes free as soon as the gaze is near enough. At the start the neighbours stand 2.5° off, so by the rule of thumb from 5°.",
+        "size": "This is how high a letter alone has to be, in arc minutes (60 make 1°). If it is 1° high, that will do out to 22° beside the gaze, more than four times as far as among the neighbours at the start.",
+        "fovea": "How acuity itself falls off towards the edge is shown in:",
+        "why": "Why this is so has not been settled in detail. By the common explanation, seeing first finds simple features such as strokes and then puts them together. Beside the gaze it does so over too large an area and takes in the neighbours’ strokes. One sees that something is there, but not what."
+      },
+      "computed": {
+        "ratio": "No drawing here is at its true size, and that does not matter. The rule compares two distances, to the neighbour and to the cross. If you step back from the screen, both shrink for the eye in practically the same proportion.",
+        "test": "The trial begins wide, at 0.79 of the distance from the cross. After every right answer the neighbours stand a step nearer, after every wrong one a step further off; it goes no narrower than 0.16. If the very first answer is wrong, it does not count.",
+        "result": "After four turning points their mean is shown: roughly the spacing at which you recognise every other letter. It is a short, rough trial. If you do look aside, the value comes out too small. The letters are 0.14 of the distance high; alone, that makes them large enough in the model once they are 1° or more from the cross.",
+        "left_out": "Left out is a small fixed allowance without which the rule asks for no space at all right at the gaze; at 2° it makes up to 12 %. Beyond 10° the need grows faster than here. Left and right, up and down are not alike, and the outer neighbour disturbs more than the inner one. The limit is really a gradual one. Only the two directions come from the measurements; the oval between them is drawn.",
+        "grouping": "What the neighbours look like counts too, and the model does not know it: if they are unlike the letter, or join with their surroundings into a group of their own, the crowding can weaken or vanish altogether."
+      },
+      "sweet": {
+        "trick": "Larger print does not help if the spacing grows with it. With the eyes at rest on one letter, the third one along stands three times as far away as the first and needs three times the space. But the space is the same all along the row. So one look always takes in the same number of letters, as long as they are large enough: five by the rule of thumb, nine at the value of the 50 people.",
+        "caption": "The eyes are on the middle letter; the free ones are underlined. Your own value joins them once you have found it above.",
+        "rows": {
+          "rule_small": "Rule of thumb {{factor}}: {{letters}} letters",
+          "rule_large": "Twice as large, {{factor}}: {{letters}} again",
+          "survey": "Value of the 50 people, {{factor}}: {{letters}}",
+          "mine": "Your own value, {{factor}}: {{letters}}"
+        },
+        "span": "On either side as many whole letters as fit into 1/b, plus the middle one. The size of the print does not appear.",
+        "reading": "That is why the eye wanders in reading: with every jump it brings the next letters into the clear. Researchers report that many people can read the word “uncrowded”, nine letters, at one look. That fits 0.24; with 0.30 it would be seven. But a word is easier than an endless row, for at its ends a neighbour is missing."
+      }
+    },
+    "checks": {
+      "cases": {
+        "crowding": {
+          "half": {
+            "title": "Half the distance",
+            "setting": "The page’s starting values.",
+            "reads": "The space needed over the angle to the gaze.",
+            "why": "Checks the rule of thumb the page rests on. Bouma’s own paper was not freely available; the quotation is from the review by Pelli and Tillman."
+          },
+          "across": {
+            "title": "Above and below: only 0.55",
+            "setting": "The starting values, the neighbours above and below.",
+            "reads": "The space needed across the line over that in line with the cross.",
+            "why": "Checks the oval: the same neighbours disturb less above and below than in a row."
+          },
+          "size": {
+            "title": "Half the size, the same space",
+            "setting": "The starting values with letters of 0.5° instead of 1°.",
+            "reads": "The space needed at half the height over that at the full height.",
+            "why": "Checks that the size of the letters does not count in the crowd."
+          },
+          "alone": {
+            "title": "Alone, 15 arc minutes are enough at 4°",
+            "setting": "The starting values, the letters 4° from the cross.",
+            "reads": "The height from which a letter alone can be read there.",
+            "why": "Checks the left side of the drawing: alone, every letter on the page is large enough.",
+            "step": "Straight ahead 5 arc minutes are needed. At 4° acuity is one third, so the letter has to be three times as high."
+          },
+          "gaze": {
+            "title": "Free from 5°",
+            "setting": "The page’s starting values.",
+            "reads": "The gaze has to come this near for the middle letter to come free.",
+            "why": "Checks the angle at which the page’s message changes.",
+            "step": "The source says that the space needed is half the angle. With the neighbours 2.5° off, that will do up to an angle of 2.5 over 0.5."
+          },
+          "word": {
+            "title": "Nine letters at one look",
+            "setting": "The starting values with the space the 50 people needed, 0.24.",
+            "reads": "The number of free letters in a row, the eyes on the middle one.",
+            "why": "Compares two things that had nothing to do with one another: the measurement on 50 people and the nine-letter word many read at one look. The agreement is a rough one, for people differ and the ends of words are freer."
+          }
+        }
+      },
+      "symbols": {
+        "crowding_sc": "space needed to neighbours in line with the cross, middle to middle",
+        "crowding_sq": "space needed to neighbours above and below",
+        "crowding_b": "space needed as a share of the distance from the cross",
+        "crowding_E": "angle between the gaze and the letter",
+        "crowding_S": "height from which a letter alone can be read there",
+        "crowding_Ec": "angle to the gaze up to which the letter stays free",
+        "crowding_s": "space to the neighbours, middle to middle",
+        "crowding_n": "number of letters free at one look",
+        "crowding_q": "ratio of the two spaces needed",
+        "crowding_h": "height of the letters"
+      }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "flashmemory": {
+      "at": {
+        "cell": "Une clé USB est faite de nombreux milliards de cellules minuscules. En voici une, de type classique, coupée en deux. Au milieu se trouve un îlot de silicium, entouré de verre de tous côtés. Aucun fil n’y mène.",
+        "you": "Amenez des électrons sur l’îlot, coupez le courant et attendez mille ans. Une photo de 3 mégaoctets demande 12 millions de cellules comme celle-ci."
+      },
+      "view_scene": "Une cellule de mémoire en coupe : en haut la plaque, dessous, dans le verre, l’îlot avec ses électrons, puis la paroi de verre et le silicium ; en bas, le niveau lu",
+      "view_wait": "Le temps moyen qu’un électron met à traverser la paroi, selon la tension sur la paroi, pour 8 et 4,5 nm de verre",
+      "time": {
+        "days": "jours",
+        "years": "ans"
+      },
+      "scene": {
+        "plate": "Plaque",
+        "island": "Îlot",
+        "wall": "Paroi, {{nm}} nm",
+        "silicon": "Silicium",
+        "read": "Niveau lu",
+        "switches": "décalage du seuil de commutation"
+      },
+      "chart": {
+        "axis_wait": "Attente pour un électron",
+        "axis_volts": "Tension sur la paroi en volts",
+        "year": "1 an",
+        "rest": "sans courant",
+        "write": "écriture",
+        "wall": "Paroi {{nm}} nm",
+        "caption": "L’attente dans le modèle. Chaque pas de l’axe vertical est un facteur d’un milliard. Les points sont ceux de la cellule du départ : le premier électron qui entre à l’écriture et le premier qui quitte un îlot plein sans courant."
+      },
+      "play": {
+        "title": "Écrire et attendre",
+        "hint": "Remplissez la cellule et laissez-la reposer. Essayez ensuite une paroi de 5 puis de 4,5 nm.",
+        "write": "Écrire",
+        "rest": "Attendre",
+        "erase": "Effacer",
+        "bits": "Bits par cellule",
+        "caption": "Chaque point est un électron. L’horloge va de plus en plus vite : chaque seconde ici est un multiple de la précédente. L’îlot et la paroi ne sont pas dessinés à la même échelle.",
+        "wall": "Épaisseur de la paroi",
+        "wall_hint": "Elle est d’habitude de 7 à 8 nm. Plus la paroi est mince, plus les électrons passent facilement, vers l’intérieur comme vers l’extérieur.",
+        "volts": "Tension d’écriture",
+        "volts_hint": "Elle est appliquée à la plaque. Pour effacer, on l’applique à l’envers. Une petite différence change beaucoup.",
+        "size": "Largeur de l’îlot",
+        "size_hint": "Un îlot plus petit contient moins d’électrons. Chacun compte alors davantage.",
+        "electrons": "Électrons, îlot plein",
+        "step": "Électrons d’un niveau à l’autre",
+        "written_in": "Remplissage",
+        "erased_in": "Effacement",
+        "first_out": "Premier ressorti après",
+        "misread": "Mal lue après",
+        "kept": "Encore là après 10 ans",
+        "shift": "Un électron décale de",
+        "status": {
+          "empty": "L’îlot est vide. On lit le niveau 0.",
+          "writing": "La tension est mise. {{held}} électrons sur {{most}} sont sur l’îlot.",
+          "written": "Plein après {{time}} : {{most}} électrons. On lit le niveau {{level}}. La tension est maintenant coupée.",
+          "resting": "Sans courant depuis {{time}}. Il reste {{held}} électrons sur {{most}}.",
+          "resting_wrong": "Sans courant depuis {{time}}. Il reste {{held}} électrons sur {{most}}. On lit le niveau {{level}} au lieu de {{top}}.",
+          "kept": "{{time}} sans courant, et dans ce modèle aucun des {{most}} électrons n’est parti.",
+          "rested": "Après {{time}}, il reste {{held}} électrons sur {{most}}. Le niveau {{top}} se lit encore bien.",
+          "forgotten": "Après {{time}}, il reste {{held}} électrons sur {{most}}. On lit le niveau {{level}} au lieu de {{top}} : la cellule a oublié.",
+          "erasing": "La tension est mise à l’envers. Il reste {{held}} électrons sur l’îlot.",
+          "erased": "Après {{time}}, l’îlot est vide. On lit le niveau 0."
+        }
+      },
+      "model": {
+        "answer": "La clé se souvient parce que des électrons sont captifs sur un îlot dans du verre. Pour y rester, ils n’ont pas besoin de courant. Il n’en faut que pour leur faire passer la paroi, dans un sens ou dans l’autre, et pour vérifier s’ils sont là.",
+        "tunnel": "Aucun électron ne passe par-dessus la paroi : il n’a pas assez d’énergie. Mais avec une très faible probabilité il peut apparaître de l’autre côté. C’est l’effet tunnel, qui a sa propre page :",
+        "wall_intro": "Cette probabilité dépend de la tension sur la paroi. Deux choses y contribuent : la plaque et les électrons déjà présents sur l’îlot.",
+        "wall": "À l’écriture, c’est le moins : plus l’îlot est plein, plus il repousse d’autres électrons. À l’effacement, c’est le plus. Sans courant, la première partie disparaît et il ne reste que l’effet des électrons eux-mêmes.",
+        "wall_numbers": "Dans la cellule du départ, sur les 16 V de la plaque, 9,6 V sont sur la paroi. Sans courant, îlot plein, il reste 1,8 V.",
+        "current_intro": "La tension incline la paroi et la rend ainsi plus mince pour l’électron. En 1928, Ralph Fowler et Lothar Nordheim ont calculé le courant à travers une telle pente.",
+        "current": "Le champ est au dénominateur de l’exposant. C’est pourquoi même un peu de tension change énormément le courant. Au-dessous de 2,9 V, la pente ne traverse plus toute la paroi, et le courant baisse d’une façon un peu différente.",
+        "current_numbers": "Avec 12 V sur la plaque au lieu de 16 V, l’écriture prend 13 s au lieu de 0,26 ms, environ 51 000 fois plus.",
+        "read_intro": "On lit sans toucher à l’îlot. Dessous se trouve un transistor, un robinet à courant. Les électrons de l’îlot font écran à la plaque, et le robinet ne s’ouvre qu’à une tension plus élevée.",
+        "read": "Voilà de combien n électrons décalent la tension à laquelle le transistor commute. Dans la cellule du départ, un seul électron compte pour 27 mV.",
+        "levels": "Si l’on divise le décalage complet en plus de niveaux, une cellule contient plus de bits. Quatre bits demandent 16 niveaux. À 30 nm, il n’y a alors que 7,3 électrons entre deux niveaux, et dès qu’il en manque quatre, la lecture est fausse.",
+        "dram": "La mémoire vive d’un ordinateur ne garde sa charge que brièvement et doit être rafraîchie sans cesse :"
+      },
+      "symbols": {
+        "U": "tension sur la paroi",
+        "UP": "tension sur la plaque, nulle sans courant",
+        "d": "épaisseur de la paroi",
+        "do": "épaisseur de la couche au-dessus de l’îlot, ici 5,3 nm",
+        "n": "électrons sur l’îlot",
+        "e": "charge d’un électron",
+        "CoCW": "capacités de l’îlot vers le haut et à travers la paroi",
+        "j": "courant par surface",
+        "E": "champ dans la paroi",
+        "A": "préfacteur, fixe pour le verre",
+        "B": "raideur, fixe pour le verre",
+        "dUS": "décalage de la tension de commutation",
+        "Co": "capacité de l’îlot vers le haut",
+        "t": "temps jusqu’à ce que tous soient passés",
+        "Un": "tension sur la paroi avec n électrons",
+        "S": "surface de l’îlot"
+      },
+      "computed": {
+        "sum_intro": "Le courant dit combien de temps il faut en moyenne pour que l’électron suivant traverse la paroi. On recalcule après chacun, car la tension sur la paroi a changé.",
+        "sum": "On additionne les attentes de tous les électrons. On obtient ainsi les temps d’écriture, d’effacement et de repos.",
+        "low": "Au-dessous de 2,9 V, le calcul ajoute deux corrections de Schuegraf et Hu, telles que les donne Andreas Gehring dans sa thèse. Pour les tout derniers électrons de l’îlot, elles ne sont plus valables : dans le modèle, ceux-ci partent un peu trop tôt.",
+        "sources": "Le verre est du dioxyde de silicium. Nous prenons 2,9 eV pour la hauteur de la barrière et la moitié de la masse habituelle pour l’électron dans le verre. Avec ces valeurs, Islamov et ses collègues ont reproduit en 2016 des courants mesurés à travers un tel verre.",
+        "chosen": "Nous avons choisi deux nombres : la couche au-dessus de l’îlot, 5,3 nm, et le décalage pour un îlot plein, 3 V. Il en découle 110 électrons à 30 nm et 988 à 90 nm. Un brevet donne environ 100 et 1000. Un autre travail en donne environ 200 à 20 nm, notre modèle seulement 49 : les cellules et les chiffres diffèrent à ce point.",
+        "left_out": "En réalité, chaque électron part à un moment dû au hasard ; ici, toujours après le temps moyen. Les vraies puces écrivent par beaucoup de petits pas et mesurent entre deux. Elles répartissent les données de façon à pouvoir réparer des erreurs isolées. Les cellules voisines, la chaleur et les dégâts dans le verre manquent au modèle. Beaucoup de puces plus récentes retiennent les électrons dans une couche de nitrure de silicium au lieu d’un îlot."
+      },
+      "sweet": {
+        "trick": "La même paroi doit être ouverte à l’écriture et étanche ensuite. Cela marche parce que l’attente dépend très fortement de la tension. Avec 9,6 V sur la paroi, le premier électron est passé après 95 ns. Avec 1,8 V, il faut dans le modèle 5,5 billions d’années, soit 5500 milliards. D’un cinquième de la tension naît un nombre à 27 zéros.",
+        "thin": "Si la paroi est trop mince, cela échoue. À 4,5 nm, dans le modèle, le premier électron est parti après 2,9 jours, et après 109 jours la cellule à deux bits est mal lue. À 5 nm, elle tient 56 ans, mais seulement 5,8 avec quatre bits.",
+        "real": "Une vraie clé ne tient pas des milliers de milliards d’années. À chaque écriture, un champ d’environ 10 millions de volts par centimètre tire sur le verre et l’abîme avec le temps. Par les endroits abîmés, des électrons s’échappent bien plus tôt. Pour ces cellules, Wikipédia donne le plus souvent plus de 10 ans. Une étude de 2015 donne typiquement 1 an à température ambiante pour les mémoires d’alors."
+      }
+    },
+    "checks": {
+      "cases": {
+        "flashmemory": {
+          "shift": {
+            "title": "Un électron décale de 27 mV",
+            "setting": "Paroi de 8 nm, îlot de 30 nm de large.",
+            "reads": "Spinelli et ses collègues : la tension de commutation se décale de la charge divisée par la capacité vers la plaque.",
+            "why": "Vérifie ce que compte un seul électron. La capacité découle de 5,3 nm de dioxyde de silicium sur la surface de l’îlot."
+          },
+          "levels": {
+            "title": "Quatre bits : 7,3 électrons d’un niveau à l’autre",
+            "setting": "Îlot de 30 nm de large, quatre bits par cellule.",
+            "reads": "Selon Wikipédia, une cellule à quatre bits distingue 16 niveaux de charge.",
+            "why": "Vérifie les niveaux. Entre 16 niveaux, il y a 15 pas, et 110 électrons s’y répartissent."
+          },
+          "patent": {
+            "title": "Environ 1000 électrons à 90 nm",
+            "setting": "Îlot de 90 nm de large.",
+            "reads": "Un brevet américain donne environ 1000 électrons pour des cellules de la technique à 90 nm et environ 100 pour 30 nm.",
+            "why": "Vérifie que nos deux nombres choisis conviennent à de vraies cellules. Le brevet arrondit ; 10 % sont admis."
+          },
+          "thinnest": {
+            "title": "Quelle minceur pour la paroi ? Environ 4 nm",
+            "setting": "Un bit par cellule, îlot de 30 nm. On cherche la paroi la plus mince qui se lit encore bien après dix ans ; 4,5 nm sont réglés.",
+            "reads": "Spinelli et ses collègues : 3,5 à 4,5 nm suffiraient pour dix ans. On compare avec le milieu.",
+            "why": "Vérifie l’oubli sur des valeurs publiées. Le modèle donne 4,57 nm, juste au-dessus de la limite supérieure ; 15 % sont admis."
+          },
+          "into": {
+            "title": "Le premier électron entre : 95 ns",
+            "setting": "Paroi de 8 nm, îlot de 30 nm, 16 V sur la plaque.",
+            "reads": "La formule de Fowler et Nordheim avec les valeurs trouvées par Islamov et ses collègues pour le dioxyde de silicium.",
+            "why": "Vérifie le courant à l’écriture.",
+            "step": "Sur 16 V, la part 8/(8 + 5,3) est sur la paroi, soit 9,62 V. La formule donne le courant par surface. La charge d’un électron divisée par ce courant fois la surface est l’attente. Nous calculons l’exposant à la main, comme une somme à travers la paroi."
+          },
+          "out": {
+            "title": "Le premier électron sort : 1,7 · 10²⁰ s",
+            "setting": "Paroi de 8 nm, îlot de 30 nm, 110 électrons, sans courant.",
+            "reads": "Les corrections de Schuegraf et Hu d’après la thèse de Gehring, pour des tensions au-dessous de la hauteur de la barrière.",
+            "why": "Vérifie le repos : la même paroi sous une petite tension.",
+            "step": "110 électrons divisés par la somme des deux capacités donnent 1,81 V. C’est moins que 2,9 V, la barrière va donc jusqu’à l’autre côté. En 2000 pas, nous additionnons l’affaiblissement de l’onde en chemin."
+          }
+        }
+      },
+      "symbols": {
+        "flashmemory_dU": "décalage de la tension de commutation par un électron",
+        "flashmemory_e": "charge d’un électron",
+        "flashmemory_Co": "capacité de l’îlot vers la plaque",
+        "flashmemory_s": "électrons d’un niveau au suivant",
+        "flashmemory_N": "électrons sur l’îlot plein",
+        "flashmemory_d": "épaisseur de la paroi la plus mince",
+        "flashmemory_t": "attente moyenne pour un électron",
+        "flashmemory_S": "surface de l’îlot",
+        "flashmemory_E": "champ dans la paroi, U divisé par son épaisseur",
+        "flashmemory_U": "tension sur la paroi",
+        "flashmemory_Phi": "hauteur de la barrière, 2,9 eV",
+        "flashmemory_A": "préfacteur pour cette barrière",
+        "flashmemory_B": "raideur pour cette barrière et cette masse",
+        "flashmemory_b12": "corrections pour une barrière qui va jusqu’à l’autre côté"
+      }
+    }
+  }
+}

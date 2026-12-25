@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "pointwalker": {
+      "view_walker": "Glowing dots at the joints of a walking person, seen from the side",
+      "view_left": "Chart: how many pairs of dots have kept their distance since the start",
+      "view_loops": "The same figure upright and upside down, with the path of the ankles and the way they go round",
+      "at": {
+        "dark": "Somebody in the dark wears small lamps at the joints. Nothing is to be seen of the person, only eleven dots.",
+        "guess": "Look at the still picture first. Then set the dots moving: how long does it take until you see somebody walk?"
+      },
+      "play": {
+        "title": "Dots in the dark",
+        "hint": "Let the dots stand still first, then walk. After that, turn them upside down or scatter them.",
+        "caption": "Seen from the side, as on a treadmill, facing right. One dot is at the head, one between the shoulders and one between the hips, the others at elbows, wrists, knees and ankles.",
+        "which": "Which dots are lit",
+        "choices": {
+          "all": "All eleven",
+          "inner": "No hands and feet",
+          "ends": "Hands and feet only",
+          "ankles": "Ankles only"
+        },
+        "upside_down": "Turn upside down",
+        "scattered": "Scatter",
+        "scattered_hint": "Every dot moves as before, but in a different place.",
+        "again": "Scatter anew",
+        "lines": "Show lines",
+        "lines_hint": "Joins the dots that belong together on the body.",
+        "cycle": "Length of a step cycle",
+        "cycle_hint": "A cycle is two steps, from one touchdown of a heel to the next of the same foot.",
+        "dots_tile": "Dots lit",
+        "pairs_tile": "Pairs in the still picture",
+        "look_tile": "Same distance after 0.2 s",
+        "cycle_tile": "Same distance after a cycle",
+        "status": {
+          "still": "The dots stand still. Every pair could belong together: {{all}} of {{pairs}}.",
+          "moving": "Pairs that keep their distance over a whole step cycle: {{kept}} of {{pairs}}.",
+          "clockwise": "The ankles go round clockwise.",
+          "counter": "The ankles go round anticlockwise."
+        }
+      },
+      "left": {
+        "title": "Pairs with the same distance",
+        "time": "Time since the start, s",
+        "caption": "Counted from the start, for one step cycle. The dot on the curve shows how far the figure has walked. After the first cycle it stays at the end."
+      },
+      "loops": {
+        "upright": "Upright",
+        "inverted": "Upside down",
+        "caption": "Both figures face right. Upright the ankles go round clockwise, upside down anticlockwise."
+      },
+      "model": {
+        "johansson": "The psychologist Gunnar Johansson made such pictures known in 1973. He fixed lamps to actors and filmed them in the dark. When the dots moved, viewers recognised what somebody was doing. When they stood still, they did not. Here you already know what is coming, so you may see a person in the still picture too.",
+        "intro": "This figure is not filmed but computed. Every joint swings to and fro in simple waves.",
+        "hip": "As the heel touches down, the thigh points 30° forward. Half a cycle later it points 10° backward.",
+        "knee": "The knee bends twice a cycle: by 10° while the foot is on the ground, and by 60° while the leg swings forward.",
+        "moving": "What does the motion give away? Two joints on the same bone always stay equally far apart. Almost all other pairs change their distance.",
+        "pair": "A pair counts as long as its distance has changed by at most 2 thousandths of the body height since the start. For a height of 1.75 m that is 3.5 mm.",
+        "count": "In the still picture all 55 pairs are possible. If the figure walks one cycle a second, 13 are left after 0.2 s and 11 after a whole cycle. These are the eight bones of arms and legs and three pairs on the trunk: head, shoulders and hips.",
+        "no_eye": "This count shows what the motion contains. It is not a model of how the eye or the brain works.",
+        "triangle_link": "Here, too, one sees more than is drawn:"
+      },
+      "computed": {
+        "system": "There is no differential equation here. For any moment the angles, and from them the dots, can be worked out directly.",
+        "limb": "From the point between the hips the way goes along the thigh to the knee, and from there along the shank to the ankle. The arms are computed in the same way.",
+        "arm": "Each arm swings with the leg of the other side. Shoulder and elbow reach the mean highest and lowest values of 36 healthy adults: 16.7° forward and 7.7° backward, the elbow bent by 27.4° and overstretched by 0.6°.",
+        "hips": "The body rises and sinks twice a cycle. It is highest as the legs pass each other. For a height of 1.75 m it is 5 cm. This value is chosen, not measured.",
+        "lengths": "The lengths of the parts of the body come from a table for jointed dummies. Also chosen is when in the cycle the knee is bent most, namely at 72 %.",
+        "scattered": "When the dots are scattered, every path gets a new place at random. Then usually only the three pairs on the trunk are left, because these dots move up and down in exactly the same way.",
+        "left_out": "Left out are the nodding of the head, the twisting of shoulders and hips, movements to the side, and the body hiding some of the lamps. A real person walks less evenly."
+      },
+      "sweet": {
+        "answer": "Very little is needed: about a dozen dots at the joints, and they have to move. In experiments about 0.2 s of that was enough.",
+        "bones": "The dots themselves say almost nothing. Only the motion gives away which of them are rigidly joined.",
+        "mirror": "Upside down the figure is mirrored. Every distance stays the same. By the distances alone it would be just as easy to recognise.",
+        "harder": "In experiments people still recognise it less well. So seeing uses more than the distances.",
+        "feet": "One clue is in the feet. With scattered dots, test subjects could still tell quite well which way the figure was facing. If the feet went round clockwise, they saw motion to the right. With everything upside down they no longer could. That was found with recordings of real people. With this computed figure it may be different."
+      },
+      "symbols": {
+        "theta": "angle of the thigh, forward positive",
+        "p": "share of the step cycle since the heel touched down",
+        "kappa": "bend of the knee",
+        "phi": "place in the cycle, counted from the strongest bend",
+        "d": "distance of the two dots, in body heights",
+        "first": "place of the first dot, in body heights",
+        "second": "place of the second dot, in body heights",
+        "d_ends": "largest and smallest distance since the start",
+        "hips": "place of the dot between the hips, in body heights",
+        "knee": "place of the knee",
+        "ankle": "place of the ankle",
+        "lengths": "length of thigh and shank, 0.245 and 0.246 body heights",
+        "sigma": "angle of the upper arm, forward positive",
+        "epsilon": "bend of the elbow",
+        "p_opposite": "share of the cycle since the heel of the other side touched down",
+        "hips_up": "height of the dot between the hips, in body heights",
+        "y_both": "height of a dot before and after, in body heights",
+        "d_both": "distance of two dots before and after"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pointwalker": {
+          "hip": {
+            "title": "The hip at touchdown: 30°",
+            "setting": "The moment the heel touches the ground.",
+            "reads": "As the heel touches down, the hip is bent most.",
+            "why": "Checks the angle of the thigh, read off the drawn dots of hip and knee."
+          },
+          "knee": {
+            "title": "The knee in the swing: 60°",
+            "setting": "A whole step cycle of one leg.",
+            "reads": "Two waves together give the bend of the knee. Its largest value is 21° + 25° + 14°.",
+            "why": "Checks the strongest bend, read off hip, knee and ankle."
+          },
+          "arm": {
+            "title": "The arm forward: 16.7°",
+            "setting": "A whole step cycle of one arm.",
+            "reads": "The upper arm swings about a middle that lies a little in front of the vertical.",
+            "why": "Checks the farthest swing forward against the mean of 36 healthy adults."
+          },
+          "turn": {
+            "title": "To the right means clockwise",
+            "setting": "Only the ankles of the upright figure, which faces right.",
+            "reads": "The sign of the area gone round gives the sense of rotation. +1 means clockwise, −1 anticlockwise.",
+            "why": "Checks that the ankles go round the way test subjects saw motion to the right."
+          },
+          "bones": {
+            "title": "Eleven pairs remain",
+            "setting": "All eleven dots, over a whole step cycle.",
+            "reads": "Four limbs with two bones each, and the three pairs of head, shoulders and hips.",
+            "why": "Checks that the count finds exactly the rigid links and no other.",
+            "step": "The source only says where the eleven dots sit. From that follows which pairs lie on one bone or on the stiff trunk: eight and three."
+          },
+          "mirror": {
+            "title": "Upside down the ankles go the other way",
+            "setting": "All eleven dots, turned upside down.",
+            "reads": "The mirroring reverses the height. So the area gone round changes its sign.",
+            "why": "Checks the sense of rotation of the ankles in the inverted figure.",
+            "step": "The source describes the inversion as a flip about a horizontal axis. A mirror image reverses every sense of rotation: +1 becomes −1."
+          }
+        }
+      },
+      "symbols": {
+        "pointwalker_p": "share of the step cycle since the heel touched down",
+        "pointwalker_theta": "angle of the thigh, forward positive",
+        "pointwalker_kappa": "bend of the knee",
+        "pointwalker_phi": "place in the cycle, counted from the strongest bend",
+        "pointwalker_sigma": "angle of the upper arm and its largest value",
+        "pointwalker_p_opposite": "share of the cycle since the heel of the other side touched down",
+        "pointwalker_A": "area the ankle goes round, anticlockwise positive",
+        "pointwalker_xy": "place of the ankle, in body heights",
+        "pointwalker_u": "sense of rotation, +1 clockwise",
+        "pointwalker_n": "number of pairs that keep their distance",
+        "pointwalker_y": "height of a dot before and after, in body heights"
+      }
+    }
+  }
+}

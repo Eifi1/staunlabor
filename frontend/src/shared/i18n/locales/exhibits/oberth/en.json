@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "oberth": {
+      "view_flight": "Two probes fall round a planet on the same path. One fires at the lowest point, the other later; from then on their ways part.",
+      "view_wait": "Curve: the speed far away, depending on how long the probe waits after the lowest point before it fires",
+      "view_energy": "Bars: energy that probe and gas gain or lose when the engine fires, at the lowest point, later, and far from any planet",
+      "at": {
+        "fall": "Two identical probes come from far away and fall round the Earth on the same path. The lower they get, the faster they are. Then they climb again and slow down.",
+        "you": "Each has fuel for a single short push. One fires at the lowest point. You decide when the other one fires. Which is faster in the end?"
+      },
+      "play": {
+        "title": "Choose the moment",
+        "hint": "Let your probe fire earlier or later. The push is always the same for both.",
+        "caption": "The ring shows where a probe fired. Planet and paths are to scale, the probes are far too large.",
+        "planet": "Planet",
+        "earth": "Earth",
+        "jupiter": "Jupiter",
+        "wait": "Wait after the lowest point",
+        "wait_hint": "Zero means your probe fires at the lowest point, like the other.",
+        "push": "Push",
+        "push_hint": "The fuel makes a probe this much faster, wherever it fires.",
+        "now_deep": "Fires at the lowest point",
+        "now_late": "Your probe",
+        "fly": "Fly",
+        "radii": "planet radii",
+        "fuel_note": "for each kilogram that flies on",
+        "tile_deep": "Far away: fired low",
+        "tile_late": "Far away: your probe",
+        "tile_burn_speed": "Your speed before firing",
+        "tile_burn_radii": "Your distance when firing, from the centre",
+        "tile_ahead": "The other’s distance at that moment",
+        "tile_fuel": "Fuel",
+        "status": {
+          "together": "Both fire at the lowest point. Far away they keep {{deep}} km/s, {{times}} times the push of {{push}} km/s.",
+          "late": "Your probe fires {{minutes}} minutes after the lowest point. Far away it keeps {{late}} km/s, the other {{deep}} km/s."
+        }
+      },
+      "chart": {
+        "axis_speed": "Speed far away, km/s",
+        "axis_wait": "Wait, minutes",
+        "alone": "no planet: {{speed}}",
+        "caption": "The speed that is left far away, depending on how long you wait. Dashed: the same push in empty space, far from any planet."
+      },
+      "energy": {
+        "deep": "At the lowest point",
+        "late": "{{minutes}} minutes later",
+        "free": "Far from any planet",
+        "probe": "Probe",
+        "gas": "Gas"
+      },
+      "model": {
+        "intro": "The probes come from so far away that they were almost at rest there. All their speed comes from falling. It is just enough to get away again completely, and without a push nothing would be left far away.",
+        "fall": "This is how fast a probe is at the distance r from the planet’s centre. It is also the escape speed at that place. It is greatest close to the planet.",
+        "gain": "This is the energy of motion each kilogram of the probe gains from the push. The first part contains the speed v: if you are already fast, the same push gains you more energy.",
+        "example": "Energy of motion grows with the square of the speed. Going from 10 to 11 km/s therefore takes 21 times as much energy as going from 0 to 1 km/s.",
+        "far": "On the way out the planet takes back exactly the energy it gave the probe as it fell. The gain from the push stays. It sets the speed far away.",
+        "numbers": "300 km above the Earth the probe flies at 10.9 km/s. A push of 2.7 km/s leaves it 8.1 km/s far away, three times as much. Two hours later it is down to 4.5 km/s, and the same push leaves it 5.6 km/s.",
+        "jupiter": "At Jupiter the effect is stronger, because you fall faster there. If the probe reaches 50 km/s, a push of 5 km/s becomes 22.9 km/s far away.",
+        "slingshot_link": "Getting faster without fuel, because the planet itself is moving:",
+        "staging_link": "How much push a rocket can manage at all:"
+      },
+      "computed": {
+        "barker": "This is how long after the lowest point the probe is at the distance r. The page solves the equation for D and so knows where your probe is after the wait.",
+        "hyperbola": "After the push the path is a hyperbola. The helper H says where on it the probe is. The page finds H by improving a guess until the equation holds.",
+        "fuel": "Above: the fuel for each kilogram that flies on. Below: the energy of the jet is shared between probe and gas. Whatever the probe gets on top, the gas lacks.",
+        "constants": "The gas leaves the nozzle at 4.44 km/s, as fast as from the Space Shuttle’s main engine in empty space. The Earth is passed at a height of 300 km, Jupiter where the probe reaches 50 km/s.",
+        "left_out": "In the model the push takes no time. In reality an engine burns for minutes, and the probe is already climbing meanwhile. Also left out are the air, the Sun, the moons and the flattening of the planets."
+      },
+      "sweet": {
+        "answer": "A rocket that wants to get away as fast as possible should fire where it is fastest, which is the lowest point of its path. There the same fuel brings it the most energy. This is called the Oberth effect, after the rocket pioneer Hermann Oberth. For other aims, such as tilting the orbit, another place is better.",
+        "question": "The same fuel and yet more energy: where does it come from? The bars show who gains and who loses when the engine fires.",
+        "caption": "Gain and loss when the engine fires, in megajoules for each kilogram that flies on. Earth, push 2.7 km/s. The two bars always add up to 8.2 MJ.",
+        "gas": "The fuel yields the same everywhere, 8.2 MJ. Yet deep down the probe gains 33.1 MJ, four times as much. The gas pays the rest. As fuel it fell along and was just as fast. Thrown out backwards, it loses speed and can no longer get away from the Earth. The planet gives nothing.",
+        "limits": "This only works with a strong engine. A weak one, such as an ion drive, needs so long for the same push that the probe is long since high up and slow again."
+      },
+      "symbols": {
+        "v": "speed of the probe before the push",
+        "GM": "gravitational constant times the planet’s mass",
+        "r": "distance from the planet’s centre",
+        "dE": "energy the probe gains, per kilogram",
+        "dv": "push: how much faster the probe gets",
+        "vinf": "speed far away",
+        "t": "time since the lowest point",
+        "q": "distance at the lowest point, from the centre",
+        "D": "helper for the place on the path, 0 at the lowest point",
+        "H": "helper for the place on the hyperbola",
+        "e": "eccentricity: how open the hyperbola is",
+        "a": "semi-axis of the hyperbola",
+        "tau": "time since the hyperbola’s closest point to the planet",
+        "m": "fuel per kilogram that flies on",
+        "u": "speed of the gas, seen from the probe",
+        "Egas": "energy the gas gains, per kilogram of probe; negative if it loses"
+      }
+    },
+    "checks": {
+      "cases": {
+        "oberth": {
+          "jupiter": {
+            "title": "Jupiter: 5 becomes 22.9 km/s",
+            "setting": "Jupiter, both fire at the lowest point, push 5 km/s.",
+            "reads": "The speed far away if the probe gets 5 km/s faster at 50 km/s.",
+            "why": "Tests the speed far away with the source’s own example. It gives three figures, so 0.2 percent is allowed."
+          },
+          "escape": {
+            "title": "300 km above the Earth: 10.93 km/s",
+            "setting": "Earth, both fire at the lowest point, push 2.7 km/s.",
+            "reads": "The speed of the falling probe at the lowest point.",
+            "why": "Tests the fall alone. It is the escape speed at that height, as the source gives it."
+          },
+          "climbed": {
+            "title": "After two hours: 6.23 Earth radii",
+            "setting": "Earth, your probe waits 120 minutes.",
+            "reads": "The time gives A and B, these give the angle since the lowest point, and that gives the distance from the Earth’s centre.",
+            "why": "Tests where the probe fires, by another way than the page, which works with D instead of the angle."
+          },
+          "gain": {
+            "title": "Fired low: 33.2 MJ per kilogram",
+            "setting": "Earth, both fire at the lowest point, push 2.7 km/s.",
+            "reads": "The energy gained, from speed and push.",
+            "why": "Tests the gain with the source’s speed, 10.93 km/s. It is rounded, so the page differs a little."
+          },
+          "gas": {
+            "title": "The gas loses 24.9 MJ",
+            "setting": "Earth, both fire at the lowest point, push 2.7 km/s.",
+            "reads": "Each small puff of gas is slower by u than the probe at that moment. Its loss of energy of motion is added up over the whole push.",
+            "why": "Tests that the gas pays for what the probe gains beyond what the fuel yields.",
+            "step": "The push is cut into 20,000 small puffs. For each, the energy before and after is worked out. The page goes the other way: energy of the jet minus the probe’s gain."
+          },
+          "ahead": {
+            "title": "The other is already 10.73 Earth radii away",
+            "setting": "Earth, your probe waits 120 minutes, push 2.7 km/s.",
+            "reads": "Newton’s gravitation: the planet pulls with a force that falls off with the square of the distance.",
+            "why": "Tests the path after the push, the hyperbola and its equation of time.",
+            "step": "The flight is worked out from the lowest point in 20,000 steps by Newton’s law, without a hyperbola. After two hours the distance is read off."
+          }
+        }
+      },
+      "symbols": {
+        "oberth_v": "speed of the probe before the push",
+        "oberth_dv": "push: how much faster the probe gets",
+        "oberth_GM": "gravitational constant times the planet’s mass",
+        "oberth_q": "distance at the lowest point, from the centre",
+        "oberth_vinf": "speed far away",
+        "oberth_r": "distance from the planet’s centre",
+        "oberth_t": "time since the lowest point",
+        "oberth_dE": "energy the probe gains, per kilogram",
+        "oberth_Egas": "energy the gas gains, per kilogram of probe; negative if it loses",
+        "oberth_u": "speed of the gas, seen from the probe",
+        "oberth_AB": "helpers",
+        "oberth_nu": "angle since the lowest point, seen from the planet",
+        "oberth_w": "part of the push that has already happened",
+        "oberth_place": "place of the probe, from the planet’s centre"
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "sprinkler": {
+      "at": {
+        "lawn": "A két hajlított karú locsoló magától forog: a víz az egyik oldalon kilövell, a kar a másik felé hátrál.",
+        "tank": "Most teljesen víz alatt van, és a szivattyú visszafelé jár: a karokon át szívja be a vizet. Ekkor fordítva forog, ugyanarra, vagy egyáltalán nem?",
+        "you": "Először tippeljen. Aztán fújassa és szívassa a locsolót, és cserélje ki a csapágyát."
+      },
+      "play": {
+        "title": "Locsoló a medencében",
+        "hint": "Minden változtatás után a kép azt mutatja, hogyan forog a locsoló hosszú távon. Indítsa el a szivattyút, hogy az indulást és a leállást is lássa.",
+        "caption": "Felülnézet. A pontok a víz; a karokban tízszer lassabban futnak, mint maga a víz. A nyíl mutatja, merre forog a locsoló.",
+        "chart_caption": "A fordulatszám az idő során: nulla fölött a locsoló hátrál a sugarai elől, nulla alatt a beáramló víz felé forog. Szaggatottan a hosszú távú érték.",
+        "pump": "Szivattyú",
+        "modes": {
+          "blow": "Fúj",
+          "suck": "Szív"
+        },
+        "bearing": "Csapágy",
+        "bearings": {
+          "fine": "Szinte súrlódásmentes",
+          "common": "Közönséges"
+        },
+        "flow": "Víz a két karban együtt",
+        "flow_hint": "Kétszer annyi víz négyszer akkorát lök: több is van belőle, és gyorsabb is.",
+        "arm": "Egy kar hossza",
+        "offset": "Belső sugarak a középpont mellett",
+        "offset_hint": "Szíváskor mennyivel céloz a két sugár az agyban a középpont mellé. Nullánál pontosan szembe találkoznak. A 0,031 mm-t úgy választottuk, hogy a locsoló a mérthez hasonlóan mintegy 50-szer lassabban forogjon.",
+        "status": {
+          "blow": "A víz kilövell, a locsoló pedig hátrál a sugarai elől: hosszú távon percenként {{blow}} fordulat.",
+          "blow_off": "A szivattyú leállt. A karokban megáll a víz, és egy rántással fékezi a locsolót; a medence vize és a csapágy is fékezi.",
+          "jerk": "Rántás induláskor: a víz nekilendül, a locsoló pedig feléje fordul, percenként legfeljebb {{jerk}} fordulattal.",
+          "suck": "A locsoló szív, és a víz felé forog, fordítva, mint fújáskor: hosszú távon percenként {{suck}} fordulat, {{slower}}× lassabban.",
+          "stands_after": "A locsoló szív. Az induláskori rántás után megáll, noha a víz tovább áramlik rajta.",
+          "stands": "A locsoló szív, és meg sem moccan: a csapágy visszatartja.",
+          "suck_off": "A szivattyú leállt. A karokban megáll a víz, és a másik irányba ránt egyet a locsolón.",
+          "off": "A szivattyú leállt, a locsoló áll."
+        },
+        "stands": "áll",
+        "never": "semmennyinél",
+        "blow_tile": "Fújva, hosszú távon",
+        "suck_tile": "Szívva, visszafelé, hosszú távon",
+        "slower_tile": "Visszafelé lassabb",
+        "jerk_tile": "Rántás a szívás kezdetén, legfeljebb",
+        "jets_tile": "A sugarak nyomatéka, álló karok",
+        "inner_tile": "Nyomaték szíváskor",
+        "water_tile": "Víz a csőben",
+        "least_tile": "Szívva tovább forog ennyitől"
+      },
+      "scene": {
+        "blow": "A szivattyú fúj",
+        "suck": "A szivattyú szív",
+        "off": "Szivattyú áll",
+        "settled": "hosszú távon",
+        "per_minute": "fordulat percenként"
+      },
+      "chart": {
+        "axis_time": "Idő (s)",
+        "axis_speed": "Fordulat percenként",
+        "off": "szürke: szivattyú áll"
+      },
+      "bend": {
+        "blow": "Fújás",
+        "suck": "Szívás",
+        "jet": "Visszalökés",
+        "pull": "Húzás a nyílás felé",
+        "impact": "Becsapódás",
+        "rest_blow": "A kart tolja a víz.",
+        "rest_suck": "A kettő kioltja egymást."
+      },
+      "view_tank": "A locsoló felülről a medencében, a víz a karjaiban és a nyílásaik előtt",
+      "view_chart": "A locsoló fordulatszáma az idő során",
+      "view_bend": "Az erők egy hajlított karvégen: balra fújáskor, jobbra szíváskor",
+      "model": {
+        "blow": "Fújáskor a víz perdületet visz el: az egyik irányba repül, a locsoló tehát a másikba forog. A forgatónyomaték az, amit a sugarak másodpercenként magukkal visznek.",
+        "jets": "A nyomaték a másodpercenkénti víztömeg szorozva a sebességével és az erőkarral. Ha a locsoló már forog, elvesz a sugarak sebességéből, és a nyomaték csökken.",
+        "jets_numbers": "Másodpercenként 100 mL víz fut 0,99 m/s-mal a két 8 mm-es csövön át. Az álló, 10 cm-es karokra ez 9947 µN·m-rel hat. Ebben a modellben a medence vize fékez, és a locsoló percenként 40,9 fordulatnál marad.",
+        "start": "Szíváskor a víz nyugalomból indul, és a hajlatban visszaadja perdületét a karnak. Amíg egyenletesen áramlik, a locsolónak nem marad semmi. Csak akkor kap rántást, amikor az áramlás változik.",
+        "stream": "A két hajlított végben levő víz ekkora perdületet hordoz. Amikor nekiindul, a karok ugyanennyit kapnak a másik irányba; amikor megáll, visszaadják.",
+        "start_numbers": "Fékezés nélkül ez itt percenként 17,9 fordulatot adna. Ha a szivattyú fél másodperc alatt indul el, a vízben 11,9 lesz belőle, és a lendület hamar szinte elfogy.",
+        "measured": "Mégis tovább forog. 2024-ben a New York-i Egyetem csapata egy szinte súrlódásmentes csapágyú locsolót mért: szíváskor tartósan visszafelé forog, mintegy 50-szer lassabban, mint fújáskor. A hajlatban a centrifugális erő az egyik oldalra szorítja a vizet. Ezért az agyban a két sugár nem egészen pontosan szemben találkozik.",
+        "inner": "Amennyi perdületet a víz az agyban még megtart, annyi hiányzik a karnak: a másodpercenkénti víztömeg szorozva a sebességével és a belső sugaraknak a középponttól mért távolságával. A mínusz azt jelenti: a víz felé.",
+        "fitted": "A 0,031 mm-es távolság nem mért érték. Úgy választottuk, hogy a mi locsolónk is mintegy 50-szer lassabban forogjon, percenként 0,81 fordulattal. A nyomaték ekkor 3,1 µN·m, több mint 3000-szer kisebb, mint a sugaraké fújáskor. Egy közönséges csapágy, itt 300 µN·m-rel, ezt könnyedén visszatartja.",
+        "history": "Ezért vitatkoztak róla olyan sokáig. Ernst Mach 1883-ban szíváskor nem látott határozott forgást. Richard Feynman az 1940-es évek elején Princetonban próbálta ki, amíg szét nem robbant az üvege. John Wheeler később egy kis remegésről számolt be az elején, utána pedig semmilyen mozgásról."
+      },
+      "computed": {
+        "system": "Egyetlen egyenlet írja le a locsolót mindkét irányban: a karok perdülete annyival nő, amennyi a nyomatékok összege. Szíváskor a vízhozam negatívnak számít.",
+        "balance": "Először a rántás, amíg a vízhozam változik, aztán az áramló víz fenti M nyomatéka. Ellenük hat a medence vize, a forgási sebesség négyzetével, és a csapágy súrlódása, mindig a mozgással szemben.",
+        "drag": "Ennyire fékezi az álló víz a két kart, darabonként úgy számolva, mint egy áramlásra merőleges rudat.",
+        "solved": "A számítás 0,01 s-os lépésekben, a Runge–Kutta-módszerrel halad. Ha a nyomaték nem haladja meg a súrlódást, a karok állnak. A hosszú távú fordulatszám közvetlenül az egyenletből adódik, amikor már semmi sem változik.",
+        "left_out": "Feltételezett adatok: akrilüveg csövek, belül 8, kívül 10 mm-esek, 3 cm-es hajlított végek és 1,15-ös alaki tényező. Kimarad az agy, a medence fala és a sugarak után maradó örvények. Az igazi locsoló szíváskor egyenetlenül forog, kevés víznél pedig egyáltalán nem, mert az agyában levő örvények ekkor szimmetrikusak. A modellünk nem ismeri ezeket az örvényeket; kevés víznél itt csak a súrlódás tartja vissza."
+      },
+      "sweet": {
+        "backwards": "Az ember egyszerűen visszafelé játszaná le a filmet: víz be, nem ki, tehát fordított forgás, ugyanolyan gyorsan. De a szívás nem fordított fújás. Szíváskor két erő hat a hajlított végre.",
+        "caption": "Az erők a hajlított vég mentén, egy karra, 100 mL/s-nál. Szíváskor a kis maradékot nem rajzoltuk be.",
+        "cancel": "A csőben kisebb a nyomás, mint kint, ez a nyílás felé, a víz felé húzza a véget. A beáramló víz azonban a hajlatban a falnak ütközik, és ugyanakkora erővel visszatolja: itt 50 mN mindkettő. Fújáskor a sugárnak nincs ilyen ellensúlya, mert semminek sem ütközik, ami a locsolóhoz tartozna.",
+        "rest": "Szíváskor csak parányi maradék van, mert a víz nem adja vissza egészen a perdületét. Ez forgatja a locsolót visszafelé, a víz felé, ha a csapágy engedi.",
+        "hose": "Hogy mekkorát lök vissza egy vízsugár, azt a tűzoltók érzik:"
+      },
+      "symbols": {
+        "torque": "az áramló víz nyomatéka a karokra",
+        "rho": "a víz sűrűsége",
+        "flow": "másodpercenkénti vízmennyiség a két karban együtt",
+        "flow_signed": "másodpercenkénti vízmennyiség a két karban, szíváskor negatív",
+        "speed": "a víz sebessége a csőben",
+        "arm": "egy kar hossza a középponttól a hajlatig",
+        "tip": "a hajlított vég hossza",
+        "omega": "forgási sebesség, a sugaraktól távolodva pozitív",
+        "stream": "a hajlított végekben levő víz perdülete",
+        "offset": "a belső sugarak távolsága a középponttól",
+        "inertia": "a karok tehetetlenségi nyomatéka a bennük levő és a magukkal vitt vízzel",
+        "time": "idő",
+        "drag": "az álló víz fékező hatása a karokra",
+        "friction": "súrlódás a csapágyban",
+        "drag_coefficient": "az áramlásra merőleges cső alaki tényezője",
+        "outer": "a cső külső átmérője"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sprinkler_m": "az áramló víz nyomatéka a karokra",
+        "sprinkler_rho": "a víz sűrűsége",
+        "sprinkler_q": "másodpercenkénti vízmennyiség a két karban együtt",
+        "sprinkler_w": "a víz sebessége a csőben",
+        "sprinkler_r": "egy kar hossza a középponttól a hajlatig",
+        "sprinkler_l": "a hajlított vég hossza",
+        "sprinkler_omega": "forgási sebesség, a sugaraktól távolodva pozitív",
+        "sprinkler_e": "a belső sugarak távolsága a középponttól",
+        "sprinkler_j": "a karok tehetetlenségi nyomatéka a bennük levő és a magukkal vitt vízzel",
+        "sprinkler_k": "az álló víz fékező hatása a karokra",
+        "sprinkler_friction": "súrlódás a csapágyban",
+        "sprinkler_cd": "az áramlásra merőleges cső alaki tényezője",
+        "sprinkler_d": "a cső külső átmérője",
+        "sprinkler_a": "egy cső belső keresztmetszete",
+        "sprinkler_dp": "a külső és a csőbeli nyomás különbsége",
+        "sprinkler_out": "forgási sebesség fújáskor",
+        "sprinkler_in": "forgási sebesség szíváskor"
+      },
+      "cases": {
+        "sprinkler": {
+          "suction": {
+            "title": "989 Pa-lal kevesebb a szívó csőben",
+            "setting": "Szívás, 100 mL/s, 0,10 m-es karok, szinte súrlódásmentes.",
+            "reads": "A nyomáskülönbség, amelyet Jenkins a szívó csőre levezet.",
+            "why": "A húzást ellenőrzi, amelyet a becsapódás kiolt."
+          },
+          "jets": {
+            "title": "A sugarak 9947 µN·m-rel forgatják",
+            "setting": "Fújás, 100 mL/s, 0,10 m-es karok, szinte súrlódásmentes.",
+            "reads": "Euler turbinaegyenlete álló karokra: a víz a közepén perdület nélkül érkezik.",
+            "why": "Azt ellenőrzi, mi hajtja a locsolót fújáskor."
+          },
+          "blowing": {
+            "title": "Fújva percenként 40,9 fordulat",
+            "setting": "Fújás, 100 mL/s, 0,10 m-es karok, szinte súrlódásmentes.",
+            "reads": "Euler egyenlete forgó karokra és a Wikipédia alaki tényezője huzalokra és kábelekre.",
+            "why": "Azt ellenőrzi, hol tart egyensúlyt a hajtás és a fékezés.",
+            "step": "A sugarak nyomatéka, levonva belőle, amit a forgás elvesz, egyenlő a két kar ellenállásával és a csapágy súrlódásával. Ebből másodfokú egyenlet adódik a forgási sebességre."
+          },
+          "start": {
+            "title": "Fékezés nélkül a rántás percenként 17,9 fordulatot adna",
+            "setting": "Szívás, 100 mL/s, 0,10 m-es karok, szinte súrlódásmentes.",
+            "reads": "Jenkins: amikor a víz nekiindul, a locsoló az ellenkező irányú perdületet kapja.",
+            "why": "Az induláskori rántást ellenőrzi, mielőtt a víz és a csapágy fékezné.",
+            "step": "A két végben a víz a karra merőlegesen fut, a kar az erőkarja. Perdülete osztva a csövek, a töltetük és a kiszorított víz tehetetlenségi nyomatékával adja a forgási sebességet."
+          },
+          "slower": {
+            "title": "Visszafelé mintegy 50-szer lassabban",
+            "setting": "Szívás, 100 mL/s, 0,10 m-es karok, szinte súrlódásmentes.",
+            "reads": "Amit a New York-i Egyetem csapata 2024-ben mért.",
+            "why": "Nem előrejelzés: a belső sugarak távolságát úgy választottuk, hogy ez az arány jöjjön ki. Az eset azt biztosítja, hogy illik hozzá."
+          },
+          "least": {
+            "title": "57 mL/s alatt a csapágy visszatartja",
+            "setting": "Szívás, 100 mL/s, 0,10 m-es karok, szinte súrlódásmentes.",
+            "reads": "A belső sugarak perdülete általi hajtás, amelyet a 2024-es mérés talált.",
+            "why": "Azt ellenőrzi, mekkora vízhozamtól forog tovább a szívó locsoló ebben a modellben.",
+            "step": "A nyomaték a vízhozam négyzetével nő. Azt a hozamot keressük, amelynél éppen akkora, mint a csapágy súrlódása."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "gyrocar": {
+      "at": {
+        "car": "Un’auto ha solo due ruote, una davanti e una dietro. È ferma e dovrebbe cadere come una bicicletta senza cavalletto. Al centro gira in piano un pesante volano d’acciaio, in un telaio che può ribaltarsi in avanti e indietro.",
+        "frame": "Se tiene fermo il telaio, il volano non serve a nulla e l’auto cade. Se lascia libero il telaio, il volano cede piano e regge l’auto finché arriva all’arresto. Solo con un motore sul telaio l’auto resta in piedi, anche quando qualcuno sale sul predellino.",
+        "real": "Un’auto così è esistita: Pëtr Šilovskij la fece costruire in Inghilterra e la mostrò a Londra nel 1914. Il peso e il volano di questa pagina sono i suoi. Il suo meccanismo era diverso, con pendoli e settori dentati."
+      },
+      "view_scene": "A sinistra l’auto vista da dietro su una ruota, accanto a una linea verticale, con piccole ruote d’appoggio ai lati. A destra il suo pesante volano visto di lato in un telaio, con un arresto per parte",
+      "view_trace": "Due curve degli ultimi 40 secondi: in alto l’inclinazione dell’auto con il limite a cui una ruota d’appoggio tocca terra, in basso il ribaltamento del volano con i suoi arresti",
+      "view_trick": "Due curve dell’inclinazione in 20 secondi. Se il motore riporta indietro il volano, l’auto oscilla e poi cade. Se lo spinge oltre, l’auto si raddrizza",
+      "scene": {
+        "behind": "l’auto da dietro",
+        "side": "il volano, fronte a destra",
+        "lean": "inclinata: {{deg}}°",
+        "tip": "ribaltato: {{deg}}°",
+        "load": "{{kg}} kg",
+        "down": "sulla ruota d’appoggio",
+        "frame_locked": "telaio fermo",
+        "frame_free": "telaio libero",
+        "frame_driven": "motore sul telaio"
+      },
+      "trace": {
+        "lean": "Inclinazione dell’auto",
+        "tip": "Ribaltamento del volano",
+        "axis_time": "Secondi",
+        "caption": "Tratteggiato: in alto una ruota d’appoggio tocca terra, in basso il volano è all’arresto."
+      },
+      "trick": {
+        "back": "riportato al centro",
+        "on": "spinto oltre",
+        "axis_time": "Secondi",
+        "caption": "Due volte la stessa auto e lo stesso motore. Cambia solo il verso in cui il motore spinge il volano ribaltato."
+      },
+      "play": {
+        "title": "Tenga l’auto in piedi",
+        "hint": "L’auto comincia sempre inclinata di 1° verso destra. Faccia salire qualcuno sul predellino, poi tenga fermo il telaio o lo lasci libero. Dopo: riporti il volano al centro con il motore.",
+        "caption": "Gli angoli sono quelli veri e il tempo scorre davvero. Qui il volano gira molto più piano che nella realtà. La freccia mostra dove spinge il motore; con una spinta forte non cresce più.",
+        "frame": "Telaio del volano",
+        "locked": "fermo",
+        "free": "libero",
+        "driven": "motore",
+        "load": "Carico sul predellino",
+        "load_hint": "Sta a destra, a 0,8 m dal centro.",
+        "push": "Motore: spinta per grado di inclinazione",
+        "push_hint": "Se l’auto si inclina a destra, il motore spinge il telaio in avanti. È lì che il volano cede già da solo.",
+        "centre": "Motore: spinta per grado di ribaltamento",
+        "centre_hint": "Sopra lo zero il motore allontana ancora dal centro il volano ribaltato, sotto lo zero lo riporta al centro.",
+        "spin": "Velocità di rotazione del volano",
+        "spin_hint": "L’originale faceva da 2000 a 3000 giri al minuto.",
+        "rpm": "giri/min",
+        "brake": "Freno del telaio",
+        "brake_hint": "Frena il ribaltamento del telaio, non la rotazione del volano.",
+        "momentum_tile": "Momento angolare del volano",
+        "topples_tile": "Coppia che rovescia l’auto a 1° di inclinazione",
+        "yields_tile": "Rapidità con cui il volano cede per reggere 1° di inclinazione",
+        "least_push_tile": "Spinta necessaria per grado di inclinazione: più di",
+        "least_rpm_tile": "Velocità di rotazione necessaria: più di",
+        "turn_tile": "Curva più rapida nel verso di rotazione del volano",
+        "none": "qui non si applica",
+        "status": {
+          "falls_locked": "Con il telaio fermo, dalla posizione iniziale l’auto cade su una ruota d’appoggio dopo {{s}} s.",
+          "falls_free": "Con il telaio libero il volano ritarda soltanto la caduta. Dopo {{s}} s l’auto è su una ruota d’appoggio.",
+          "falls_driven": "Così regolato non aiuta nemmeno il motore: dopo {{s}} s l’auto è su una ruota d’appoggio.",
+          "sways": "Dopo due minuti l’auto è ancora in piedi, ma oscilla fino a {{deg}}°.",
+          "leans": "L’auto sta in piedi. Si inclina di {{deg}}° dalla parte opposta al carico, e il volano resta ribaltato di {{tip}}°.",
+          "tipped": "L’auto è dritta, ma il volano resta ribaltato di {{tip}}°.",
+          "stands": "L’auto si raddrizza e sta in piedi.",
+          "falls_still": "Il volano è fermo e non aiuta: dopo {{s}} s l’auto è su una ruota d’appoggio."
+        }
+      },
+      "sweet": {
+        "trick": "Una ruota che gira risponde di traverso. Se l’auto si inclina a destra, il volano si ribalta in avanti. Cedendo così regge l’auto, ma gli serve sempre più corsa, e all’arresto è finita.",
+        "wrong": "Che cosa dovrebbe fare un motore? Verrebbe naturale riportare al centro il volano ribaltato. È proprio questo a rovesciare l’auto: in questo modello è sulla ruota d’appoggio dopo 13 s, molto prima che con il telaio libero, dove ci vogliono 28 s. Il motore deve spingere il volano oltre, là dove cede già.",
+        "why": "Anche al motore il volano risponde di traverso. Spinto ancora in avanti, fa girare l’auto verso sinistra: l’auto si raddrizza e va un po’ oltre. Ora pende a sinistra, e il suo stesso peso fa tornare il volano al centro. Torna quindi perché prima è stato spinto oltre.",
+        "work": "Non è gratis. Quando l’auto si raddrizza, il suo baricentro sale. Una molla o un freno sul telaio da soli non ci riescono a lungo; serve un azionamento."
+      },
+      "model": {
+        "intro": "L’auto inclinata vuole cadere ancora di più. Il volano la trattiene finché il suo telaio cede, e tanto più forte quanto più in fretta cede.",
+        "yield": "Ecco quanto in fretta deve cedere il volano perché l’auto mantenga la sua inclinazione. A sinistra c’è la coppia del volano che cede, a destra quella dell’auto che si rovescia. La formula vale per angoli piccoli.",
+        "yield_numbers": "A 1° di inclinazione il peso tira con 383 N·m e il volano cede di 1,1° al secondo. Con il telaio fermo non può cedere: l’auto cade sulla ruota d’appoggio dopo 1,1 s, proprio come con il volano fermo.",
+        "push": "Se un motore spinge il telaio con la coppia M, a girare è l’auto, non il volano nel verso del motore. Il segno meno dice che una spinta in avanti fa girare l’auto verso sinistra. Il tremolio rapido dell’inizio qui è tralasciato.",
+        "push_on": "250 N·m fanno girare l’auto di 0,7° al secondo. Tanto spinge il motore all’inizio per ogni grado di inclinazione.",
+        "stands": "Due condizioni senza le quali l’auto non resta in piedi. c è la spinta per angolo del volano: deve allontanare dal centro. k è la spinta per angolo dell’auto: deve superare ciò che costa il freno b. Le due non sempre bastano: se il motore spinge forte e quasi nulla frena, l’auto trema sempre di più e cade, per esempio con 600 N·m per grado e un freno di 50 N·m·s, dopo 12 s.",
+        "brake": "Frenare soltanto fa danno. Con il telaio libero l’auto cade dopo 28 s, con un freno quattro volte più forte dopo 16 s, senza alcun freno dopo 42 s. Ma senza alcun freno non basta nemmeno il motore: l’auto trema sempre di più e cade dopo 17 s.",
+        "speed": "Il volano deve girare abbastanza in fretta. In questo modello bastano 800 giri al minuto con il motore dell’inizio; a 600 l’auto cade dopo 5,7 s.",
+        "load": "Se una persona di 75 kg sale sul predellino a destra, l’auto si inclina da sola di 1,5° a sinistra, dalla parte opposta al carico. Il volano resta ribaltato di 3,8°. Con 300 kg sono 6,1° e 15,3°.",
+        "turn": "Resta un difetto: il volano sente anche le curve. Se l’auto curva nel verso di rotazione del volano, in questo modello può girare al massimo di 15,9° al secondo. A 30 km/h è un cerchio di 30 m di raggio. Concorda con ciò che scrisse Šilovskij stesso: nel verso di rotazione del suo volano, a sinistra, la sua auto poteva fare solo curve dolci. Due volani che girano in versi opposti annullano questo difetto.",
+        "shipgyro": "Una nave si raddrizza da sola. Lì basta lasciar ribaltare il volano e frenarlo:",
+        "gyroscope": "Come una ruota che gira cede di lato invece di cadere si vede in",
+        "bicycle": "Una bicicletta resta dritta in un altro modo, e solo in corsa:"
+      },
+      "computed": {
+        "pair": "In alto l’inclinazione φ dell’auto: inerzia e volano contro il peso che la rovescia e il carico. In basso il ribaltamento α del volano: inerzia e risposta all’auto; a destra il motore con k e c e il freno b.",
+        "source": "Le equazioni e le condizioni sono di S. C. Spry e A. R. Girard (2008), qui per un’auto ferma o che va dritta. Alcuni termini molto piccoli sono tralasciati. Il limite in curva segue dalle stesse equazioni.",
+        "steps": "La pagina calcola a passi di 5 ms con il metodo di Runge-Kutta. La frase sopra i cursori viene da un calcolo a parte, due minuti dalla posizione iniziale, anche se cambia qualcosa a metà strada.",
+        "assumed": "Dall’auto di Šilovskij vengono il peso (2,75 tons, 2,8 t), il volano (largo 102 cm, 610 kg) e i suoi 2000–3000 giri al minuto. Sono ipotesi il baricentro a 0,8 m di altezza, l’inerzia dell’auto e del telaio, gli arresti a 50°, le ruote d’appoggio che toccano terra a 12°, e inoltre il motore e il freno. Tutti i tempi e gli angoli valgono per questo modello; non sono stati misurati sull’auto vera.",
+        "left_out": "Sono tralasciati l’inerzia del carico, i limiti del motore, molle e pneumatici, lo sterzo, la partenza e il vento, e ciò che mantiene in rotazione il volano."
+      },
+      "symbols": {
+        "H": "momento angolare del volano",
+        "alpha_rate": "rapidità con cui il volano si ribalta",
+        "W": "peso dell’auto per l’altezza del suo baricentro",
+        "phi": "inclinazione dell’auto",
+        "phi_rate": "rapidità con cui cambia l’inclinazione",
+        "M": "coppia del motore sul telaio",
+        "c": "spinta del motore per angolo di ribaltamento del volano",
+        "k": "spinta del motore per angolo di inclinazione dell’auto",
+        "b": "freno del telaio",
+        "alpha": "angolo di ribaltamento del volano",
+        "A": "momento d’inerzia dell’auto attorno alla linea su cui poggia",
+        "J": "momento d’inerzia di volano e telaio attorno all’asse di ribaltamento",
+        "ML": "coppia del carico sul predellino"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gyrocar": {
+          "momentum": {
+            "title": "Il volano ha circa 20,6 kN·m·s",
+            "setting": "2500 giri al minuto.",
+            "reads": "Douglas Self indica sul suo sito una massa di 12 cwt, un diametro di 40 pollici e da 2000 a 3000 giri al minuto.",
+            "why": "Verifica il momento angolare, da cui dipende tutto il resto.",
+            "step": "Il volano è preso come un disco di spessore uniforme: 609,6 kg e 0,508 m di raggio danno 78,7 kg·m². Per 261,8 al secondo fa 20 594 N·m·s."
+          },
+          "first_second": {
+            "title": "Dopo un secondo ancora 0,405°",
+            "setting": "La regolazione iniziale; l’auto comincia a 1°.",
+            "reads": "Le equazioni lineari dell’articolo, risolte a mano come serie.",
+            "why": "Verifica i primi passi del calcolo, tremolio compreso. La pagina calcola con seno e coseno, la formula senza."
+          },
+          "tip_under_load": {
+            "title": "Sotto carico il volano si ribalta 2,5 volte più dell’auto",
+            "setting": "75 kg sul predellino, il motore come all’inizio.",
+            "reads": "L’articolo dà la posizione di riposo: il rapporto dei due angoli è quello delle due spinte.",
+            "why": "Verifica dove l’auto si ferma dopo due minuti."
+          },
+          "least_push": {
+            "title": "La spinta deve superare 9,3 N·m per grado",
+            "setting": "Freno di 500 N·m·s, 2500 giri al minuto.",
+            "reads": "La quarta condizione dell’articolo, per un’auto che non è in curva.",
+            "why": "Verifica quanto serve al motore solo per vincere il freno. All’inizio sono 250, quindi molto di più."
+          },
+          "least_speed": {
+            "title": "Sotto 479 giri al minuto non funziona mai",
+            "setting": "La spinta iniziale, 100 N·m per grado di ribaltamento.",
+            "reads": "La seconda condizione dell’articolo, risolta per la velocità di rotazione.",
+            "why": "Verifica la velocità minima. È necessaria, ma non basta: a 600 l’auto cade ancora.",
+            "step": "Con J·W = 1,3 e A·c = 14,2 milioni, H deve superare 3945 N·m·s. Sono 479 giri al minuto."
+          },
+          "turn": {
+            "title": "Al massimo 15,9° al secondo in curva",
+            "setting": "La regolazione iniziale, curva nel verso di rotazione del volano.",
+            "reads": "La terza condizione dell’articolo: la rapidità della curva per il momento angolare deve restare sotto la spinta c.",
+            "why": "Verifica perché un’auto con un solo volano sopporta curve strette da una parte sola."
+          }
+        }
+      },
+      "symbols": {
+        "gyrocar_H": "momento angolare del volano",
+        "gyrocar_W": "peso per altezza del baricentro",
+        "gyrocar_A": "momento d’inerzia dell’auto",
+        "gyrocar_J": "momento d’inerzia di volano e telaio",
+        "gyrocar_k": "spinta per angolo dell’auto",
+        "gyrocar_c": "spinta per angolo del volano",
+        "gyrocar_b": "freno del telaio",
+        "gyrocar_m": "massa del volano",
+        "gyrocar_r": "raggio del volano",
+        "gyrocar_n": "velocità di rotazione",
+        "gyrocar_phi": "inclinazione dell’auto",
+        "gyrocar_alpha": "angolo di ribaltamento del volano",
+        "gyrocar_Omega": "rapidità con cui l’auto gira in curva"
+      }
+    }
+  }
+}

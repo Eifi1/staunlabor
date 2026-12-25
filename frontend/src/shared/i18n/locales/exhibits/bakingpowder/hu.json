@@ -1,0 +1,194 @@
+{
+  "experiments": {
+    "bakingpowder": {
+      "at": {
+        "tin": "Kevert tészta egy teáskanál sütőporral a sütőben. A porban szódabikarbóna, egy száraz sav és keményítő van. A nedves tésztában a szódabikarbóna és a sav reagál, és szén-dioxid keletkezik.",
+        "bubble": "Jobbra egy buborékot lát nagyban. Minél forróbb a tészta, annál több vízgőz társul a szén-dioxidhoz és a belekevert levegőhöz, és a buborék nő.",
+        "play": "Hagyja sülni a süteményt, és vegye ki egyszer 75 °C-on, egyszer 90 °C-on. Miért esik össze az egyik, és miért nem a másik?"
+      },
+      "view_cake": "Balra a sütemény a formában, metszetben; jobbra egy buborék nagyban, azzal, ami kitölti",
+      "view_course": "A sütemény térfogata a hőmérséklete szerint, sülés és hűlés közben",
+      "view_gas": "Egy teáskanál sütőpor gáza a hőmérséklet szerint, gőz nélkül és gőzzel",
+      "cake": {
+        "oven": "a sütőben",
+        "out": "kint",
+        "bubble": "egy buborék nagyban",
+        "no_bubble": "nincs buborék",
+        "co2": "CO₂",
+        "steam": "gőz",
+        "air": "levegő"
+      },
+      "course": {
+        "litres": "liter",
+        "sets": "itt megszilárdul",
+        "caption": "Vékony: amit a sütő ebből a tésztából csinálna. Vastag: az eddigi út, sülés és hűlés közben. Ha a sütemény megszilárdult, a vonal vízszintes marad."
+      },
+      "gas": {
+        "moist": "gőzzel",
+        "dry": "gőz nélkül",
+        "caption": "Egy teáskanál sütőpor, amelynek gáza már hidegen mind felszabadul, belekevert levegő nélkül. A pontok 85 °C-nál állnak."
+      },
+      "play": {
+        "title": "Sütés és kivétel",
+        "hint": "A sütemény egy másodperc alatt 8 °C-kal lesz melegebb; a valódi időt a modell nem számolja. 96 °C-on magától kijön. A „Kivétel” hamarabb veszi ki.",
+        "take_out": "Kivétel",
+        "kind": "Ennyi gáz szabadul fel már hidegen",
+        "kinds": {
+          "tartar": "Borkősav: minden felszabadul, mihelyt a por nedves lesz.",
+          "mcp": "Monokalcium-foszfát: körülbelül kétharmad hidegen, a többi 60 °C-tól.",
+          "sapp40": "Difoszfát, SAPP 40 fajta: 40 % hidegen, a többi a melegben.",
+          "sapp10": "Difoszfát, SAPP 10 fajta: 10 % hidegen, a többi a melegben."
+        },
+        "heat": "Hőmérséklet a süteményben",
+        "heat_hint": "Ha ezt mozgatja, a sütemény visszakerül a sütőbe. Jelek: 60 °C, ahol a maradék gáz jönni kezd, és az a hőmérséklet, amelyen a bélzet megszilárdul.",
+        "powder": "Sütőpor",
+        "powder_hint": "200 g liszthez. A jel: 4,6 g, egy teáskanál. Minden port 30 % szódabikarbónával számolunk.",
+        "escaped": "Sütés előtt elszökött",
+        "escaped_hint": "Ha a tészta sokáig áll, a hidegen felszabadult gáz egy része elvész. A többi a melegre vár.",
+        "air": "Belekevert levegő",
+        "air_hint": "Levegő a hideg tészta buborékaiban. A sütőben ez is gőzt vesz fel.",
+        "sets": "A bélzet megszilárdul",
+        "sets_hint": "80 és 90 °C között a keményítő elcsirizesedik. A sok cukor feljebb tolja ezt.",
+        "cake_tile": "Sütemény",
+        "rise_tile": "Megkelt",
+        "rise_note": "a buborék nélküli tésztához képest",
+        "cooled_tile": "Sütemény, ha most kijön és kihűl",
+        "gas_tile": "Az összes buborék",
+        "dry_tile": "Ugyanez gőz nélkül",
+        "dry_note": "csak CO₂ és levegő",
+        "steam_tile": "Gőznyomás a buborékokban",
+        "steam_note": "a 101,3 kPa légnyomásból",
+        "made_tile": "Keletkezett CO₂",
+        "kept_tile": "CO₂ a süteményben",
+        "caption": "Balra a sütemény metszetben; olyan magas, amilyet a térfogata ebben a formában megkíván. A buborékok száma mindig ugyanannyi, csak a méretük változik. Jobbra egy közülük: mi tölti ki, arányok szerint; megszilárdult süteménynél úgy, ahogy a megszilárduláskor volt.",
+        "status": {
+          "flat": "Por és levegő nélkül nincsenek buborékok. A tészta {{now}} liter marad.",
+          "warming": "{{now}} liter. A buborékokban melegszik a gáz, és egy kevés gőz társul hozzá.",
+          "releasing": "{{now}} liter. A por leadja a maradék gázát, és egyre több gőz társul hozzá.",
+          "rising": "{{now}} liter. Új gáz már nem keletkezik. Most főleg a gőz emel.",
+          "set": "{{now}} liter. {{sets}} °C-on a bélzet megszilárdult. A sütemény ekkora marad.",
+          "stands": "{{now}} liter. A bélzet megszilárdult, mielőtt a sütemény kijött. Megáll.",
+          "sinking": "{{now}} liter. {{peak}} °C-on ez még tészta volt. A gőz újra vízzé válik, és a sütemény süllyed.",
+          "fallen": "Túl korán: {{peak}} °C-on ez még tészta volt. A {{top}} literből {{now}} liter maradt."
+        }
+      },
+      "model": {
+        "intro": "Mitől kel meg a sütemény? Buborékoktól, amelyeket három dolog tölt ki: szén-dioxid a porból, belekevert levegő és vízgőz magából a tésztából. A szén-dioxidot a szódabikarbóna adja, mihelyt nedvesen savval találkozik.",
+        "reaction": "A szódabikarbónából és a savból nátriumsó, szén-dioxid és víz lesz. Minden részecske szódabikarbónából egy részecske szén-dioxid lesz.",
+        "amount": "Ezért a szódabikarbóna dönti el, mennyi gázt ad egy por. Egy teáskanálban, 4,6 g-ban, 30 % mellett 1,4 g van belőle, és ez 0,72 g szén-dioxidot ad, a por 15,7 %-át. Egy gyártó a sajátjára 14,5 %-nál többet ad meg.",
+        "kinds": "Hogy mikor jön a gáz, azt a sav dönti el. A borkősav azonnal oldódik, és minden hidegen jön. Más savak egy részt visszatartanak, amíg a tészta forró nem lesz. Ez segít, ha a tészta állni kényszerül: ha minden hideg gáz elszökik, a modell süteménye borkősavval 0,70 liter lesz, SAPP 10-zel még mindig 1,72 liter.",
+        "steam": "Minden buborékot nedves tészta vesz körül, tehát tele van vízgőzzel. A nyomása a légnyomás, és ennek egy részét a gőz adja. A többi gáznak csak a maradék jut, és kisebb nyomáson több helyre van szüksége.",
+        "numbers": "20 °C-on a gőz a buborék 2 %-át tölti ki, 60 °C-on 20 %-át, 85 °C-on már 57 %-át. Egy teáskanál hidegen 0,40 liter buborékot ad. 85 °C-on ez gőz nélkül 0,48 liter lenne, gőzzel 1,13 liter.",
+        "sets": "80 és 90 °C között a keményítő vizet vesz fel és elcsirizesedik, a fehérje pedig kicsapódik: a tésztából bélzet lesz. A modellben ez egyetlen hőmérsékleten történik. Utána a sütemény megtartja a térfogatát, mert a bélzetben a buborékok egymásba nyílnak, és a távozó gőz helyére levegő jön.",
+        "falls": "Amíg a tészta nem szilárdult meg, a növekedés visszafelé is megy: ha hűl, a gőz újra vízzé válik, és a buborékok összehúzódnak. A kezdeti értékekkel a 75 °C-on kivett sütemény 1,30-ról 0,96 literre esik. Ha bent marad, amíg 85 °C-on megszilárdul, megtartja az 1,83 litert.",
+        "real": "Az igazi sütemény a sütőben sok gázt veszít a felületén át; a modell ezért a lehetséges legtöbbet mutatja. Nantes-i kísérletekben a sütemény több mint kétszer akkora lett, mint a tésztája. A legnagyobb 100 g liszthez 2,75 g porral lett. 4,52 g-mal megint kisebb volt. A kutatók azt feltételezik, hogy ennyi gázt a tészta nem tudott megtartani. Az ő poruk 42 % szódabikarbónát tartalmazott az itteni 30 % helyett: 2,75 g belőle annyi gázt ad, mint itt 3,8 g. A modellben több por mindig nagyobb süteményt ad.",
+        "history": "A Wikipédia szerint George Borwick árulta Angliában 1842-től az első kereskedelmi sütőport. Alfred Bird 1843-ban követte szódabikarbónával és borkősavval; a felesége allergiás volt a tojásra és az élesztőre. Olyan port, amely hidegen és melegen is ad gázt, Eben Norton Horsford fejlesztett ki az 1860-as években.",
+        "more": "Hogyan nő az élesztő, mit művel a gőz egy kukoricaszemben, és hogyan jut a szén-dioxid a vízbe:"
+      },
+      "symbols": {
+        "soda": "szódabikarbóna, nátrium-hidrogén-karbonát",
+        "acid": "a savból",
+        "sodium": "nátriumion, egy só részeként a tésztában marad",
+        "co2": "szén-dioxid",
+        "water": "víz",
+        "n": "a szén-dioxid mennyisége",
+        "w": "a szódabikarbóna aránya a porban, 0,30",
+        "m": "a sütőpor tömege",
+        "M": "egy mol szódabikarbóna tömege, 84,006 g",
+        "V": "az összes buborék térfogata",
+        "nall": "szén-dioxid és levegő a buborékokban, gőz nélkül",
+        "R": "gázállandó",
+        "T": "hőmérséklet az abszolút nulla fok felett",
+        "p": "légnyomás",
+        "pw": "a vízgőz nyomása ezen a hőmérsékleten",
+        "Vh": "a buborékok térfogata forrón",
+        "Vk": "a buborékok térfogata hidegen",
+        "Th": "hőmérséklet a kivételkor",
+        "Tk": "a konyha hőmérséklete",
+        "nT": "szén-dioxid a süteményben",
+        "k": "a hidegen felszabaduló rész",
+        "e": "ennek az a része, amely sütés előtt elszökik",
+        "s": "a maradéknak a már felszabadult része",
+        "Thot": "az eddigi legmagasabb hőmérséklet",
+        "pc": "nyomás a víz kritikus pontján",
+        "Tc": "hőmérséklet a víz kritikus pontján",
+        "ai": "hat állandó szám",
+        "ni": "a kitevőik"
+      },
+      "computed": {
+        "source": "A számítás időlépések nélkül megy: minden hőmérséklethez tartozik egy gázmennyiség, egy gőznyomás és egy térfogat. Hogy a süteménynek mennyi idő kell, és hogy kívül hamarabb forró, mint belül, az kimarad.",
+        "release": "Előbb az számít, ami hidegen felszabadult és nem szökött el, aztán a maradék. Hogy ez 60 °C-tól jön, az a forrásokban áll. Hogy 80 °C-ig egyenletesen jön, az feltevés; a kész süteményre nincs hatása.",
+        "curve": "A vízgőz nyomását Wagner és Pruss képlete adja. A pattogatott kukorica ezen az oldalon ugyanezzel számol.",
+        "batter": "A tészta a nantes-i kísérletek kevert tésztája, 200 g liszttel: 678 g. Hogy buborékok nélkül milliliterenként 1,2 g, tehát 0,56 litert tölt ki, az feltevés, akárcsak a kezdeti 50 mL levegő.",
+        "left_out": "Kimarad: a gáz, amely a sütőben a felületen át távozik; a szén-dioxid, amely a tésztában oldva marad; hogy a cukor kissé csökkenti a gőznyomást; milyen sűrű a tészta; a víz, amelyet a sütemény elveszít; és hogy a kész sütemény is összehúzódik egy kicsit, miközben hűl."
+      },
+      "sweet": {
+        "borrowed": "A sütőpor egymaga nem csinál magas süteményt. A gáza a kezdet. Abból, ami 85 °C-on a buborékokat kitölti, több mint a fele kölcsönvett gőz. De a gőznek buborékok kellenek, amelyekbe bemehet. Nélkülük a modell tésztája lapos marad.",
+        "numbers": "A puszta meleg egy teáskanál gázát 20 és 85 °C között csak jó egyötödével tágítja. Gőzzel majdnem háromszor annyi lesz. És minél közelebb jut a tészta a 100 °C-hoz, annál meredekebb az emelkedés.",
+        "returned": "A gőz kölcsönvett, mert hűléskor újra távozik. Ezért az számít, mi jön előbb: ha a bélzet megszilárdul, amíg a buborékok nagyok, a sütemény fent marad. Ha hamarabb kijön, a gőz visszaviszi a térfogatát."
+      }
+    },
+    "checks": {
+      "cases": {
+        "bakingpowder": {
+          "spoonful": {
+            "title": "0,72 g gáz egy teáskanálból",
+            "setting": "4,6 g por borkősavval, levegő nélkül; 20 °C.",
+            "reads": "Wikipédia: a sütőpor körülbelül 30 % szódabikarbónát tartalmaz, és NaHCO₃-ból és H⁺-ból Na⁺, CO₂ és H₂O lesz.",
+            "why": "Azt ellenőrzi, mennyi szén-dioxid keletkezik. A por 15,7 %-a; egy gyártó 14,5 %-nál többet ad meg.",
+            "step": "1,38 g szódabikarbóna, osztva 84,006 g/mol-lal és szorozva 44,009 g/mol-lal, mert minden részecskéjéből egy részecske szén-dioxid lesz."
+          },
+          "mole": {
+            "title": "Egy mol gáznak 24,47 liter kell",
+            "setting": "4,6 g por borkősavval, levegő nélkül; 25 °C.",
+            "reads": "Wikipédia: egy mol ideális gáz 25 °C-on és egy atmoszférán 0,0244654 m³-t tölt ki.",
+            "why": "A gőz nélküli térfogatot ellenőrzi: az „Ugyanez gőz nélkül” értéke, osztva a „CO₂ a süteményben” értékével."
+          },
+          "thirds": {
+            "title": "Kétharmad hidegen jön",
+            "setting": "4,6 g por monokalcium-foszfáttal, levegő nélkül; 20 °C.",
+            "reads": "Wikipédia: ezzel a savval a gáz körülbelül kétharmada szobahőmérsékleten jön, a többi 60 °C fölött.",
+            "why": "Azt ellenőrzi, hogy a maradék megvárja a meleget, és aztán mind kijön: a CO₂ 20 °C-on, osztva a 85 °C-ossal."
+          },
+          "steam": {
+            "title": "A gőznyomás 85 °C-on",
+            "setting": "4,6 g por borkősavval, levegő nélkül; 85 °C.",
+            "reads": "Wikipédia, táblázat: 57,8670 kPa 85 °C-on.",
+            "why": "A gőznyomás képletét ellenőrzi. A táblázat egy újabb változatot követ; 0,01 % a megengedett."
+          },
+          "oven": {
+            "title": "Egy teáskanálból több mint egy liter",
+            "setting": "4,6 g por borkősavval, levegő nélkül; 85 °C.",
+            "reads": "Wikipédia: egy mol térfogata, Dalton törvénye és a gőznyomás 85 °C-on.",
+            "why": "Az oldal lényegét ellenőrzi: mekkorák lesznek a buborékok gőzzel.",
+            "step": "Egy mol térfogatát 85 °C-ra melegítjük. Dalton szerint a gáznak csak 101,325 − 57,867 kPa marad; ennyivel több helyre van szüksége."
+          },
+          "early": {
+            "title": "Túl korán ki: ami marad",
+            "setting": "4,6 g por borkősavval, 50 mL levegő; 75 °C-ig sütve, 20 °C-ra hűtve.",
+            "reads": "Wikipédia: egy mol térfogata, Dalton törvénye és a gőznyomás 20 °C-on.",
+            "why": "A visszautat ellenőrzi: szilárd bélzet nélkül csak az számít, mennyi gáz van a buborékokban 20 °C-on.",
+            "step": "A por gáza és a levegő, mindkettő 20 °C-on, 2,339 kPa gőz mellett. A 75 °C-nak nem marad nyoma."
+          }
+        }
+      },
+      "symbols": {
+        "bakingpowder_m": "a sütőpor tömege",
+        "bakingpowder_w": "a szódabikarbóna aránya a porban, 0,30",
+        "bakingpowder_M": "egy mol szódabikarbóna tömege, 84,006 g",
+        "bakingpowder_V": "az összes buborék térfogata",
+        "bakingpowder_T": "hőmérséklet az abszolút nulla fok felett",
+        "bakingpowder_p": "légnyomás",
+        "bakingpowder_pw": "a vízgőz nyomása ezen a hőmérsékleten",
+        "bakingpowder_R": "gázállandó",
+        "bakingpowder_k": "a hidegen felszabaduló rész",
+        "bakingpowder_n": "szén-dioxid és levegő a buborékokban, gőz nélkül",
+        "bakingpowder_Vm": "egy mol gáz térfogata",
+        "bakingpowder_mC": "a szén-dioxid tömege",
+        "bakingpowder_MC": "egy mol szén-dioxid tömege",
+        "bakingpowder_m20": "a 20 °C-ig keletkezett CO₂",
+        "bakingpowder_m85": "a 85 °C-ig keletkezett CO₂"
+      }
+    }
+  }
+}

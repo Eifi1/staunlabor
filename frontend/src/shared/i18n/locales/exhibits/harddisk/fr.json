@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "harddisk": {
+      "at": {
+        "disc": "Dans un disque dur tourne un plateau lisse, ici 120 fois par seconde. Les données y sont inscrites sous forme d’aimants minuscules, le long de cercles appelés pistes.",
+        "head": "Un bras porte une tête au-dessus du plateau. Pendant la lecture, elle ne le touche pas : l’air entraîné la tient à quelques nanomètres.",
+        "you": "Répartissez 100 Mo en un morceau ou en beaucoup. Le bras va les chercher l’un après l’autre, ici fortement ralenti."
+      },
+      "view_scene": "Le plateau vu d’en haut avec le bras qui pivote vers la piste, le morceau cherché et les temps pour pivoter, attendre et lire",
+      "view_head": "La tête vue de côté au-dessus des aimants du plateau, la hauteur et la longueur des bits à la même échelle",
+      "view_trick": "Le temps que prennent 100 Mo en un à 20 000 morceaux, dispersés sur tout le disque et sur son dixième extérieur",
+      "scene": {
+        "swing": "Pivoter",
+        "wait": "Attendre",
+        "read": "Lire",
+        "together": "Pour ce morceau",
+        "head": "Tête",
+        "disc": "Plateau",
+        "bit": "1 bit : {{length}}",
+        "signal": "Signal : {{percent}} %"
+      },
+      "chart": {
+        "axis_time": "Temps pour 100 Mo",
+        "axis_pieces": "Nombre de morceaux",
+        "whole": "tout le disque",
+        "tenth": "dixième extérieur",
+        "even": "moitié chercher, moitié lire",
+        "caption": "Jusqu’à une dizaine de morceaux, peu de changement. Ensuite, la recherche fixe de plus en plus le temps, et à partir de mille, dix fois plus de morceaux prennent presque dix fois plus longtemps. Chaque repère des axes vaut dix fois le précédent."
+      },
+      "play": {
+        "title": "Aller chercher cent mégaoctets",
+        "hint": "Faites passer le nombre de morceaux de 1 à 20 000. Limitez-les ensuite à 10 % du disque : qu’y gagne-t-on ?",
+        "next": "Morceau suivant",
+        "caption": "Morceau {{number}}, de {{size}}. Un tour dure ici une seconde, en réalité 8,3 ms. On montre au plus un tour de lecture ; une lecture très courte est un peu allongée.",
+        "head_caption": "La hauteur et la longueur des bits sont à la même échelle ; la vraie tête est bien plus grande. Le signal est comparé à celui d’une tête qui touche le plateau.",
+        "pieces": "Nombre de morceaux",
+        "pieces_hint": "Les 100 Mo sont coupés en autant de morceaux, dispersés au hasard.",
+        "used": "Part du disque utilisée",
+        "used_hint": "Comptée de l’extérieur vers l’intérieur. Si tous les morceaux sont proches, les trajets sont courts.",
+        "height": "Hauteur de vol de la tête",
+        "height_hint": "Elle ne change pas la durée de la recherche, mais la force avec laquelle la tête sent encore les aimants.",
+        "total": "Temps pour tous les morceaux",
+        "together": "D’un seul tenant",
+        "together_note": "les 100 Mo à la suite",
+        "swing": "Pivoter",
+        "mean": "en moyenne",
+        "wait": "Attendre",
+        "wait_note": "un demi-tour en moyenne",
+        "even": "Moitié chercher, moitié lire",
+        "even_unit": "morceaux",
+        "even_note": "pour ce nombre",
+        "signal": "Signal",
+        "signal_note": "par rapport au contact",
+        "status": "Trouver un morceau prend en moyenne {{find}} ms, le lire {{read}} ms. La recherche occupe {{share}} % de tout le temps.",
+        "size_kb": "{{value}} ko",
+        "size_mb": "{{value}} Mo"
+      },
+      "model": {
+        "answer": "Le disque dur sait de chaque morceau sur quelle piste il se trouve et à quel endroit du cercle. Le bras amène la tête sur la piste. Puis la tête attend que le plateau fasse passer le morceau sous elle.",
+        "find_intro": "La recherche se fait donc en deux étapes.",
+        "find": "Au temps du pivotement s’ajoute une attente. Parfois le morceau est justement là, parfois il vient de passer. En moyenne, la tête attend un demi-tour.",
+        "find_numbers": "Dans le modèle, le pivotement dure en moyenne 9,5 ms et l’attente 4,2 ms, soit environ 14 ms. Lire ensuite un morceau de 100 ko ne prend que 0,8 ms.",
+        "total_intro": "Chaque morceau de plus coûte une recherche. La lecture reste la même, quelle que soit la répartition des données.",
+        "total": "Le temps total est le nombre de morceaux fois le temps de recherche, plus la lecture de toutes les données.",
+        "total_numbers": "D’un seul tenant, 100 Mo prennent 0,79 s ; en mille morceaux 14,4 s, et en 20 000 morceaux 274 s. Avec mille morceaux, 95 % du temps passe à chercher.",
+        "height_intro": "Et pourquoi la tête doit-elle voler si bas ? Des aimants voisins pointent souvent en sens opposés. À peu de distance déjà, leurs champs s’annulent presque.",
+        "height": "Voici ce qui reste du signal à la hauteur h. Plus les bits sont courts, plus il s’éteint vite.",
+        "height_numbers": "Au bord extérieur, un bit de ce disque mesure environ 24 nm. D’après cette règle, il reste 67 % du signal à 3 nm de hauteur, 27 % à 10 nm et seulement 0,13 % à 50 nm. Pendant ce temps, le plateau défile sous la tête à 48 km/h à l’intérieur et à 124 km/h à l’extérieur.",
+        "domains": "De quoi sont faits les petits aimants du fer :"
+      },
+      "computed": {
+        "drive": "Tous les nombres sont ceux d’un vrai disque dur de 1 To, le Samsung HD103SJ. Henry Wong l’a mesuré de l’extérieur en 2019, en chronométrant des ordres de lecture isolés. Le pivotement le plus long qu’il a mesuré dure 17,3 ms.",
+        "swing": "Sur un trajet court, le bras ne fait qu’accélérer et freiner, et le temps croît comme la racine du trajet. Sur un long, il avance entre-temps à vitesse constante. Cette forme vient de Ruemmler et Wilkes (1994). Les nombres sont ajustés à la mesure de Wong ; les 0,8 ms et la limite de 0,12 sont lus sur son graphique.",
+        "swing_numbers": "Un centième du trajet le plus long coûte déjà 2,8 ms, la moitié 11,8 ms. La page calcule les moyennes sur toutes les paires possibles de morceaux.",
+        "tracks": "Les pistes extérieures sont plus longues et contiennent davantage : dans le modèle, 2937 blocs de 512 octets tout à l’extérieur, 1637 tout à l’intérieur, 2287 en moyenne. Cela donne exactement la taille du disque ; tout à l’intérieur, Wong en a mesuré 1546. Après chaque piste pleine, le modèle compte 0,8 ms jusqu’à la suivante.",
+        "compare": "Samsung indique un pivotement moyen de 8,9 ms ; le modèle donne 9,5 ms. En limitant les accès à la moitié du disque, Wong en a obtenu environ 20 % de plus par seconde ; le modèle donne 22 %. Pour le dixième extérieur il a mesuré 55 %, et le modèle promet 73 %, ce qui est trop.",
+        "left_out": "Ne sont pas calculés la mémoire tampon, le tri de plusieurs demandes ni le passage d’une surface à l’autre. Le coussin d’air ne l’est pas non plus : c’est vous qui réglez la hauteur. Wikipédia donne pour ces têtes des distances descendant jusqu’à 3 nm. La règle du signal vient d’anciens disques aux aimants couchés ; pour ceux d’aujourd’hui, dressés, c’est une approximation."
+      },
+      "sweet": {
+        "trick": "Ce qui va ensemble gagne à être rangé côte à côte. Avec 57 morceaux d’environ 1,8 Mo, chercher dure dans le modèle aussi longtemps que lire. Avec mille morceaux, tout prend 18 fois plus de temps que d’un seul tenant.",
+        "near": "Des trajets courts aident moins qu’on ne le croit. Si tous les morceaux sont dans le dixième extérieur, la recherche ne passe que d’environ 14 à 7,9 ms. Le demi-tour reste, et même un petit pivotement doit démarrer, freiner et se stabiliser.",
+        "flash": "Une mémoire sans bras ni plateau n’a à attendre ni l’un ni l’autre :"
+      },
+      "symbols": {
+        "find": "temps pour trouver un morceau, en moyenne",
+        "swing": "temps du pivotement, stabilisation comprise",
+        "turn": "durée d’un tour, 8,3 ms",
+        "total": "temps pour toutes les données",
+        "n": "nombre de morceaux",
+        "read": "temps pour lire toutes les données",
+        "A": "signal à la hauteur h",
+        "A0": "signal au contact",
+        "h": "hauteur de la tête au-dessus de la couche magnétique",
+        "lambda": "longueur de deux bits",
+        "w": "trajet de la tête en part du plus long"
+      }
+    },
+    "checks": {
+      "cases": {
+        "harddisk": {
+          "average": {
+            "title": "Le pivotement moyen : 8,9 ms",
+            "setting": "Tout le disque, morceaux dispersés au hasard.",
+            "reads": "La fiche technique de Samsung pour le HD103SJ donne 8,9 ms comme moyenne typique.",
+            "why": "Vérifie le pivotement avec un nombre qui n’est pas entré dans le modèle. La fiche ne dit pas comment la moyenne a été faite ; 7 % sont admis."
+          },
+          "half": {
+            "title": "La moitié du disque seulement : 1,2 fois plus vite",
+            "setting": "Tous les morceaux dans la moitié extérieure, comparés à tout le disque.",
+            "reads": "Sur le même disque, Henry Wong a mesuré environ 20 % d’accès en plus par seconde.",
+            "why": "Vérifie que des trajets plus courts rapportent peu. Wong écrit « environ » ; 3 % sont admis."
+          },
+          "middle": {
+            "title": "Du milieu vers l’intérieur : 2,47 tours",
+            "setting": "Du bloc central du disque à la piste la plus intérieure, où le morceau vient de passer. Le bras fait ce trajet dans le calcul, pas sur l’image.",
+            "reads": "Wong a mesuré environ 2,47 tours.",
+            "why": "Vérifie le pivotement et la répartition des données sur les pistes. La mesure contient aussi le temps de l’électronique ; 2 % sont admis. Vers l’extérieur, l’accord est moins bon : Wong a mesuré 2,42 tours, le modèle en donne 2,32."
+          },
+          "bit": {
+            "title": "Un bit : 24 nm",
+            "setting": "La piste la plus extérieure, 91 mm de diamètre, 2937 blocs de 512 octets.",
+            "reads": "Le tableau de Wong indique 24 nm par bit.",
+            "why": "Vérifie la longueur qui sert à calculer le signal. Le tableau arrondit au nanomètre ; 2 % sont admis."
+          },
+          "spacing": {
+            "title": "À 10 nm de hauteur, il reste 27 %",
+            "setting": "Hauteur de vol 10 nm.",
+            "reads": "Un brevet sur la mesure de la hauteur de vol écrit la règle de Wallace en décibels : 54,6 par longueur d’onde de distance.",
+            "why": "Vérifie la formule par une seconde voie. Le 54,6 est arrondi ; 0,1 % est admis."
+          },
+          "pieces": {
+            "title": "Mille morceaux : 14,4 s",
+            "setting": "100 Mo en mille morceaux, dispersés sur tout le disque.",
+            "reads": "Les mesures de Wong et la forme du pivotement selon Ruemmler et Wilkes.",
+            "why": "Vérifie la moyenne, que la page additionne en beaucoup de petits pas.",
+            "step": "La fréquence à laquelle deux morceaux sont séparés d’un trajet w est un polynôme en w. Multiplié par le temps de pivotement, chaque terme s’intègre à la main. S’y ajoutent le demi-tour, le facteur mille et la lecture."
+          }
+        }
+      },
+      "symbols": {
+        "harddisk_swing_mean": "temps moyen du pivotement",
+        "harddisk_find": "temps pour trouver un morceau, en moyenne",
+        "harddisk_swing": "temps du pivotement pour le trajet w",
+        "harddisk_way": "trajet de la tête en part du plus long",
+        "harddisk_turn": "durée d’un tour, 8,3 ms",
+        "harddisk_bit": "longueur d’un bit sur la piste la plus extérieure",
+        "harddisk_A": "signal à la hauteur h",
+        "harddisk_A0": "signal au contact",
+        "harddisk_L": "perte en décibels",
+        "harddisk_h": "hauteur de la tête",
+        "harddisk_lambda": "longueur de deux bits",
+        "harddisk_total": "temps pour toutes les données",
+        "harddisk_n": "nombre de morceaux",
+        "harddisk_read": "temps pour lire toutes les données",
+        "harddisk_p": "fréquence du trajet w parmi toutes les paires de morceaux"
+      }
+    }
+  }
+}

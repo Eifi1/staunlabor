@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "eggspin": {
+      "names": {
+        "raw": "raw",
+        "boiled": "boiled"
+      },
+      "view_scene": "A raw and a boiled egg from above, whole and cut open",
+      "view_speed": "The speed of the shells and of the liquid over time",
+      "view_hold": "How much speed comes back after holds of different length",
+      "view_thickness": "How much speed comes back for contents of different thickness",
+      "at": {
+        "turn": "Two eggs turn on the table, a raw one and a boiled one. A hand holds both for a moment and lets go at once.",
+        "look": "The boiled one lies still. The raw one turns again, though nobody pushes it. Below, both are also shown cut open, so you can follow what happens inside."
+      },
+      "play": {
+        "title": "Stop briefly and let go",
+        "hint": "First guess which egg turns again once it is let go. Then hold it for longer.",
+        "turns": "{{value}} turns/s",
+        "hold": "Held for",
+        "hold_hint": "For this long the shell stands still. In the laboratory it was 0.1 to 0.5 s.",
+        "before": "Turned beforehand",
+        "before_hint": "For this long the shell is turned evenly before the hand holds it. The liquid needs time to catch up.",
+        "viscosity": "Thickness of the contents",
+        "viscosity_hint": "0.032 Pa·s fits measurements on a hen’s egg. The thicker it is, the more the raw egg resembles the boiled one.",
+        "radius": "Radius of the egg",
+        "radius_hint": "The calculation takes a ball. 25 mm stands for a hen’s egg.",
+        "caption": "Above the whole eggs, below a cut through the middle, always drawn the same size. The thick dot sits on the shell. The line inside is straight at the moment of the stop.",
+        "back_tile": "Speed that comes back",
+        "end_tile": "Raw egg in the end",
+        "spun_tile": "Liquid’s momentum at the stop",
+        "kept_tile": "Liquid’s momentum when let go",
+        "layer_tile": "Braked layer, part of the radius",
+        "fade_tile": "After a longer hold: time in which the momentum falls to 37 % of what it was",
+        "full_tile": "Energy if all of it turns along",
+        "rest_tile": "Energy in the end",
+        "status": {
+          "turning": "Both shells turn equally fast. The hand is about to grab them.",
+          "held": "The hand holds both shells. In the raw egg the liquid still has {{left}} % of its full momentum.",
+          "free": "Let go. The raw egg turns again and reaches {{back}} % of its speed before the stop. The boiled one stays put.",
+          "hardly": "Let go. The raw egg hardly turns any more either: with these settings the two can hardly be told apart after a hold of {{hold}} s."
+        }
+      },
+      "speed": {
+        "along": "Seconds since the stop",
+        "shell": "Shell, raw",
+        "liquid": "Liquid",
+        "boiled": "boiled",
+        "caption": "Speed compared with that before the stop. Shaded: the hand holds on. Then the liquid drags the shell along until both are equally fast. The liquid is shown by a mean that matches its momentum."
+      },
+      "hold": {
+        "up": "Speed that comes back",
+        "along": "Held for, s",
+        "caption": "Curve: the model with your settings. Circles: measured on a hen’s egg that had been turned for minutes (Bertho and others 2022, read off their figure)."
+      },
+      "thickness": {
+        "along": "Thickness of the contents, Pa·s",
+        "caption": "The model for an egg turned for 3 s and held for 0.2 s. The dot is this page’s egg."
+      },
+      "sweet": {
+        "hand": "The hand stops only the shell. In the boiled egg everything is firmly joined, so the whole egg stands still. In the raw one the liquid turns on. Once the hand lets go, it rubs on the shell and takes it along again.",
+        "short": "So the grip has to be short. In the model 43 % of the speed comes back after a hold of 0.2 s, 28 % after 0.5 s, 15 % after 1 s and only 5 % after 2 s. And the egg must be turned for long enough first: after only 0.1 s of turning it is 7 % instead of 43 %, because the liquid inside has hardly begun to follow.",
+        "thickness": "Thickness counts too, and in two ways. Thick contents follow quickly but are also quickly braked during the hold. With 0.1 Pa·s 25 % still comes back, with 1 Pa·s only 0.1 %. The raw egg then behaves like a boiled one. Thin contents keep their momentum for long but also take long to follow. In between lies a best thickness, for this egg about 0.02 Pa·s with 46 %."
+      },
+      "model": {
+        "intro": "The model takes the egg as a ball full of liquid in a thin shell. Think of the liquid as an onion: every layer turns on its own and rubs on its neighbours.",
+        "layers": "This is how the turning speed ω of a layer changes. If it turns differently from its neighbours, friction evens that out, the faster the thicker the liquid. At the shell the liquid turns as fast as the shell.",
+        "left": "With the shell at rest, this part of the momentum (more exactly: of the angular momentum) is left in the liquid after the time t. The standstill creeps inwards from outside.",
+        "fade": "After a longer hold only the first term remains. For this page’s egg the momentum then falls to 37 % in every second. With twice the radius it takes four times as long.",
+        "share": "Once let go, nothing outside brakes the egg any more in the model. The liquid’s momentum is shared between liquid and shell until both turn equally fast.",
+        "shell": "The shell makes up 10.5 % of the weight. As it sits right outside, it takes 16 % of the momentum. Less is left of the energy than of the speed: turning fully along, the liquid has 0.54 mJ, and in the end the whole egg has 0.12 mJ. Most of the rest has become heat by friction.",
+        "fitted": "The thickness of 0.032 Pa·s is not measured but fitted. In 2022 Yann Bertho and two colleagues stopped a raw egg in the laboratory for 0.1 to 0.5 s. After some 0.16 s about half the speed came back, in the model it is 48 %. Their 14 points lie some 4 percentage points off the curve on average.",
+        "thin": "In their measuring device egg white was much thicker, 0.17 to 0.38 Pa·s. With 0.23 Pa·s, the value from their rougher calculation, only 14 % would come back after 0.16 s in this model. The model does not say why. It may help that the outermost egg white is thin. That has not been worked out here.",
+        "soup_link": "In a rolling can, too, a liquid only gradually turns along:",
+        "tippe_link": "A boiled egg spun much faster can even stand up. This top does something similar:"
+      },
+      "computed": {
+        "two": "Taking along and braking are the same process the other way round. So the two can simply be added up. S is the sum from the mathematical background.",
+        "sum": "This part of the full momentum is still in the liquid when it is let go. The second term takes off what it had not yet taken up before the stop.",
+        "steps": "For the drawing and the curve over time the page works in small steps, with 60 layers and the shell. The layers are thinner outside, where most changes. In the end the steps and the formula agree.",
+        "left_out": "Left out are: the yolk, the layers of egg white of different thickness and that egg white gets thinner when sheared, the air cell, the egg’s shape, the slow flow between poles and equator, and the friction on the table. So the raw egg here turns on for ever, while a real one comes to rest."
+      },
+      "symbols": {
+        "omega": "turning speed of a layer",
+        "t": "time",
+        "r": "distance from the centre",
+        "nu": "thickness divided by density (kinematic viscosity)",
+        "S": "part of the momentum still there",
+        "xn": "solutions of tan x = x: 4.49, 7.73, 10.90 …",
+        "R": "radius of the egg",
+        "th": "time the shell is held",
+        "tv": "time it is turned beforehand",
+        "we": "speed of the raw egg in the end",
+        "w0": "speed before the stop, 8 rad/s",
+        "A": "part of the full momentum when let go",
+        "Il": "moment of inertia of the liquid: how hard it is to set turning",
+        "Is": "moment of inertia of the shell"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "eggspin_wf": "speed after letting go",
+        "eggspin_wi": "speed before the stop, 8 rad/s",
+        "eggspin_t": "time the shell is held",
+        "eggspin_tv": "time it is turned beforehand",
+        "eggspin_R": "radius of the egg",
+        "eggspin_nu": "thickness divided by density (kinematic viscosity)",
+        "eggspin_xn": "solutions of tan x = x: 4.49, 7.73, 10.90 …",
+        "eggspin_S": "part of the momentum still there",
+        "eggspin_Is": "moment of inertia of the shell",
+        "eggspin_Il": "moment of inertia of the liquid",
+        "eggspin_delta": "thickness of the braked layer",
+        "eggspin_eta": "thickness of the liquid (dynamic viscosity)",
+        "eggspin_rho": "density of the liquid, 1037 kg/m³",
+        "eggspin_K": "energy of the turning liquid",
+        "eggspin_T": "time in which the momentum falls to 37 %"
+      },
+      "cases": {
+        "eggspin": {
+          "half": {
+            "title": "After 0.16 s: about half",
+            "setting": "Turned for 30 s, held for 0.16 s.",
+            "reads": "If the raw egg is stopped for some 160 ms, it then turns about half as fast as before.",
+            "why": "Checks the model against the measurement. The thickness was fitted to the same points, so the case only shows how well that works. The model gives 48 %."
+          },
+          "layer": {
+            "title": "Braked layer: 19 % of the radius",
+            "setting": "Held for 0.1 s, thickness 0.23 Pa·s.",
+            "reads": "This is roughly how far the standstill has got into the liquid after the time t.",
+            "why": "Checks the thickness of the braked layer with the source’s viscosity. By hand: √(0.23/1037 · 0.1)/0.025 = 0.188, which the source rounds to 19 %."
+          },
+          "energy": {
+            "title": "Energy of turning: 0.54 mJ",
+            "setting": "This page’s egg: turned for 3 s, held for 0.2 s.",
+            "reads": "This is the energy of a ball full of liquid that turns as a whole.",
+            "why": "Checks the energy of the liquid turning fully along. By hand: 4π/15 · 1037 · 0.025⁵ · 8² = 0.000543 J."
+          },
+          "spun": {
+            "title": "Turned for 1 s: 81 % of the momentum",
+            "setting": "Turned for 1 s, held for 0.2 s.",
+            "reads": "This is how much of the full momentum the liquid has taken up after a second of turning.",
+            "why": "Checks how fast the liquid follows. Five terms of the sum are enough: 1 − 0.192 = 0.808.",
+            "step": "The sources give the roots of the Bessel function and viscosity as a spreading of momentum. The layers’ equation has solutions that vanish at the shell with j₁. The share of each in a ball’s momentum is 10/x²."
+          },
+          "back": {
+            "title": "Held for 1 s: 1.22 rad/s",
+            "setting": "Turned for 3 s, held for 1 s.",
+            "reads": "This is how fast the raw egg turns in the end: the momentum the liquid keeps, shared with the shell.",
+            "why": "Checks the whole course: turning, holding, letting go. By hand: 8 · (0.1918 − 0.0092)/(1 + 0.196) = 1.22 rad/s.",
+            "step": "The equation is linear, so turning and holding are two sums, one taken from the other. With no force from outside the momentum stays. The moments of inertia of a solid and a hollow ball and the shell’s share come from the sources."
+          },
+          "fade": {
+            "title": "The momentum fades: 1.00 s",
+            "setting": "This page’s egg: turned for 3 s, held for 0.2 s.",
+            "reads": "In this time the momentum of a held liquid falls to 37 %, once only the slowest term is left.",
+            "why": "Checks the pace at which the standstill moves inwards. By hand: 0.025² · 1037/(20.19 · 0.032) = 1.00 s.",
+            "step": "From the first root 4.493409: the slowest term of the sum falls as e^(−x₁²νt/R²), so to 1/e = 37 % in the time R²/(x₁²ν)."
+          }
+        }
+      }
+    }
+  }
+}

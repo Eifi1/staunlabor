@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "frets": {
+      "view_neck": "Ein Gitarrenhals von oben mit 20 Bünden, ein Finger auf einem davon, die klingende Saite bis zum Steg",
+      "view_misses": "Diagramm: um wie viele Cent der Ton jedes Bundes zu hoch oder zu tief ist",
+      "view_rows": "Derselbe Hals dreimal, vom Sattel, vom 5. und vom 12. Bund an, der Rest der Saite jedes Mal gleich lang gezeichnet",
+      "scene": {
+        "gap": "{{mm}} mm",
+        "left": "noch {{mm}} mm"
+      },
+      "chart": {
+        "axis_cents": "Cent zu hoch",
+        "axis_fret": "Bund",
+        "caption": "So weit liegt jeder Ton neben dem gewünschten: nach oben zu hoch, nach unten zu tief. Der grosse Punkt ist Ihr Bund. Achten Sie auf die Zahlen links, sie wechseln mit der Regel."
+      },
+      "rows": {
+        "whole": "Der ganze Hals",
+        "from": "Ab Bund {{fret}}, {{times}}-mal so gross gezeichnet",
+        "caption": "Farbig sind der fünfte und der zwölfte Bund, jeweils vom Anfang der Zeile an gezählt."
+      },
+      "at": {
+        "neck": "Vor Ihnen liegt der Hals einer Gitarre mit 20 Bünden. Vom Sattel, dem Ende bei den Stimmwirbeln, bis zum Steg auf dem Gitarrenkörper misst die Saite 648 mm. Drücken Sie sie hinter einen Bund, klingt nur noch das Stück bis zum Steg.",
+        "guess": "Der erste Bund liegt 36.4 mm vom Sattel, der zwanzigste nur 12.1 mm nach dem neunzehnten. Von Bund zu Bund steigt der Ton aber immer um einen Halbton. Warum sind die Schritte nicht gleich gross?"
+      },
+      "play": {
+        "title": "Einen Bund greifen",
+        "hint": "Wandern Sie mit dem Finger den Hals hinauf. Legen Sie die Bünde dann in gleichen Abständen, und schauen Sie, was aus den Tönen wird.",
+        "caption": "Links der Sattel, rechts der Steg. Oben steht der Abstand zum vorigen Bund, unten die Länge bis zum Steg, bevor dieser verschoben wird. Bei den anderen Regeln zeigen kleine Dreiecke, wo die Bünde nach der zwölften Wurzel lägen.",
+        "rule": "So liegen die Bünde",
+        "rules": {
+          "root": "Zwölfte Wurzel",
+          "eighteen": "18er-Regel",
+          "even": "Gleich weit"
+        },
+        "fret": "Gedrückter Bund",
+        "setback": "Steg weiter weg",
+        "setback_hint": "Um so viel steht der Steg weiter vom Sattel entfernt als berechnet. Negativ heisst näher.",
+        "cure": "Steg richtig stellen",
+        "string": "Saite, 1 ist die höchste",
+        "action": "Höhe der Saite über dem 12. Bund",
+        "action_hint": "Je höher sie liegt, desto mehr muss der Finger sie dehnen.",
+        "scale": "Berechnete Saitenlänge",
+        "scale_hint": "648 mm sind 25½ Zoll, ein übliches Mass für Gitarren mit Stahlsaiten.",
+        "gap_tile": "Abstand zum vorigen Bund",
+        "left_tile": "Rest bis zum Steg",
+        "part_tile": "Ein Teil von so vielen",
+        "length_tile": "Fehler durch die Länge",
+        "stretch_tile": "Fehler durch das Dehnen",
+        "stiffness_tile": "Fehler durch die Steife",
+        "status": {
+          "right": "Bund {{fret}} soll {{hz}} Hz geben. Der Ton stimmt auf 1 Cent genau.",
+          "sharp": "Bund {{fret}} soll {{hz}} Hz geben. Der Ton ist {{cents}} Cent zu hoch.",
+          "flat": "Bund {{fret}} soll {{hz}} Hz geben. Der Ton ist {{cents}} Cent zu tief.",
+          "even": "Bei gleichen Abständen stimmt höchstens die Oktave ungefähr."
+        }
+      },
+      "model": {
+        "intro": "Eine Saite klingt umso höher, je kürzer sie ist: Halbe Länge gibt die doppelte Frequenz, also die Oktave. Die Oktave hat zwölf Halbtöne, und jeder soll ein gleich grosser Schritt für das Ohr sein. Dann multipliziert jeder Halbton die Frequenz mit derselben Zahl, der zwölften Wurzel aus 2, rund 1.0595.",
+        "length": "Jeder Bund teilt die klingende Länge durch diese Zahl. Nach zwölf Bünden ist sie halbiert.",
+        "gap": "So viel nimmt ein Bund weg: immer denselben Teil dessen, was vor ihm noch übrig war, 1 Teil von 17.817 oder 5.6 %.",
+        "numbers": "Bei 648 mm sind das zuerst 36.4 mm, beim zwölften Bund 19.3 mm und beim zwanzigsten 12.1 mm. Jenseits der Oktave ist jeder Schritt halb so gross wie zwölf Bünde davor.",
+        "eighteen": "Gitarrenbauer nahmen früher einfach ein Achtzehntel des Rests. Damit wird jeder Halbton 1.05 Cent zu klein, und der zwölfte Bund liegt 2.4 mm zu nah am Sattel. Ein Cent ist ein Hundertstel eines Halbtons.",
+        "press": "Beim Greifen kommt etwas dazu, das die reine Teilung nicht kennt. Der Finger drückt die Saite hinunter und dehnt sie dabei. Und eine echte Saite ist steif. Beides macht den Ton höher.",
+        "stretch": "So viel höher klingt die gedehnte Saite. Ein wenig mehr Länge gibt viel mehr Zug, denn Stahl lässt sich schwer dehnen.",
+        "stiffness": "So weit vom Bund entfernt beginnt die steife Saite erst richtig zu schwingen. Der klingende Teil ist um dieses Stück kürzer, und je kürzer die Saite, desto mehr macht das aus.",
+        "sound": "Die tiefste Saite klingt am zwölften Bund im Modell 14.9 Cent zu hoch: 10.6 vom Dehnen und 4.6 von der Steife, die etwas schräge Saite zieht 0.3 ab. Am ersten Bund sind es 0.9 Cent, am zwanzigsten 32."
+      },
+      "computed": {
+        "solved": "Die Seite rechnet mit fertigen Formeln, ohne Zeitschritte. Die offene Saite gilt als richtig gestimmt.",
+        "miss": "Der ganze Fehler eines Tons: das Verhältnis der klingenden Längen, dazu das Dehnen, minus die verlangten Halbtöne.",
+        "saddle": "So weit muss der Steg nach hinten, ungefähr. Die Seite sucht den genauen Wert, bei dem der zwölfte Bund die Oktave trifft: 5.4 mm für die tiefste Saite, die Faustformel gibt 5.7.",
+        "source": "Gewicht und Dicke der sechs Saiten stammen aus dem Rechner des Gitarrenbauers R. M. Mottola. Sein eigenes Modell verlangt für dieselben Saiten 4 bis 5 % mehr Verschiebung. Bei den umwickelten Saiten zählt für Dehnen und Steife nur der Stahlkern.",
+        "left_out": "Weggelassen ist, dass die Saite am Sattel meist etwas über den Bünden liegt und dass der Finger sie hinter dem Bund noch tiefer drückt. Beides dehnt sie zusätzlich. In einem Versuch der Loyola Marymount University mit einer Stahlsaite klangen alle gegriffenen Töne zu hoch, der erste Bund am stärksten; das zeigt dieses Modell nicht. Auch das Biegen des Halses fehlt."
+      },
+      "sweet": {
+        "answer": "Weil jeder Halbton die Saite um denselben Anteil kürzt, nicht um dieselbe Länge. Ein Anteil von weniger ist weniger.",
+        "same": "Darum sieht der Hals ab jedem Bund aus wie der ganze Hals, nur kleiner. Vergrössert man den Rest auf die volle Länge, liegen die Bünde wieder an denselben Stellen.",
+        "saddle": "Ein Kniff heilt den Fehler des Fingers fast überall zugleich. Dehnen und Steife stören umso mehr, je kürzer der Rest ist, und ein verschobener Steg wirkt ebenso. Für die tiefste Saite genügen im Modell 5.4 mm: Danach stimmen alle 20 Bünde auf einen halben Cent. Jede Saite braucht ihren eigenen Wert, deshalb steht der Steg vieler Gitarren schräg.",
+        "forgive": "Die alte 18er-Regel macht die Töne zu tief, der Finger macht sie zu hoch. Auf der tiefsten Saite hebt sich das im Modell bis zum zwölften Bund auf 2.2 Cent genau auf, ganz ohne verschobenen Steg. Auf der höchsten Saite, 2.4 mm über dem zwölften Bund, bleibt der Ton dort 7 Cent zu tief.",
+        "temperament_link": "Warum man die Oktave überhaupt in zwölf gleiche Schritte teilt:",
+        "pluck_link": "Was die Saite nach dem Zupfen macht:"
+      },
+      "symbols": {
+        "L": "klingende Länge vom Bund n bis zum Steg",
+        "L0": "Länge der offenen Saite",
+        "Lb": "klingende Länge beim Bund davor",
+        "n": "Nummer des Bundes",
+        "g": "Abstand vom Bund davor",
+        "S": "Fehler durch das Dehnen",
+        "E": "Elastizitätsmodul: wie schwer sich Stahl dehnen lässt",
+        "A": "Querschnitt des Stahls",
+        "T": "Zug in der Saite",
+        "delta": "Dehnung beim Greifen, als Anteil der Saitenlänge",
+        "b": "Stück am Bund, das kaum mitschwingt",
+        "d": "Dicke des Stahls",
+        "m": "Fehler des Tons, in Cent",
+        "c": "Verschiebung des Stegs",
+        "H": "Höhe der Saite über dem 12. Bund"
+      }
+    },
+    "checks": {
+      "cases": {
+        "frets": {
+          "part": {
+            "title": "Ein Teil von 17.817",
+            "setting": "Zwölfte Wurzel, erster Bund.",
+            "reads": "Der erste Abstand steckt 17.817-mal in der ganzen Saite.",
+            "why": "Prüft die Teilung gegen die Zahl, mit der Gitarrenbauer heute rechnen."
+          },
+          "eighteen": {
+            "title": "Der zwölfte Bund nach der 18er-Regel",
+            "setting": "Saitenlänge 565 mm, zwölfmal ein Achtzehntel des Rests.",
+            "reads": "Zwölfmal bleiben 17 von 18 Teilen übrig, der Bund liegt beim Fehlenden.",
+            "why": "Prüft die alte Regel gegen die Tabelle, die James Buckland bei der Guild of American Luthiers veröffentlicht hat."
+          },
+          "third": {
+            "title": "Beim 19. Bund bleibt ein Drittel",
+            "setting": "Zwölfte Wurzel, neunzehnter Bund.",
+            "reads": "Eine Oktave und eine Quinte höher heisst: rund ein Drittel der Länge.",
+            "why": "Prüft einen Bund jenseits der Oktave: 216.2 mm bleiben, ein genaues Drittel wären 216.0."
+          },
+          "thin": {
+            "title": "Der Steg für die dünnste Saite",
+            "setting": "Höchste Saite, 2.4 mm über dem zwölften Bund, Saitenlänge 647.7 mm.",
+            "reads": "Gesucht ist die Verschiebung, bei der die Oktave stimmt.",
+            "why": "Prüft Dehnen und Steife zusammen gegen das Modell eines Gitarrenbauers: hier 2.06 mm, dort 2.14."
+          },
+          "thick": {
+            "title": "Der Steg für die dickste Saite",
+            "setting": "Tiefste Saite, 3.2 mm über dem zwölften Bund, Saitenlänge 647.7 mm.",
+            "reads": "Gesucht ist die Verschiebung, bei der die Oktave stimmt.",
+            "why": "Prüft dasselbe am anderen Ende: hier 5.36 mm, dort 5.65. Das andere Modell stimmt die Saite, als stünde der Steg noch am alten Platz."
+          },
+          "flat": {
+            "title": "Was die 18er-Regel in einer Oktave verliert",
+            "setting": "18er-Regel, zwölfter Bund, die Saite liegt auf den Bünden auf.",
+            "reads": "Zwölf Schritte von 18 zu 17 in Cent, minus die 1200 Cent einer Oktave.",
+            "why": "Prüft die Längen allein, ohne Finger: 12.54 Cent zu tief.",
+            "step": "Die Quelle nennt das Verhältnis 17 zu 18 für jeden Bund und die Umrechnung in Cent. Zwölfmal angewandt und von der Oktave abgezogen, ergibt das den Fehler."
+          }
+        }
+      },
+      "symbols": {
+        "frets_p": "so viele Teile hat der Rest, einer davon ist der Schritt",
+        "frets_x12": "Abstand vom Sattel zum zwölften Bund",
+        "frets_L0": "Länge der offenen Saite",
+        "frets_L19": "klingende Länge ab dem 19. Bund",
+        "frets_c": "Verschiebung des Stegs",
+        "frets_m12": "Fehler des Tons am zwölften Bund"
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "cupphone": {
+      "at": {
+        "cups": "Két papírpohár, köztük egy pamutfonál: ennek a telefonnak nem kell több, még áram sem. Az egyik ember halkan beszél az egyik pohárba, a másik a füléhez tartja a másodikat.",
+        "taut": "A fonálnak feszesnek kell lennie, és nem érhet hozzá semmihez. Hagyja belógni, vagy fogja meg középen, és vége a beszélgetésnek.",
+        "you": "Itt egyszerre látja a hang két útját, a fonálon és a levegőn át. Aztán húzza meg olyan erősen, ahogy csak lehet: segít ez?"
+      },
+      "view_scene": "Két ember egy-egy pohárral, köztük a fonál; egy rántás fut végig a fonálon, miközben a hang körökben terjed a levegőben",
+      "view_levels": "Milyen szinttel érkezik a hang az egyes távolságokba: a fonálon lassan csökken, a levegőben meredeken",
+      "view_pull": "Mennyi érkezik az egyik pohár hangjából a másikba a fonál húzása szerint: a legtöbb körülbelül 0,6–1 N-nál",
+      "scene": {
+        "time": "Idő: {{n}} ms",
+        "thread": "Fonál: {{n}} dB",
+        "air": "Levegő: {{n}} dB",
+        "nothing": "Fonál: semmi"
+      },
+      "chart": {
+        "axis_distance": "Távolság, m",
+        "axis_pull": "Húzás, N",
+        "thread": "a fonálon át",
+        "air": "a levegőn át",
+        "levels_caption": "A pontok az Ön telefonját jelölik. A 30 dB-nél húzott szaggatott vonal a csendes környezet; ezt a határt mi vettük fel. Ha a fonalat megfogják vagy laza, hiányzik a vonala. Ha egy hosszabb fonál már a földön feküdne, a vonal ott véget ér.",
+        "pull_caption": "A hallgató poharában mért szint a beszélő poharához képest, 7,5 m fonállal. Kilenc érték, amelyet körülbelül 1 dB pontossággal arról a görbéről olvastunk le, amelyet Onizuka a 8. ábrán a mérési pontjain át húzott. Egyes pontok mintegy 2 dB-lel mellette vannak."
+      },
+      "play": {
+        "title": "Beszéljen halkan",
+        "hint": "Először nézze meg, melyik út a gyorsabb, és mi érkezik a fülhöz. Aztán fogja meg a fonalat, végül húzza meg erősen.",
+        "caption": "Egyetlen hang, erősen lelassítva: a filmben a levegőn át vezető út mindig hat másodpercig tart. A rántás a fonálban erősen fel van nagyítva. A fej körüli gyűrű azt mutatja, hogy a hang megérkezett, és kiemelkedik a csendből. A magasságok méretarányosak, a távolság össze van nyomva.",
+        "thread": "A fonál",
+        "pull": "A fonál húzása",
+        "pull_hint": "1 N körülbelül egy 100 g-os tábla csokoládé súlya.",
+        "length": "A fonál hossza",
+        "length_hint": "A fonalat 5 és 60 m között mérték. Azon túl ugyanúgy számolunk tovább.",
+        "level": "A hang 1 m-ről",
+        "level_hint": "30 dB a suttogás, 60 dB a szokásos beszélgetés. A suttogásból egy igazi fonál kevesebbet hoz át, mint ami itt áll: sok benne a magas hang.",
+        "thread_db": "A fülnél a fonálon át",
+        "air_db": "A fülnél a levegőn át",
+        "thread_ms": "Érkezés a fonálon át",
+        "air_ms": "Érkezés a levegőn át",
+        "pluck_ms": "Egy pengetés ennyi idő alatt érne oda",
+        "pluck_note": "a fonálra merőlegesen, nem hosszában",
+        "sag": "Belógás középen",
+        "unsteady": "ilyen gyenge húzásnál a hullám a mérésben ingadozott",
+        "threads": {
+          "free": "feszes",
+          "held": "megfogott",
+          "slack": "laza"
+        },
+        "status": {
+          "heard": "A modellben a fonál körülbelül {{thread}} dB-lel hozza a hangot a fülhöz. A levegőn át körülbelül {{air}} dB érkezne, és ez elveszne a feltételezett csendben.",
+          "both": "A modellben a fonál körülbelül {{thread}} dB-lel hozza a hangot a fülhöz. A levegőn át is hallható, körülbelül {{air}} dB-lel.",
+          "faint": "A fonál átviszi a hangot, de csak körülbelül {{thread}} dB érkezik: ez kevés a feltételezett csendhez. A levegőn át körülbelül {{air}} dB lenne.",
+          "slack": "A fonál laza. A pohár csak a laza véget mozgatja, és semmi sem érkezik meg. A levegőn át körülbelül {{air}} dB lenne.",
+          "ground": "Ilyen hosszan és ilyen gyengén húzva a fonál középen a földön fekszik, és a modellben ott semmi sem jut át. Ennél a húzásnál {{longest}} m hosszig maradna szabadon. A levegőn át körülbelül {{air}} dB lenne.",
+          "held": "A kéz szorosan fogja a fonalat, és a modellben mögötte már semmi sem érkezik meg. A levegőn át körülbelül {{air}} dB lenne."
+        }
+      },
+      "model": {
+        "along_intro": "A hang megremegteti a pohár alját, az pedig húzza a fonalat: hol kicsit erősebben, hol kicsit gyengébben. Ez a több és kevesebb húzás fut végig a fonálon. A részecskéi közben abban az irányban mozognak, amerre a hullám halad; ezt longitudinális hullámnak hívják. A levegőben terjedő hang is ilyen.",
+        "along": "A longitudinális hullám merev és könnyű anyagban gyors. A fonál húzása nem szerepel a képletben.",
+        "along_numbers": "Pamutfonálban 3230 m/s-ot mértek, valamivel több mint kilencszer annyit, mint a levegő 343 m/s-a. 30 m-en ez 9,3 ms 87 ms helyett.",
+        "across": "Ha megpengetjük a fonalat, egy másik hullám fut rajta, rá merőlegesen, mint a gitárhúron. Ez gyorsabb lesz, ha erősebben húzzuk.",
+        "across_numbers": "1 N húzással 244 ms kellene neki 30 m-hez. Amikor Onizuka erősebben húzta a fonalat, a visszhang benne ugyanolyan gyorsan ért vissza. A hang tehát hosszában fut.",
+        "air_intro": "A levegőben a hang minden irányba szétterjed. Ugyanaz az energia egyre nagyobb gömbön oszlik el.",
+        "air": "A szint a levegőn át: a távolság minden megkétszerezésével 6 dB-lel csökken. 30 m-en a hangintenzitás az 1 m-es érték kilencszázad része.",
+        "thread_intro": "A fonálban nincsenek oldalak, amerre a hullám szétterjedhetne. Csak azt veszíti el, amit maga a fonál elnyel: a mérés szerint méterenként 0,1 dB-t. 30 m után még megvan az energia fele.",
+        "thread": "A szint a fonálon át. A 26 dB az előny a pohárban: az alja a feltevésünk szerint csak 5 cm-re van a szájtól. Az e(T) tag a két poharat és az első 7,5 m fonalat foglalja össze; a mérésből származik.",
+        "thread_numbers": "Egy 45 dB-es hang a pohárban 71 dB. A poharak és a fonál 1 N-nál és 30 m-en körülbelül 6 dB-t vesznek el, marad 65 dB. A levegőn át 15 dB lenne.",
+        "sag_intro": "A fonálnak súlya van, és mindig belóg egy kicsit. Ahol a földhöz ér, ott a mozgás elvész.",
+        "sag": "A belógás középen: a hossz négyzetével nő, és a húzással csökken.",
+        "sag_numbers": "1 N-nal a fonál 30 m-en 7 cm-t, 100 m-en 81 cm-t lóg be. Ha mindketten 1,2 m magasan tartják a poharukat, 122 m-től a földön fekszik."
+      },
+      "symbols": {
+        "c": "a longitudinális hullám sebessége",
+        "E": "a fonál anyagának merevsége (Young-modulus)",
+        "rho": "a fonál anyagának sűrűsége",
+        "v": "a transzverzális hullám sebessége",
+        "T": "a fonál húzása",
+        "mu": "a fonál tömege méterenként",
+        "SA": "szint a fülnél a levegőn át",
+        "S": "a hang szintje 1 m-ről",
+        "L": "a fonál hossza, a két ember távolsága",
+        "SF": "szint a fülnél a fonálon át",
+        "e": "szint a második pohárban az elsőhöz képest, 7,5 m fonállal",
+        "d": "belógás középen",
+        "g": "nehézségi gyorsulás"
+      },
+      "computed": {
+        "source": "Minden, amit itt a fonál tesz, egyetlen munkán alapul: Shiro Onizuka 1986-ban Oszakában papírpoharakból és pamutfonálból készült telefonokat mért, az egyik pohárban hangszóróval, mindkettőben mikrofonnal. Más fonalak és poharak más számokat adnak. Ugyanennek a munkának egy második méréssorozata legfeljebb 5 dB-lel tér el a számításunktól.",
+        "chosen": "Feltételezés a száj és a pohár alja közötti 5 cm, az 1,2 m-es magasság és a csendes környezet 30 dB-e. Hogy egy ilyen közeli száj pontként sugároz, durva közelítés; a 26 dB ezért becslés. A levegőn át vezető utat úgy számítjuk, mintha az illető pohár nélkül beszélne.",
+        "pitch": "A szintek 100 és 1000 Hz közötti hangokra érvényesek. E fölött a fonál a mérésben gyorsan romlott. A beszéd ezért tompábban szól a fonálon át, a suttogás pedig, amelyben sok a magasabb sistergés, gyengébben érkezik, mint ahogy számoltuk.",
+        "left_out": "Kimarad a talaj, a falak és a szél a levegőn át vezető úton. Egy könnyű érintés a valóságban átengedne valamennyit; a mi kezünk egészen szorosan fogja a fonalat."
+      },
+      "sweet": {
+        "answer": "A pohár felfogja a hangot, mielőtt szétszóródna. Az alja húzássá és engedéssé alakítja, és ez fut végig a fonálon a másik pohárig. Annak az alja ugyanabban az ütemben mozog, és újra hangot csinál belőle. A trükk a fonál mint keskeny út: ami a levegőben minden irányba elvész, az benne együtt marad.",
+        "account": "30 m-en és 1 N húzással a fonál a modellben körülbelül 49 dB-lel többet hoz, mint a levegő. Ebből 26 dB abból adódik, hogy a pohár olyan közel van a szájhoz, 29,5 dB pedig abból, hogy a hang nem terjed szét. Körülbelül 6 dB ismét elvész a poharakban és a fonálban.",
+        "along": "A fonálnak azért kell feszesnek lennie, mert csak húzni tud, tolni nem. Ha lazán lóg, a pohár csak a laza fonalat szedi fel. Ha egy kéz fogja, a mozgás ott megáll.",
+        "pull": "De a feszesebb nem jobb. A mérésben körülbelül 0,6–1 N-nál, 60–100 g súlyánál érkezett a legtöbb; maga Onizuka mintegy 100 g-ot említ. Ha 1 N helyett 9,8 N-nal, egy kilogramm súlyával húzzuk, 18 dB-lel kevesebb lesz. Hogy miért, azt a mérés egymagában nem tudta megmondani. Onizuka úgy sejti, hogy a túl feszes pohárfenék már alig rezeg, a túl laza fonálnak pedig játéka van.",
+        "far": "És milyen messzire ér el? Egy folyóparti kísérletben Onizuka még 800 m-en át is tisztán értette a beszédet. Aztán elszakadt a fonál.",
+        "whisper": "Két nagy tányér is együtt tartja a suttogást, fonál nélkül:",
+        "string": "Ez pedig a másik hullám, amely merőleges a fonálra:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cupphone": {
+          "echo": {
+            "title": "A visszhang a fonálban: 37,4 ms",
+            "setting": "60,4 m-es feszes fonál; egy rövid hang oda-vissza fut.",
+            "reads": "Onizuka 37,4 ms-ot mért az oda-vissza útra, két felvételen.",
+            "why": "Azt ellenőrzi, milyen gyorsan fut a hang a fonálban."
+          },
+          "pluck": {
+            "title": "A transzverzális hullám: 175 m/s",
+            "setting": "200 g súlyával húzott fonál, méterenként 0,064 g.",
+            "reads": "Onizuka erre a fonálra 175 m/s-ot számol, és arra következtet, hogy a sokkal gyorsabb beszédhang nem keresztben fut.",
+            "why": "A pengetés képletét ellenőrzi."
+          },
+          "decay": {
+            "title": "Amit egy méter fonál elnyel",
+            "setting": "Ugyanaz a húzás; 10 m és 60 m fonalat hasonlítunk össze.",
+            "reads": "Onizuka: a méterenkénti 0,1 dB méterenként 0,023-es csillapítási állandónak felel meg.",
+            "why": "Azt ellenőrzi, hogy minden méter fonál ugyanakkora részt vesz el."
+          },
+          "doubling": {
+            "title": "Kétszer olyan messze a levegőben: 6,02 dB-lel kevesebb",
+            "setting": "Egy 45 dB-es hang, 30 m-ről és 60 m-ről hallva.",
+            "reads": "A Wikipédia szerint a pontszerű forrás hangnyomása kétszeres távolságban a felére csökken; a szint 6,02 dB-lel esik.",
+            "why": "A levegőn át vezető utat ellenőrzi."
+          },
+          "sag": {
+            "title": "A belógás: 7,3 cm",
+            "setting": "30 m fonál, 1 N-nal húzva.",
+            "reads": "A Wikipédia szerint az egyenletesen terhelt kábel parabolában lóg: y = w/(2T)·x².",
+            "why": "Azt ellenőrzi, mikor fekszik a fonál a földön.",
+            "step": "A parabolába a hossz fele, 15 m kerül, és a fonál súlya a méterenkénti 0,066 g tömegéből. A képlet kis belógásra érvényes."
+          },
+          "gain": {
+            "title": "A nyereség a levegőhöz képest: 46,8 dB",
+            "setting": "45 dB-es hang, 30 m fonál, 200 g súlyának megfelelő húzás.",
+            "reads": "Onizuka 8. ábráján a görbe 200 g-nál körülbelül −6,5 dB-t mutat; ehhez jön méterenként 0,1 dB és a levegő törvénye.",
+            "why": "A teljes számítást ellenőrzi a szájtól a fülig.",
+            "step": "5 cm-től 30 m-ig a levegő 55,6 dB-t veszít. Ebből lejön 6,5 dB a poharakra 7,5 m fonállal és 2,25 dB a többi 22,5 m-re."
+          }
+        }
+      },
+      "symbols": {
+        "cupphone_t": "az oda-vissza út ideje",
+        "cupphone_L": "a fonál hossza",
+        "cupphone_c": "a longitudinális hullám sebessége",
+        "cupphone_v": "a transzverzális hullám sebessége",
+        "cupphone_T": "a fonál húzása",
+        "cupphone_mu": "a fonál tömege méterenként",
+        "cupphone_I": "hangintenzitás az x út után",
+        "cupphone_I0": "hangintenzitás az elején",
+        "cupphone_a": "csillapítási állandó",
+        "cupphone_x": "út a fonálban",
+        "cupphone_dS": "a szintek különbsége",
+        "cupphone_d": "belógás középen",
+        "cupphone_g": "nehézségi gyorsulás",
+        "cupphone_G": "a fonál nyeresége a levegőhöz képest",
+        "cupphone_e": "szint a második pohárban az elsőhöz képest, 7,5 m fonállal"
+      }
+    }
+  }
+}

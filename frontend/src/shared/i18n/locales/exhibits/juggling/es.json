@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "juggling": {
+      "view_scene": "Dos manos que hacen malabares, vistas de frente, con una escala desde las manos",
+      "view_ladder": "Los lanzamientos como arcos sobre los tiempos",
+      "view_chart": "Altura de los lanzamientos con tres a nueve bolas",
+      "at": {
+        "juggler": "Alguien hace malabares: dos manos lanzan por turnos y hay más bolas en juego que manos. Lo que ninguna mano sujeta tiene que estar en el aire.",
+        "you": "Usted elige una fila de números. Cada número es un lanzamiento y dice al cabo de cuántos tiempos se vuelve a lanzar esa bola. 3 es la figura habitual con tres bolas; 5, la de cinco.",
+        "real": "En el modelo, el ritmo y los lanzamientos son perfectamente regulares. Una persona se desvía y lo corrige en el lanzamiento siguiente. Según Beek y Lewbel, tres bolas se aprenden a menudo en horas o días; cinco, en meses o años."
+      },
+      "play": {
+        "title": "Dos manos, muchas bolas",
+        "hint": "Elija primero 3 y luego 5. O escriba una fila propia y vea si funciona.",
+        "caption": "De frente y a escala; solo las bolas son algo grandes. A trazos: hasta dónde sube el lanzamiento más alto sobre las manos.",
+        "rows": "Fila",
+        "own": "Fila propia",
+        "own_hint": "De 1 a 7 cifras. 0: mano vacía, 1: pasar a la otra mano, 2: sujetar, desde 3: lanzar. Los impares van a la otra mano; los pares, a la misma.",
+        "at": "Tiempo",
+        "at_hint": "Tiempos transcurridos desde el primer lanzamiento.",
+        "rate": "Lanzamientos por mano",
+        "rate_hint": "Tiemann y Magnusson consideran típicos 2,5 por segundo. Unas manos más rápidas se conforman con lanzamientos más bajos.",
+        "dwell": "Bola en la mano",
+        "dwell_hint": "Parte del tiempo en que una mano sujeta una bola; Beek midió entre un 50 y un 80 % aproximadamente. Al mismo ritmo, una bola sujeta más tiempo vuela menos y más bajo.",
+        "status": {
+          "works": "La fila funciona. Bolas: {{balls}}. Lanzamiento más alto: el {{top}}, {{height}} cm sobre las manos.",
+          "low": "La fila funciona. Bolas: {{balls}}. Ninguna tiene que volar: solo se sujetan o se pasan de mano.",
+          "none": "Solo manos vacías: esta fila no necesita ninguna bola.",
+          "crash": "La fila falla: en el tiempo {{beat}} caen {{landing}} bolas a la vez en la misma mano.",
+          "gap": "La fila falla: en el tiempo {{beat}} la mano debería estar vacía, pero le cae una bola."
+        },
+        "tile": {
+          "balls": "Bolas",
+          "mean": "Media de los números: {{mean}}",
+          "height": "Lanzamiento más alto",
+          "times": "Frente al 3",
+          "times_note": "la altura del lanzamiento 3",
+          "flight": "Tiempo de vuelo",
+          "hold": "Tiempo en la mano",
+          "empty": "Mano vacía",
+          "launch": "Velocidad de salida",
+          "aim": "1° de desvío",
+          "aim_note": "distancia a la mano"
+        }
+      },
+      "table": {
+        "throw": "Lanzamiento",
+        "place": "Puesto",
+        "lands": "cae en",
+        "caption": "Lanzamiento más puesto, contando desde 0; pasado el final se sigue por el principio. Si ningún puesto de llegada se repite, la fila funciona."
+      },
+      "ladder": {
+        "caption": "Cada arco es una bola, de un lanzamiento al siguiente. Números de arriba: lanzamientos; de abajo: tiempos. Punto lleno: mano derecha; hueco: izquierda."
+      },
+      "model": {
+        "intro": "Una mano está alternativamente llena y vacía; una bola, en la mano y en el aire. Claude Shannon comparó ambos puntos de vista. Si todos los lanzamientos son iguales, sale una cuenta sencilla.",
+        "shannon": "Tiempo de vuelo más tiempo en la mano, por el número de manos, es igual a tiempo vacía más tiempo en la mano, por el número de bolas.",
+        "flight": "Un lanzamiento con el número n se vuelve a lanzar al cabo de n tiempos. Al final, la bola está en la mano el tiempo de sujeción; el resto vuela. Vale desde n = 3.",
+        "numbers": "Con 2,5 lanzamientos por mano y segundo, un tiempo dura 0,2 s. Si la mano está llena la mitad del tiempo, sujeta 0,2 s y está vacía 0,2 s. Tres bolas vuelan entonces 0,4 s; cinco, 0,8 s.",
+        "height": "La mitad del vuelo la bola sube y la otra mitad cae. Por eso, el doble de tiempo significa cuatro veces la altura.",
+        "height_numbers": "0,4 s dan 20 cm; 0,8 s, 78 cm. Si la mano está llena dos tercios del tiempo, son 14 y 66 cm: 4,8 veces más alto.",
+        "rows_intro": "Los lanzamientos se pueden mezclar, pero no toda fila funciona. Nunca deben caer dos bolas a la vez en la misma mano.",
+        "rule": "Al número de cada lanzamiento se le suma su puesto en la fila. El resto al dividir por la longitud de la fila es el puesto de llegada, y dos lanzamientos nunca pueden tener el mismo.",
+        "mean": "Si la fila funciona, necesita tantas bolas como la media de sus números.",
+        "rows_numbers": "441 cae en los puestos 1, 2 y 0 y necesita tres bolas. 543 tiene de media 4, pero los tres lanzamientos caen en el puesto 2: la media sola no basta. Los mismos lanzamientos como 534 funcionan.",
+        "tapping": "Con qué precisión mantiene la gente un ritmo lo muestra otro experimento:"
+      },
+      "computed": {
+        "system": "El ordenador recorre la fila tiempo a tiempo. Si hay una bola lista, se lanza; si no, la mano toma una nueva. Así cuenta las bolas en vez de fiarse de la media. Para todas las filas de hasta tres cifras hemos comprobado que ambas cosas coinciden.",
+        "ratio": "Cinco bolas frente a tres al mismo ritmo; k es la parte del tiempo que la mano está llena. Con k = 1/2 resulta 4; con k = 2/3, 4,84. Solo si las manos no sujetaran las bolas en absoluto sería 2,8.",
+        "aim": "A esta distancia de la mano cae un lanzamiento que debía ir recto hacia arriba y se desvía el pequeño ángulo δ.",
+        "aim_numbers": "Con el ritmo inicial de la página, un grado supone 1,4 cm con tres bolas y 5,5 cm con cinco.",
+        "assumed": "El ritmo y el tiempo de sujeción iniciales son los valores que Tiemann y Magnusson consideran típicos. La distancia entre las manos y lo que tarda en pasar una bola los hemos elegido nosotros; no influyen en las alturas.",
+        "left_out": "No se calculan el aire, los choques en vuelo, los errores y correcciones de una persona ni los lanzamientos de varias bolas a la vez."
+      },
+      "sweet": {
+        "trick": "Cinco bolas se manejan lanzando más alto. La altura es tiempo: si la mano está llena la mitad del tiempo, al mismo ritmo cada bola debe volar el doble que con tres, y el doble de tiempo es cuatro veces la altura, en el modelo 78 en vez de 20 cm. Si la mano sujeta las bolas más tiempo, la proporción crece aún más.",
+        "price": "Tiene su precio: un grado de desvío cae a 5,5 en vez de 1,4 cm de la mano. Quien no quiera lanzar más alto debe, con la misma parte de sujeción, lanzar el doble de rápido: 5 veces en vez de 2,5 por mano y segundo.",
+        "learn": "Como preparación para cinco bolas, Beek y Lewbel citan la fila 5551. Solo necesita cuatro bolas, pero tres de cada cuatro lanzamientos ya son tan altos como con cinco."
+      },
+      "chart": {
+        "caption": "Altura necesaria sobre las manos: 2,5 lanzamientos por mano y segundo, la mano llena la mitad del tiempo.",
+        "balls": "Número de bolas",
+        "height": "Altura en cm"
+      },
+      "symbols": {
+        "F": "tiempo de vuelo de una bola",
+        "D": "tiempo que una bola está en la mano",
+        "V": "tiempo que una mano está vacía",
+        "H": "número de manos",
+        "N": "número de bolas",
+        "tau": "un tiempo, de lanzamiento a lanzamiento",
+        "h": "altura del lanzamiento sobre la mano",
+        "g": "aceleración de la gravedad",
+        "a": "número del lanzamiento en el puesto i",
+        "i": "puesto en la fila, contando desde 0",
+        "k": "parte del tiempo que una mano está llena",
+        "h5": "altura con cinco bolas",
+        "h3": "altura con tres bolas",
+        "n": "número del lanzamiento: tiempos hasta que la bola se vuelve a lanzar",
+        "j": "otro puesto en la fila",
+        "p": "longitud de la fila",
+        "mod": "resto al dividir por p",
+        "dx": "distancia a la mano",
+        "delta": "ángulo de desvío del lanzamiento"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "juggling_F": "tiempo de vuelo de una bola",
+        "juggling_D": "tiempo que una bola está en la mano",
+        "juggling_V": "tiempo que una mano está vacía",
+        "juggling_H": "número de manos",
+        "juggling_N": "número de bolas",
+        "juggling_tau": "un tiempo, de lanzamiento a lanzamiento",
+        "juggling_h": "altura del lanzamiento sobre la mano",
+        "juggling_g": "aceleración de la gravedad",
+        "juggling_a": "número del lanzamiento en el puesto i",
+        "juggling_i": "puesto en la fila, contando desde 0",
+        "juggling_k": "parte del tiempo que una mano está llena",
+        "juggling_h5": "altura con cinco bolas",
+        "juggling_h3": "altura con tres bolas"
+      },
+      "cases": {
+        "juggling": {
+          "two_inches": {
+            "title": "El 2 lanzado",
+            "setting": "Fila 2: 2,5 lanzamientos por mano y segundo, mano llena la mitad del tiempo.",
+            "reads": "Tiemann y Magnusson (1991): un 2 lanzado subiría solo dos pulgadas, 5,1 cm.",
+            "why": "Comprueba el tiempo de vuelo y la altura con una cifra de la fuente. El modelo da 4,9 cm; la fuente redondea. En la página el 2 se sujeta, como es costumbre."
+          },
+          "twice": {
+            "title": "El doble de tiempo en el aire",
+            "setting": "Fila 3: 2,5 lanzamientos por mano y segundo, mano llena la mitad del tiempo.",
+            "reads": "Beek y Lewbel (1995): con tres bolas, una bola puede pasar en el aire hasta el doble de tiempo que en las manos.",
+            "why": "Comprueba el vuelo frente a la sujeción con la más corta que midió Beek, cerca de la mitad del tiempo."
+          },
+          "shannon": {
+            "title": "El teorema de Shannon",
+            "setting": "Fila 3: 2,5 lanzamientos por mano y segundo, mano llena tres cuartos del tiempo.",
+            "reads": "Wikipedia lo calcula: (3 + 3) · 2 = (1 + 3) · 3. Vuelo y sujeción son iguales, tres cuartos de un ciclo de la mano de 0,4 s, o sea 0,3 s.",
+            "why": "Comprueba el tiempo de vuelo con un ejemplo resuelto del teorema."
+          },
+          "higher": {
+            "title": "Cinco frente a tres",
+            "setting": "Fila 5: 2,5 lanzamientos por mano y segundo, mano llena dos tercios del tiempo.",
+            "reads": "Del teorema de Shannon y la caída libre: 4,84 veces la altura con tres bolas.",
+            "why": "Comprueba la respuesta de la página con una parte de sujeción que Beek observó a menudo.",
+            "step": "Contado en ciclos de la mano, el tiempo de vuelo es N/2 − 2/3: 11/6 con cinco bolas, 5/6 con tres. La altura crece con el cuadrado: (11/5)² = 4,84."
+          },
+          "three_balls": {
+            "title": "45141 necesita tres bolas",
+            "setting": "Fila 45141: 2,5 lanzamientos por mano y segundo, mano llena la mitad del tiempo.",
+            "reads": "Beek y Lewbel (1995): (4 + 5 + 1 + 4 + 1)/5, es decir, tres bolas.",
+            "why": "Compara la media con las bolas que el ordenador cuenta al recorrer la fila."
+          },
+          "together": {
+            "title": "543 falla",
+            "setting": "Fila 543: 2,5 lanzamientos por mano y segundo, mano llena la mitad del tiempo.",
+            "reads": "Wikipedia: 543 tiene la media entera 4, pero sus tres lanzamientos caen a la vez.",
+            "why": "Comprueba que el modelo detecta un fallo y cuenta cuántas bolas coinciden."
+          }
+        }
+      }
+    }
+  }
+}

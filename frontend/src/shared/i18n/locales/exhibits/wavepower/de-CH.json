@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "wavepower": {
+      "at": {
+        "sea": "Auf dem offenen Meer schwimmt eine runde Boje, 10 m breit. Jede Welle hebt und senkt sie. Ein Seil verbindet sie mit einem Generator am Meeresgrund: Bewegt sich die Boje, bremst der Generator und macht daraus Strom.",
+        "you": "Sie wählen die Welle, den Tiefgang der Boje und wie stark der Generator bremst. Vergleichen Sie, was ein Meter der Welle bringt und was die Boje davon nimmt. Bringen Sie die Boje dann in den Takt der Welle."
+      },
+      "view_scene": "Eine Boje in einer Welle, von der Seite, mit einem Seil zum Generator am Meeresgrund; darüber die Leistung, die ein Meter Wellenkamm bringt, und die Leistung im Generator",
+      "view_trace": "Die Höhe des Wassers und die Höhe der Boje während zweier Wellen",
+      "view_capture": "Wie breit der Streifen Wellenkamm ist, den die Boje höchstens leert, je nach Periode der Welle: für zwei Tiefgänge und als Grenze",
+      "scene": {
+        "deep": "{{m}} m tief",
+        "generator": "Generator",
+        "crest": "Ein Meter Welle",
+        "taken": "Im Generator",
+        "kw": "{{kw}} kW"
+      },
+      "chart": {
+        "axis_time": "Sekunden",
+        "axis_period": "Periode der Welle in Sekunden",
+        "wave": "Wasser",
+        "buoy": "Boje",
+        "limit": "Grenze",
+        "deep": "{{m}} m tief",
+        "trace_caption": "Die Höhe des Wassers ohne Boje und die Höhe der Boje. Im Takt folgt die Boje der Welle um eine Viertelperiode verspätet und schwingt weiter aus als sie.",
+        "capture_caption": "So viele Meter Wellenkamm leert die Boje mit der besten Bremse, bei 1.5 m hohen Wellen. Jeder Tiefgang hat seine Periode. Gestrichelt: die Breite der Boje, 10 m."
+      },
+      "play": {
+        "title": "Die Boje in den Takt bringen",
+        "hint": "Beginnen Sie mit «In den Takt». Suchen Sie danach die beste Bremse, und zuletzt ändern Sie die Höhe der Welle.",
+        "caption": "Länge und Tiefe im gleichen Massstab, das Auf und Ab doppelt so gross. Die Welle ist gezeichnet, wie sie ohne Boje liefe. Verlangt die Einstellung mehr als 3 m Weg, stösst die Boje oben und unten an. Der Meeresgrund ist für lange Wellen zu nah gezeichnet.",
+        "height": "Höhe der Welle",
+        "height_hint": "Vom Tal bis zum Kamm. Doppelt so hoch bringt viermal so viel.",
+        "period": "Periode der Welle",
+        "period_hint": "Die Zeit von einem Kamm zum nächsten. Längere Perioden gehören zu längeren Wellen.",
+        "draft": "Tiefgang der Boje",
+        "draft_hint": "So tief reicht die Boje ins Wasser. Je tiefer, desto schwerer ist sie und desto langsamer schwingt sie von allein.",
+        "brake": "Bremse des Generators",
+        "brake_hint": "Die Kraft in Kilonewton bei einem Meter pro Sekunde. Zu schwach bringt sie wenig, zu stark hält sie die Boje fest.",
+        "tune": "In den Takt",
+        "best": "Beste Bremse",
+        "flux": "Ein Meter Wellenkamm bringt",
+        "power": "Der Generator nimmt",
+        "capture": "So viel wie Wellenkamm von",
+        "capture_note": "Grenze: {{most}} m",
+        "own": "Periode der Boje allein",
+        "own_note": "Welle: {{period}} s",
+        "swing": "Ausschlag der Boje",
+        "swing_note": "Weg: {{most}} m nach oben und unten",
+        "late": "Verspätung der Boje",
+        "late_note": "in Perioden; 0.25 ist im Takt",
+        "status": {
+          "stops": "Hier müsste die Boje {{swing}} m weit ausschlagen, sie hat aber nur 3 m Weg. Bremsen Sie stärker.",
+          "step": "Im Takt: Die Boje nimmt so viel, wie {{wide}} m Wellenkamm bringen.",
+          "quick": "Zu flink: Allein schwingt die Boje in {{own}} s, die Welle braucht {{period}} s. Sie nimmt so viel, wie {{wide}} m Wellenkamm bringen.",
+          "slow": "Zu träge: Allein schwingt die Boje in {{own}} s, die Welle braucht nur {{period}} s. Sie nimmt so viel, wie {{wide}} m Wellenkamm bringen."
+        }
+      },
+      "model": {
+        "flux_intro": "Eine Welle trägt Energie: Wasser, das über die Ruhelage gehoben ist, und Wasser, das sich bewegt. Diese Energie wandert mit der Welle. Gefragt ist, wie viel davon jede Sekunde über einen Meter Wellenkamm ankommt.",
+        "flux": "Die Höhe zählt im Quadrat: doppelt so hoch, viermal so viel. Die Periode zählt einfach, weil längere Wellen ihre Energie schneller tragen. Die Formel gilt für eine gleichmässige Welle in tiefem Wasser.",
+        "flux_numbers": "Die Welle vom Anfang, 1.5 m hoch mit 8 s Periode, bringt jedem Meter 17.7 kW. Mit 3 m Höhe sind es 71 kW.",
+        "sea": "Auf dem Meer laufen viele Wellen durcheinander. Man gibt dafür die «signifikante» Höhe an, und der Seegang bringt halb so viel wie eine gleichmässige Welle dieser Höhe. Wikipedia nennt für 3 m und 8 s 36 kW je Meter und für die grössten Stürme mit 15 m und 15 s etwa 1.7 MW.",
+        "own_intro": "Drückt man eine schwimmende Boje hinunter und lässt sie los, so schwingt sie auf und ab. Der Auftrieb zieht sie zurück, ihre Masse trägt sie weiter. Sie hat also eine eigene Periode.",
+        "own": "Es zählt nur, wie tief die Boje reicht, dazu ein Stück für das Wasser, das unter ihr mitschwingt. Für diese 10 m breite Boje sind das 2.1 m.",
+        "own_numbers": "Mit 5 m Tiefgang schwingt sie in 5.4 s, für eine Welle von 8 s zu schnell. Mit 13.8 m sind es 8.0 s. Dann verdrängt sie statt 403 t aber 1111 t Wasser und ist ebenso schwer.",
+        "limit_intro": "Wer auf und ab geht, macht selbst Wellen, und zwar nach allen Seiten. Das kostet Leistung. Darum kann eine schmale Boje nicht beliebig viel aus der Welle holen.",
+        "limit": "Mehr als dieser Streifen Wellenkamm ist mit reinem Auf und Ab nicht zu haben. Die Breite der Boje kommt nicht vor, nur die Länge der Welle.",
+        "limit_numbers": "Bei 8 s ist die Welle 100 m lang und die Grenze 15.9 m. Eine 10 m breite Boje kann also mehr nehmen, als auf sie selbst zuläuft."
+      },
+      "computed": {
+        "motion_intro": "Die Boje ist ein gedämpfter Schwinger, den die Welle antreibt.",
+        "motion": "Links stehen die Trägheit, die Bremsung und der Auftrieb, rechts der Druck der Welle. Gebremst wird die Boje zweimal: vom Generator und von den Wellen, die sie selbst macht.",
+        "push_intro": "Der Druck der Welle auf den Boden der Boje wird mit der Tiefe schwächer. Was die eigenen Wellen kosten, folgt allein aus diesem Druck, so bei Falnes und Kurniawan.",
+        "push": "Die tiefere Boje spürt also weniger: Mit 5 m Tiefgang drückt die Welle vom Anfang mit höchstens 433 kN, mit 13.8 m noch mit 249 kN.",
+        "power_intro": "Daraus folgt, was der Generator im Mittel nimmt.",
+        "power": "X ist das, was Trägheit und Auftrieb voneinander übrig lassen. Im Takt heben sie sich auf, und X ist null.",
+        "best": "Die beste Bremse ist so stark wie alles andere, was die Boje hemmt. Reicht dafür der Weg nicht, bremst sie gerade so stark, dass die Boje 3 m weit kommt.",
+        "chosen": "Unsere Wahl sind die Breite von 10 m und der Weg von 3 m nach oben und unten. Das mitschwingende Wasser ist das unter einem ganz flachen Körper, nach Kuchly und Mitautoren. Weil die Boje einen flachen Boden hat, nehmen wir das für jeden Tiefgang. Mit der Form der Quelle für einen so tiefen Körper schwänge die Boje mit 13.8 m Tiefgang in 7.8 s statt 8.0 s.",
+        "left_out": "Weggelassen sind: viele Wellen durcheinander, steile und brechende Wellen, Reibung und Wirbel, die Verluste des Generators. Auch dass die Welle das Wasser um den Boden der Boje mitbewegt, fehlt; das würde den Druck im Takt bei 8 s um etwa 13 % schwächen. Bei 6 s ist die Welle nur 56 m lang und die Boje daneben nicht mehr schmal, dort sind die Zahlen am gröbsten. Ein Seil kann nur ziehen; gerechnet ist, als bliebe es immer gespannt und bremste in beide Richtungen. Und der Meeresgrund wirkt hier nicht auf die Welle: Das gilt, wenn er tiefer liegt als eine halbe Wellenlänge, bei 12 s also tiefer als 112 m."
+      },
+      "sweet": {
+        "answer": "In einer Welle steckt viel: In der vom Anfang kommen auf jedem Meter 17.7 kW an, ohne Pause. Die Boje mit 5 m Tiefgang holt sich davon im Modell 27 kW, so viel wie 1.5 m Wellenkamm bringen.",
+        "step": "In den Takt gebracht nimmt dieselbe Boje mit derselben Bremse 190 kW, rund siebenmal so viel, obwohl die Welle schwächer auf sie drückt. Sie schwingt 2.5 m weit aus, die Welle selbst nur 0.75 m. Entscheidend ist der Zeitpunkt: Die Boje steigt am schnellsten, wenn die Welle am stärksten hebt. Sie ist dann eine Viertelperiode verspätet.",
+        "waves": "Wie nimmt eine Boje mehr, als auf sie zuläuft? Sie macht eigene Wellen, und diese löschen hinter ihr einen Teil der ankommenden aus. Was dort fehlt, steckt in der Boje. An der Grenze gibt sie in ihren eigenen Wellen so viel wieder ab, wie der Generator nimmt.",
+        "way": "Mit der besten Bremse sind es 217 kW oder 12.3 m Wellenkamm. Bis zur Grenze fehlt der Weg. Bei Wellen von 0.5 m reicht er, dann sind es 15.9 m. Bei 3 m hohen Wellen sind es noch 7.2 m, wenn auch insgesamt mehr Leistung.",
+        "real": "Die Periode des Meeres wechselt, und niemand baut dafür jedes Mal eine andere Boje. Man kann stattdessen die Bewegung steuern. Die Boje von CorPower hat laut Wikipedia eine «negative Feder» und steuert, wie spät sie der Welle folgt. Das rechnet diese Seite nicht.",
+        "swell": "Warum die langen Wellen eines Sturms zuerst ankommen:",
+        "wind": "Auch der Wind gibt nicht alles her:"
+      },
+      "symbols": {
+        "J": "Leistung je Meter Wellenkamm",
+        "rho": "Dichte des Meerwassers",
+        "g": "Fallbeschleunigung",
+        "H": "Höhe der Welle vom Tal bis zum Kamm",
+        "T": "Periode der Welle",
+        "T0": "Periode der Boje allein",
+        "d": "Tiefgang der Boje",
+        "dw": "Zuschlag für das mitschwingende Wasser",
+        "wmax": "breitester Streifen Wellenkamm, den die Boje leeren kann",
+        "lambda": "Länge der Welle",
+        "z": "Höhe der Boje über der Ruhelage; ein Punkt: Geschwindigkeit, zwei: Beschleunigung",
+        "M": "Masse der Boje und des mitschwingenden Wassers",
+        "R": "Bremsung durch die eigenen Wellen",
+        "B": "Bremsung durch den Generator",
+        "stiff": "Auftrieb je Meter, mit der Querschnittsfläche S",
+        "F": "grösste Kraft der Welle",
+        "omega": "Kreisfrequenz der Welle, 2π durch die Periode",
+        "S": "Querschnittsfläche der Boje",
+        "k": "Wellenzahl, 2π durch die Länge der Welle",
+        "P": "mittlere Leistung im Generator",
+        "X": "Rest aus Trägheit und Auftrieb"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wavepower": {
+          "flux": {
+            "title": "Ein Meter Welle: 17.7 kW",
+            "setting": "Welle 1.5 m hoch, Periode 8 s.",
+            "reads": "Khedkar und Mitautoren geben die Formel für die Leistung je Meter in tiefem Wasser an.",
+            "why": "Prüft die Antwort auf die Frage dieser Seite."
+          },
+          "sea": {
+            "title": "Seegang von 3 m: 36 kW",
+            "setting": "Gleichmässige Welle 2.12 m hoch, Periode 8 s.",
+            "reads": "Wikipedia rechnet für 3 m signifikante Höhe und 8 s 36 kW je Meter. Nach Gambarini und Mitautoren trägt eine gleichmässige Welle gleich viel, wenn sie um √2 niedriger ist.",
+            "why": "Prüft die Leistung an einem Seegang. Wikipedia rundet den Vorfaktor von 0.49 auf 0.5 auf, darum sind 2.5 % erlaubt."
+          },
+          "length": {
+            "title": "Die Länge der Welle: 99.9 m",
+            "setting": "Periode 8 s, tiefes Wasser.",
+            "reads": "Khedkar und Mitautoren geben die Länge in tiefem Wasser an.",
+            "why": "Prüft die Länge, aus der die Grenze der Boje folgt."
+          },
+          "own": {
+            "title": "Die Periode der Boje: 8.0 s",
+            "setting": "Boje 10 m breit, 13.8 m Tiefgang.",
+            "reads": "Kuchly und Mitautoren berechnen das Wasser, das mit einem schwimmenden Zylinder mitschwingt, und daraus seine Periode.",
+            "why": "Prüft, wann die Boje im Takt ist.",
+            "step": "Eingesetzt ist ihre Formel für einen sehr flachen Körper. Dann wirkt das mitschwingende Wasser, als reichte die Boje um 4a/(3π), hier 2.1 m, tiefer. «Sehr flach» ist nicht ganz flach, darum ist eine Abweichung von 0.01 % erlaubt. Die Boje reicht aber fast dreimal so tief, wie ihr Radius lang ist. Für einen so tiefen Körper gibt die Quelle selbst 7.8 s. Die Seite nimmt den flachen, weil der Boden der Boje flach ist."
+          },
+          "widest": {
+            "title": "Der breiteste Streifen: 15.9 m",
+            "setting": "Welle 0.5 m hoch, Periode 8 s, Tiefgang 13.8 m, beste Bremse.",
+            "reads": "Stansell und Pizer: Die Grenze für eine schmale Boje, die auf und ab geht, ist die Länge der Welle durch 2π.",
+            "why": "Prüft, dass die Boje im Takt die Grenze erreicht. Der Tiefgang ist auf 10 cm gerundet, darum sind 0.1 % erlaubt."
+          },
+          "short": {
+            "title": "Wenn der Weg nicht reicht: 12.3 m",
+            "setting": "Welle 1.5 m hoch, Periode 8 s, Tiefgang 13.8 m, beste Bremse.",
+            "reads": "Stansell und Pizer geben an, was bei begrenztem Volumen bleibt; Falnes und Kurniawan schwächen den Druck der Welle mit der Tiefe ab.",
+            "why": "Prüft die Boje, die an ihrem Weg von 3 m ansteht.",
+            "step": "Das Volumen ist die Querschnittsfläche mal 3 m, verkleinert um denselben Faktor wie der Druck der Welle am Boden der Boje, 0.42. Der Tiefgang ist gerundet, darum ist eine Abweichung von 0.1 % erlaubt."
+          }
+        }
+      },
+      "symbols": {
+        "wavepower_J": "Leistung je Meter Wellenkamm",
+        "wavepower_rho": "Dichte des Meerwassers",
+        "wavepower_g": "Fallbeschleunigung",
+        "wavepower_H": "Höhe der gleichmässigen Welle",
+        "wavepower_T": "Periode der Welle",
+        "wavepower_lambda": "Länge der Welle",
+        "wavepower_d": "Tiefgang der Boje",
+        "wavepower_a": "Halbmesser der Boje",
+        "wavepower_w": "Streifen Wellenkamm, der so viel bringt, wie die Boje nimmt",
+        "wavepower_J_kw": "Leistung je Meter Wellenkamm, in Kilowatt",
+        "wavepower_Hs": "signifikante Höhe des Seegangs",
+        "wavepower_T0": "Periode der Boje allein",
+        "wavepower_dw": "Zuschlag für das mitschwingende Wasser",
+        "wavepower_wmax": "breitester Streifen Wellenkamm",
+        "wavepower_k": "Wellenzahl",
+        "wavepower_V": "wirksames Volumen",
+        "wavepower_s": "Weg der Boje aus der Ruhelage"
+      }
+    }
+  }
+}

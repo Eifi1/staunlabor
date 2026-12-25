@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "wavepower": {
+      "at": {
+        "sea": "A round buoy, 10 m across, floats on the open sea. Every wave lifts and lowers it. A rope ties it to a generator on the sea floor: when the buoy moves, the generator brakes it and turns the motion into electricity.",
+        "you": "You choose the wave, how deep the buoy reaches and how hard the generator brakes. Compare what one metre of the wave brings with what the buoy takes. Then bring the buoy in step with the wave."
+      },
+      "view_scene": "A buoy in a wave, from the side, with a rope to a generator on the sea floor; above it the power one metre of crest brings and the power in the generator",
+      "view_trace": "The height of the water and the height of the buoy during two waves",
+      "view_capture": "How wide a strip of crest the buoy can empty at most, against the period of the wave: for two draughts, and the limit",
+      "scene": {
+        "deep": "{{m}} m deep",
+        "generator": "Generator",
+        "crest": "One metre of wave",
+        "taken": "In the generator",
+        "kw": "{{kw}} kW"
+      },
+      "chart": {
+        "axis_time": "seconds",
+        "axis_period": "period of the wave in seconds",
+        "wave": "Water",
+        "buoy": "Buoy",
+        "limit": "limit",
+        "deep": "{{m}} m deep",
+        "trace_caption": "The height of the water without the buoy, and the height of the buoy. In step, the buoy follows the wave a quarter of a period late and swings further than it.",
+        "capture_caption": "How many metres of crest the buoy empties with its best brake, in waves 1.5 m high. Each draught has its own period. Dashed: the width of the buoy, 10 m."
+      },
+      "play": {
+        "title": "Bring the buoy in step",
+        "hint": "Start with “In step”. Then look for the best brake, and last change the height of the wave.",
+        "caption": "Length and depth to the same scale, the up and down twice as large. The wave is drawn as it would run without the buoy. If the setting asks for more than 3 m of travel, the buoy hits its stops at the top and the bottom. For long waves the sea floor is drawn too near.",
+        "height": "Height of the wave",
+        "height_hint": "From trough to crest. Twice as high brings four times as much.",
+        "period": "Period of the wave",
+        "period_hint": "The time from one crest to the next. Longer periods belong to longer waves.",
+        "draft": "Draught of the buoy",
+        "draft_hint": "How deep the buoy reaches into the water. The deeper, the heavier it is and the more slowly it swings by itself.",
+        "brake": "Brake of the generator",
+        "brake_hint": "The force in kilonewtons at one metre per second. Too weak, it brings little; too strong, it holds the buoy fast.",
+        "tune": "In step",
+        "best": "Best brake",
+        "flux": "One metre of crest brings",
+        "power": "The generator takes",
+        "capture": "As much as crest of",
+        "capture_note": "limit: {{most}} m",
+        "own": "Period of the buoy alone",
+        "own_note": "wave: {{period}} s",
+        "swing": "Swing of the buoy",
+        "swing_note": "travel: {{most}} m up and down",
+        "late": "Delay of the buoy",
+        "late_note": "in periods; 0.25 is in step",
+        "status": {
+          "stops": "Here the buoy would have to swing {{swing}} m, but it has only 3 m of travel. Brake harder.",
+          "step": "In step: the buoy takes as much as {{wide}} m of crest bring.",
+          "quick": "Too quick: by itself the buoy swings in {{own}} s, the wave takes {{period}} s. It takes as much as {{wide}} m of crest bring.",
+          "slow": "Too slow: by itself the buoy swings in {{own}} s, the wave takes only {{period}} s. It takes as much as {{wide}} m of crest bring."
+        }
+      },
+      "model": {
+        "flux_intro": "A wave carries energy: water lifted above its rest, and water in motion. This energy travels with the wave. The question is how much of it arrives over one metre of crest every second.",
+        "flux": "The height counts squared: twice as high, four times as much. The period counts once, because longer waves carry their energy faster. The formula holds for an even wave on deep water.",
+        "flux_numbers": "The wave from the start, 1.5 m high with a period of 8 s, brings 17.7 kW to every metre. At a height of 3 m it is 71 kW.",
+        "sea": "At sea many waves run through one another. One then gives the “significant” height, and such a sea brings half as much as an even wave of that height. Wikipedia has 36 kW a metre for 3 m and 8 s, and about 1.7 MW for the largest storms, with 15 m and 15 s.",
+        "own_intro": "Push a floating buoy down and let go, and it swings up and down. Buoyancy pulls it back, its mass carries it on. So it has a period of its own.",
+        "own": "Only how deep the buoy reaches counts, plus a piece for the water that swings along beneath it. For this buoy, 10 m across, that is 2.1 m.",
+        "own_numbers": "With a draught of 5 m it swings in 5.4 s, too fast for a wave of 8 s. With 13.8 m it takes 8.0 s. But then it pushes aside 1111 t of water instead of 403 t, and is as heavy.",
+        "limit_intro": "Whatever moves up and down makes waves itself, in all directions. That costs power. So a narrow buoy cannot draw as much as it likes from the wave.",
+        "limit": "More than this strip of crest is not to be had by moving straight up and down. The width of the buoy does not appear, only the length of the wave.",
+        "limit_numbers": "At 8 s the wave is 100 m long and the limit is 15.9 m. So a buoy 10 m across can take more than what runs straight at it."
+      },
+      "computed": {
+        "motion_intro": "The buoy is a damped oscillator driven by the wave.",
+        "motion": "On the left stand inertia, braking and buoyancy, on the right the push of the wave. The buoy is braked twice: by the generator, and by the waves it makes itself.",
+        "push_intro": "The wave’s push on the bottom of the buoy grows weaker with depth. What its own waves cost follows from this push alone, as Falnes and Kurniawan have it.",
+        "push": "So the deeper buoy feels less: with a draught of 5 m the wave from the start pushes with at most 433 kN, with 13.8 m only with 249 kN.",
+        "power_intro": "From this follows what the generator takes on average.",
+        "power": "X is what inertia and buoyancy leave of each other. In step they cancel, and X is zero.",
+        "best": "The best brake is as strong as everything else that holds the buoy back. If the travel is too short for that, it brakes just hard enough for the buoy to go 3 m.",
+        "chosen": "Our choices are the width of 10 m and the travel of 3 m up and down. The water swinging along is that beneath a completely flat body, after Kuchly and co-authors. Because the buoy has a flat bottom, we take that for every draught. With the source’s shape for so deep a body, the buoy with 13.8 m of draught would swing in 7.8 s instead of 8.0 s.",
+        "left_out": "Left out: many waves at once, steep and breaking waves, friction and eddies, the losses of the generator. Also missing is that the wave moves the water around the buoy’s bottom; that would weaken the push by about 13 % in step at 8 s. At 6 s the wave is only 56 m long and the buoy no longer narrow beside it; there the numbers are roughest. A rope can only pull; the calculation takes it as always taut and braking both ways. And the sea floor does not affect the wave here: that holds where it lies deeper than half a wavelength, at 12 s deeper than 112 m."
+      },
+      "sweet": {
+        "answer": "There is a lot in a wave: in the one from the start, 17.7 kW arrive on every metre, without a break. The buoy with a draught of 5 m takes 27 kW of it in the model, as much as 1.5 m of crest bring.",
+        "step": "Brought in step, the same buoy with the same brake takes 190 kW, about seven times as much, although the wave pushes it less. It swings 2.5 m, the wave itself only 0.75 m. What matters is the timing: the buoy rises fastest when the wave lifts hardest. It is then a quarter of a period late.",
+        "waves": "How does a buoy take more than what runs at it? It makes waves of its own, and behind it these cancel part of the arriving ones. What is missing there is in the buoy. At the limit it gives away as much in its own waves as the generator takes.",
+        "way": "With the best brake it is 217 kW, or 12.3 m of crest. The limit is out of reach because the travel is too short. In waves of 0.5 m it is long enough, and the strip is 15.9 m. In waves 3 m high it is only 7.2 m, though more power in all.",
+        "real": "The period of the sea changes, and nobody builds another buoy each time. One can steer the motion instead. According to Wikipedia, CorPower’s buoy has a “negative spring” and controls how late it follows the wave. This page does not compute that.",
+        "swell": "Why a storm’s long waves arrive first:",
+        "wind": "The wind does not give everything away either:"
+      },
+      "symbols": {
+        "J": "power per metre of crest",
+        "rho": "density of sea water",
+        "g": "acceleration of free fall",
+        "H": "height of the wave from trough to crest",
+        "T": "period of the wave",
+        "T0": "period of the buoy alone",
+        "d": "draught of the buoy",
+        "dw": "addition for the water swinging along",
+        "wmax": "widest strip of crest the buoy can empty",
+        "lambda": "length of the wave",
+        "z": "height of the buoy above rest; one dot: speed, two: acceleration",
+        "M": "mass of the buoy and the water swinging along",
+        "R": "braking by its own waves",
+        "B": "braking by the generator",
+        "stiff": "buoyancy per metre, with the cross-section S",
+        "F": "greatest force of the wave",
+        "omega": "angular frequency of the wave, 2π over the period",
+        "S": "cross-section of the buoy",
+        "k": "wavenumber, 2π over the length of the wave",
+        "P": "mean power in the generator",
+        "X": "what is left of inertia and buoyancy"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wavepower": {
+          "flux": {
+            "title": "One metre of wave: 17.7 kW",
+            "setting": "Wave 1.5 m high, period 8 s.",
+            "reads": "Khedkar and co-authors give the formula for the power per metre on deep water.",
+            "why": "Checks the answer to this page’s question."
+          },
+          "sea": {
+            "title": "A sea of 3 m: 36 kW",
+            "setting": "Even wave 2.12 m high, period 8 s.",
+            "reads": "Wikipedia works out 36 kW a metre for a significant height of 3 m and 8 s. According to Gambarini and co-authors an even wave carries as much if it is lower by √2.",
+            "why": "Checks the power against a real kind of sea. Wikipedia rounds the factor 0.49 up to 0.5, hence the 2.5 % allowed."
+          },
+          "length": {
+            "title": "The length of the wave: 99.9 m",
+            "setting": "Period 8 s, deep water.",
+            "reads": "Khedkar and co-authors give the length on deep water.",
+            "why": "Checks the length from which the buoy’s limit follows."
+          },
+          "own": {
+            "title": "The period of the buoy: 8.0 s",
+            "setting": "Buoy 10 m across, draught 13.8 m.",
+            "reads": "Kuchly and co-authors work out the water that swings along with a floating cylinder, and from it the cylinder’s period.",
+            "why": "Checks when the buoy is in step.",
+            "step": "Their formula is taken for a very flat body. The water swinging along then acts as if the buoy reached deeper by 4a/(3π), here 2.1 m. “Very flat” is not quite flat, so a deviation of 0.01 % is allowed. But the buoy reaches nearly three times as deep as its radius is long. For so deep a body the source itself gives 7.8 s. The page takes the flat one because the buoy’s bottom is flat."
+          },
+          "widest": {
+            "title": "The widest strip: 15.9 m",
+            "setting": "Wave 0.5 m high, period 8 s, draught 13.8 m, best brake.",
+            "reads": "Stansell and Pizer: the limit for a narrow buoy moving up and down is the length of the wave over 2π.",
+            "why": "Checks that the buoy in step reaches the limit. The draught is rounded to 10 cm, hence the 0.1 % allowed."
+          },
+          "short": {
+            "title": "When the travel is too short: 12.3 m",
+            "setting": "Wave 1.5 m high, period 8 s, draught 13.8 m, best brake.",
+            "reads": "Stansell and Pizer give what is left with a limited volume; Falnes and Kurniawan let the wave’s push fade with depth.",
+            "why": "Checks the buoy at the end of its 3 m of travel.",
+            "step": "The volume is the cross-section times 3 m, made smaller by the same factor as the wave’s pressure at the bottom of the buoy, 0.42. The draught is rounded, so a deviation of 0.1 % is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "wavepower_J": "power per metre of crest",
+        "wavepower_rho": "density of sea water",
+        "wavepower_g": "acceleration of free fall",
+        "wavepower_H": "height of the even wave",
+        "wavepower_T": "period of the wave",
+        "wavepower_lambda": "length of the wave",
+        "wavepower_d": "draught of the buoy",
+        "wavepower_a": "radius of the buoy",
+        "wavepower_w": "strip of crest that brings as much as the buoy takes",
+        "wavepower_J_kw": "power per metre of crest, in kilowatts",
+        "wavepower_Hs": "significant height of the sea",
+        "wavepower_T0": "period of the buoy alone",
+        "wavepower_dw": "addition for the water swinging along",
+        "wavepower_wmax": "widest strip of crest",
+        "wavepower_k": "wavenumber",
+        "wavepower_V": "effective volume",
+        "wavepower_s": "travel of the buoy from rest"
+      }
+    }
+  }
+}

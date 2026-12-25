@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "crowding": {
+      "at": {
+        "look": "Al centro c’è una croce. Alla sua sinistra sta una lettera da sola; alla sua destra, alla stessa distanza, la stessa lettera tra due vicine. Se si guarda soltanto la croce, si riconosce quella a sinistra. Quella a destra si mescola con le vicine quando sono troppo vicine.",
+        "test": "Sopra Lei sposta le lettere e il modello dice quanto spazio serve a quella di mezzo. Sotto trova il Suo limite: accanto alla croce compaiono per un attimo delle lettere, e Lei dice quale era.",
+        "private": "I Suoi risultati restano su questa pagina: nulla viene salvato, nulla viene inviato. La prova non è un esame della vista."
+      },
+      "view_line": "Una croce, alla sua sinistra una lettera da sola, alla sua destra la stessa tra due vicine in fila, attorno l’ovale che le serve",
+      "view_across": "Una croce, alla sua sinistra una lettera da sola, alla sua destra la stessa con una vicina sopra e una sotto, attorno l’ovale che le serve",
+      "view_test": "Una croce, con spazio per lettere a sinistra e a destra",
+      "view_rows": "File di lettere con lo sguardo su quella di mezzo; sottolineate quelle libere in un solo sguardo",
+      "play": {
+        "title": "La stessa lettera, da sola e con vicine",
+        "hint": "Guardi soltanto la croce. Tutte le lettere sono disegnate ugualmente nitide; l’affollamento nasce solo nel vedere.",
+        "alone": "da sola",
+        "flanked": "con vicine",
+        "neighbours": "Le vicine stanno",
+        "where": {
+          "line": "in fila",
+          "across": "sopra e sotto"
+        },
+        "caption": "L’ovale: lo spazio che serve alla lettera nel modello. Se il centro di una vicina vi cade dentro, la lettera si perde.",
+        "status": {
+          "lost": "Troppo stretto: nel modello la lettera di mezzo a destra si perde nella calca. Quella a sinistra, della stessa grandezza, si legge.",
+          "free": "Spazio sufficiente: nel modello la lettera di mezzo a destra si legge come quella a sinistra."
+        },
+        "angle_deg": "Distanza dalla croce",
+        "angle_deg_hint": "Come angolo per l’occhio. Ci si avvicina solo finché la vicina interna non raggiunge la croce.",
+        "spacing_deg": "Da centro a centro",
+        "spacing_deg_hint": "Dalla lettera alla vicina. Può crescere di più se le lettere stanno più lontano dalla croce.",
+        "letter_deg": "Altezza delle lettere",
+        "letter_deg_hint": "Le ingrandisca: l’ovale resta com’è. Crescono solo finché non si toccano.",
+        "factor": "Spazio necessario, b",
+        "factor_hint": "Come parte della distanza dalla croce. Regola pratica di Bouma: 0,5. Convertito allo stesso modo: 0,35 per Bouma, 0,24 per 50 persone.",
+        "needed_tile": "Spazio necessario",
+        "ratio_tile": "Spazio su distanza dalla croce",
+        "free_to_tile": "Libera tra le vicine fino a (max 10°)",
+        "size_to_tile": "Da sola, abbastanza grande fino a (max 30°)",
+        "least_tile": "Altezza necessaria, da sola",
+        "span_tile": "Lettere in uno sguardo"
+      },
+      "test": {
+        "title": "Il Suo limite",
+        "hint": "Guardi la croce e resti lì. A sinistra o a destra compare per un attimo una lettera, da sola o tra due vicine. Si chiede sempre quella di mezzo.",
+        "mode": "La lettera sta",
+        "modes": {
+          "alone": "da sola",
+          "flanked": "tra due vicine"
+        },
+        "start": "Mostra la prima lettera",
+        "again": "Lettera successiva",
+        "reset": "Ricomincia",
+        "answers": "Quale lettera era?",
+        "status": {
+          "idle": "Guardi la croce e si faccia mostrare una lettera.",
+          "look": "Guardi la croce …",
+          "ask_alone": "Quale lettera era? Si può tirare a indovinare.",
+          "ask_flanked": "Quale lettera stava in mezzo? Si può tirare a indovinare.",
+          "right": "Giusto, era {{letter}}.",
+          "wrong": "No, era {{letter}}.",
+          "result": "Era {{letter}}. Il Suo limite è a circa {{mine}} volte la distanza dalla croce; la regola di Bouma dice 0,5. Altre lettere rendono il valore più preciso.",
+          "narrow": "Era {{letter}}. È arrivato alla distanza più stretta che la prova può mostrare: il Suo limite è a {{mine}} o meno. Ha guardato davvero la croce?",
+          "wide": "Era {{letter}}. Neanche la distanza più ampia è sempre bastata: il Suo limite è a {{mine}} o più. Forse le lettere sono troppo piccole; controlli con una da sola."
+        },
+        "right_tile": "Da sola: giuste",
+        "shown_tile": "Da sola: mostrate",
+        "now_tile": "Con vicine: spazio ora",
+        "mine_tile": "Spazio che Le serve, b",
+        "rule_tile": "Regola di Bouma"
+      },
+      "symbols": {
+        "sc": "spazio necessario fino alle vicine in linea con la croce, da centro a centro",
+        "sq": "spazio necessario fino alle vicine sopra e sotto",
+        "b": "spazio necessario come parte della distanza dalla croce",
+        "E": "angolo tra lo sguardo e la lettera",
+        "S": "altezza da cui una lettera da sola lì si legge",
+        "Ec": "angolo dallo sguardo fino al quale la lettera resta libera",
+        "s": "spazio fino alle vicine, da centro a centro",
+        "n": "numero di lettere libere in uno sguardo",
+        "bk": "spazio nella prova come parte della distanza dalla croce",
+        "k": "gradino della prova, da 2 (largo) a −5 (stretto)"
+      },
+      "model": {
+        "answer": "Non perché lì le lettere siano troppo piccole, ma perché le vicine stanno troppo addosso. A 8° dallo sguardo, a una lettera da sola basta un’altezza di 0,42°. Tra due vicine in fila le servono, secondo la regola pratica, 4° di spazio per lato, da centro a centro, qualunque sia la sua grandezza.",
+        "rule": "Più si è lontani dallo sguardo, più spazio serve: in linea con la croce b volte l’angolo, di traverso solo 0,55 di quello.",
+        "people": "Nel 1970 Herman Bouma trovò per b circa la metà e intendeva lo spazio libero tra le lettere. Noi prendiamo la metà come la si legge per lo più oggi, da centro a centro; con Bouma si aggiungerebbe la larghezza di una lettera. In 50 persone risultò nel 2023, a destra dello sguardo, 0,24. Questa cifra è convertita all’esperimento di Bouma: alla sua scelta di lettere, alla sua quota di risposte giuste e alla sua disposizione delle vicine. La misura di Bouma stesso dà così 0,35, la media di cinque studi recenti, questo compreso, 0,30. Da persona a persona lo spazio necessario variava circa del doppio. La metà è dunque una regola pratica che chiede semmai troppo spazio.",
+        "gaze": "Letto al contrario: la lettera si libera appena lo sguardo è abbastanza vicino. All’inizio le vicine stanno a 2,5°, quindi con la regola pratica da 5° in giù.",
+        "size": "Così alta dev’essere una lettera da sola, in minuti d’arco (60 fanno 1°). Se è alta 1°, basta fino a 22° dallo sguardo, oltre quattro volte più lontano che all’inizio tra le vicine.",
+        "fovea": "Come cala l’acutezza stessa verso il bordo lo mostra:",
+        "why": "Perché sia così non è ancora chiarito nei dettagli. Secondo la spiegazione più diffusa, la vista trova prima tratti semplici, come le aste, e poi li mette insieme. Lontano dallo sguardo lo fa su un’area troppo grande e include i tratti delle vicine. Si vede che c’è qualcosa, ma non che cosa."
+      },
+      "computed": {
+        "ratio": "Nessun disegno qui è in grandezza reale, e non importa. La regola confronta due distanze, quella dalla vicina e quella dalla croce. Se Lei si allontana dallo schermo, per l’occhio si riducono entrambe praticamente nella stessa proporzione.",
+        "test": "La prova comincia larga, a 0,79 della distanza dalla croce. Dopo ogni risposta giusta le vicine si avvicinano di un gradino, dopo ogni errore si allontanano di uno; sotto 0,16 non si va. Se è sbagliata già la prima risposta, non conta.",
+        "result": "Dopo quattro inversioni compare la loro media: all’incirca la distanza a cui Lei riconosce una lettera su due. È una prova breve e approssimativa. Se si guarda comunque di lato, il valore risulta troppo piccolo. Le lettere sono alte 0,14 della distanza; da sole, nel modello basta appena stanno a 1° o più dalla croce.",
+        "left_out": "Si trascura un piccolo supplemento fisso, senza il quale la regola non chiede alcuno spazio proprio nel punto guardato; a 2° vale fino al 12 %. Oltre i 10° il bisogno cresce più in fretta che qui. Sinistra e destra, alto e basso non sono uguali, e la vicina esterna disturba più di quella interna. Il limite in realtà è graduale. Solo le due direzioni vengono dalle misure; l’ovale tra di esse è disegnato.",
+        "grouping": "Conta anche l’aspetto delle vicine, e il modello non lo sa: se non assomigliano alla lettera, o se formano un gruppo a sé con ciò che le circonda, l’affollamento può indebolirsi o sparire del tutto."
+      },
+      "sweet": {
+        "trick": "Caratteri più grandi non aiutano, se gli spazi crescono con loro. Con lo sguardo fermo su una lettera, la terza accanto sta tre volte più lontano della prima e vuole il triplo dello spazio. Ma lo spazio è uguale in tutta la fila. Così uno sguardo abbraccia sempre lo stesso numero di lettere, purché siano abbastanza grandi: cinque secondo la regola pratica, nove con il valore delle 50 persone.",
+        "caption": "Lo sguardo è sulla lettera di mezzo; quelle libere sono sottolineate. Il Suo valore si aggiunge appena l’ha trovato sopra.",
+        "rows": {
+          "rule_small": "Regola pratica {{factor}}: {{letters}} lettere",
+          "rule_large": "Grande il doppio, {{factor}}: ancora {{letters}}",
+          "survey": "Valore delle 50 persone, {{factor}}: {{letters}}",
+          "mine": "Il Suo valore, {{factor}}: {{letters}}"
+        },
+        "span": "Da ogni lato tante lettere intere quante ne contiene 1/b, più quella di mezzo. La grandezza dei caratteri non compare.",
+        "reading": "Per questo l’occhio si sposta leggendo: a ogni salto libera le lettere successive. I ricercatori riferiscono che molti leggono in uno sguardo la parola «uncrowded», nove lettere. Si accorda con 0,24; con 0,30 sarebbero sette. Ma una parola è più facile di una fila senza fine, perché alle sue estremità manca una vicina."
+      }
+    },
+    "checks": {
+      "cases": {
+        "crowding": {
+          "half": {
+            "title": "La metà della distanza",
+            "setting": "I valori iniziali della pagina.",
+            "reads": "Lo spazio necessario diviso per l’angolo dallo sguardo.",
+            "why": "Verifica la regola pratica su cui poggia la pagina. L’articolo di Bouma stesso non era ad accesso libero; la citazione viene dalla rassegna di Pelli e Tillman."
+          },
+          "across": {
+            "title": "Sopra e sotto: solo 0,55",
+            "setting": "I valori iniziali, con le vicine sopra e sotto.",
+            "reads": "Lo spazio necessario di traverso diviso per quello in linea con la croce.",
+            "why": "Verifica l’ovale: le stesse vicine disturbano meno sopra e sotto che in fila."
+          },
+          "size": {
+            "title": "Grande la metà, stesso spazio",
+            "setting": "I valori iniziali con lettere di 0,5° invece di 1°.",
+            "reads": "Lo spazio necessario a metà altezza diviso per quello ad altezza intera.",
+            "why": "Verifica che la grandezza delle lettere non conta nell’affollamento."
+          },
+          "alone": {
+            "title": "Da sola, a 4° bastano 15 minuti d’arco",
+            "setting": "I valori iniziali, le lettere a 4° dalla croce.",
+            "reads": "L’altezza da cui una lettera da sola lì si legge.",
+            "why": "Verifica il lato sinistro del disegno: da sola, ogni lettera della pagina è abbastanza grande.",
+            "step": "Dritto davanti servono 5 minuti d’arco. A 4° l’acutezza è un terzo, quindi la lettera dev’essere tre volte più alta."
+          },
+          "gaze": {
+            "title": "Libera da 5°",
+            "setting": "I valori iniziali della pagina.",
+            "reads": "Lo sguardo deve avvicinarsi fin qui perché la lettera di mezzo si liberi.",
+            "why": "Verifica l’angolo a cui il messaggio della pagina cambia.",
+            "step": "La fonte dice che lo spazio necessario è la metà dell’angolo. Con le vicine a 2,5°, basta fino a un angolo di 2,5 diviso 0,5."
+          },
+          "word": {
+            "title": "Nove lettere in uno sguardo",
+            "setting": "I valori iniziali con lo spazio necessario alle 50 persone, 0,24.",
+            "reads": "Il numero di lettere libere in una fila, lo sguardo su quella di mezzo.",
+            "why": "Confronta due cose indipendenti: la misura su 50 persone e la parola di nove lettere che molti leggono in uno sguardo. L’accordo è approssimativo, perché le persone sono diverse e le estremità delle parole sono più libere."
+          }
+        }
+      },
+      "symbols": {
+        "crowding_sc": "spazio necessario fino alle vicine in linea con la croce, da centro a centro",
+        "crowding_sq": "spazio necessario fino alle vicine sopra e sotto",
+        "crowding_b": "spazio necessario come parte della distanza dalla croce",
+        "crowding_E": "angolo tra lo sguardo e la lettera",
+        "crowding_S": "altezza da cui una lettera da sola lì si legge",
+        "crowding_Ec": "angolo dallo sguardo fino al quale la lettera resta libera",
+        "crowding_s": "spazio fino alle vicine, da centro a centro",
+        "crowding_n": "numero di lettere libere in uno sguardo",
+        "crowding_q": "rapporto tra i due spazi necessari",
+        "crowding_h": "altezza delle lettere"
+      }
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "spinhabitat": {
+      "at": {
+        "ring": "Siete in piedi all’interno, sul bordo di un anello che gira nello spazio. Il pavimento vi spinge di continuo in tondo, e lo si sente come peso. Nessuno ha ancora costruito un anello così per delle persone; qui gira sullo schermo.",
+        "ball": "Lasciate andare una palla. Nulla la spinge più: prosegue semplicemente dritta finché il pavimento la raggiunge. In un anello piccolo cade ben discosta dai piedi."
+      },
+      "view_inside": "La palla nell’anello, vista da dentro",
+      "view_outside": "La palla nell’anello, vista da fuori",
+      "view_turns": "Giri al minuto secondo il raggio dell’anello",
+      "view_offset": "Distanza della palla dai piedi secondo il raggio dell’anello",
+      "drawing": {
+        "turning": "Rotazione",
+        "never": "La palla non tocca il pavimento.",
+        "feet": "proprio ai piedi",
+        "behind": "{{d}} contro la rotazione",
+        "ahead": "{{d}} nel verso della rotazione",
+        "drifts": "cade solo dopo più di 5 minuti"
+      },
+      "chart": {
+        "radius": "raggio dell’anello (m)",
+        "turns": "giri al minuto",
+        "behind": "palla dietro i piedi (cm)",
+        "caption": "Il vostro anello è il punto. Sulla linea continua si pesa quanto sulla Terra (1 g). Tratteggiati: 3, 4 e 6 giri, i limiti posti da cinque proposte di anelli confortevoli."
+      },
+      "play": {
+        "title": "La palla nell’anello rotante",
+        "hint": "Cambiate l’anello o il lancio, e la palla lascia di nuovo la mano.",
+        "seen": "Guardare da",
+        "inside": "dentro",
+        "outside": "fuori",
+        "throw": "La palla viene",
+        "throws": {
+          "drop": "lasciata",
+          "up": "lanciata in alto",
+          "with": "lanciata con la rotazione",
+          "against": "lanciata contro"
+        },
+        "one_g": "Imposta il peso terrestre",
+        "float": "Falla fluttuare",
+        "radius": "Raggio",
+        "radius_hint": "Dall’asse di rotazione al pavimento su cui si sta.",
+        "rpm": "Rotazione",
+        "rpm_hint": "Giri al minuto. Il doppio della velocità dà quattro volte il peso.",
+        "height": "Altezza della mano",
+        "height_hint": "A quale altezza dal pavimento la palla lascia la mano.",
+        "speed": "Velocità del lancio",
+        "speed_hint": "Con quale velocità la palla lascia la mano, misurata da dentro. Non conta quando la si lascia andare.",
+        "caption_inside": "Chi gira con l’anello vede la palla seguire una curva. A colori sul pavimento: la distanza dai piedi, per la via più breve. Negli anelli molto grandi la figura è disegnata più grande di quanto sarebbe.",
+        "caption_outside": "Da fuori la palla vola dritta o sta ferma. È la persona che gira con il pavimento. In chiaro: dove l’ha lasciata. Negli anelli molto grandi la figura è disegnata più grande di quanto sarebbe.",
+        "feet_tile": "Peso ai piedi",
+        "head_tile": "Peso alla testa",
+        "head_note": "{{percent}} % in meno",
+        "rim_tile": "Velocità del pavimento",
+        "drop_tile": "Solo lasciata: dietro i piedi",
+        "one_tile": "Raggio per il peso terrestre con questa rotazione",
+        "status": {
+          "behind": "La palla cade dopo {{s}} s, a {{d}} dai piedi, contro la rotazione.",
+          "ahead": "La palla cade dopo {{s}} s, a {{d}} dai piedi, nel verso della rotazione.",
+          "feet": "La palla cade dopo {{s}} s praticamente ai vostri piedi.",
+          "never": "La palla non cade: vista da fuori sta ferma, e l’anello le gira sotto.",
+          "all": "Tutte e cinque le proposte ammettono una rotazione così lenta.",
+          "some": "{{k}} proposte su cinque ammettono questa rotazione.",
+          "none": "Nessuna delle cinque proposte ammette una rotazione così veloce.",
+          "drifts": "La palla cade solo dopo più di cinque minuti: vista da fuori si sposta appena, molto lentamente."
+        }
+      },
+      "model": {
+        "intro": "Sì, si può creare peso, ma non gravità. Lontano dai pianeti nulla tira verso il basso. Quando l’anello gira, il pavimento deve deviarvi di continuo verso l’asse, altrimenti volereste via dritti. Questa spinta sotto i piedi è ciò che sentite come peso.",
+        "weight": "Con questa intensità il pavimento deve accelerarvi verso l’asse. Il raggio conta una volta, la rotazione al quadrato. Nei riquadri è indicato come parte del peso terrestre; 1 g sono 9,81 m/s².",
+        "rings": "Girare lentamente richiede perciò anelli enormi. Per il peso terrestre, a 6 giri al minuto serve un raggio di 25 m, a 4 giri 56 m, a 2 già 224 m e a uno solo 894 m.",
+        "head": "La testa è più vicina all’asse, dove il peso è minore. Per una persona di 1,75 m è il 17,5 % in meno che ai piedi in un anello di 10 m di raggio, e ancora il 3 % in uno di 56 m.",
+        "ball": "Sulla palla lasciata andare non spinge alcun pavimento. Conserva la velocità della mano e vola dritta finché incontra il pavimento. La mano è più vicina all’asse dei piedi e quindi più lenta: la palla resta indietro rispetto ai piedi.",
+        "drop": "A questa distanza dietro i piedi cade una palla solo lasciata andare. I piedi percorrono R·tan φ lungo il pavimento, la palla avanza solo di R·φ. La rotazione non compare nella formula. È ricavata qui; non l’abbiamo trovata in alcuna fonte.",
+        "forces": "Chi gira con l’anello vede la stessa traiettoria come una curva e ha bisogno di due forze apparenti: la prima spinge verso l’esterno, la seconda, la forza di Coriolis, di traverso al moto.",
+        "comfort": "Perché non far girare semplicemente più in fretta gli anelli piccoli? Chi gira la testa in un anello che gira stimola l’organo dell’equilibrio nell’orecchio, e questo può dare vertigini e nausea. Più lento è l’anello, meno accade.",
+        "proposals": "Gli esperti non concordano su quale rotazione sia ancora confortevole. Cinque proposte dal 1962 al 1985 ammettono al massimo 3, 4 e, tre volte, 6 giri al minuto. Si basano su prove a terra, e in prove le persone si sono abituate anche a rotazioni più veloci. La pagina conta solo questo limite. Le proposte ne indicano altri, per esempio per il raggio.",
+        "coriolis": "La forza di Coriolis su una piattaforma piana rotante la mostra"
+      },
+      "symbols": {
+        "a": "accelerazione al pavimento, il peso artificiale per chilogrammo",
+        "Omega": "velocità angolare dell’anello",
+        "R": "raggio dell’anello, dall’asse al pavimento",
+        "n": "giri al minuto",
+        "aH": "accelerazione alla testa",
+        "H": "statura",
+        "d": "distanza a cui la palla cade dietro i piedi",
+        "phi": "angolo all’asse tra rilascio e caduta, visto da fuori",
+        "h": "altezza della mano sul pavimento",
+        "r": "posizione della palla dall’asse, misurata nell’anello",
+        "rdot": "la sua velocità e la sua accelerazione nell’anello",
+        "p": "posizione della mano dall’asse, al rilascio",
+        "v": "velocità della palla vista da fuori, v il suo valore",
+        "vy": "la sua parte verso l’asse",
+        "rho": "distanza della mano dall’asse, R − h",
+        "t": "tempo di volo fino al pavimento"
+      },
+      "computed": {
+        "line": "Si calcola da fuori, dove la traiettoria è semplice: una retta. La palla parte con la velocità della mano, a cui si aggiunge il lancio. È caduta quando è lontana dall’asse quanto il pavimento.",
+        "lands": "Un’equazione di secondo grado per il tempo di volo; conta la soluzione più tarda. Per v = 0 non ce n’è: chi lancia la palla all’indietro esattamente alla velocità con cui la mano gira la lascia fluttuare.",
+        "back": "Per la vista da dentro, ogni punto viene ruotato indietro dell’angolo di cui l’anello è avanzato nel frattempo. La stessa curva risulta calcolando passo per passo con la forza centrifuga e quella di Coriolis; uno degli esempi lo verifica così.",
+        "left_out": "È trascurata l’aria, che gira con l’anello e trascinerebbe un poco la palla. L’anello è vuoto fino all’asse, la palla è un punto e non rimbalza. La pagina non calcola se vengono le vertigini."
+      },
+      "sweet": {
+        "trick": "Girare più in fretta dà più peso, ma non per questo la palla cade più vicino ai piedi. Se l’anello gira al doppio della velocità, mano, palla e piedi vanno tutti al doppio: accade la stessa cosa in metà tempo, nello stesso punto. Aiuta solo un anello più grande.",
+        "numbers": "Lasciata da 1,5 m di altezza, la palla cade 65 cm dietro i piedi con un raggio di 10 m, 24 cm con 56 m e 12 cm con 224 m: un anello quattro volte più grande, circa metà distanza. In nessuno cade proprio ai piedi.",
+        "caption": "Una palla lasciata da 1,5 m di altezza: a quale distanza cade dietro i piedi. La curva vale per ogni rotazione."
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinhabitat": {
+          "four_turns": {
+            "title": "56 m e 4 giri",
+            "setting": "Raggio 56 m, 4 giri al minuto.",
+            "reads": "Clément, Bukley e Paloski, 2015: 4 giri al minuto danno 1 G a 56 m dall’asse.",
+            "why": "Verifica il peso al pavimento con un numero della letteratura. La fonte arrotonda, perciò è ammesso mezzo per cento."
+          },
+          "two_turns": {
+            "title": "Quanto grande a 2 giri?",
+            "setting": "Raggio 224 m, 2 giri al minuto.",
+            "reads": "D. W. Jensen: un raggio di 224 m dà 1 g a 2 giri al minuto.",
+            "why": "Verifica il calcolo al contrario: dalla rotazione all’anello che dà il peso terrestre. La fonte arrotonda ai metri interi."
+          },
+          "wheel": {
+            "title": "La ruota del 1952",
+            "setting": "Raggio 38 m, 3 giri al minuto.",
+            "reads": "La stazione spaziale di Wernher von Braun e Willy Ley, 76 m di diametro, 3 giri al minuto. Con a = Ω²R sono 3,75 m/s².",
+            "why": "Verifica la formula su un progetto famoso. Risulta 0,38 del peso terrestre, mentre la fonte parla di un terzo."
+          },
+          "hopping": {
+            "title": "La palla che fa il giro a balzi",
+            "setting": "Raggio 25 m, lasciata da 4,74 m di altezza.",
+            "reads": "P. Fraundorf sulla sua animazione: una palla che fa il giro in cinque balzi resta indietro di circa un sesto di giro.",
+            "why": "Verifica di quanto la palla resta indietro. Cinque balzi, salita e discesa, sono dieci cadute, in tutto 0,154 di giro. «Circa un sesto» ammette l’otto per cento."
+          },
+          "forces": {
+            "title": "La stessa traiettoria da due forze",
+            "setting": "Raggio 10 m, 9,5 giri al minuto, lanciata contro la rotazione a 3 m/s.",
+            "reads": "Calcolata passo per passo con la forza centrifuga e quella di Coriolis, la palla cade a 4,06 m contro la rotazione.",
+            "why": "Verifica la traiettoria dritta da fuori con quella curva da dentro. Sono due vie diverse verso lo stesso punto.",
+            "step": "Nell’anello la palla parte esattamente con i 3 m/s del lancio. Poi agiscono Ω²r verso l’esterno e 2Ωv di traverso, a passi di un millisecondo secondo Runge e Kutta, finché è a 10 m dall’asse."
+          },
+          "head": {
+            "title": "La testa più leggera",
+            "setting": "Raggio 10 m, 9,5 giri al minuto, una persona di 1,75 m.",
+            "reads": "La forza centrifuga cresce in proporzione alla distanza dall’asse. Alla testa manca il 17,5 %.",
+            "why": "Verifica la differenza tra testa e piedi. Sulla Terra non se ne sente alcuna; in un anello piccolo è grande.",
+            "step": "La testa è a 10 − 1,75 = 8,25 m dall’asse, i piedi a 10 m. I pesi stanno come le distanze, 8,25/10 = 0,825."
+          }
+        }
+      },
+      "symbols": {
+        "spinhabitat_a": "accelerazione al pavimento, il peso artificiale per chilogrammo",
+        "spinhabitat_Omega": "velocità angolare dell’anello",
+        "spinhabitat_R": "raggio dell’anello, dall’asse al pavimento",
+        "spinhabitat_n": "giri al minuto",
+        "spinhabitat_aH": "accelerazione alla testa",
+        "spinhabitat_H": "statura",
+        "spinhabitat_phi": "angolo all’asse tra rilascio e caduta, visto da fuori",
+        "spinhabitat_h": "altezza della mano sul pavimento",
+        "spinhabitat_r": "posizione della palla dall’asse, misurata nell’anello",
+        "spinhabitat_g": "gravità terrestre, 9,80665",
+        "spinhabitat_R1": "raggio che dà il peso terrestre",
+        "spinhabitat_u": "ritardo dopo dieci cadute, in giri"
+      }
+    }
+  }
+}

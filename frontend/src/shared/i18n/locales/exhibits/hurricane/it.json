@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "hurricane": {
+      "at": {
+        "ring": "Un anello d’aria è fermo sul mare, a 500 km dal centro di una bassa pressione profonda, 15° a nord dell’equatore. Fermo significa: ruota insieme alla Terra.",
+        "pull": "Lo lasci andare. Al centro la pressione è di 60 hPa più bassa che molto lontano, e questo attira l’anello verso l’interno. Più si stringe, più gira veloce, come una pattinatrice che raccoglie le braccia.",
+        "look": "Guardi quanto si avvicina al centro. Poi provi all’equatore."
+      },
+      "view_scene": "L’anello d’aria visto dall’alto nel suo percorso verso l’interno, intero a sinistra, il centro ingrandito a destra.",
+      "view_chart": "La velocità con cui gira l’anello, in funzione della distanza dal centro.",
+      "view_trick": "Velocità necessaria e velocità possibile, in funzione della distanza dal centro.",
+      "scene": {
+        "whole": "Raggio di {{km}} km",
+        "zoom": "Ingrandito: raggio di {{km}} km",
+        "distance": "a {{km}} km dal centro",
+        "round": "gira a {{v}} m/s"
+      },
+      "chart": {
+        "ring": "l’anello",
+        "bare": "un anello senza attrito",
+        "bound": "quanto il mare può sostenere",
+        "axis": "Distanza dal centro (km)",
+        "caption": "Con quale velocità l’anello gira attorno al centro, in funzione della distanza. Il punto è l’anello adesso. Punteggiato: il vento più forte che un mare così caldo può sostenere a lungo, secondo Emanuel."
+      },
+      "trick": {
+        "demand": "richiesta dal momento angolare",
+        "given": "il massimo che dà la pressione",
+        "caption": "Senza attrito, per la Sua tempesta: tratteggiata la velocità che il momento angolare richiede, continua quella che la pressione può dare. Dove si incontrano, l’anello non va oltre. All’equatore il momento angolare non richiede nulla e la linea tratteggiata resta a zero."
+      },
+      "play": {
+        "title": "Un anello d’aria",
+        "hint": "Avvii l’anello e lo guardi andare verso l’interno. I cursori cambiano il luogo, il mare e la bassa pressione.",
+        "equator": "All’equatore",
+        "smooth": "Senza attrito",
+        "as_first": "Come all’inizio",
+        "caption": "Visto dall’alto: 14 pezzi dell’anello e i loro percorsi. A sinistra tutto, a destra il centro ingrandito. Il cerchio chiaro alla fine è il centro che resta libero. L’intero percorso dura qui 8 secondi, qualunque sia la durata reale.",
+        "latitude": "Latitudine",
+        "latitude_hint": "Gradi a nord dell’equatore. All’equatore (0°) l’anello fermo non ruota attorno al centro.",
+        "drag": "Attrito sul mare",
+        "drag_hint": "Il coefficiente d’attrito in millesimi. Smith e Vogl usano 2,0 per venti oltre 20 m/s; 0 è un mare senza attrito.",
+        "low": "Profondità della bassa",
+        "low_hint": "Di quanto la pressione al centro è più bassa che molto lontano. Qui è data e non cambia.",
+        "start": "Partenza dell’anello",
+        "start_hint": "A che distanza dal centro si lascia andare l’anello.",
+        "sea": "Calore del mare",
+        "sea_hint": "Cambia solo il limite punteggiato, non il percorso dell’anello: la sua bassa pressione è data.",
+        "eye_tile": "Centro libero, larghezza",
+        "bare_tile": "Senza attrito sarebbero",
+        "round_tile": "Alla fine gira a",
+        "top_tile": "Vento massimo nel percorso",
+        "kept_tile": "Momento angolare rimasto",
+        "hours_tile": "Durata",
+        "bound_tile": "Limite del mare",
+        "none": "nessuno: fino al centro",
+        "no_spin": "non ne portava",
+        "bound_note": "secondo Emanuel",
+        "status": {
+          "ready": "L’anello è fermo a {{r}} km dal centro. La Terra lo porta attorno al centro a {{v}} m/s.",
+          "ready_equator": "L’anello è fermo a {{r}} km dal centro. All’equatore la Terra non lo porta attorno al centro.",
+          "coming": "Ancora {{r}} km fino al centro. L’anello gira a {{v}} m/s.",
+          "turned": "Dopo {{h}} ore l’anello non si avvicina più: a {{r}} km dal centro gira a {{v}} m/s. Resta libero un centro largo {{eye}} km.",
+          "far": "Dopo {{h}} ore l’anello già non si avvicina più, a {{r}} km dal centro. La bassa pressione è troppo debole per tanta rotazione.",
+          "middle": "Dopo {{h}} ore l’anello è al centro, a meno di 5 km. Nessun occhio resta libero."
+        }
+      },
+      "model": {
+        "intro": "Il modello segue un solo anello d’aria, da fermo fino a dove non si avvicina più. La pressione nella bassa è data. Scende fino al centro stesso; non contiene già un occhio.",
+        "spin": "Il momento angolare M dell’anello, per chilogrammo d’aria, è fatto del suo girare e di quello della Terra. Senza attrito si conserva. Se r diminuisce, v deve aumentare.",
+        "spin_numbers": "A 15° la Terra porta già l’anello fermo attorno al centro a 9,4 m/s. Senza attrito girerebbe a 45 m/s, cioè 163 km/h, a 100 km dal centro.",
+        "given": "L’anello accelera solo perché la pressione lo spinge verso l’interno. Quanta velocità questo dà al massimo fino alla distanza r, senza attrito, segue dall’energia (Bernoulli). La forma p(r) della bassa pressione l’ha scelta questa pagina, con a = 100 km.",
+        "given_numbers": "Verso il centro la velocità che il momento angolare richiede cresce senza limite. Quella possibile no. Senza attrito le due si incontrano a 70 km dal centro, a 66 m/s. L’anello non si avvicina oltre.",
+        "friction": "Il mare frena l’aria e toglie momento angolare all’anello: tanto più, quanto più è veloce e quanto più il mare è mosso. Il coefficiente C_D e lo spessore δ dello strato frenato sono di Smith e Vogl (2008).",
+        "friction_numbers": "Così alla fine l’anello conserva solo il 30 % del suo momento angolare. Per questo si avvicina di più: fino a 27 km, a 53 m/s, cioè 189 km/h. L’attrito rende quindi più piccolo il centro libero: largo 54 km invece di 139. Gli occhi tipici misurano da 30 a 65 km. Quanto bene coincida dipende anche dalla bassa pressione scelta.",
+        "sea_intro": "Che cosa mantiene così profonda la bassa pressione? Il mare caldo. La sua acqua evapora, il vapore sale e cede il suo calore nelle nuvole. La tempesta si può descrivere come una macchina termica tra il mare caldo e l’aria fredda in alto. Nel calcolo dell’anello questo non compare.",
+        "bound": "A un certo vento l’attrito consuma proprio quanto la macchina fornisce. Di più il mare non può sostenere a lungo. Questo limite è di Kerry Emanuel.",
+        "bound_numbers": "Sopra acqua a 28 °C sono qui 88 m/s, sopra 20 °C 66 e sopra 32 °C 102 m/s. Per questo si pone C_k/C_D = 1, e l’aria è calda come il mare e umida al 75 %. Con i coefficienti di Smith e Vogl sarebbero solo 66 m/s a 28 °C. È un limite superiore: la grande maggioranza degli uragani non lo raggiunge, scrive Emanuel. E l’acqua calda da sola non fa una tempesta.",
+        "equator": "All’equatore l’anello non porta con sé momento angolare, perché f è zero. Precipita dritto al centro, a una velocità fino a 67 m/s. A 5° nel modello restano liberi 16 km, a 10° 34 km, a 20° 75 km. In realtà i cicloni tropicali si formano di rado a meno di 5° dall’equatore, perché lì manca la rotazione della Terra che li fa girare.",
+        "more": "Dove l’uragano è più del modello: in un occhio vero l’aria scende, e lì fa più caldo e quasi non piove. Come nasca un occhio nei dettagli non è chiarito; ci sono diverse teorie. L’anello mostra solo perché l’aria da molto lontano non arriva al centro. A sud dell’equatore una tempesta così gira al contrario.",
+        "link_lows": "Perché il vento gira attorno a una bassa pressione lo mostra:",
+        "link_tornado": "Come l’aria che affluisce fa girare una fiamma lo mostra:"
+      },
+      "computed": {
+        "system": "Quattro grandezze cambiano nel tempo: la distanza, l’angolo e le due velocità, verso l’esterno e attorno. Le equazioni sono quelle dello strato d’attrito di Smith e Vogl, qui per un solo anello.",
+        "equation": "Il girare spinge l’anello verso l’esterno (v²/r), la rotazione della Terra lo devia (f v e f u), la pressione lo spinge verso l’interno. K frena entrambe le velocità.",
+        "solved": "Si calcola con il metodo classico di Runge-Kutta, 20 s per passo. Passi dieci volte più fini cambiano il punto più vicino di meno di un metro. Si finisce dove u diventa zero, o a 5 km dal centro. Lì l’aria deve sfuggire verso l’alto, e la pagina non calcola oltre.",
+        "left_out": "Tralasciati: l’aria che si aggiunge dall’alto e porta nuovo momento angolare; la salita nella parete dell’occhio; il fatto che l’anello stesso cambia la pressione; una tempesta che si sposta. Lo strato frenato è spesso ovunque 550 m."
+      },
+      "sweet": {
+        "trick": "L’aria porta con sé la rotazione della Terra e gira tanto più veloce quanto più si avvicina al centro. A un certo punto le servirebbe più velocità di quanta la pressione possa darle. Lì non va oltre e deve salire: lì sta la parete di nuvole, e il centro resta libero. Fin qui spiega l’anello; come nasca l’occhio nei dettagli non è ancora chiarito.",
+        "numbers": "A 27 km dal centro un anello che non avesse perso nulla dovrebbe girare a 174 m/s. La pressione può dargli fin lì al massimo 80 m/s. Se l’anello del modello arriva comunque così lontano, lo deve all’attrito, che gli ha tolto il 70 % del suo momento angolare."
+      },
+      "symbols": {
+        "M": "momento angolare per chilogrammo d’aria, compreso quello della Terra",
+        "r": "distanza dal centro",
+        "v": "velocità attorno al centro",
+        "f": "parametro di Coriolis: quanto veloce la Terra ruota lì attorno alla verticale, per due",
+        "R": "distanza a cui si lascia andare l’anello",
+        "Omega": "rotazione della Terra, 7,292·10⁻⁵ rad/s",
+        "phi": "latitudine",
+        "p": "pressione dell’aria alla distanza tra parentesi",
+        "rho": "densità dell’aria, 1,15 kg/m³",
+        "p0": "pressione dell’aria molto lontano",
+        "dp": "di quanto la pressione è più bassa al centro",
+        "a": "larghezza della bassa pressione, 100 km",
+        "CD": "coefficiente d’attrito del mare",
+        "delta": "spessore dello strato d’aria frenato, 550 m",
+        "V": "velocità totale dell’anello",
+        "t": "tempo",
+        "vp": "vento più forte che il mare sostiene a lungo",
+        "Ck": "coefficiente del calore che passa dal mare all’aria",
+        "Ts": "temperatura del mare",
+        "To": "temperatura dell’aria che defluisce in alto, 200 K",
+        "dk": "quanto più calore (compreso quello del vapore) ha l’aria satura sull’acqua rispetto all’aria soprastante",
+        "u": "velocità verso l’esterno, negativa verso l’interno",
+        "theta": "angolo percorso dall’anello",
+        "K": "frenata per metro di percorso"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hurricane": {
+          "spin": {
+            "title": "Senza attrito: il momento angolare resta",
+            "setting": "15° di latitudine, 60 hPa, partenza a 500 km, senza attrito.",
+            "reads": "Emanuel (1991) scrive il momento angolare M = rV + ½ f r². Smith e Vogl (2008): senza attrito gli anelli d’aria lo conservano e girano sempre più veloci.",
+            "why": "Verifica il girare alla fine del percorso calcolato: dal momento angolare della partenza seguono lì 66,4 m/s, ed è proprio la velocità dell’anello dopo tutti i passi."
+          },
+          "nearest": {
+            "title": "Senza attrito: 69,66 km e non più vicino",
+            "setting": "15° di latitudine, 60 hPa, partenza a 500 km, senza attrito.",
+            "reads": "Il momento angolare secondo Emanuel; con esso l’equazione di Bernoulli: ½ v² + p/ρ si conserva.",
+            "why": "Verifica il punto più vicino: calcolato passo per passo, l’anello arriva esattamente fin dove lo permettono momento angolare ed energia.",
+            "step": "Nessuna fonte scrive il calcolo così. Nel punto più vicino l’anello si muove solo attorno. La sua velocità deve quindi essere insieme quella del momento angolare e quella della pressione. La bisezione trova la distanza a cui le due sono uguali: 69,66 km."
+          },
+          "friction": {
+            "title": "Con attrito: resta il 30,4 % del momento angolare",
+            "setting": "La tempesta dell’inizio, con un coefficiente d’attrito di 2,0 millesimi.",
+            "reads": "Chen e Chavas (2022): in uno strato frenato il momento angolare diminuisce come C_d |V| r V, diviso per lo spessore. Coefficiente e spessore, 550 m, sono in Smith e Vogl.",
+            "why": "Verifica che cosa l’attrito toglie all’anello: resta il 30,4 % per entrambe le vie. È ammesso un millesimo, perché la seconda via è più grossolana.",
+            "step": "La fonte scrive il bilancio per uno strato stazionario. Per un anello che si muove con l’aria diventa una perdita nel tempo. Qui si calcola passo per passo il momento angolare stesso, ogni 5 s con il metodo di Heun, invece di ricavarlo da velocità e luogo."
+          },
+          "equator": {
+            "title": "All’equatore: dritto al centro",
+            "setting": "0° di latitudine, 60 hPa, partenza a 500 km, senza attrito.",
+            "reads": "Wikipedia, equazione di Bernoulli: v²/2 + gz + p/ρ si conserva.",
+            "why": "Verifica la sola pressione: a 5 km dal centro è di 47,1 hPa più bassa che alla partenza. Questo dà 90,55 m/s, tutti verso l’interno. Nulla ferma l’anello."
+          },
+          "eye": {
+            "title": "Il centro libero: 54 km",
+            "setting": "La tempesta dell’inizio.",
+            "reads": "Wikipedia: l’occhio di una tempesta misura tipicamente da 30 a 65 km.",
+            "why": "Confronta il centro libero con occhi veri: la pagina trova 54,0 km. È ammesso l’intero intervallo della fonte, un buon terzo da entrambe le parti del suo centro. La forma della bassa pressione è una scelta della pagina; che coincida non dimostra il modello."
+          },
+          "bound": {
+            "title": "Quanto il mare sostiene: circa 80 m/s",
+            "setting": "Un mare a 26,85 °C, cioè 300 K.",
+            "reads": "Wikipedia: sono caratteristici 300 K per il mare, 200 K in alto, un rapporto dei coefficienti di 1 e un limite di 80 m/s.",
+            "why": "Verifica il limite di Emanuel: la pagina trova 84,8 m/s con aria al 75 % di umidità, una sua ipotesi. È ammesso il 10 %."
+          }
+        }
+      },
+      "symbols": {
+        "hurricane_M": "momento angolare per chilogrammo d’aria, compreso quello della Terra",
+        "hurricane_r": "distanza dal centro",
+        "hurricane_v": "velocità attorno al centro",
+        "hurricane_f": "parametro di Coriolis: quanto veloce la Terra ruota lì attorno alla verticale, per due",
+        "hurricane_R": "distanza a cui si lascia andare l’anello",
+        "hurricane_p": "pressione dell’aria alla distanza tra parentesi",
+        "hurricane_rho": "densità dell’aria, 1,15 kg/m³",
+        "hurricane_CD": "coefficiente d’attrito del mare",
+        "hurricane_delta": "spessore dello strato d’aria frenato, 550 m",
+        "hurricane_V": "velocità totale dell’anello",
+        "hurricane_t": "tempo",
+        "hurricane_vp": "vento più forte che il mare sostiene a lungo",
+        "hurricane_Ck": "coefficiente del calore che passa dal mare all’aria",
+        "hurricane_Ts": "temperatura del mare",
+        "hurricane_To": "temperatura dell’aria che defluisce in alto, 200 K",
+        "hurricane_dk": "quanto più calore (compreso quello del vapore) ha l’aria satura sull’acqua rispetto all’aria soprastante",
+        "hurricane_D": "larghezza del centro libero",
+        "hurricane_u": "velocità verso l’interno, a 5 km dal centro"
+      }
+    }
+  }
+}

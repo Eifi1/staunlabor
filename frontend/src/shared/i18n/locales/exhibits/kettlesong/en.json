@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "kettlesong": {
+      "at": {
+        "kettle": "A kettle with a litre of cold water. Soon after it is switched on it crackles, then it roars. When the water boils, it only bubbles.",
+        "you": "Listen while the water warms up. When is it loudest?"
+      },
+      "view_scene": "A kettle cut open: steam bubbles rise from the hot plate; above it the temperature and the loudness",
+      "view_chart": "Loudness of the bubbles against the water’s temperature, with a band from 60 to 70 °C where a measured kettle was loudest",
+      "view_size": "One big bubble and eight small ones made of the same steam",
+      "scene": {
+        "water": "Water",
+        "loudness": "Noise of the bubbles",
+        "none": "none"
+      },
+      "chart": {
+        "model": "bubbles in the model",
+        "measured": "loudest in a measurement",
+        "axis_water": "Water temperature in °C",
+        "caption": "0 dB is the loudest moment at 2000 W. Nothing is drawn below −40 dB. The band comes from a measurement on another kettle."
+      },
+      "size": {
+        "big": "1 bubble, 2 mm wide",
+        "small": "8 bubbles, 1 mm wide",
+        "big_loud": "sounds as strong as eight small",
+        "small_loud": "together just as much sound",
+        "crowd": "{{crowd}} a second",
+        "caption": "The same amount of steam, at 2000 W and 57 °C in the model. The numbers hold if all bubbles are equally wide."
+      },
+      "play": {
+        "title": "Heat the water",
+        "hint": "Let the water warm up and watch where the bubbles collapse. With the sound on you can hear it too.",
+        "caption": "The water warms ten times as fast as in reality. Bubbles, times and heights are drawn enlarged: at 57 °C a bubble of 1 mm gets only 0.3 mm far in the model.",
+        "water": "Water temperature",
+        "water_hint": "Set by hand, the water stays this warm until you let it heat on.",
+        "power": "Power",
+        "power_hint": "The stronger the kettle, the earlier the plate is hot enough for bubbles.",
+        "bubble": "Width of the bubbles",
+        "bubble_hint": "This wide a bubble leaves the plate. Real ones differ in size and get bigger as the water warms.",
+        "sound_hint": "Noise as loud and as high as the model says for the bubbles. The kettle’s own ringing is missing.",
+        "loudest": "Loudest at",
+        "before": "This long before the boil",
+        "before_note": "loudest",
+        "life": "A bubble lasts",
+        "pitch": "Pitch, roughly",
+        "pitch_note": "one over the lifetime",
+        "crowd": "Bubbles a second",
+        "boil": "Until it boils",
+        "boil_note": "1 litre from 20 °C",
+        "no_collapse": "no bubble collapses",
+        "status": {
+          "silent": "No bubbles yet: the water carries all the heat away. In the model the first ones come above {{starts}} °C.",
+          "louder": "The bubbles collapse in the cool water. It gets louder still, up to {{loudest}} °C.",
+          "loudest": "At this power it gets no louder: many bubbles, and they still collapse fast.",
+          "quieter": "There are more and more bubbles, but in the warmer water they shrink more slowly. It gets quieter.",
+          "whole": "The bubbles reach the top before they are gone. There is hardly any roar left.",
+          "boils": "The water boils. The bubbles no longer collapse, they burst at the top. The model leaves that bubbling out."
+        }
+      },
+      "model": {
+        "answer": "Because the roar comes from bubbles that collapse in water that is still cool. Once the water boils, it is hot enough everywhere: the bubbles stay whole and burst only at the top.",
+        "bubbles": "The heating plate is already above 100 °C while the water over it is still lukewarm. Steam bubbles form on it. They rise a little way into the cooler water, the steam turns back to liquid, and the water rushes into the gap.",
+        "life": "This is how long a bubble lasts if the heat of its steam flows out evenly through its skin. The closer the water is to boiling, the longer it takes.",
+        "pulse": "A bubble is loud when its volume changes abruptly. One that vanishes fast makes a crack. One that shrinks slowly is hardly heard.",
+        "energy": "This is how a bubble’s sound energy grows with its width and with the distance from the boiling point, if all bubbles shrink in the same way. The sign ∼ means “in proportion to”.",
+        "all": "All bubbles together: the warmer the water, the more steam there is, but the more gently each bubble collapses. The loudest moment lies in between.",
+        "numbers": "In the model with 2000 W the first bubbles come at 43 °C and it is loudest at 57 °C, a minute and a half before the boil. A bubble of 1 mm then lasts 1.4 milliseconds. At 95 °C it is 12, and it is 23 dB quieter.",
+        "measured": "A kettle that Ondrejčák and Lumnitzer (2014) measured in a semi-anechoic room was loudest between 60 and 70 °C, somewhat later than in the model. At about 95 °C it was more than 10 dB(A) quieter, that is, weighted as the ear hears. The model does not weight.",
+        "shrimp": "Here too a bubble that collapses in water makes the noise:",
+        "whistle": "The whistle of a kettle is something else altogether; it comes from the steam that streams out:"
+      },
+      "symbols": {
+        "t": "lifetime of a bubble",
+        "rho": "density of the steam",
+        "L": "heat a kilogram of steam gives off as it turns liquid",
+        "D": "width of the bubble as it leaves the plate",
+        "h": "heat flow through the bubble’s skin per degree of difference",
+        "Tb": "boiling point, 100 °C",
+        "T": "temperature of the water",
+        "E": "sound energy of one bubble",
+        "W": "sound of all bubbles together",
+        "P": "power of the kettle",
+        "f": "share of the heat that makes steam",
+        "Tp": "temperature of the plate, 107 °C",
+        "T0": "water temperature at the first bubble",
+        "A": "area of the plate",
+        "C": "coefficient for the heat the moving water carries off, here 442"
+      },
+      "computed": {
+        "plate": "At first the moving water carries all the heat away from the plate. The warmer it gets, the less it manages; the rest makes steam. For single bubbles Wikipedia gives a plate 4 to 10 degrees above the boiling point; here it is 7.",
+        "share": "Top: at the first bubble the water just still carries everything away (McAdams’s formula for a hot plate). Bottom: the share that makes steam after that. At 57 °C it is 28%, at 95 °C 89%.",
+        "skin": "How fast heat flows through a bubble’s skin is set by a single measured bubble: 1.008 mm wide, the water 25 degrees below the boiling point, gone after about 3 milliseconds. That gives 11,300 W per square metre and degree. The measured bubble, however, did not shrink evenly as in the model, but faster at the end. That changes its sound too.",
+        "assumed": "Assumed are 1 litre of water on a plate of 15 cm, so 5.7 cm deep, no losses, and bubbles that rise at 25 cm a second. With that, a bubble of 1 mm gets to the top only from 99.8 °C on.",
+        "left_out": "Left out: the kettle itself, whose own tones the bubbles excite (Aljishi and Tatarkiewicz, 1991); the air that leaves the water first; that many bubbles never leave the plate and the water is warmer below than above; the bubbling at the boil; and that the ear hears deep tones more weakly. Some of this can shift the loudest moment."
+      },
+      "sweet": {
+        "trick": "Big bubbles sound louder than small ones. Even so, the width of the bubbles changes nothing about the loudness in the model: a bubble twice as wide gives off eight times as much sound, but it also takes eight times as much steam. So there are only an eighth as many.",
+        "pitch": "In the model you can still hear the width: wider bubbles last longer, and the roar is deeper. The same happens as the water gets warmer. That is why the roar becomes not only quieter towards the boil but also darker. On the measured kettle, too, lower tones came out shortly before the boil (Ondrejčák and Lumnitzer); that the bubbles are the reason is not said there."
+      }
+    },
+    "checks": {
+      "symbols": {
+        "kettlesong_t": "lifetime of a bubble",
+        "kettlesong_rho": "density of the steam",
+        "kettlesong_L": "heat a kilogram of steam gives off as it turns liquid",
+        "kettlesong_D": "width of the bubble as it leaves the plate",
+        "kettlesong_h": "heat flow through the bubble’s skin per degree of difference",
+        "kettlesong_Tb": "boiling point, 100 °C",
+        "kettlesong_T": "temperature of the water",
+        "kettlesong_E": "sound energy of one bubble",
+        "kettlesong_W": "sound of all bubbles together",
+        "kettlesong_P": "power of the kettle",
+        "kettlesong_f": "share of the heat that makes steam",
+        "kettlesong_Tp": "temperature of the plate, 107 °C",
+        "kettlesong_T0": "water temperature at the first bubble",
+        "kettlesong_A": "area of the plate",
+        "kettlesong_C": "coefficient for the heat the moving water carries off, here 442",
+        "kettlesong_V": "acceleration with which the bubble’s volume changes",
+        "kettlesong_since": "time since the shrinking began",
+        "kettlesong_drop": "difference in loudness between 60 °C (1) and 95 °C (2)",
+        "kettlesong_n": "bubbles a second",
+        "kettlesong_tb": "time until it boils",
+        "kettlesong_m": "mass of the water, 1 kg",
+        "kettlesong_c": "heat per kilogram of water and degree",
+        "kettlesong_T1": "temperature at the start, 20 °C"
+      },
+      "cases": {
+        "kettlesong": {
+          "loudest": {
+            "title": "Loudest between 60 and 70 °C",
+            "setting": "2000 W, bubbles of 1 mm, water at 57 °C.",
+            "reads": "Ondrejčák and Lumnitzer measured a kettle with ten microphones: it was loudest between 60 and 70 °C.",
+            "why": "Checks the model against something that was not put in. It is compared with the middle, 65 °C; the model lies below, at 57 °C. The measured kettle’s power is not given, so 15% is allowed."
+          },
+          "starts": {
+            "title": "The first bubble at 43 °C",
+            "setting": "2000 W, bubbles of 1 mm, water at 43 °C.",
+            "reads": "McAdams’s formula for a hot plate facing up, as Wikipedia gives it.",
+            "why": "Checks that the plate’s size really cancels in the formula.",
+            "step": "Work out with the full formula how much heat a plate at 107 °C loses, and halve the range until it is 2000 W. The water is then 64 degrees cooler than the plate."
+          },
+          "life": {
+            "title": "A bubble lasts 2.4 milliseconds",
+            "setting": "2000 W, bubbles of 1 mm, water at 75 °C.",
+            "reads": "In Samkhaniani and Stroh a measured bubble of 1.008 mm is gone after about 3 ms, in water 25 degrees below the boiling point.",
+            "why": "Checks the arithmetic only: the 3 ms are already in the model.",
+            "step": "The measured bubble was under 1.3 bar and its steam was denser. At ordinary pressure there is less heat in it: of the 3 ms, 2.4 are left."
+          },
+          "quieter": {
+            "title": "At 95 °C 23 dB quieter than at 60 °C",
+            "setting": "2000 W, bubbles of 1 mm, water at 95 °C.",
+            "reads": "By Brennen, a bubble’s sound is in proportion to the acceleration with which its volume changes. On the kettle more than 10 dB(A) were measured.",
+            "why": "Checks that the loudness falls with the cube of the distance from the boiling point. The measurement only says that it is more than 10 dB(A), weighted as the ear hears; the 23 dB are not.",
+            "step": "Divide a bubble’s life into 400 steps, add up the squares of that acceleration, and multiply by how much steam there is. Do it at 60 and at 95 °C."
+          },
+          "crowd": {
+            "title": "240,000 bubbles a second",
+            "setting": "2000 W, bubbles of 2 mm, water at 80 °C.",
+            "reads": "Density and latent heat of steam at 100 °C from Wikipedia, the heat the water carries away after McAdams.",
+            "why": "Checks the heat balance of the plate.",
+            "step": "Take from 2000 W what the water, 27 degrees cooler, carries away. Divide the rest by the heat in the steam of a bubble of 2 mm."
+          },
+          "boil": {
+            "title": "With 1000 W the litre boils after 335 seconds",
+            "setting": "1000 W, bubbles of 1 mm, water at 76 °C.",
+            "reads": "Wikipedia gives about 4184 joules per degree for a kilogram of water.",
+            "why": "Checks the clock behind the warming. A real kettle takes longer because it loses heat.",
+            "step": "80 degrees times 4184 joules is 334,720 joules. Divided by 1000 W, that gives the seconds."
+          }
+        }
+      }
+    }
+  }
+}

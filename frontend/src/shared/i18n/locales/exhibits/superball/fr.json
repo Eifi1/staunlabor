@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "superball": {
+      "view_table": "Une table vue de côté ; une balle vole dessous et rebondit sur le sol et sous le plateau",
+      "view_bars": "Barres pour la vitesse le long du sol et la vitesse du bord, au lancer et après chaque rebond",
+      "view_touch": "La balle lors de trois rebonds : vitesse du point de contact avant et après",
+      "bars": {
+        "hand": "Lancer",
+        "floor": "Sol",
+        "table": "Table",
+        "along": "Vitesse le long du sol, m/s",
+        "edge": "Vitesse du bord due à la rotation, m/s",
+        "caption": "Barres vers le haut : vers la droite, sous la table, et rotation vers l’avant. Vers le bas : retour et rotation vers l’arrière. On voit le lancer et trois rebonds au plus."
+      },
+      "touch": {
+        "caption": "Une balle d’adhérence 1, lancée sans rotation. Contre la surface, la vitesse du point de contact, en tirets avant, en trait plein après. Dans la balle, sa propre vitesse après. Tous les nombres sont des multiples de sa vitesse le long du sol au lancer."
+      },
+      "at": {
+        "table": "Vous lancez une superballe en biais vers le bas, pour qu’elle passe sous une table. Elle rebondit sur le sol, puis sous le plateau, puis encore sur le sol.",
+        "guess": "Devinez d’abord : ressort-elle de l’autre côté, ou revient-elle ?"
+      },
+      "play": {
+        "title": "Lancer sous la table",
+        "hint": "Devinez où la balle ressort, puis lancez l’essai. Comparez ensuite avec la balle lisse.",
+        "now": "Le long du sol :",
+        "hand": "Main",
+        "caption": "Vue de côté. Le cercle en tirets montre où la main lâche la balle. La balle est dessinée plus grande qu’elle n’est, pour que l’on voie sa rotation.",
+        "kind": "Balle",
+        "grip": "Adhérence",
+        "grip_hint": "La part de la vitesse du point de contact qu’un rebond inverse. 1 : tout. 0 : la balle repart en roulant. −1 : elle est parfaitement lisse et rien ne change.",
+        "lift": "Rebond",
+        "lift_hint": "La part de la vitesse perpendiculaire à la surface qui reste après un rebond.",
+        "spin": "Rotation au lancer",
+        "spin_hint": "Tours par seconde. Plus : vers l’avant, moins : vers l’arrière.",
+        "angle": "Angle vers le bas",
+        "speed": "Vitesse du lancer",
+        "along_tile": "Vitesse le long du sol, par rapport au lancer",
+        "bounces_tile": "Rebonds",
+        "deepest_tile": "Au plus loin sous la table",
+        "end_spin_tile": "Rotation à la fin",
+        "kept_tile": "Énergie restante",
+        "friction_tile": "Coefficient de frottement nécessaire",
+        "kinds": {
+          "real": "Superballe",
+          "ideal": "Idéale",
+          "smooth": "Parfaitement lisse"
+        },
+        "status": {
+          "guess": "La balle est dans la main. Où va-t-elle ressortir ?",
+          "running": "La balle est en route.",
+          "back": "Après le rebond numéro {{bounces}}, la balle revient. Elle va à {{speed}} m/s le long du sol et passe au bord de la table à {{height}} cm de haut.",
+          "through": "Après le rebond numéro {{bounces}}, la balle ressort de l’autre côté, à {{speed}} m/s le long du sol et à {{height}} cm de haut.",
+          "stays": "Après {{bounces}} rebonds, la balle est toujours sous la table. Elle n’est pas suivie plus loin ici."
+        }
+      },
+      "model": {
+        "intro": "Tout dépend du point où la balle touche la surface. Dès que la balle tourne, ce point ne bouge plus comme elle.",
+        "touch": "Au sol, la balle touche par le bas. La rotation vers l’avant déplace le bas vers l’arrière, d’où le moins. Sous le plateau, elle touche par le haut, et la rotation vers l’avant déplace le haut vers l’avant, d’où le plus.",
+        "reversed": "Le rebond inverse la vitesse de ce point. L’adhérence dit quelle part en revient.",
+        "grip": "Une adhérence de 1 voudrait dire parfaitement rugueuse et élastique. À 0, le point de contact est immobile après le rebond et la balle repart en roulant. À −1, il continue de glisser comme avant.",
+        "kept": "Le frottement agit exactement au point de contact. Autour de ce point, il ne peut rien faire tourner : le moment cinétique par rapport à lui ne change donc pas. Ce que la balle perd en vitesse, elle le gagne en rotation.",
+        "after": "Les deux ensemble donnent la vitesse et la rotation après chaque rebond.",
+        "numbers": "Une balle idéale sans rotation garde après le premier rebond 43 % de sa vitesse le long du sol. Après la table, elle vole en arrière à 63 %, après le troisième rebond à 97 %. La superballe de cette page, d’adhérence 0,76, revient à 67 %. Dans le modèle, une balle sans rotation fait demi-tour sous la table dès que son adhérence dépasse environ 0,36.",
+        "real": "Le physicien Rod Cross a mesuré l’adhérence de 0,76 sur une superballe. Pour une balle de tennis, il a trouvé des valeurs de −0,51 à +0,24, selon l’angle et le frottement. Cette page prend la même adhérence à chaque rebond. Une vraie balle peut glisser si elle arrive en rasant, et elle fait alors moins bien demi-tour.",
+        "bounce_link": "Comment rebondit une balle qui ne fait que monter et descendre :"
+      },
+      "computed": {
+        "system": "Entre deux rebonds, la balle vole sur une parabole et sa rotation ne change pas. Il ne faut donc pas de pas de temps : chaque rebond a une formule toute faite.",
+        "flight": "La hauteur dit quand la balle atteint le plateau ou le sol. Là, sa vitesse vers le haut ou vers le bas s’inverse aussi. Selon le fabricant, une superballe rebondit chaque fois à 92 % de la hauteur précédente. Cela donne un rebond de 0,96.",
+        "ideal": "Voici la suite pour la balle idéale sans rotation : au lancer, après le sol, après la table, après le sol. Moins veut dire retour.",
+        "friction": "Pour que le point de contact ne dérape pas, il faut assez de frottement. Avec les valeurs de départ, le coefficient de frottement doit être d’au moins 0,52 ; pour un lancer à 30°, déjà environ 1. Le modèle ne vérifie pas si votre sol le permet.",
+        "left_out": "On suppose 70 cm de place sous la table, une table de 1,6 m, une balle pleine de 5 cm de diamètre et une main à 45 cm du sol, juste au bord de la table. Sont laissés de côté l’air, les pieds de la table, son chant, les lancers de côté et le court instant où la balle est écrasée."
+      },
+      "sweet": {
+        "answer": "Une balle rugueuse et élastique revient parce que chaque rebond inverse le mouvement du point qui touche. Sous la table, cela suffit à retourner toute la balle.",
+        "steps": "1. Le sol renvoie le bas de la balle. Elle ralentit et se met à tourner vers l’avant. 2. Sous la table, elle touche par le haut. À cause de la rotation, le haut avance plus vite que la balle elle-même. Inversé, il entraîne toute la balle en arrière. 3. Au sol, la nouvelle rotation pousse la balle encore une fois en arrière.",
+        "rubber": "Pour cela, le caoutchouc doit adhérer, se déformer le long de la surface et reprendre sa forme. Une balle parfaitement lisse ne se met pas à tourner. Elle ressort de l’autre côté."
+      },
+      "symbols": {
+        "s": "vitesse du point de contact le long de la surface",
+        "v": "vitesse de la balle le long du sol, positive vers la droite",
+        "R": "rayon de la balle",
+        "omega": "vitesse angulaire, positive vers l’avant",
+        "sides": "rebond sur le sol, rebond sous le plateau",
+        "s_both": "vitesse du point de contact, avant et après",
+        "ex": "adhérence, le coefficient de restitution le long de la surface",
+        "v_both": "vitesse de la balle le long du sol, avant et après",
+        "omega_both": "vitesse angulaire, avant et après",
+        "pm": "plus au sol, moins sous la table",
+        "share": "part de m·R² que vaut le moment d’inertie d’une boule pleine",
+        "xy": "position du centre de la balle, le long du sol et en hauteur",
+        "xy0": "position au dernier rebond",
+        "t": "temps depuis le dernier rebond",
+        "w": "vitesse vers le haut, au début du vol",
+        "w_both": "vitesse vers le haut à l’arrivée et après le rebond",
+        "g": "accélération de la pesanteur",
+        "ey": "rebond, le coefficient de restitution perpendiculaire à la surface",
+        "v0": "vitesse le long du sol au lancer"
+      }
+    },
+    "checks": {
+      "cases": {
+        "superball": {
+          "grip": {
+            "title": "L’adhérence mesurée : 0,76",
+            "setting": "La superballe de cette page, lancée sans rotation.",
+            "reads": "Le coefficient de restitution le long de la surface : la vitesse du point de contact après, divisée par celle d’avant, au signe changé.",
+            "why": "Vérifie que le premier rebond inverse le point de contact autant que Cross l’a mesuré."
+          },
+          "twice": {
+            "title": "Idéale veut dire deux fois plus de rotation",
+            "setting": "Une balle idéale contre une balle qui roule après le rebond.",
+            "reads": "Une balle parfaitement élastique tourne après le rebond deux fois plus vite qu’une balle d’adhérence 0.",
+            "why": "Vérifie la rotation après le premier rebond pour l’adhérence 1 contre celle pour l’adhérence 0."
+          },
+          "billiard": {
+            "title": "En arrière après la table : −0,633",
+            "setting": "Une balle idéale sans rotation, après le sol et la table.",
+            "reads": "Voici comment mouvement et rotation s’échangent lors d’un rebond sans glissement. W est la vitesse pondérée du bord ; son signe change entre le sol et la table.",
+            "why": "Vérifie la vitesse après le deuxième rebond avec une formule des mathématiques. À la main : 9/49 − 40/49 = −31/49."
+          },
+          "energy": {
+            "title": "La balle idéale ne perd pas d’énergie",
+            "setting": "Une balle idéale, du lancer jusqu’au bord de la table.",
+            "reads": "Vol, rotation et hauteur ensemble : la somme ne change pas.",
+            "why": "Vérifie que trois rebonds ne font que répartir l’énergie autrement. La balle de Garwin garde son énergie cinétique, on doit donc trouver 1."
+          },
+          "height": {
+            "title": "Chaque rebond, 92 % de la hauteur",
+            "setting": "La superballe de cette page au premier rebond.",
+            "reads": "La hauteur va avec le carré de la vitesse vers le haut.",
+            "why": "Vérifie le rebond contre la parole du fabricant. La page arrondit √0,92 à 0,96, ce qui donne 0,9216."
+          },
+          "third": {
+            "title": "Après trois rebonds : retour à 97 %",
+            "setting": "Une balle idéale sans rotation, après le sol, la table et le sol.",
+            "reads": "À chaque rebond, deux choses ne changent pas : le moment cinétique par rapport au point de contact et l’énergie. Plus vaut au sol, moins sous la table.",
+            "why": "Vérifie la réponse à la question de la page par un autre chemin. À la main : −333/343 = −0,971.",
+            "step": "Le résumé de Garwin dit seulement que la balle revient à la main. Ici, les deux conditions, moment cinétique et énergie, sont résolues pour chaque rebond. Il y a toujours exactement deux solutions : l’état d’avant et celui d’après."
+          }
+        }
+      },
+      "symbols": {
+        "superball_ex": "adhérence, le coefficient de restitution le long de la surface",
+        "superball_s": "vitesse du point de contact, avant et après",
+        "superball_v": "vitesse de la balle le long du sol",
+        "superball_R": "rayon de la balle",
+        "superball_omega": "vitesse angulaire de la balle",
+        "superball_omega1": "vitesse angulaire après le rebond",
+        "superball_u": "vitesse le long de la surface, avant et après",
+        "superball_W": "vitesse du bord multipliée par γ, avant et après",
+        "superball_cs": "nombres de la transformation, 3/7 et 0,904 pour une boule pleine",
+        "superball_gamma": "racine carrée de la part 2/5 de la boule pleine",
+        "superball_E": "énergie de la balle, avant et après",
+        "superball_m": "masse de la balle",
+        "superball_w": "vitesse vers le haut ou vers le bas",
+        "superball_g": "accélération de la pesanteur",
+        "superball_y": "hauteur du centre de la balle",
+        "superball_h": "hauteur du rebond, avant et après",
+        "superball_ey": "rebond, le coefficient de restitution perpendiculaire à la surface"
+      }
+    }
+  }
+}

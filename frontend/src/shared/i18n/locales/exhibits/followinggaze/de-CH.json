@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "followinggaze": {
+      "at": {
+        "wall": "An der Wand hängt ein Porträt, daneben steht ein Kopf aus Ton mit demselben Gesicht. Von vorn schauen beide Sie an.",
+        "walk": "Gehen Sie nun an beiden vorbei. Die gemalten Augen bleiben bei Ihnen, der Tonkopf schaut weiter geradeaus."
+      },
+      "play": {
+        "title": "Am Porträt vorbeigehen",
+        "hint": "Lassen Sie sich hin und her führen oder wählen Sie Ihren Platz selbst. Ändern Sie dann, wohin die Augen gemalt sind.",
+        "caption": "Was Sie von Ihrem Platz aus sehen: links das Bild im Rahmen, rechts der Kopf aus Ton. Brauen, Haar und Mund sind nur gezeichnet, gerechnet wird mit Augen und Nase.",
+        "room_caption": "Von oben: Der weisse Punkt sind Sie, der helle Keil ist der Blick, wie Sie ihn deuten. Ihr Abstand ist immer gleich gezeichnet.",
+        "angle": "Ihr Platz",
+        "angle_hint": "0° ist genau davor, positive Winkel liegen rechts davon.",
+        "gaze": "Gemalter Blick",
+        "gaze_hint": "0° schaut geradeaus aus der Wand, positive Winkel schauen nach rechts. Der Tonkopf hat dieselben Augen.",
+        "distance": "Abstand",
+        "distance_hint": "Von Ihrem Auge zur Mitte zwischen den Augen des Gesichts.",
+        "straight": "Blick geradeaus",
+        "lisa": "Blick der Mona Lisa ({{deg}}°)",
+        "width_tile": "Bildbreite gegen vorn",
+        "reach_tile": "Blick trifft bis so weit daneben",
+        "picture_iris_tile": "Bild: Iris im Auge, von links",
+        "head_iris_tile": "Kopf: Iris im Auge, von links",
+        "picture_past_tile": "Bild: Blick neben Ihrem Auge",
+        "head_past_tile": "Kopf: Blick neben Ihrem Auge",
+        "status": {
+          "picture_meets": "Das Bild schaut Sie an.",
+          "picture_right": "Das Bild schaut {{deg}}° rechts an Ihnen vorbei.",
+          "picture_left": "Das Bild schaut {{deg}}° links an Ihnen vorbei.",
+          "head_meets": "Der Kopf aus Ton schaut Sie an.",
+          "head_right": "Der Kopf aus Ton schaut {{deg}}° rechts an Ihnen vorbei.",
+          "head_left": "Der Kopf aus Ton schaut {{deg}}° links an Ihnen vorbei.",
+          "beyond": "So sagt es das Modell; bei echten Bildern, die man von Hand drehte, endete der Eindruck im Mittel bei {{deg}}°."
+        }
+      },
+      "view": {
+        "faces": "Das Porträt und der Kopf aus Ton, von Ihrem Platz aus gesehen",
+        "room": "Bild und Kopf von oben, mit ihren Blicken und Ihrem Platz",
+        "picture": "Bild",
+        "head": "Kopf aus Ton",
+        "meets": "schaut Sie an",
+        "past": "{{deg}}° an Ihnen vorbei"
+      },
+      "chart": {
+        "picture": "Bild",
+        "head": "Kopf aus Ton",
+        "gaze": "Blick neben Ihrem Auge (°)",
+        "angle": "Ihr Platz (°)",
+        "caption": "Zwischen den beiden waagrechten Linien, 5° nach beiden Seiten, fühlt man sich angeschaut. Die senkrechte Linie ist Ihr Platz."
+      },
+      "model": {
+        "intro": "Ihr Auge misst keine Blicke. Es bekommt von Bild und Kopf nur eine flache Ansicht und muss daraus lesen, wohin die Augen schauen. Rechnen wir aus, was in dieser Ansicht steht.",
+        "flat": "Ein Punkt des Bildes, von der Seite gesehen: Er rückt um den Kosinus des Winkels zur Mitte. Der Nenner ist die Perspektive, die nähere Bildhälfte wirkt etwas grösser.",
+        "squeezed": "Ist der Abstand gross gegen das Gesicht, schrumpft also alles um fast denselben Faktor. Das ganze Porträt wird schmal, aber es wird überall gleich schmal.",
+        "share": "Wo die Iris im Auge steht, sagt ein Verhältnis: −1 am linken Augenwinkel, 0 in der Mitte, 1 am rechten. Ein gemeinsamer Faktor kürzt sich weg. Beim Bild bleibt der Anteil deshalb von der Seite, wie er gemalt ist.",
+        "solid": "Beim Kopf aus Ton kommt die Tiefe dazu, hier für den Blick aus grosser Entfernung. Was weiter vorn steht, rückt von der Seite weiter zur Seite.",
+        "shifted": "Darum rückt die Nase vor die eine Wange und die Iris in den einen Augenwinkel. Diese Verschiebungen verraten, dass Sie den Kopf von der Seite sehen. Dem Bild fehlen sie: Es ist flach und zeigt Ihnen immer die Ansicht von vorn, nur schmaler.",
+        "gaze": "Wer nur die Anteile liest, findet also beim Bild von überall den gemalten Blick. Beim Kopf bleibt der Blick im Raum stehen, und Ihr eigener Winkel geht davon ab.",
+        "numbers": "Von 30° aus 2 m Entfernung ist das Bild noch 87 % so breit, die Iris steht weiter in der Mitte, und der Blick geht nur 0.6° neben Ihr Auge. Beim Kopf steht sie bei 42 %, und sein Blick geht 30.7° oder gut einen Meter an Ihnen vorbei.",
+        "limit": "Das Modell kennt kein Ende, Menschen schon. Drehten sie echte Bilder von Hand, fühlten sie sich im Mittel bis 38° angeschaut, bei schräg gestellten Bildern am Bildschirm bis höchstens etwa 70°. Dann merkt man offenbar, dass man auf eine schräge Fläche schaut.",
+        "screen": "Auch der Tonkopf steht hier auf einem flachen Bildschirm. In einem Versuch mit Köpfen am Bildschirm folgte der Blick räumlicher Köpfe ebenfalls ein wenig, aber weniger als der von flachen Bildern. Am besten prüfen Sie den Unterschied vor einem echten Kopf."
+      },
+      "computed": {
+        "face": "Gerechnet wird mit sieben Punkten: je zwei Augenwinkeln und einer Iris, dazu der Nasenspitze. Die Augen sind 63 mm auseinander, ihre Öffnung ist 30 mm breit, der Augapfel misst 24 mm. Gewählt sind die Nase, 35 mm weit vorn, und die Lage des Augapfels, 8 mm hinter den Augenwinkeln.",
+        "reading": "Aus der Ansicht zurück zum Blick: Die Nase verrät, wie weit der Kopf gedreht ist, dann sagt die Iris, wohin er schaut. Die Regel ist aus der Geometrie hergeleitet und gilt genau für den Blick aus der Ferne.",
+        "near": "Aus der Nähe irrt sie ein wenig, weil die Perspektive hinzukommt. Aus 2 m sind es beim Bild höchstens 1.1°, aus 0.5 m höchstens 4.3°, beim Kopf 0.8° und 3°. Diese Fehler sind in allen Zahlen der Seite enthalten.",
+        "left_out": "Weggelassen sind Licht und Schatten, Brauen und Umriss des Kopfs, das zweite Auge und alles, was die Nase oder die Wange verdeckt. Wie Menschen einen Blick wirklich beurteilen, hängt auch davon ab."
+      },
+      "sweet": {
+        "answer": "Weil ein Bild nur eine einzige Ansicht hat. Der Maler hat das Gesicht von vorn gemalt, mit Augen, die ihn anschauten. Von der Seite wird das Bild schmaler, doch die Iris bleibt in der Mitte des Auges. So sieht ein Gesicht aus, das Sie anschaut, also schaut es Sie an.",
+        "solid": "Der Kopf aus Ton hat zu jedem Platz eine eigene Ansicht. Gehen Sie zur Seite, sehen Sie seine Iris im Augenwinkel. Aus 2 m genügen 17 cm neben seiner Blickrichtung, dann fühlen Sie sich nicht mehr angeschaut.",
+        "lisa": "Umgekehrt gilt dasselbe: Schaut das Modell am Maler vorbei, schaut das Bild an allen vorbei. Man nennt den Effekt nach der Mona Lisa, doch gerade sie taugt schlecht als Beispiel. 24 Personen massen ihren Blick, und er ging 15.4° rechts an ihnen vorbei.",
+        "proof": "Prüfen können Sie es mit dem Telefon. Fotografieren Sie jemanden, der in die Linse schaut, stellen Sie das Foto auf und gehen Sie daran vorbei. Bitten Sie die Person dann, geradeaus zu schauen, und gehen Sie an ihr vorbei.",
+        "mask_link": "Ein Kopf bleibt stehen, ein Bild dreht sich scheinbar so weit mit, wie Sie gehen. Eine hohle Maske dreht sich sogar doppelt so weit:"
+      },
+      "symbols": {
+        "u": "Platz des Punktes in Ihrer Ansicht, von der Mitte aus",
+        "x": "Platz des Punktes auf dem Gesicht, von der Mitte aus nach rechts",
+        "theta": "Ihr Platz, als Winkel von genau davor",
+        "D": "Ihr Abstand",
+        "e": "Platz der Iris im Auge, von −1 bis 1",
+        "um": "Platz der Irismitte in Ihrer Ansicht",
+        "ulr": "Plätze des linken und des rechten Augenwinkels in Ihrer Ansicht",
+        "z": "wie weit der Punkt nach vorn steht",
+        "b1": "Blick des Bildes, vom Weg zu Ihrem Auge aus gemessen",
+        "b2": "Blick des Kopfs, ebenso gemessen",
+        "g": "gemalter Blick, von geradeaus aus gemessen",
+        "k": "gelesene Drehung des Kopfs",
+        "q": "Platz der Nasenspitze: 0 in der Mitte zwischen den Augen, 1 beim rechten Auge",
+        "a": "halber Abstand der Augen",
+        "n": "wie weit die Nasenspitze vorsteht",
+        "b": "gelesener Blick, vom Weg zu Ihrem Auge aus",
+        "w": "halbe Breite der Augenöffnung",
+        "t": "wie weit die Mitte des Augapfels hinter den Augenwinkeln liegt",
+        "R": "Radius des Augapfels"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "followinggaze_theta": "Ihr Platz, als Winkel von genau davor",
+        "followinggaze_D": "Ihr Abstand",
+        "followinggaze_b1": "Blick des Bildes, vom Weg zu Ihrem Auge aus gemessen",
+        "followinggaze_b2": "Blick des Kopfs, ebenso gemessen",
+        "followinggaze_g": "gemalter Blick, von geradeaus aus gemessen",
+        "followinggaze_Bt": "Breite des Bildes von der Seite",
+        "followinggaze_B": "Breite des Bildes von vorn",
+        "followinggaze_s": "Stelle, an der der Blick das erste und das zweite Lineal trifft, neben der Mitte",
+        "followinggaze_d": "Abstand des ersten und des zweiten Lineals vom Bild",
+        "followinggaze_r": "wie weit neben der Blickrichtung man sich noch angeschaut fühlt"
+      },
+      "cases": {
+        "followinggaze": {
+          "squeeze": {
+            "title": "Von 60° halb so breit",
+            "setting": "Sie stehen 60° rechts, 2 m entfernt.",
+            "reads": "Von der Breite bleibt der Kosinus des Winkels.",
+            "why": "Prüft, wie stark sich das Bild verschmälert. Ein vertauschter Sinus gäbe 87 %.",
+            "step": "Die Quelle gibt die projizierte Fläche: jede Fläche mal Kosinus des Winkels zur Blickrichtung. Die Höhe bleibt, also trifft der Kosinus allein die Breite. Von Hand: cos 60° = 0.5."
+          },
+          "follows": {
+            "title": "Von 45° schaut es Sie noch an",
+            "setting": "Sie stehen 45° rechts, 2 m entfernt, der Blick ist geradeaus gemalt.",
+            "reads": "Der Blick des Bildes ist der gemalte.",
+            "why": "Prüft die Hauptaussage der Seite gegen einen Versuch mit Fotos, die bis 45° gedreht waren. Das Modell kommt auf 0.8° neben das Auge, erlaubt sind die 5°, in denen man sich angeschaut fühlt. Andere Messungen fielen anders aus: Bei Bildern, die man von Hand drehte, endete der Eindruck im Mittel schon bei 38°. Das Modell kennt kein solches Ende."
+          },
+          "lisa": {
+            "title": "Die Mona Lisa schaut 15.4° vorbei",
+            "setting": "Genau davor, 66 cm entfernt wie im Versuch, der Blick auf 15.4° gestellt.",
+            "reads": "Zwei Lineale vor dem Bild, der Blick trifft beide neben der Mitte.",
+            "why": "Prüft, ob die Seite aus den Augen den Winkel zurückliest, den man ihnen gegeben hat. Der Vergleichswert kommt aus den Messungen an den Linealen: 14.0 cm und 19.5 cm neben der Mitte."
+          },
+          "head": {
+            "title": "Der Kopf schaut 40° vorbei",
+            "setting": "Sie stehen 40° rechts, 5 m entfernt.",
+            "reads": "Vom Blick des Kopfs geht Ihr Winkel ab. Minus heisst links an Ihnen vorbei.",
+            "why": "Prüft den Gegensatz zum Bild. In einem Versuch mit einem gefilmten räumlichen Kopf, der um 40° gedreht wurde, sahen die meisten sein Gesicht mit dem Rahmen drehen. Die Seite kommt auf −40.3°, weil sie auch aus 5 m noch etwas Perspektive hat."
+          },
+          "reach": {
+            "title": "17.4 cm daneben ist Schluss",
+            "setting": "Sie stehen genau davor, 2 m entfernt.",
+            "reads": "Der Rand des Kegels, in dem man sich angeschaut fühlt.",
+            "why": "Prüft, wie weit ein Blick zur Seite reicht. Nähme man die 10° der ganzen Breite, käme das Doppelte heraus.",
+            "step": "Die Quelle gibt den Winkel, 5° nach jeder Seite. Ein rechtwinkliges Dreieck mit 200 cm als längster Seite macht daraus eine Strecke. Von Hand: 200 cm · sin 5° = 17.4 cm."
+          }
+        }
+      }
+    }
+  }
+}

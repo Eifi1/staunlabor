@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "whichthread": {
+      "at": {
+        "ball": "A ball hangs from a thread. A second, equal thread hangs from the bottom of the ball, and a hand pulls at it, evenly harder and harder. At some point one of the two threads snaps.",
+        "you": "Pull slowly once and jerk once, and compare. Then look for the border with the slider: how quick must the pull be for the lower thread to snap? Does a heavier ball help?",
+        "real": "Everything is computed, not measured. A real hand never pulls quite evenly, and not every piece of thread holds the same."
+      },
+      "view_scene": "A ball between two threads under a ceiling, a hand pulling at the bottom. On the right two bars: what each thread carries now and how much it holds",
+      "view_forces": "The force in both threads from the start of the pull to the snap, with the line at which a thread snaps",
+      "view_border": "Map: how long the pull lasts to the right, the ball’s mass upwards. On the left the area where the lower thread snaps, with a tip to the right at a little over half a kilogram, and below it a narrow second field for light balls",
+      "scene": {
+        "upper": "upper thread",
+        "lower": "lower thread",
+        "holds": "snaps at {{force}} N"
+      },
+      "chart": {
+        "upper": "upper thread",
+        "lower": "lower thread",
+        "axis_force": "force, in N",
+        "axis_time": "time, in s",
+        "caption": "What both threads carry until one snaps. Dashed: how much each holds. The upper one starts at the ball’s weight, the lower one at zero."
+      },
+      "trick": {
+        "axis_mass": "mass of the ball, in kg",
+        "axis_pull": "length of the pull, in s",
+        "lower": "lower snaps",
+        "upper": "upper snaps",
+        "caption": "Which thread snaps, for sewing thread 50 cm long. In the coloured areas it is the lower one. The pull gets slower to the right; each step of the scale is a good three times."
+      },
+      "play": {
+        "title": "Pull",
+        "hint": "Choose slowly or with a jerk, or set the pull yourself. At first the picture stands at the end of a slow pull.",
+        "caption": "The bars show what each thread carries; the grey part is the ball’s weight. The threads’ stretch is true to their length, ball and hand are a sketch. The picture stops at the snap.",
+        "hands": {
+          "slow": "Pull slowly",
+          "jerk": "Jerk"
+        },
+        "at": "Moment",
+        "at_hint": "Through the pull by hand: 0 % is the start, 100 % the snap.",
+        "pull": "Length of the pull",
+        "pull_hint": "How long the hand takes until it pulls as hard as a thread holds. If the upper one snaps, it is over sooner.",
+        "mass": "Mass of the ball",
+        "mass_hint": "A heavier ball has more inertia, but it also loads the upper thread more before anyone pulls.",
+        "length": "Length of each thread",
+        "length_hint": "A longer thread stretches further before it snaps. So the ball swings more slowly on it.",
+        "thread": "Thread",
+        "threads": {
+          "sewing": "Sewing thread, 12 N",
+          "fishing": "Fishing line, 30 N"
+        },
+        "tiles": "This pull",
+        "border_tile": "Border",
+        "border_note": "shorter pulls snap the lower thread",
+        "border_again": "shorter pulls snap the lower one; slower ones do again in narrow windows ({{more}}), the first from {{from}} to {{to}} s",
+        "swing_tile": "One swing of the ball",
+        "swing_note": "up and down on the upper thread",
+        "snap_tile": "Snaps after",
+        "upper_tile": "Upper at the snap",
+        "lower_tile": "Lower at the snap",
+        "ball_tile": "Ball has moved",
+        "film_tile": "Slow motion",
+        "status": {
+          "start": "The hand is not pulling yet: the upper thread carries the ball’s {{weight}} N, the lower one nothing.",
+          "pulling": "After {{time}} s the upper thread carries {{upper}} N, the lower one {{lower}} N. Each snaps at {{holds}} N.",
+          "upper": "The upper thread snaps after {{time}} s. It then carries {{holds}} N, and the hand pulls with {{lower}} N.",
+          "lower": "The lower thread snaps after {{time}} s. It then carries {{holds}} N, the upper one {{upper}} N.",
+          "again": "The lower thread snaps after {{time}} s, although a slightly quicker pull can snap the upper one: the ball is swinging and just now lags behind the pull. The upper one carries {{upper}} N."
+        }
+      },
+      "sweet": {
+        "trick": "The lower thread carries only what the hand pulls. The upper one carries the ball’s weight and the pull as well, but only as far as the ball gives way: it has to sink before it stretches the thread. In a slow pull it has time for that. The upper thread then always carries more than the lower and snaps first.",
+        "time": "In a jerk it does not have that time. If the pull lasts 50 ms, the 500 g ball is only 1.0 cm lower at the snap. Of the hand’s 12 N, 1.6 N have arrived above. The clock is the ball itself: for the jerk to work, the pull must in this model be over before the ball would have made half a swing, and with this ball after only a third of one.",
+        "mass": "A heavier ball helps only up to a point. A light one of 100 g gives way quickly: the border is already at 0.070 s. One of 1.2 kg gives way slowly, but with 11.8 N it already hangs close to the thread’s limit: the border is at 0.029 s. The border lies furthest out for a ball of 0.54 kg. It weighs 44 % of what the thread holds. With light balls some slower pulls snap the lower thread too; more on that below.",
+        "best": "This is how far out the border lies with the best ball. All that counts now is how far a thread stretches until it snaps. For the sewing thread that is 7.1 cm, and so 0.114 s."
+      },
+      "model": {
+        "intro": "The model takes both threads as equal springs without mass. Up to the force at which they snap, they stretch in proportion to the force. The hand’s pull grows evenly.",
+        "forces": "The lower thread carries the hand’s pull. The upper one carries the weight and the force with which the sunken ball stretches it.",
+        "numbers": "The sewing thread holds 12 N, the 500 g ball weighs 4.9 N. If the pull lasts 1 s, the upper thread snaps after 0.55 s, while the hand is pulling with only 6.6 N. If it lasts 50 ms, the lower one snaps, and the upper one carries only 6.5 N.",
+        "motion": "The pull speeds the ball up downwards, the stretched upper thread slows it. The weight does not appear, because the upper thread carries it beforehand.",
+        "border": "The lower thread snaps first if the upper one is still below its limit at the end of the pull. The quantity u says how long the pull lasts compared with the ball’s swing.",
+        "border_numbers": "With the values at the start the border is at 0.114 s. One swing of the ball takes 0.34 s, so the border is about a third of that.",
+        "again": "For light balls the condition holds once more for some slower pulls. With 100 g the upper thread snaps at 0.1 s, but between 0.167 and 0.210 s it is the lower one again. The reason is that the ball sinks in steps: once in every swing it stands still for a moment, and after that it lags behind the pull. Whether anyone has measured this on real threads we did not find.",
+        "tablecloth": "Here too it matters how quickly one pulls:"
+      },
+      "computed": {
+        "system": "The ball is a weight on a spring, pulled by a growing force. The solution is a formula; no time steps are needed.",
+        "solution": "The ball follows the pull and swings about that straight line. As it never goes back, the force in the upper thread never falls.",
+        "snap": "When the upper thread reaches its limit, and where the borders lie, the page finds by halving again and again.",
+        "assumed": "What the threads hold and how they stretch comes from a paper: a sewing thread of 12 N and a fishing line of 30 N. That the two stretch evenly until they snap is assumed. A thread twice as long is half as stiff.",
+        "left_out": "Left out are the friction in the thread, which calms the swinging, the threads’ mass and the wave that runs through them in a jerk. Nor do real threads always snap at the same force. What happens after the snap is not computed."
+      },
+      "symbols": {
+        "Fu": "force in the lower thread, the hand’s pull",
+        "Fo": "force in the upper thread",
+        "Fb": "force at which a thread snaps",
+        "t": "time since the start of the pull",
+        "tau": "length of the pull, until the hand pulls as hard as a thread holds",
+        "m": "mass of the ball",
+        "g": "acceleration of free fall, 9.80665 m/s²",
+        "k": "spring constant of a thread",
+        "x": "how far the ball has moved down",
+        "xdd": "the ball’s acceleration downwards",
+        "u": "length of the pull, measured by the ball’s swing; π is half a swing",
+        "omega": "angular frequency of the ball on the upper thread",
+        "taumax": "longest pull that snaps the lower thread with the best ball",
+        "d": "stretch of a thread when it snaps"
+      }
+    },
+    "checks": {
+      "cases": {
+        "whichthread": {
+          "swing": {
+            "title": "0.34 s for one swing",
+            "setting": "The 500 g ball on 50 cm of sewing thread.",
+            "reads": "An encyclopedia article gives the formula for a weight on a spring. An additional constant force does not change the time.",
+            "why": "Checks the ball’s clock, by which the border is measured."
+          },
+          "jerk": {
+            "title": "Border at 0.063 s",
+            "setting": "The lightest ball, 50 g, on 1 m of fishing line.",
+            "reads": "A paper says how fast the pull must grow for the lower thread to snap. It leaves the weight out.",
+            "why": "Checks the border between jerk and slow pull. 2 % are allowed, as the ball’s weight is small here, but not zero."
+          },
+          "again": {
+            "title": "From 0.130 s the lower snaps again",
+            "setting": "The same light ball, a slower pull.",
+            "reads": "The same paper finds a second window: it begins where the pull grows half as fast as at the border.",
+            "why": "Checks the first window of slower pulls. 2 % are allowed, as the paper leaves the weight out."
+          },
+          "slow": {
+            "title": "The upper snaps after 0.55 s",
+            "setting": "The values at the start, a pull of 1 s.",
+            "reads": "The upper thread carries the weight and the restoring force, in proportion to the stretch until it snaps.",
+            "why": "Checks the slow pull.",
+            "step": "The ball’s motion is computed in 4000 steps a pull until the upper thread carries 12 N. The last step is halved until it ends exactly there."
+          },
+          "border": {
+            "title": "Border at 0.114 s",
+            "setting": "The ball at the start, a pull just under the border.",
+            "reads": "The same assumptions: equal threads, a pull that grows evenly.",
+            "why": "Checks the border with the ball’s weight in it.",
+            "step": "For many pulls between 0.05 and 0.2 s the motion is computed in steps. If the upper thread snaps before the pull ends, it was too slow, otherwise quick enough. That closes in on the border."
+          },
+          "best": {
+            "title": "With the best ball 0.114 s",
+            "setting": "540 g on 50 cm of sewing thread, a pull just under the border.",
+            "reads": "The same assumptions: equal threads, a pull that grows evenly.",
+            "why": "Checks the longest pull that still snaps the lower thread.",
+            "step": "The mass in the border’s condition is written in terms of u. The time then grows with the square root of u times sin u. Where that is largest, tan u = −u, which Newton’s method solves."
+          }
+        }
+      },
+      "symbols": {
+        "whichthread_T": "time of one swing of the ball",
+        "whichthread_tau": "length of the pull, until the hand pulls as hard as a thread holds",
+        "whichthread_omega": "angular frequency of the ball on the upper thread",
+        "whichthread_k": "spring constant of a thread",
+        "whichthread_m": "mass of the ball",
+        "whichthread_g": "acceleration of free fall, 9.80665 m/s²",
+        "whichthread_Fb": "force at which a thread snaps",
+        "whichthread_x": "how far the ball has moved down",
+        "whichthread_xdd": "the ball’s acceleration downwards",
+        "whichthread_t": "time since the start of the pull",
+        "whichthread_u": "length of the pull, measured by the ball’s swing"
+      }
+    }
+  }
+}

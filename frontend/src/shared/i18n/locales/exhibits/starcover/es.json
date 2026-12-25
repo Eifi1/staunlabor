@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "starcover": {
+      "view_shadow": "A la izquierda la sombra de un asteroide barre una fila de observadores; a la derecha figura para cada uno desde cuándo hasta cuándo faltó la estrella",
+      "view_trick": "Las mismas barras dos veces: a la izquierda, con relojes exactos, forman el contorno de la piedra; a la derecha, con relojes erróneos, están desplazadas",
+      "scene": {
+        "ground": "En el suelo",
+        "record": "La estrella no está",
+        "seconds": "segundos antes y después del centro",
+        "km": "{{km}} km"
+      },
+      "trick": {
+        "right": "Relojes exactos",
+        "wrong": "Relojes erróneos",
+        "size": "Diámetro {{km}} km",
+        "caption": "A la derecha cada reloj falla a su manera, casi siempre hasta 1 s. Cada barra se desliza, ninguna se alarga ni se acorta."
+      },
+      "at": {
+        "night": "De noche, en algún lugar de la Tierra. Veinte personas forman una larga fila y miran todas la misma estrella. Un asteroide pasa delante de ella. A simple vista no se ve, pero su sombra barre el suelo.",
+        "watch": "Para algunos la estrella se apaga unos segundos, para otros no. Cada uno cronometra solo eso. ¿Qué se sabe después de la piedra?"
+      },
+      "play": {
+        "title": "Cronometrar la sombra",
+        "hint": "Deje pasar la sombra. Después desajuste los relojes y observe qué número no se mueve.",
+        "caption": "A la izquierda, desde arriba: la sombra y los observadores, rellenos mientras ven la estrella. A la derecha cada barra es tan larga como el trozo de piedra que tapó la estrella. Con relojes muy erróneos hay barras que se salen del borde.",
+        "pass": "Dejar pasar la sombra",
+        "redraw": "Sortear nuevos errores",
+        "shape": "La piedra",
+        "shapes": {
+          "ellipse": "Óvalo",
+          "twin": "Dos bultos"
+        },
+        "outline": "Mostrar el contorno de la piedra",
+        "outline_hint": "El contorno verdadero, que los observadores no conocen.",
+        "count": "Observadores",
+        "count_hint": "Están repartidos por igual. En el modelo la fila mide una vez y media lo que la piedra.",
+        "clock": "Los relojes fallan en",
+        "clock_hint": "Error típico de un reloj. Afecta igual al principio y al final.",
+        "press": "La pulsación falla en",
+        "press_hint": "Error típico de cada pulsación, unas veces antes y otras después.",
+        "tilt": "Giro de la piedra",
+        "tilt_hint": "Ángulo entre el eje largo y el camino de la sombra.",
+        "length": "Longitud de la piedra",
+        "length_hint": "Lo más largo que puede medir su sombra.",
+        "ratio": "Ancho entre largo",
+        "ratio_hint": "1 es redonda.",
+        "speed": "Velocidad de la sombra",
+        "speed_hint": "Se deduce de las órbitas de la Tierra y del asteroide y se conoce de antemano.",
+        "measured_tile": "Diámetro medido",
+        "measured_note": "±{{km}} km por la pulsación",
+        "measured_none": "hacen falta al menos dos tiempos",
+        "true_tile": "Diámetro verdadero",
+        "time_tile": "Tiempo más largo",
+        "chord_tile": "Trozo de piedra más largo",
+        "strip_tile": "Distancia entre personas",
+        "area_tile": "Área medida de la sombra",
+        "shift_tile": "Desliz por el reloj",
+        "status": {
+          "passing": "La sombra está pasando.",
+          "none": "Nadie comunicó un tiempo. La sombra pasó entre las personas.",
+          "one": "Un solo tiempo: {{time}} s, es decir, {{km}} km de piedra en este lugar. No dice nada más.",
+          "sized": "{{hits}} de {{of}} comunicaron un tiempo útil. Sus tiempos dan {{km}} km de diámetro medio; el verdadero es {{real}} km.",
+          "clock": "Los relojes erróneos han desplazado las barras, no las han alargado.",
+          "press": "La pulsación inexacta alarga o acorta las barras.",
+          "lost": "La sombra pasó sobre alguien, pero no salió ningún tiempo útil: la pulsación fue demasiado inexacta."
+        }
+      },
+      "model": {
+        "shadow": "La estrella está tan lejos que su luz llega en paralelo. Por eso la sombra en la Tierra es tan grande como el propio asteroide. Se mueve a unos kilómetros por segundo. La velocidad exacta la dicen las órbitas.",
+        "chord": "Velocidad por tiempo es una longitud: tanta piedra pasó delante de la estrella. Como cada uno está en otro lugar, cada uno mide otro trozo.",
+        "line": "Si se ponen los trozos uno junto a otro a la distancia correcta, aparece el contorno. Cada trozo representa la franja de suelo alrededor de su persona.",
+        "area": "La suma de todos los trozos por el ancho de una franja da aproximadamente el área de la sombra.",
+        "size": "El diámetro medio es el de un disco redondo con la misma área.",
+        "numbers": "Al empezar, la piedra de la página mide 100 km de largo y 70 km de ancho, y las personas están a 7,5 km unas de otras. Diez de veinte ven desaparecer la estrella, como máximo durante 4,43 s. Son 88,7 km de piedra. Juntos dan un diámetro medio de 83,4 km; el verdadero es 83,7.",
+        "clocks": "Un reloj erróneo desplaza igual el principio y el final. El trozo se desliza hacia delante o hacia atrás en la imagen.",
+        "shift": "Esto es lo que se desliza. A 20 km/s y con 1 s de error ya son 20 km."
+      },
+      "computed": {
+        "solved": "La página calcula con fórmulas cerradas, sin pasos de tiempo. Los errores de los relojes y de la pulsación se sortean de curvas de campana.",
+        "spread": "Así de incierto vuelve la pulsación el diámetro, aproximadamente. Con 0,2 s por pulsación y veinte personas es 1,0 km.",
+        "more": "Con diez personas son 1,5 km, con cuarenta 0,7 km: cuatro veces más personas reducen el error más o menos a la mitad. A eso se añaden los huecos entre las personas.",
+        "left_out": "Se han omitido las nubes, el giro de la piedra, la luz que se curva en el borde y una predicción errónea del camino. Quien cronometra a ojo reacciona hasta 1,5 s tarde, más o menos, con una estrella brillante. Hoy suelen grabar cámaras de vídeo con hora exacta. Y una sombra es plana: no revela el grosor de la piedra en la dirección de la mirada."
+      },
+      "sweet": {
+        "answer": "Se cronometra cuánto tiempo tapa una estrella. La velocidad de la sombra por ese tiempo es la longitud de la piedra en ese lugar. Muchas personas, unas junto a otras, miden muchos de esos trozos, y ellos dibujan su contorno.",
+        "slide": "Lo bonito: para el tamaño los relojes ni siquiera tienen que coincidir. Un reloj erróneo desplaza un trozo, pero no lo alarga. La suma queda igual, y también el área. Solo para la forma tienen que estar bien todos los relojes.",
+        "real": "El 29 de mayo de 1983 se siguió desde 130 lugares cómo el asteroide Palas tapaba una estrella. En julio de 2017, 24 estaciones esperaron la sombra de Arrokoth, mucho más allá de Neptuno. Cinco la encontraron, y sus cinco trozos delataron dos bultos pegados. El 1 de enero de 2019 una sonda pasó de largo y lo confirmó.",
+        "transit_link": "También un planeta lejano se delata al pasar delante de su estrella:",
+        "rubble_link": "De qué están hechos muchos asteroides:"
+      },
+      "symbols": {
+        "L": "longitud de piedra que mide la persona número i",
+        "v": "velocidad de la sombra",
+        "T": "tiempo que falta la estrella para la persona número i",
+        "A": "área de la sombra",
+        "w": "ancho de la franja que representa una persona",
+        "d": "diámetro medio",
+        "x": "distancia que se desliza un trozo",
+        "u": "error de un reloj",
+        "sd": "incertidumbre del diámetro",
+        "s": "error típico de una pulsación",
+        "n": "número de personas que comunicaron un tiempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "starcover": {
+          "diomedes": {
+            "title": "6 segundos para 101,5 km",
+            "setting": "Una piedra redonda de 101,504 km, 16,49 km/s, una persona en el centro.",
+            "reads": "Longitud entre velocidad da el tiempo que falta la estrella.",
+            "why": "Comprueba con una medición real: K. Bender cronometró 6,157 s con el asteroide Diomedes el 1 de noviembre de 2020. El modelo dice 6,155 s."
+          },
+          "central": {
+            "title": "A oscuras durante cuatro imágenes",
+            "setting": "Una piedra redonda de 40 km, 20 km/s, una persona en el centro.",
+            "reads": "Longitud entre velocidad da el tiempo que falta la estrella.",
+            "why": "Comprueba con la planificación para Arrokoth: cuatro imágenes de 0,5 s cada una."
+          },
+          "clock": {
+            "title": "0,86 segundos son 21 km",
+            "setting": "25 km/s, los relojes fallan en 0,86 s.",
+            "reads": "Velocidad por error de tiempo da la distancia que se desliza un trozo.",
+            "why": "Comprueba qué efecto tiene un error de tiempo en el lugar: aquí 21,5 km, en la fuente 21, redondeado."
+          },
+          "mathilde": {
+            "title": "El diámetro de Matilde",
+            "setting": "Una piedra ovalada de 68,1 por 44,0 km, cuarenta personas.",
+            "reads": "En un óvalo el diámetro medio es la raíz de largo por ancho.",
+            "why": "Comprueba el camino por el área: 54,8 km a partir de los tiempos, 54,7 km en la fuente."
+          },
+          "band": {
+            "title": "Tan ancha como la piedra",
+            "setting": "Una piedra redonda de 100 km, cuarenta personas a 3,75 km unas de otras.",
+            "reads": "El número de personas en la sombra por su distancia da el ancho de la banda.",
+            "why": "Comprueba que la banda de sombra es tan ancha como la piedra. Hay 26 personas en ella, es decir, 97,5 km; más fino que una distancia no puede ser."
+          },
+          "slid": {
+            "title": "Relojes erróneos, mismo tamaño",
+            "setting": "Una piedra redonda de 100 km, veinte personas, los relojes fallan en 1 s.",
+            "reads": "La suma de las longitudes por la distancia da el área, y de ella sale el diámetro.",
+            "why": "Comprueba que los relojes erróneos no cambian nada en el diámetro: 100,4 km con ellos y sin ellos.",
+            "step": "Las fuentes dicen que solo sufre la posición de los trozos, no su longitud, y que las áreas formadas por trozos igual de largos son iguales. Cada trozo de una piedra redonda sale del teorema de Pitágoras."
+          }
+        }
+      },
+      "symbols": {
+        "starcover_T": "tiempo que falta la estrella",
+        "starcover_L": "longitud de la piedra en este lugar",
+        "starcover_v": "velocidad de la sombra",
+        "starcover_x": "distancia que se desliza un trozo",
+        "starcover_u": "error del reloj",
+        "starcover_d": "diámetro medio",
+        "starcover_a": "largo del óvalo",
+        "starcover_b": "ancho del óvalo",
+        "starcover_n": "número de personas en la sombra",
+        "starcover_w": "distancia entre las personas",
+        "starcover_Li": "longitud de piedra que mide la persona número i"
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "sofa": {
+      "view_corner": "Desde arriba: un pasillo con una esquina en ángulo recto y el sofá que la dobla",
+      "view_ride": "Visto desde el sofá: está quieto y el pasillo gira a su alrededor",
+      "view_trick": "El área del sofá según el radio del hueco: sube, alcanza su máximo en 0,64 y vuelve a bajar; justo encima queda el sofá de Gerver",
+      "scene": {
+        "width": "pasillo {{m}} m",
+        "area": "{{area}} m²",
+        "passes": "pasa",
+        "stuck": "se atasca"
+      },
+      "trick": {
+        "area": "área en cuadrados de pasillo",
+        "hole": "radio del hueco en anchos de pasillo",
+        "half": "medio disco {{area}}",
+        "best": "mejor hueco {{area}}",
+        "gerver": "Gerver {{area}}",
+        "caption": "Cada punto de la curva es un sofá cuya pieza central es tan larga como el hueco permite."
+      },
+      "at": {
+        "corridor": "Un pasillo gira en ángulo recto y tiene el mismo ancho antes y después. Delante hay un sofá. Se puede empujar y girar, pero no inclinar ni levantar.",
+        "shape": "Visto desde arriba, el sofá es solo una forma plana. ¿Cuánto sitio para sentarse puede tener y aun así doblar la esquina?"
+      },
+      "play": {
+        "title": "Empujar el sofá",
+        "hint": "Empuje el sofá por la esquina. Después alargue la pieza central del auricular y mire qué hueco necesita.",
+        "caption": "El punto es la esquina interior y la línea discontinua, su camino sobre el sofá. En rojo, lo que quedaría dentro de la pared.",
+        "push": "Empujar el sofá",
+        "best": "Mejor hueco",
+        "shape": "La forma",
+        "shapes": {
+          "square": "Cuadrado",
+          "halfdisc": "Medio disco",
+          "handset": "Auricular",
+          "gerver": "Gerver"
+        },
+        "ride": "Acompañar al sofá",
+        "ride_hint": "El sofá queda quieto y gira el pasillo.",
+        "way": "Camino por la esquina",
+        "way_hint": "Empujar a mano, adelante y atrás.",
+        "middle": "Pieza central en anchos de pasillo",
+        "middle_hint": "Cuánto se separan los dos extremos redondos.",
+        "hole": "Radio del hueco en anchos de pasillo",
+        "hole_hint": "Un hueco semicircular en el centro de la parte delantera.",
+        "width": "Ancho del pasillo",
+        "width_hint": "Todas las formas crecen con el pasillo.",
+        "area_tile": "Área del sofá",
+        "squares_tile": "Área en cuadrados de pasillo",
+        "length_tile": "Longitud del sofá",
+        "neck_tile": "Grosor en el centro",
+        "cut_tile": "Cuánto se clavaría la esquina",
+        "status": {
+          "square": "El cuadrado pasa sin girar en absoluto: {{area}} m².",
+          "halfdisc": "El medio disco gira sobre la esquina interior y pasa: {{area}} m².",
+          "gerver": "El sofá de Gerver pasa: {{area}} m². Nadie conoce una forma mayor.",
+          "cut": "Así no pasa. La esquina interior tendría que clavarse {{cut}} cm en el sofá. El radio del hueco debe ser al menos la mitad de la pieza central.",
+          "spare": "Pasa: {{area}} m². El hueco es mayor de lo necesario.",
+          "fits": "Pasa: {{area}} m². El hueco no podría ser menor.",
+          "best": "Pasa: {{area}} m². Con un hueco redondo no se consigue más."
+        }
+      },
+      "model": {
+        "square": "Un cuadrado tan ancho como el pasillo se desliza hasta la pared del fondo y luego sale de lado. Nunca gira. Medio disco es mayor porque gira: su centro queda en la esquina interior y su borde roza las paredes exteriores.",
+        "half": "El área del medio disco. Su radio es el ancho del pasillo. Con 1 m son 1,57 m².",
+        "handset": "Ahora se corta el medio disco en dos, se separan las mitades y se rellena el espacio con una pieza central. Al girar, los extremos redondos tocan las dos paredes exteriores, y eso fija dónde está la esquina interior: dentro del sofá. Así que ahí hace falta un hueco. John Hammersley propuso una forma así en 1968. Parece un viejo auricular de teléfono.",
+        "path": "El camino de la esquina interior, visto desde el sofá y medido desde el centro de su parte delantera: un semicírculo sobre la pieza central. Cuando el sofá ha girado φ, la esquina ya ha avanzado el doble.",
+        "fits": "El hueco debe contener todo ese semicírculo; si no, el sofá se atasca al girar.",
+        "area": "Dos cuartos de disco más la pieza central, menos el hueco semicircular.",
+        "best": "Aquí se equilibran ganancia y pérdida. Si el radio crece un poco, la pieza central puede crecer el doble, y el hueco quita πr veces ese poco. Son iguales con r = 2/π, es decir, 0,64 anchos de pasillo."
+      },
+      "computed": {
+        "solved": "La página usa fórmulas cerradas, sin pasos de tiempo. Dibuja el contorno punto por punto, y de los puntos sale el área.",
+        "largest": "Así de grande es el auricular con el mejor hueco: 2,2074 cuadrados del ancho del pasillo.",
+        "gerver": "Para el sofá de Gerver la página toma los números de Dan Romik (2016). Allí el camino de la esquina interior consta de cinco tramos en vez de un semicírculo. Donde las paredes tocan el sofá por el camino está su borde.",
+        "left_out": "Queda fuera lo que tienen los muebles de verdad: altura, patas y cojines blandos. Un sofá real se puede inclinar, levantar o poner de pie. Y aquí todo encaja al milímetro; en la realidad hace falta algo de holgura."
+      },
+      "sweet": {
+        "answer": "En un pasillo de 1 m de ancho, un sofá plano de 2,22 m² dobla la esquina. Es más del doble que el cuadrado, y no se conoce una forma mayor.",
+        "hole": "El truco es quitar algo. Al girar, la esquina interior dibuja un arco en el sofá. Si se recorta, el sofá puede ser más largo, y eso al principio aporta más de lo que cuesta el hueco.",
+        "gerver": "El hueco redondo no es del todo lo mejor. En 1992 Joseph Gerver encontró una forma algo más de medio por ciento mayor. Su borde consta de 3 tramos rectos y 15 curvos.",
+        "proof": "Durante mucho tiempo no se supo si cabía uno mayor. Un cálculo de 2018 solo muestra que como mucho se llega a 2,37 cuadrados de pasillo. En noviembre de 2024 Jineon Baek presentó una demostración de 119 páginas de que el sofá de Gerver es el mayor. En diciembre de 2026 Jerry Anunrojwong llegó al mismo resultado en un trabajo sobre pasillos de cualquier ángulo. Ambos trabajos han aparecido como prepublicaciones.",
+        "rupert_link": "Otra cosa que pasa por una abertura por la que no parece caber:"
+      },
+      "symbols": {
+        "A": "área del sofá",
+        "w": "ancho del pasillo",
+        "m": "longitud de la pieza central en anchos de pasillo",
+        "r": "radio del hueco en anchos de pasillo",
+        "x": "posición de la esquina interior a lo largo de la parte delantera, en anchos de pasillo",
+        "y": "posición de la esquina interior desde delante hacia atrás, en anchos de pasillo",
+        "phi": "ángulo que ha girado el sofá"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sofa_A": "área del sofá",
+        "sofa_w": "ancho del pasillo",
+        "sofa_m": "longitud de la pieza central en anchos de pasillo",
+        "sofa_r": "radio del hueco en anchos de pasillo",
+        "sofa_d": "profundidad que la esquina se clavaría en el sofá",
+        "sofa_G": "área del sofá de Gerver en cuadrados de pasillo, 2,21953166"
+      },
+      "cases": {
+        "sofa": {
+          "half": {
+            "title": "El medio disco",
+            "setting": "Medio disco, pasillo de 1 m de ancho.",
+            "reads": "Medio círculo con el ancho del pasillo como radio.",
+            "why": "Comprueba el área que la página obtiene del contorno dibujado: 1,571 m²."
+          },
+          "family": {
+            "title": "Auricular con un hueco menor",
+            "setting": "Pieza central 1, hueco 0,5, pasillo de 1 m de ancho.",
+            "reads": "Dos cuartos de disco y la pieza central, menos el hueco.",
+            "why": "Comprueba la fórmula de Hammersley con una forma que no es la mejor: 2,178 m²."
+          },
+          "largest": {
+            "title": "El mejor hueco redondo",
+            "setting": "Pieza central 4/π, hueco 2/π, pasillo de 1 m de ancho.",
+            "reads": "El medio disco más lo que aporta el mejor hueco.",
+            "why": "Comprueba el sofá de Hammersley de 1968: 2,207 m²."
+          },
+          "gerver": {
+            "title": "El sofá de Gerver",
+            "setting": "La forma de Gerver, pasillo de 1 m de ancho.",
+            "reads": "El número de la fuente por el ancho del pasillo al cuadrado.",
+            "why": "Comprueba el contorno de 18 tramos: su área es 2,2195 m², como en la fuente."
+          },
+          "stuck": {
+            "title": "El hueco es demasiado pequeño",
+            "setting": "Pieza central 1, hueco 0,3, pasillo de 1 m de ancho.",
+            "reads": "Media pieza central menos el radio del hueco, por el ancho del pasillo.",
+            "why": "Comprueba cuánto se clavaría la esquina: 0,2 m. Este sofá tendría 2,43 m², pero no pasa.",
+            "step": "La fuente dice que las paredes exteriores tocan dos cuartos de círculo de radio 1. A 45° estas paredes se encuentran a 0,5 + √2 sobre el centro de la parte delantera. La esquina interior está √2 más abajo, en 0,5. El hueco solo llega a 0,3."
+          },
+          "narrow": {
+            "title": "Un pasillo más estrecho",
+            "setting": "La forma de Gerver, pasillo de 0,8 m de ancho.",
+            "reads": "El número de la fuente por el ancho del pasillo al cuadrado.",
+            "why": "Comprueba lo rápido que se pierde sitio: un quinto menos de ancho deja solo 1,42 m², algo más de un tercio menos.",
+            "step": "Una fuente da el área para un pasillo de ancho 1. La otra dice que las áreas de figuras semejantes van con el cuadrado de las longitudes. 0,8 al cuadrado es 0,64."
+          }
+        }
+      }
+    }
+  }
+}

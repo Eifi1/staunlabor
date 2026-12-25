@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "fuse": {
+      "at": {
+        "wire": "Inside a fuse is a thin metal wire. When too much current flows, it melts and breaks the circuit. After that the fuse is used up.",
+        "cable": "Behind it a cable carries the same current through the wall. Its copper gets warm too, and its PVC covering bears only 70 °C for good.",
+        "you": "Set a current and switch it on. Which comes to its end first, the wire or the cable?"
+      },
+      "view_scene": "Above, the wire of the fuse between two clamps; below it the cable in its covering; for each its temperature and a bar up to its limit",
+      "view_times": "How long the wire and the cable stand a current, and how long it has been flowing",
+      "view_trick": "How long a wire of 0.5 mm, one of 0.8 mm and the cable stand a current: the thicker wire lies above the cable between 33 and 62 A",
+      "scene": {
+        "wire": "Wire of the fuse",
+        "cable": "Copper in the cable"
+      },
+      "chart": {
+        "axis_time": "Time to the limit",
+        "axis_current": "Current in amperes",
+        "wire": "Wire {{mm}} mm",
+        "cable": "Cable {{mm2}} mm²",
+        "caption": "How long the wire takes to melt, and the cable (dashed) to reach 160 °C. Each mark on the axes is a multiple of the one before. The dot climbs for as long as your current flows; the curve it meets first belongs to the one that ends first.",
+        "trick_caption": "Two wires in front of the same cable. The thin one is faster than the cable at every current. The thick one is too in a short circuit, but not between 33 and 62 A."
+      },
+      "play": {
+        "title": "Which ends first?",
+        "hint": "Switch it on. Then try 25, 29 and 566 A. Last of all, take a wire of 0.8 mm at 40 A.",
+        "switch_on": "Switch on",
+        "cable": "Cable",
+        "cable_15": "1.5 mm²",
+        "cable_25": "2.5 mm²",
+        "caption": "The copper of wire and cable is drawn to one scale. The bars show how far each has come from the room’s 20 °C to its limit.",
+        "slower": "Time runs {{n}} times slower here than in reality.",
+        "faster": "Time runs {{n}} times faster here than in reality.",
+        "real_time": "This runs in real time.",
+        "current": "Current",
+        "current_hint": "It flows through the wire and the cable alike. A few hundred amperes stand for a short circuit here.",
+        "wire": "Thickness of the wire",
+        "wire_hint": "The thicker it is, the more current it takes to melt it.",
+        "bears": "Wire bears for good",
+        "bears_note": "bare in air, after Preece",
+        "lasting": "Cable bears for good",
+        "lasting_note": "in free air, up to 70 °C",
+        "melts": "Wire melts after",
+        "burns": "Cable reaches 160 °C after",
+        "never": "never",
+        "melt_a2s": "Current² times time, wire",
+        "cable_a2s": "Current² times time, cable",
+        "status": {
+          "off": "Switched off. Wire and cable are at 20 °C.",
+          "warms": "{{amps}} A are flowing. Wire and cable are getting warmer.",
+          "wire": "After {{time}} the wire is at its melting point and breaks the current. The cable got to {{cable}} °C.",
+          "cable": "After {{time}} the cable is at 160 °C. The wire is at {{wire}} °C and still holds: like this it does not protect the cable.",
+          "rests": "Nothing melts. The wire stays at {{wire}} °C and the cable at {{cable}} °C, which it bears for good.",
+          "rests_hot": "The wire holds, at {{wire}} °C. The cable stays at {{cable}} °C, and that is more than it bears for good."
+        }
+      },
+      "model": {
+        "answer": "The fuse in the fuse box protects the cable above all. Its thin wire is the weakest point on purpose: it should be gone before the cable in the wall gets too hot. In many homes a switch that trips by itself does this job today; this page shows the wire.",
+        "balance_intro": "A current warms every wire, and the air cools it. Whatever heat is left over makes it hotter.",
+        "balance": "On the left is how fast a metre of wire warms up. On the right the current brings heat, the more the hotter the copper already is, because its resistance grows. What goes to the surroundings is taken off.",
+        "preece_intro": "With a weak current, heating and cooling balance and the wire stays warm. At one particular current that balance would lie exactly at the melting point.",
+        "preece": "This is the current a bare copper wire in air can only just bear. William Preece found the number by experiment in 1888; converted to millimetres it is about 80.",
+        "preece_numbers": "A wire of 0.5 mm therefore bears 28.3 A. At 28 A it never melts in the model, at 29 A after 18 s. The cable with 1.5 mm² already ends up above 70 °C from 21.8 A on, at 90 °C with 25 A. In this range the wire still holds, and the cable gets warmer than is good for it. The 21.8 A hold for a cable in free air; enclosed in a wall it gets rid of its heat less well and bears less.",
+        "integral_intro": "With a very strong current it all goes so fast that hardly any heat gets away. Then only one thing counts: how much copper there is to warm.",
+        "integral": "Current squared times time is then a fixed number for every wire. It depends only on the metal and the cross-section, not on the length. Twice the current, a quarter of the time.",
+        "integral_numbers": "To reach its melting point the 0.5 mm wire needs about 3200 A²s, the cable with 1.5 mm² about 50,000 to reach 160 °C. At 566 A, twenty times what the wire bears, it gets there after 10 ms. At 29 A it takes 15,100 A²s, because most of the heat is lost to the air.",
+        "person": "Currents that are dangerous to people are much smaller. A wire that bears 28 A notices nothing of them. Another switch watches for those:",
+        "inrush": "A wire that is meant to get hot, and still sometimes burns through:"
+      },
+      "symbols": {
+        "C": "heat a metre of conductor takes up per degree",
+        "theta": "temperature above the room’s",
+        "I": "current",
+        "R": "resistance of a metre at 20 °C",
+        "alpha": "growth of the resistance per degree, 0.00393",
+        "G": "heat a metre gives off per degree above the room",
+        "I0": "current the wire can only just bear for good",
+        "d": "thickness of the wire",
+        "t": "time",
+        "A": "cross-section",
+        "K": "fixed number for the metal; copper from 20 °C to its melting point: about 83,000",
+        "a": "warming in the first instant",
+        "b": "how fast the warming slackens"
+      },
+      "computed": {
+        "closed": "The same equation holds for the wire and the cable, only with other numbers. It can be solved in one go. On the screen every run takes five seconds, however long it would be in reality.",
+        "time": "This is how long it takes until the conductor is ϑ warmer than the room. If b times ϑ is as large as a or larger, it never gets that far.",
+        "sources": "The wire loses just enough heat for Preece’s current to hold it at the melting point. The cable loses just enough to reach 70 °C in air at 30 °C with 19.5 A in 1.5 mm² or 25 A in 2.5 mm². These values and the 160 °C for a short circuit are in a data sheet of Bayerische Kabelwerke after HD 603 S1. The room is at 20 °C here.",
+        "real": "A real fuse is more than a bare wire: its element is specially shaped and often lies in quartz sand. According to the maker Mersen, one for 25 A must stand 52 A for ten seconds under IEC 60269, and break 260 A within 0.1 s. In the model a bare wire that bears 40 A for good would stand the 52 A for only 5.1 s, and would need 0.12 s at 260 A.",
+        "left_out": "The reckoning goes up to the melting point. Melting the wire right through takes about a quarter more time in a short circuit, and after that an arc still burns briefly. The clamps cool a short wire from its ends, so it bears more than the one in the model, which has no ends. The heat taken up by the cable’s covering is left out too, so a real cable heats up more slowly. And the 160 °C hold for short circuits, not for a long overload. And the current flows evenly here; alternating current from the mains rises and falls once in every hundredth of a second."
+      },
+      "sweet": {
+        "trick": "Nobody has to measure how hot the cable in the wall is. The same current flows through the fuse, and its wire is so thin that it goes through the same thing much faster.",
+        "middle": "If someone puts in a wire that is too thick, a short circuit does not show it: one of 0.8 mm melts after 85 ms at 500 A in the model, well before the cable with 1.5 mm². Between 33 and 62 A, though, the cable reaches its limit first. At 40 A it has got to 160 °C after 52 s. The wire is at 185 °C by then and would never melt.",
+        "why": "In a short circuit only the amount of copper to be warmed counts; there, in the model, the wire could have a little over half the cable’s cross-section. At a moderate overload it counts how well each gets rid of its heat. A bare wire may glow and gives off a lot in doing so; the cable in its covering may not."
+      }
+    },
+    "checks": {
+      "cases": {
+        "fuse": {
+          "preece": {
+            "title": "What the wire can only just bear: 28.3 A",
+            "setting": "Wire 0.5 mm. We look for the smallest current that brings it to the melting point at all; 29 A is set.",
+            "reads": "Preece’s formula with his number for copper, 10,244, and the thickness in inches, as Brooks and Adam give it.",
+            "why": "Checks that at small currents the reckoning really tips over where Preece says."
+          },
+          "onderdonk": {
+            "title": "Short circuit at 1000 A: 3.2 ms",
+            "setting": "Wire 0.5 mm, 1000 A.",
+            "reads": "Onderdonk’s equation without any cooling, as Brooks writes it for copper starting at 20 °C. The cross-section is in squares of a thousandth of an inch.",
+            "why": "Checks the fast end. Brooks rounds and takes slightly different values for copper, so 1 % is allowed."
+          },
+          "second": {
+            "title": "One second to 160 °C",
+            "setting": "Cable with 1.5 mm², 225 A, that is 150 A per square millimetre, starting at 20 °C. The wire, at 1.5 mm, is thick enough to last longer.",
+            "reads": "The table after HD 603 S1 gives 150 A/mm² for one second, for copper in PVC starting at 20 °C.",
+            "why": "Checks the cable against a published value. The table is rounded to whole amperes and reckons without losses; 2 % is allowed."
+          },
+          "sixteen": {
+            "title": "Twice as thick: 16 times as long",
+            "setting": "Wire 1 mm against 0.5 mm, both at 1000 A.",
+            "reads": "According to German Wikipedia the melting integral depends only on the cross-section and the material. The cross-section is four times as large, its square sixteen times.",
+            "why": "Checks that the cross-section counts squared. The thicker wire takes longer and loses a little heat meanwhile; 1 % is allowed."
+          },
+          "lasting": {
+            "title": "What holds the cable at 160 °C: 32.1 A",
+            "setting": "Cable with 1.5 mm². We look for the smallest current that ever brings it to 160 °C; 33 A and a wire of 0.8 mm are set.",
+            "reads": "The table after HD 603 S1: 19.5 A for 70 °C in air at 30 °C, and 160 °C as the limit.",
+            "why": "Checks the cable at the slow end.",
+            "step": "19.5 A hold the copper 40 degrees above the air. For 140 degrees above the room it takes 140/40 times as much heat, and the resistance is then larger in the ratio 1.550 to 1.197. The square root of that times 19.5 A gives 32.05 A."
+          },
+          "double": {
+            "title": "Twice what it bears: 1.2 s",
+            "setting": "Wire 0.5 mm, 56.6 A, twice 28.3 A.",
+            "reads": "The heat balance of Brooks and Adam, with a loss that grows with the temperature and fits Preece’s current.",
+            "why": "Checks the closed solution where heating and cooling both count.",
+            "step": "For 2000 small steps of temperature we work out how long each takes: heat per degree, divided by what is left of the heating after the loss. The sum is the time."
+          }
+        }
+      },
+      "symbols": {
+        "fuse_I0": "current the wire can only just bear for good",
+        "fuse_d_inch": "thickness of the wire in inches",
+        "fuse_t": "time to the melting point",
+        "fuse_A_mil": "cross-section in squares of a thousandth of an inch",
+        "fuse_I": "current",
+        "fuse_t_cable": "time to 160 °C",
+        "fuse_j": "current per cross-section that the cable stands for one second",
+        "fuse_S": "copper cross-section of the cable",
+        "fuse_t12": "times of the thin and the thick wire",
+        "fuse_A12": "cross-sections of the thin and the thick wire",
+        "fuse_I_hold": "current that holds the cable at 160 °C for good",
+        "fuse_IZ": "current from the table, for 70 °C in air at 30 °C",
+        "fuse_alpha": "growth of the resistance per degree, 0.00393",
+        "fuse_theta": "temperature above the room’s",
+        "fuse_theta_melt": "melting point above the temperature of the room",
+        "fuse_C": "heat a metre of wire takes up per degree",
+        "fuse_P": "heating minus loss, for one metre",
+        "fuse_R": "resistance of a metre at 20 °C",
+        "fuse_G": "heat a metre gives off per degree"
+      }
+    }
+  }
+}

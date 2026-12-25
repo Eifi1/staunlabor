@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "gravitytunnel": {
+      "at": {
+        "hole": "Un puits droit traverse la Terre jusqu’à l’autre côté, sans air à l’intérieur. On y lâche une capsule. Personne n’en a jamais creusé : le forage le plus profond descend à 12,3 km, et il y a 6371 km jusqu’au centre de la Terre. Ici, la capsule tombe à l’écran.",
+        "race": "Au même instant, une deuxième capsule tombe dans un tunnel dont vous choisissez l’extrémité, par exemple un lieu du même continent. Laquelle arrive la première ?"
+      },
+      "view_uniform": "Deux tunnels à travers une Terre partout aussi dense",
+      "view_layered": "Deux tunnels à travers la Terre en couches",
+      "view_time": "Durée de la chute selon la distance entre les extrémités du tunnel",
+      "view_pull": "Attraction de la Terre selon la distance au centre",
+      "legend": {
+        "yours": "votre tunnel",
+        "middle": "par le centre",
+        "satellite": "satellite au ras du sol"
+      },
+      "chart": {
+        "distance": "distance au sol (km)",
+        "time": "durée de la chute (min)",
+        "from_middle": "distance au centre (km)",
+        "pull": "attraction (au sol = 1)",
+        "uniform": "densité égale",
+        "layered": "en couches",
+        "caption": "Votre tunnel est le point. En tirets : la Terre partout aussi dense. En trait plein : la Terre en couches. L’axe du temps ne commence qu’à 37 minutes."
+      },
+      "play": {
+        "title": "Deux capsules en chute",
+        "hint": "Déplacez l’extrémité de votre tunnel ou changez de Terre, et les deux capsules retombent.",
+        "earth": "La Terre est",
+        "earths": {
+          "uniform": "partout aussi dense",
+          "layered": "en couches, comme la vraie"
+        },
+        "pace": "En une seconde passent",
+        "pace_of": "{{m}} min",
+        "through_middle": "Creuser par le centre",
+        "distance": "Jusqu’à l’autre bout",
+        "distance_hint": "Mesurée au sol, pas dans le tunnel. À 20 015 km, l’extrémité se trouve de l’autre côté de la Terre.",
+        "caption": "Les deux tunnels commencent en haut. La ligne en tirets reporte la hauteur du satellite sur le tunnel central. Les tunnels très courts ne sont ici qu’une tache au bord supérieur.",
+        "time_tile": "Votre tunnel dure",
+        "middle_tile": "Par le centre, cela dure",
+        "speed_tile": "Vitesse maximale, au milieu du tunnel",
+        "length_tile": "Longueur du tunnel",
+        "deepest_tile": "Point le plus profond",
+        "dip_note": "pente au départ {{deg}}°",
+        "status": {
+          "same": "Dans la Terre partout aussi dense, tout tunnel droit dure le même temps : {{t}} minutes.",
+          "longer": "Dans la Terre en couches, votre capsule met {{t}} minutes, {{d}} minutes de plus que celle qui passe par le centre.",
+          "least": "Dans la Terre en couches, il faut {{t}} minutes. Aucun tunnel droit n’est nettement plus rapide."
+        }
+      },
+      "model": {
+        "answer": "Sans air, on tomberait de l’autre côté en un peu plus de 38 minutes, si l’on tient compte des couches de la Terre. Si elle était partout aussi dense, il faudrait 42,2 minutes. À l’autre bout, on s’arrête un instant. Qui ne s’y accroche pas retombe.",
+        "hollow": "En chemin, seule la partie de la Terre plus proche du centre que vous attire encore. La coquille au-dessus de vous tire de tous les côtés, et cela s’annule exactement. Au centre, plus rien n’attire.",
+        "pull": "Voilà avec quelle force la Terre attire à la distance r du centre. Seule compte la masse située plus à l’intérieur, m(r).",
+        "swing": "Dans la Terre partout aussi dense : l’accélération le long d’un tunnel droit croît avec la distance au milieu du tunnel et pointe toujours vers lui. C’est l’équation d’un ressort, et la capsule oscille. La distance à laquelle le tunnel passe du centre de la Terre n’y figure pas.",
+        "time": "Une demi-oscillation mène d’un bout à l’autre. Avec 6371 km et 9,82 m/s², il faut 42,2 minutes, pour tout tunnel droit.",
+        "satellite": "Un satellite qui tournerait au ras du sol, s’il n’y avait pas d’air, met le même temps pour atteindre l’autre côté. Dans la Terre partout aussi dense, la capsule du tunnel central reste toujours à sa hauteur et, au centre, elle va aussi vite que lui : 7,9 km/s.",
+        "layers": "La vraie Terre est bien plus dense à l’intérieur qu’à l’extérieur. L’attraction ne faiblit donc pas en allant vers le noyau : à son bord, à 2891 km de profondeur, elle vaut 1,09 fois celle du sol. Par le centre, la capsule atteint 9,9 km/s et arrive après 38,2 minutes. Les tunnels courts restent près de la surface, où les deux Terres diffèrent à peine : à 3000 km, il faut 42,0 minutes.",
+        "air": "Avec de l’air dans le tunnel, cela ne marcherait pas. Deux physiciens l’ont calculé pour de l’azote et une capsule de la taille et de la forme d’un Airbus A380 : il faudrait près de deux ans rien que pour atteindre le centre. Et si profond, le gaz deviendrait solide sous sa propre pression.",
+        "orbit": "À quelle vitesse il faut aller pour tomber autour de la Terre sans tunnel, c’est ce que montre",
+        "core": "Comment on connaît les couches alors que personne n’y est jamais allé, c’est ce que montre"
+      },
+      "computed": {
+        "shells": "La Terre en couches est le modèle de référence de Dziewonski et Anderson (1981), tiré des ondes sismiques et des vibrations de la Terre. Il donne la densité à chaque profondeur. On calcule avec dix coquilles, dont la plus extérieure est un océan de 3 km. Les deux Terres ont le même rayon et la même masse.",
+        "speed": "La vitesse de la capsule en un point résulte de l’attraction sur toute la descente. Seule compte la distance de ce point au centre de la Terre, pas le chemin suivi.",
+        "phase": "Le temps est la somme de tous les bouts de chemin, chacun divisé par sa vitesse. Aux extrémités du tunnel, la vitesse est nulle. Si l’on compte un angle φ au lieu du chemin, cela ne gêne pas : on calcule 720 pas égaux jusqu’au milieu du tunnel, le reste est l’image dans un miroir.",
+        "same": "Dans la Terre partout aussi dense, l’angle φ croît régulièrement avec le temps. C’est l’angle dont le satellite a avancé.",
+        "left_out": "On laisse de côté la rotation de la Terre : elle presserait la capsule contre la paroi, sauf dans un tunnel allant d’un pôle à l’autre. Le frottement, l’air et l’aplatissement de la Terre manquent aussi. La chaleur et la pression des profondeurs ne laisseraient ouvert aucun tunnel de ce genre."
+      },
+      "sweet": {
+        "trick": "Pourquoi un tunnel court dure-t-il aussi longtemps qu’un long ? Il est plus plat, la capsule part donc moins vivement. Dans la Terre partout aussi dense, tout s’accorde exactement : deux fois plus court, c’est deux fois moins d’accélération et, à chaque endroit correspondant, une vitesse deux fois moindre. Moitié du chemin, moitié de la vitesse, même temps.",
+        "real": "Dans la Terre en couches, le compte n’y est plus. L’attraction y est plus forte à chaque profondeur qu’elle ne le serait à densité égale. Plus un tunnel descend, plus la capsule en profite.",
+        "caption": "Avec quelle force la Terre attire : à gauche en son centre, à droite au sol. Le coude du trait plein est le bord du noyau."
+      },
+      "symbols": {
+        "gr": "attraction de la Terre à la distance r du centre",
+        "G": "constante de gravitation",
+        "m": "masse plus proche du centre que r",
+        "r": "distance au centre de la Terre",
+        "s": "position dans le tunnel, mesurée depuis son milieu",
+        "g": "accélération de la chute au sol, 9,82",
+        "R": "rayon de la Terre, 6371 km",
+        "T": "durée de la chute d’un bout à l’autre",
+        "v": "vitesse de la capsule",
+        "sdd": "accélération de la capsule le long du tunnel",
+        "H": "moitié de la longueur du tunnel",
+        "phi": "angle qui donne la position dans le tunnel : 0 au départ, π/2 en son milieu"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "gravitytunnel_gr": "attraction de la Terre à la distance r du centre",
+        "gravitytunnel_m": "masse plus proche du centre que r",
+        "gravitytunnel_r": "distance au centre de la Terre",
+        "gravitytunnel_s": "position dans le tunnel, mesurée depuis son milieu",
+        "gravitytunnel_g": "accélération de la chute au sol, 9,82",
+        "gravitytunnel_R": "rayon de la Terre, 6371 km",
+        "gravitytunnel_T": "durée de la chute d’un bout à l’autre",
+        "gravitytunnel_v": "vitesse de la capsule",
+        "gravitytunnel_t": "point le plus profond du tunnel",
+        "gravitytunnel_D": "distance entre les extrémités, au sol",
+        "gravitytunnel_M": "masse de toute la Terre"
+      },
+      "cases": {
+        "gravitytunnel": {
+          "even": {
+            "title": "À travers la Terre partout aussi dense",
+            "setting": "Terre partout aussi dense, l’extrémité à 9000 km.",
+            "reads": "Wikipédia, « Gravity train » : le voyage dure 2530,30 secondes, près de 42,2 minutes.",
+            "why": "Vérifie la demi-oscillation sur un tunnel en biais qui ne passe pas par le centre. La source ne donne pas ses valeurs de g et R, un quart de seconde est donc admis."
+          },
+          "layered": {
+            "title": "À travers la Terre en couches",
+            "setting": "Terre en couches, le tunnel par le centre.",
+            "reads": "A. R. Klotz, 2015 : 38 minutes et 11 secondes, soit 2291 secondes.",
+            "why": "Vérifie à la fois les dix coquilles et la durée de la chute. Klotz a calculé pas à pas à partir de valeurs de table, cette page à partir des formules de la densité."
+          },
+          "paris": {
+            "title": "De Londres à Paris",
+            "setting": "L’extrémité à 350 km.",
+            "reads": "Wikipédia, « Gravity train » : le tunnel droit descend au plus à 2,4 km.",
+            "why": "Vérifie la géométrie du tunnel en biais. La source donne deux chiffres, un demi pour cent est donc admis."
+          },
+          "pull": {
+            "title": "Au bord du noyau",
+            "setting": "Terre en couches, à 3480 km du centre.",
+            "reads": "A. R. Klotz, 2015 : sous la surface, l’attraction croît jusqu’à environ 1,09 g.",
+            "why": "Vérifie l’attraction là où elle est la plus forte. La source arrondit au centième."
+          },
+          "orbit": {
+            "title": "Aussi vite que le satellite",
+            "setting": "Terre partout aussi dense, le tunnel par le centre.",
+            "reads": "La vitesse au centre est celle d’un satellite au ras du sol, 7,91 km/s.",
+            "why": "Vérifie la vitesse maximale. Klotz dit seulement « près de 8 km/s », mais ajoute qu’elle est égale à celle de l’orbite circulaire.",
+            "step": "Sur l’orbite circulaire, l’attraction retient le satellite : v²/R = g, donc v = √(g·R) avec 9,82 m/s² et 6371 km. En allant vers le centre, la capsule gagne v² = 2·(g·R/2), la même chose."
+          },
+          "stepped": {
+            "title": "Un quart d’heure pas à pas",
+            "setting": "Terre en couches, l’extrémité à 9000 km, après 900 secondes.",
+            "reads": "Calculée pas à pas à partir de l’attraction, la capsule est alors encore à 1713 km du milieu du tunnel.",
+            "why": "Vérifie où se trouve la capsule en chemin, et pas seulement son arrivée. Ce sont deux manières différentes de calculer la même chute.",
+            "step": "De l’attraction g(r), seule la part s/r agit le long du tunnel. On fait ainsi avancer position et vitesse seconde par seconde, depuis le repos au bout du tunnel, selon Runge et Kutta."
+          }
+        }
+      }
+    }
+  }
+}

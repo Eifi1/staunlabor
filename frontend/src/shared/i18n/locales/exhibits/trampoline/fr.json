@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "trampoline": {
+      "at": {
+        "mat": "Quelqu’un saute sur un trampoline, vingt sauts de suite. La toile s’enfonce et repousse comme un ressort. La flèche de couleur montre sa poussée, la flèche courte à gauche le poids du corps.",
+        "you": "Lancez les sauts et regardez-les grandir. Changez ensuite le moment où les jambes se tendent. Que reste-t-il du gain de hauteur si elles se tendent dès le contact ?",
+        "real": "Tout est calculé, la figure est une esquisse. De vraies jambes ont besoin de temps pour se tendre, et les bras aident."
+      },
+      "view_scene": "Quelqu’un au-dessus d’un trampoline : la toile est enfoncée, une longue flèche montre sa poussée, une courte le poids du corps. À droite, une échelle de hauteur",
+      "view_chart": "La hauteur de chaque saut sous forme de point, du premier au vingtième",
+      "view_trick": "La hauteur gagnée par les jambes selon le moment de l’extension : un arc, le plus haut au milieu",
+      "scene": {
+        "standing": "debout"
+      },
+      "chart": {
+        "axis_height": "hauteur, en m",
+        "axis_jumps": "sauts",
+        "caption": "La hauteur atteinte après chaque saut. Sur la ligne en tirets, gain et perte seraient égaux ; si elle est trop loin, elle n’est pas dessinée."
+      },
+      "trick": {
+        "axis_lift": "hauteur gagnée, en cm",
+        "axis_moment": "moment de l’extension",
+        "ground": "sur sol ferme : {{cm}} cm",
+        "touch": "contact",
+        "deepest": "point le plus bas",
+        "leave": "envol",
+        "caption": "La même extension de 7 cm, après une chute de 2 m. En tirets : ce qu’elle apporte si l’on se tend lentement sur un sol ferme."
+      },
+      "play": {
+        "title": "Sauter",
+        "hint": "Lancez les sauts ou parcourez-les à la main. Au début, l’image montre le dernier saut, la toile au plus bas.",
+        "caption": "Flèche de couleur : poussée de la toile, en poids du corps. Flèche courte : le poids. Point : le centre de masse. En tirets sur l’échelle : la hauteur atteinte après ce saut. L’image est à l’échelle.",
+        "stretch": "Extension des jambes",
+        "stretch_hint": "De combien les jambes se tendent sur la toile à chaque saut. En l’air, elles se replient.",
+        "moment": "Moment de l’extension",
+        "moment_hint": "0 % est le contact, 50 % le point le plus bas, 100 % l’envol.",
+        "loss": "Perte par saut",
+        "loss_hint": "Cette part de l’énergie du mouvement se perd à chaque saut. Les 15 % sont supposés.",
+        "mass": "Masse",
+        "mass_hint": "Un corps plus lourd enfonce davantage la même toile, mais elle le repousse avec moins de fois son poids.",
+        "first": "Hauteur de la première chute",
+        "first_hint": "À quelle hauteur au-dessus de la position debout commence le premier saut.",
+        "at": "Sauts jusqu’ici",
+        "at_hint": "À la main à travers tous les sauts, de sommet en sommet.",
+        "tiles": "Saut {{number}}",
+        "peak_tile": "Plus forte poussée de la toile",
+        "peak_note": "poids du corps",
+        "deep_tile": "Toile au plus bas",
+        "deep_note": "{{time}} s après le contact",
+        "work_tile": "Travail des jambes",
+        "lift_tile": "Hauteur gagnée par les jambes",
+        "lost_tile": "Hauteur perdue",
+        "contact_tile": "Temps sur la toile",
+        "flight_tile": "Temps en l’air",
+        "level_tile": "Gain égal à la perte",
+        "level_note": "à cette hauteur",
+        "level_none": "sans perte, cette hauteur n’existe pas",
+        "status": {
+          "start": "Avant le premier saut : {{from}} m au-dessus de la position debout.",
+          "jump": "Saut {{number}}, depuis {{from}} m : la toile pousse jusqu’à {{peak}} fois le poids du corps. Les jambes apportent {{lift}} cm, {{lost}} cm se perdent. On monte ensuite à {{next}} m.",
+          "end": "Nombre de sauts : {{number}}. On monte maintenant à {{next}} m.",
+          "floor": "Au saut {{number}}, la toile descendrait de {{deep}} m. Mais il n’y a que 1,15 m sous elle : le modèle s’arrête ici."
+        }
+      },
+      "sweet": {
+        "trick": "Les jambes fournissent un travail quand elles se tendent contre une force. Plus la toile pousse, plus il y a de travail dans la même extension. Au point le plus bas du dernier saut, elle pousse dans ce modèle avec neuf fois le poids du corps. C’est pourquoi 7 cm d’extension y donnent 66 cm de hauteur.",
+        "moment": "Tout dépend du moment. Après une chute de 2 m, l’extension apporte 54 cm au point le plus bas, mais seulement 2 cm au contact ou à l’envol. Sur un sol ferme, une extension lente de 7 cm élève le corps de 7 cm.",
+        "grows": "Chaque saut grandit ainsi à partir du précédent : une chute de plus haut enfonce davantage la toile, elle repousse plus fort, et les jambes apportent plus. En vingt sauts, on passe de 30 cm à 3,3 m. Sans extension, il ne resterait presque rien à la fin."
+      },
+      "model": {
+        "intro": "Le modèle prend la toile pour un ressort sans masse. Elle pousse, mais ne tire jamais : dès qu’elle est de nouveau plate, le corps vole librement.",
+        "mat": "Plus la toile est enfoncée, plus elle pousse. N dit combien de fois le poids du corps cela fait.",
+        "measured": "Les 5690 N/m viennent d’une mesure avec des poids allant jusqu’à 260 kg posés au milieu d’une toile de trampoline. Elle n’a cédé que d’environ 46 cm, et devenait déjà plus raide. Cette page prolonge le ressort droit : au dernier saut, la toile descend de 1,01 m et pousse jusqu’à 9,7 fois le poids du corps. Chez un gymnaste de haut niveau, on a mesuré de 6 à 11 fois le poids du corps pour des sauts au milieu de la toile.",
+        "work": "Les jambes se tendent de s, et la toile descend d’autant. Le travail est la force fois le chemin ; la force croît encore un peu en route, d’où s/2.",
+        "lift": "Si l’on divise le travail par le poids, il reste une hauteur : environ N fois l’extension.",
+        "lift_numbers": "Après une chute de 2 m, la toile est enfoncée de 77 cm au moment de l’extension et pousse avec 7,4 fois le poids du corps. Les jambes fournissent 319 J, soit 54 cm de hauteur.",
+        "loss": "Une partie se perd à chaque saut. Ce qui reste est la hauteur suivante.",
+        "level": "La perte croît avec la hauteur, le gain plus lentement. Avec les valeurs du début, les deux sont égaux à 4,1 m : c’est vers là que tendent les sauts, de plus en plus lentement.",
+        "pumping": "Sur une balançoire aussi, c’est le moment où l’on fournit le travail qui compte :"
+      },
+      "computed": {
+        "system": "Sur la toile, le corps oscille comme un poids sur un ressort ; en l’air, il tombe librement. Les deux se calculent sans pas de temps.",
+        "swing": "Sur la toile, le poids tire vers le bas, et la toile pousse d’autant plus vers le haut qu’elle est enfoncée.",
+        "contact": "Voici combien dure un contact sans extension. L’extension le partage en deux morceaux de ce genre : le corps garde sa hauteur et sa vitesse, la toile descend de s.",
+        "row": "La hauteur après un saut est la chute du suivant. Les vingt durent ensemble 33 s. Si la toile devait descendre plus bas que les 1,15 m jusqu’au sol, la série s’arrête avec ce saut.",
+        "assumed": "On suppose 60 kg, 7 cm d’extension et 15 % de perte. Un corps d’essai de 14,7 kg a perdu 14 et 18 % sur une toile de trampoline ; pour une personne, cela peut être différent.",
+        "left_out": "On néglige qu’une vraie toile devient plus raide à mesure qu’elle s’enfonce, et qu’elle a une masse et continue d’osciller. Il manque aussi les bras, l’air, et la question de savoir si des jambes ont la force et la vitesse d’une extension aussi soudaine. Toutes les hauteurs sont celles du centre de masse, mesurées depuis la position debout sur la toile."
+      },
+      "symbols": {
+        "F": "force de la toile vers le haut",
+        "k": "constante de raideur de la toile, 5690 N/m",
+        "z": "enfoncement de la toile sous son repos",
+        "N": "force de la toile, en poids du corps",
+        "m": "masse du corps",
+        "g": "accélération de la pesanteur, 9,80665 m/s²",
+        "W": "travail des jambes",
+        "s": "extension des jambes",
+        "dh": "hauteur gagnée par les jambes",
+        "h2": "hauteur du saut suivant",
+        "h": "hauteur de chute, au-dessus de la position debout",
+        "lambda": "part perdue à chaque saut",
+        "zdd": "accélération vers le bas",
+        "T": "temps sur la toile",
+        "omega": "pulsation de l’oscillation sur la toile",
+        "v": "vitesse au contact"
+      }
+    },
+    "checks": {
+      "cases": {
+        "trampoline": {
+          "contact": {
+            "title": "0,36 s sur la toile",
+            "setting": "Jambes raides, aucune perte. La chute est juste assez haute pour que la toile pousse avec sept fois le poids du corps.",
+            "reads": "Un article de deux spécialistes donne la formule du temps sur la toile.",
+            "why": "Vérifie le temps sur la toile. L’article le calcule à partir de la plus forte poussée, la page à partir de la vitesse au contact."
+          },
+          "flight": {
+            "title": "1,22 s en l’air",
+            "setting": "Les mêmes sauts : jambes raides, aucune perte, sept fois le poids du corps.",
+            "reads": "Le même article donne la formule du temps en l’air.",
+            "why": "Vérifie le temps en l’air, de l’envol au contact suivant."
+          },
+          "deepest": {
+            "title": "0,18 s jusqu’au point le plus bas",
+            "setting": "60,1 kg, jambes raides, une chute de 4,13 m : contact à 9 m/s.",
+            "reads": "Une thèse de doctorat compte avec environ 180 ms du contact au point le plus bas. Les 9 m/s viennent d’un autre exemple de la thèse ; c’est cette page qui réunit les deux.",
+            "why": "Vérifie le modèle sur de vrais sauts. 10 % sont admis, car la valeur est arrondie et une vraie toile a une masse."
+          },
+          "depth": {
+            "title": "75 cm de profondeur",
+            "setting": "Jambes raides, aucune perte, une chute de 2 m.",
+            "reads": "L’énergie d’un ressort est la moitié de sa raideur fois le carré de la déformation.",
+            "why": "Vérifie jusqu’où la toile descend.",
+            "step": "Au point le plus bas, le corps s’arrête un instant. Toute l’énergie de la chute, y compris celle du dernier bout de chemin dans la toile, est alors dans le ressort. Cela donne une équation du second degré pour la profondeur."
+          },
+          "stretch": {
+            "title": "Après 2,00 m, on monte à 2,16 m",
+            "setting": "Une chute de 2 m ; les jambes se tendent de 7 cm au point le plus bas.",
+            "reads": "On ajoute de l’énergie en élevant le centre de masse quand la force est la plus grande, par exemple en tendant les jambes.",
+            "why": "Vérifie un saut entier avec extension et perte.",
+            "step": "Le mouvement sur la toile est calculé par pas de 0,1 ms : jusqu’au point le plus bas, puis 7 cm plus bas, puis jusqu’à l’envol. Du carré de la vitesse, il reste 85 %, et la hauteur en découle."
+          },
+          "level": {
+            "title": "À 4,1 m, gain et perte sont égaux",
+            "setting": "Les valeurs du début.",
+            "reads": "Les jambes apportent de l’énergie, la toile en perd une partie.",
+            "why": "Vérifie la hauteur vers laquelle tendent les sauts.",
+            "step": "On pose la perte égale au gain et l’énergie de la chute égale à celle du ressort. Ensemble, elles donnent une équation du second degré, résolue à la main."
+          }
+        }
+      },
+      "symbols": {
+        "trampoline_k": "constante de raideur de la toile, 5690 N/m",
+        "trampoline_z": "enfoncement de la toile sous son repos",
+        "trampoline_N": "force de la toile, en poids du corps",
+        "trampoline_m": "masse du corps",
+        "trampoline_g": "accélération de la pesanteur, 9,80665 m/s²",
+        "trampoline_s": "extension des jambes",
+        "trampoline_dh": "hauteur gagnée par les jambes",
+        "trampoline_h2": "hauteur du saut suivant",
+        "trampoline_h": "hauteur de chute, au-dessus de la position debout",
+        "trampoline_lambda": "part perdue à chaque saut",
+        "trampoline_zdd": "accélération vers le bas",
+        "trampoline_T": "temps sur la toile",
+        "trampoline_omega": "pulsation de l’oscillation sur la toile",
+        "trampoline_v": "vitesse au contact",
+        "trampoline_t": "temps en l’air",
+        "trampoline_td": "temps du contact au point le plus bas",
+        "trampoline_v2": "vitesse à laquelle la toile lâche le corps, avant la perte"
+      }
+    }
+  }
+}

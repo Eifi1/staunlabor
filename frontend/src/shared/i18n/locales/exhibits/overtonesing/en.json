@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "overtonesing": {
+      "at": {
+        "voice": "Someone sings a low note and holds it: that is the drone. Above it floats a second, high note, clear as a flute, and this one plays a tune. Both come from the same mouth. In Tuva, in the south of Russia, this art has a long tradition.",
+        "you": "Here you shape the mouth. Raise and lower the tip of the tongue, move the resonances, or let the little tune at the top run. Each stick in the picture is one partial of the voice. Switch the sound on to hear what the model sings."
+      },
+      "view_song": "At the top the mouth and throat as a tube with two narrow places, below it the partials of the voice as sticks over the frequency",
+      "view_notes": "Partials 2 to 16 as dots over the keys of one octave, few at the bottom, many at the top",
+      "scene": {
+        "uvula": "uvula",
+        "tip": "tip of the tongue",
+        "folds": "vocal folds",
+        "lips": "lips",
+        "drone": "drone",
+        "melody": "partial {{partial}}"
+      },
+      "chart": {
+        "notes": "C D E F G A B C"
+      },
+      "play": {
+        "title": "Shape the mouth",
+        "hint": "What do you think: where must the resonances go for a second note to come out?",
+        "vowel": "Ordinary singing",
+        "two": "Two notes",
+        "miss": "In between",
+        "caption": "At the top the mouth and throat laid straight: a sketch, the narrow places are not computed. Below, each partial as a stick; the line shows what the mouth would let through at each place. What is weaker than −46 dB is missing from the picture.",
+        "tight": "Tongue tip raised",
+        "tight_hint": "At 0 % the second and third resonances lie as in ordinary singing, at 100 % on top of each other.",
+        "target": "Where the resonances meet",
+        "target_hint": "The marks stand at partials 8, 9, 10, 12 and 13. With the tip of the tongue down this slider changes nothing.",
+        "pitch": "Drone",
+        "pitch_hint": "The low note that is held. The three singers measured held about 140 to 164 Hz.",
+        "melody_tile": "Loudest high partial",
+        "melody_note": "number {{partial}}, looked for from 700 Hz on",
+        "lead_tile": "Above its louder neighbour",
+        "lead_note": "from 15 dB on it counts as a second note here",
+        "drone_tile": "Above the lowest partial",
+        "drone_note": "the drone itself",
+        "off_tile": "Off the piano key",
+        "off_note": "{{key}} semitones above the drone; 100 ct are a semitone",
+        "status": {
+          "two": "Two notes: partial {{partial}} stands {{lead}} dB above its louder neighbour and floats over the drone.",
+          "miss": "No second note: partial {{partial}} stands only {{lead}} dB above its louder neighbour. Here it counts from 15 dB on.",
+          "vowel": "One vowel, one note: the two resonances are at least as far apart as two partials."
+        },
+        "sound_hint": "Turn the volume low first. You hear the computed voice made of pure sine tones, without breath or vibrato. Nothing is stored or sent."
+      },
+      "sweet": {
+        "one": "They sing only one. Every sung note holds many partials: the lowest, one at twice its frequency, one at three times, and so on. Usually hearing fuses them into a single note. In overtone singing the mouth lifts one of them so far out that it is heard for itself.",
+        "lift": "Two resonances of the mouth and throat do this. In ordinary singing they lie apart and colour the vowel. When both meet on one partial, they work together. In the model partial 8 then stands 17.4 dB above its louder neighbour, which is 55 times the power. The vocal folds go on vibrating as before.",
+        "caption": "The partials as notes, one octave a row, over the keys of a piano with the drone as C. Coloured are those that tunes in Tuva are made of, by the article named below.",
+        "tunes": "Not every tune can be sung this way. Over a fixed drone there are only its multiples. Between partials 2 and 4 there is a single one, between 8 and 16 there are seven. Only up there do they stand close enough for a tune. According to Wikipedia’s article “Overtone singing”, singers in Tuva use partials 6, 8, 9, 10, 12, 13 and sometimes 16, and leave out 7 and 11; another article there counts 7 among the tune’s notes too. Partial 11 lies almost exactly between two piano keys. Partial 13 does not quite fit either: it lies 41 hundredths of a semitone above one key and 59 below the next."
+      },
+      "model": {
+        "source": "The vocal folds make a sound of many partials. The mouth and throat only change how strongly each of them gets out.",
+        "partials": "Partial n vibrates n times as fast as the drone.",
+        "measured": "In 2020 Christopher Bergevin and others studied how three singers from Tuva sing in the style called sygyt. Above 500 Hz the sound gathered in a narrow band at 1.5 to 2 kHz. The partials right beside the tune’s were 15 to 35 dB weaker. The drone hardly changed. No second source of sound was needed to explain it.",
+        "places": "They filmed one of the singers in an MRI scanner. Two places were narrow: behind the upper front teeth, where the tip of the tongue stands, and at the uvula. In their computer model the front one brings the second and third resonances together. The back one sets the frequency: the narrower, the lower.",
+        "together": "When both resonances lie exactly on one partial, each weakens its neighbours. The decibels of the two add up.",
+        "numbers": "With a drone of 150 Hz they are 13 dB and 9 dB, together 22 dB. Neither would reach 15 dB alone here. With a low drone of 100 Hz even the pair is not enough for partials 8 to 16 in this model, because they stand too close: partial 8 stands out by only 9.3 dB.",
+        "hearing": "Why hearing takes the strong partial for a voice of its own, and does not count it to the rest of the sound as usual, is an open question. The researchers suppose that several things help: the band is very narrow, it sets in suddenly, and it moves while the drone stays put.",
+        "to_vowels": "How the shape of the mouth sets the resonances, and how vowels come of it, is shown by",
+        "to_singersformant": "In the opera house resonances move together too, three of them and higher up:",
+        "to_missingtone": "That many partials are usually heard as one single note is shown by",
+        "to_twostreams": "When hearing splits a row of notes into two voices is shown by"
+      },
+      "computed": {
+        "given": "The model has five resonances. In ordinary singing they lie at 529, 1544, 2438, 3094 and 4236 Hz, as in the computer model of Bergevin and others. Their widths of 50, 70, 110, 250 and 200 Hz are Dennis Klatt’s default values for artificial speech.",
+        "level": "Without the resonances partial n would be one nth as strong as the first. The resonances strengthen or weaken it.",
+        "filter": "The effects of the five resonances are multiplied. Each strengthens most near its own frequency.",
+        "way": "As the tip of the tongue rises, the second and third resonances move straight from the vowel to the meeting point. This straight way is our simplification.",
+        "rule": "The page reports two notes when the loudest partial from 700 Hz on stands at least 15 dB above both neighbours and the two resonances are closer together than two partials. With the singers measured it was at least 15 dB. It is not a measured limit of hearing.",
+        "against": "With a drone of 164 Hz the louder neighbour is 21 dB weaker in the model, which agrees with the measurement. The next but one partial below is only 29 dB weaker, where the singers had at least 35 dB: they filter more sharply still. The tune stands 16 dB above the lowest partial in the model; in a recording of the University of New South Wales it was 8 dB.",
+        "left_out": "Not in the model are: the shape of the mouth, since the sliders set the resonances directly; what the narrow places do to the other resonances; the pressed voice of throat singing; styles with a second vibration in the larynx, such as kargyraa; the second narrow band at 3 to 3.5 kHz that one of the singers had; vibrato and breath."
+      },
+      "symbols": {
+        "n": "number of the partial",
+        "f0": "frequency of the drone",
+        "fn": "frequency of partial n",
+        "dL": "by how much the partial stands above its neighbours",
+        "B2": "width of the second resonance, 70 Hz",
+        "B3": "width of the third resonance, 110 Hz",
+        "lg": "logarithm to base 10",
+        "Ln": "strength of partial n, against the drone at the vocal folds",
+        "T": "gain of the mouth and throat",
+        "f": "frequency",
+        "Fk": "frequency of resonance k",
+        "bk": "half the width of resonance k",
+        "rk": "distance of the frequency from the resonance, with half its width",
+        "F23": "frequency of the second or third resonance",
+        "a": "how far the tip of the tongue is up, 0 to 1",
+        "F": "where the resonances meet",
+        "Fv": "their frequency in ordinary singing",
+        "log2": "logarithm to base 2",
+        "c": "distance from the piano key",
+        "j": "imaginary unit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "overtonesing": {
+          "example": {
+            "title": "Partial 12 lies at 1800 Hz",
+            "setting": "Drone 150 Hz, resonances at 1800 Hz.",
+            "reads": "Partial 12 has twelve times the drone’s frequency.",
+            "why": "Checks that the model finds the partial the resonances lie on. Counted wrongly it would be the one beside, 150 Hz lower or higher."
+          },
+          "octaves": {
+            "title": "Partial 8 lies three octaves up",
+            "setting": "Drone 150 Hz, resonances at 1200 Hz.",
+            "reads": "From C3 to C6 there are 36 semitones.",
+            "why": "Checks how partials are turned into notes. Each doubling of the frequency is an octave, and 8 is doubled three times."
+          },
+          "sixth": {
+            "title": "Partial 13 fits no key",
+            "setting": "Drone 150 Hz, resonances at 1950 Hz.",
+            "reads": "Partial 13 lies 41 hundredths of a semitone above the minor sixth.",
+            "why": "Checks the distance to the nearest piano key. The table rounds to whole hundredths, the page works out 40.5."
+          },
+          "singers": {
+            "title": "As sharp as the singers measured",
+            "setting": "Drone 164 Hz, resonances at 1640 Hz.",
+            "reads": "The louder neighbour is 15 to 35 dB weaker than the tune’s partial; it is compared with the middle.",
+            "why": "Checks the model against a measurement that is not part of it. With only one of the two resonances it would not reach 15 dB."
+          },
+          "peak": {
+            "title": "Together 15 dB above the first resonance",
+            "setting": "Drone 150 Hz, resonances at 1800 Hz.",
+            "reads": "The united resonances give at least 15 dB more than any other.",
+            "why": "Checks Klatt’s widths against the researchers’ computer model. The page gets 14.8 dB, so 5 % is allowed."
+          },
+          "hand": {
+            "title": "Partial 12 against 11, worked out again",
+            "setting": "Drone 150 Hz, resonances at 1800 Hz.",
+            "reads": "Each resonance is a pair of complex numbers; their magnitudes are multiplied.",
+            "why": "Checks the lead of 19.9 dB in a second way. A factor forgotten in one resonance would show.",
+            "step": "The sources give the drone and the meeting point. For partials 11 and 12, that is 1650 and 1800 Hz, the product of five complex fractions is formed and divided by the number. The difference in decibels is the lead."
+          }
+        }
+      },
+      "symbols": {
+        "overtonesing_n": "number of the partial",
+        "overtonesing_f0": "frequency of the drone",
+        "overtonesing_fn": "frequency of partial n",
+        "overtonesing_Ln": "strength of partial n, against the drone at the vocal folds",
+        "overtonesing_T": "gain of the mouth and throat",
+        "overtonesing_bk": "half the width of resonance k",
+        "overtonesing_Fk": "frequency of resonance k",
+        "overtonesing_log2": "logarithm to base 2",
+        "overtonesing_c": "distance from the piano key",
+        "overtonesing_lg": "logarithm to base 10",
+        "overtonesing_j": "imaginary unit"
+      }
+    }
+  }
+}

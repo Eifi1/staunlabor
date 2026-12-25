@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "zeeman": {
+      "view_spectrum": "Une tache solaire traversée par une fente, à côté son spectre : la raie sombre se divise dans la tache",
+      "view_chart": "Une courbe : la lumière à côté de la raie et dans la raie, avec une règle au-dessus",
+      "view_levels": "Deux dessins : sans champ, un saut entre deux niveaux ; dans le champ, trois sauts de longueurs différentes",
+      "at": {
+        "slit": "À gauche, une fente étroite traverse une tache solaire. Seule la lumière de la fente continue son chemin. Un spectrographe l’étale en couleurs. À droite, on en voit un tout petit morceau.",
+        "line": "Le trait sombre vient du fer. Dans le Soleil, les atomes de fer avalent exactement cette couleur. Hors de la tache, c’est un seul trait.",
+        "guess": "Devinez d’abord : à quoi reconnaît-on si l’aimant de la tache est fort ou faible ?"
+      },
+      "play": {
+        "title": "Mesurer la raie",
+        "hint": "Posez la règle sur les deux raies extérieures et lisez le champ. Tirez ensuite au sort une tache inconnue.",
+        "line": "Raie du fer",
+        "lines": {
+          "fe6302": "630,2 nm",
+          "fe5250": "525,0 nm",
+          "fe15648": "1564,9 nm, infrarouge",
+          "fe5434": "543,5 nm"
+        },
+        "filter": "Filtre pour lumière tournante",
+        "filters": {
+          "none": "Aucun",
+          "one": "Sens A",
+          "other": "Sens B"
+        },
+        "unknown": "Tache inconnue",
+        "tell": "Révéler",
+        "ruler": "Règle",
+        "ruler_hint": "La distance entre les deux lignes en tirets. Un picomètre (pm) est un millième de nanomètre.",
+        "across": "Endroit sur la fente",
+        "across_hint": "0 est le milieu de la tache, 1 et −1 son bord. Plus loin, il n’y a pas de champ dans le modèle.",
+        "field": "Champ au milieu",
+        "field_hint": "George Ellery Hale a trouvé 0,29 T en 1908. Une étude de 2018 a mesuré 0,625 T dans un pont clair entre deux noyaux sombres d’une tache.",
+        "field_hidden": "Le champ a été tiré au sort. Mesurez-le avec la règle.",
+        "angle": "Angle du champ",
+        "angle_hint": "0° pointe vers nous, 90° en travers, 180° à l’opposé de nous.",
+        "kelvin": "Température",
+        "kelvin_hint": "Dans un gaz chaud, les atomes volent plus vite en tous sens. Cela élargit chaque raie.",
+        "motion": "Autre agitation",
+        "motion_hint": "Les tourbillons du gaz et le flou de l’appareil, pris ensemble. Les 2 km/s sont supposés.",
+        "reads_tile": "Champ d’après la règle",
+        "here_tile": "Champ à cet endroit",
+        "apart_tile": "Écart des raies extérieures",
+        "wide_tile": "Largeur d’une raie",
+        "parts_tile": "Deux raies dès (vu le long)",
+        "jump_tile": "Saut du filtre B au A",
+        "deaf_note": "Cette raie ne sent aucun champ",
+        "status": {
+          "deaf": "Cette raie ne sent aucun champ magnétique. Même dans la tache, elle reste un seul trait.",
+          "hidden": "Une tache inconnue. Amenez la règle sur les raies extérieures et lisez son champ.",
+          "free": "Ici, il n’y a pas de champ. Il reste une seule raie.",
+          "told": "À cet endroit, il y a {{field}} T. Votre règle dit {{reads}} T. Écart : {{off}} %.",
+          "seen_1": "Ici, une seule raie sombre ressort.",
+          "seen_2": "Ici, deux raies sombres se tiennent côte à côte.",
+          "seen_3": "Ici, trois raies sombres se tiennent côte à côte.",
+          "apart": "Le champ de {{field}} T écarte les deux parties extérieures de {{apart}} pm."
+        }
+      },
+      "scene": {
+        "sun": "Sur le Soleil",
+        "spectrum": "Lumière de la fente",
+        "field": "Champ :",
+        "towards": "vers nous",
+        "slant_towards": "en biais vers nous",
+        "across": "en travers",
+        "slant_away": "en biais, à l’opposé",
+        "away": "à l’opposé de nous",
+        "infrared": "infrarouge, en gris",
+        "longer": "ondes plus longues →",
+        "caption": "Chaque ligne à droite correspond à un endroit de la fente à gauche. La petite flèche montre la ligne tracée en courbe plus bas. La tache est dessinée plus claire qu’elle n’est."
+      },
+      "chart": {
+        "light": "Lumière (1 = à côté)",
+        "offset": "Écart à la place de la raie, pm",
+        "caption": "La lumière dans la ligne choisie. Chaque creux est une raie sombre. La règle se trouve au-dessus."
+      },
+      "levels": {
+        "without": "sans champ",
+        "within": "dans le champ",
+        "without_colours": "une couleur",
+        "within_colours": "trois couleurs",
+        "caption": "Deux niveaux d’énergie d’un atome de fer, ici pour la raie à 630,2 nm. La flèche est le saut pour lequel il avale de la lumière. La division est très exagérée."
+      },
+      "model": {
+        "intro": "Un atome n’avale que la lumière dont la couleur correspond à un saut entre deux de ses niveaux d’énergie. Dans un champ magnétique, certains niveaux se déplacent. Des couleurs un peu différentes conviennent alors. Pieter Zeeman l’a découvert en 1896.",
+        "shift": "Voilà de combien chacune des deux raies extérieures se décale, l’une vers les ondes plus longues, l’autre vers les plus courtes. Un champ double donne un écart double.",
+        "shift_numbers": "Pour la raie à 630,2 nm, g vaut 2,5. À 0,29 T, les raies extérieures sont à 26,9 pm l’une de l’autre. C’est environ 23 000 fois moins que la longueur d’onde elle-même.",
+        "back": "Lue à l’envers, la formule tire le champ de l’écart. C’est ainsi que la règle calcule.",
+        "hale": "En 1908, George Ellery Hale l’a fait sans cette formule. Dans son laboratoire, il a fait briller une étincelle entre des pointes de fer dans un aimant puissant, à environ 15 000 gauss, soit 1,5 T. Les paires de raies y étaient 5,1 fois plus écartées que dans la tache. Il est ainsi arrivé à environ 2900 gauss, 0,29 T. Il a averti que le champ de son laboratoire pouvait être faux de 1000 gauss. L’une de ses paires mesurait 25,2 pm dans la tache. La formule d’aujourd’hui en tire 0,272 T.",
+        "sides_intro": "Le nombre de raies visibles dépend de l’endroit d’où l’on regarde le champ. Au cœur d’une tache, il se dresse à peu près droit sur le Soleil. Si la tache est au milieu du disque solaire, nous regardons le long du champ. Près du bord, nous regardons de côté.",
+        "shares": "Ce sont les parts de la raie du milieu et de chaque raie extérieure. Le long du champ, celle du milieu disparaît tout à fait et il reste une paire. Vue de côté, elle est la plus forte.",
+        "filter": "Les deux raies extérieures ont encore une marque : leur lumière est polarisée en cercle, entièrement le long du champ, et en sens opposés. Un filtre ne laisse passer qu’un seul sens. Si l’on regarde le long du champ, l’une des deux raies disparaît alors. Si le champ pointe à l’opposé de nous, c’est l’autre. C’est ainsi que Hale a reconnu qu’un champ magnétique divise bien les raies.",
+        "blur": "Voilà de combien chaque raie devient floue, de son milieu jusqu’où il reste 37 % de sa profondeur. Les atomes qui volent vers nous avalent une couleur un peu différente de ceux qui s’éloignent.",
+        "blur_numbers": "À 4000 K, la chaleur seule donne à une raie une largeur de 3,8 pm à mi-profondeur. Avec les 2 km/s supposés d’autre agitation, c’est 8,0 pm. Vues le long du champ, deux raies commencent alors à se séparer à partir de 0,073 T. En dessous, la raie unique ne fait que s’élargir.",
+        "infrared": "Les ondes longues aident : la division croît comme le carré de la longueur d’onde, le flou seulement comme la longueur d’onde. À 1564,9 nm dans l’infrarouge, les raies sont 7,4 fois plus écartées mais seulement 2,5 fois plus larges."
+      },
+      "computed": {
+        "system": "Pour chaque endroit de la fente, la page calcule le champ, puis le décalage, puis la lumière.",
+        "spot": "Du bord au milieu, le champ double. Beckers et Schröter ont tiré cette forme de mesures en 1969. Hors de la tache, la page met le champ à zéro.",
+        "sum_intro": "La lumière autour de la raie est alors une somme de trois creux.",
+        "sum": "Chaque creux est une courbe en cloche. Le filtre déplace les parts des deux creux extérieurs l’une par rapport à l’autre.",
+        "seen": "Une raie compte comme visible si elle est plus sombre que ses deux côtés d’au moins 2 % de la lumière voisine. Ce seuil est choisi.",
+        "left_out": "Plusieurs choses sont laissées de côté. Dans le gaz réel du Soleil, les raies profondes ne s’additionnent pas simplement, les parts y sont donc différentes. Les profondeurs des raies viennent du Soleil calme, pas d’une tache. L’angle est ici le même dans toute la tache ; en réalité, le champ se couche presque à plat vers l’extérieur. Les courants et la lumière parasite manquent."
+      },
+      "sweet": {
+        "answer": "On ne mesure pas l’aimant, mais la lumière qui est passée par lui. Plus le champ est fort, plus les raies sont écartées.",
+        "why": "Un atome de fer est lui-même un petit aimant. Pour la raie à 630,2 nm, sur le plus bas des deux niveaux, il ne peut se placer que de trois façons par rapport au champ. Chacune a une énergie un peu différente. Un saut en devient trois, une couleur en devient trois. À 525,0 nm, c’est le niveau supérieur qui se divide, à 1564,9 nm les deux, d’autant l’un que l’autre : cela donne aussi trois couleurs.",
+        "far": "Le long chemin n’y change rien. Il affaiblit la lumière, mais l’écart des raies reste. Si la tache vient vers nous, les trois se décalent ensemble.",
+        "spin_link": "Pourquoi il y en a exactement trois et rien entre les deux :",
+        "sunspots_link": "Ce que les taches solaires révèlent encore :"
+      },
+      "symbols": {
+        "shift": "décalage d’une raie extérieure",
+        "e": "charge de l’électron",
+        "me": "masse de l’électron",
+        "c": "vitesse de la lumière",
+        "g": "force avec laquelle la raie répond à un champ (facteur de Landé)",
+        "lambda": "longueur d’onde de la raie",
+        "B": "champ magnétique",
+        "D": "écart des deux raies extérieures",
+        "a0": "part de la raie du milieu",
+        "apm": "part de chaque raie extérieure, sans filtre",
+        "gamma": "angle entre le champ et le regard",
+        "w": "flou d’une raie",
+        "k": "constante de Boltzmann",
+        "T": "température du gaz",
+        "m": "masse d’un atome de fer",
+        "xi": "autre agitation",
+        "B0": "champ au milieu de la tache",
+        "rho": "distance au milieu, 1 au bord de la tache",
+        "I": "lumière, 1 à côté de la raie",
+        "x": "écart à la place de la raie",
+        "d": "profondeur de la raie sans champ",
+        "a": "parts des trois raies"
+      }
+    },
+    "checks": {
+      "cases": {
+        "zeeman": {
+          "apart": {
+            "title": "Écart des raies à 2900 gauss",
+            "setting": "La raie à 630,2 nm au milieu de la tache, 0,29 T.",
+            "reads": "Voilà l’écart entre les deux raies extérieures.",
+            "why": "Vérifie la division avec la formule telle que l’écrivent les spécialistes du Soleil. La source arrondit sa constante à trois chiffres."
+          },
+          "hale": {
+            "title": "La paire de raies de Hale, 1908",
+            "setting": "La règle à 25,2 pm, l’écart du tableau de Hale.",
+            "reads": "Voilà comment l’écart donne le champ.",
+            "why": "Vérifie la lecture avec le résultat de Hale, environ 2900 gauss. La page trouve 0,272 T. Hale jugeait le champ de son laboratoire incertain de 1000 sur 15 000 gauss ; c’est l’écart permis."
+          },
+          "heat": {
+            "title": "La chaleur seule",
+            "setting": "4000 K, sans autre agitation.",
+            "reads": "Voilà la largeur d’une raie à mi-profondeur si seule la chaleur la rend floue.",
+            "why": "Vérifie le flou avec la formule des atomes en mouvement."
+          },
+          "edge": {
+            "title": "Au bord de la tache : la moitié du champ",
+            "setting": "0,29 T au milieu, le repère au bord.",
+            "reads": "Voilà comment le champ diminue vers l’extérieur.",
+            "why": "Vérifie le champ dans la tache avec la forme mesurée par Beckers et Schröter."
+          },
+          "gravity": {
+            "title": "Le saut entre les filtres",
+            "setting": "0,29 T sous 60°. Une fois un sens, une fois l’autre.",
+            "reads": "Le centre de gravité de la raie sombre saute d’autant que vaut le champ dans la direction du regard.",
+            "why": "Vérifie la courbe dessinée avec les parts des trois raies. Il en sort la moitié du champ, car cos 60° vaut un demi.",
+            "step": "La source tire le champ dans la direction du regard des centres de gravité des deux images. Ici, ils sont additionnés à partir de la courbe de la page, par pas de 0,05 pm."
+          },
+          "parting": {
+            "title": "À partir de quand il y a deux raies",
+            "setting": "Vu le long du champ, 4000 K et 2 km/s. La page est à 0,09 T, juste au-dessus.",
+            "reads": "À ce champ, le creux commence à se partager en deux.",
+            "why": "Vérifie comment division et flou jouent ensemble. Les deux calculs donnent 0,073 T.",
+            "step": "Deux courbes en cloche égales n’ont ensemble qu’un seul point le plus bas tant que leurs milieux sont à moins de √2·w l’un de l’autre. On met cet écart dans la formule du champ."
+          }
+        }
+      },
+      "symbols": {
+        "zeeman_D": "écart des deux raies extérieures",
+        "zeeman_g": "force avec laquelle la raie répond à un champ",
+        "zeeman_lambda": "longueur d’onde de la raie",
+        "zeeman_K": "constante e/(4π·mₑ·c)",
+        "zeeman_c": "vitesse de la lumière",
+        "zeeman_k": "constante de Boltzmann",
+        "zeeman_T": "température du gaz",
+        "zeeman_m": "masse d’un atome de fer",
+        "zeeman_B": "champ magnétique",
+        "zeeman_b": "largeur à mi-profondeur",
+        "zeeman_B0": "champ au milieu de la tache",
+        "zeeman_rho": "distance au milieu, 1 au bord",
+        "zeeman_gamma": "angle entre le champ et le regard",
+        "zeeman_lambda12": "centres de gravité de la raie pour les deux sens",
+        "zeeman_w": "flou d’une raie",
+        "zeeman_xi": "autre agitation"
+      }
+    }
+  }
+}

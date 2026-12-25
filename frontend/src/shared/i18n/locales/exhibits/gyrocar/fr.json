@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "gyrocar": {
+      "at": {
+        "car": "Une voiture n’a que deux roues, une devant et une derrière. Elle est à l’arrêt et devrait tomber comme un vélo sans béquille. En son milieu, un lourd volant d’acier tourne à plat dans un cadre qui peut basculer vers l’avant et vers l’arrière.",
+        "frame": "Tenez le cadre, et le volant ne sert à rien : la voiture tombe. Laissez le cadre libre, et le volant cède lentement et tient la voiture jusqu’à sa butée. Ce n’est qu’avec un moteur sur le cadre que la voiture reste debout, même quand quelqu’un monte sur le marchepied.",
+        "real": "Une telle voiture a existé : Piotr Chilovski la fit construire en Angleterre et la montra à Londres en 1914. Le poids et le volant de cette page sont les siens. Son mécanisme était différent, avec des pendules et des secteurs dentés."
+      },
+      "view_scene": "À gauche, la voiture vue de derrière sur une roue, à côté d’une ligne verticale, avec de petites roues d’appui sur les flancs. À droite, son lourd volant vu de côté dans un cadre, avec une butée de chaque côté",
+      "view_trace": "Deux courbes des 40 dernières secondes : en haut, l’inclinaison de la voiture avec la limite où une roue d’appui touche le sol ; en bas, le basculement du volant avec ses butées",
+      "view_trick": "Deux courbes de l’inclinaison sur 20 secondes. Si le moteur ramène le volant, la voiture oscille puis tombe. S’il le pousse plus loin, la voiture se redresse",
+      "scene": {
+        "behind": "la voiture vue de derrière",
+        "side": "le volant, l’avant à droite",
+        "lean": "inclinée : {{deg}}°",
+        "tip": "basculé : {{deg}}°",
+        "load": "{{kg}} kg",
+        "down": "couchée sur sa roue d’appui",
+        "frame_locked": "cadre tenu",
+        "frame_free": "cadre libre",
+        "frame_driven": "moteur sur le cadre"
+      },
+      "trace": {
+        "lean": "Inclinaison de la voiture",
+        "tip": "Basculement du volant",
+        "axis_time": "Secondes",
+        "caption": "En tirets : en haut, une roue d’appui touche le sol ; en bas, le volant est en butée."
+      },
+      "trick": {
+        "back": "ramené au milieu",
+        "on": "poussé plus loin",
+        "axis_time": "Secondes",
+        "caption": "Deux fois la même voiture et le même moteur. Seul change le sens dans lequel le moteur pousse le volant basculé."
+      },
+      "play": {
+        "title": "Gardez la voiture debout",
+        "hint": "La voiture commence toujours inclinée de 1° vers la droite. Placez quelqu’un sur le marchepied, puis tenez le cadre ou laissez-le libre. Ensuite : ramenez le volant au milieu avec le moteur.",
+        "caption": "Les angles sont dessinés tels quels et le temps s’écoule normalement. Le volant tourne ici bien plus lentement qu’en réalité. La flèche montre où pousse le moteur ; quand la poussée est forte, elle ne grandit plus.",
+        "frame": "Cadre du volant",
+        "locked": "tenu",
+        "free": "libre",
+        "driven": "moteur",
+        "load": "Charge sur le marchepied",
+        "load_hint": "Elle est à droite, à 0,8 m du milieu.",
+        "push": "Moteur : poussée par degré d’inclinaison",
+        "push_hint": "Si la voiture penche à droite, le moteur pousse le cadre vers l’avant. C’est là que le volant cède déjà de lui-même.",
+        "centre": "Moteur : poussée par degré de basculement",
+        "centre_hint": "Au-dessus de zéro, le moteur éloigne encore du milieu le volant basculé ; au-dessous de zéro, il le ramène au milieu.",
+        "spin": "Vitesse de rotation du volant",
+        "spin_hint": "L’original faisait de 2000 à 3000 tours par minute.",
+        "rpm": "tr/min",
+        "brake": "Frein du cadre",
+        "brake_hint": "Il freine le basculement du cadre, pas la rotation du volant.",
+        "momentum_tile": "Moment cinétique du volant",
+        "topples_tile": "Couple qui renverse la voiture à 1° d’inclinaison",
+        "yields_tile": "Vitesse à laquelle le volant cède pour tenir 1° d’inclinaison",
+        "least_push_tile": "Poussée nécessaire par degré d’inclinaison : plus de",
+        "least_rpm_tile": "Vitesse de rotation nécessaire : plus de",
+        "turn_tile": "Virage le plus rapide dans le sens du volant",
+        "none": "ne s’applique pas ici",
+        "status": {
+          "falls_locked": "Cadre tenu, la voiture tombe de sa position de départ sur une roue d’appui après {{s}} s.",
+          "falls_free": "Cadre libre, le volant ne fait que retarder la chute. Après {{s}} s, la voiture est couchée sur une roue d’appui.",
+          "falls_driven": "Avec ce réglage, même le moteur n’aide pas : après {{s}} s, la voiture est couchée sur une roue d’appui.",
+          "sways": "Après deux minutes, la voiture tient encore, mais elle oscille jusqu’à {{deg}}°.",
+          "leans": "La voiture tient debout. Elle penche de {{deg}}° à l’opposé de la charge, et le volant reste basculé de {{tip}}°.",
+          "tipped": "La voiture est droite, mais le volant reste basculé de {{tip}}°.",
+          "stands": "La voiture se redresse et tient debout.",
+          "falls_still": "Le volant est à l’arrêt et n’aide pas : après {{s}} s, la voiture est couchée sur une roue d’appui."
+        }
+      },
+      "sweet": {
+        "trick": "Une roue qui tourne répond de travers. Si la voiture penche à droite, le volant bascule vers l’avant. En cédant ainsi, il tient la voiture, mais il lui faut toujours plus de course, et à la butée tout s’arrête.",
+        "wrong": "Que devrait faire un moteur ? L’idée naturelle serait de ramener au milieu le volant basculé. C’est justement ce qui renverse la voiture : dans ce modèle, elle est sur sa roue d’appui après 13 s, bien plus tôt qu’avec le cadre libre, où il faut 28 s. Le moteur doit pousser le volant plus loin, là où il cède déjà.",
+        "why": "Au moteur aussi, le volant répond de travers. Poussé plus loin vers l’avant, il fait tourner la voiture vers la gauche : elle se redresse et dépasse un peu la verticale. Elle penche alors à gauche, et son propre poids fait revenir le volant au milieu. Il revient donc parce qu’on l’a d’abord poussé plus loin.",
+        "work": "Ce n’est pas gratuit. Quand la voiture se redresse, son centre de gravité monte. Un ressort ou un frein sur le cadre ne peuvent y parvenir seuls bien longtemps ; il faut un entraînement."
+      },
+      "model": {
+        "intro": "La voiture inclinée veut tomber davantage. Le volant la retient tant que son cadre cède, et d’autant plus fort qu’il cède vite.",
+        "yield": "Voilà à quelle vitesse le volant doit céder pour que la voiture garde son inclinaison. À gauche, le couple du volant qui cède ; à droite, celui de la voiture qui se renverse. La formule vaut pour de petits angles.",
+        "yield_numbers": "À 1° d’inclinaison, le poids tire avec 383 N·m et le volant cède de 1,1° par seconde. Cadre tenu, il ne peut pas céder : la voiture tombe sur sa roue d’appui après 1,1 s, exactement comme avec un volant à l’arrêt.",
+        "push": "Si un moteur pousse le cadre avec le couple M, c’est la voiture qui tourne, et non le volant dans le sens du moteur. Le signe moins dit qu’une poussée vers l’avant fait tourner la voiture vers la gauche. Le tremblement rapide du tout début est laissé de côté ici.",
+        "push_on": "250 N·m font tourner la voiture de 0,7° par seconde. C’est ce que pousse le moteur au départ par degré d’inclinaison.",
+        "stands": "Deux conditions sans lesquelles la voiture ne reste pas debout. c est la poussée par angle du volant : elle doit éloigner du milieu. k est la poussée par angle de la voiture : elle doit dépasser ce que coûte le frein b. Les deux ne suffisent pas toujours : si le moteur pousse fort et que presque rien ne freine, la voiture tremble de plus en plus et tombe, par exemple à 600 N·m par degré et avec un frein de 50 N·m·s, après 12 s.",
+        "brake": "Freiner seulement nuit. Cadre libre, la voiture tombe après 28 s ; avec un frein quatre fois plus fort, après 16 s ; sans aucun frein, après 42 s. Mais sans aucun frein, le moteur ne suffit pas non plus : la voiture tremble de plus en plus et tombe après 17 s.",
+        "speed": "Le volant doit tourner assez vite. Dans ce modèle, 800 tours par minute suffisent avec le moteur du départ ; à 600, la voiture tombe après 5,7 s.",
+        "load": "Si quelqu’un de 75 kg monte sur le marchepied à droite, la voiture penche d’elle-même de 1,5° vers la gauche, à l’opposé de la charge. Le volant reste basculé de 3,8°. Avec 300 kg, ce sont 6,1° et 15,3°.",
+        "turn": "Il reste un défaut : le volant sent aussi les virages. Si la voiture tourne dans le sens du volant, elle ne peut virer dans ce modèle que de 15,9° par seconde au plus. À 30 km/h, c’est un cercle de 30 m de rayon. Cela concorde avec ce que Chilovski a écrit lui-même : dans le sens de rotation de son volant, à gauche, sa voiture ne pouvait prendre que des virages doux. Deux volants qui tournent en sens contraire annulent ce défaut.",
+        "shipgyro": "Un navire se redresse tout seul. Il suffit alors de laisser basculer le volant et de le freiner :",
+        "gyroscope": "Comment une roue qui tourne cède de côté au lieu de tomber, on le voit avec",
+        "bicycle": "Un vélo reste droit autrement, et seulement en roulant :"
+      },
+      "computed": {
+        "pair": "En haut, l’inclinaison φ de la voiture : inertie et volant contre le poids qui la renverse et la charge. En bas, le basculement α du volant : inertie et réponse à la voiture ; à droite, le moteur avec k et c et le frein b.",
+        "source": "Les équations et les conditions sont de S. C. Spry et A. R. Girard (2008), ici pour une voiture à l’arrêt ou en ligne droite. Quelques termes très petits sont laissés de côté. La limite en virage découle des mêmes équations.",
+        "steps": "La page calcule par pas de 5 ms avec la méthode de Runge-Kutta. La phrase au-dessus des curseurs vient d’un calcul à part, deux minutes depuis la position de départ, même si vous changez un réglage en cours de route.",
+        "assumed": "De la voiture de Chilovski viennent le poids (2,75 tons, 2,8 t), le volant (102 cm de large, 610 kg) et ses 2000 à 3000 tours par minute. Sont supposés le centre de gravité à 0,8 m de hauteur, l’inertie de la voiture et du cadre, les butées à 50°, les roues d’appui qui touchent le sol à 12°, ainsi que le moteur et le frein. Tous les temps et angles valent pour ce modèle ; ils n’ont pas été mesurés sur la vraie voiture.",
+        "left_out": "Sont laissés de côté l’inertie de la charge, les limites du moteur, les ressorts et les pneus, la direction, le démarrage et le vent, ainsi que ce qui entretient la rotation du volant."
+      },
+      "symbols": {
+        "H": "moment cinétique du volant",
+        "alpha_rate": "vitesse de basculement du volant",
+        "W": "poids de la voiture multiplié par la hauteur de son centre de gravité",
+        "phi": "inclinaison de la voiture",
+        "phi_rate": "vitesse à laquelle l’inclinaison change",
+        "M": "couple du moteur sur le cadre",
+        "c": "poussée du moteur par angle de basculement du volant",
+        "k": "poussée du moteur par angle d’inclinaison de la voiture",
+        "b": "frein du cadre",
+        "alpha": "angle de basculement du volant",
+        "A": "moment d’inertie de la voiture autour de sa ligne d’appui",
+        "J": "moment d’inertie du volant et du cadre autour de l’axe de basculement",
+        "ML": "couple de la charge sur le marchepied"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gyrocar": {
+          "momentum": {
+            "title": "Le volant a environ 20,6 kN·m·s",
+            "setting": "2500 tours par minute.",
+            "reads": "Douglas Self donne sur son site une masse de 12 cwt, un diamètre de 40 pouces et 2000 à 3000 tours par minute.",
+            "why": "Vérifie le moment cinétique, dont tout le reste dépend.",
+            "step": "Le volant est pris comme un disque d’épaisseur uniforme : 609,6 kg et 0,508 m de rayon donnent 78,7 kg·m². Fois 261,8 par seconde, cela fait 20 594 N·m·s."
+          },
+          "first_second": {
+            "title": "Après une seconde, encore 0,405°",
+            "setting": "Le réglage du départ ; la voiture commence à 1°.",
+            "reads": "Les équations linéaires de l’article, résolues à la main en série.",
+            "why": "Vérifie les premiers pas du calcul, tremblement compris. La page calcule avec sinus et cosinus, la formule sans."
+          },
+          "tip_under_load": {
+            "title": "Sous une charge, le volant bascule 2,5 fois plus que la voiture",
+            "setting": "75 kg sur le marchepied, le moteur comme au départ.",
+            "reads": "L’article donne la position de repos : le rapport des deux angles est celui des deux poussées.",
+            "why": "Vérifie où la voiture s’immobilise après deux minutes."
+          },
+          "least_push": {
+            "title": "La poussée doit dépasser 9,3 N·m par degré",
+            "setting": "Frein de 500 N·m·s, 2500 tours par minute.",
+            "reads": "La quatrième condition de l’article, pour une voiture qui n’est pas en virage.",
+            "why": "Vérifie ce qu’il faut au moteur rien que pour vaincre le frein. Au départ c’est 250, donc bien plus."
+          },
+          "least_speed": {
+            "title": "Au-dessous de 479 tours par minute, cela ne marche jamais",
+            "setting": "La poussée du départ, 100 N·m par degré de basculement.",
+            "reads": "La deuxième condition de l’article, résolue pour la vitesse de rotation.",
+            "why": "Vérifie la vitesse minimale. Elle est nécessaire, mais pas suffisante : à 600, la voiture tombe encore.",
+            "step": "Avec J·W = 1,3 et A·c = 14,2 millions, H doit dépasser 3945 N·m·s. Cela fait 479 tours par minute."
+          },
+          "turn": {
+            "title": "Au plus 15,9° par seconde en virage",
+            "setting": "Le réglage du départ, virage dans le sens du volant.",
+            "reads": "La troisième condition de l’article : la vitesse de virage fois le moment cinétique doit rester sous la poussée c.",
+            "why": "Vérifie pourquoi une voiture à un seul volant ne supporte les virages serrés que d’un côté."
+          }
+        }
+      },
+      "symbols": {
+        "gyrocar_H": "moment cinétique du volant",
+        "gyrocar_W": "poids fois hauteur du centre de gravité",
+        "gyrocar_A": "moment d’inertie de la voiture",
+        "gyrocar_J": "moment d’inertie du volant et du cadre",
+        "gyrocar_k": "poussée par angle de la voiture",
+        "gyrocar_c": "poussée par angle du volant",
+        "gyrocar_b": "frein du cadre",
+        "gyrocar_m": "masse du volant",
+        "gyrocar_r": "rayon du volant",
+        "gyrocar_n": "vitesse de rotation",
+        "gyrocar_phi": "inclinaison de la voiture",
+        "gyrocar_alpha": "angle de basculement du volant",
+        "gyrocar_Omega": "vitesse à laquelle la voiture vire"
+      }
+    }
+  }
+}

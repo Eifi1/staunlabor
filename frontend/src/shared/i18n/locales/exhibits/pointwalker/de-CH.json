@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "pointwalker": {
+      "view_walker": "Leuchtende Punkte an den Gelenken eines gehenden Menschen, von der Seite gesehen",
+      "view_left": "Diagramm: wie viele Punktpaare seit dem Start ihren Abstand behalten haben",
+      "view_loops": "Dieselbe Gestalt aufrecht und auf dem Kopf, mit der Bahn der Knöchel und ihrem Drehsinn",
+      "at": {
+        "dark": "Jemand trägt im Dunkeln kleine Lampen an den Gelenken. Von ihm selbst sieht man nichts, nur elf Punkte.",
+        "guess": "Betrachten Sie zuerst das stehende Bild. Setzen Sie die Punkte dann in Bewegung: Wie lange dauert es, bis Sie jemanden gehen sehen?"
+      },
+      "play": {
+        "title": "Punkte im Dunkeln",
+        "hint": "Lassen Sie die Punkte zuerst stehen, dann gehen. Stellen Sie sie danach auf den Kopf oder verstreuen Sie sie.",
+        "caption": "Von der Seite gesehen, wie auf einem Laufband, mit Blick nach rechts. Ein Punkt sitzt am Kopf, je einer zwischen den Schultern und zwischen den Hüften, die übrigen an Ellbogen, Handgelenken, Knien und Knöcheln.",
+        "which": "Welche Punkte leuchten",
+        "choices": {
+          "all": "Alle elf",
+          "inner": "Ohne Hände und Füsse",
+          "ends": "Nur Hände und Füsse",
+          "ankles": "Nur Knöchel"
+        },
+        "upside_down": "Auf den Kopf stellen",
+        "scattered": "Verstreuen",
+        "scattered_hint": "Jeder Punkt bewegt sich wie vorher, aber an einem anderen Ort.",
+        "again": "Neu verstreuen",
+        "lines": "Linien zeigen",
+        "lines_hint": "Verbindet die Punkte, die am Körper zusammengehören.",
+        "cycle": "Dauer eines Schrittzyklus",
+        "cycle_hint": "Ein Zyklus sind zwei Schritte, von einem Aufsetzen der Ferse bis zum nächsten desselben Fusses.",
+        "dots_tile": "Leuchtende Punkte",
+        "pairs_tile": "Paare im stehenden Bild",
+        "look_tile": "Gleicher Abstand nach 0.2 s",
+        "cycle_tile": "Gleicher Abstand nach einem Zyklus",
+        "status": {
+          "still": "Die Punkte stehen still. Jedes Paar könnte zusammengehören: {{all}} von {{pairs}}.",
+          "moving": "Paare, die über einen ganzen Schrittzyklus ihren Abstand behalten: {{kept}} von {{pairs}}.",
+          "clockwise": "Die Knöchel kreisen im Uhrzeigersinn.",
+          "counter": "Die Knöchel kreisen gegen den Uhrzeigersinn."
+        }
+      },
+      "left": {
+        "title": "Paare mit gleichem Abstand",
+        "time": "Zeit seit dem Start, s",
+        "caption": "Gezählt wird ab dem Start, einen Schrittzyklus lang. Der Punkt auf der Kurve zeigt, wie weit die Figur gegangen ist. Nach dem ersten Zyklus bleibt er am Ende stehen."
+      },
+      "loops": {
+        "upright": "Aufrecht",
+        "inverted": "Auf dem Kopf",
+        "caption": "Beide Figuren blicken nach rechts. Aufrecht kreisen die Knöchel im Uhrzeigersinn, auf dem Kopf dagegen."
+      },
+      "model": {
+        "johansson": "Der Psychologe Gunnar Johansson machte 1973 solche Bilder bekannt. Er befestigte Lampen an Schauspielern und filmte sie im Dunkeln. Bewegten sich die Punkte, erkannten die Zuschauer, was jemand tat. Standen sie still, erkannten sie es nicht. Hier wissen Sie schon, was kommt, deshalb sehen Sie vielleicht auch im stehenden Bild einen Menschen.",
+        "intro": "Diese Figur ist nicht gefilmt, sondern berechnet. Jedes Gelenk schwingt in einfachen Wellen hin und her.",
+        "hip": "Setzt die Ferse auf, zeigt der Oberschenkel 30° nach vorn. Einen halben Zyklus später zeigt er 10° nach hinten.",
+        "knee": "Das Knie beugt sich zweimal pro Zyklus: um 10°, während der Fuss am Boden ist, und um 60°, während das Bein nach vorn schwingt.",
+        "moving": "Was verrät die Bewegung? Zwei Gelenke am selben Knochen bleiben immer gleich weit voneinander entfernt. Fast alle anderen Paare ändern ihren Abstand.",
+        "pair": "Ein Paar zählt, solange sich sein Abstand seit dem Start um höchstens 2 Tausendstel der Körpergrösse geändert hat. Bei 1.75 m Grösse sind das 3.5 mm.",
+        "count": "Im stehenden Bild kämen alle 55 Paare in Frage. Geht die Figur einen Zyklus pro Sekunde, sind nach 0.2 s noch 13 übrig und nach einem ganzen Zyklus 11. Das sind die acht Knochen von Armen und Beinen und drei Paare am Rumpf: Kopf, Schultern und Hüften.",
+        "no_eye": "Diese Zählung zeigt, was in der Bewegung steckt. Sie ist kein Modell davon, wie das Auge oder das Gehirn arbeitet.",
+        "triangle_link": "Auch hier sieht man mehr, als gezeichnet ist:"
+      },
+      "computed": {
+        "system": "Hier gibt es keine Differentialgleichung. Zu jedem Zeitpunkt lassen sich die Winkel und daraus die Punkte direkt ausrechnen.",
+        "limb": "Vom Punkt zwischen den Hüften geht es am Oberschenkel entlang zum Knie, von dort am Unterschenkel entlang zum Knöchel. Die Arme werden gleich berechnet.",
+        "arm": "Jeder Arm schwingt mit dem Bein der anderen Seite. Schulter und Ellbogen erreichen die mittleren Höchst- und Tiefstwerte von 36 gesunden Erwachsenen: 16.7° nach vorn und 7.7° nach hinten, der Ellbogen 27.4° gebeugt und 0.6° überstreckt.",
+        "hips": "Der Körper hebt und senkt sich zweimal pro Zyklus. Am höchsten ist er, wenn die Beine aneinander vorbeigehen. Bei 1.75 m Grösse sind es 5 cm. Dieser Wert ist gewählt, nicht gemessen.",
+        "lengths": "Die Längen der Körperteile stammen aus einer Tabelle für Gliederpuppen. Gewählt ist auch, wann im Zyklus das Knie am stärksten gebeugt ist, nämlich bei 72 %.",
+        "scattered": "Beim Verstreuen bekommt jede Bahn einen zufälligen neuen Ort. Dann bleiben meist nur die drei Paare am Rumpf übrig, weil diese Punkte sich genau gleich auf und ab bewegen.",
+        "left_out": "Weggelassen sind das Nicken des Kopfes, die Drehung von Schultern und Becken, Bewegungen zur Seite und dass der Körper Lampen verdeckt. Ein echter Mensch geht weniger gleichmässig."
+      },
+      "sweet": {
+        "answer": "Es braucht sehr wenig: etwa ein Dutzend Punkte an den Gelenken, und sie müssen sich bewegen. In Versuchen genügten dafür rund 0.2 s.",
+        "bones": "Die Punkte selbst sagen fast nichts. Erst die Bewegung verrät, welche von ihnen starr verbunden sind.",
+        "mirror": "Auf dem Kopf stehend ist die Figur gespiegelt. Dabei bleibt jeder Abstand gleich. Nach den Abständen allein wäre sie also ebenso leicht zu erkennen.",
+        "harder": "In Versuchen erkennen Menschen sie trotzdem schlechter. Der Blick nutzt also mehr als die Abstände.",
+        "feet": "Ein Hinweis steckt in den Füssen. Bei verstreuten Punkten konnten Versuchspersonen noch recht gut sagen, wohin die Figur blickt. Kreisten die Füsse im Uhrzeigersinn, sahen sie eine Bewegung nach rechts. Stand alles auf dem Kopf, gelang das nicht mehr. Das zeigten Aufnahmen echter Menschen. Bei dieser berechneten Figur kann es anders sein."
+      },
+      "symbols": {
+        "theta": "Winkel des Oberschenkels, nach vorn positiv",
+        "p": "Anteil des Schrittzyklus, seit die Ferse aufgesetzt hat",
+        "kappa": "Beugung des Knies",
+        "phi": "Stelle im Zyklus, gezählt ab der stärksten Beugung",
+        "d": "Abstand der beiden Punkte, in Körpergrössen",
+        "first": "Ort des ersten Punktes, in Körpergrössen",
+        "second": "Ort des zweiten Punktes, in Körpergrössen",
+        "d_ends": "grösster und kleinster Abstand seit dem Start",
+        "hips": "Ort des Punktes zwischen den Hüften, in Körpergrössen",
+        "knee": "Ort des Knies",
+        "ankle": "Ort des Knöchels",
+        "lengths": "Länge von Oberschenkel und Unterschenkel, 0.245 und 0.246 Körpergrössen",
+        "sigma": "Winkel des Oberarms, nach vorn positiv",
+        "epsilon": "Beugung des Ellbogens",
+        "p_opposite": "Anteil des Zyklus, seit die Ferse der anderen Seite aufgesetzt hat",
+        "hips_up": "Höhe des Punktes zwischen den Hüften, in Körpergrössen",
+        "y_both": "Höhe eines Punktes vorher und nachher, in Körpergrössen",
+        "d_both": "Abstand zweier Punkte vorher und nachher"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pointwalker": {
+          "hip": {
+            "title": "Hüfte beim Aufsetzen: 30°",
+            "setting": "Der Moment, in dem die Ferse den Boden berührt.",
+            "reads": "Beim Aufsetzen der Ferse ist die Hüfte am stärksten gebeugt.",
+            "why": "Prüft den Winkel des Oberschenkels, abgelesen an den gezeichneten Punkten von Hüfte und Knie."
+          },
+          "knee": {
+            "title": "Knie im Schwung: 60°",
+            "setting": "Ein ganzer Schrittzyklus eines Beins.",
+            "reads": "Zwei Wellen zusammen ergeben die Beugung des Knies. Ihr grösster Wert ist 21° + 25° + 14°.",
+            "why": "Prüft die stärkste Beugung, abgelesen an Hüfte, Knie und Knöchel."
+          },
+          "arm": {
+            "title": "Arm nach vorn: 16.7°",
+            "setting": "Ein ganzer Schrittzyklus eines Arms.",
+            "reads": "Der Oberarm schwingt um eine Mitte, die etwas vor der Senkrechten liegt.",
+            "why": "Prüft den grössten Ausschlag nach vorn gegen den Mittelwert von 36 gesunden Erwachsenen."
+          },
+          "turn": {
+            "title": "Nach rechts heisst im Uhrzeigersinn",
+            "setting": "Nur die Knöchel der aufrechten Figur, die nach rechts blickt.",
+            "reads": "Das Vorzeichen der umlaufenen Fläche gibt den Drehsinn. +1 heisst im Uhrzeigersinn, −1 dagegen.",
+            "why": "Prüft, ob die Knöchel so kreisen, wie Versuchspersonen eine Bewegung nach rechts sahen."
+          },
+          "bones": {
+            "title": "Elf Paare bleiben",
+            "setting": "Alle elf Punkte, über einen ganzen Schrittzyklus.",
+            "reads": "Vier Gliedmassen mit je zwei Knochen, dazu die drei Paare aus Kopf, Schultern und Hüften.",
+            "why": "Prüft, ob die Zählung genau die starren Verbindungen findet und keine weitere.",
+            "step": "Die Quelle nennt nur, wo die elf Punkte sitzen. Daraus folgt, welche Paare an einem Knochen oder am steifen Rumpf liegen: acht und drei."
+          },
+          "mirror": {
+            "title": "Auf dem Kopf kreisen die Knöchel andersherum",
+            "setting": "Alle elf Punkte, auf den Kopf gestellt.",
+            "reads": "Die Spiegelung kehrt die Höhe um. Damit wechselt die umlaufene Fläche ihr Vorzeichen.",
+            "why": "Prüft den Drehsinn der Knöchel in der umgedrehten Figur.",
+            "step": "Die Quelle beschreibt das Umdrehen als Spiegelung an einer waagrechten Achse. Eine Spiegelung kehrt jeden Drehsinn um: Aus +1 wird −1."
+          }
+        }
+      },
+      "symbols": {
+        "pointwalker_p": "Anteil des Schrittzyklus, seit die Ferse aufgesetzt hat",
+        "pointwalker_theta": "Winkel des Oberschenkels, nach vorn positiv",
+        "pointwalker_kappa": "Beugung des Knies",
+        "pointwalker_phi": "Stelle im Zyklus, gezählt ab der stärksten Beugung",
+        "pointwalker_sigma": "Winkel des Oberarms und sein grösster Wert",
+        "pointwalker_p_opposite": "Anteil des Zyklus, seit die Ferse der anderen Seite aufgesetzt hat",
+        "pointwalker_A": "Fläche, die der Knöchel umläuft, gegen den Uhrzeigersinn positiv",
+        "pointwalker_xy": "Ort des Knöchels, in Körpergrössen",
+        "pointwalker_u": "Drehsinn, +1 im Uhrzeigersinn",
+        "pointwalker_n": "Zahl der Paare, die ihren Abstand behalten",
+        "pointwalker_y": "Höhe eines Punktes vorher und nachher, in Körpergrössen"
+      }
+    }
+  }
+}

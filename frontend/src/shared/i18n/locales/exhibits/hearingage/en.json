@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "hearingage": {
+      "at": {
+        "tone": "A tone climbs from 1000 Hz, a thousand vibrations a second, to 16,000 Hz. Six people between 20 and 70 listen, with typical healthy ears as a model describes them. One after another stops hearing it, the oldest first.",
+        "you": "Switch the sound on and you can listen too. This is not a hearing test: your loudspeaker may fall silent before your ear does, and the page does not know how strong the tone is when it reaches you. It asks nothing, stores nothing and sends nothing."
+      },
+      "view": "Six people between 20 and 70; below them a line that falls with age: the highest tone each age hears, and across it the climbing tone",
+      "view_trick": "Three curves for ages 20, 40 and 60: how strong a tone must be, over its pitch; all climb steeply at the right end",
+      "scene": {
+        "age": "age, years"
+      },
+      "chart": {
+        "age": "{{age}} years",
+        "needed": "strength needed, dB",
+        "pitch": "pitch, Hz"
+      },
+      "play": {
+        "title": "Slide the tone upwards",
+        "hint": "What do you think: who is the last to hear it?",
+        "caption": "Waves at the ear: this person hears the tone. Pale: no longer. The coloured area shows which tones of this strength the typical ear of each age hears. The drawing ends at 16,000 Hz; the hearing of the young does not.",
+        "ears": "Whose ears",
+        "men": "Men",
+        "women": "Women",
+        "ears_note": "This makes a difference only below 9000 Hz. Above, the model has one curve for all.",
+        "pitch": "Pitch",
+        "pitch_hint": "Vibrations a second. Doubling them is one octave.",
+        "level": "Strength of the tone",
+        "level_hint": "The sound pressure level at the ears of the six. 10 dB more is ten times the power. This slider does not change the sound from your device.",
+        "sound_hint": "A quiet, pure tone of this pitch. If you do not hear it, do not turn your device up: others in the room may hear it well. When the pitch has stood still for 20 seconds, it goes off by itself.",
+        "last_tile": "Heard up to the age of",
+        "last_note": "in this model, by the typical ear",
+        "last_more": "or beyond: the measurements end here",
+        "last_none": "not even at 18",
+        "edge_tile": "Highest tone at {{age}}",
+        "edge_more": "or higher",
+        "needed_tile": "Strength needed at {{age}}",
+        "status": {
+          "all": "In this model all six hear the tone of {{hz}} Hz at {{level}} dB.",
+          "some": "In this model the typical ear hears {{hz}} Hz at {{level}} dB up to the age of {{age}}. Still listening: {{heard}} of 6.",
+          "none": "In this model not even the typical ear of 18 hears {{hz}} Hz at {{level}} dB."
+        }
+      },
+      "sweet": {
+        "trick": "The young hear higher tones because the ear ages from the top end. Right at the entrance of the cochlea, in the inner ear, sit the hair cells for the highest tones. There, especially many are lost in the course of a life, and in humans they do not grow back.",
+        "steep": "On top of that, even the young ear is weak up there. At 18 the typical ear needs only 12 dB for 12,500 Hz, but 40 for 16,000 Hz and 69 dB for 18,000 Hz. So at 16,000 Hz a tone of 60 dB is only 20 dB stronger than necessary, even for the young. In this model the years have used up that margin at a little over 32.",
+        "caption": "How strong a tone must be in the model for the typical man’s ear just to hear it. The strong line is 60 dB; at the dots a tone of that strength vanishes. The curve for 60 years leaves the picture at the top.",
+        "louder": "A stronger tone helps, but little. 80 instead of 60 dB is a hundred times the power. With that, the typical ear in the model hears 16,000 Hz up to the age of 41 instead of 32."
+      },
+      "model": {
+        "intro": "How strong a tone must be to be just heard is called the threshold of hearing. It is given in decibels (dB): 10 dB more is ten times the power. “Typical” here means the ear in the middle: half of the healthy ears of that age hear better, the other half worse.",
+        "loss": "By this much stronger than at 18 a tone must be at age Y. Each pitch has its own α and β. At 14,000 Hz they are 0.32 and 1.5: at 20 the loss is 0.9 dB, at 40 already 33 dB. At 1000 Hz it is only 1.6 dB at 40 for the typical man.",
+        "fits": "Up to 8000 Hz α and β come from the standard ISO 7029 of 2017, separately for men and women. From 9000 to 16,000 Hz Milan Jilek, Daniel Šuta and Josef Syka determined them in 2014 from 411 people between 16 and 70 with healthy ears, one curve for both.",
+        "needed": "This is how strong the tone must be at age Y: the young ear’s threshold plus what the years have added. T comes from a second standard, ISO 389-7. Adding the two is this page’s own step.",
+        "last": "The same formula solved for the age: this is how old the typical ear is when a tone of strength L vanishes. For 16,000 Hz and 60 dB it is 32.5 years.",
+        "spread": "A single ear can be far from that. Even among young people with healthy hearing, one in ten needs at least 62.6 dB for 16,000 Hz, and another one in ten at most 17.8 dB. So nobody can read their age off their own ear.",
+        "groups": "The measurements differ too. At 14,000 Hz the median threshold of men between 30 and 39 in Japan lay 24.6 dB above the standard for young ears, that of people between 31 and 40 in Jinan, China, 60 dB. The model has 22.4 dB at 35. And a high tone is seldom gone altogether: in Ostrava, Czech Republic, 48 % of the ears of men between 55 and 64 still heard 16,000 Hz when it was strong enough.",
+        "cells": "In 2020 Pei-zhe Wu and others counted the cells in 120 inner ears of people who had died. How much hearing had been missing could be predicted well from the hair cells lost. In their view age alone is not the reason: they suspect the noise of a whole lifetime.",
+        "mosquito": "There is a device that uses this difference. The “Mosquito” is meant to drive young people away from places with a tone of about 17,400 Hz. It is disputed: according to Wikipedia, Germany’s Federal Institute for Occupational Safety and Health could not certify it as completely safe. Small children were said to be especially at risk, because the adults beside them do not notice the tone.",
+        "to_cochlea": "Why the high tones sit at the entrance of the cochlea:",
+        "to_equalloud": "The ear needs low tones stronger than middle ones, too:"
+      },
+      "computed": {
+        "closed": "There is no differential equation here. Measurements exist at 13 pitches between 1000 and 16,000 Hz. In between, the page joins the values.",
+        "between": "Between two measured pitches the strength needed runs straight over the logarithm of the pitch, the way one hears octaves: the same amount for every equal musical step.",
+        "search": "The highest audible tone is where this line reaches the strength of the tone. The last age is found by halving: if the ear in the middle of the span still hears the tone, the age sought is above it, otherwise below. After 60 steps it is exact.",
+        "left_out": "Not in the model: how far the ears of one age differ, noise, illness, tones above 16,000 Hz and any loudspeaker. At high pitches and high ages the curve is least certain, because many people there no longer hear anything that could be measured."
+      },
+      "symbols": {
+        "H": "how much stronger than at 18 the tone must be",
+        "Y": "age in years",
+        "alpha": "factor of this pitch",
+        "beta": "exponent of this pitch",
+        "T": "threshold of the young ear at this pitch",
+        "Lmin": "threshold of hearing: how strong the tone must be",
+        "L": "strength of the tone",
+        "Ystar": "up to this age the tone is heard",
+        "f": "pitch",
+        "f12": "the measured pitches below and above",
+        "L12": "strength needed at these two",
+        "u": "how far the tone lies between the two, 0 to 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hearingage": {
+          "fourteen": {
+            "title": "At 40, 14,000 Hz need 51.4 dB",
+            "setting": "14,000 Hz, 60 dB.",
+            "reads": "The young ear’s threshold, 18.4 dB, plus the loss of 22 years after Jilek, Šuta and Syka, 33 dB.",
+            "why": "Checks the curve for the high tones. With the exponent 2 instead of 1.5 it would be 173 dB.",
+            "step": "40 years are 22 more than 18. 0.32 times 22 to the power 1.5 gives a loss of 33.0 dB. The sources give threshold and loss each on its own; adding them is this page’s step."
+          },
+          "eight": {
+            "title": "At 40, 8000 Hz need 19.4 dB",
+            "setting": "8000 Hz, 60 dB, men.",
+            "reads": "The young ear’s threshold, 12.6 dB, plus the loss by the formula of the standard ISO 7029, 6.75 dB.",
+            "why": "Checks that the standard holds below 9000 Hz, with the numbers for men. With those for women it would be 17.4 dB.",
+            "step": "0.00506 times 22 to the power 2.328 gives a loss of 6.75 dB. The standard gives only that, the threshold stands in another source; adding the two is this page’s step."
+          },
+          "sixteen": {
+            "title": "16,000 Hz at 60 dB are heard up to 32.5",
+            "setting": "16,000 Hz, 60 dB.",
+            "reads": "The formula solved for the age: the margin of 19.8 dB is used up after 14.5 years.",
+            "why": "Checks the halving with which the page finds the age.",
+            "step": "The source’s formula gives the loss at an age. Setting the loss equal to the margin and solving for Y gives the age."
+          },
+          "women": {
+            "title": "Women hear 8000 Hz for longer",
+            "setting": "8000 Hz, 40 dB, women.",
+            "reads": "The standard’s formula with the numbers for women, solved for the age: 63.1 years. For men it is 58.2.",
+            "why": "Checks that the choice of ears takes effect.",
+            "step": "As in the example before: the loss is set equal to the margin of 27.4 dB and the formula solved for Y."
+          },
+          "edge": {
+            "title": "At 40 hearing ends at 14,632 Hz",
+            "setting": "60 dB, 40 years.",
+            "reads": "At 14,000 Hz 51.4 dB are enough, at 16,000 Hz it takes 77.3. The 60 dB are a third of the way between.",
+            "why": "Checks the line in the picture between two measured pitches.",
+            "step": "Both values follow from the sources. That a straight line over the logarithm of the pitch runs between them is this page’s assumption."
+          },
+          "japan": {
+            "title": "Measured in Japan: 14,000 Hz at 45",
+            "setting": "14,000 Hz, 61.7 dB.",
+            "reads": "Men between 40 and 49 needed, in the median, 43.3 dB more than those of 18 and 19. The model gets there at 44.4 years; the middle of the group is 45.",
+            "why": "The only check case that compares the curve with people other than those it comes from. It agrees to 1.4 %. Other measurements lie much further away.",
+            "step": "The difference of the two medians, added to the young ear’s threshold, gives a strength. The page says at what age a tone of that strength vanishes."
+          }
+        }
+      },
+      "symbols": {
+        "hearingage_Lmin": "threshold of hearing: how strong the tone must be",
+        "hearingage_T": "threshold of the young ear at this pitch",
+        "hearingage_Ystar": "up to this age the tone is heard",
+        "hearingage_fstar": "the highest tone still heard",
+        "hearingage_u": "how far the tone lies between the two, 0 to 1",
+        "hearingage_L1416": "strength needed at 40 for 14,000 and 16,000 Hz, 51.4 and 77.3 dB",
+        "hearingage_H": "how much stronger than at 18 the tone must be",
+        "hearingage_L": "strength of the tone"
+      }
+    }
+  }
+}

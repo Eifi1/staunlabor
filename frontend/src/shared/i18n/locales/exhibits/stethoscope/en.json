@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "stethoscope": {
+      "at": {
+        "setup": "On the left is a chest with a beating heart in it. A patch of skin trembles with the heart's sounds, very faintly. Above, the bell of a stethoscope lies on it, a shallow cup, and a tube leads to the ear. Below, the same skin is bare, and an ear listens without a tube from just as far away.",
+        "you": "Set the pitch, the length of the tube and how firmly the bell is pressed on. The page computes a model of skin and air. It measures nothing about you and says nothing about your health."
+      },
+      "view": "The same skin twice: above with a bell and a tube to the ear, below bare, with shells of air that spread and grow paler",
+      "view_pitch": "Curve: what reaches the ear, over the pitch, with several peaks; dashed, the same with the bell laid on loosely",
+      "view_trick": "Two curves over the distance to the ear: in the tube the level stays near nought, in open air it lies far below and falls",
+      "scene": {
+        "chest": "chest",
+        "tube": "through the tube",
+        "open": "through the air",
+        "ear": "at the ear {{level}} dB",
+        "way": "{{cm}} cm"
+      },
+      "chart": {
+        "level": "level at the ear, dB",
+        "pitch": "pitch, Hz",
+        "way": "distance to the ear, cm"
+      },
+      "play": {
+        "title": "With a tube and without",
+        "hint": "What do you think: how much is lost in a tube twice as long?",
+        "caption": "The dots are air in the tube: it crowds together when the skin rises. In open air the push spreads out. All in slow motion, the movement vastly exaggerated, tube and bell thicker than the scale of the length. 0 dB is the pressure under the skin.",
+        "caption_pitch": "What reaches the ear through the tube. The dot is your setting, dashed the bell laid on loosely. The peaks are tones of the tube itself; in a real one they are flatter.",
+        "loose": "Laid on loosely",
+        "pressed": "Pressed firmly",
+        "pitch": "Pitch",
+        "pitch_hint": "Vibrations a second. Normal heart sounds lie at about 20 to 200 Hz.",
+        "tension": "Tension of the skin",
+        "tension_hint": "How tightly the skin under the bell is pulled. The harder one presses, the tighter.",
+        "length": "Length of the tube",
+        "length_hint": "The ear without a tube is just as far away.",
+        "bell": "Width of the bell",
+        "bell_hint": "The bare patch of skin is just as wide.",
+        "tube_tile": "Through the tube",
+        "tube_note": "against the pressure under the skin",
+        "open_tile": "Through open air",
+        "open_note": "just as far away",
+        "wave_tile": "Length of the sound wave",
+        "air_tile": "Air shut in",
+        "lows_tile": "Low tones against loose",
+        "lows_note": "mean from 20 to 100 Hz",
+        "highs_tile": "High tones against loose",
+        "highs_note": "mean from 500 to 1000 Hz",
+        "status": {
+          "alike": "In this model {{tube}} dB arrive through the tube and {{open}} dB through open air. The tube brings {{lead}} dB more. The pressure is nearly the same at both its ends.",
+          "waves": "In this model {{tube}} dB arrive through the tube and {{open}} dB through open air. The tube brings {{lead}} dB more. It is {{share}} % of a wave long, so the pressure in it is not the same everywhere."
+        }
+      },
+      "sweet": {
+        "room": "In front of the bare skin the air can give way. What the skin pushes spreads to all sides, and every doubling of the distance halves the pressure. In the tube the air has nowhere to go: at one end the skin pushes, the other is closed by the ear. So it is squeezed.",
+        "long_wave": "At 50 Hz, a low tone such as the heart makes, a sound wave is 6.9 m long. A tube of 60 cm is short against that, so the pressure in it rises and falls nearly everywhere at once. In this model 85 dB more reach the ear than through open air, some 17,000 times the pressure.",
+        "caption": "In this model at 50 Hz, with a bell of 30 mm laid on loosely. The tube loses nothing with its length. It even gains a little, as it nears a quarter of a wave.",
+        "pressing": "Press the bell on firmly and the skin tightens and gives way less to low tones. In this model 7.4 dB are then missing on average between 20 and 100 Hz, and only 1.6 between 500 and 1000 Hz. How much exactly depends on the tensions we chose. The model takes the disc on the other side of the chest piece as tighter skin: it does not add high tones, it takes low ones away.",
+        "measured": "It is often said: the bell for low tones, the disc for high ones. In 2018 L. J. Nowak and K. M. Nowak compared both sides of one stethoscope with real heart sounds. In the lowest tones they were at most 8 dB apart, above 200 Hz nearly alike."
+      },
+      "model": {
+        "intro": "All levels are compared with the pressure under the skin. 0 dB means it is just as large at the ear. 20 dB less is a tenth of the pressure.",
+        "closed": "The pressure in the tube: the skin takes the volume ΔV from the air shut in. The smaller the space V, the more the pressure rises. At the start, bell and tube together hold 16 ml. It is this simple only as long as the tube is much shorter than the wave.",
+        "open": "The pressure in open air at the distance r. It grows with the air U that the skin pushes to and fro each second, and with the pitch. This holds if the patch of skin is small against the wave and the distance and the chest stands behind it like a wall.",
+        "skin": "In this model the skin under the bell is a round, stretched membrane. Above stands the volume by which it bulges for each pascal: pulled tight, it gives little. Below stands how fast it swings on its own: 57 Hz when loose and 255 Hz when pressed firmly.",
+        "own_tones": "A tube also has tones of its own. At 60 cm the first lies at 125 Hz in this model, and at the ear there are then 17 dB more than under the skin. A quarter of a wave fits into the tube at 143 Hz; the tone lies a little lower because the air in the bell joins in. Soft tube walls and leaks are missing from the model; they flatten such peaks.",
+        "laennec": "In 1816 the physician René Laennec rolled a quire of paper into a cylinder, because it was not proper to lay an ear on a young patient's chest. He heard the heart more clearly than he ever had with the bare ear, he wrote. His first instrument was a hollow wooden cylinder, 25 cm long and 2.5 cm thick.",
+        "to_megaphone": "The counterpart, sound that is meant to get out of a pipe:",
+        "to_heart": "What the heart does meanwhile:",
+        "to_bloodflow": "The blood itself can be heard too, but with ultrasound:"
+      },
+      "computed": {
+        "no_time": "No time runs here. For each pitch the page works out how strongly skin and air swing together. It uses complex numbers: a single one carries both the strength and the delay of a vibration.",
+        "skin": "This much pressure the skin needs for each flow of air it pushes: a damped spring with a mass, as in the course. Below its own pitch the tension counts, far above it only the mass. That is why pressing costs low tones above all.",
+        "tube": "The pressure under the skin against that at the ear. B says how much larger the pressure in the bell is than at the ear. F is the flow of air that tube and bell ask of the skin for each pascal at the ear. Γ holds the length of the wave and the friction at the narrow wall.",
+        "chosen": "Chosen, not measured, are 2 kg of tissue swinging along per square metre, the damping ζ = 0.5, the bore of 5 mm, the bell's depth of 6 mm and the tensions: 10 N/m loose, 200 N/m pressed firmly. On the arm C. Flynn and others found 5.6 to 11.4 N/m in 2011, depending on the place. With other values the numbers shift. But at every setting of this page the tube brings over 50 dB more.",
+        "left_out": "Not in the model: the fork to two ears, the eardrum that gives way, soft tube walls, leaks, noise in the room, the disc as a plate of its own and the sound's way from the heart to the skin."
+      },
+      "symbols": {
+        "p": "pressure in the tube",
+        "p_open": "pressure in open air",
+        "rho": "density of air, 1.2",
+        "c": "speed of sound, 343.2",
+        "dV": "volume by which the skin bulges in",
+        "V": "volume of the air in bell and tube",
+        "f": "pitch",
+        "U": "flow of air the skin pushes",
+        "r": "distance to the ear",
+        "Cs": "give of the skin: volume per pascal",
+        "a": "radius of the bell",
+        "T": "tension of the skin",
+        "f0": "pitch at which the skin swings on its own",
+        "sigma": "mass swinging along per square metre, 2",
+        "p0": "pressure under the skin",
+        "L": "length of the tube",
+        "p_ear": "pressure at the ear",
+        "omega": "2π times the pitch",
+        "Zs": "resistance of the skin: pressure per flow",
+        "x": "pitch over the skin's own",
+        "zeta": "damping, 0.5",
+        "B": "pressure in the bell over that at the ear",
+        "F": "flow the skin supplies per pascal at the ear",
+        "Gamma": "damping and turn of the wave per metre",
+        "S": "cross-section of the tube",
+        "VB": "volume of the bell"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "stethoscope_rho": "density of air, 1.2",
+        "stethoscope_c": "speed of sound, 343.2",
+        "stethoscope_V": "volume of the air in bell and tube",
+        "stethoscope_f": "pitch",
+        "stethoscope_U": "flow of air the skin pushes",
+        "stethoscope_r": "distance to the ear",
+        "stethoscope_Cs": "give of the skin: volume per pascal",
+        "stethoscope_a": "radius of the bell",
+        "stethoscope_T": "tension of the skin",
+        "stethoscope_f0": "pitch at which the skin swings on its own",
+        "stethoscope_sigma": "mass swinging along per square metre, 2",
+        "stethoscope_p0": "pressure under the skin",
+        "stethoscope_L": "length of the tube",
+        "stethoscope_C": "give of the air: volume per pressure",
+        "stethoscope_gamma": "ratio of the heat capacities of air",
+        "stethoscope_P": "air pressure at sea level",
+        "stethoscope_D": "loss at the tube's wall",
+        "stethoscope_level": "level at the ear against the pressure under the skin",
+        "stethoscope_along": "level at the ear against that in the bell",
+        "stethoscope_alpha": "damping of the wave per metre",
+        "stethoscope_beta": "turn of the wave per metre",
+        "stethoscope_d": "bore of the tube, 0.005",
+        "stethoscope_nu": "viscosity of air"
+      },
+      "cases": {
+        "stethoscope": {
+          "spring": {
+            "title": "The air in the tube is a spring",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "16.0 ml of air give way by 0.113 ml for each kilopascal.",
+            "why": "Checks the volume of bell and tube and how stiff air is. The page uses ρc² at 20 °C instead of γP at sea level, which makes 0.4 %."
+          },
+          "skin": {
+            "title": "Loose skin swings at 57 Hz",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "A round membrane of 30 mm swings 57.1 times a second on its own.",
+            "why": "Checks the drum's formula. With the diameter instead of the radius it would be half."
+          },
+          "wall": {
+            "title": "The wall swallows only 0.4 dB",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "Over 60 cm a wave of 50 Hz loses 0.43 dB to friction and heat.",
+            "why": "Checks Kirchhoff's formula for a narrow pipe. It says why the length costs so little."
+          },
+          "open": {
+            "title": "Without a tube −83 dB are left",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "The bare skin's flow of air, spread over the half sphere before the chest, at 60 cm: −83.24 dB.",
+            "why": "Checks the other half of the comparison. Without the chest as a wall it would be 6 dB less.",
+            "step": "The source gives the pressure of a point source in full space. Before a wall everything goes forward, so twice as much. The flow follows from the damped skin with ζ = 0.5."
+          },
+          "quarter": {
+            "title": "A quarter wave in the tube",
+            "setting": "143 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "At the ear the pressure is 18.5 dB larger than in the bell.",
+            "why": "Checks the wave in the tube where it is no longer short. Without loss at the wall there would be almost no limit.",
+            "step": "The waves to and fro, closed at the ear, add up to cosh(α + iβ)L. Its magnitude squared is sinh² αL + cos² βL."
+          },
+          "springs": {
+            "title": "Two springs against each other",
+            "setting": "20 Hz, 500 N/m, 10 cm, 30 mm.",
+            "reads": "Tight skin gives less than the air before it: −6.5 dB are left.",
+            "why": "Checks that tight skin costs low tones. The page has −6.7 dB, 3 % off, because the narrow wall warms and cools the air and so makes it a little softer.",
+            "step": "One spring is the skin, the other the air before it. The pressure divides in the ratio of their gives. Mass, friction and wave are left out; at 20 Hz and 10 cm they hardly count."
+          }
+        }
+      }
+    }
+  }
+}

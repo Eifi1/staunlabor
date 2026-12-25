@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "quantumzeno": {
+      "view_atoms": "Cento frecce in dieci file, una per atomo: in alto chiaro, in basso scuro, inclinate fra i due",
+      "view_chart": "Curva: la probabilità di trovare un atomo scuro mentre agisce l’onda radio",
+      "view_looks": "Barre: quanti atomi sono scuri alla fine, con 1 fino a 64 sguardi, calcolato e misurato",
+      "at": {
+        "atoms": "Cento atomi fluttuano in una trappola. Ognuno conosce due stati, che qui si chiamano chiaro e scuro. Tutti partono chiari. Un’onda radio li porta lentamente a scuro, in 256 ms, circa un quarto di secondo.",
+        "look": "Uno sguardo è qui un breve lampo di un laser. Un atomo chiaro si illumina, uno scuro no. Il modello è un esperimento del 1990 con circa 5000 ioni di berillio, cioè atomi con carica elettrica.",
+        "guess": "Prima provi a indovinare: senza sguardi per strada, alla fine sono tutti scuri. Quanti lo sono se si guarda quattro volte, l’ultima proprio alla fine?"
+      },
+      "play": {
+        "title": "Guardare",
+        "hint": "Lasci andare gli atomi una volta. Poi guardi più spesso, per esempio 16 o 64 volte.",
+        "again": "Sorteggia di nuovo",
+        "looks": "Numero di sguardi",
+        "looks_hint": "A intervalli uguali, l’ultimo alla fine. Con 1 nessuno guarda per strada.",
+        "turn": "Rotazione senza sguardi",
+        "turn_hint": "Di quanto l’onda radio gira la freccia se nessuno guarda per strada. 180° porta da chiaro fino a scuro, 360° andata e ritorno.",
+        "kind": "Uno sguardo dura",
+        "kinds": {
+          "instant": "niente",
+          "pulse": "{{length}} ms, come nel 1990"
+        },
+        "caption": "Freccia in alto: chiaro, in basso: scuro. Inclinata, l’atomo è entrambe le cose insieme, e l’inclinazione dice quanto facilmente uno sguardo lo trova nell’altro stato. Il colore mostra l’ultimo sguardo. I {{field}} ms qui durano {{seconds}} s.",
+        "turned_tile": "Scuri alla fine, in media",
+        "tilt_tile": "Inclinazione fino allo sguardo seguente",
+        "chance_tile": "Probabilità di cambio per sguardo",
+        "never_tile": "Mai trovati scuri, in media",
+        "status": {
+          "running": "Gli atomi sono in cammino.",
+          "done": "Scuri alla fine: {{dark}} atomi su {{atoms}}. In media il modello ne prevede {{share}}."
+        }
+      },
+      "scene": {
+        "looks": "Sguardi:",
+        "dark": "Scuri:"
+      },
+      "chart": {
+        "share": "Probabilità di scuro, in %",
+        "time": "Tempo, in ms",
+        "caption": "La probabilità di trovare un atomo scuro. Dopo ogni sguardo all’inizio cambia solo lentamente. Tratteggiata: senza sguardi. I trattini in basso sono gli sguardi."
+      },
+      "trick_chart": {
+        "share": "Scuri alla fine, in %",
+        "looks": "Numero di sguardi",
+        "instant": "Modello, sguardo senza durata",
+        "pulse": "Modello, sguardo di 2,4 ms",
+        "observed": "Misurato nel 1990, ±2",
+        "caption": "Rotazione di 180°, da chiaro a scuro. Il tratto sui punti mostra l’errore di misura di 2 punti percentuali."
+      },
+      "model": {
+        "intro": "Senza sguardi l’onda radio gira in modo uniforme la freccia di ogni atomo. La freccia è un’immagine dello stato; dentro l’atomo non c’è nessuna lancetta.",
+        "tilt": "Di tanto è inclinata la freccia quando dall’ultimo sguardo è passato il tempo t. Con quattro sguardi sono ogni volta 45°.",
+        "chance": "È la probabilità che uno sguardo trovi l’altro stato. Poi la freccia è di nuovo verticale, in alto o in basso. A 45° è il 15 %, con metà inclinazione solo il 3,8 %.",
+        "sum": "Con una rotazione di 180° e molti sguardi, tutte le probabilità insieme danno circa questo. Il doppio degli sguardi, la metà dei cambi.",
+        "share": "È, calcolata esattamente, la quota di atomi scuri alla fine se uno sguardo non richiede tempo. Con quattro sguardi è il 37,5 %, con otto il 23 %, con 64 solo il 3,7 %.",
+        "what": "Che cos’è uno sguardo? Non servono né un occhio né una coscienza. Nell’esperimento del 1990 nessuno registrò l’esito degli sguardi per strada. Basta che gli atomi diffondano luce e tradiscano così il loro stato. Come interpretarlo è discusso. Il risultato no.",
+        "decay": "Un decadimento radioattivo probabilmente non si potrà mai frenare così in modo sensibile, scrisse Wayne Itano, uno dei ricercatori del 1990. Anch’esso dovrebbe cominciare molto lentamente, ma quell’inizio è troppo breve per guardare in tempo. Nel 2001 è riuscito con atomi che sfuggivano da una trappola di luce.",
+        "name": "Il nome lo diedero nel 1977 Baidyanath Misra e George Sudarshan, dal greco Zenone di Elea. Uno dei suoi enigmi sembrava dimostrare che il movimento non esiste."
+      },
+      "computed": {
+        "system": "La pagina calcola di sguardo in sguardo. Prima gira le frecce, poi somma quale quota viene trovata scura.",
+        "step": "Vengono trovati scuri quelli che lo erano e lo sono rimasti, e quelli che erano chiari e sono cambiati.",
+        "atoms": "Le cento frecce sono sorteggiate. A ogni sguardo un numero casuale decide per ogni atomo. Perciò il numero contato si scosta dalla media.",
+        "pulse": "Uno sguardo del 1990 durava 2,4 ms. Finché dura, nel modello non gira nulla. Inoltre la sua luce riporta alcuni atomi scuri a chiari, lo 0,24 % per sguardo. È un decadimento con una costante di tempo di circa 1 s. Così la pagina arriva a 0,9 punti percentuali dal calcolo dei ricercatori. Loro usarono l’intensità misurata dell’onda radio, la pagina quella ideale.",
+        "left_out": "Sono tralasciati un’onda radio non accordata, gli sguardi deboli che tradiscono poco e il cammino da scuro a chiaro. Anche questo fu misurato nel 1990, e anche lì con più sguardi arrivavano per lo più meno atomi."
+      },
+      "sweet": {
+        "answer": "Sì, con un cambio così lento riesce. Uno sguardo lascia solo chiaro o scuro, niente in mezzo. Se la freccia era ancora poco inclinata, trova quasi sempre l’atomo ancora chiaro. La freccia torna dritta e la rotazione ricomincia.",
+        "square": "Decisivo è l’inizio lento. Con poca inclinazione, metà del tempo dà solo un quarto della probabilità di cambio. Chi guarda il doppio delle volte dà il doppio delle occasioni, ma ognuna è quattro volte più piccola. In tutto resta la metà.",
+        "measured": "Nell’esperimento del 1990, senza sguardi per strada cambiavano praticamente tutti gli ioni. Con 16 sguardi era ancora il 10 %, con 64 il numero stava sotto l’errore di misura. Una parte dipende dalla durata degli sguardi: 64 sguardi di 2,4 ms tolgono il 60 % del tempo in cui l’onda radio potrebbe girare.",
+        "limit": "Ma più sguardi non trattengono sempre di più. Metta la rotazione a 360°. Senza sguardi per strada alla fine nessun atomo è scuro; con quattro sguardi senza durata lo è in media la metà.",
+        "clock_link": "Altrove una rotazione così segna il tempo:"
+      },
+      "symbols": {
+        "theta": "inclinazione della freccia",
+        "Theta": "rotazione senza sguardi",
+        "t": "tempo dall’ultimo sguardo",
+        "T": "tempo in cui agisce l’onda radio, 256 ms",
+        "p": "probabilità di cambio a uno sguardo",
+        "n": "numero di sguardi",
+        "P": "quota di atomi scuri alla fine",
+        "sk": "quota di atomi scuri al k-esimo sguardo",
+        "pk": "probabilità di cambio al k-esimo sguardo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quantumzeno": {
+          "eight": {
+            "title": "Otto sguardi: 23,46 %",
+            "setting": "Rotazione di 180°, otto sguardi senza durata.",
+            "reads": "È la quota di atomi scuri alla fine.",
+            "why": "Verifica il calcolo di sguardo in sguardo con la tabella dei ricercatori, a quattro decimali."
+          },
+          "sixty_four": {
+            "title": "64 sguardi: 3,71 %",
+            "setting": "Rotazione di 180°, 64 sguardi senza durata.",
+            "reads": "La stessa quota con il maggior numero di sguardi dell’esperimento.",
+            "why": "Verifica se dopo 64 passi torna ancora tutto. Un errore per sguardo qui si vedrebbe 64 volte."
+          },
+          "pulses": {
+            "title": "16 sguardi di 2,4 ms: 9,5 %",
+            "setting": "Rotazione di 180°, 16 sguardi lunghi come nel 1990.",
+            "reads": "È quanto i ricercatori calcolarono per il loro esperimento.",
+            "why": "Verifica gli sguardi con durata. La pagina dà 9,9 %. È ammesso il 6 %, perché i ricercatori usarono l’intensità misurata dell’onda radio, che si scostava fino al 3 % da quella ideale."
+          },
+          "observed": {
+            "title": "Misurato con otto sguardi: 19,4 %",
+            "setting": "Rotazione di 180°, otto sguardi lunghi come nel 1990.",
+            "reads": "Tanti ioni erano cambiati nell’esperimento.",
+            "why": "Verifica il modello sulla natura. La pagina dà 20,8 %. La misura è precisa a circa 2 punti percentuali, qui circa il 10 % del valore."
+          },
+          "never": {
+            "title": "Trovato chiaro 64 volte: 96,2 %",
+            "setting": "Rotazione di 180°, 64 sguardi senza durata.",
+            "reads": "Tanti atomi non vengono trovati scuri da nessuno sguardo.",
+            "why": "Verifica che chiaro alla fine non è lo stesso di sempre chiaro. Alla fine è chiaro il 96,3 %, perché pochi atomi cambiano e tornano indietro.",
+            "step": "La fonte dà la probabilità di trovare un atomo ancora chiaro dopo la rotazione θ: cos²(θ/2). Con 64 sguardi θ è ogni volta 180°/64. Ogni sguardo riparte da capo, quindi si moltiplica: 64 volte lo stesso fattore."
+          },
+          "full_turn": {
+            "title": "Giro completo, quattro sguardi: 50 %",
+            "setting": "Rotazione di 360°, quattro sguardi senza durata.",
+            "reads": "A ogni sguardo la freccia è di traverso: è come lanciare una moneta.",
+            "why": "Verifica il caso in cui sono gli sguardi a provocare il cambio. Senza sguardi per strada, alla fine nessun atomo sarebbe scuro.",
+            "step": "La fonte calcola con mezzo giro, π. Per un giro intero si mette 2π allo stesso posto: con quattro sguardi è ogni volta un quarto di giro, e il suo coseno è zero."
+          }
+        }
+      },
+      "symbols": {
+        "quantumzeno_P2": "quota di atomi scuri alla fine",
+        "quantumzeno_P0": "quota di atomi mai trovati scuri",
+        "quantumzeno_n": "numero di sguardi"
+      }
+    }
+  }
+}

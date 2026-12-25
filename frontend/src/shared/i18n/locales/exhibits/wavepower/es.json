@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "wavepower": {
+      "at": {
+        "sea": "En mar abierto flota una boya redonda de 10 m de ancho. Cada ola la sube y la baja. Un cable la une a un generador en el fondo: cuando la boya se mueve, el generador la frena y convierte el movimiento en electricidad.",
+        "you": "Usted elige la ola, el calado de la boya y con qué fuerza frena el generador. Compare lo que trae un metro de ola con lo que toma la boya. Después ponga la boya al compás de la ola."
+      },
+      "view_scene": "Una boya en una ola, vista de lado, con un cable hasta el generador en el fondo; arriba, la potencia que trae un metro de cresta y la potencia en el generador",
+      "view_trace": "La altura del agua y la altura de la boya durante dos olas",
+      "view_capture": "El ancho de cresta que la boya puede vaciar como máximo según el período de la ola: para dos calados y como límite",
+      "scene": {
+        "deep": "{{m}} m de calado",
+        "generator": "Generador",
+        "crest": "Un metro de ola",
+        "taken": "En el generador",
+        "kw": "{{kw}} kW"
+      },
+      "chart": {
+        "axis_time": "segundos",
+        "axis_period": "período de la ola en segundos",
+        "wave": "Agua",
+        "buoy": "Boya",
+        "limit": "límite",
+        "deep": "cala {{m}} m",
+        "trace_caption": "La altura del agua sin la boya y la altura de la boya. Al compás, la boya sigue a la ola con un cuarto de período de retraso y oscila más que ella.",
+        "capture_caption": "Cuántos metros de cresta vacía la boya con el mejor freno, con olas de 1,5 m. Cada calado tiene su período. Línea discontinua: el ancho de la boya, 10 m."
+      },
+      "play": {
+        "title": "Poner la boya al compás",
+        "hint": "Empiece con «Al compás». Busque luego el mejor freno y, por último, cambie la altura de la ola.",
+        "caption": "Longitud y profundidad a la misma escala, el sube y baja al doble. La ola está dibujada como correría sin la boya. Si el ajuste pide más de 3 m de recorrido, la boya choca con sus topes arriba y abajo. Para olas largas, el fondo está dibujado demasiado cerca.",
+        "height": "Altura de la ola",
+        "height_hint": "Del valle a la cresta. El doble de alta trae cuatro veces más.",
+        "period": "Período de la ola",
+        "period_hint": "El tiempo de una cresta a la siguiente. Los períodos más largos son de olas más largas.",
+        "draft": "Calado de la boya",
+        "draft_hint": "Hasta qué profundidad llega la boya. Cuanto más, más pesa y más despacio oscila por sí sola.",
+        "brake": "Freno del generador",
+        "brake_hint": "La fuerza en kilonewtons a un metro por segundo. Demasiado débil, rinde poco; demasiado fuerte, sujeta la boya.",
+        "tune": "Al compás",
+        "best": "Mejor freno",
+        "flux": "Un metro de cresta trae",
+        "power": "El generador toma",
+        "capture": "Tanto como una cresta de",
+        "capture_note": "límite: {{most}} m",
+        "own": "Período de la boya sola",
+        "own_note": "ola: {{period}} s",
+        "swing": "Oscilación de la boya",
+        "swing_note": "recorrido: {{most}} m arriba y abajo",
+        "late": "Retraso de la boya",
+        "late_note": "en períodos; 0,25 es al compás",
+        "status": {
+          "stops": "Aquí la boya tendría que oscilar {{swing}} m, pero solo tiene 3 m de recorrido. Frene más.",
+          "step": "Al compás: la boya toma tanto como traen {{wide}} m de cresta.",
+          "quick": "Demasiado rápida: por sí sola la boya oscila en {{own}} s, la ola necesita {{period}} s. Toma tanto como traen {{wide}} m de cresta.",
+          "slow": "Demasiado lenta: por sí sola la boya oscila en {{own}} s, la ola solo necesita {{period}} s. Toma tanto como traen {{wide}} m de cresta."
+        }
+      },
+      "model": {
+        "flux_intro": "Una ola lleva energía: agua levantada sobre su reposo y agua en movimiento. Esa energía viaja con la ola. La cuestión es cuánta llega cada segundo por un metro de cresta.",
+        "flux": "La altura cuenta al cuadrado: el doble de alta, cuatro veces más. El período cuenta una vez, porque las olas más largas llevan su energía más deprisa. La fórmula vale para una ola regular en aguas profundas.",
+        "flux_numbers": "La ola del principio, de 1,5 m de altura y 8 s de período, trae 17,7 kW a cada metro. Con 3 m de altura son 71 kW.",
+        "sea": "En el mar corren muchas olas mezcladas. Se da entonces la altura «significativa», y ese oleaje trae la mitad que una ola regular de esa altura. Wikipedia da 36 kW por metro para 3 m y 8 s, y unos 1,7 MW para las mayores tormentas, con 15 m y 15 s.",
+        "own_intro": "Si se hunde un poco una boya que flota y se suelta, sube y baja. El empuje del agua la hace volver y su masa la lleva más allá. Tiene, pues, un período propio.",
+        "own": "Solo cuenta hasta dónde llega la boya, más un trozo por el agua que oscila con ella por debajo. Para esta boya de 10 m de ancho son 2,1 m.",
+        "own_numbers": "Con 5 m de calado oscila en 5,4 s, demasiado rápido para una ola de 8 s. Con 13,8 m son 8,0 s. Pero entonces desplaza 1111 t de agua en vez de 403 t, y pesa lo mismo que ella.",
+        "limit_intro": "Lo que sube y baja hace olas a su vez, y en todas direcciones. Eso cuesta potencia. Por eso una boya estrecha no puede sacar de la ola cuanto quiera.",
+        "limit": "Con un simple sube y baja no se consigue más que esta franja de cresta. El ancho de la boya no aparece, solo la longitud de la ola.",
+        "limit_numbers": "Con 8 s la ola mide 100 m de largo y el límite es de 15,9 m. Una boya de 10 m de ancho puede, pues, tomar más de lo que corre directamente hacia ella."
+      },
+      "computed": {
+        "motion_intro": "La boya es un oscilador amortiguado que la ola impulsa.",
+        "motion": "A la izquierda están la inercia, el frenado y el empuje del agua; a la derecha, la fuerza de la ola. A la boya la frenan dos cosas: el generador y las olas que ella misma hace.",
+        "push_intro": "La presión de la ola sobre el fondo de la boya se debilita con la profundidad. Lo que cuestan las olas propias se deduce solo de esa fuerza, según Falnes y Kurniawan.",
+        "push": "La boya más profunda nota menos: con 5 m de calado, la ola del principio empuja con 433 kN como máximo; con 13,8 m, solo con 249 kN.",
+        "power_intro": "De ahí se deduce lo que toma el generador por término medio.",
+        "power": "X es lo que queda entre la inercia y el empuje del agua. Al compás se anulan, y X es cero.",
+        "best": "El mejor freno es tan fuerte como todo lo demás que retiene a la boya. Si para eso no alcanza el recorrido, frena lo justo para que la boya llegue a 3 m.",
+        "chosen": "Hemos elegido nosotros el ancho de 10 m y el recorrido de 3 m arriba y abajo. El agua que oscila con la boya es la que hay bajo un cuerpo del todo plano, según Kuchly y coautores. Como la boya tiene el fondo plano, lo usamos para cualquier calado. Con la forma que da la fuente para un cuerpo tan hondo, la boya de 13,8 m de calado oscilaría en 7,8 s en lugar de 8,0 s.",
+        "left_out": "No se tienen en cuenta: muchas olas mezcladas, olas empinadas y rompientes, el rozamiento y los remolinos, las pérdidas del generador. Tampoco que la ola mueve el agua alrededor del fondo de la boya; eso debilitaría la fuerza en un 13 % más o menos, al compás y con 8 s. Con 6 s la ola solo mide 56 m y la boya ya no es estrecha a su lado: ahí los números son más toscos. Un cable solo puede tirar; se calcula como si siempre estuviera tenso y frenara en ambos sentidos. Y el fondo no influye aquí en la ola: eso vale si está a más de media longitud de onda, es decir, con 12 s, a más de 112 m."
+      },
+      "sweet": {
+        "answer": "Una ola lleva mucha: en la del principio llegan 17,7 kW a cada metro, sin pausa. La boya con 5 m de calado toma de ahí 27 kW en el modelo, tanto como traen 1,5 m de cresta.",
+        "step": "Puesta al compás, la misma boya con el mismo freno toma 190 kW, unas siete veces más, aunque la ola la empuja menos. Oscila 2,5 m, la propia ola solo 0,75 m. Lo decisivo es el momento: la boya sube más deprisa cuando la ola más la levanta. Entonces va un cuarto de período retrasada.",
+        "waves": "¿Cómo toma una boya más de lo que corre hacia ella? Hace olas propias, y detrás de ella estas anulan una parte de las que llegan. Lo que falta allí está en la boya. En el límite, devuelve en sus propias olas tanto como toma el generador.",
+        "way": "Con el mejor freno son 217 kW, o 12,3 m de cresta. Para llegar al límite falta recorrido. Con olas de 0,5 m alcanza, y son 15,9 m. Con olas de 3 m son solo 7,2 m, aunque en total más potencia.",
+        "real": "El período del mar cambia, y nadie construye cada vez otra boya. En su lugar se puede dirigir el movimiento. Según Wikipedia, la boya de CorPower tiene un «muelle negativo» y regula con cuánto retraso sigue a la ola. Esta página no lo calcula.",
+        "swell": "Por qué llegan primero las olas largas de una tormenta:",
+        "wind": "El viento tampoco lo entrega todo:"
+      },
+      "symbols": {
+        "J": "potencia por metro de cresta",
+        "rho": "densidad del agua de mar",
+        "g": "aceleración de la gravedad",
+        "H": "altura de la ola del valle a la cresta",
+        "T": "período de la ola",
+        "T0": "período de la boya sola",
+        "d": "calado de la boya",
+        "dw": "suplemento por el agua que oscila con ella",
+        "wmax": "franja de cresta más ancha que la boya puede vaciar",
+        "lambda": "longitud de la ola",
+        "z": "altura de la boya sobre el reposo; un punto: velocidad, dos: aceleración",
+        "M": "masa de la boya y del agua que oscila con ella",
+        "R": "frenado por las olas propias",
+        "B": "frenado por el generador",
+        "stiff": "empuje del agua por metro, con la sección S",
+        "F": "fuerza máxima de la ola",
+        "omega": "frecuencia angular de la ola, 2π entre el período",
+        "S": "sección de la boya",
+        "k": "número de onda, 2π entre la longitud de la ola",
+        "P": "potencia media en el generador",
+        "X": "lo que queda entre inercia y empuje"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wavepower": {
+          "flux": {
+            "title": "Un metro de ola: 17,7 kW",
+            "setting": "Ola de 1,5 m de altura, período de 8 s.",
+            "reads": "Khedkar y coautores dan la fórmula de la potencia por metro en aguas profundas.",
+            "why": "Comprueba la respuesta a la pregunta de esta página."
+          },
+          "sea": {
+            "title": "Un oleaje de 3 m: 36 kW",
+            "setting": "Ola regular de 2,12 m de altura, período de 8 s.",
+            "reads": "Wikipedia calcula 36 kW por metro para 3 m de altura significativa y 8 s. Según Gambarini y coautores, una ola regular lleva lo mismo si es √2 veces más baja.",
+            "why": "Comprueba la potencia con un oleaje. Wikipedia redondea el factor de 0,49 a 0,5; por eso se admite un 2,5 %."
+          },
+          "length": {
+            "title": "La longitud de la ola: 99,9 m",
+            "setting": "Período de 8 s, aguas profundas.",
+            "reads": "Khedkar y coautores dan la longitud en aguas profundas.",
+            "why": "Comprueba la longitud de la que se deduce el límite de la boya."
+          },
+          "own": {
+            "title": "El período de la boya: 8,0 s",
+            "setting": "Boya de 10 m de ancho, calado de 13,8 m.",
+            "reads": "Kuchly y coautores calculan el agua que oscila con un cilindro que flota y, con ella, su período.",
+            "why": "Comprueba cuándo está la boya al compás.",
+            "step": "Se usa su fórmula para un cuerpo muy plano. Entonces el agua que oscila actúa como si la boya llegara 4a/(3π) más abajo, aquí 2,1 m. «Muy plano» no es del todo plano; por eso se admite una desviación del 0,01 %. Pero la boya llega casi tres veces más hondo que la longitud de su radio. Para un cuerpo tan hondo la propia fuente da 7,8 s. La página toma el plano porque el fondo de la boya es plano."
+          },
+          "widest": {
+            "title": "La franja más ancha: 15,9 m",
+            "setting": "Ola de 0,5 m de altura, período de 8 s, calado de 13,8 m, mejor freno.",
+            "reads": "Stansell y Pizer: el límite de una boya estrecha que sube y baja es la longitud de la ola entre 2π.",
+            "why": "Comprueba que la boya al compás alcanza el límite. El calado está redondeado a 10 cm; por eso se admite un 0,1 %."
+          },
+          "short": {
+            "title": "Cuando falta recorrido: 12,3 m",
+            "setting": "Ola de 1,5 m de altura, período de 8 s, calado de 13,8 m, mejor freno.",
+            "reads": "Stansell y Pizer dan lo que queda con un volumen limitado; Falnes y Kurniawan debilitan la presión de la ola con la profundidad.",
+            "why": "Comprueba la boya que agota sus 3 m de recorrido.",
+            "step": "El volumen es la sección por 3 m, reducido por el mismo factor que la presión de la ola en el fondo de la boya, 0,42. El calado está redondeado; por eso se admite una desviación del 0,1 %."
+          }
+        }
+      },
+      "symbols": {
+        "wavepower_J": "potencia por metro de cresta",
+        "wavepower_rho": "densidad del agua de mar",
+        "wavepower_g": "aceleración de la gravedad",
+        "wavepower_H": "altura de la ola regular",
+        "wavepower_T": "período de la ola",
+        "wavepower_lambda": "longitud de la ola",
+        "wavepower_d": "calado de la boya",
+        "wavepower_a": "radio de la boya",
+        "wavepower_w": "franja de cresta que trae tanto como toma la boya",
+        "wavepower_J_kw": "potencia por metro de cresta, en kilovatios",
+        "wavepower_Hs": "altura significativa del oleaje",
+        "wavepower_T0": "período de la boya sola",
+        "wavepower_dw": "suplemento por el agua que oscila con ella",
+        "wavepower_wmax": "franja de cresta más ancha",
+        "wavepower_k": "número de onda",
+        "wavepower_V": "volumen eficaz",
+        "wavepower_s": "recorrido de la boya desde el reposo"
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "followinggaze": {
+      "at": {
+        "wall": "Un portrait est accroché au mur ; à côté se trouve une tête d’argile au même visage. De face, les deux vous regardent.",
+        "walk": "Passez maintenant devant les deux. Les yeux peints restent sur vous ; la tête d’argile continue de regarder droit devant elle."
+      },
+      "play": {
+        "title": "Passer devant le portrait",
+        "hint": "Laissez-vous conduire d’un côté à l’autre ou choisissez vous-même votre place. Changez ensuite la direction du regard peint.",
+        "caption": "Ce que vous voyez de votre place : à gauche le tableau dans son cadre, à droite la tête d’argile. Sourcils, cheveux et bouche sont seulement dessinés ; le calcul se sert des yeux et du nez.",
+        "room_caption": "Vu d’en haut : le point blanc, c’est vous ; le secteur clair est le regard tel que vous l’interprétez. Votre distance est toujours dessinée pareille.",
+        "angle": "Votre place",
+        "angle_hint": "0° est juste en face ; les angles positifs sont à droite.",
+        "gaze": "Regard peint",
+        "gaze_hint": "0° regarde droit devant le mur ; les angles positifs regardent à droite. La tête d’argile a les mêmes yeux.",
+        "distance": "Distance",
+        "distance_hint": "De votre œil au milieu entre les yeux du visage.",
+        "straight": "Regard droit devant",
+        "lisa": "Regard de la Joconde ({{deg}}°)",
+        "width_tile": "Largeur du tableau par rapport à la vue de face",
+        "reach_tile": "Le regard vous touche encore à cet écart",
+        "picture_iris_tile": "Tableau : iris dans l’œil, depuis la gauche",
+        "head_iris_tile": "Tête : iris dans l’œil, depuis la gauche",
+        "picture_past_tile": "Tableau : regard à côté de votre œil",
+        "head_past_tile": "Tête : regard à côté de votre œil",
+        "status": {
+          "picture_meets": "Le tableau vous regarde.",
+          "picture_right": "Le tableau regarde {{deg}}° à votre droite.",
+          "picture_left": "Le tableau regarde {{deg}}° à votre gauche.",
+          "head_meets": "La tête d’argile vous regarde.",
+          "head_right": "La tête d’argile regarde {{deg}}° à votre droite.",
+          "head_left": "La tête d’argile regarde {{deg}}° à votre gauche.",
+          "beyond": "C’est ce que dit le modèle ; avec de vraies images tournées à la main, l’impression cessait en moyenne à {{deg}}°."
+        }
+      },
+      "view": {
+        "faces": "Le portrait et la tête d’argile vus de votre place",
+        "room": "Le tableau et la tête vus d’en haut, avec leurs regards et votre place",
+        "picture": "Tableau",
+        "head": "Tête d’argile",
+        "meets": "vous regarde",
+        "past": "{{deg}}° à côté de vous"
+      },
+      "chart": {
+        "picture": "Tableau",
+        "head": "Tête d’argile",
+        "gaze": "Regard à côté de votre œil (°)",
+        "angle": "Votre place (°)",
+        "caption": "Entre les deux lignes horizontales, 5° de chaque côté, on se sent regardé. La ligne verticale est votre place."
+      },
+      "model": {
+        "intro": "Votre œil ne mesure pas les regards. Du tableau et de la tête, il ne reçoit qu’une vue plane, et il doit y lire où vont les yeux. Calculons ce que contient cette vue.",
+        "flat": "Un point du tableau vu de côté : il se rapproche du milieu selon le cosinus de l’angle. Le dénominateur est la perspective ; la moitié la plus proche paraît un peu plus grande.",
+        "squeezed": "Quand la distance est grande par rapport au visage, tout rétrécit donc presque du même facteur. Le portrait entier devient étroit, mais partout également.",
+        "share": "La place de l’iris dans l’œil est un rapport : −1 au coin gauche, 0 au milieu, 1 au coin droit. Un facteur commun s’élimine. Sur le tableau, la part reste donc celle qui a été peinte, même de côté.",
+        "solid": "Pour la tête d’argile s’ajoute la profondeur, ici pour une vue de très loin. Ce qui est plus en avant se décale davantage sur le côté.",
+        "shifted": "C’est pourquoi le nez passe devant une joue et l’iris dans un coin de l’œil. Ces décalages trahissent que vous voyez la tête de côté. Le tableau ne les a pas : il est plat et vous montre toujours la vue de face, seulement plus étroite.",
+        "gaze": "Qui ne lit que les rapports retrouve donc partout, sur le tableau, le regard peint. Le regard de la tête reste fixe dans la pièce, et votre propre angle s’en retranche.",
+        "numbers": "À 30° et à 2 m, le tableau garde 87 % de sa largeur, l’iris reste au milieu et le regard ne passe qu’à 0,6° de votre œil. Sur la tête, il est à 42 %, et son regard passe à 30,7°, soit un bon mètre, à côté de vous.",
+        "limit": "Le modèle ne connaît pas de limite ; les gens, si. En tournant à la main de vraies images, ils se sentaient regardés jusqu’à 38° en moyenne ; avec des images inclinées à l’écran, jusqu’à environ 70° au plus. On remarque alors, semble-t-il, qu’on regarde une surface inclinée.",
+        "screen": "La tête d’argile se trouve ici, elle aussi, sur un écran plat. Dans une expérience avec des têtes à l’écran, le regard des têtes en volume suivait aussi un peu, mais moins que celui des images plates. C’est devant une vraie tête que la différence se vérifie le mieux."
+      },
+      "computed": {
+        "face": "Le calcul se fait avec sept points : deux coins et un iris par œil, plus le bout du nez. Les yeux sont à 63 mm l’un de l’autre, leur ouverture a 30 mm de large, le globe oculaire mesure 24 mm. Deux valeurs sont choisies : le nez, 35 mm en avant, et la place du globe, 8 mm derrière les coins.",
+        "reading": "De la vue, retour au regard : le nez trahit de combien la tête est tournée, puis l’iris dit où elle regarde. La règle est déduite de la géométrie et exacte pour une vue de loin.",
+        "near": "De près, elle se trompe un peu, à cause de la perspective. À 2 m, c’est au plus 1,1° pour le tableau, à 0,5 m au plus 4,3° ; pour la tête, 0,8° et 3°. Ces erreurs sont comprises dans tous les chiffres de la page.",
+        "left_out": "Sont laissés de côté l’ombre et la lumière, les sourcils et le contour de la tête, votre second œil et tout ce que cachent le nez ou la joue. La façon dont on juge vraiment un regard en dépend aussi."
+      },
+      "sweet": {
+        "answer": "Parce qu’un tableau n’a qu’une seule vue. Le peintre a peint le visage de face, avec des yeux qui le regardaient. De côté, le tableau devient plus étroit, mais l’iris reste au milieu de l’œil. C’est l’aspect d’un visage qui vous regarde ; il vous regarde donc.",
+        "solid": "La tête d’argile a une vue propre pour chaque place. Écartez-vous et vous voyez son iris au coin de l’œil. À 2 m, 17 cm à côté de la ligne de son regard suffisent pour que vous ne vous sentiez plus regardé.",
+        "lisa": "L’inverse vaut aussi : si le modèle regarde à côté du peintre, le tableau regarde à côté de tout le monde. L’effet porte le nom de Mona Lisa, mais elle est justement un mauvais exemple. 24 personnes ont mesuré son regard : il passait 15,4° à leur droite.",
+        "proof": "Vous pouvez le vérifier avec votre téléphone. Photographiez quelqu’un qui regarde l’objectif, posez la photo debout et passez devant. Demandez ensuite à la personne de regarder droit devant elle, et passez devant elle.",
+        "mask_link": "Une tête reste en place ; un tableau semble tourner avec vous autant que vous avancez. Un masque creux tourne même deux fois plus :"
+      },
+      "symbols": {
+        "u": "place du point dans votre vue, depuis le milieu",
+        "x": "place du point sur le visage, du milieu vers la droite",
+        "theta": "votre place, en angle depuis le plein face",
+        "D": "votre distance",
+        "e": "place de l’iris dans l’œil, de −1 à 1",
+        "um": "place du centre de l’iris dans votre vue",
+        "ulr": "places du coin gauche et du coin droit de l’œil dans votre vue",
+        "z": "de combien le point est en avant",
+        "b1": "regard du tableau, mesuré depuis la ligne vers votre œil",
+        "b2": "regard de la tête, mesuré de même",
+        "g": "regard peint, mesuré depuis le droit devant",
+        "k": "rotation de la tête telle qu’on la lit",
+        "q": "place du bout du nez : 0 au milieu entre les yeux, 1 à l’œil droit",
+        "a": "demi-distance entre les yeux",
+        "n": "de combien le bout du nez dépasse",
+        "b": "regard tel qu’on le lit, depuis la ligne vers votre œil",
+        "w": "demi-largeur de l’ouverture de l’œil",
+        "t": "de combien le centre du globe est derrière les coins",
+        "R": "rayon du globe oculaire"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "followinggaze_theta": "votre place, en angle depuis le plein face",
+        "followinggaze_D": "votre distance",
+        "followinggaze_b1": "regard du tableau, mesuré depuis la ligne vers votre œil",
+        "followinggaze_b2": "regard de la tête, mesuré de même",
+        "followinggaze_g": "regard peint, mesuré depuis le droit devant",
+        "followinggaze_Bt": "largeur du tableau vu de côté",
+        "followinggaze_B": "largeur du tableau vu de face",
+        "followinggaze_s": "où le regard touche la première et la seconde règle, à côté du milieu",
+        "followinggaze_d": "distance de la première et de la seconde règle au tableau",
+        "followinggaze_r": "jusqu’à quel écart de la ligne du regard on se sent encore regardé"
+      },
+      "cases": {
+        "followinggaze": {
+          "squeeze": {
+            "title": "À 60°, moitié moins large",
+            "setting": "Vous êtes à 60° à droite, à 2 m.",
+            "reads": "De la largeur, il reste le cosinus de l’angle.",
+            "why": "Vérifie de combien le tableau se rétrécit. Un sinus par erreur donnerait 87 %.",
+            "step": "La source donne l’aire projetée : chaque aire fois le cosinus de l’angle avec la ligne de vue. La hauteur reste, le cosinus ne touche donc que la largeur. À la main : cos 60° = 0,5."
+          },
+          "follows": {
+            "title": "À 45°, il vous regarde encore",
+            "setting": "Vous êtes à 45° à droite, à 2 m ; le regard est peint droit devant.",
+            "reads": "Le regard du tableau est celui qui a été peint.",
+            "why": "Vérifie l’affirmation principale de la page avec une expérience où des photos étaient tournées jusqu’à 45°. Le modèle donne 0,8° à côté de l’œil ; on admet les 5° dans lesquels on se sent regardé. D’autres mesures ont donné autre chose : avec des images tournées à la main, l’impression cessait en moyenne dès 38°. Le modèle ne connaît pas cette limite."
+          },
+          "lisa": {
+            "title": "La Joconde regarde à 15,4° de côté",
+            "setting": "Juste en face, à 66 cm comme dans l’expérience, le regard réglé sur 15,4°.",
+            "reads": "Deux règles devant le tableau ; le regard les touche toutes deux à côté du milieu.",
+            "why": "Vérifie que la page relit dans les yeux l’angle qu’on leur a donné. La valeur de comparaison vient des lectures sur les règles : 14,0 cm et 19,5 cm à côté du milieu."
+          },
+          "head": {
+            "title": "La tête regarde à 40° de vous",
+            "setting": "Vous êtes à 40° à droite, à 5 m.",
+            "reads": "Votre angle se retranche du regard de la tête. Le signe moins veut dire à votre gauche.",
+            "why": "Vérifie le contraste avec le tableau. Dans une expérience avec une tête en volume filmée et tournée de 40°, la plupart ont vu son visage tourner avec le cadre. La page donne −40,3°, car même à 5 m il reste un peu de perspective."
+          },
+          "reach": {
+            "title": "À 17,4 cm à côté, c’est fini",
+            "setting": "Vous êtes juste en face, à 2 m.",
+            "reads": "Le bord du cône dans lequel on se sent regardé.",
+            "why": "Vérifie jusqu’où un regard porte sur le côté. Avec les 10° de la largeur totale, on trouverait le double.",
+            "step": "La source donne l’angle, 5° de chaque côté. Un triangle rectangle dont le plus grand côté est de 200 cm en fait une longueur. À la main : 200 cm · sin 5° = 17,4 cm."
+          }
+        }
+      }
+    }
+  }
+}

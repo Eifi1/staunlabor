@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "cicadas": {
+      "at": {
+        "swarm": "Nell’est degli Stati Uniti vivono cicale che escono dal suolo solo ogni 13 o 17 anni, ma allora quasi tutte insieme e in numero enorme. Gli anni di mezzo li passano da ninfe presso le radici degli alberi. Perché così a lungo, e perché proprio due numeri primi?",
+        "try": "Metta contro lo sciame un rivale con un ciclo proprio e guardi quando i due arrivano nello stesso anno. Tutto è calcolato, non osservato. Che dietro i 17 anni ci sia un rivale simile è un’ipotesi."
+      },
+      "view_sheet": "Calendario di quattordici righe, una per ogni sciame: nella prima colonna gli anni dello sciame, segnati anche quelli del rivale",
+      "view_luck": "Grafico: quota di sciami incontrati per cicli da 10 a 20 anni, dall’inizio più favorevole al più sfavorevole",
+      "key": {
+        "swarm": "solo lo sciame",
+        "rival": "solo il rivale",
+        "both": "entrambi nello stesso anno"
+      },
+      "drawing": {
+        "year": "Anno",
+        "pair": "Sciame {{cycle}}, rivale {{rival}} anni"
+      },
+      "chart": {
+        "cycle": "Ciclo dello sciame, anni",
+        "caption": "Quota di sciami incontrati, in media su rivali da 2 a 9 anni. Barre: dall’inizio più favorevole al più sfavorevole. Tratteggiata: la media su tutti gli inizi, 22,9 %, uguale per ogni ciclo. Con 11, 13, 17 e 19 anni l’inizio non cambia nulla, perciò c’è solo un punto. Sfondo grigio: il ciclo scelto."
+      },
+      "play": {
+        "title": "Due cicli, un calendario",
+        "hint": "Cambi di un anno il ciclo dello sciame, poi l’inizio del rivale. Oppure faccia scorrere gli anni dal principio.",
+        "caption": "Ogni casella è un anno, ogni riga comincia con uno sciame. Il rivale attraversa le colonne o resta imprigionato in alcune di esse.",
+        "years": "anni",
+        "cycle": "Ciclo dello sciame",
+        "cycle_hint": "Lo sciame arriva nell’anno 0 e poi sempre dopo tanti anni. In natura sono 13 o 17.",
+        "rival": "Ciclo del rivale",
+        "rival_hint": "Un predatore immaginario, abbondante ogni pochi anni, o un’altra cicala.",
+        "start": "Primo anno del rivale",
+        "start_hint": "In quest’anno arriva per la prima volta. Con 0 cominciano insieme.",
+        "shorter": "Ciclo più corto di un anno",
+        "broods": "17 contro 13",
+        "multiple_tile": "Minimo comune multiplo",
+        "share_tile": "Sciami incontrati",
+        "worst_tile": "Con l’inizio peggiore",
+        "average_tile": "Media di tutti gli inizi",
+        "status": {
+          "running": "Gli anni scorrono …",
+          "pair": "{{cycle}} contro {{rival}} anni:",
+          "any_start": "Il rivale incontra uno sciame su {{every}}, ogni {{gap}} anni. Vale per qualsiasi inizio.",
+          "this_start": "Il rivale incontra uno sciame su {{every}}, ogni {{gap}} anni. Ma con certi inizi non ne incontra mai.",
+          "always": "Il rivale c’è a ogni sciame. Con qualsiasi altro inizio non ci sarebbe mai.",
+          "never_all": "Non si incontrano mai. Dipende dall’inizio: se il rivale cominciasse nell’anno 0, ci sarebbe a ogni sciame.",
+          "never_some": "Non si incontrano mai. Dipende dall’inizio: se il rivale cominciasse nell’anno 0, incontrerebbe uno sciame su {{every}}."
+        }
+      },
+      "model": {
+        "intro": "Il calcolo usa due cicli di anni interi: quello dello sciame e quello di un rivale. Può essere un predatore abbondante ogni pochi anni, o un’altra cicala con cui lo sciame si incrocerebbe.",
+        "meet": "Se i due si incontrano, passano tanti anni fino alla volta successiva: il minimo comune multiplo. Con 17 e 4 anni sono 68, con 16 e 4 solo 16.",
+        "broods": "Due sciami determinati, di 13 e 17 anni, coincidono solo ogni 221 anni. Nel 2024 lo sciame XIII (17 anni) e lo sciame XIX (13 anni) sono usciti nello stesso anno. Questa coppia l’aveva fatto l’ultima volta nel 1803 e lo rifarà nel 2245. Altre coppie hanno altri anni, gli sciami IV e XXIII per esempio il 2015.",
+        "share": "Questa quota di sciami viene incontrata. Decide l’inizio: se s non è divisibile per g senza resto, i due non si incontrano mai.",
+        "start": "Per esempio 16 anni contro 4: se cominciano nello stesso anno, il rivale c’è a ogni sciame. Se comincia un anno dopo, non c’è mai. Con 17 anni incontra uno sciame su 4 da qualsiasi inizio.",
+        "average": "In media su tutti gli inizi, incontra 16 anni e 17 anni altrettanto spesso: uno sciame su 4. Il numero primo dunque non aiuta in media. Protegge dal caso peggiore e in cambio rinuncia al migliore.",
+        "many": "Che escano tutte insieme si capisce meglio: gli uccelli si saziano. In uno studio del 1982 non ne mangiavano di più dove ce n’erano di più, perciò lì ognuna era più al sicuro. In certi punti ci sono oltre 370 cicale per metro quadrato.",
+        "satiated": "Se i predatori mangiano insieme un numero fisso E, il rischio della singola cicala cala con la grandezza dello sciame: il doppio degli animali, metà rischio. Vale finché N è maggiore di E.",
+        "guesses": "Sul numero primo ci sono due ipotesi. La prima: il ciclo schiva i predatori con un ciclo più corto. La seconda: impedisce che si incrocino sciami con cicli diversi, perché i discendenti uscirebbero al momento sbagliato e in numero troppo piccolo. Nei modelli al computer i cicli primi hanno davvero prevalso, ma solo con certe assunzioni, per esempio se qualcosa ogni tanto rimette gli sciami al passo.",
+        "doubts": "Nessuna è dimostrata. Non si conosce alcun predatore con un ciclo simile, e nessuno ha trovato cicale con cicli tra 13 e 17 anni, come dovrebbero dare gli incroci. In India e alle Figi altre cicale escono ogni 4 e ogni 8 anni. E tra i numeri da 1 a 20 otto sono primi: potrebbe anche essere un caso.",
+        "primes": "Che cosa sono i numeri primi e come si trovano:"
+      },
+      "computed": {
+        "closed": "Tutto si conta in anni interi. Per ogni sciame si guarda se il rivale arriva nello stesso anno; dopo m sciami lo schema si ripete.",
+        "mean": "La media su tutti gli m inizi: un inizio su g va bene, e allora si incontra la quota g/m. Così g scompare, e con lui il ciclo dello sciame.",
+        "lineup": "Il grafico fa la media su rivali da 2 a 9 anni, perché ognuno è più corto di ogni ciclo mostrato. È una scelta di questa pagina; altri rivali darebbero altre percentuali. Il peggio può capitare con 12 anni: 65 % con l’inizio più sfavorevole, 4 % con il più favorevole.",
+        "left_out": "È tralasciato tutto ciò che vive: quanti animali escono, vengono mangiati e si moltiplicano, e che alcuni arrivano uno o quattro anni prima o dopo. La pagina mostra che cosa farebbe un ciclo, non come sono nati i 17 anni."
+      },
+      "sweet": {
+        "why": "Un numero primo non ha con nessun numero più piccolo altri divisori comuni oltre a 1. Perciò nessun ciclo più corto può agganciarsi a 17: a ogni sciame si trova in un altro anno del proprio ciclo e deve attraversarli tutti prima di coincidere di nuovo.",
+        "product": "Senza divisore comune il minimo comune multiplo è l’intero prodotto dei due cicli.",
+        "which": "Lo stesso vale per 11, 13 e 19. Con 17 anni gli incontri sono più distanti che con 13, con 19 ancora di più; la quota di sciami incontrati è uguale per tutti. Perché siano proprio 17, questo calcolo dunque non lo dice.",
+        "answer": "Allora perché ogni 17 anni? Uscire tutte insieme protegge ciascuna. Il ciclo lungo potrebbe essere nato nel freddo delle glaciazioni. Il numero primo potrebbe aiutare a schivare altri cicli. Con certezza non lo sa nessuno."
+      },
+      "symbols": {
+        "T": "anni da un incontro al successivo",
+        "lcm": "minimo comune multiplo",
+        "n": "ciclo dello sciame",
+        "m": "ciclo del rivale",
+        "g": "massimo comune divisore dei due cicli",
+        "p": "quota di sciami che il rivale incontra",
+        "s": "primo anno del rivale, contato dal primo sciame",
+        "mod": "resto della divisione",
+        "mean": "quota di sciami incontrati, media su tutti gli inizi",
+        "f": "rischio di una singola cicala di essere mangiata",
+        "E": "numero di cicale mangiate in tutto dai predatori",
+        "N": "numero di cicale nello sciame"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cicadas_T": "anni da un incontro al successivo",
+        "cicadas_lcm": "minimo comune multiplo",
+        "cicadas_n": "ciclo dello sciame",
+        "cicadas_m": "ciclo del rivale",
+        "cicadas_g": "massimo comune divisore dei due cicli",
+        "cicadas_p": "quota di sciami che il rivale incontra",
+        "cicadas_s": "primo anno del rivale, contato dal primo sciame",
+        "cicadas_mod": "resto della divisione",
+        "cicadas_mean": "quota di sciami incontrati, media su tutti gli inizi"
+      },
+      "cases": {
+        "cicadas": {
+          "together": {
+            "setting": "Sciame 17 anni, rivale 13 anni, primo anno 0.",
+            "title": "13 e 17 anni",
+            "reads": "Tanaka e colleghi (2009): uno sciame di 13 e uno di 17 anni escono insieme solo ogni 221 anni.",
+            "why": "Verifica gli anni tra due incontri sui due cicli che esistono davvero."
+          },
+          "divides": {
+            "setting": "Sciame 16 anni, rivale 8 anni, primo anno 0.",
+            "title": "Un ciclo divide l’altro",
+            "reads": "Markus, Schulz e Goles (2002): se il ciclo del predatore divide quello dello sciame, il valore dello sciame è −1. È quindi incontrato ogni volta, al 100 %.",
+            "why": "Verifica il caso peggiore: 8 divide 16 e i due cominciano insieme."
+          },
+          "neighbour": {
+            "setting": "Sciame 17 anni, rivale 8 anni, primo anno 0.",
+            "title": "Un anno in più",
+            "reads": "Dalla formula di Markus, Schulz e Goles: il 12,5 % degli sciami, uno su otto.",
+            "why": "Verifica quanto conta un solo anno: 17 invece di 16, stesso rivale.",
+            "step": "La fonte conta −1 uno sciame incontrato e +1 uno risparmiato, e ottiene in media F = 1 − 2g/m. La quota incontrata è dunque (1 − F)/2 = g/m. Con g = 1 e m = 8 è 1/8."
+          },
+          "shared": {
+            "setting": "Sciame 15 anni, rivale 6 anni, primo anno 0.",
+            "title": "Un divisore comune",
+            "reads": "Dalla stessa formula: metà degli sciami, il 50 %.",
+            "why": "Verifica il caso intermedio: 6 non divide 15, ma entrambi sono divisibili per 3.",
+            "step": "g = 3 e m = 6 danno F = 1 − 2 · 3/6 = 0: tanti sciami incontrati quanti risparmiati. (1 − 0)/2 = 1/2."
+          },
+          "never": {
+            "setting": "Sciame 14 anni, rivale 4 anni, primo anno 1.",
+            "title": "Anni pari e dispari",
+            "reads": "Toivonen e Fromhage (2020): due cicli pari non si incontrano mai se uno esce negli anni pari e l’altro nei dispari. Quindi 0 %.",
+            "why": "Verifica che l’inizio conta: 14 non è primo eppure qui sfugge sempre."
+          },
+          "average": {
+            "setting": "Sciame 12 anni, rivale 6 anni, primo anno 0.",
+            "title": "Nessun vantaggio in media",
+            "reads": "Toivonen e Fromhage (2020): in generale i cicli primi non ne incontrano altri meno spesso. Contato a mano, qui è il 16,7 %, quanto per 17 anni.",
+            "why": "Verifica il riquadro della media su un ciclo che non è primo.",
+            "step": "6 divide 12. Dei sei inizi possibili quello dell’anno 0 incontra ogni sciame, gli altri cinque nessuno: (100 % + 5 · 0 %)/6 = 16,7 %."
+          }
+        }
+      }
+    }
+  }
+}

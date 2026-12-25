@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "fpu": {
+      "view_chain": "A row of masses between two walls, sixteen moments of one swing on top of each other",
+      "view_shares": "Curves: how much of the energy the first five shapes hold and how much all the others, swing by swing",
+      "view_return": "The row at swing 0, 73 and 146: one arc, two arcs, one arc again",
+      "scene": {
+        "swing": "Swing {{value}}",
+        "first": "First shape: {{value}} %"
+      },
+      "shares": {
+        "others": "all the others",
+        "swings": "Swings",
+        "caption": "This much of the energy is in each shape. The number is the number of arcs."
+      },
+      "at": {
+        "chain": "31 masses hang in a row between 32 springs, and the ends are fixed. Such a row can vibrate in certain shapes: with one arc, with two, with three and so on up to 31. At the start all the energy is in the first shape.",
+        "expected": "All the springs are alike. If each pulled exactly twice as hard when stretched twice as far, that is, in proportion, the energy would stay there. These springs deviate from that a little: stretched, they pull a bit harder; squeezed, they push a bit less. That lets energy pass from one shape to another. In 1955 researchers expected it to spread bit by bit over all the shapes. Watch what happens."
+      },
+      "play": {
+        "title": "Where does the energy go?",
+        "hint": "Let the row swing some 160 times. Then increase the springs’ deviation.",
+        "pace": "View",
+        "pace_fast": "Many swings",
+        "pace_slow": "One, slowly",
+        "caption_fast": "Each picture shows 16 moments of one swing on top of each other. Eight swings go by per second. In the calculation the masses move along the row; it is drawn as up and down.",
+        "caption_slow": "One swing takes four seconds here. In the calculation the masses move along the row; it is drawn as up and down.",
+        "strength": "Deviation from proportionality",
+        "strength_hint": "At 0 every spring pulls exactly twice as hard when stretched twice as far. 0.25 is the value of 1955.",
+        "swing": "Swing number",
+        "swing_hint": "One swing is one to and fro of the first shape.",
+        "springs": "Number of springs",
+        "method": "Calculated",
+        "method_fine": "in fine steps",
+        "method_maniac": "as in 1955",
+        "first_tile": "First shape now",
+        "lowest_tile": "First shape, lowest so far",
+        "second_tile": "Second shape, highest so far",
+        "at_swing": "at swing {{swing}}",
+        "holders_tile": "This many shapes hold nine tenths",
+        "even_note": "Shared equally, each would have {{share}} %.",
+        "back_tile": "First return at swing",
+        "back_note": "with {{share}} % of the energy",
+        "not_yet": "none so far",
+        "toda_tile": "Return by Toda’s formula",
+        "energy_tile": "Energy of the whole row, no unit",
+        "status": {
+          "even": "Swing {{swing}}: the springs pull exactly in proportion. All the energy stays in the first shape.",
+          "start": "All the energy is in the first shape.",
+          "leads": "Swing {{swing}}: the first shape still has {{first}} % of the energy, more than any other.",
+          "out": "Swing {{swing}}: the first shape has {{first}} % of the energy. Shape {{other}} now has the most, {{most}} %.",
+          "back": "Swing {{swing}}: the first shape has {{first}} % of the energy. At swing {{back}} it had {{share}} % back."
+        }
+      },
+      "model": {
+        "intro": "Each mass feels only the two springs beside it. That is enough for everything that happens here.",
+        "motion": "The acceleration of a mass. The first line belongs to springs whose force is exactly proportional to the stretch. The two lines with α are new: stretched, a spring pulls a little harder; squeezed, it pushes a little less. At α = 0.25 this makes 2.5 % at most at the start.",
+        "arcs": "This much of the shape with k arcs is in the row, and this is how fast that shape vibrates with exactly proportional springs. Physicists call such shapes normal modes.",
+        "energy": "The energy of a shape: that of its motion and that of its displacement. The curves show its part of the sum over all shapes. This split leaves out the small contribution of α, as it did in 1955.",
+        "toda": "After about this many swings the energy comes back, Morikazu Toda estimated. For the row of 1955 this gives 138; the calculation on this page gives 146. The more the springs deviate, the sooner.",
+        "strong": "With springs that deviate eight times as much, α = 2, it turns out differently in this model. At swing 52, 83 % still come back. After that the energy spreads over more and more shapes. Between swing 200 and 400 the first shape has 9 % on average, and nine tenths of the energy take 16 shapes on average. Even then it is not shared quite equally.",
+        "open": "With a small deviation too, the energy is thought to spread in the end, but only after a much, much longer time. This page does not calculate that far.",
+        "coupled_link": "With only two partners, the vibration keeps going to and fro:",
+        "string_link": "A string shows the shapes with one, two and three arcs as well:"
+      },
+      "computed": {
+        "steps": "The page moves all the masses in small steps of time, 256 to a swing. After every whole swing it splits the row into its 31 shapes. With twice as many steps the energy comes back at the same swing.",
+        "old": "This is how it was probably calculated in 1955: the next place follows from the present one, the one before and the acceleration. The report gives δ² = 1/8. That is 181 steps to a swing. It does not print the exact formula; we infer it from this figure.",
+        "eleven": "This makes a difference. The literature says the energy comes back after 157 swings. With the coarse steps of that time this page gets 157 too; calculated finely, 146. The return itself does not depend on it.",
+        "units": "The mass, the stiffness of the springs and the height of the first arc are 1. That is why the numbers have no unit. One swing is the time the first shape needs for one to and fro with exactly proportional springs.",
+        "left_out": "Left out are friction, heat and any motion across the row. The slider ends before a strongly squeezed spring could push the wrong way."
+      },
+      "sweet": {
+        "answer": "No, at least not as fast as one would think. The first shape does not hand its energy to all the others but to the second, the third and the next few. These hand it back, much as coupled pendulums do. At swing 73 the second shape has 87 %. All the shapes from the sixth on never have more than 8 % together. So few partners find their way back almost exactly to the start after 146 swings: the first shape has 98 % again.",
+        "caption": "Three times a whole swing, in 16 moments: one arc at the start, two at 73, one again at 146.",
+        "pulses": "In 1965 Norman Zabusky and Martin Kruskal saw it in another way too. In a closely related equation the arc breaks up into separate pulses. They run through one another and keep their shape. Now and then they stand almost as they did at the start. Such pulses have been called solitons ever since.",
+        "tsingou": "The calculation was programmed by Mary Tsingou, on the computer MANIAC in Los Alamos. The report of 1955 names her on its first page among those who did the work, but not among the authors. For decades the problem bore only the names Fermi, Pasta and Ulam. In 2008 Thierry Dauxois proposed adding hers."
+      },
+      "symbols": {
+        "N": "number of springs",
+        "alpha": "how far the springs deviate from proportionality, no unit",
+        "n": "swings until the return",
+        "delta": "step of time, no unit",
+        "x": "displacement of mass i from its place of rest, measured by the height of the first arc",
+        "xdd": "its acceleration",
+        "xt": "its displacement at time t",
+        "a": "part of the shape with k arcs in the displacement",
+        "k": "number of arcs, 1 to N − 1",
+        "omega": "angular frequency of shape k with exactly proportional springs",
+        "E": "energy of shape k",
+        "adot": "how fast its part changes"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fpu_N": "number of springs",
+        "fpu_alpha": "how far the springs deviate from proportionality, no unit",
+        "fpu_n": "swings until the return",
+        "fpu_delta": "step of time, no unit",
+        "fpu_e1": "first shape’s part of the energy",
+        "fpu_e2": "second shape’s highest part of the energy",
+        "fpu_E": "energy of the whole row, no unit",
+        "fpu_A": "height of the first arc, here 1",
+        "fpu_E2": "highest energy of the second shape, in the figure’s units",
+        "fpu_E1": "energy of the first shape at the start",
+        "fpu_TR": "time until the return in the source: 1660, no unit",
+        "fpu_omega1": "angular frequency of the first shape"
+      },
+      "cases": {
+        "fpu": {
+          "even": {
+            "title": "Exactly proportional springs: everything stays",
+            "setting": "32 springs, α = 0, after 100 swings.",
+            "reads": "If every spring pulls exactly in proportion to its stretch, the first shape keeps all the energy.",
+            "why": "Checks that the calculation itself moves no energy about."
+          },
+          "start": {
+            "title": "The energy at the start: 0.15372",
+            "setting": "16 springs, α = 0.25, before the first swing.",
+            "reads": "The energy of a single arc of height A.",
+            "why": "Checks springs, masses and the shape at the start. The source gives five digits."
+          },
+          "second": {
+            "title": "The second shape once has 88 %",
+            "setting": "32 springs, α = 0.25, calculated as in 1955, 100 swings.",
+            "reads": "Read off the first figure of the report: the second curve rises to 265, the first starts at 300.",
+            "why": "Checks the way the energy takes, not only its return. A printed curve can be read to about 1 %."
+          },
+          "maniac": {
+            "title": "Return after 157 swings",
+            "setting": "32 springs, α = 0.25, calculated as in 1955.",
+            "reads": "The value the literature gives for the first calculation.",
+            "why": "Checks the whole calculation against its model. With fine steps it would be 146."
+          },
+          "toda": {
+            "title": "Toda’s formula: 138 swings",
+            "setting": "32 springs, α = 0.25, in fine steps.",
+            "reads": "The time until the return, estimated from a related chain.",
+            "why": "Checks the return without the calculation of 1955. It is an estimate: the page gets 146, 5.9 % more; 7 % are allowed."
+          },
+          "short": {
+            "title": "Half as many springs: 52 swings",
+            "setting": "16 springs, α = 0.25, in fine steps.",
+            "reads": "The time until the return, divided by the time of one swing.",
+            "why": "Checks another chain against a more recent calculation. The source averages many returns, the page counts the first, at 51; 2 % are allowed.",
+            "step": "The source gives the time, 1660. One swing takes 2π/ω₁ = 32.05. Dividing gives 51.8 swings."
+          }
+        }
+      }
+    }
+  }
+}

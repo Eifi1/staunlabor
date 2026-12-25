@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "routefinder": {
+      "at": {
+        "town": "Sie sehen eine Stadt von oben: 357 Kreuzungen, drei breite Durchgangsstrassen, einen Fluss mit drei Brücken. Von A nach B führen unzählige Wege. Welcher ist der schnellste?",
+        "try": "Lassen Sie den Rechner suchen, einmal gleichmässig nach allen Seiten und einmal mit Ziel. Ziehen Sie A und B an andere Orte, oder tippen Sie auf eine Strasse, um sie zu sperren."
+      },
+      "view_plan": "Stadtplan von oben mit den angeschauten Kreuzungen und dem gefundenen Weg",
+      "view_chart": "Anteil der angeschauten Kreuzungen ohne und mit Ziel, für vier Tempi der Durchgangsstrassen",
+      "scene": {
+        "start": "Start A. Mit den Pfeiltasten verschieben.",
+        "goal": "Ziel B. Mit den Pfeiltasten verschieben."
+      },
+      "chart": {
+        "even": "gleichmässig",
+        "aimed": "mit Ziel",
+        "axis": "Durchgangsstrassen, km/h",
+        "caption": "So viele von allen Kreuzungen schaut die Suche an, im Mittel über 60 Fahrten durch diese Stadt mit Fluss."
+      },
+      "play": {
+        "title": "Den schnellsten Weg suchen",
+        "hint": "Ziehen Sie A oder B, tippen Sie auf eine Strasse, oder lassen Sie die Suche Schritt für Schritt laufen.",
+        "method": "Suche",
+        "methods": {
+          "even": "Gleichmässig",
+          "aimed": "Mit Ziel",
+          "hasty": "Vorschnell"
+        },
+        "rule": {
+          "even": "Als Nächstes kommt immer die Kreuzung dran, die vom Start aus am schnellsten erreicht ist.",
+          "aimed": "Zur Zeit ab Start kommt eine Schätzung für den Rest: als wäre bis zum Ziel alles Durchgangsstrasse. Sie ist nie zu lang.",
+          "hasty": "Die Schätzung rechnet den Rest mit 30 km/h, dem Tempo der Nebenstrassen. Sie kann zu lang sein, ausser wenn überall 30 km/h gelten."
+        },
+        "caption": "Blau: angeschaute Kreuzungen, die ersten am dunkelsten. Dicke Linie: der gefundene Weg. Kreuz: gesperrt. Ein Häuserblock ist 500 m lang.",
+        "fast": "Tempo der Durchgangsstrassen, km/h",
+        "river": "Fluss",
+        "river_hint": "Nur drei Brücken führen hinüber.",
+        "block": "Strasse auf dem Weg sperren",
+        "clear": "Sperren aufheben",
+        "table": {
+          "search": "Suche",
+          "looked": "Kreuzungen",
+          "min": "min",
+          "km": "km",
+          "note": "Dieselbe Fahrt mit allen drei Suchen. Die Stadt hat {{all}} Kreuzungen."
+        },
+        "status": {
+          "running": "Die Suche läuft.",
+          "waiting": "Die Suche ist angehalten.",
+          "none": "Kein Weg führt zum Ziel. Angeschaute Kreuzungen: {{looked}}.",
+          "found": "Gefunden: {{min}} min, {{km}} km. Angeschaute Kreuzungen: {{looked}}.",
+          "slower": "Der schnellste Weg braucht nur {{min}} min.",
+          "lucky": "Diesmal ist es ein schnellster Weg.",
+          "longer": "Der kürzeste Weg misst nur {{km}} km, ist aber nicht schneller."
+        }
+      },
+      "model": {
+        "intro": "Für den Rechner ist die Stadt ein Netz aus Kreuzungen und Strassen. Jede Strasse kostet Zeit: ihre Länge geteilt durch das Tempo. Gesucht ist der Weg mit der kleinsten Summe. Edsger Dijkstra beschrieb die Suche 1959.",
+        "settle": "Jede Kreuzung merkt sich die kürzeste bisher gefundene Zeit ab Start. Der Rechner nimmt immer die mit der kleinsten Zeit und schaut von dort aus alle Nachbarn an.",
+        "why": "Die Zeit der gewählten Kreuzung steht damit fest. Jeder andere Weg dorthin müsste über eine Kreuzung führen, die selbst nicht früher erreicht wird. Ist das Ziel an der Reihe, ist der schnellste Weg gefunden. Auf Durchgangsstrassen läuft die Tinte voraus.",
+        "aim": "Mit Ziel zählt nicht nur die Zeit ab Start. Dazu kommt die Zeit für die Häuserblocks, die bis zum Ziel mindestens fehlen, mit einem geschätzten Tempo. Ist es das höchste der Stadt, ist die Schätzung nie zu lang, und der gefundene Weg ist sicher ein schnellster.",
+        "area": "Sind alle Strassen gleich schnell und ist der Stadtrand fern, füllt die gleichmässige Suche eine Fläche, die Suche mit Ziel zieht eine Linie. Bei 5 Häuserblocks geradeaus sind es 42 Kreuzungen gegen 6.",
+        "hasty": "Wer den Rest zu langsam schätzt, sucht meist noch weniger, aber der Weg kann länger dauern. Schlimmstenfalls dauert er so viel mal länger, wie die Schätzung zu langsam ist.",
+        "hasty_numbers": "Bei der Fahrt am Anfang schaut die vorschnelle Suche nur 17 Kreuzungen an. Ihr Weg geht quer durch die Stadt und dauert 16 Minuten statt 11.5. Im schlimmsten Fall wäre es hier das 2.7-Fache.",
+        "others": "Verwandt:"
+      },
+      "computed": {
+        "system": "Hier läuft keine Differentialgleichung. Der Rechner geht von Kreuzung zu Kreuzung und führt eine Liste der offenen. Dieselbe Rechnung läuft für alle drei Suchen, nur die Schätzung ist eine andere.",
+        "exact": "Jede Strasse dauert hier eine ganze Zahl halber Sekunden, darum sind gleich schnelle Wege wirklich gleich. Bei Gleichstand kommt zuerst das Ziel, dann die Kreuzung, die ihm am nächsten liegt. Die Anzahl der angeschauten Kreuzungen hängt auch an dieser Regel.",
+        "average": "Die Säulen im Trick sind Mittel über 60 fest gewählte Fahrten in dieser einen Stadt. Eine andere Stadt gäbe andere Zahlen.",
+        "sources": "Grundlage sind Dijkstras Aufsatz von 1959, Wikipedia zur Suche mit Ziel (A*, sprich «A Stern») und die Übersicht von Hannah Bast und anderen, «Route Planning in Transportation Networks» (2015).",
+        "left_out": "Weggelassen sind Einbahnstrassen, Ampeln, Abbiegen, Staus und Strassen, die nicht im Schachbrett liegen. Was ein bestimmtes Navi im Innern rechnet, weiss diese Seite nicht."
+      },
+      "survey": {
+        "caption": "Gemessen auf dem Strassennetz Westeuropas mit 18 Millionen Kreuzungen, Mittel über zufällige Fahrten (Bast und andere, 2015).",
+        "search": "Suche",
+        "looked": "Kreuzungen",
+        "ms": "Millisekunden",
+        "even": "gleichmässig",
+        "shortcuts": "mit Abkürzungen"
+      },
+      "sweet": {
+        "trick": "Das Ziel hilft nur so viel, wie die Schätzung taugt. Sind alle Strassen gleich schnell, trifft sie oft genau: Die Suche mit Ziel schaut im Mittel 4 % der Kreuzungen an statt 46 %. Mit schnellen Strassen muss sie so tun, als gäbe es überall welche. Bei 120 km/h sind es 23 % statt 47 %.",
+        "price": "In echten Strassennetzen bringt diese einfache Schätzung für die Fahrzeit laut der Übersicht wenig oder nichts. Schnelle Routenplaner bereiten darum das Netz vor: Sie rechnen einmal lange und merken sich Abkürzungen über unwichtige Kreuzungen hinweg.",
+        "answer": "Wie findet ein Navi also den schnellsten Weg? Es probiert nicht alle Wege. Es geht die Kreuzungen der Reihe nach durch, die schnellsten zuerst, bis das Ziel dran ist. Damit das auch für einen Kontinent schnell geht, hilft Vorarbeit: 280 Kreuzungen in 0.11 Millisekunden statt 2.2 Sekunden."
+      },
+      "symbols": {
+        "tj": "kürzeste Zeit vom Start zur Kreuzung j, in s",
+        "ti": "kürzeste Zeit vom Start zur Nachbarkreuzung i, in s",
+        "l": "Länge eines Häuserblocks, 500 m",
+        "vij": "Tempo auf der Strasse von i nach j, in m/s",
+        "f": "geschätzte Zeit für die ganze Fahrt über diese Kreuzung, in s",
+        "t": "Zeit vom Start bis zu dieser Kreuzung, in s",
+        "n": "Häuserblocks, die bis zum Ziel mindestens fehlen",
+        "g": "geschätztes Tempo für den Rest, in m/s",
+        "N0": "angeschaute Kreuzungen ohne Ziel",
+        "N1": "angeschaute Kreuzungen mit Ziel",
+        "D": "Häuserblocks vom Start zum Ziel, geradeaus",
+        "Th": "Zeit des vorschnell gefundenen Wegs, in s",
+        "T": "Zeit des schnellsten Wegs, in s",
+        "v1": "Tempo der Durchgangsstrassen, in m/s",
+        "v0": "Tempo der Nebenstrassen, in m/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "routefinder": {
+          "ink": {
+            "title": "42 Kreuzungen für 5 Häuserblocks",
+            "setting": "Alle Strassen 30 km/h, kein Fluss, 5 Häuserblocks geradeaus, gleichmässige Suche.",
+            "reads": "Bast und andere: Die Suche schaut alle Kreuzungen an, die näher liegen als das Ziel. Wikipedia: Im Schachbrett ist der Abstand die Länge des kürzesten Wegs auf den Strassen.",
+            "why": "Prüft, dass die Suche genau so weit geht wie nötig. Exakt gleich.",
+            "step": "Im Abstand 1, 2, 3 und 4 liegen 4, 8, 12 und 16 Kreuzungen; dazu kommen Start und Ziel."
+          },
+          "line": {
+            "title": "Mit Ziel nur 6 Kreuzungen",
+            "setting": "Dieselbe Fahrt, Suche mit Ziel.",
+            "reads": "Bast und andere: Ist die Schätzung genau, werden nur Kreuzungen auf kürzesten Wegen angeschaut.",
+            "why": "Prüft die Suche mit Ziel im besten Fall. Exakt gleich.",
+            "step": "Geradeaus gibt es nur einen kürzesten Weg, und 5 Häuserblocks haben 6 Kreuzungen."
+          },
+          "closed": {
+            "title": "Eine Sperre kostet zwei Häuserblocks",
+            "setting": "Dieselbe Fahrt, die mittlere Strasse gesperrt, gleichmässige Suche.",
+            "reads": "Wikipedia: Im Schachbrett ist der Abstand die Länge des kürzesten Wegs auf den Strassen.",
+            "why": "Prüft den Umweg um eine Sperre: 7 Häuserblocks von 500 m mit 30 km/h dauern 420 s. Exakt gleich.",
+            "step": "Wer um die Sperre herum will, muss einen Häuserblock zur Seite und einen zurück."
+          },
+          "rounds": {
+            "title": "690 s, auf ganz andere Art gefunden",
+            "setting": "Die Fahrt am Anfang: Durchgangsstrassen 80 km/h, mit Fluss.",
+            "reads": "Bast und andere beschreiben das Verfahren von Bellman und Ford: Es sortiert nichts und verbessert Runde um Runde alle Zeiten.",
+            "why": "Prüft Dijkstras Reihenfolge gegen ein Verfahren ohne Reihenfolge. Exakt gleich."
+          },
+          "reduced": {
+            "title": "Das Ziel, in die Strassen eingerechnet",
+            "setting": "Dieselbe Fahrt, Durchgangsstrassen 120 km/h, Suche mit Ziel.",
+            "reads": "Wikipedia: Die Suche mit Ziel ist dasselbe wie Dijkstras Suche auf geänderten Strassenzeiten.",
+            "why": "Prüft die Suche mit Ziel: Die geänderten Zeiten werden Runde um Runde ohne Reihenfolge verbessert und ergeben wie die Seite 540 s. Exakt gleich."
+          },
+          "europe": {
+            "title": "Etwa die Hälfte aller Kreuzungen",
+            "setting": "Gleichmässige Suche, Durchgangsstrassen 80 km/h, mit Fluss; Mittel über 60 Fahrten.",
+            "reads": "Bast und andere, 2015: In Westeuropas Strassennetz mit 18.0 Millionen Kreuzungen schaut Dijkstras Suche im Mittel 9 326 696 an, das sind 51.8 %.",
+            "why": "Prüft, ob die kleine Stadt taugt: Sie gibt 48.0 %, das sind 7 % weniger. Erlaubt sind 10 %, denn 60 Fahrten streuen, und eine Stadt ist kein Kontinent."
+          }
+        }
+      },
+      "symbols": {
+        "routefinder_N0": "angeschaute Kreuzungen ohne Ziel",
+        "routefinder_N1": "angeschaute Kreuzungen mit Ziel",
+        "routefinder_D": "Häuserblocks vom Start zum Ziel, geradeaus",
+        "routefinder_T": "Zeit des schnellsten Wegs, in s",
+        "routefinder_l": "Länge eines Häuserblocks, 500 m",
+        "routefinder_v0": "Tempo der Nebenstrassen, in m/s",
+        "routefinder_tj": "kürzeste Zeit vom Start zur Kreuzung j, in s",
+        "routefinder_ti": "kürzeste Zeit vom Start zur Nachbarkreuzung i, in s",
+        "routefinder_vij": "Tempo auf der Strasse von i nach j, in m/s",
+        "routefinder_dr": "geänderte Zeit für die Strasse von i nach j, in s",
+        "routefinder_d": "Zeit für die Strasse von i nach j, in s",
+        "routefinder_s": "geschätzte Restzeit ab i und ab j, in s",
+        "routefinder_p": "Anteil der angeschauten Kreuzungen, in %",
+        "routefinder_N": "alle Kreuzungen des Netzes"
+      }
+    }
+  }
+}

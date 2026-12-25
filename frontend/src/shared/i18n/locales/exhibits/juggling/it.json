@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "juggling": {
+      "view_scene": "Due mani che fanno giocoleria, viste di fronte, con una scala a partire dalle mani",
+      "view_ladder": "I lanci come archi sopra le battute",
+      "view_chart": "Altezza dei lanci con tre fino a nove palline",
+      "at": {
+        "juggler": "Qualcuno fa giocoleria: due mani lanciano a turno e ci sono più palline in gioco che mani. Ciò che nessuna mano tiene deve essere in aria.",
+        "you": "Lei sceglie una fila di numeri. Ogni numero è un lancio e dice dopo quante battute quella pallina viene lanciata di nuovo. 3 è la figura abituale con tre palline, 5 quella con cinque.",
+        "real": "Nel modello ritmo e lanci sono perfettamente regolari. Una persona sbaglia un poco e corregge al lancio seguente. Secondo Beek e Lewbel tre palline si imparano spesso in ore o giorni, cinque in mesi o anni."
+      },
+      "play": {
+        "title": "Due mani, tante palline",
+        "hint": "Scelga prima 3, poi 5. Oppure scriva una fila Sua e guardi se riesce.",
+        "caption": "Di fronte, in scala; solo le palline sono un po’ troppo grandi. Tratteggiato: quanto sale il lancio più alto sopra le mani.",
+        "rows": "Fila",
+        "own": "Fila propria",
+        "own_hint": "Da 1 a 7 cifre. 0: mano vuota, 1: passare all’altra mano, 2: tenere, da 3: lanciare. I dispari vanno all’altra mano, i pari alla stessa.",
+        "at": "Battuta",
+        "at_hint": "Battute trascorse dal primo lancio.",
+        "rate": "Lanci per mano",
+        "rate_hint": "Tiemann e Magnusson considerano tipici 2,5 al secondo. A mani più veloci bastano lanci più bassi.",
+        "dwell": "Pallina in mano",
+        "dwell_hint": "Parte del tempo in cui una mano tiene una pallina; Beek misurò circa dal 50 all’80 %. Allo stesso ritmo una pallina tenuta più a lungo vola meno e più in basso.",
+        "status": {
+          "works": "La fila riesce. Palline: {{balls}}. Lancio più alto: il {{top}}, {{height}} cm sopra le mani.",
+          "low": "La fila riesce. Palline: {{balls}}. Nessuna deve volare: si tengono o si passano soltanto.",
+          "none": "Solo mani vuote: questa fila non ha bisogno di palline.",
+          "crash": "La fila fallisce: alla battuta {{beat}} arrivano {{landing}} palline insieme nella stessa mano.",
+          "gap": "La fila fallisce: alla battuta {{beat}} la mano dovrebbe essere vuota, ma vi arriva una pallina."
+        },
+        "tile": {
+          "balls": "Palline",
+          "mean": "Media dei numeri: {{mean}}",
+          "height": "Lancio più alto",
+          "times": "Rispetto al 3",
+          "times_note": "l’altezza del lancio 3",
+          "flight": "Tempo di volo",
+          "hold": "Tempo in mano",
+          "empty": "Mano vuota",
+          "launch": "Velocità di lancio",
+          "aim": "1° di errore",
+          "aim_note": "distanza dalla mano"
+        }
+      },
+      "table": {
+        "throw": "Lancio",
+        "place": "Posto",
+        "lands": "arriva in",
+        "caption": "Lancio più posto, contando da 0; oltre la fine si riprende dall’inizio. Se nessun posto d’arrivo si ripete, la fila riesce."
+      },
+      "ladder": {
+        "caption": "Ogni arco è una pallina, da un lancio al successivo. Numeri in alto: lanci, in basso: battute. Punto pieno: mano destra, vuoto: sinistra."
+      },
+      "model": {
+        "intro": "Una mano è a turno piena e vuota, una pallina a turno in mano e in aria. Claude Shannon confrontò i due punti di vista. Se tutti i lanci sono uguali, ne segue un conto semplice.",
+        "shannon": "Tempo di volo più tempo in mano, per il numero di mani, è uguale a tempo vuota più tempo in mano, per il numero di palline.",
+        "flight": "Un lancio con il numero n viene rilanciato dopo n battute. Alla fine la pallina sta in mano per il tempo di tenuta; il resto vola. Vale da n = 3.",
+        "numbers": "Con 2,5 lanci per mano al secondo una battuta dura 0,2 s. Se la mano è piena metà del tempo, tiene per 0,2 s ed è vuota per 0,2 s. Tre palline volano allora 0,4 s, cinque 0,8 s.",
+        "height": "Per metà del volo la pallina sale, per l’altra metà cade. Un tempo di volo doppio vuol dire perciò un’altezza quadrupla.",
+        "height_numbers": "0,4 s danno 20 cm, 0,8 s danno 78 cm. Se la mano è piena per due terzi del tempo, sono 14 e 66 cm: 4,8 volte più in alto.",
+        "rows_intro": "I lanci si possono mescolare, ma non ogni fila riesce. Mai due palline devono arrivare insieme nella stessa mano.",
+        "rule": "Al numero di ogni lancio si aggiunge il suo posto nella fila. Il resto della divisione per la lunghezza della fila è il posto d’arrivo, e due lanci non devono mai avere lo stesso.",
+        "mean": "Se la fila riesce, servono tante palline quanto la media dei suoi numeri.",
+        "rows_numbers": "441 arriva ai posti 1, 2 e 0 e richiede tre palline. 543 ha media 4, ma tutti e tre i lanci arrivano al posto 2: la media da sola non basta. Gli stessi lanci come 534 riescono.",
+        "tapping": "Con quanta precisione si tiene un ritmo lo mostra un altro esperimento:"
+      },
+      "computed": {
+        "system": "Il computer percorre la fila battuta per battuta. Se una pallina è pronta, viene lanciata; altrimenti la mano ne prende una nuova. Così conta le palline invece di affidarsi alla media. Per tutte le file fino a tre cifre abbiamo verificato che le due cose coincidono.",
+        "ratio": "Cinque palline contro tre allo stesso ritmo; k è la parte del tempo in cui la mano è piena. Per k = 1/2 risulta 4, per k = 2/3 risulta 4,84. Solo se le mani non tenessero affatto le palline sarebbe 2,8.",
+        "aim": "A questa distanza dalla mano cade un lancio che doveva andare dritto in alto e devia del piccolo angolo δ.",
+        "aim_numbers": "Al ritmo iniziale della pagina un grado vale 1,4 cm con tre palline e 5,5 cm con cinque.",
+        "assumed": "Il ritmo e il tempo di tenuta iniziali sono i valori che Tiemann e Magnusson considerano tipici. La distanza tra le mani e la durata del passaggio le abbiamo scelte noi; non influiscono sulle altezze.",
+        "left_out": "Non sono calcolati l’aria, gli urti in volo, gli errori e le correzioni di una persona e i lanci di più palline insieme."
+      },
+      "sweet": {
+        "trick": "Con cinque palline si fa giocoleria lanciando più in alto. L’altezza è tempo: se la mano è piena per metà del tempo, allo stesso ritmo ogni pallina deve volare il doppio che con tre, e il doppio del tempo vuol dire quattro volte più in alto, nel modello 78 invece di 20 cm. Se la mano tiene le palline più a lungo, il rapporto cresce ancora.",
+        "price": "Ha il suo prezzo: un grado di errore cade a 5,5 invece di 1,4 cm dalla mano. Chi non vuole lanciare più in alto deve, a pari quota di tenuta, lanciare due volte più in fretta: 5 volte invece di 2,5 per mano al secondo.",
+        "learn": "Come preparazione alle cinque palline Beek e Lewbel citano la fila 5551. Bastano quattro palline, ma tre lanci su quattro sono già alti come con cinque."
+      },
+      "chart": {
+        "caption": "Altezza necessaria sopra le mani: 2,5 lanci per mano al secondo, la mano piena metà del tempo.",
+        "balls": "Numero di palline",
+        "height": "Altezza in cm"
+      },
+      "symbols": {
+        "F": "tempo di volo di una pallina",
+        "D": "tempo che una pallina passa in mano",
+        "V": "tempo in cui una mano è vuota",
+        "H": "numero di mani",
+        "N": "numero di palline",
+        "tau": "una battuta, da un lancio al successivo",
+        "h": "altezza del lancio sopra la mano",
+        "g": "accelerazione di gravità",
+        "a": "numero del lancio al posto i",
+        "i": "posto nella fila, contando da 0",
+        "k": "parte del tempo in cui una mano è piena",
+        "h5": "altezza con cinque palline",
+        "h3": "altezza con tre palline",
+        "n": "numero del lancio: battute prima che la pallina sia rilanciata",
+        "j": "un altro posto nella fila",
+        "p": "lunghezza della fila",
+        "mod": "resto della divisione per p",
+        "dx": "distanza dalla mano",
+        "delta": "angolo di cui il lancio devia"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "juggling_F": "tempo di volo di una pallina",
+        "juggling_D": "tempo che una pallina passa in mano",
+        "juggling_V": "tempo in cui una mano è vuota",
+        "juggling_H": "numero di mani",
+        "juggling_N": "numero di palline",
+        "juggling_tau": "una battuta, da un lancio al successivo",
+        "juggling_h": "altezza del lancio sopra la mano",
+        "juggling_g": "accelerazione di gravità",
+        "juggling_a": "numero del lancio al posto i",
+        "juggling_i": "posto nella fila, contando da 0",
+        "juggling_k": "parte del tempo in cui una mano è piena",
+        "juggling_h5": "altezza con cinque palline",
+        "juggling_h3": "altezza con tre palline"
+      },
+      "cases": {
+        "juggling": {
+          "two_inches": {
+            "title": "Il 2 lanciato",
+            "setting": "Fila 2: 2,5 lanci per mano al secondo, mano piena metà del tempo.",
+            "reads": "Tiemann e Magnusson (1991): un 2 lanciato salirebbe solo di due pollici, 5,1 cm.",
+            "why": "Verifica tempo di volo e altezza su una cifra della fonte. Il modello dà 4,9 cm; la fonte arrotonda. Nella pagina il 2 si tiene in mano, come si usa."
+          },
+          "twice": {
+            "title": "Il doppio del tempo in aria",
+            "setting": "Fila 3: 2,5 lanci per mano al secondo, mano piena metà del tempo.",
+            "reads": "Beek e Lewbel (1995): con tre palline una pallina può stare in aria fino al doppio del tempo che in mano.",
+            "why": "Verifica il volo rispetto alla tenuta con la più breve misurata da Beek, circa metà del tempo."
+          },
+          "shannon": {
+            "title": "Il teorema di Shannon",
+            "setting": "Fila 3: 2,5 lanci per mano al secondo, mano piena tre quarti del tempo.",
+            "reads": "Wikipedia fa il conto: (3 + 3) · 2 = (1 + 3) · 3. Volo e tenuta sono uguali, tre quarti di un ciclo della mano di 0,4 s, cioè 0,3 s.",
+            "why": "Verifica il tempo di volo su un esempio svolto del teorema."
+          },
+          "higher": {
+            "title": "Cinque contro tre",
+            "setting": "Fila 5: 2,5 lanci per mano al secondo, mano piena due terzi del tempo.",
+            "reads": "Dal teorema di Shannon e dalla caduta libera: 4,84 volte l’altezza con tre palline.",
+            "why": "Verifica la risposta della pagina con una quota di tenuta che Beek osservò spesso.",
+            "step": "Contato in cicli della mano, il tempo di volo è N/2 − 2/3: 11/6 con cinque palline, 5/6 con tre. L’altezza cresce con il quadrato: (11/5)² = 4,84."
+          },
+          "three_balls": {
+            "title": "45141 richiede tre palline",
+            "setting": "Fila 45141: 2,5 lanci per mano al secondo, mano piena metà del tempo.",
+            "reads": "Beek e Lewbel (1995): (4 + 5 + 1 + 4 + 1)/5, cioè tre palline.",
+            "why": "Confronta la media con le palline che il computer conta percorrendo la fila."
+          },
+          "together": {
+            "title": "543 fallisce",
+            "setting": "Fila 543: 2,5 lanci per mano al secondo, mano piena metà del tempo.",
+            "reads": "Wikipedia: 543 ha la media intera 4, ma i suoi tre lanci arrivano nello stesso momento.",
+            "why": "Verifica che il modello riconosca il fallimento e conti quante palline si incontrano."
+          }
+        }
+      }
+    }
+  }
+}

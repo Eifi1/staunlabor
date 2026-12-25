@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "wifihole": {
+      "view_patch": "Un pezzo della stanza visto dall’alto: chiaro dove il segnale è forte, nero dove la connessione cade",
+      "view_line": "Il livello lungo la linea su cui sta il telefono",
+      "view_room": "La stanza dall’alto: il router, il riquadro, l’onda diretta e gli echi delle pareti",
+      "view_dead": "Le frecce delle tredici onde nella zona morta: finiscono quasi dove cominciano",
+      "view_strong": "Le frecce delle tredici onde in un punto forte: la maggior parte punta all’incirca nella stessa direzione",
+      "legend": {
+        "dead": "nessuna connessione (sotto {{limit}} dBm)",
+        "weak": "debole",
+        "strong": "forte"
+      },
+      "chart": {
+        "level": "Livello, dBm"
+      },
+      "room": {
+        "router": "Router"
+      },
+      "arrows": {
+        "sum": "Insieme: {{percent}} % dell’onda diretta",
+        "caption": "In alto o a sinistra: nella zona morta. In basso o a destra: 16,5 cm più a sinistra nella stanza. Ogni freccia sottile è un’onda. La freccia grossa è ciò che il telefono ne riceve."
+      },
+      "at": {
+        "room": "In una stanza trasmette un router Wi-Fi. Lei posa il telefono sul tavolo e la connessione cade. Lo sposta della larghezza di una mano, ed eccola di nuovo.",
+        "push": "Qui Lei sposta il telefono su un pezzo di tavolo di 60 cm per 40 cm. Un router nella stessa stanza sarebbe troppo forte; perciò la pagina indebolisce tutte le onde allo stesso modo, come se in mezzo ci fossero delle pareti."
+      },
+      "play": {
+        "title": "Spostare il telefono",
+        "hint": "Porti il telefono fuori dalla macchia nera con il dito, il mouse o i cursori. Oppure avvii, e scivolerà verso destra. Poi tolga le pareti.",
+        "walls": "Echi",
+        "walls_none": "Nessuno",
+        "walls_one": "Una parete",
+        "walls_all": "Quattro pareti",
+        "material": "Pareti di",
+        "concrete": "Calcestruzzo",
+        "plasterboard": "Cartongesso",
+        "band": "Banda radio",
+        "band_24": "2,4 GHz",
+        "band_5": "5 GHz",
+        "antennas": "Antenne nel telefono",
+        "antennas_one": "Una",
+        "antennas_two": "Due",
+        "x": "Da sinistra",
+        "x_hint": "A destra si va verso la parete, a sinistra verso il router.",
+        "y": "Dal basso",
+        "loss": "Perdita lungo la via",
+        "loss_hint": "Di quanto tutte le onde arrivano più deboli, per esempio a causa di pareti. 10 dB in più lasciano un decimo della potenza. 0 dB: il router è in vista.",
+        "apart": "Distanza delle antenne",
+        "apart_hint": "La seconda antenna sta a destra della prima. Conta la migliore.",
+        "level_tile": "Livello al telefono",
+        "alone_tile": "Solo l’onda diretta",
+        "first_tile": "Prima antenna",
+        "second_tile": "Seconda antenna",
+        "dead_tile": "Riquadro senza connessione",
+        "dips_tile": "Distanza media degli avvallamenti sulla linea",
+        "wavelength_tile": "Lunghezza d’onda",
+        "wall_tile": "Rimandato dalla parete dietro il telefono (ampiezza)",
+        "patch_caption": "Il riquadro dall’alto. L’anello è l’antenna, il righello in basso mezza lunghezza d’onda.",
+        "line_caption": "Il livello lungo la linea tratteggiata. Il punto è il telefono. La linea orizzontale a −82 dBm è il limite sotto il quale qui la connessione cade. Gli avvallamenti molto profondi sono tagliati in basso.",
+        "room_caption": "Tutta la stanza. Continua: l’onda diretta. Tratteggiati: gli echi di una sola parete. Le otto onde che passano per due pareti non sono disegnate. Il piccolo rettangolo è il riquadro.",
+        "status": {
+          "holds": "{{level}} dBm: qui la connessione tiene.",
+          "left": "{{level}} dBm: qui la connessione cade. {{way}} cm più a sinistra tiene di nuovo.",
+          "right": "{{level}} dBm: qui la connessione cade. {{way}} cm più a destra tiene di nuovo.",
+          "nowhere": "{{level}} dBm: qui la connessione cade, e su tutta la linea non tiene da nessuna parte."
+        }
+      },
+      "model": {
+        "intro": "Il router manda un’onda radio in tutte le direzioni. Una parte arriva al telefono diritta, altre fanno un giro passando per le pareti. Tutte oscillano alla stessa velocità, ma non a tempo.",
+        "wavelength": "La lunghezza d’onda è la strada che l’onda fa durante un’oscillazione. A 2,4 GHz (canale 6) sono 12,3 cm, a 5 GHz (canale 36) 5,8 cm.",
+        "half": "Tra il router e la parete l’onda diretta corre incontro all’eco. Se sposta il telefono verso la parete, una strada si allunga e l’altra si accorcia. Dopo solo mezza lunghezza d’onda, 6,15 cm, la differenza ne vale una intera. Perciò con una sola parete gli avvallamenti si seguono ogni 6,15 cm. Con quattro pareti sono irregolari, a 8,1 cm in media.",
+        "wall": "Ecco quanto dell’ampiezza rimanda una parete liscia se l’onda oscilla in verticale. Il meno vuol dire che l’eco torna capovolta.",
+        "material": "Se l’onda arriva di fronte, il calcestruzzo rimanda il 39 %, il cartongesso il 25 %. Più arriva radente, più ne torna.",
+        "sum": "Ogni onda è una freccia. La lunghezza dice quanto è forte, la direzione a che punto è della sua oscillazione. Tutte le frecce messe una dopo l’altra danno ciò che si riceve.",
+        "antennas": "Due antenne sono di rado entrambe in un avvallamento. Se il telefono prende sempre la più forte, la parte del riquadro senza connessione scende in questo modello dal 16 % all’1 %, con le antenne a 12 cm. A 6 cm non aiuta nel punto di partenza: lì sono entrambe nell’avvallamento.",
+        "slits_link": "Anche la luce spegne la luce:",
+        "microwave_link": "Le stesse onde, ma rinchiuse e molto più forti:"
+      },
+      "computed": {
+        "images": "Ogni eco corre come se venisse da un’immagine speculare del router dietro la parete. Quattro pareti danno quattro echi semplici e otto doppi, tredici onde con quella diretta. Non servono passi di tempo.",
+        "level": "Il livello in dBm dice quanta potenza arriva: 0 dBm è un milliwatt, e 10 dBm in meno è un decimo di questo. Qui il router trasmette con 100 mW, il massimo a 2,4 GHz in Europa.",
+        "limit": "A −82 dBm la pagina fa cadere la connessione. Secondo la norma un apparecchio Wi-Fi deve capire almeno segnali così deboli, alla velocità di trasmissione più lenta e in un canale di 20 MHz. I buoni apparecchi si accontentano di meno.",
+        "loss": "La perdita di 45 dB è scelta. Senza alcuna perdita gli avvallamenti sono altrettanto profondi, ma in nessun punto del riquadro la connessione cade. I buchi di questo tipo disturbano quindi solo dove il segnale è già debole.",
+        "left_out": "Mancano il pavimento, il soffitto, i mobili e le persone, gli echi di tre e più pareti, lo spessore delle pareti e le particolarità delle antenne. Contando gli echi tripli, il buco nel punto di partenza resta. Un canale vero è largo 20 MHz, e non tutte le sue parti cedono nello stesso punto. Dove stanno i buchi nella Sua stanza, la pagina non lo dice."
+      },
+      "sweet": {
+        "answer": "Qui tutti gli echi insieme formano un’onda forte quasi quanto quella diretta e quasi esattamente in controtempo rispetto a essa. Quasi annulla l’onda diretta: del segnale resta il 10 % dell’ampiezza, cioè un centesimo della potenza.",
+        "strong": "Un punto forte riceve le stesse onde. Lì la maggior parte delle loro frecce punta all’incirca nella stessa direzione, e il segnale è migliore che senza alcuna parete.",
+        "move": "Per questo spostarsi aiuta. In questo modello la connessione tiene di nuovo già 1,5 cm più a sinistra, e anche a 8 cm, la larghezza di una mano, da entrambi i lati. Il buco non è un punto che le onde non raggiungono: ce ne sono ben tredici."
+      },
+      "symbols": {
+        "lambda": "lunghezza d’onda",
+        "c": "velocità della luce",
+        "f": "frequenza, oscillazioni al secondo",
+        "rho": "parte dell’ampiezza che la parete rimanda",
+        "theta": "angolo tra l’onda e la perpendicolare alla parete",
+        "epsilon": "permittività: quanto il materiale risponde ai campi elettrici (calcestruzzo 5,24, cartongesso 2,73)",
+        "S": "ampiezza al telefono, rispetto alla sola onda diretta",
+        "ak": "ampiezza dell’onda numero k, rispetto a quella diretta",
+        "rk": "strada dell’onda numero k",
+        "r0": "strada dell’onda diretta",
+        "rhok": "ciò che le pareti lasciano dell’onda numero k (diretta: 1)",
+        "i": "unità immaginaria; e elevato a i per un angolo è una freccia in quella direzione",
+        "P": "livello al telefono",
+        "P0": "livello con cui trasmette il router, 20 dBm",
+        "D": "perdita lungo la via"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wifihole": {
+          "wavelength": {
+            "title": "La lunghezza d’onda del canale 6",
+            "setting": "2,4 GHz, come all’inizio.",
+            "reads": "Velocità della luce divisa per la frequenza.",
+            "why": "Verifica che la pagina calcoli con l’onda giusta: 12,3 cm."
+          },
+          "half": {
+            "title": "Un avvallamento ogni 6,15 cm",
+            "setting": "Solo la parete dietro il telefono, 2,4 GHz.",
+            "reads": "Due onde che si corrono incontro hanno gli avvallamenti a mezza lunghezza d’onda l’uno dall’altro.",
+            "why": "Verifica la distanza degli avvallamenti sulla linea. La pagina li cerca a passi di un millimetro, da cui lo scarto di meno di un millesimo."
+          },
+          "free": {
+            "title": "Senza pareti: −31,3 dBm",
+            "setting": "Niente echi, nessuna perdita, a 3,59 m dal router.",
+            "reads": "Il livello scende con il logaritmo della strada e della frequenza.",
+            "why": "Verifica il livello dell’onda diretta con la formula usata dai tecnici radio. Il suo numero 92,45 è arrotondato."
+          },
+          "concrete": {
+            "title": "Il calcestruzzo rimanda il 39 %",
+            "setting": "Solo la parete dietro il telefono, di calcestruzzo; l’onda arriva di fronte.",
+            "reads": "Così diventa la formula della parete quando l’angolo è zero.",
+            "why": "Verifica la parte dell’ampiezza che il calcestruzzo rimanda, con i dati dell’Unione internazionale delle telecomunicazioni."
+          },
+          "two": {
+            "title": "Due onde, sommate a mano",
+            "setting": "Solo la parete dietro il telefono; il telefono nel punto di partenza.",
+            "reads": "Due frecce e l’angolo tra loro danno la lunghezza della somma.",
+            "why": "Verifica la somma dell’onda diretta e di un’eco con il teorema del coseno: −76,6 dBm.",
+            "step": "Le fonti dicono che le onde si sovrappongono e quanto rimanda la parete. Il teorema del coseno ne fa un numero. Il meno c’è perché l’eco torna capovolta. Il livello dell’onda diretta e la perdita si aggiungono come nella pagina."
+          },
+          "thirteen": {
+            "title": "Tutte e tredici le onde nella zona morta",
+            "setting": "La pagina come si apre.",
+            "reads": "Il router viene riflesso parete per parete, al massimo due volte. Ogni immagine manda un’onda.",
+            "why": "Verifica la risposta alla domanda della pagina con un altro calcolo: −96,5 dBm.",
+            "step": "Le fonti dicono che molte copie arrivano per strade diverse e si sovrappongono. Qui le strade si trovano riflettendo invece di prenderle da un elenco, ogni immagine conta una volta e le onde si sommano come numeri complessi."
+          }
+        }
+      },
+      "symbols": {
+        "wifihole_lambda": "lunghezza d’onda",
+        "wifihole_c": "velocità della luce",
+        "wifihole_f": "frequenza",
+        "wifihole_Delta": "distanza di due avvallamenti",
+        "wifihole_P": "livello al telefono",
+        "wifihole_P0": "livello con cui trasmette il router",
+        "wifihole_d": "strada dell’onda diretta",
+        "wifihole_rho": "parte dell’ampiezza che la parete rimanda",
+        "wifihole_epsilon": "permittività della parete",
+        "wifihole_S": "ampiezza delle due onde insieme, rispetto a quella diretta",
+        "wifihole_a": "ampiezza dell’eco, rispetto all’onda diretta",
+        "wifihole_phi": "angolo di cui l’eco è in ritardo per il suo giro",
+        "wifihole_r": "strada dell’onda diretta e dell’eco",
+        "wifihole_xy": "posto del router e delle sue immagini",
+        "wifihole_lb": "lunghezza e larghezza della stanza",
+        "wifihole_L": "perdita nello spazio libero"
+      }
+    }
+  }
+}
