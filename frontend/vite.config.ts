@@ -53,6 +53,10 @@ export default defineConfig({
     dedupe: ["react", "react-dom", "zustand", "recharts", "sonner", "react-router"],
   },
   plugins: [react(), tailwindcss(), linkPagesPlugin()],
+  // Every JSON file one string for JSON.parse, not a tree of source the bundler keeps:
+  // with 745 exhibits in seven languages the build's heap held 3.9 GB and ran out at
+  // 4; so it holds 3.65, and package.json's `bundle` gives it 5 of the cloud builder's 8.
+  json: { stringify: true, namedExports: false },
   build: {
     rollupOptions: {
       output: {
