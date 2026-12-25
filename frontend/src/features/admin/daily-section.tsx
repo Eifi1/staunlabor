@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Autocomplete, Card, CardDescription, CardHeader, CardTitle, QueryState } from "@eifi1/ui-kit";
+import { Autocomplete, Card, CardContent, CardDescription, CardHeader, CardTitle, QueryState } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { EXHIBITS, type Exhibit } from "@/features/experiments/exhibits";
 import { useDailyChoice, useDailyPlan, type PlannedDay } from "@/features/experiments/use-daily";
@@ -24,26 +24,28 @@ export function DailySection() {
           <CardTitle id="daily-title">{t("account.daily.title")}</CardTitle>
           <CardDescription>{t("account.daily.lead")}</CardDescription>
         </CardHeader>
-        {choice.isError && (
-          <p role="alert" className="text-sm text-danger">
-            {t("account.daily.failed")}
-          </p>
-        )}
-        {plan.data ? (
-          <ul className="divide-y divide-subtle">
-            {plan.data.days.map((entry, index) => (
-              // Keyed by the exhibit too: a saved choice starts the field anew with its name.
-              <DayRow
-                key={`${entry.day}:${entry.exhibit}`}
-                entry={entry}
-                today={index === 0}
-                onChoose={(exhibit) => choice.mutate({ day: entry.day, exhibit })}
-              />
-            ))}
-          </ul>
-        ) : (
-          <QueryState query={plan} />
-        )}
+        <CardContent>
+          {choice.isError && (
+            <p role="alert" className="text-sm text-danger">
+              {t("account.daily.failed")}
+            </p>
+          )}
+          {plan.data ? (
+            <ul className="divide-y divide-subtle">
+              {plan.data.days.map((entry, index) => (
+                // Keyed by the exhibit too: a saved choice starts the field anew with its name.
+                <DayRow
+                  key={`${entry.day}:${entry.exhibit}`}
+                  entry={entry}
+                  today={index === 0}
+                  onChoose={(exhibit) => choice.mutate({ day: entry.day, exhibit })}
+                />
+              ))}
+            </ul>
+          ) : (
+            <QueryState query={plan} />
+          )}
+        </CardContent>
       </Card>
     </section>
   );
@@ -63,7 +65,13 @@ function DayRow({
   const title = t(`experiments.exhibits.${entry.exhibit}.title`);
   const [text, setText] = useState(title);
   const options = useMemo(
-    () => EXHIBITS.map(({ exhibit }) => ({ value: exhibit, label: t(`experiments.exhibits.${exhibit}.title`) })),
+    // Found by the short name too: "Regenbogen" is not in the rainbow's title.
+    () =>
+      EXHIBITS.map(({ exhibit }) => ({
+        value: exhibit,
+        label: t(`experiments.exhibits.${exhibit}.title`),
+        sublabel: t(`experiments.exhibits.${exhibit}.short`),
+      })),
     [t],
   );
   // A calendar day, not an instant: written in UTC, or it could be the day before.

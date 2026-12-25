@@ -4,7 +4,7 @@
  * the catalogues the site ships. The kit tests its parts; these hold the site's wiring — which
  * routes, which roles, which areas.
  */
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Route, Routes, useLocation } from "react-router";
@@ -43,6 +43,8 @@ function Where() {
   return <output data-testid="where">{`${pathname}${search}`}</output>;
 }
 
+// The admin page asks the site's own client for the days' exhibits, not the kit's.
+beforeEach(() => mockApi(api, { "GET /admin/experiments/daily": { days: [] } }));
 afterEach(() => localStorage.clear());
 
 describe("the feedback inbox", () => {
@@ -149,7 +151,7 @@ describe("the experiment of the day", () => {
     const [field] = await screen.findAllByRole("combobox");
     await userEvent.clear(field);
     await userEvent.type(field, title("sphere"));
-    await userEvent.click(await screen.findByRole("option", { name: title("sphere") }));
+    await userEvent.click(await screen.findByRole("option", { name: new RegExp(`^${title("sphere")}`) }));
     await waitFor(() => expect(screen.getAllByText(en.account.daily.chosen)).toHaveLength(2));
     expect(put).toHaveBeenCalledTimes(1);
     expect(screen.getAllByRole("combobox")[0]).toHaveValue(title("sphere"));

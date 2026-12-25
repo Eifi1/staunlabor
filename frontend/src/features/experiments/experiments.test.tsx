@@ -13,7 +13,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import en from "@/shared/i18n/locales/en.json";
 import { mockApi } from "@eifi1/ui-kit/testing";
-import { E, UNCHECKED, mockExperiments, setSlider, sliderText } from "@/test/experiments";
+import { DAILY, E, UNCHECKED, mockExperiments, setSlider, sliderText } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import type { ChairAnalysis } from "@/shared/types";
 import { ChairPage } from "./chair-page";
